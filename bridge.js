@@ -230,14 +230,10 @@ const api = {
   getCatalog: () => getJSON('catalog.json'),
   refreshCatalog: () => getJSON('catalog.json'),
   loadPaper: async (id) => {
-    progressCb('下載試題中…');
-    try {
-      const [m, paper, answer] = await Promise.all([getJSON(`papers/${id}/meta.json`), getBytes(`papers/${id}/paper.pdf`), getBytes(`papers/${id}/answer.pdf`)]);
-      const meta = { ...m.meta, audio: (m.meta.audio || []).map((a) => DATA + a) };
-      return { meta, paper, answer: m.hasAnswer ? answer : null, manualKey: m.manualKey || null, explanations: {}, youtube: null, web: null };
-    } finally {
-      progressCb('');
-    }
+    const m = await getJSON(`papers/${id}/meta.json`);
+    const [paper, answer] = await Promise.all([getBytes(`papers/${id}/paper.pdf`), m.hasAnswer ? getBytes(`papers/${id}/answer.pdf`) : null]);
+    const meta = { ...m.meta, audio: (m.meta.audio || []).map((a) => DATA + a) };
+    return { meta, paper, answer: m.hasAnswer ? answer : null, manualKey: m.manualKey || null, explanations: {}, youtube: null, web: null };
   },
   loadSchoolExplain: async () => null,
   importPaper: () => NO('匯入 PDF'),
