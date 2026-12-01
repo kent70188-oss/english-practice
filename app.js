@@ -314,11 +314,12 @@ $('#listen-sub').addEventListener('click', (e) => {
 const LISTEN_DESC = {
   exam: '國中教育會考英語聽力、大考中心高中英聽試題示例。打開後上方有播放器，可以調整速度、重聽每一段。',
   general: '英語學習 Podcast。可以看逐字稿和中文翻譯、一字一字跟著反白；「全部下載這個節目」之後點開就能直接用。',
-  au: '澳洲英語：澳洲口音、俚語和生活英文，準備去澳洲打工度假、留學很適合。沒有逐字稿的集數可以用語音辨識產生。',
+  au: '澳洲各方面：生活（醫療、租屋、工作、法律）、新聞、文化、原住民、澳洲口音和俚語。沒有逐字稿的集數，AI 會自動聽寫並對好每個字的時間。',
+  whv: '澳洲打工度假：簽證、找工作、88 天農場二簽、租屋、背包客和移居澳洲的真實經驗。沒有逐字稿的集數，AI 會自動聽寫並對好每個字的時間。',
   bbc: 'BBC Learning English 的節目，大部分有官方逐字稿。',
   voa: 'VOA Learning English（美國之音）：用較慢的語速和基本單字，內容屬於公共領域，大部分有官方逐字稿。',
 };
-const LISTEN_TITLE = { exam: '聽力測驗', general: '英語 Podcast', au: '澳洲 Podcast', bbc: 'BBC Learning English', voa: 'VOA Learning English' };
+const LISTEN_TITLE = { exam: '聽力測驗', general: '英語 Podcast', au: '澳洲 Podcast', whv: '澳洲打工度假', bbc: 'BBC Learning English', voa: 'VOA Learning English' };
 
 // ---------- 回到最上面（任何可以捲動的地方捲下去後，右下角出現按鈕） ----------
 let scrolled = null;

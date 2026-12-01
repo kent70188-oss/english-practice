@@ -5,7 +5,7 @@ from html import unescape
 
 ITUNES = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 
-# 預設的節目（都是官方公開的 RSS）。group：bbc／voa／au（澳洲）／general（其他英語學習）
+# 預設的節目（都是官方公開的 RSS）。group：bbc／voa／au（澳洲生活、文化、新聞、澳洲英語）／whv（澳洲打工度假）／general（其他英語學習）
 # url 可以是 RSS 網址，或「itunes:Apple Podcasts 編號」「itunes-search:搜尋字|節目名稱要包含的字」，第一次打開時用 Apple 公開的查詢服務找到 RSS
 FEEDS = [
     {"id": "bbc-6min", "group": "bbc", "name": "BBC 6 Minute English", "level": "中級", "url": "https://podcasts.files.bbci.co.uk/p02pc9tn.rss"},
@@ -26,17 +26,31 @@ FEEDS = [
     {"id": "au-sbs-repeat", "group": "au", "name": "SBS English on Repeat（跟讀）", "level": "初級", "url": "itunes:1818527169|SBS English on Repeat|repeat"},
     {"id": "au-sbs-news", "group": "au", "name": "SBS News in Easy English", "level": "初中級", "url": "itunes-search:SBS News in Easy English|easy english"},
     {"id": "au-ewaa", "group": "au", "name": "English With An Aussie", "level": "中級", "url": "itunes-search:English With An Aussie Adriana|aussie"},
-    {"id": "au-aussie", "group": "au", "name": "Aussie English（Pete Smissen）", "level": "中高級", "url": "itunes:1089059076|Aussie English Pete Smissen|aussie english"},
+    {"id": "au-aussie", "group": "au", "name": "Aussie English（Pete Smissen）", "level": "中高級", "url": "https://feeds.buzzsprout.com/2011718.rss"},
     {"id": "au-ate", "group": "au", "name": "Australians Teach English", "level": "中高級", "url": "itunes:1522953548|Australians Teach English|australians teach"},
     # 打工度假、移居澳洲的真實經驗（英國腔、澳洲腔的一般對話，比較快）
-    {"id": "au-whv-living", "group": "au", "name": "Living in Australia（打工度假、找工作）", "level": "打工度假", "url": "itunes-search:Living in Australia podcast|living in australia"},
-    {"id": "au-whv-brit", "group": "au", "name": "BRITstralian（背包客、移居經驗）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/1649290.rss"},
-    {"id": "au-whv-johnston", "group": "au", "name": "That Johnston Life（移居澳洲訪談）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/2075123.rss"},
-    {"id": "au-whv-oz", "group": "au", "name": "Journey to Oz（移民故事）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/1845612.rss"},
+    {"id": "au-explained", "group": "au", "name": "SBS Australia Explained（澳洲生活大小事：醫療、租屋、工作、簽證、法律）", "level": "中級", "url": "https://feeds.sbs.com.au/settlement-guide"},
+    {"id": "au-sbs-examines", "group": "au", "name": "SBS Examines（澳洲社會議題、破解假消息）", "level": "中高級", "url": "itunes-search:SBS Examines|sbs examines"},
+    {"id": "au-abc-daily", "group": "au", "name": "ABC News Daily（澳洲每日新聞）", "level": "中高級", "url": "itunes-search:ABC News Daily|abc news daily"},
+    {"id": "au-daily-aus", "group": "au", "name": "The Daily Aus（年輕人看的澳洲新聞）", "level": "中高級", "url": "itunes-search:The Daily Aus|daily aus"},
+    {"id": "au-word-up", "group": "au", "name": "ABC Word Up（澳洲原住民語言與文化）", "level": "中級", "url": "itunes-search:Word Up ABC|word up"},
+    {"id": "au-keen", "group": "au", "name": "Keen on Australia（新移民的澳洲生活、俚語）", "level": "中級", "url": "https://feeds.buzzsprout.com/2398667.rss"},
+    {"id": "au-whv-expat", "group": "whv", "name": "The Expat Reality（打工度假、88 天農場、二簽）", "level": "打工度假", "url": "itunes:1642473786|Expat Reality Podcast|expat reality"},
+    {"id": "au-whv-living", "group": "whv", "name": "Living in Australia（打工度假、找工作）", "level": "打工度假", "url": "itunes-search:Living in Australia podcast|living in australia"},
+    {"id": "au-whv-brit", "group": "whv", "name": "BRITstralian（背包客、移居經驗）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/1649290.rss"},
+    {"id": "au-whv-johnston", "group": "whv", "name": "That Johnston Life（移居澳洲訪談）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/2075123.rss"},
+    {"id": "au-whv-oz", "group": "whv", "name": "Journey to Oz（移民故事）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/1845612.rss"},
+    {"id": "bbc-conv", "group": "bbc", "name": "BBC Learning English Conversations（日常會話）", "level": "中級", "url": "itunes-search:Learning English Conversations BBC|conversations"},
+    {"id": "bbc-easy", "group": "bbc", "name": "BBC Learning Easy English（短、簡單）", "level": "初級", "url": "itunes-search:Learning Easy English BBC|easy english"},
+    {"id": "curious", "group": "general", "name": "English Learning for Curious Minds（有趣的世界知識）", "level": "中高級", "url": "itunes:1489301603|English Learning for Curious Minds|curious minds"},
+    {"id": "send7", "group": "general", "name": "Simple English News Daily（7 分鐘簡易英文新聞）", "level": "中級", "url": "itunes-search:Simple English News Daily SEND7|simple english news"},
+    {"id": "allears", "group": "general", "name": "All Ears English（美式日常會話）", "level": "中高級", "url": "itunes-search:All Ears English Podcast|all ears english"},
+    {"id": "thinking", "group": "general", "name": "Thinking in English（時事、文化討論）", "level": "中高級", "url": "itunes-search:Thinking in English Thomas Wilkinson|thinking in english"},
+    {"id": "harry", "group": "general", "name": "Speak Better English with Harry（英式片語）", "level": "中高級", "url": "itunes-search:Speak Better English with Harry|speak better english"},
     {"id": "eslpod", "group": "general", "name": "ESL Podcast", "level": "初中級", "url": "https://www.eslpod.com/feed.xml"},
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
 ]
-GROUPS = {"general": "英語 Podcast", "au": "澳洲 Podcast", "bbc": "BBC", "voa": "VOA"}
+GROUPS = {"general": "英語 Podcast", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}
 
 
 def resolve_url(http, spec):
