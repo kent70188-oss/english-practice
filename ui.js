@@ -129,13 +129,20 @@ const ACCENT = { 'en-US': '美式', 'en-GB': '英式', 'en-AU': '澳洲', 'en-CA
 const FEMALE = /zira|aria|jenny|hazel|susan|eva|linda|heather|catherine|sonia|libby|natasha|clara|emma|michelle|ana|ava|samantha|karen|moira|tessa|serena|female|woman/i;
 const MALE = /david|mark|guy|george|james|richard|ryan|william|sean|christopher|eric|brian|andrew|roger|steffan|daniel|alex|fred|tom|male|man\b/i;
 let voiceList = [];
+// iPhone、Mac 的「特效聲音」（氣泡音、說唱、唱歌、悄悄話、機器人…）不適合學英文，不列出來。
+// 名字是英文時看名字；手機設成中文時名字可能是中文（泡泡、超級巨星…），所以也看系統代號：
+// 舊式特效聲音是 com.apple.speech.synthesis.voice.*，很舊的機器聲 Eloquence（Eddy、Flo、Grandpa…）是 com.apple.eloquence.*
+const NOVELTY = /\b(bad news|good news|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|kathy|ralph|deranged|hysterical|pipe organ|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+const novelty = (v) => NOVELTY.test(v.name) || /speech\.synthesis\.voice|eloquence|novelty/i.test(v.voiceURI || '') || /泡泡|氣泡|鈴|風琴|大提琴|低語|悄悄|超級巨星|壞消息|好消息|小丑|機器人|說唱|饒舌/.test(v.name);
 function refreshVoices() {
   try {
-    voiceList = speechSynthesis.getVoices().filter((v) => /^en([-_]|$)/i.test(v.lang));
+    const all = speechSynthesis.getVoices().filter((v) => /^en([-_]|$)/i.test(v.lang));
+    voiceList = all.filter((v) => !novelty(v));
+    if (!voiceList.length) voiceList = all; // 萬一只剩這些，總比沒有聲音好
   } catch {
     voiceList = [];
   }
-  const rank = (v) => (/natural|neural|online/i.test(v.name) ? 0 : 1) * 10 + (/en[-_]US/i.test(v.lang) ? 0 : /en[-_]GB/i.test(v.lang) ? 1 : 2);
+  const rank = (v) => (/natural|neural|online|enhanced|premium|siri/i.test(v.name) ? 0 : 1) * 10 + (/en[-_]US/i.test(v.lang) ? 0 : /en[-_]GB/i.test(v.lang) ? 1 : 2);
   voiceList.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
   window.dispatchEvent(new Event('voices-changed'));
 }
