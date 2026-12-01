@@ -1,7 +1,7 @@
 """打包電腦版：產生 release/英文練習_v<版本>.zip（跟以前發布的格式一樣）
 用法：python tools/package.py [輸出資料夾，預設 ../release]
 - 版本號在 core/version.py；發布前記得改版本號，並把 README「下一版（尚未發布）」改成該版本的更新內容。
-- 不要搬移或刪除 release 資料夾裡的舊版本。"""
+- 不要搬移或刪除 release 資料夾裡的舊版本；打包好的 zip 也放到 GitHub 倉庫的 releases 分支（見 MAINTAINING.md）。"""
 import re
 import sys
 import zipfile

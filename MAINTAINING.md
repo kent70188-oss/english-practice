@@ -63,7 +63,11 @@ cd ../../ep-web && ln -sfn ../english-practice/data data   # 測試時把資料�
 - **使用者說「下次改」**：不要打包，把改動寫進 `desktop/README.md` 的「下一版（尚未發布）」。
 - **使用者回報問題（沒說下次）或說「開始做」**：修好後打包。
 - 打包：先把 `desktop/core/version.py` 的版本號加一，把 README「下一版（尚未發布）」改成新版本的更新紀錄，再跑 `python3 desktop/tools/package.py <輸出資料夾>`，產生 `英文練習_v<版本>.zip`（安裝檔範本在 `desktop/release-template/`）。把 zip 交給使用者。
-- 舊版本的 zip 不要搬移或刪除。
+- 舊版本的 zip 不要搬移或刪除。歷來所有版本放在這個倉庫的 **`releases` 分支**（不在手機版網站裡）；新打包的版本也要加進去：
+  ```
+  git clone -b releases --single-branch https://github.com/kent70188-oss/english-practice rel
+  cp 英文練習_v<版本>.zip rel/ && cd rel && git add . && git commit -m "英文練習 v<版本>" && git push origin releases
+  ```
 - 考卷聽力的原始音檔（`desktop/renderer/media/`，約 250MB）沒有放進 GitHub；打包不需要它。
 
 ## 例行檢查
