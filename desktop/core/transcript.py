@@ -2,7 +2,10 @@
 import re
 from html import unescape
 
-STOP = re.compile(r"^(vocabulary|next|related|more from|share this|follow us|download|subscribe|©)", re.I)
+# 逐字稿到這裡結束（後面是網頁的訂閱、版權、或第二份帶 spk_0 標記的逐字稿）
+STOP = re.compile(r"^(vocabulary|next|related|more from|share this|follow us|download|subscribe|©|sign up for previews|latest podcast episodes|end of transcript)", re.I)
+# SBS 逐字稿每句前面的說話者代號（spk_0、spk_1…），單獨一行，拿掉
+SPK = re.compile(r"^(transcript:\s*)?spk_\d+:?$", re.I)
 
 
 def _paras(html):
@@ -51,7 +54,7 @@ def extract(html):
             if lines and (STOP.match(t) or (tag.startswith("h") and len(t) < 40 and not re.match(r"^[A-Z][a-z]+\s*$", t))):
                 break
             lines.append(t)
-    lines = [t for t in lines if not re.match(r"(?i)^note:\s*this is not a word.for.word", t)]
+    lines = [t for t in lines if not re.match(r"(?i)^\(?note:\s*this is not a word.for.word", t) and not SPK.match(t)]
     lines = merge_speakers(lines)
     if len(lines) < 3:
         lines = [t for tag, t in paras if tag == "p" and len(t) > 40 and re.search(r"[A-Za-z]{3,}\s+[A-Za-z]{3,}", t)]
