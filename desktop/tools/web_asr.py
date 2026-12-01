@@ -19,6 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 MAX_MIN = 32  # 太長的集數（超過 32 分鐘）先不做，免得一集就把時間用完
 MODEL_NAME = "small.en"
+VER = 2  # 規則改了就加一，之前做過的集數會重做（2：記錄音檔長度、對到 <60% 改用 AI 聽寫、片頭不收廣告）
 
 
 def secs(d):
@@ -77,13 +78,14 @@ def plan(data, per_feed):
             key = hashlib.sha1((e.get("audio") or e.get("link") or "").encode()).hexdigest()[:16]
             dst = data / "podcast" / "tr" / f"{key}.json"
             tr = json.loads(dst.read_text("utf-8")) if dst.exists() else None
-            if tr and (tr.get("timingBy") == "whisper" or tr.get("aiFailed", 0) >= 2):
+            if tr and ((tr.get("timingBy") == "whisper" and tr.get("timingVer", 1) >= VER) or tr.get("aiFailed", 0) >= 2):
                 continue
             d = secs(e.get("duration"))
             if d and d > MAX_MIN * 60:
                 continue
             todo.append((rank, f.stem, e, dst, tr))
-    todo.sort(key=lambda x: (x[0], x[4] is None))  # 每個節目最新的集數先做
+    # 每個節目最新的集數先做；完全沒做過的優先於要照新規則重做的
+    todo.sort(key=lambda x: (x[0], bool(x[4] and x[4].get("timingBy") == "whisper"), x[4] is None))  # 每個節目最新的集數先做
     return todo
 
 
@@ -153,6 +155,8 @@ def main():
                 tm = align([l.get("en", "") for l in body], words, dur, True)
             except Exception as ex:
                 print("    對時失敗：", ex)
+            if tm and int(str(tm.get("rate", "0")).rstrip("%") or 0) < 60:
+                tm = None  # 官方逐字稿不是逐字的（例如 SBS 會註明 not a word-for-word transcript），改用 AI 聽寫比較準
             if tm:
                 pre, post = tm.pop("pre", []), tm.pop("post", [])
                 tr["lines"] = ([{"en": x["en"], "zh": "", "intro": True} for x in pre] + body
@@ -160,7 +164,7 @@ def main():
                 tm["lines"] = [x["times"] for x in pre] + tm["lines"] + [x["times"] for x in post]
                 msg = f"對時 {tm['rate']}" + (f"，補片頭 {len(pre)} 句" if pre else "") + (f"，補片尾 {len(post)} 句" if post else "")
             else:
-                msg = "官方逐字稿跟聲音對不起來，改用 AI 聽寫"
+                msg = "官方逐字稿跟聲音對不起來（不是逐字稿或不是同一集），改用 AI 聽寫"
                 tr = None
         if not tm:
             lines = [" ".join(w["w"] for w in g) for g in to_lines(words)]
@@ -172,8 +176,10 @@ def main():
             msg = msg or f"AI 聽寫 {len(lines)} 句"
         tr.pop("noTiming", None)
         if tm:
+            tm["dur"] = round(dur, 2)  # 手機上的音檔長度跟這個不一樣（廣告長度不同）時，會自動整段移動
             tr["timing"] = tm
             tr["timingBy"] = "whisper"
+            tr["timingVer"] = VER
             tr.pop("aiFailed", None)
         else:
             tr["aiFailed"] = tr.get("aiFailed", 0) + 1  # 失敗兩次就不再試

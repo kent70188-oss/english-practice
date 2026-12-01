@@ -15,6 +15,7 @@
 
 ## 下一版（尚未發布）
 
+- 補片頭片尾時不會把廣告當成片頭（跟節目之間有停頓、或有廣告用語就略過）；Podcast 音檔前面的廣告長度跟對時當時不同時，逐字稿時間會自動整段移動。
 - 擴大 Podcast 來源：BBC Learning English Conversations、BBC Learning Easy English、English Learning for Curious Minds、Simple English News Daily、All Ears English、Thinking in English、Speak Better English with Harry。
 - 聽力新增「澳洲打工度假」分類（簽證、找工作、88 天農場二簽、移居經驗）；澳洲 Podcast 新增 SBS Australia Explained、SBS Examines、ABC News Daily、The Daily Aus、ABC Word Up、Keen on Australia，打工度假新增 The Expat Reality；Aussie English 改用還在更新的 RSS。
 - Podcast「自動校正」時，逐字稿沒寫到的片頭、片尾（節目開場白等）會用語音辨識聽到的話補進逐字稿（標「片頭」「片尾」，也有中文翻譯），時間一起對好，反白不會因為片頭而整段錯位。

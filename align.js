@@ -278,8 +278,16 @@ export function extraLines(r, minWords = 4) {
     flush();
     return res;
   };
-  const pre = r.B.slice(0, r.firstB);
-  const post = r.B.slice(r.lastB + 1);
+  // 廣告通常跟節目之間有一段停頓（或音樂）：片頭只取緊接著第一句、中間沒有超過 2 秒空檔的那一段；片尾同理
+  let a = r.firstB;
+  while (a > 0 && r.B[a].s - r.B[a - 1].e <= 2) a--;
+  let b = r.lastB;
+  while (b + 1 < r.B.length && r.B[b + 1].s - r.B[b].e <= 2) b++;
+  const ad = /\b(sponsored|sponsor|promo code|visit [a-z]+\.com|\.com\b|terms apply|learn more at|download the app|subscribe now|whole foods|offer ends)/i;
+  const pre = r.B.slice(a, r.firstB);
+  const post = r.B.slice(r.lastB + 1, b + 1);
+  if (ad.test(pre.map((w) => w.w).join(' '))) pre.length = 0;
+  if (ad.test(post.map((w) => w.w).join(' '))) post.length = 0;
   // 片頭：至少幾個字、而且在第一句之前至少 1.5 秒（避免把逐字稿第一句沒對到的一兩個字誤當片頭）
   if (pre.length >= minWords && r.B[r.firstB].s - pre[0].s > 1.5) out.pre = group(pre);
   if (post.length >= minWords && post.at(-1).e - post[0].s > 1.5) out.post = group(post);

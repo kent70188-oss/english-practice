@@ -534,8 +534,10 @@ function timingOf(t) {
 function timesOf(t, dur) {
   const tm = timingOf(t);
   if (tm) {
-    t._auto = tm.lines.map((ws) => ws[0] ?? 0);
-    t._end = tm.end || dur;
+    // 音檔前面插的廣告長度每個人可能不一樣：跟 AI 聽的那份音檔比長度，差多少就整段一起移動
+    t._off = tm.dur && isFinite(dur) && Math.abs(dur - tm.dur) > 1.5 && Math.abs(dur - tm.dur) < 240 ? dur - tm.dur : 0;
+    t._auto = tm.lines.map((ws) => (ws[0] ?? 0) + t._off);
+    t._end = (tm.end || dur) + t._off;
     t._t = applyAnchors(t._auto, t._end, anchorsOf(t));
     return t._t;
   }
@@ -632,7 +634,7 @@ function syncTranscript(force) {
   const end = i + 1 < times.length ? times[i + 1] : t._end;
   const tm = timingOf(t);
   const shift = tm ? times[i] - t._auto[i] : 0; // 有手動對齊點時整句一起移動
-  const wt = tm ? tm.lines[i].map((x) => x + shift) : wordTimes(t.lines[i].en, times[i], Math.max(times[i] + 0.5, end - 0.25));
+  const wt = tm ? tm.lines[i].map((x) => x + shift + (t._off || 0)) : wordTimes(t.lines[i].en, times[i], Math.max(times[i] + 0.5, end - 0.25));
   let k = 0;
   while (k + 1 < wt.length && wt[k + 1] <= now) k++;
   if (now < times[0]) k = -1;
