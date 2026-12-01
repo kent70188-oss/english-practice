@@ -1,4 +1,5 @@
 // 7000 單字測驗：大考中心《高中英文參考詞彙表》（111 學年度起適用）第 1～6 級，約 6,000 個詞條（第 1、2 級就是國中小常用 2000 字）。
+// KK 音標：由美式發音字典 CMU Pronouncing Dictionary（卡內基美隆大學，BSD 授權）轉換（tools/kk.py）。
 // 用艾賓浩斯遺忘曲線排複習：學會的字在第 1、2、4、7、15、30 天回來考；答錯就從明天重新開始。
 import { ctx, $, esc, speak } from './ui.js';
 
@@ -156,14 +157,14 @@ function draw() {
   $('#v7-run').innerHTML = `<div class="v7-box">
     <div class="v7-top"><button class="btn subtle" data-v7="close">結束</button><span class="v7-prog"><i style="width:${(run.i / run.queue.length) * 100}%"></i></span><span class="muted">${n}／${run.queue.length}</span></div>
     <div class="v7-tags"><span class="v7-tag">${LV_NAME[q.x.l]}</span>${q.isNew && !q.retry ? '<span class="v7-tag new">新單字</span>' : q.retry ? '<span class="v7-tag again">再考一次</span>' : `<span class="v7-tag">複習第 ${(s?.[0] || 0) + 1} 次</span>`}<span class="v7-tag pos">${esc(q.x.p)}</span></div>
-    <div class="v7-q">${q.mode === 'en' ? `<button class="v7-word" data-v7="say">${esc(q.x.w)} <span aria-hidden="true">🔊</span></button><p class="muted">選出正確的中文意思</p>` : `<div class="v7-zh">${esc(q.x.z)}</div><p class="muted">選出正確的英文單字</p>`}</div>
+    <div class="v7-q">${q.mode === 'en' ? `<button class="v7-word" data-v7="say">${esc(q.x.w)} <span aria-hidden="true">🔊</span></button>${q.x.k ? `<div class="v7-kk">${esc(q.x.k)}</div>` : ''}<p class="muted">選出正確的中文意思</p>` : `<div class="v7-zh">${esc(q.x.z)}</div><p class="muted">選出正確的英文單字</p>`}</div>
     <div class="v7-opts">${q.opts.map((o, i) => {
       let cls = '';
       if (q.answered != null) cls = o.x === q.x ? 'ok' : i === q.answered ? 'bad' : 'dim';
       return `<button class="v7-opt ${cls}" data-v7opt="${i}" ${q.answered != null ? 'disabled' : ''}>${esc(o.text)}</button>`;
     }).join('')}</div>
     ${q.answered != null ? `<div class="v7-fb ${q.right ? 'ok' : 'bad'}"><b>${q.right ? '答對了！' : '答錯了，明天會再考這個字'}</b>
-      <div class="v7-ans"><button class="v7-word sm" data-v7="say">${esc(q.x.w)} 🔊</button><span>${esc(q.x.p)}</span><span>${esc(q.x.z)}</span></div>
+      <div class="v7-ans"><button class="v7-word sm" data-v7="say">${esc(q.x.w)} 🔊</button>${q.x.k ? `<span class="v7-kk">${esc(q.x.k)}</span>` : ''}<span>${esc(q.x.p)}</span><span>${esc(q.x.z)}</span></div>
       <p class="muted">${q.right ? `下次在 ${S.words[q.x.w][1].slice(5).replace('-', '/')} 複習` : '等一下這一輪最後會再考一次'}</p>
       <button class="btn accent big" data-v7="next">下一題</button></div>` : ''}
   </div>`;

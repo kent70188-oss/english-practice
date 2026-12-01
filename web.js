@@ -132,3 +132,35 @@ async function showUpdated() {
   el.textContent = `Podcast 每 3 小時自動更新新的集數、逐字稿和中文翻譯${d && !isNaN(d) ? `（上次更新：${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}）` : ''}。`;
 }
 setInterval(showUpdated, 1500);
+
+// ---------- 作答畫面（手機） ----------
+// 1. 不能用雙指放大（只能用工具列的 ＋／－ 縮放，畫面才不會亂跳）
+const inExam = () => !$('#view-exam')?.classList.contains('hidden');
+document.addEventListener('gesturestart', (e) => inExam() && e.preventDefault(), { passive: false });
+document.addEventListener('touchmove', (e) => { if (inExam() && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+// 2. 上面的工具列、播放列：往下捲收起來，往上捲或按「工具」按鈕再出現
+const top = document.createElement('div');
+top.className = 'exam-top';
+const ex = $('#view-exam');
+if (ex) {
+  ex.prepend(top);
+  top.append($('#cmdbar'), $('#audio-bar'));
+  new ResizeObserver(() => ex.style.setProperty('--exam-top', top.offsetHeight + 'px')).observe(top);
+}
+const tools = document.createElement('button');
+tools.id = 'exam-fab';
+tools.innerHTML = '<span>☰</span>工具';
+tools.setAttribute('aria-label', '顯示工具列');
+document.body.append(tools);
+const showBars = (show) => document.body.classList.toggle('exam-bars-hidden', !show && mobile());
+tools.onclick = () => showBars(true);
+let examY = 0;
+document.addEventListener('scroll', (e) => {
+  if (e.target.id !== 'pdf-scroll' || !mobile()) return;
+  const y = e.target.scrollTop;
+  if (y > examY + 8 && y > 40) showBars(false);
+  else if (y < examY - 12 || y < 10) showBars(true);
+  examY = y;
+}, { capture: true, passive: true });
+// 換到別的頁面、打開新的試卷時，工具列先出現
+new MutationObserver(() => !inExam() && showBars(true)).observe(ex || document.body, { attributes: true, attributeFilter: ['class'] });

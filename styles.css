@@ -698,3 +698,5 @@ select.pick { height: 32px; padding: 0 10px; border: 1px solid var(--stroke); bo
   .v7-lvrow { grid-template-columns: auto 92px 1fr; }
   .v7-num { grid-column: 2 / -1; text-align: left; margin-top: -6px; }
 }
+.v7-kk { font: 18px/26px "Lucida Sans Unicode", "Segoe UI", "Arial Unicode MS", sans-serif; color: var(--text-2); margin-top: 2px; }
+.v7-ans .v7-kk { font-size: 16px; margin: 0; }
