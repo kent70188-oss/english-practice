@@ -346,9 +346,10 @@ function occHtml(v) {
   return `<div class="section-title">在歷屆考卷出現 ${occ.length} 次（${byPaper.size} 回）</div>
     <ul class="occ">${shown
       .map((o) => {
-        const q = o.kind === '題目' ? questionText(o) : null;
+        let q = o.kind === '題目' ? questionText(o) : null;
+        if (q && q.opts.length > 12) q = null; // 題目讀錯了：只顯示有這個字的那一句
         return `<li><div class="occ-head"><b>${esc(o.label)}</b><span>${o.kind === '文章' ? `第 ${o.qs?.length > 1 ? `${o.qs[0]}～${o.qs[o.qs.length - 1]}` : o.q} 題的閱讀文章` : `第 ${o.q} 題`}</span></div>
-          ${q ? `${q.cloze ? `<div class="occ-kind">${q.stem ? '克漏字／文意選填（文章裡的空格）' : '克漏字／文意選填（題目在閱讀文章的空格）'}</div>` : ''}${q.stem ? `<div class="occ-text">${markHit(q.stem, o.hit)}</div>` : ''}${q.opts.length ? `<div class="occ-opts">${q.opts.map(([L, t]) => `<span><b>(${L})</b> ${markHit(t, o.hit)}</span>`).join('')}</div>` : ''}` : `<div class="occ-text">${markHit(o.text, o.hit)}</div>`}</li>`;
+          ${q ? `${q.cloze ? `<div class="occ-kind">${q.stem ? '克漏字／文意選填（文章裡的空格）' : '克漏字／文意選填（題目在閱讀文章的空格）'}</div>` : ''}${q.stem ? `<div class="occ-text">${markHit(around(q.stem, o.hit), o.hit)}</div>` : ''}${optsHtml(q.opts, o.hit)}` : `<div class="occ-text">${markHit(around(o.text, o.hit), o.hit)}</div>`}</li>`;
       })
       .join('')}</ul>
     ${occ.length > 12 ? `<button class="more-btn" data-act="occ-all">${w.occAll ? '只看前 12 筆' : `顯示全部 ${occ.length} 筆`}</button>` : ''}`;
@@ -377,6 +378,27 @@ function questionText(o) {
     return { stem: '', opts, cloze: true };
   }
   return { stem, opts };
+}
+// 去掉 PDF 的頁首頁尾（「- 4 - 第 5 頁 106年指考 共 7 頁 英 文 考 科」這類）
+const cleanPdf = (t) => String(t || '').replace(/-\s*\d+\s*-/g, ' ').replace(/[\u3400-\u9fff\uff08\uff09\uff0c\u3002\u3001\uff1a]+(?:\s*\d*\s*[\u3400-\u9fff]+)*/g, ' ').replace(/(?:\(\s*[A-L]\s*\)\s*){2,}/g, ' ').replace(/\s{2,}/g, ' ').trim();
+// 太長的題目（整段文章、篇章結構）：只留查的字所在的那一句
+function around(text, hit, max = 200) {
+  text = cleanPdf(text);
+  if (!text || text.length <= max) return text;
+  const i = hit ? text.toLowerCase().indexOf(hit.toLowerCase()) : -1;
+  if (i < 0) return text.slice(0, max) + '…';
+  let a = i, b = i + hit.length;
+  while (a > 0 && i - a < 140 && !/[.!?。]/.test(text[a - 1])) a--;
+  while (b < text.length && b - i < 140 && !/[.!?。]/.test(text[b])) b++;
+  return (a > 0 ? '…' : '') + text.slice(a, Math.min(text.length, b + 1)).trim() + (b + 1 < text.length ? '…' : '');
+}
+// 選項很多（文意選填 A～L）：只列出有這個字的選項
+function optsHtml(opts, hit) {
+  if (!opts.length || opts.length > 12) return ''; // 超過 12 個選項：PDF 讀錯（混到別題的選項），不列
+  const has = (t) => hit && t.toLowerCase().includes(hit.toLowerCase());
+  const show = opts.length > 5 ? opts.filter(([, t]) => has(t)) : opts;
+  const rest = opts.length - show.length;
+  return `<div class="occ-opts">${show.map(([L, t]) => `<span><b>(${L})</b> ${markHit(around(t, hit, 120), hit)}</span>`).join('')}${rest ? `<span class="muted">（其他 ${rest} 個選項省略）</span>` : ''}</div>`;
 }
 function markHit(text, hit) {
   const t = esc(text);
