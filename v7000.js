@@ -9,6 +9,7 @@ const LV_NOTE = ['', '國小～國中基礎', '國中', '高中', '高中', '高
 let LIST = null; // [{w, h, p, l, z}]
 let S = null; // 自己的進度
 let run = null; // 正在考的這一輪
+let moreOpen = false; // 「要考哪幾級」有沒有打開（重畫時保持原樣，不會自己收起來）
 
 const dayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return dayStr(d); };
@@ -68,12 +69,13 @@ export async function homeCard(box) {
       <div><b>${st.master}</b><span>已經記住</span></div>
     </div>
     <button class="btn accent big v7-go" data-v7="start" ${st.due || nNew ? '' : 'disabled'}>${st.due || nNew ? '開始今天的單字測驗' : '今天的單字都做完了'}</button>
-    <details class="v7-more"><summary>要考哪幾級、每天幾個新單字</summary>
+    <details class="v7-more" ${moreOpen ? 'open' : ''}><summary>要考哪幾級、每天幾個新單字</summary>
       <div class="v7-lv">${byLv.map((x) => `<label class="v7-lvrow"><input type="checkbox" data-v7lv="${x.l}" ${S.levels.includes(x.l) ? 'checked' : ''}><span class="v7-lvname"><b>${LV_NAME[x.l]}</b><small>${LV_NOTE[x.l]}</small></span><span class="v7-bar"><i style="width:${(x.got / x.all) * 100}%"></i><em style="width:${(x.seen / x.all) * 100}%"></em></span><span class="v7-num">${x.got}／${x.all}</span></label>`).join('')}</div>
       <label class="v7-per">每天新單字 <select data-v7="per">${[5, 10, 15, 20, 30, 50].map((n) => `<option ${n === S.perDay ? 'selected' : ''}>${n}</option>`).join('')}</select> 個</label>
       <p class="muted v7-note">深色長條是已經記住的字（連續答對、撐過 15 天的複習），淺色是學過的字。學過的字會在第 1、2、4、7、15、30 天回來考，答錯就從明天重新開始。學測主要考第 1～5 級。</p>
     </details>
   </section>`;
+  box.querySelector('.v7-more').addEventListener('toggle', (e) => (moreOpen = e.target.open));
   box.onclick = (e) => {
     if (e.target.closest('[data-v7="start"]')) start();
   };
