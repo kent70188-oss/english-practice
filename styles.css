@@ -748,3 +748,9 @@ select.pick { height: 32px; padding: 0 10px; border: 1px solid var(--stroke); bo
 body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .to-top, body.v7-open #mini-player { display: none !important; }
 .v7-run { height: 100dvh; }
 .v7-box { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
+.v7-todaywords { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--layer); cursor: pointer; }
+.v7-todaywords b { font-size: 14px; }
+.v7-todaywords div { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 6px; }
+.v7-todaywords span { padding: 2px 10px; border-radius: 12px; background: var(--card); border: 1px solid var(--stroke); font-size: 14px; }
+.v7-todaywords span.bad { border-color: color-mix(in srgb, var(--bad) 50%, var(--stroke)); color: var(--bad); }
+.v7-todaywords small { color: var(--accent); font-size: 13px; }
