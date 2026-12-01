@@ -187,29 +187,44 @@ document.addEventListener('contextmenu', (e) => {
 // 反白：用手指左鍵拖曳選取一段英文 → 放開後跳出翻譯
 // （先按住不放再拖曳也可以：拖出的範圍比原本那個字長，就改成翻譯整段）
 let lastSel = '';
+function handleSelection(target, cx, cy, word) {
+  const sel = getSelection();
+  const text = sel.toString().replace(/\s+/g, ' ').trim();
+  if (!text || !/[A-Za-z]/.test(text) || text.length > 1500) return (lastSel = '');
+  const node = sel.anchorNode?.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+  if (!inSelectArea(node) && !inSelectArea(target)) return;
+  if (word && text.toLowerCase() === word.toLowerCase()) return; // 只是按住查字
+  if (text === lastSel && !pop().classList.contains('hidden')) return;
+  lastSel = text;
+  let x = cx;
+  let y = cy;
+  try {
+    const r = sel.getRangeAt(0).getBoundingClientRect();
+    if (r.width) (x = r.left + r.width / 2), (y = r.bottom);
+  } catch {}
+  if (/^[A-Za-z'’-]+$/.test(text)) showWord(text, x, y);
+  else showSentence(text, x, y);
+}
 document.addEventListener('mouseup', (e) => {
   if (e.button !== 0 || e.target.closest?.('#pop')) return;
   const word = pressedWord;
   pressedWord = null;
-  setTimeout(() => {
-    const sel = getSelection();
-    const text = sel.toString().replace(/\s+/g, ' ').trim();
-    if (!text || !/[A-Za-z]/.test(text) || text.length > 1500) return (lastSel = '');
-    const node = sel.anchorNode?.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
-    if (!inSelectArea(node) && !inSelectArea(e.target)) return;
-    if (word && text.toLowerCase() === word.toLowerCase()) return; // 只是按住查字
-    if (text === lastSel && !pop().classList.contains('hidden')) return;
-    lastSel = text;
-    let x = e.clientX;
-    let y = e.clientY;
-    try {
-      const r = sel.getRangeAt(0).getBoundingClientRect();
-      if (r.width) (x = r.left + r.width / 2), (y = r.bottom);
-    } catch {}
-    if (/^[A-Za-z'’-]+$/.test(text)) showWord(text, x, y);
-    else showSentence(text, x, y);
-  }, 10);
+  setTimeout(() => handleSelection(e.target, e.clientX, e.clientY, word), 10);
 });
+// 手機：拖動選取範圍的把手時不會有「放開手指」，所以改成選取範圍停下來半秒後就翻譯（每次改變選取都會重新翻）
+if (matchMedia('(pointer: coarse)').matches) {
+  let selT = null;
+  document.addEventListener('selectionchange', () => {
+    clearTimeout(selT);
+    selT = setTimeout(() => {
+      const sel = getSelection();
+      if (!sel.rangeCount || sel.isCollapsed) return;
+      const n = sel.anchorNode?.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+      if (!n || n.closest?.('#pop, input, textarea')) return;
+      handleSelection(n, innerWidth / 2, innerHeight / 3, null);
+    }, 550);
+  });
+}
 // 鍵盤選取（Shift＋方向鍵）後按 Enter 也可以翻譯
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || e.target.closest?.('input, textarea')) return;
