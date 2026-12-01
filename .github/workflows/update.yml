@@ -1,7 +1,7 @@
 name: 自動更新（Podcast、AI 逐字稿、考卷、翻譯、對時、單字發音）
 on:
   schedule:
-    - cron: '41 */3 * * *'   # 每 3 小時一次
+    - cron: '41 */2 * * *'   # 每 2 小時一次
   workflow_dispatch:
   push:
     paths: ['.github/run-now']   # 改這個檔案就會馬上跑一次

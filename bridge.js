@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.8.3（手機版 12/01 21:21 更新）';
+const VERSION = '3.8.3（手機版 12/01 21:27 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -448,7 +448,7 @@ const api = {
   getTranscript: async (url, refresh, ep) => {
     const key = await sha16((ep && (ep.audio || ep.link)) || url);
     const r = await fetch(`${DATA}podcast/tr/${key}.json`);
-    if (!r.ok) throw new Error('這一集還沒有逐字稿。每個節目最新的集數會自動準備好：有官方逐字稿的直接用，沒有的用 AI 語音辨識自動寫出英文、再翻成中文（每 3 小時更新一次，新的一集大約半天內會有）。');
+    if (!r.ok) throw new Error('這一集還沒有逐字稿。每個節目最新的集數會自動準備好：有官方逐字稿的直接用，沒有的用 AI 語音辨識自動寫出英文、再翻成中文（每 2 小時更新一次，新的一集大約半天內會有）。');
     await s2tReady;
     const tr = twDeep(await r.json());
     const miss = (tr.lines || []).filter((l) => l.en && !l.zh);
@@ -463,7 +463,7 @@ const api = {
   saveTranscript: () => NO('語音辨識逐字稿'),
   extendTranscript: () => NO('語音辨識逐字稿'),
   podcastCacheInfo: async (audios) => {
-    // 哪幾集已經用 AI 對好時間／AI 聽寫好（每 3 小時更新的 data/podcast/ai.json）
+    // 哪幾集已經用 AI 對好時間／AI 聽寫好（每 2 小時更新的 data/podcast/ai.json）
     let ai = {};
     ai = await getJSON('podcast/ai.json', {});
     const out = {};
