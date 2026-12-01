@@ -133,7 +133,9 @@ let voiceList = [];
 // 名字是英文時看名字；手機設成中文時名字可能是中文（泡泡、超級巨星…），所以也看系統代號：
 // 舊式特效聲音是 com.apple.speech.synthesis.voice.*，很舊的機器聲 Eloquence（Eddy、Flo、Grandpa…）是 com.apple.eloquence.*
 const NOVELTY = /\b(bad news|good news|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|kathy|ralph|deranged|hysterical|pipe organ|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
-const novelty = (v) => NOVELTY.test(v.name) || /speech\.synthesis\.voice|eloquence|novelty/i.test(v.voiceURI || '') || /泡泡|氣泡|鈴|風琴|大提琴|低語|悄悄|超級巨星|壞消息|好消息|小丑|機器人|說唱|饒舌/.test(v.name);
+// 蘋果裝置（iPhone、Mac）只留正式的朗讀聲音：com.apple.voice.*（一般、加強版、高音質）和 Siri；其他 com.apple.* 都是特效或老式機器聲
+const appleOdd = (v) => /^com\.apple\./i.test(v.voiceURI || '') && !/^com\.apple\.(voice\.|ttsbundle\.siri)/i.test(v.voiceURI);
+const novelty = (v) => appleOdd(v) || NOVELTY.test(v.name) || /speech\.synthesis\.voice|eloquence|novelty/i.test(v.voiceURI || '') || /泡泡|氣泡|鈴|風琴|大提琴|低語|悄悄|超級巨星|壞消息|好消息|小丑|機器人|說唱|饒舌/.test(v.name);
 function refreshVoices() {
   try {
     const all = speechSynthesis.getVoices().filter((v) => /^en([-_]|$)/i.test(v.lang));
