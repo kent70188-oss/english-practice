@@ -80,13 +80,15 @@ def build_papers(b, out: Path, log):
     log(f"考卷 {len(papers)} 份")
 
 
-def build_podcasts(b, out: Path, log, per_feed=15):
-    """每個節目：集數清單（音檔直接從原網站串流）＋最新幾集的逐字稿和中文翻譯"""
+def build_podcasts(b, out: Path, log, per_feed=15, minutes=14):
+    """每個節目：集數清單（音檔直接從原網站串流）＋最新幾集的逐字稿和中文翻譯
+    先把所有節目的集數清單抓完（很快），再抓逐字稿（比較慢，有時間上限）；
+    抓不到逐字稿的集數記在 notr.json，3 天內不再重試（交給 AI 語音辨識聽寫）"""
     import hashlib
 
     feeds = b.podcast_feeds()
     dump(out / "podcast" / "feeds.json", feeds)
-    n_tr = 0
+    got_feeds = []
     for f in feeds:
         try:
             p = b.get_podcast(f["url"], True)
@@ -97,12 +99,30 @@ def build_podcasts(b, out: Path, log, per_feed=15):
             if (e.get("audio") or "").startswith("http://"):
                 e["audio"] = "https://" + e["audio"][7:]  # 手機網頁是 https，音檔也要 https
         dump(out / "podcast" / f"{f['id']}.json", p)
-        got = 0
-        for e in p.get("episodes", [])[:per_feed]:
+        got_feeds.append((f, p))
+        log(f"  ✓ {f['id']}：{len(p.get('episodes', []))} 集")
+    notr_file = out / "podcast" / "notr.json"
+    try:
+        notr = json.loads(notr_file.read_text("utf-8"))
+    except Exception:
+        notr = {}
+    today = time.time()
+    notr = {k: v for k, v in notr.items() if today - v < 3 * 86400}
+    deadline = today + minutes * 60
+    n_tr = 0
+    # 輪流抓：每個節目先抓最新一集，再抓第二新的……，時間到了每個節目都至少有最新幾集
+    for rank in range(per_feed):
+        if time.time() > deadline:
+            log(f"逐字稿抓到時間上限，剩下的下次再抓")
+            break
+        for f, p in got_feeds:
+            eps = p.get("episodes", [])
+            if rank >= len(eps) or time.time() > deadline:
+                continue
+            e = eps[rank]
             key = hashlib.sha1((e.get("audio") or e.get("link") or "").encode()).hexdigest()[:16]
             dst = out / "podcast" / "tr" / f"{key}.json"
-            if dst.exists():
-                got += 1
+            if dst.exists() or key in notr:
                 continue
             try:
                 tr = b.get_transcript(e.get("link", ""), False, e)
@@ -110,9 +130,10 @@ def build_podcasts(b, out: Path, log, per_feed=15):
                 tr = None
             if tr and tr.get("lines"):
                 dump(dst, tr)
-                got += 1
                 n_tr += 1
-        log(f"  ✓ {f['id']}：{len(p.get('episodes', []))} 集，逐字稿 {got} 集")
+            else:
+                notr[key] = today
+    dump(notr_file, notr)
     # 每個節目目前有哪幾集（短代號 → 節目名稱）：手機版打開時比對，告訴你新增了哪些集數
     eps = {}
     for f in feeds:

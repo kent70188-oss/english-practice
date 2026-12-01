@@ -34,7 +34,7 @@ jobs:
       - name: 安裝 ffmpeg（對時、單字發音、壓縮音檔都要用）
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: 抓新的 Podcast 集數和逐字稿
-        run: timeout 20m python desktop/tools/build_web_data.py data --podcasts || true
+        run: timeout 25m python desktop/tools/build_web_data.py data --podcasts || true
       - name: 檢查有沒有新的考卷（考試單位公布新的考卷就會加進來）
         run: |
           timeout 15m python desktop/tools/build_web_data.py data --papers || true
@@ -47,7 +47,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/podcast data/papers data/catalog.json data/media data/corpus.json data/v7000_ex.json
-          git diff --cached --quiet || (git commit -m "自動更新：逐字稿對時（$(date +%F)）" && git pull --rebase -q && git push) || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "自動更新：逐字稿對時（$(date +%F)）"
+          # 跟別人剛推上去的資料衝突時，以這次新產生的為準；推不上去就重試
+          for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 5; done || true
       - name: 翻譯考卷和逐字稿
         run: timeout 35m python desktop/tools/build_web_data.py data --zh --minutes=30 || true
       - name: 7000 單字真人發音（維基共享資源，慢慢下載）
@@ -58,5 +61,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/podcast data/papers data/catalog.json data/media data/words data/corpus.json data/v7000_ex.json
           git diff --cached --quiet && exit 0
-          git commit -m "自動更新（$(date +%F)）"
-          git pull --rebase -q && git push
+          git commit -q -m "自動更新（$(date +%F)）"
+          for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          exit 1
