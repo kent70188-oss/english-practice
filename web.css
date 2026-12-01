@@ -230,3 +230,5 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
   body:has(#view-listen:not(.hidden) .tr-box.big) #nav-fab,
   body:has(#view-listen:not(.hidden) .tr-box.big) #mini-player { display: none !important; }
 }
+/* 手機上不能自己跑語音辨識（由每 3 小時的自動更新用 AI 產生），不顯示那個按鈕和說明 */
+.tr-box p:has([data-trgen]), .tr-box p:has([data-trgen]) + p { display: none; }

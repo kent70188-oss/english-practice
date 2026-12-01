@@ -16,7 +16,7 @@ import {
 } from './parser.js';
 import { GRAMMAR } from './grammar.js';
 import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, setStatus, toastError, fmtTime, pct, icon, fillIcons, applyTheme, applyColor, speak, englishVoices } from './ui.js';
-import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wordTimes, alignWords } from './align.js';
+import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wordTimes, alignWords, extraLines } from './align.js';
 import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
 import './pop.js';
@@ -478,7 +478,7 @@ function transcriptHtml(t) {
   const missing = t.lines.some((l) => l.en && !l.zh);
   const live = L.playing?.audio === t.audio;
   return `<div class="tr-box ${L.trBig ? 'big' : ''}" id="tr-box" style="--tr-size:${L.trSize}px">
-    <div class="tr-tools"><b>${t.source === 'asr' ? '逐字稿（語音辨識產生，可能有錯字）' : '逐字稿'}</b>
+    <div class="tr-tools"><b>${t.engine === 'whisper' ? 'AI 語音辨識逐字稿（可能有少數錯字）' : t.source === 'asr' ? '逐字稿（語音辨識產生，可能有錯字）' : '逐字稿'}</b>
       ${L.trBig && live ? `<button class="btn sm" data-trp="toggle">${icon('speaker')}播放／暫停</button><button class="btn subtle sm" data-trp="back10">倒退 10 秒</button>` : ''}
       <span class="spacer"></span>
       ${[['both', '中英對照'], ['en', '只看英文'], ['zh', '中文翻譯'], ['hide', '遮住英文（聽寫）']].map(([k, n]) => `<button class="chip" data-trmode="${k}" aria-pressed="${mode === k}">${n}</button>`).join('')}
@@ -492,9 +492,9 @@ function transcriptHtml(t) {
     ${live ? '<button class="tr-now-fab hidden" data-trnow title="回到正在唸的句子">回到正在唸的句子</button>' : ''}
     ${missing ? `<div class="infobar"><span class="ic">${icon('info')}</span>有 ${t.lines.filter((l) => l.en && !l.zh).length} 句還沒翻成中文。<a href="#" data-trzh>重新翻譯</a></div>` : ''}
     <div class="tr-lines">${t.lines
-      .map((l, i) => `<div class="tr-line" data-tl="${i}">${live ? `<span class="tr-btns"><button class="tr-go" data-tlgo="${i}" title="從這一句開始聽" aria-label="從這一句開始聽">▶</button></span>` : ''}${mode !== 'zh' ? `<div class="tr-en${mode === 'hide' ? ' tr-hide' : ''}" ${mode === 'hide' ? 'data-reveal' : ''}>${wordsOf(l.en).map((w, k) => `<span class="tw${w.speak ? '' : ' spk'}" data-w="${k}">${esc(w.t)}</span>`).join(' ')}</div>` : ''}${mode !== 'en' && mode !== 'hide' ? (l.zh ? `<div class="tr-zh">${esc(l.zh)}</div>` : mode === 'zh' ? `<div class="tr-zh muted">（${esc(l.en.slice(0, 40))}… 還沒翻譯）</div>` : '') : ''}</div>`)
+      .map((l, i) => `<div class="tr-line${l.intro || l.outro ? ' tr-extra' : ''}" data-tl="${i}">${l.intro || l.outro ? `<span class="tr-tag">${l.intro ? '片頭' : '片尾'}（逐字稿沒寫，語音辨識聽寫）</span>` : ''}${live ? `<span class="tr-btns"><button class="tr-go" data-tlgo="${i}" title="從這一句開始聽" aria-label="從這一句開始聽">▶</button></span>` : ''}${mode !== 'zh' ? `<div class="tr-en${mode === 'hide' ? ' tr-hide' : ''}" ${mode === 'hide' ? 'data-reveal' : ''}>${wordsOf(l.en).map((w, k) => `<span class="tw${w.speak ? '' : ' spk'}" data-w="${k}">${esc(w.t)}</span>`).join(' ')}</div>` : ''}${mode !== 'en' && mode !== 'hide' ? (l.zh ? `<div class="tr-zh">${esc(l.zh)}</div>` : mode === 'zh' ? `<div class="tr-zh muted">（${esc(l.en.slice(0, 40))}… 還沒翻譯）</div>` : '') : ''}</div>`)
       .join('')}</div>
-    <p class="muted" style="font-size:12px;margin:8px 0 0" id="tr-status">${live ? alignStatus(t) : '按左邊的喇叭播放這一集，逐字稿會一字一字跟著反白。'}英文逐字稿來自節目網頁，中文是機器翻譯，僅供參考。</p></div>`;
+    <p class="muted" style="font-size:12px;margin:8px 0 0" id="tr-status">${live ? alignStatus(t) : '按左邊的喇叭播放這一集，逐字稿會一字一字跟著反白。'}${t.engine === 'whisper' ? '這一集沒有官方逐字稿，英文是 AI 聽音檔寫出來的' : '英文逐字稿來自節目網頁'}，中文是機器翻譯，僅供參考。</p></div>`;
 }
 // 只重畫逐字稿那一塊（不動播放器）
 function renderTranscript() {
@@ -505,7 +505,7 @@ function renderTranscript() {
 }
 function alignStatus(t) {
   if (t._asrMsg) return t._asrMsg + '　';
-  const how = t._align === 'asr' ? `已用語音辨識自動校正（${t._asrRate || ''}的字直接對到聲音，其餘依前後推算）` : t._align === 'audio' ? '已依音檔裡的停頓對時（會略過片頭）' : t._align === 'busy' ? '正在分析音檔對時…（先用估算的）' : '依句子長短估算（可能差幾秒）';
+  const how = t.engine === 'whisper' && t._align === 'asr' ? 'AI 語音辨識時已經對好每個字的時間' : t._align === 'asr' ? `已用語音辨識自動校正（${t._asrRate || ''}的字直接對到聲音，其餘依前後推算）` : t._align === 'audio' ? '已依音檔裡的停頓對時（會略過片頭）' : t._align === 'busy' ? '正在分析音檔對時…（先用估算的）' : '依句子長短估算（可能差幾秒）';
   const n = Object.keys(anchorsOf(t)).length;
   return `播放時一字一字反白：${how}${n ? `，另有 ${n} 個手動對齊點 <a href="#" data-tralign-clear>清除</a>` : ''}。對不上時按「對齊」，再點正在唸的句子。按句子前面的 ▶ 可以從那一句開始聽。`;
 }
@@ -755,10 +755,20 @@ async function correctTiming(ep, lines, say, ask) {
     throw new Error(`辨識出的字和逐字稿對不起來（只對到 ${r.matched}/${r.total} 個字）`);
   }
   const rate = `${Math.round((r.matched / r.total) * 100)}%`;
-  const tm = { lines: r.lines.map((ws) => ws.map((x) => +x.toFixed(2))), end: r.end || got.duration, rate };
+  // 逐字稿沒寫到的片頭、片尾：把聽到的話補進逐字稿（含中文翻譯），時間也一起對好
+  const ex = extraLines(r);
+  let extended = null;
+  if (ex.pre.length || ex.post.length) {
+    say('把逐字稿沒寫的片頭／片尾補進去…');
+    try {
+      extended = await api.extendTranscript(ep.audio, ex.pre.map((x) => x.en), ex.post.map((x) => x.en));
+    } catch {}
+  }
+  const body = r.lines.map((ws) => ws.map((x) => +x.toFixed(2)));
+  const tm = { lines: extended ? [...ex.pre.map((x) => x.times), ...body, ...ex.post.map((x) => x.times)] : body, end: r.end || got.duration, rate };
   saveTiming(ep.audio, tm);
   localStorage.removeItem('tr-anchor:' + ep.audio);
-  return { tm, rate };
+  return { tm, rate, extended };
 }
 function trSay(t) {
   return (msg) => {
@@ -771,7 +781,7 @@ async function autoCorrect(t) {
   try {
     const r = await correctTiming(t.ep || { audio: t.audio, link: t.link }, t.lines, trSay(t), true);
     if (r.replaced) Object.assign(t, { lines: r.replaced.lines, source: 'asr', _timing: undefined, _auto: null, _asrMsg: '' });
-    else Object.assign(t, { _timing: r.tm, _align: 'asr', _asrRate: r.rate, _asrMsg: '' });
+    else Object.assign(t, { _timing: r.tm, _align: 'asr', _asrRate: r.rate, _asrMsg: '' }, r.extended ? { lines: r.extended.lines } : {});
     markCached(t.audio, r.replaced ? 'asr' : null);
   } catch (e) {
     t._asrMsg = '';
@@ -1087,7 +1097,7 @@ $('#view-listen').addEventListener('click', async (e) => {
     renderPodcasts();
     try {
       const res = await api.getTranscript(it.link, false, epInfo);
-      if (L.tr?.audio === it.audio) L.tr = { audio: it.audio, link: res.url || it.link, lines: res.lines, ep: epInfo, source: res.source, timing: res.timing };
+      if (L.tr?.audio === it.audio) L.tr = { audio: it.audio, link: res.url || it.link, lines: res.lines, ep: epInfo, source: res.source, engine: res.engine, timing: res.timing };
     } catch (err) {
       if (L.tr?.audio === it.audio) L.tr = { audio: it.audio, link: it.link, ep: epInfo, error: `讀不到逐字稿：${errMsg(err)}` };
     }

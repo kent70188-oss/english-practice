@@ -250,5 +250,38 @@ export function alignWords(lines, rec) {
     } else pending.push(t);
   });
   pending.forEach((p) => (timesOut[p.li][p.k] = last));
-  return { lines: timesOut, matched: known.length, total: n, end: B.at(-1).e };
+  const mB = match.filter((x, i) => x >= 0 && fixed[i] != null);
+  return { lines: timesOut, matched: known.length, total: n, end: B.at(-1).e, firstB: mB.length ? Math.min(...mB) : -1, lastB: mB.length ? Math.max(...mB) : -1, B };
+}
+
+// 逐字稿沒寫到的開頭、結尾（例如節目片頭的開場白）：用語音辨識聽到的字補成句子，時間也一起帶上
+// r：alignWords 的結果。回傳 { pre: [{en, times}], post: [{en, times}] }
+export function extraLines(r, minWords = 4) {
+  const out = { pre: [], post: [] };
+  if (!r?.B || r.firstB < 0) return out;
+  const group = (ws) => {
+    const res = [];
+    let cur = [];
+    const flush = () => {
+      if (!cur.length) return;
+      const en = cur.map((w) => w.w).join(' ');
+      const tk = wordsOf(en); // 時間要跟畫面上一個一個字的切法一樣多
+      const off = tk.length - cur.length;
+      res.push({ en, times: tk.map((_, i) => +cur[Math.max(0, Math.min(cur.length - 1, i - off))].s.toFixed(2)) });
+      cur = [];
+    };
+    ws.forEach((w, i) => {
+      const gap = i ? w.s - ws[i - 1].e : 0;
+      if (cur.length && (gap > 0.7 || (cur.length >= 22 && gap > 0.25) || cur.length >= 36)) flush();
+      cur.push(w);
+    });
+    flush();
+    return res;
+  };
+  const pre = r.B.slice(0, r.firstB);
+  const post = r.B.slice(r.lastB + 1);
+  // 片頭：至少幾個字、而且在第一句之前至少 1.5 秒（避免把逐字稿第一句沒對到的一兩個字誤當片頭）
+  if (pre.length >= minWords && r.B[r.firstB].s - pre[0].s > 1.5) out.pre = group(pre);
+  if (post.length >= minWords && post.at(-1).e - post[0].s > 1.5) out.post = group(post);
+  return out;
 }

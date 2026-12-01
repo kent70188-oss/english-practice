@@ -1,4 +1,4 @@
-name: 自動更新（Podcast、考卷、翻譯、對時、單字發音）
+name: 自動更新（Podcast、AI 逐字稿、考卷、翻譯、對時、單字發音）
 on:
   schedule:
     - cron: '41 */3 * * *'   # 每 3 小時一次
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,7 +26,11 @@ jobs:
         with:
           path: ~/.cache/vosk-model-small-en-us-0.15
           key: vosk-small-en-us-0.15
-      - run: pip install requests pypdf truststore vosk
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-en
+      - run: pip install requests pypdf truststore vosk faster-whisper
       - name: 安裝 ffmpeg（對時、單字發音、壓縮音檔都要用）
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: 抓新的 Podcast 集數和逐字稿
@@ -36,9 +40,9 @@ jobs:
           timeout 15m python builder/tools/build_web_data.py data --papers || true
           find data/media -name "*.mp3" -print0 | xargs -0 -r -n 8 sh builder/tools/shrink_audio.sh || true
           python builder/tools/build_v7_examples.py data v7000.json || true
-      - name: 逐字稿對時（語音辨識）
-        run: python builder/tools/web_timing.py data 35 || true
-      - name: 先存一次（對時好的先上線）
+      - name: AI 語音辨識（Whisper）：每個字對到聲音的時間、補上片頭片尾；沒有逐字稿的集數直接聽寫
+        run: timeout 45m python builder/tools/web_asr.py data 35 15 || true
+      - name: 先存一次（AI 對時、聽寫好的先上線）
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -47,7 +51,7 @@ jobs:
       - name: 翻譯考卷和逐字稿
         run: timeout 35m python builder/tools/build_web_data.py data --zh --minutes=30 || true
       - name: 7000 單字真人發音（維基共享資源，慢慢下載）
-        run: python builder/tools/web_words_audio.py data v7000.json 35 || true
+        run: python builder/tools/web_words_audio.py data v7000.json 25 || true
       - name: 存回網站
         run: |
           git config user.name "github-actions[bot]"
