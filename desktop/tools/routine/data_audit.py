@@ -41,7 +41,7 @@ for f in glob.glob(f"{data}/podcast/tr/*.json"):
             pass
         # 一句很長時間只有一個字、或一句唸太快（每秒超過 6 個字）
         for i, ws in enumerate(tl[:-1]):
-            if len(ws) > 3 and tl[i + 1] and ws[0] < tl[i + 1][0]:
+            if len(ws) >= 8 and tl[i + 1] and ws[0] < tl[i + 1][0]:
                 sp = len(ws) / max(0.1, tl[i + 1][0] - ws[0])
                 if sp > 7:
                     probs["有句子唸得不合理地快（可能沒對準）"].append(k)

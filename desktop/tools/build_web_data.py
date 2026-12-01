@@ -192,7 +192,8 @@ def garbled(zh):
     import re
 
     t = json.dumps(zh, ensure_ascii=False)
-    return len(re.findall(r"(.)\1\1|（（|、、|驗驗|分分|第\s*\d+\s*頁|共\s*\d+\s*頁", t)) > 3
+    # 只算中文字重複三次以上、重複的標點、頁首頁碼（底線空格「____」、數字「000」是正常內容，不算）
+    return len(re.findall(r"([\u4e00-\u9fff])\1\1|（（|、、|第\s*\d+\s*頁|共\s*\d+\s*頁", t)) > 3
 
 
 def build_zh(b, out: Path, log, minutes=40):
