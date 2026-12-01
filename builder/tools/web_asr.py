@@ -96,7 +96,9 @@ def main():
     print(f"要用 AI 語音辨識的集數：{len(todo)}（有逐字稿要對時 {sum(1 for x in todo if x[4])}，沒有逐字稿要聽寫 {sum(1 for x in todo if not x[4])}）")
     if not todo:
         return
+    import numpy as np
     from faster_whisper import WhisperModel
+
 
     model = WhisperModel(MODEL_NAME, device="cpu", compute_type="int8")
     done = 0
@@ -109,7 +111,11 @@ def main():
             with tempfile.TemporaryDirectory() as d:
                 src = Path(d) / "a"
                 download(e["audio"].replace("/proto/http/", "/proto/https/"), src)
-                segs, info = model.transcribe(str(src), language="en", word_timestamps=True, vad_filter=True,
+                # 自己用 ffmpeg 轉成 16kHz 單聲道再交給 Whisper（不靠 PyAV，套件改版也不會壞）
+                pcm = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(src), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                                     capture_output=True, check=True).stdout
+                audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
+                segs, info = model.transcribe(audio, language="en", word_timestamps=True, vad_filter=True,
                                               beam_size=1, condition_on_previous_text=False)
                 words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)}
                          for s in segs for w in (s.words or []) if w.word.strip()]
