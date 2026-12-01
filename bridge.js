@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.8.3（手機版 12/01 15:46 更新）';
+const VERSION = '3.8.3（手機版 12/01 15:50 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -100,7 +100,8 @@ async function lookup(word) {
 // 內建字典查不到（新的詞彙）：上網查英英字典（Free Dictionary API，資料來自維基詞典），再翻成中文，查過的存在手機裡
 async function onlineLookup(w) {
   const cache = read('dict-online', {});
-  if (cache[w] !== undefined) return cache[w];
+  await s2tReady;
+  if (cache[w] !== undefined) return twDeep(cache[w]);
   let entry = null;
   try {
     const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(w));
@@ -158,6 +159,31 @@ async function searchPhrases(q, limit = 60) {
   return rows.slice(0, limit).map((r) => ({ word: r[0], gloss: r[1] }));
 }
 
+// ---------- 簡體 → 繁體（台灣用字）：跟電腦版一樣用 OpenCC 的對照表（data/s2t.json），手機上翻譯出來的中文一律轉成繁體 ----------
+let S2T = null;
+const s2tReady = getJSON('s2t.json', null).then((d) => {
+  if (!d) return;
+  const map = new Map(Object.entries(d.m));
+  const maxLen = Math.max(1, ...Object.keys(d.p).map((k) => [...k].length));
+  S2T = { map, p: d.p, maxLen };
+});
+const CJK = /[\u3400-\u9fff]/;
+function tw(text) {
+  if (!S2T || !text || typeof text !== 'string' || !CJK.test(text)) return text;
+  const ch = [...text]; // 用「字」來算（有些中文字在 JavaScript 裡佔兩格）
+  let out = '';
+  for (let i = 0; i < ch.length; ) {
+    let hit = false;
+    for (let L = Math.min(S2T.maxLen, ch.length - i); L > 1; L--) {
+      const v = S2T.p[ch.slice(i, i + L).join('')];
+      if (v) { out += v; i += L; hit = true; break; }
+    }
+    if (!hit) { out += S2T.map.get(ch[i]) || ch[i]; i++; }
+  }
+  return out;
+}
+const twDeep = (o) => (typeof o === 'string' ? tw(o) : Array.isArray(o) ? o.map(twDeep) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, twDeep(v)])) : o);
+
 // ---------- 翻譯：先找事先翻好的，沒有就在手機上直接連翻譯服務 ----------
 const tcache = () => read('translations', {});
 async function liveTranslate(lines) {
@@ -186,6 +212,7 @@ async function liveTranslate(lines) {
   return out;
 }
 async function translateMany(texts) {
+  await s2tReady;
   texts = (texts || []).map((t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 600));
   const cache = tcache();
   const pre = await getJSON('translations.json', {});
@@ -193,7 +220,7 @@ async function translateMany(texts) {
   const todo = [];
   for (const t of texts) {
     if (!t) continue;
-    if (cache[t] || pre[t]) out[t] = cache[t] || pre[t];
+    if (cache[t] || pre[t]) out[t] = tw(cache[t] || pre[t]);
     else if (!todo.includes(t)) todo.push(t);
   }
   const fresh = {};
@@ -208,7 +235,7 @@ async function translateMany(texts) {
   if (cur.length) batches.push(cur);
   for (const part of batches) {
     const zh = await liveTranslate(part);
-    part.forEach((t, k) => zh[k] && (fresh[t] = zh[k]));
+    part.forEach((t, k) => zh[k] && (fresh[t] = tw(zh[k])));
   }
   if (Object.keys(fresh).length) {
     const all = { ...cache, ...fresh };
@@ -399,7 +426,8 @@ const api = {
       for (const [k, t] of todo) if (zh[k]) (mine[k] = { en: t, zh: zh[k] }), (out[k] = zh[k]);
       write('zh-' + pid, mine);
     }
-    return out;
+    await s2tReady;
+    return twDeep(out);
   },
   podcastFeeds: () => getJSON('podcast/feeds.json', []),
   getPodcast: async (url) => {
@@ -413,7 +441,8 @@ const api = {
     const key = await sha16((ep && (ep.audio || ep.link)) || url);
     const r = await fetch(`${DATA}podcast/tr/${key}.json`);
     if (!r.ok) throw new Error('這一集還沒有逐字稿（手機版只有每個節目最新幾集，每天自動更新）');
-    const tr = await r.json();
+    await s2tReady;
+    const tr = twDeep(await r.json());
     const miss = (tr.lines || []).filter((l) => l.en && !l.zh);
     if (miss.length) {
       try {

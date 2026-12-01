@@ -754,3 +754,19 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .v7-todaywords span { padding: 2px 10px; border-radius: 12px; background: var(--card); border: 1px solid var(--stroke); font-size: 14px; }
 .v7-todaywords span.bad { border-color: color-mix(in srgb, var(--bad) 50%, var(--stroke)); color: var(--bad); }
 .v7-todaywords small { color: var(--accent); font-size: 13px; }
+.v7-listen { width: 96px; height: 96px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); font-size: 40px; cursor: pointer; box-shadow: var(--shadow); }
+.v7-cloze { font: 19px/30px var(--font); text-align: left; padding: 14px 16px; border-radius: 10px; background: var(--card); border: 1px solid var(--stroke); }
+.v7-blank { display: inline-block; min-width: 4em; border-bottom: 2px solid var(--accent); color: var(--accent); text-align: center; }
+.v7-src { margin-top: 6px; font-size: 12px; color: var(--text-2); text-align: right; }
+.v7-spellbox { display: flex; gap: 8px; }
+.v7-spellbox input { flex: 1; min-width: 0; height: 50px; padding: 0 14px; border: 2px solid var(--stroke); border-radius: 10px; background: var(--card); color: var(--text); font: 22px var(--font); letter-spacing: .5px; }
+.v7-spellbox input:focus { border-color: var(--accent); outline: none; }
+.v7-spellbox .btn { height: 50px; padding: 0 20px; }
+.v7-yours { color: var(--bad); margin: 8px 0 0; }
+.v7-ex { margin: 10px 0 6px; padding: 10px 12px; border-radius: 8px; background: var(--layer); }
+.v7-ex small { color: var(--text-2); font-size: 12px; }
+.v7-ex p { margin: 4px 0 6px; font-size: 15px; line-height: 23px; }
+.v7-ex b, .v7-hw em b { color: var(--accent); }
+.v7-extr { margin: 4px 0 0; font-size: 14px; color: var(--text-2); }
+.v7-hw em { font-style: normal; font-size: 13px; color: var(--text-2); margin-top: 4px; line-height: 19px; }
+.v7-hw em small { font-size: 11px; }

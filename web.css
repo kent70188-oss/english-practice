@@ -198,3 +198,6 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
   .m-lgroups button { flex: none; padding: 8px 14px; border: 1px solid var(--stroke); border-radius: 18px; background: var(--card); color: var(--text); font: 600 14px var(--font); }
   .m-lgroups button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 }
+.bk-btns { display: flex; gap: 8px; flex-shrink: 0; }
+#bk-row { border-color: color-mix(in srgb, var(--accent) 40%, var(--stroke)); }
+@media (max-width: 760px) { .bk-btns { flex: 1 1 100%; } .bk-btns .btn { flex: 1; justify-content: center; } }

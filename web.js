@@ -208,3 +208,84 @@ setInterval(() => {
   if ($('#view-listen')?.classList.contains('hidden')) return;
   for (const b of lbar.querySelectorAll('[data-mlg]')) b.setAttribute('aria-pressed', b.dataset.mlg === lastGroup);
 }, 400);
+
+// ---------- 學習紀錄備份／換手機（設定 → 資料） ----------
+// 匯出：這支手機的所有紀錄（錯題、單字進度、成績、設定、匯入的試卷）存成一個檔案；匯入：在另一支手機選這個檔案就接著用
+const KEEP = (k) => /^(ep-|tr-timing:|tr-anchor:|tr-size|nav-order|kid-|wl-width)/.test(k);
+const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+function idbAll() {
+  return new Promise((ok) => {
+    const r = indexedDB.open('ep-files', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('files');
+    r.onerror = () => ok([]);
+    r.onsuccess = () => {
+      const out = [];
+      const tx = r.result.transaction('files', 'readonly').objectStore('files').openCursor();
+      tx.onsuccess = () => {
+        const c = tx.result;
+        if (!c) return ok(out);
+        const v = c.value;
+        out.push([c.key, { paper: v.paper && b64(v.paper), answer: v.answer && b64(v.answer), key: v.key || null }]);
+        c.continue();
+      };
+      tx.onerror = () => ok(out);
+    };
+  });
+}
+function idbPut(key, v) {
+  return new Promise((ok) => {
+    const r = indexedDB.open('ep-files', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('files');
+    r.onerror = () => ok();
+    r.onsuccess = () => {
+      const tx = r.result.transaction('files', 'readwrite');
+      tx.objectStore('files').put({ paper: v.paper && unb64(v.paper), answer: v.answer && unb64(v.answer), key: v.key }, key);
+      tx.oncomplete = () => ok();
+      tx.onerror = () => ok();
+    };
+  });
+}
+async function exportBackup() {
+  const ls = {};
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (KEEP(k)) ls[k] = localStorage.getItem(k); }
+  const data = { app: 'english-practice', version: 1, at: new Date().toISOString(), ls, files: await idbAll() };
+  const d = new Date();
+  const name = `英文練習備份_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
+  const file = new File([JSON.stringify(data)], name, { type: 'application/json' });
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: '英文練習備份' }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  setTimeout(() => (URL.revokeObjectURL(a.href), a.remove()), 3000);
+}
+async function importBackup(f) {
+  let data;
+  try { data = JSON.parse(await f.text()); } catch { return alert('這不是英文練習的備份檔'); }
+  if (data?.app !== 'english-practice' || !data.ls) return alert('這不是英文練習的備份檔');
+  const when = new Date(data.at).toLocaleString('zh-TW');
+  if (!confirm(`要用 ${when} 的備份取代這支手機現在的紀錄嗎？（錯題、單字進度、成績、設定都會換成備份裡的）`)) return;
+  for (const k of Object.keys(localStorage).filter(KEEP)) localStorage.removeItem(k);
+  for (const [k, v] of Object.entries(data.ls)) try { localStorage.setItem(k, v); } catch {}
+  for (const [k, v] of data.files || []) await idbPut(k, v);
+  alert('還原好了，畫面會重新整理。');
+  location.reload();
+}
+function addBackupUi() {
+  const list = $('[data-clear="history"]')?.closest('.setting-list');
+  if (!list || $('#bk-row')) return;
+  const row = document.createElement('div');
+  row.className = 'setting';
+  row.id = 'bk-row';
+  row.innerHTML = `<div><b>備份／換手機</b><p>紀錄只存在這支手機。換手機或清除 Safari 資料前，先按「匯出備份」把檔案存到「檔案」App、LINE 或 AirDrop；新手機按「匯入備份」選這個檔案就能接著用。</p></div>
+    <div class="bk-btns"><button class="btn accent" id="bk-out">匯出備份</button><label class="btn" for="bk-in">匯入備份</label><input type="file" id="bk-in" accept="application/json,.json" hidden></div>`;
+  list.prepend(row);
+  $('#bk-out').onclick = () => exportBackup().catch((e) => alert('匯出失敗：' + e.message));
+  $('#bk-in').onchange = (e) => e.target.files[0] && importBackup(e.target.files[0]);
+}
+new MutationObserver(addBackupUi).observe(document.body, { childList: true, subtree: true });
+addBackupUi();

@@ -136,6 +136,10 @@ function openOverlay() {
     ov.className = 'v7-run';
     document.body.append(ov);
     ov.addEventListener('click', onClick);
+    ov.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (run && run.queue[run.i]?.mode === 'spell') answer(0, $('#v7-spell')?.value);
+    });
   }
   ov.classList.remove('hidden');
   document.body.classList.add('v7-open');
@@ -148,6 +152,30 @@ function close() {
   if (box) homeCard(box);
 }
 
+// 考古題例句（手機版：data/v7000_ex.json，從歷屆考卷找出這個字出現的句子）
+let EX = null;
+const exLoad = () => (EX ||= fetch('data/v7000_ex.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+let EXD = {};
+exLoad().then((d) => (EXD = d || {}));
+const exs = (x) => EXD[x.w] || [];
+// 例句裡把這個字（含變化形）標出來／挖空
+function markWord(sent, h, blank) {
+  const w = h.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`\\b(${w}(?:s|es|ed|d|ing|er|est|ies|ied)?|${w.replace(/e$/, '')}ing|${w.replace(/y$/, '')}(?:ies|ied))\\b`, 'i');
+  const m = sent.match(re);
+  if (!m) return blank ? null : esc(sent);
+  const i = m.index;
+  return esc(sent.slice(0, i)) + (blank ? '<span class="v7-blank">＿＿＿＿</span>' : `<b>${esc(m[0])}</b>`) + esc(sent.slice(i + m[0].length));
+}
+
+// 題型：越熟的字考越難（看英文選中文 → 看中文選英文 → 聽發音選字 → 考古題例句填空 → 拼字）
+function pickMode(q) {
+  if (q.isNew || q.retry) return 'en';
+  const lv = S.words[q.x.w]?.[0] || 0;
+  const ex = exs(q.x).find((e) => markWord(e[1], q.x.h, true));
+  const pool = lv <= 0 ? ['en', 'zh'] : lv === 1 ? ['zh', 'listen', 'en'] : lv === 2 ? ['listen', ex ? 'cloze' : 'zh', 'zh'] : [ex ? 'cloze' : 'listen', 'spell', 'listen'];
+  return pool[Math.floor(Math.random() * pool.length)];
+}
 function next() {
   if (run.i >= run.queue.length) {
     if (run.wrongAgain.length) { // 答錯的字再考一次，直到答對
@@ -156,29 +184,45 @@ function next() {
     } else return finish();
   }
   const q = run.queue[run.i];
-  q.mode = q.isNew || q.retry ? 'en' : Math.random() < 0.5 ? 'en' : 'zh'; // 新字先看英文選中文；複習時兩種都考
-  q.opts = options(q.x, q.mode);
+  q.mode = pickMode(q);
+  q.ex = q.mode === 'cloze' ? exs(q.x).find((e) => markWord(e[1], q.x.h, true)) : null;
+  q.opts = q.mode === 'spell' ? [] : options(q.x, q.mode === 'en' ? 'en' : 'zh');
   q.answered = null;
+  q.typed = '';
   draw();
-  if (q.mode === 'en') speak(q.x.h);
+  if (q.mode === 'en' || q.mode === 'listen') speak(q.x.h);
+  if (q.mode === 'spell') setTimeout(() => $('#v7-spell')?.focus(), 50);
 }
 
+function questionHtml(q) {
+  const pos = `<div class="v7-pos">${esc(posText(q.x.p))}</div>`;
+  if (q.mode === 'en') return `<button class="v7-word" data-v7="say">${esc(q.x.w)} <span aria-hidden="true">🔊</span></button>${q.x.k ? `<div class="v7-kk">${esc(q.x.k)}</div>` : ''}${pos}<p class="muted">選出正確的中文意思</p>`;
+  if (q.mode === 'zh') return `<div class="v7-zh">${esc(q.x.z)}</div>${pos}<p class="muted">選出正確的英文單字</p>`;
+  if (q.mode === 'listen') return `<button class="v7-listen" data-v7="say" aria-label="再聽一次">🔊</button><p class="muted">聽發音，選出你聽到的單字（可以再按一次喇叭）</p>`;
+  if (q.mode === 'cloze') return `<div class="v7-cloze">${markWord(q.ex[1], q.x.h, true)}</div><div class="v7-src">${esc(q.ex[0])} 考古題</div><p class="muted">選出空格裡的單字（可能要變化成適當的形式）</p>`;
+  return `<div class="v7-zh">${esc(q.x.z)}</div>${pos}<button class="btn subtle" data-v7="say">🔊 聽發音</button><p class="muted">拼出這個英文單字（第一個字母是 ${esc(q.x.h[0])}，共 ${q.x.h.length} 個字母）</p>`;
+}
 function draw() {
   const q = run.queue[run.i];
   const n = Math.min(run.i + 1, run.queue.length);
   const s = S.words[q.x.w];
+  const done = q.answered != null;
+  const ex = exs(q.x)[0];
   $('#v7-run').innerHTML = `<div class="v7-box">
-    <div class="v7-top"><button class="btn subtle" data-v7="close">結束</button><span class="v7-prog"><i style="width:${(run.i / run.queue.length) * 100}%"></i></span><span class="muted">${n}／${run.queue.length}</span>${q.answered != null ? '<button class="btn accent" data-v7="next">下一題</button>' : ''}</div>
-    <div class="v7-tags"><span class="v7-tag">${LV_NAME[q.x.l]}</span>${q.isNew && !q.retry ? '<span class="v7-tag new">新單字</span>' : q.retry ? '<span class="v7-tag again">再考一次</span>' : `<span class="v7-tag">複習第 ${(s?.[0] || 0) + 1} 次</span>`}</div>
-    <div class="v7-q">${q.mode === 'en' ? `<button class="v7-word" data-v7="say">${esc(q.x.w)} <span aria-hidden="true">🔊</span></button>${q.x.k ? `<div class="v7-kk">${esc(q.x.k)}</div>` : ''}<div class="v7-pos">${esc(posText(q.x.p))}</div><p class="muted">選出正確的中文意思</p>` : `<div class="v7-zh">${esc(q.x.z)}</div><div class="v7-pos">${esc(posText(q.x.p))}</div><p class="muted">選出正確的英文單字</p>`}</div>
-    <div class="v7-opts">${q.opts.map((o, i) => {
-      let cls = '';
-      if (q.answered != null) cls = o.x === q.x ? 'ok' : i === q.answered ? 'bad' : 'dim';
-      return `<button class="v7-opt ${cls}" data-v7opt="${i}" ${q.answered != null ? 'disabled' : ''}>${esc(o.text)}</button>`;
-    }).join('')}</div>
-    ${q.answered != null ? `<div class="v7-fb ${q.right ? 'ok' : 'bad'}"><b>${q.right ? '答對了！' : '答錯了，明天會再考這個字'}</b>
+    <div class="v7-top"><button class="btn subtle" data-v7="close">結束</button><span class="v7-prog"><i style="width:${(run.i / run.queue.length) * 100}%"></i></span><span class="muted">${n}／${run.queue.length}</span>${done ? '<button class="btn accent" data-v7="next">下一題</button>' : ''}</div>
+    <div class="v7-tags"><span class="v7-tag">${LV_NAME[q.x.l]}</span>${q.isNew && !q.retry ? '<span class="v7-tag new">新單字</span>' : q.retry ? '<span class="v7-tag again">再考一次</span>' : `<span class="v7-tag">複習第 ${(s?.[0] || 0) + 1} 次</span>`}<span class="v7-tag">${{ en: '看英文選中文', zh: '看中文選英文', listen: '聽音選字', cloze: '例句填空', spell: '拼字' }[q.mode]}</span></div>
+    <div class="v7-q">${questionHtml(q)}</div>
+    ${q.mode === 'spell'
+      ? `<form class="v7-spellbox" data-v7form><input id="v7-spell" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="latin" value="${esc(q.typed)}" ${done ? 'disabled' : ''} placeholder="在這裡輸入英文"><button class="btn accent" ${done ? 'disabled' : ''}>確定</button></form>${done && !q.right ? `<p class="v7-yours">你拼的是：<s>${esc(q.typed || '（空白）')}</s></p>` : ''}`
+      : `<div class="v7-opts">${q.opts.map((o, i) => {
+        let cls = '';
+        if (done) cls = o.x === q.x ? 'ok' : i === q.answered ? 'bad' : 'dim';
+        return `<button class="v7-opt ${cls}" data-v7opt="${i}" ${done ? 'disabled' : ''}>${esc(o.text)}</button>`;
+      }).join('')}</div>`}
+    ${done ? `<div class="v7-fb ${q.right ? 'ok' : 'bad'}"><b>${q.right ? '答對了！' : run.practice ? '答錯了' : '答錯了，明天會再考這個字'}</b>
       <div class="v7-ans"><button class="v7-word sm" data-v7="say">${esc(q.x.w)} 🔊</button>${q.x.k ? `<span class="v7-kk">${esc(q.x.k)}</span>` : ''}</div><div class="v7-pos sm">${esc(posText(q.x.p))}</div><div class="v7-zhans">${esc(q.x.z)}</div>
-      <p class="muted">${q.right ? `下次在 ${S.words[q.x.w][1].slice(5).replace('-', '/')} 複習` : '等一下這一輪最後會再考一次'}</p>
+      ${ex ? `<div class="v7-ex"><small>考古題例句・${esc(ex[0])}</small><p>${markWord(ex[1], q.x.h, false)}</p><button class="btn subtle sm" data-v7tr="${esc(ex[1])}">看中文翻譯</button></div>` : ''}
+      <p class="muted">${run.practice ? '練習模式不會改變複習日期' : q.right ? `下次在 ${S.words[q.x.w][1].slice(5).replace('-', '/')} 複習` : '等一下這一輪最後會再考一次'}</p>
       <button class="btn accent big" data-v7="next">下一題</button></div>` : ''}
   </div>`;
 }
@@ -186,11 +230,15 @@ function draw() {
 function showFeedback() {
   setTimeout(() => $('#v7-run .v7-fb')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
 }
-function answer(i) {
+function answer(i, typed) {
   const q = run.queue[run.i];
   if (q.answered != null) return;
   q.answered = i;
-  q.right = q.opts[i].x === q.x;
+  if (q.mode === 'spell') {
+    q.typed = (typed || '').trim();
+    const ok = new Set(q.x.w.toLowerCase().replace(/\(.*?\)/g, '').split('/').map((x) => x.trim()));
+    q.right = ok.has(q.typed.toLowerCase());
+  } else q.right = q.opts[i].x === q.x;
   const w = q.x.w;
   const s = S.words[w] || [0, today(), 0, 0];
   if (!q.retry && !run.practice) {
@@ -235,6 +283,13 @@ function finish() {
 function onClick(e) {
   const o = e.target.closest('[data-v7opt]');
   if (o) return answer(+o.dataset.v7opt);
+  const tr = e.target.closest('[data-v7tr]');
+  if (tr) {
+    tr.disabled = true;
+    tr.textContent = '翻譯中…';
+    ctx.api.translateText(tr.dataset.v7tr).then((z) => (tr.outerHTML = `<p class="v7-extr">${esc(z || '翻譯失敗')}</p>`)).catch(() => (tr.textContent = '翻譯失敗'));
+    return;
+  }
   const day = e.target.closest('[data-v7day]');
   if (day) return (histDay = day.dataset.v7day), openHist();
   const say = e.target.closest('[data-v7say]');
@@ -252,12 +307,13 @@ function onClick(e) {
 function toWrongbook(q) {
   if (q.retry) return;
   const L = 'ABCD';
-  const options = Object.fromEntries(q.opts.map((o, i) => [L[i], o.text]));
-  const ans = L[q.opts.findIndex((o) => o.x === q.x)];
+  const opts = q.opts.length ? q.opts : options(q.x, 'zh');
+  const optMap = Object.fromEntries(opts.map((o, i) => [L[i], o.text]));
+  const ans = L[opts.findIndex((o) => o.x === q.x)];
   const now = new Date().toISOString();
   const item = { correct: q.right, paperId: 'v7000', title: '7000 單字測驗', year: null, q: q.x.w, section: '7000 單字',
     stem: q.mode === 'en' ? `${q.x.w} ${q.x.k || ''}　${posText(q.x.p)}　的中文意思是？` : `「${q.x.z}」（${posText(q.x.p)}）的英文是？`,
-    options, answer: ans, mine: L[q.answered], category: '7000 單字', detail: q.x.z, words: [q.x.h], lastWrong: now, addedAt: now };
+    options: optMap, answer: ans, mine: q.opts.length ? L[q.answered] : '', category: '7000 單字', detail: q.x.z, words: [q.x.h], lastWrong: now, addedAt: now };
   ctx.api.addWrong?.([item]).then((book) => { if (book) state.book = book; }).catch(() => {});
 }
 
@@ -276,7 +332,7 @@ function openHist() {
     <div class="v7-days">${days.map((d) => `<button data-v7day="${d}" aria-pressed="${d === histDay}">${label(d)}<small>${Object.keys(S.hist[d]).length}</small></button>`).join('')}</div>
     <p class="muted v7-hsum">${label(histDay)}考了 ${ws.length} 個字，答錯 ${ws.filter(([, ok]) => !ok).length} 個。點單字可以聽發音。</p>
     <div class="v7-hbtns"><button class="btn accent" data-v7="practice" data-only="wrong" ${ws.some(([, ok]) => !ok) ? '' : 'disabled'}>只練答錯的字</button><button class="btn" data-v7="practice" data-only="all">全部再練一次</button></div>
-    <div class="v7-hlist">${ws.map(([w, ok]) => { const x = item(w); return x ? `<button class="v7-hrow ${ok ? '' : 'bad'}" data-v7say="${esc(x.h)}"><span class="v7-hmark">${ok ? '✓' : '✗'}</span><span class="v7-hw"><b>${esc(x.w)}</b><small>${esc(x.k || '')}　${esc(posText(x.p))}</small><span>${esc(x.z)}</span></span><span aria-hidden="true">🔊</span></button>` : ''; }).join('')}</div>
+    <div class="v7-hlist">${ws.map(([w, ok]) => { const x = item(w); return x ? `<button class="v7-hrow ${ok ? '' : 'bad'}" data-v7say="${esc(x.h)}"><span class="v7-hmark">${ok ? '✓' : '✗'}</span><span class="v7-hw"><b>${esc(x.w)}</b><small>${esc(x.k || '')}　${esc(posText(x.p))}</small><span>${esc(x.z)}</span>${exs(x)[0] ? `<em>${markWord(exs(x)[0][1], x.h, false)}<small>（${esc(exs(x)[0][0])}）</small></em>` : ''}</span><span aria-hidden="true">🔊</span></button>` : ''; }).join('')}</div>
     <p class="muted v7-note">「再練一次」不會改變遺忘曲線的複習日期，只是讓你多練習。</p></div>`;
 }
 function practice(only) {

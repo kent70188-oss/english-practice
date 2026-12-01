@@ -31,6 +31,7 @@ jobs:
         run: |
           timeout 15m python builder/tools/build_web_data.py data --papers || true
           find data/media -name "*.mp3" -print0 | xargs -0 -r -n 8 sh builder/tools/shrink_audio.sh || true
+          python builder/tools/build_v7_examples.py data v7000.json || true
       - name: 翻譯考卷和逐字稿
         run: timeout 35m python builder/tools/build_web_data.py data --zh --minutes=30 || true
       - name: 逐字稿對時（語音辨識）
@@ -41,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/podcast data/papers data/catalog.json data/media data/words data/corpus.json
+          git add data/podcast data/papers data/catalog.json data/media data/words data/corpus.json data/v7000_ex.json
           git diff --cached --quiet && exit 0
           git commit -m "自動更新（$(date +%F)）"
           git pull --rebase -q && git push
