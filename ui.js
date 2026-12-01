@@ -121,6 +121,9 @@ export function applyTheme(pref = 'system') {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
 }
 mq.addEventListener?.('change', () => applyTheme(state.settings?.theme || 'system'));
+export function applyColor(c = 'blue') {
+  document.documentElement.dataset.color = c || 'blue';
+}
 
 // ---------- 發音（使用 Windows 內建語音，免費） ----------
 // 中文版 Windows 預設聲音常是中文（例如 Hanhan、Yating），直接唸英文會有中文口音，
@@ -182,10 +185,28 @@ export function speechText(text) {
 }
 
 let noVoiceWarned = false;
+// 單字的真人發音（手機版：維基共享資源的美式錄音，data/words/），有錄音的字優先播錄音
+let wordAudio = null;
+let wordPlayer = null;
+fetch('data/words/index.json').then((r) => (r.ok ? r.json() : null)).then((j) => (wordAudio = j)).catch(() => {});
+function playWord(t) {
+  const e = wordAudio?.[t.trim().toLowerCase()];
+  if (!e) return false;
+  try {
+    speechSynthesis.cancel();
+    wordPlayer ||= new Audio();
+    wordPlayer.src = 'data/words/' + e[0];
+    wordPlayer.play().catch(() => {});
+    return true;
+  } catch {
+    return false;
+  }
+}
 export function speak(text, { voice, rate } = {}) {
   try {
     const t = speechText(text);
     if (!t) return;
+    if (!voice && /^[A-Za-z][A-Za-z' -]{0,30}$/.test(t) && playWord(t)) return;
     const u = new SpeechSynthesisUtterance(t);
     const v = pickVoice(voice ?? state.settings?.voice);
     if (v) {

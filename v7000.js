@@ -1,10 +1,12 @@
 // 7000 單字測驗：大考中心《高中英文參考詞彙表》（111 學年度起適用）第 1～6 級，約 6,000 個詞條（第 1、2 級就是國中小常用 2000 字）。
 // KK 音標：由美式發音字典 CMU Pronouncing Dictionary（卡內基美隆大學，BSD 授權）轉換（tools/kk.py）。
 // 用艾賓浩斯遺忘曲線排複習：學會的字在第 1、2、4、7、15、30 天回來考；答錯就從明天重新開始。
-import { ctx, $, esc, speak } from './ui.js';
+import { ctx, state, $, esc, speak } from './ui.js';
 
 const GAPS = [1, 2, 4, 7, 15, 30];
 const MASTER = 4; // 撐過 15 天的間隔，算「記住了」
+const POS_ZH = { n: '名詞', v: '動詞', adj: '形容詞', adv: '副詞', prep: '介系詞', conj: '連接詞', pron: '代名詞', aux: '助動詞', art: '冠詞', int: '感嘆詞', num: '數詞', det: '限定詞' };
+const posText = (p) => p.split('/').map((x) => x.replace(/[()]/g, '').replace('.', '')).filter(Boolean).map((x) => `${x}. ${POS_ZH[x] || ''}`.trim()).join('／');
 const LV_NAME = ['', '第 1 級', '第 2 級', '第 3 級', '第 4 級', '第 5 級', '第 6 級'];
 const LV_NOTE = ['', '國小～國中基礎', '國中', '高中', '高中', '高中（學測）', '高中進階（分科）'];
 let LIST = null; // [{w, h, p, l, z}]
@@ -24,6 +26,13 @@ async function load() {
     S.levels ||= [1, 2];
     S.perDay ||= 15;
     S.log ||= {}; // 日期: 這天做了幾題
+    S.hist ||= {}; // 日期: {字: 第一次有沒有答對}（給「複習考過的字」用，留 30 天）
+    // 舊版沒有記錄考過哪些字：從複習排程推回來（今天考的字，下次複習是明天）
+    if (S.log[today()] && !S.hist[today()]) {
+      const h = {};
+      for (const [w, v] of Object.entries(S.words)) if (v[0] === 0 && v[1] === addDays(1)) h[w] = v[3] === 0;
+      if (Object.keys(h).length) S.hist[today()] = h;
+    }
   }
 }
 let saveT;
@@ -70,6 +79,7 @@ export async function homeCard(box) {
       <div><b>${st.master}</b><span>已經記住</span></div>
     </div>
     <button class="btn accent big v7-go" data-v7="start" ${st.due || nNew ? '' : 'disabled'}>${st.due || nNew ? '開始今天的單字測驗' : '今天的單字都做完了'}</button>
+    ${Object.keys(S.hist).length ? '<button class="btn v7-go v7-review" data-v7="hist">看今天和前幾天考過的單字</button>' : ''}
     <details class="v7-more" ${moreOpen ? 'open' : ''}><summary>要考哪幾級、每天幾個新單字</summary>
       <div class="v7-lv">${byLv.map((x) => `<label class="v7-lvrow"><input type="checkbox" data-v7lv="${x.l}" ${S.levels.includes(x.l) ? 'checked' : ''}><span class="v7-lvname"><b>${LV_NAME[x.l]}</b><small>${LV_NOTE[x.l]}</small></span><span class="v7-bar"><i style="width:${(x.got / x.all) * 100}%"></i><em style="width:${(x.seen / x.all) * 100}%"></em></span><span class="v7-num">${x.got}／${x.all}</span></label>`).join('')}</div>
       <label class="v7-per">每天新單字 <select data-v7="per">${[5, 10, 15, 20, 30, 50].map((n) => `<option ${n === S.perDay ? 'selected' : ''}>${n}</option>`).join('')}</select> 個</label>
@@ -79,6 +89,7 @@ export async function homeCard(box) {
   box.querySelector('.v7-more').addEventListener('toggle', (e) => (moreOpen = e.target.open));
   box.onclick = (e) => {
     if (e.target.closest('[data-v7="start"]')) start();
+    if (e.target.closest('[data-v7="hist"]')) openHist();
   };
   box.onchange = (e) => {
     const lv = e.target.closest('[data-v7lv]');
@@ -127,9 +138,11 @@ function openOverlay() {
     ov.addEventListener('click', onClick);
   }
   ov.classList.remove('hidden');
+  document.body.classList.add('v7-open');
 }
 function close() {
   $('#v7-run')?.classList.add('hidden');
+  document.body.classList.remove('v7-open');
   run = null;
   const box = $('#v7-home');
   if (box) homeCard(box);
@@ -155,21 +168,24 @@ function draw() {
   const n = Math.min(run.i + 1, run.queue.length);
   const s = S.words[q.x.w];
   $('#v7-run').innerHTML = `<div class="v7-box">
-    <div class="v7-top"><button class="btn subtle" data-v7="close">結束</button><span class="v7-prog"><i style="width:${(run.i / run.queue.length) * 100}%"></i></span><span class="muted">${n}／${run.queue.length}</span></div>
-    <div class="v7-tags"><span class="v7-tag">${LV_NAME[q.x.l]}</span>${q.isNew && !q.retry ? '<span class="v7-tag new">新單字</span>' : q.retry ? '<span class="v7-tag again">再考一次</span>' : `<span class="v7-tag">複習第 ${(s?.[0] || 0) + 1} 次</span>`}<span class="v7-tag pos">${esc(q.x.p)}</span></div>
-    <div class="v7-q">${q.mode === 'en' ? `<button class="v7-word" data-v7="say">${esc(q.x.w)} <span aria-hidden="true">🔊</span></button>${q.x.k ? `<div class="v7-kk">${esc(q.x.k)}</div>` : ''}<p class="muted">選出正確的中文意思</p>` : `<div class="v7-zh">${esc(q.x.z)}</div><p class="muted">選出正確的英文單字</p>`}</div>
+    <div class="v7-top"><button class="btn subtle" data-v7="close">結束</button><span class="v7-prog"><i style="width:${(run.i / run.queue.length) * 100}%"></i></span><span class="muted">${n}／${run.queue.length}</span>${q.answered != null ? '<button class="btn accent" data-v7="next">下一題</button>' : ''}</div>
+    <div class="v7-tags"><span class="v7-tag">${LV_NAME[q.x.l]}</span>${q.isNew && !q.retry ? '<span class="v7-tag new">新單字</span>' : q.retry ? '<span class="v7-tag again">再考一次</span>' : `<span class="v7-tag">複習第 ${(s?.[0] || 0) + 1} 次</span>`}</div>
+    <div class="v7-q">${q.mode === 'en' ? `<button class="v7-word" data-v7="say">${esc(q.x.w)} <span aria-hidden="true">🔊</span></button>${q.x.k ? `<div class="v7-kk">${esc(q.x.k)}</div>` : ''}<div class="v7-pos">${esc(posText(q.x.p))}</div><p class="muted">選出正確的中文意思</p>` : `<div class="v7-zh">${esc(q.x.z)}</div><div class="v7-pos">${esc(posText(q.x.p))}</div><p class="muted">選出正確的英文單字</p>`}</div>
     <div class="v7-opts">${q.opts.map((o, i) => {
       let cls = '';
       if (q.answered != null) cls = o.x === q.x ? 'ok' : i === q.answered ? 'bad' : 'dim';
       return `<button class="v7-opt ${cls}" data-v7opt="${i}" ${q.answered != null ? 'disabled' : ''}>${esc(o.text)}</button>`;
     }).join('')}</div>
     ${q.answered != null ? `<div class="v7-fb ${q.right ? 'ok' : 'bad'}"><b>${q.right ? '答對了！' : '答錯了，明天會再考這個字'}</b>
-      <div class="v7-ans"><button class="v7-word sm" data-v7="say">${esc(q.x.w)} 🔊</button>${q.x.k ? `<span class="v7-kk">${esc(q.x.k)}</span>` : ''}<span>${esc(q.x.p)}</span><span>${esc(q.x.z)}</span></div>
+      <div class="v7-ans"><button class="v7-word sm" data-v7="say">${esc(q.x.w)} 🔊</button>${q.x.k ? `<span class="v7-kk">${esc(q.x.k)}</span>` : ''}</div><div class="v7-pos sm">${esc(posText(q.x.p))}</div><div class="v7-zhans">${esc(q.x.z)}</div>
       <p class="muted">${q.right ? `下次在 ${S.words[q.x.w][1].slice(5).replace('-', '/')} 複習` : '等一下這一輪最後會再考一次'}</p>
       <button class="btn accent big" data-v7="next">下一題</button></div>` : ''}
   </div>`;
 }
 
+function showFeedback() {
+  setTimeout(() => $('#v7-run .v7-fb')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
+}
 function answer(i) {
   const q = run.queue[run.i];
   if (q.answered != null) return;
@@ -177,7 +193,7 @@ function answer(i) {
   q.right = q.opts[i].x === q.x;
   const w = q.x.w;
   const s = S.words[w] || [0, today(), 0, 0];
-  if (!q.retry) {
+  if (!q.retry && !run.practice) {
     if (q.right) {
       if (q.isNew) S.words[w] = [0, addDays(GAPS[0]), 1, 0];
       else {
@@ -194,8 +210,16 @@ function answer(i) {
     S.log[today()] = (S.log[today()] || 0) + 1;
     for (const k of Object.keys(S.newToday || {})) if (k < addDays(-7)) delete S.newToday[k];
   } else if (!q.right) run.wrongAgain.push({ x: q.x, isNew: q.isNew });
+  if (run.practice && !q.retry) q.right ? run.ok++ : (run.bad++, run.wrongAgain.push({ x: q.x, isNew: false }));
+  if (!q.retry && !run.practice) {
+    const h = (S.hist[today()] ||= {});
+    if (!(w in h)) h[w] = q.right;
+    for (const k of Object.keys(S.hist)) if (k < addDays(-30)) delete S.hist[k];
+  }
+  toWrongbook(q);
   save();
   draw();
+  showFeedback();
 }
 
 function finish() {
@@ -204,14 +228,60 @@ function finish() {
     <h2>今天的單字測驗完成了！</h2>
     <div class="v7-today"><div><b>${run.ok}</b><span>第一次就答對</span></div><div><b>${run.bad}</b><span>答錯（明天再考）</span></div><div><b>${st.master}</b><span>已經記住</span></div></div>
     <p class="muted">明天要複習 ${LIST.filter((x) => S.words[x.w]?.[1] === addDays(1)).length} 個字。每天做一點，比一次背很多更記得住。</p>
+    <button class="btn big" data-v7="hist">看今天考過的單字</button>
     <button class="btn accent big" data-v7="close">回首頁</button></div>`;
 }
 
 function onClick(e) {
   const o = e.target.closest('[data-v7opt]');
   if (o) return answer(+o.dataset.v7opt);
+  const day = e.target.closest('[data-v7day]');
+  if (day) return (histDay = day.dataset.v7day), openHist();
+  const say = e.target.closest('[data-v7say]');
+  if (say) return speak(say.dataset.v7say);
+  const pb = e.target.closest('[data-v7="practice"]');
+  if (pb) return practice(pb.dataset.only);
   const a = e.target.closest('[data-v7]')?.dataset.v7;
   if (a === 'say') return speak(run?.queue[run.i]?.x.h || '');
   if (a === 'next') return run.i++, next();
   if (a === 'close') return close();
+  if (a === 'hist') return (histDay = today()), openHist();
+}
+
+// ---------- 答錯的字收進「錯題練習」（考點：7000 單字），答對 3 次算學會 ----------
+function toWrongbook(q) {
+  if (q.retry) return;
+  const L = 'ABCD';
+  const options = Object.fromEntries(q.opts.map((o, i) => [L[i], o.text]));
+  const ans = L[q.opts.findIndex((o) => o.x === q.x)];
+  const now = new Date().toISOString();
+  const item = { correct: q.right, paperId: 'v7000', title: '7000 單字測驗', year: null, q: q.x.w, section: '7000 單字',
+    stem: q.mode === 'en' ? `${q.x.w} ${q.x.k || ''}　${posText(q.x.p)}　的中文意思是？` : `「${q.x.z}」（${posText(q.x.p)}）的英文是？`,
+    options, answer: ans, mine: L[q.answered], category: '7000 單字', detail: q.x.z, words: [q.x.h], lastWrong: now, addedAt: now };
+  ctx.api.addWrong?.([item]).then((book) => { if (book) state.book = book; }).catch(() => {});
+}
+
+// ---------- 看今天和前幾天考過的單字（可以聽、看意思，再練一次） ----------
+let histDay = null;
+function openHist() {
+  openOverlay();
+  const days = Object.keys(S.hist).sort().reverse();
+  histDay ||= days[0];
+  if (!days.includes(histDay)) histDay = days[0];
+  const ws = Object.entries(S.hist[histDay] || {});
+  const item = (w) => LIST.find((x) => x.w === w);
+  const label = (d) => (d === today() ? '今天' : d === addDays(-1) ? '昨天' : `${+d.slice(5, 7)}/${+d.slice(8)}`);
+  $('#v7-run').innerHTML = `<div class="v7-box">
+    <div class="v7-top"><button class="btn subtle" data-v7="close">回首頁</button><b class="v7-htitle">考過的單字</b></div>
+    <div class="v7-days">${days.map((d) => `<button data-v7day="${d}" aria-pressed="${d === histDay}">${label(d)}<small>${Object.keys(S.hist[d]).length}</small></button>`).join('')}</div>
+    <p class="muted v7-hsum">${label(histDay)}考了 ${ws.length} 個字，答錯 ${ws.filter(([, ok]) => !ok).length} 個。點單字可以聽發音。</p>
+    <div class="v7-hbtns"><button class="btn accent" data-v7="practice" data-only="wrong" ${ws.some(([, ok]) => !ok) ? '' : 'disabled'}>只練答錯的字</button><button class="btn" data-v7="practice" data-only="all">全部再練一次</button></div>
+    <div class="v7-hlist">${ws.map(([w, ok]) => { const x = item(w); return x ? `<button class="v7-hrow ${ok ? '' : 'bad'}" data-v7say="${esc(x.h)}"><span class="v7-hmark">${ok ? '✓' : '✗'}</span><span class="v7-hw"><b>${esc(x.w)}</b><small>${esc(x.k || '')}　${esc(posText(x.p))}</small><span>${esc(x.z)}</span></span><span aria-hidden="true">🔊</span></button>` : ''; }).join('')}</div>
+    <p class="muted v7-note">「再練一次」不會改變遺忘曲線的複習日期，只是讓你多練習。</p></div>`;
+}
+function practice(only) {
+  const ws = Object.entries(S.hist[histDay] || {}).filter(([, ok]) => only === 'all' || !ok).map(([w]) => LIST.find((x) => x.w === w)).filter(Boolean);
+  if (!ws.length) return;
+  run = { queue: shuffle(ws.map((x) => ({ x, isNew: false }))), i: 0, ok: 0, bad: 0, total: ws.length, wrongAgain: [], practice: true };
+  next();
 }

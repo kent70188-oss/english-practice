@@ -15,7 +15,7 @@ import {
   grade,
 } from './parser.js';
 import { GRAMMAR } from './grammar.js';
-import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, setStatus, toastError, fmtTime, pct, icon, fillIcons, applyTheme, speak, englishVoices } from './ui.js';
+import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, setStatus, toastError, fmtTime, pct, icon, fillIcons, applyTheme, applyColor, speak, englishVoices } from './ui.js';
 import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wordTimes, alignWords } from './align.js';
 import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
@@ -2106,6 +2106,7 @@ function renderSettings() {
   $('#free-links').innerHTML = FREE_LINKS.map((l) => `<a class="link-card" href="#" data-open="${esc(l.url)}"><b>${esc(l.name)}</b><span>${esc(l.desc)}</span></a>`).join('');
   const t = state.settings?.theme || 'system';
   $$('[data-theme-opt]').forEach((b) => b.setAttribute('aria-checked', b.dataset.themeOpt === t));
+  $$('[data-color]').forEach((b) => b.setAttribute('aria-checked', b.dataset.color === (state.settings?.color || 'blue')));
   const r = Number(state.settings?.speechRate) || 0.8;
   $('#speech-rate').value = r;
   $('#speech-rate-val').textContent = rateLabel(r);
@@ -2152,6 +2153,14 @@ $('#theme-pick').addEventListener('click', async (e) => {
   applyTheme(state.settings.theme);
   renderSettings();
   await api.setSettings({ theme: state.settings.theme });
+});
+$('#color-pick').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-color]');
+  if (!b) return;
+  state.settings.color = b.dataset.color;
+  applyColor(state.settings.color);
+  renderSettings();
+  await api.setSettings({ color: state.settings.color });
 });
 $('#view-settings').addEventListener('click', async (e) => {
   const b = e.target.closest('[data-clear]');
@@ -2217,6 +2226,7 @@ document.addEventListener('keydown', (e) => {
     api.getVocabState().catch(() => ({})),
   ]);
   applyTheme(state.settings?.theme || 'system');
+  applyColor(state.settings?.color || 'blue');
   try {
     const info = await api.getAppInfo();
     $('#about-ver').textContent = `${info.name}　版本 ${info.version}`;

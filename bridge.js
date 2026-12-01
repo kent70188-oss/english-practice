@@ -97,6 +97,33 @@ async function lookup(word) {
   }
   return null;
 }
+// 內建字典查不到（新的詞彙）：上網查英英字典（Free Dictionary API，資料來自維基詞典），再翻成中文，查過的存在手機裡
+async function onlineLookup(w) {
+  const cache = read('dict-online', {});
+  if (cache[w] !== undefined) return cache[w];
+  let entry = null;
+  try {
+    const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(w));
+    if (r.ok) {
+      const j = (await r.json())[0];
+      const POS = { noun: '名詞', verb: '動詞', adjective: '形容詞', adverb: '副詞', preposition: '介系詞', conjunction: '連接詞', pronoun: '代名詞', interjection: '感嘆詞' };
+      const means = (j.meanings || []).slice(0, 4);
+      const defs = means.map((m) => m.definitions?.[0]?.definition || '').filter(Boolean);
+      let zh = {};
+      try { zh = await translateMany(defs); } catch {}
+      entry = {
+        word: w, phon: (j.phonetic || j.phonetics?.find((p) => p.text)?.text || '').replace(/^\/|\/$/g, ''),
+        zh: means.map((m) => ({ pos: POS[m.partOfSpeech] || m.partOfSpeech, text: zh[(m.definitions?.[0]?.definition || '').replace(/\s+/g, ' ').trim()] || m.definitions?.[0]?.definition || '' })),
+        en: means.map((m) => ({ pos: m.partOfSpeech, text: m.definitions?.[0]?.definition || '' })),
+        levels: [], forms: {}, kind: w.includes(' ') ? 'phrase' : 'word', phrases: [], online: true,
+      };
+    }
+  } catch {
+    return null; // 沒網路：下次再查
+  }
+  write('dict-online', { ...cache, [w]: entry });
+  return entry;
+}
 const index = () => getJSON('dict/index.json', []); // [字, 簡短中文, kind, 有級數, 中文]
 async function searchWords(q, limit = 60) {
   q = (q || '').trim().toLowerCase();
@@ -222,7 +249,7 @@ function setVocab(word, patch) {
   write('vocab', v);
   return v[word];
 }
-const SETTINGS = { model: '', explainAll: false, theme: 'system', speechRate: 0.8, voice: '' };
+const SETTINGS = { model: '', explainAll: false, theme: 'system', speechRate: 0.8, voice: '', color: 'blue' };
 
 // ---------- 自己匯入的試卷：PDF 存在這支手機的瀏覽器資料庫（IndexedDB），不會上傳 ----------
 const idb = () => new Promise((ok, bad) => {
@@ -286,7 +313,7 @@ const api = {
   getSettings: async () => ({ ...SETTINGS, ...read('settings', {}), hasKey: false, keyPreview: '', models: [] }),
   setSettings: async (patch) => {
     const s = read('settings', {});
-    for (const k of ['theme', 'speechRate', 'voice']) if (k in patch) s[k] = patch[k];
+    for (const k of ['theme', 'speechRate', 'voice', 'color']) if (k in patch) s[k] = patch[k];
     write('settings', s);
     return true;
   },
@@ -314,11 +341,11 @@ const api = {
   saveV7k: async (d) => (write('v7000', d), true),
   setVocabState: async (word, patch) => setVocab(word, patch),
   lookupWord: async (w) => {
-    const d = await lookup(w);
+    const d = (await lookup(w)) || (await onlineLookup((w || '').trim().toLowerCase()));
     if (!d) throw new Error('內建字典查不到這個字');
     return { ...d, offline: true };
   },
-  lookupOffline: (w) => lookup(w),
+  lookupOffline: async (w) => (await lookup(w)) || (await onlineLookup((w || '').trim().toLowerCase())),
   offlineGloss: async (ws) => {
     const out = {};
     for (const w of (ws || []).slice(0, 500)) out[w] = glossText((await lookup(w))?.zh);

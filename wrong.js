@@ -9,7 +9,7 @@ export function initWrong(d) {
 }
 
 const all = () => Object.values(state.book || {}).sort((a, b) => (b.wrongCount || 1) - (a.wrongCount || 1) || (b.lastWrong || '').localeCompare(a.lastWrong || ''));
-const source = (i) => `${paperLabel(i)} 第 ${i.q} 題`;
+const source = (i) => (i.paperId === 'v7000' ? '7000 單字測驗' : `${paperLabel(i)} 第 ${i.q} 題`);
 
 // 題目文字：錯題本裡有就用；沒有（例如閱讀題）就從題庫索引補上
 function textOf(it) {
@@ -121,7 +121,7 @@ export function renderWrong() {
   const shown = base.filter((i) => w.paper === 'all' || i.paperId === w.paper);
   const counts = {};
   for (const i of shown) counts[i.category] = (counts[i.category] || 0) + 1;
-  const cats = CATEGORIES.filter((c) => counts[c]).sort((a, b) => counts[b] - counts[a]);
+  const cats = [...CATEGORIES, '7000 單字'].filter((c) => counts[c]).sort((a, b) => counts[b] - counts[a]);
   if (w.cat !== 'all' && !counts[w.cat]) w.cat = 'all';
   const list = shown.filter((i) => w.cat === 'all' || i.category === w.cat);
   const g = w.cat !== 'all' ? GRAMMAR[w.cat] : null;

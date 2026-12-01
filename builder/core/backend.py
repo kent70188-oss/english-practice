@@ -235,13 +235,13 @@ class Backend:
     def _settings(self):
         s = self.store.read("settings.json", {})
         return {"apiKey": get_secret(self.store), "model": s.get("model") or ai.MODELS[0]["id"], "explainAll": bool(s.get("explainAll")),
-                "theme": s.get("theme", "system"), "speechRate": float(s.get("speechRate", 0.8)), "voice": s.get("voice", "")}
+                "theme": s.get("theme", "system"), "speechRate": float(s.get("speechRate", 0.8)), "voice": s.get("voice", ""), "color": s.get("color", "blue")}
 
     def get_settings(self):
         s = self._settings()
         k = s["apiKey"]
         return {"hasKey": bool(k), "keyPreview": (k[:10] + "…") if k else "", "model": s["model"], "explainAll": s["explainAll"], "models": ai.MODELS,
-                "theme": s["theme"], "speechRate": s["speechRate"], "voice": s["voice"]}
+                "theme": s["theme"], "speechRate": s["speechRate"], "voice": s["voice"], "color": s["color"]}
 
     def set_settings(self, patch):
         s = self.store.read("settings.json", {})
@@ -251,6 +251,8 @@ class Backend:
             s["explainAll"] = bool(patch["explainAll"])
         if patch.get("theme") in ("light", "dark", "system"):
             s["theme"] = patch["theme"]
+        if patch.get("color") in ("blue", "teal", "green", "purple", "pink", "orange", "red", "gray"):
+            s["color"] = patch["color"]
         if "speechRate" in patch:
             s["speechRate"] = max(0.4, min(1.5, float(patch["speechRate"])))
         if isinstance(patch.get("voice"), str):

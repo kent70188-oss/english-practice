@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://translate.googleapis.com https://api.mymemory.translated.net; media-src 'self' data: blob: https: http:" />
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://translate.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; media-src 'self' data: blob: https: http:" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="英文練習" />
   <meta name="theme-color" content="#0f6cbd" />
@@ -100,9 +100,6 @@
     <!-- 設定 -->
     <section id="view-settings" class="page hidden">
       <header class="page-head"><h1>設定</h1></header>
-      <h2 class="group-title">免費英文資源（托福、雅思、Duolingo、酷英…）</h2>
-      <p class="muted" style="margin:-4px 0 10px;font-size:13px">點一下用瀏覽器開啟。這些網站有自己的題庫，需要時再上去練習。</p>
-      <div class="links" id="free-links"></div>
       <h2 class="group-title">全部資料下載</h2>
       <div class="setting-list big-dl" id="big-dl">
         <p class="muted" style="margin:0 0 8px;font-size:13px">一次把所有資料下載到電腦，之後不用一個一個點進去等下載，沒有網路也能用。已經下載過的會跳過，可以隨時停止、之後再接著下載。</p>
@@ -117,6 +114,17 @@
         <button data-theme-opt="light" role="radio"><span class="swatch light"></span>亮色</button>
         <button data-theme-opt="dark" role="radio"><span class="swatch dark"></span>深色</button>
         <button data-theme-opt="system" role="radio"><span class="swatch system"></span>跟隨手機</button>
+      </div>
+      <h2 class="group-title">主題色</h2>
+      <div class="color-pick" id="color-pick" role="radiogroup" aria-label="主題色">
+        <button data-color="blue" role="radio"><i style="background:#005fb8"></i>海洋藍</button>
+        <button data-color="teal" role="radio"><i style="background:#00807a"></i>湖水綠</button>
+        <button data-color="green" role="radio"><i style="background:#2b8a3e"></i>森林綠</button>
+        <button data-color="purple" role="radio"><i style="background:#7048c8"></i>薰衣草紫</button>
+        <button data-color="pink" role="radio"><i style="background:#c2336f"></i>櫻花粉</button>
+        <button data-color="orange" role="radio"><i style="background:#c75a12"></i>暖陽橘</button>
+        <button data-color="red" role="radio"><i style="background:#b8323a"></i>莓果紅</button>
+        <button data-color="gray" role="radio"><i style="background:#4b5563"></i>石墨灰</button>
       </div>
       <h2 class="group-title">發音</h2>
       <div class="setting-list">
@@ -139,6 +147,9 @@
         <div class="setting"><div><b id="about-ver">英文練習</b>
           <p>試題來源：心測中心（會考）、大考中心（學測、指考、高中英聽）、技專校院招生委員會聯合會（統測）、臺灣警察專科學校（警專）。7000 單字：大考中心《高中英文參考詞彙表》（111 學年度起適用），著作權屬大考中心，僅供非營利使用；KK 音標由卡內基美隆大學 CMU Pronouncing Dictionary（BSD 授權）轉換。Podcast 音檔從各節目官方網站串流，逐字稿來自節目網頁，中文為機器翻譯。內建離線字典來自 ECDICT（MIT 授權），繁體轉換使用 OpenCC（Apache-2.0）。版權屬於原作者，僅供個人練習。</p></div></div>
       </div>
+      <h2 class="group-title">免費英文資源（托福、雅思、Duolingo、酷英…）</h2>
+      <p class="muted" style="margin:-4px 0 10px;font-size:13px">點一下用瀏覽器開啟。這些網站有自己的題庫，需要時再上去練習。</p>
+      <div class="links" id="free-links"></div>
     </section>
 
     <!-- 作答 -->
