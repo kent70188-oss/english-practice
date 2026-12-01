@@ -1141,6 +1141,22 @@ $('#view-listen').addEventListener('click', async (e) => {
   if (card) openPaper(card.dataset.id);
 });
 
+// 段落名稱：會考的語音檔名是「序號_序號_題號_」（例如 04_04_1_ 是第 1 題），沒有題號的是考試說明
+function trackLabel(tracks, i) {
+  if (tracks.length <= 1) return '完整語音';
+  const name = decodeURIComponent(String(tracks[i]).split('/').pop());
+  const q = name.match(/^\d+_\d+_(\d+)_?\.\w+$/) || name.match(/(?:^|[_\s-])(?:q|第)?(\d{1,2})(?:題)?\.\w+$/i);
+  const anyQ = tracks.some((t) => /^\d+_\d+_\d+_?\.\w+$/.test(decodeURIComponent(String(t).split('/').pop())));
+  if (anyQ) {
+    const m = name.match(/^\d+_\d+_(\d+)_?\.\w+$/);
+    if (m) return `第 ${+m[1]} 題`;
+    const firstQ = tracks.findIndex((t) => /^\d+_\d+_\d+_?\.\w+$/.test(decodeURIComponent(String(t).split('/').pop())));
+    if (i < firstQ) return `開場說明 ${i + 1}`;
+    if (i === tracks.length - 1) return '結束';
+    return '大題說明';
+  }
+  return q ? `第 ${i + 1} 段` : `第 ${i + 1} 段`;
+}
 // 聽力播放器：分段播放、調整速度
 function renderAudio() {
   const c = state.cur;
@@ -1162,7 +1178,7 @@ function renderAudio() {
   bar.classList.remove('hidden');
   bar.innerHTML = `<span class="ic">${icon('headphones')}</span>
     <button class="btn subtle sm" data-au="prev" ${c.track ? '' : 'disabled'}>上一段</button>
-    <select class="pick" id="au-track" aria-label="選擇段落" style="min-width:120px">${tracks.map((t, i) => `<option value="${i}" ${i === c.track ? 'selected' : ''}>${tracks.length > 1 ? `第 ${i + 1} 段` : '完整語音'}</option>`).join('')}</select>
+    <select class="pick" id="au-track" aria-label="選擇段落" style="min-width:120px">${tracks.map((t, i) => `<option value="${i}" ${i === c.track ? 'selected' : ''}>${trackLabel(tracks, i)}</option>`).join('')}</select>
     <button class="btn subtle sm" data-au="next" ${c.track < tracks.length - 1 ? '' : 'disabled'}>下一段</button>
     <audio id="au" controls preload="auto" src="${esc(tracks[c.track])}"></audio>
     <label class="au-rate">速度<select class="pick" id="au-rate" style="min-width:80px">${[0.75, 0.9, 1, 1.1, 1.25].map((r) => `<option value="${r}" ${r === (c.rate || 1) ? 'selected' : ''}>${r}×</option>`).join('')}</select></label>
