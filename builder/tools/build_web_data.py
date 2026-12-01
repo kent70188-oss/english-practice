@@ -113,7 +113,17 @@ def build_podcasts(b, out: Path, log, per_feed=15):
                 got += 1
                 n_tr += 1
         log(f"  ✓ {f['id']}：{len(p.get('episodes', []))} 集，逐字稿 {got} 集")
-    dump(out / "podcast" / "updated.json", {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "newTranscripts": n_tr})
+    # 每個節目目前有哪幾集（短代號 → 節目名稱）：手機版打開時比對，告訴你新增了哪些集數
+    eps = {}
+    for f in feeds:
+        try:
+            p = json.loads((out / "podcast" / f"{f['id']}.json").read_text("utf-8"))
+        except Exception:
+            continue
+        for e in p.get("episodes", []):
+            k = hashlib.sha1((e.get("audio") or e.get("link") or "").encode()).hexdigest()[:8]
+            eps[k] = f.get("name") or f["id"]
+    dump(out / "podcast" / "updated.json", {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "newTranscripts": n_tr, "eps": eps})
     log(f"新增逐字稿 {n_tr} 集")
 
 

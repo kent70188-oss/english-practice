@@ -333,3 +333,44 @@ function addBackupUi() {
 }
 new MutationObserver(addBackupUi).observe(document.body, { childList: true, subtree: true });
 addBackupUi();
+
+// ---------- 「有更新」提示：每次打開 App，跟上次看過的比，列出這次新增／更新了哪些 ----------
+(async () => {
+  const get = async (p) => { try { const r = await fetch(p, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch { return null; } };
+  const [ai, words, upd, cat] = await Promise.all([get('data/podcast/ai.json'), get('data/words/index.json'), get('data/podcast/updated.json'), get('data/catalog.json')]);
+  const now = {
+    sync: Object.keys(ai || {}).filter((k) => ai[k] === 'sync'),
+    ai: Object.keys(ai || {}).filter((k) => ai[k] === 'ai'),
+    words: words ? Object.keys(words).length : 0,
+    eps: Object.keys(upd?.eps || {}),
+    papers: (cat?.papers || []).map((p) => p.id),
+  };
+  let seen = null;
+  try { seen = JSON.parse(localStorage.getItem('upd-seen2') || 'null'); } catch {}
+  const save = () => { try { localStorage.setItem('upd-seen2', JSON.stringify(now)); } catch {} };
+  // 第一次打開：集數、考卷先記下來（不然會說「新增 300 集」），AI 對時和單字發音照實際數量告訴你
+  if (!seen) seen = { sync: [], ai: [], words: 0, eps: now.eps, papers: now.papers };
+  const fresh = (a, b) => a.filter((x) => !new Set(b || []).has(x));
+  const news = [];
+  const newEps = fresh(now.eps, seen.eps);
+  if (newEps.length) {
+    const by = {};
+    for (const k of newEps) by[upd.eps[k]] = (by[upd.eps[k]] || 0) + 1;
+    news.push(`Podcast 新的集數 ${newEps.length} 集：${Object.entries(by).map(([n, c]) => `${n} ${c} 集`).join('、')}`);
+  }
+  const newPapers = (cat?.papers || []).filter((p) => fresh(now.papers, seen.papers).includes(p.id));
+  if (newPapers.length) news.push(`新的考卷 ${newPapers.length} 份：${newPapers.slice(0, 4).map((p) => p.title).join('、')}${newPapers.length > 4 ? ' 等' : ''}`);
+  const nSync = fresh(now.sync, seen.sync).length;
+  const nAi = fresh(now.ai, seen.ai).length;
+  if (nSync) news.push(`${nSync} 集逐字稿用 AI 對好每個字的時間、補上片頭片尾`);
+  if (nAi) news.push(`${nAi} 集原本沒有逐字稿的節目，AI 聽寫好了（有中文翻譯）`);
+  if (now.words > seen.words) news.push(`${now.words - seen.words} 個單字新增真人發音（目前共 ${now.words} 個）`);
+  if (!news.length) return save();
+  const d = upd?.at ? new Date(upd.at) : null;
+  const when = d && !isNaN(d) ? `（最近一次自動更新：${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}）` : '';
+  const el = document.createElement('div');
+  el.className = 'upd-note';
+  el.innerHTML = `<div><b>上次打開之後的更新${when}</b><ul>${news.map((n) => `<li>${n}</li>`).join('')}</ul><span class="muted">Podcast 清單上，對好時間的集數會標「逐字稿＋AI 對時」或「AI 逐字稿＋對時」。</span></div><button class="btn small">知道了</button>`;
+  el.querySelector('button').onclick = () => { save(); el.remove(); };
+  document.querySelector('#view-home')?.prepend(el);
+})();

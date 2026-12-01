@@ -87,6 +87,20 @@ def plan(data, per_feed):
     return todo
 
 
+def write_index(data):
+    """data/podcast/ai.json：哪些集數已經用 AI 對好時間（sync）、哪些是 AI 聽寫的（ai）。手機版用來顯示標籤和「有更新」提示"""
+    idx = {}
+    for f in (data / "podcast" / "tr").glob("*.json"):
+        try:
+            t = json.loads(f.read_text("utf-8"))
+        except Exception:
+            continue
+        if t.get("timingBy") == "whisper":
+            idx[f.stem] = "ai" if t.get("engine") == "whisper" else "sync"
+    (data / "podcast" / "ai.json").write_text(json.dumps(idx, separators=(",", ":")), "utf-8")
+    return idx
+
+
 def main():
     data = Path(sys.argv[1]).resolve()
     limit = float(sys.argv[2]) if len(sys.argv) > 2 else 30
@@ -95,6 +109,7 @@ def main():
     todo = plan(data, per_feed)
     print(f"要用 AI 語音辨識的集數：{len(todo)}（有逐字稿要對時 {sum(1 for x in todo if x[4])}，沒有逐字稿要聽寫 {sum(1 for x in todo if not x[4])}）")
     if not todo:
+        write_index(data)
         return
     import numpy as np
     from faster_whisper import WhisperModel
@@ -166,7 +181,8 @@ def main():
         dst.write_text(json.dumps(tr, ensure_ascii=False, separators=(",", ":")), "utf-8")
         done += 1
         print(f"  ✓ {feed}：{title}　{msg}（{round(dur / 60)} 分鐘的音檔，花 {round(time.time() - t0)} 秒）")
-    print(f"這次 AI 語音辨識 {done} 集")
+    idx = write_index(data)
+    print(f"這次 AI 語音辨識 {done} 集（累計對好 {len(idx)} 集）")
 
 
 if __name__ == "__main__":

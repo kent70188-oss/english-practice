@@ -232,3 +232,11 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
 }
 /* 手機上不能自己跑語音辨識（由每 3 小時的自動更新用 AI 產生），不顯示那個按鈕和說明 */
 .tr-box p:has([data-trgen]), .tr-box p:has([data-trgen]) + p { display: none; }
+/* 首頁「有更新」提示 */
+.upd-note { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); font-size: 14px; }
+.upd-note > div { flex: 1; min-width: 0; }
+.upd-note ul { margin: 4px 0; padding-left: 18px; }
+.upd-note .muted { font-size: 12px; }
+.upd-note button { flex: none; }
+.pod-badge.ok { background: color-mix(in srgb, #2e9d57 22%, transparent); }

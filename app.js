@@ -454,7 +454,7 @@ function badges(ep) {
   if (!c) return '';
   const b = [];
   if (c.local) b.push('<span class="pod-badge">已下載</span>');
-  if (c.tr) b.push(`<span class="pod-badge">${c.tr === 'asr' ? '語音辨識逐字稿' : '逐字稿'}</span>`);
+  if (c.tr) b.push(`<span class="pod-badge${c.tr === 'ai' || c.tr === 'sync' ? ' ok' : ''}">${{ asr: '語音辨識逐字稿', ai: 'AI 逐字稿＋對時', sync: '逐字稿＋AI 對時' }[c.tr] || '逐字稿'}</span>`);
   if (localStorage.getItem('tr-timing:' + ep.audio)) b.push('<span class="pod-badge">已對時</span>');
   return b.length ? '　' + b.join('') : '';
 }

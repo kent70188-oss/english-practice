@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.8.3（手機版 12/01 19:14 更新）';
+const VERSION = '3.8.3（手機版 12/01 21:21 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -463,8 +463,11 @@ const api = {
   saveTranscript: () => NO('語音辨識逐字稿'),
   extendTranscript: () => NO('語音辨識逐字稿'),
   podcastCacheInfo: async (audios) => {
+    // 哪幾集已經用 AI 對好時間／AI 聽寫好（每 3 小時更新的 data/podcast/ai.json）
+    let ai = {};
+    ai = await getJSON('podcast/ai.json', {});
     const out = {};
-    for (const a of audios || []) out[a] = { tr: '', local: '' };
+    for (const a of audios || []) out[a] = { tr: ai[await sha16(a)] || '', local: '' };
     return out;
   },
   asrStatus: async () => ({ ready: false, web: true }),
