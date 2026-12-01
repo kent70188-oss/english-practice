@@ -99,3 +99,62 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
   .pod-top label { flex: 1 1 100% !important; }
 }
 @media (max-width: 760px) { .tr-box { margin-left: 0 !important; margin-right: 0 !important; } }
+/* 選單自動收起＋叫出來的按鈕 */
+#nav-fab { display: none; }
+@media (max-width: 760px) {
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; transition: transform .25s ease, opacity .25s; }
+  .main { padding-bottom: calc(60px + env(safe-area-inset-bottom)); transition: padding .25s; }
+  body.nav-hidden .nav { transform: translateY(110%); opacity: 0; pointer-events: none; }
+  body.nav-hidden .main { padding-bottom: 0; }
+  body.nav-hidden .nav-sub { display: none !important; }
+  #nav-fab { display: flex; flex-direction: column; align-items: center; justify-content: center; position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 49; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--accent); color: #fff; font: 600 11px/14px var(--font); box-shadow: 0 6px 18px rgba(0,0,0,.25); transform: scale(0); transition: transform .2s; }
+  #nav-fab span { font-size: 20px; line-height: 20px; }
+  body.nav-hidden #nav-fab { transform: scale(1); }
+  body:has(#view-exam:not(.hidden)) #nav-fab, body:has(.v7-run:not(.hidden)) #nav-fab { display: none; }
+  .to-top { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  body.nav-hidden .to-top { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  /* 下方選單：圖示大一點，可以左右滑動 */
+  .nav-items { overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .nav-items button { flex: 0 0 auto !important; min-width: 64px !important; padding: 6px 4px !important; font-size: 12px !important; scroll-snap-align: start; }
+  .nav button .ic { width: 26px; height: 26px; }
+  .nav-items.bottom button { flex: 0 0 60px !important; min-width: 60px !important; border-left: 1px solid var(--stroke); }
+}
+@media (prefers-reduced-motion: reduce) { .nav, #nav-fab { transition: none !important; } }
+@media (max-width: 760px) {
+  /* 設定：每一項上下排，不擠在同一行 */
+  .setting-list { gap: 8px; }
+  .setting { flex-wrap: wrap; gap: 10px; padding: 12px 14px; border-radius: 10px; }
+  .setting > div:first-child { flex: 1 1 0; min-width: 0; }
+  .setting b { font-size: 15px; }
+  .setting p { font-size: 13px; line-height: 19px; }
+  .rate-ctl { flex: 1 1 100%; flex-wrap: wrap; }
+  .rate-ctl input[type=range] { flex: 1; width: auto; min-width: 120px; }
+  .voice-list { grid-template-columns: 1fr; }
+  .voice-more { flex-wrap: wrap; }
+  .theme-pick { gap: 8px; }
+  .theme-pick button { flex: 1; width: auto; padding: 10px 6px; }
+  .theme-pick button[aria-checked="true"] { padding: 9px 5px; }
+  .links { grid-template-columns: 1fr; gap: 8px; }
+  .group-title { margin: 22px 0 8px; font-size: 15px; }
+  /* 每一頁標題統一 */
+  .page-head h1, .wl-head h1 { font-size: 24px !important; line-height: 32px !important; }
+  .wl-head { padding: 16px 14px 8px !important; }
+  .page-sub { font-size: 14px; margin: 4px 0 14px; }
+  .home-hello { margin-top: 0; }
+  .btn.big { min-height: 44px; }
+}
+@media (max-width: 760px) {
+  .setting:has(.rate-ctl) { display: block; }
+  .setting:has(.rate-ctl) .rate-ctl { margin-top: 10px; }
+  /* 正在聽的節目：換到別的頁面時，固定在最上面 */
+  #mini-player { position: fixed; left: 8px; right: 8px; top: calc(6px + env(safe-area-inset-top)); z-index: 70; display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; border: 1px solid var(--stroke); border-radius: 12px; background: var(--card); box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+  #mini-player.hidden { display: none; }
+  #mini-player .mp-t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 18px; }
+  #mini-player .mp-t b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #mini-player .mp-t span { font-size: 12px; color: var(--text-2); }
+  #mini-player button { flex: none; height: 38px; border: 0; border-radius: 19px; background: var(--layer); color: var(--text); font: 600 14px var(--font); padding: 0 12px; }
+  #mini-player .mp-play { width: 42px; padding: 0; background: var(--accent); color: #fff; font-size: 16px; }
+  body.has-mini .main { padding-top: 58px; }
+}
+#mini-player { display: none; }
+@media (max-width: 760px) { #mini-player:not(.hidden) { display: flex; } }

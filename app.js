@@ -21,6 +21,7 @@ import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
 import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
+import { homeCard } from './v7000.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
 const PDF_OPTS = {
@@ -109,16 +110,12 @@ function renderHome() {
   const hello = hour < 11 ? '早安！' : hour < 18 ? '午安！' : '晚安！';
   $('#home-body').innerHTML = `
     <div class="home-hello">${hello}今天想練習什麼？</div>
-    <p class="home-sub">點下面的大按鈕就可以開始。</p>
+    <p class="home-sub">試卷、錯題、單字、聽力和成績都在${matchMedia('(max-width: 760px)').matches ? '下方' : '左邊'}的選單。</p>
     ${!papers ? `<div class="first-step"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('refresh')}</span><div><b>第一步：下載試題</b><span class="muted">按右邊的按鈕，程式會自動到官方網站下載歷屆英文考題，大約 1～3 分鐘。</span></div><span class="spacer"></span><button class="btn accent big" data-home="download">下載試題</button></div>` : ''}
     ${prog ? `<div class="first-step"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('clock')}</span><div><b>繼續寫：${esc(state.catalog.papers.find((x) => x.id === prog[0]).title)}</b><span class="muted">上次寫到一半，已經填了 ${Object.values(prog[1].answers).filter(Boolean).length} 題。</span></div><span class="spacer"></span><button class="btn accent big" data-resume="${esc(prog[0])}">繼續寫</button></div>` : ''}
-    <div class="tiles">
-      <button class="tile t1" data-go="library"><span class="tic">${icon('pen')}</span><span><b>試卷</b><p>選一份歷屆試題，直接在卷子上點選答案。</p><span class="stat">${papers ? `有 ${papers} 份試卷` : '還沒有試卷，先下載'}</span></span></button>
-      <button class="tile t2" data-go="wrong"><span class="tic">${icon('wrong')}</span><span><b>錯題練習</b><p>把寫錯的題目再做一次，直到學會。</p><span class="stat">${todo ? `${todo} 題還沒學會` : '目前沒有錯題'}</span></span></button>
-      <button class="tile t3" data-go="words"><span class="tic">${icon('words')}</span><span><b>單字</b><p>看中文意思、聽發音、用卡片背單字。</p><span class="stat">${wordCount() ? `${wordCount()} 個單字` : '寫錯的單字會自動收進來'}</span></span></button>
-      <button class="tile t4" data-go="history"><span class="tic">${icon('chart')}</span><span><b>我的成績</b><p>看看每次寫同一份考卷有沒有進步。</p><span class="stat">${last ? `最近一次 ${last.percent}%` : '還沒有成績'}</span></span></button>
-    </div>
+    <div id="v7-home"></div>
     <p class="home-tip">小提示：在錯題、單字頁和交卷後的考卷上，<b>按住一個英文字不放</b>可以看中文意思；<b>用手指反白一句話</b>可以看整句翻譯。</p>`;
+  homeCard($('#v7-home'));
 }
 // 官方或公益的免費英文學習網站（在瀏覽器開啟）
 const FREE_LINKS = [
@@ -524,7 +521,7 @@ function anchorsOf(t) {
 function timingOf(t) {
   if (t._timing === undefined) {
     try {
-      t._timing = JSON.parse(localStorage.getItem('tr-timing:' + t.audio) || 'null');
+      t._timing = JSON.parse(localStorage.getItem('tr-timing:' + t.audio) || 'null') || t.timing || null; // 手機版：事先用語音辨識對好的時間
     } catch {
       t._timing = null;
     }
@@ -1040,7 +1037,7 @@ $('#view-listen').addEventListener('click', async (e) => {
     renderPodcasts();
     try {
       const res = await api.getTranscript(it.link, false, epInfo);
-      if (L.tr?.audio === it.audio) L.tr = { audio: it.audio, link: res.url || it.link, lines: res.lines, ep: epInfo, source: res.source };
+      if (L.tr?.audio === it.audio) L.tr = { audio: it.audio, link: res.url || it.link, lines: res.lines, ep: epInfo, source: res.source, timing: res.timing };
     } catch (err) {
       if (L.tr?.audio === it.audio) L.tr = { audio: it.audio, link: it.link, ep: epInfo, error: `讀不到逐字稿：${errMsg(err)}` };
     }
@@ -1272,7 +1269,7 @@ export async function openPaper(id, { jump, fromBack = false } = {}) {
       youtube: data.youtube || null,
       web: data.web || null,
       open: new Set(),
-      zoom: innerWidth < 760 ? 1.5 : 1, // 手機螢幕小：卷子先放大
+      zoom: 1,
       onlyWrong: false,
     };
     Object.assign(state.cur.optionPos, optionPosFix);
@@ -2123,8 +2120,8 @@ function renderVoices() {
         <span class="vname">${esc(v.name)}${v.natural ? '<span class="vtag">自然</span>' : ''}</span>
         <span class="vmeta">${esc([v.accent, v.gender].filter(Boolean).join('・'))}</span>
         <button class="icon-btn" data-try="${esc(v.id)}" aria-label="試聽 ${esc(v.name)}">${icon('speaker')}</button></div>`).join('')
-    : '<p class="muted">這台電腦沒有英文語音，唸出來可能會有中文口音。請按右邊「新增英文語音」，在 Windows 設定裡加入「English (United States)」。</p>';
-  $('#voice-note').textContent = list.length ? `這台電腦有 ${list.length} 個英文聲音。想要更多，可以到 Windows 設定新增。` : '';
+    : '<p class="muted">這支手機沒有找到英文語音，唸出來可能會有中文口音。iPhone 可以到「設定 → 輔助使用 → 朗讀內容 → 聲音 → 英文」下載英文語音。</p>';
+  $('#voice-note').textContent = list.length ? `這支手機有 ${list.length} 個英文聲音。iPhone 想要更多，可以到「設定 → 輔助使用 → 朗讀內容 → 聲音」下載。` : '';
 }
 window.addEventListener('voices-changed', () => !$('#view-settings').classList.contains('hidden') && renderVoices());
 $('#voice-list').addEventListener('click', async (e) => {

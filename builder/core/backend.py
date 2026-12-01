@@ -411,6 +411,14 @@ class Backend:
         self.store.write("wrongbook.json", book)
         return True
 
+    # 7000 單字測驗的進度（遺忘曲線排程）
+    def get_v7k(self):
+        return self.store.read("v7000.json", {})
+
+    def save_v7k(self, data):
+        self.store.write("v7000.json", data if isinstance(data, dict) else {})
+        return True
+
     def get_vocab_state(self):
         return self.store.read("vocab.json", {})
 

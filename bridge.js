@@ -265,6 +265,8 @@ const api = {
     return true;
   },
   getVocabState: async () => read('vocab', {}),
+  getV7k: async () => read('v7000', {}),
+  saveV7k: async (d) => (write('v7000', d), true),
   setVocabState: async (word, patch) => setVocab(word, patch),
   lookupWord: async (w) => {
     const d = await lookup(w);

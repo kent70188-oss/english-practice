@@ -42,3 +42,73 @@ new MutationObserver(watchEntry).observe(document.body, { childList: true, subtr
 document.addEventListener('click', (e) => {
   if (e.target.closest('.wl-list [data-word], .wl-list button, .wl-list .witem')) $('#entry')?.classList.remove('m-closed');
 }, true);
+
+// 下方選單：往下捲自動收起，往上捲或按右下角「選單」按鈕叫出來（跟小學堂一樣）
+const fab = document.createElement('button');
+fab.id = 'nav-fab';
+fab.setAttribute('aria-label', '打開選單');
+fab.innerHTML = '<span>☰</span>選單';
+document.body.append(fab);
+const showNav = (show) => document.body.classList.toggle('nav-hidden', !show && mobile());
+fab.onclick = () => showNav(true);
+const lastY = new WeakMap();
+document.addEventListener('scroll', (e) => {
+  const el = e.target === document ? document.scrollingElement : e.target;
+  if (!el || !mobile() || el.closest?.('.nav')) return;
+  const y = el.scrollTop;
+  const prev = lastY.get(el) ?? 0;
+  if (y > prev + 8 && y > 60) showNav(false);
+  else if (y < prev - 8 || y < 20) showNav(true);
+  lastY.set(el, y);
+}, { capture: true, passive: true });
+document.addEventListener('click', (e) => {
+  if (e.target.closest('.nav button[data-tab]')) showNav(true);
+}, true);
+
+// 正在聽的 Podcast：換到別的頁面時，最上面留一條播放列（暫停／繼續、回到聽力）
+const mp = document.createElement('div');
+mp.id = 'mini-player';
+mp.className = 'hidden';
+mp.innerHTML = '<button class="mp-play" aria-label="暫停">❚❚</button><div class="mp-t"><b></b><span></span></div><button class="mp-back">回到聽力</button>';
+document.body.append(mp);
+const fmt = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '');
+let lastAudio = null;
+let curGroup = 'bbc', playingGroup = 'bbc'; // 正在聽的節目在哪一個分類
+document.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-lsub]')?.dataset.lsub;
+  if (g && g !== 'exam') curGroup = g;
+}, true);
+document.addEventListener('play', (e) => {
+  if (e.target.id === 'pod-audio') playingGroup = curGroup;
+}, true);
+function tickMini() {
+  const au = $('#pod-audio') || (lastAudio?.isConnected ? lastAudio : null);
+  if (au) lastAudio = au;
+  const onListen = !$('#view-listen')?.classList.contains('hidden');
+  const show = !!au && mobile() && !onListen && au.currentTime > 0 && !au.ended;
+  mp.classList.toggle('hidden', !show);
+  document.body.classList.toggle('has-mini', show);
+  if (!show) return;
+  const title = $('#pod-player b, .pod-now b')?.textContent || '正在聽';
+  mp.querySelector('b').textContent = title;
+  mp.querySelector('span').textContent = `${fmt(au.currentTime)} / ${fmt(au.duration)}${au.paused ? '　已暫停' : ''}`;
+  const pb = mp.querySelector('.mp-play');
+  pb.textContent = au.paused ? '▶' : '❚❚';
+  pb.setAttribute('aria-label', au.paused ? '繼續播放' : '暫停');
+}
+setInterval(tickMini, 500);
+mp.addEventListener('click', (e) => {
+  const au = lastAudio;
+  if (e.target.closest('.mp-play') && au) au.paused ? au.play() : au.pause();
+  if (e.target.closest('.mp-back')) {
+    ($(`#listen-sub [data-lsub="${playingGroup}"]`) || $('#listen-sub [data-lsub="bbc"]'))?.click();
+    setTimeout(() => {
+      $('#listen-sub')?.classList.add('hidden');
+      $('#pod-player')?.scrollIntoView({ block: 'start' });
+    }, 80);
+  }
+  tickMini();
+});
+
+// 手機上一打開不要先跳出聽力分類小選單
+if (mobile()) setTimeout(() => $('#listen-sub')?.classList.add('hidden'), 0);
