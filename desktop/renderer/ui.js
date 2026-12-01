@@ -1,0 +1,234 @@
+// 共用：狀態、小工具、圖示、主題
+export const ctx = { api: null };
+export const state = {
+  catalog: { papers: [], errors: [] },
+  level: 'all',
+  exam: 'all',
+  history: [],
+  settings: null,
+  cur: null,
+  allProgress: {},
+  book: {},
+  vocab: {},
+  wrong: { cat: 'all', paper: 'all', practice: null },
+  hist: { exam: null },
+  words: { selected: null, query: '', dict: {}, flash: null, showAll: false },
+};
+
+export const EXAMS = {
+  cap: { name: '國中教育會考', short: '會考', level: 'junior', unit: '年', src: '心測中心' },
+  bctest: { name: '國中基本學力測驗', short: '基測', level: 'junior', unit: '年', src: '學校網站保存的解答卷' },
+  gsat: { name: '大學學科能力測驗', short: '學測', level: 'senior', unit: '學年度', src: '大考中心' },
+  ast: { name: '大學指定科目考試', short: '指考', level: 'senior', unit: '學年度', src: '大考中心' },
+  tvet: { name: '四技二專統一入學測驗（統測）', short: '統測', level: 'senior', unit: '學年度', src: '技專校院入學測驗中心' },
+  police: { name: '警專入學考試', short: '警專', level: 'senior', unit: '期', src: '臺灣警察專科學校' },
+  listen: { name: '國中教育會考 英語聽力', short: '會考聽力', level: 'junior', unit: '年', src: '心測中心（試題本、語音檔、參考答案）' },
+  listen_hs: { name: '高中英語聽力測驗（大考中心）', short: '高中英聽', level: 'senior', unit: '年', src: '大考中心（試題示例、語音檔、參考答案）' },
+  listen_toefl: { name: 'TOEFL 托福聽力（ETS 官方練習卷）', short: '托福聽力', level: 'senior', unit: '', src: 'ETS 官網（只供個人練習）' },
+  cert: { name: '英文檢定官方樣題', short: '檢定', level: 'senior', unit: '', src: '各檢定官網（只供個人練習）' },
+};
+export const SENIOR_EXAMS = ['gsat', 'ast', 'tvet', 'police', 'cert'];
+// 「哪一回」的簡短名稱，例如「學測 115」「基測 95 第一次」「警專 44 期」
+export function paperLabel(it) {
+  const p = state.catalog?.papers?.find((x) => x.id === it.paperId);
+  const ex = EXAMS[it.exam || p?.exam];
+  if (!ex) return p?.title || it.title || '自行匯入';
+  if ((it.exam || p?.exam) === 'cert') return p?.label || it.title || '檢定';
+  if ((it.exam || p?.exam) === 'listen_toefl') return p?.round ? `TOEFL ${p.round}` : it.title || '托福聽力';
+  if ((it.exam || p?.exam) === 'police') return `警專 ${p?.period || (it.year ? it.year - 70 : '')} 期`;
+  const round = p?.round && !/期/.test(p.round) ? ` ${p.round}` : '';
+  return `${ex.short} ${it.year ?? p?.year ?? ''}${round}`.trim();
+}
+// ---------- 返回上一筆：記住看過的頁面與單字 ----------
+export const nav = { stack: [], snapshot: null, restore: null, onChange: null };
+export function navPush() {
+  const snap = nav.snapshot?.();
+  if (!snap) return;
+  const last = nav.stack[nav.stack.length - 1];
+  if (last && JSON.stringify(last) === JSON.stringify(snap)) return;
+  nav.stack.push(snap);
+  if (nav.stack.length > 60) nav.stack.shift();
+  nav.onChange?.();
+}
+export function navBack() {
+  const s = nav.stack.pop();
+  nav.onChange?.();
+  if (s) nav.restore?.(s);
+  return !!s;
+}
+export const isHigh = (exam) => SENIOR_EXAMS.includes(exam);
+
+export const $ = (s, el = document) => el.querySelector(s);
+export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+export const errMsg = (e) => String(e?.message || e).replace(/^Error invoking remote method '[^']+': (Error: )?/, '');
+export const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+
+export function setStatus(msg) {
+  $('#status').textContent = msg || '';
+}
+export function toastError(e) {
+  console.error(e);
+  setStatus('');
+  alert(errMsg(e));
+}
+export function fmtTime(s) {
+  s = Math.abs(Math.round(s));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = String(s % 60).padStart(2, '0');
+  return `${h ? h + ':' + String(m).padStart(2, '0') : m}:${ss}`;
+}
+
+// ---------- 圖示（20×20，線條） ----------
+const P = {
+  home: '<path d="M3.5 9L10 3.5 16.5 9v7a.5.5 0 0 1-.5.5h-3.5V12h-5v4.5H4a.5.5 0 0 1-.5-.5z"/>',
+  pen: '<path d="M13.5 3.5l3 3-9 9H4.5v-3z"/><path d="M11.5 5.5l3 3"/>',
+  star: '<path d="M10 3l2.1 4.4 4.9.7-3.5 3.4.8 4.8L10 14l-4.3 2.3.8-4.8L3 8.1l4.9-.7z"/>',
+  book: '<path d="M10 5.5C8.6 4.4 6.6 4 3.5 4v11c3.1 0 5.1.4 6.5 1.5M10 5.5C11.4 4.4 13.4 4 16.5 4v11c-3.1 0-5.1.4-6.5 1.5M10 5.5v11"/>',
+  wrong: '<circle cx="10" cy="10" r="7"/><path d="M7.5 7.5l5 5M12.5 7.5l-5 5"/>',
+  words: '<path d="M3 15l3.5-10L10 15M4.3 11.5h4.4"/><path d="M15.5 9.5v5.5M15.5 11c-.5-1-1.3-1.5-2.3-1.5-1.3 0-2.2 1.2-2.2 2.75S11.9 15 13.2 15c1 0 1.8-.5 2.3-1.5"/>',
+  chart: '<path d="M3.5 3.5v13h13"/><path d="M6.5 12.5l3-3.5 2.5 2 4-5"/>',
+  gear: '<circle cx="10" cy="10" r="2.5"/><path d="M10 2.8l1.2 1.9 2.2-.5.5 2.2 1.9 1.2-1.1 1.9 1.1 1.9-1.9 1.2-.5 2.2-2.2-.5L10 17.2l-1.2-1.9-2.2.5-.5-2.2-1.9-1.2L5.3 10 4.2 8.1l1.9-1.2.5-2.2 2.2.5z"/>',
+  import: '<path d="M10 3.5v9M6.5 9l3.5 3.5L13.5 9M4 15.5h12"/>',
+  refresh: '<path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.8V7h-3.2"/>',
+  back: '<path d="M11.5 4.5L6 10l5.5 5.5"/>',
+  expand: '<path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4"/>',
+  shrink: '<path d="M7.5 3.5v4h-4M12.5 3.5v4h4M7.5 16.5v-4h-4M12.5 16.5v-4h4"/>',
+  clock: '<circle cx="10" cy="10" r="6.5"/><path d="M10 6.5V10l2.3 1.5"/>',
+  trash: '<path d="M4 6h12M8 6V4.5h4V6M5.5 6l.8 10h7.4l.8-10"/>',
+  headphones: '<path d="M4 13v-2.5a6 6 0 0 1 12 0V13"/><rect x="3" y="12.5" width="3.5" height="5" rx="1.2"/><rect x="13.5" y="12.5" width="3.5" height="5" rx="1.2"/>',
+  speaker: '<path d="M3.5 8h3l4-3v10l-4-3h-3z"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.5 5.5a6.3 6.3 0 0 1 0 9"/>',
+  search: '<circle cx="8.5" cy="8.5" r="5"/><path d="M12.3 12.3L16.5 16.5"/>',
+  check: '<path d="M4 10.5l3.5 3.5L16 5.5"/>',
+  x: '<path d="M5 5l10 10M15 5L5 15"/>',
+  info: '<circle cx="10" cy="10" r="7"/><path d="M10 9v4.5M10 6.5v.2"/>',
+  open: '<path d="M11 4h5v5M16 4l-7 7M14 11.5V16H4V6h4.5"/>',
+  minus: '<path d="M5 10h10"/>',
+  plus: '<path d="M10 5v10M5 10h10"/>',
+  list: '<path d="M7 5.5h9M7 10h9M7 14.5h9M3.8 5.5h.2M3.8 10h.2M3.8 14.5h.2"/>',
+};
+export const icon = (name) =>
+  `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;
+export function fillIcons(root = document) {
+  for (const el of $$('[data-icon]', root)) if (!el.firstChild) el.innerHTML = icon(el.dataset.icon);
+}
+
+// ---------- 主題 ----------
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+export function applyTheme(pref = 'system') {
+  const dark = pref === 'dark' || (pref === 'system' && mq.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+}
+mq.addEventListener?.('change', () => applyTheme(state.settings?.theme || 'system'));
+export function applyColor(c = 'blue') {
+  document.documentElement.dataset.color = c || 'blue';
+}
+
+// ---------- 發音（使用 Windows 內建語音，免費） ----------
+// 中文版 Windows 預設聲音常是中文（例如 Hanhan、Yating），直接唸英文會有中文口音，
+// 所以一定要明確指定英文的聲音。
+const ACCENT = { 'en-US': '美式', 'en-GB': '英式', 'en-AU': '澳洲', 'en-CA': '加拿大', 'en-IN': '印度', 'en-IE': '愛爾蘭', 'en-NZ': '紐西蘭', 'en-ZA': '南非', 'en-SG': '新加坡', 'en-HK': '香港', 'en-PH': '菲律賓' };
+const FEMALE = /zira|aria|jenny|hazel|susan|eva|linda|heather|catherine|sonia|libby|natasha|clara|emma|michelle|ana|ava|samantha|karen|moira|tessa|serena|female|woman/i;
+const MALE = /david|mark|guy|george|james|richard|ryan|william|sean|christopher|eric|brian|andrew|roger|steffan|daniel|alex|fred|tom|male|man\b/i;
+let voiceList = [];
+// iPhone、Mac 的「特效聲音」（氣泡音、說唱、唱歌、悄悄話、機器人…）不適合學英文，不列出來。
+// 名字是英文時看名字；手機設成中文時名字可能是中文（泡泡、超級巨星…），所以也看系統代號：
+// 舊式特效聲音是 com.apple.speech.synthesis.voice.*，很舊的機器聲 Eloquence（Eddy、Flo、Grandpa…）是 com.apple.eloquence.*
+const NOVELTY = /\b(bad news|good news|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|kathy|ralph|deranged|hysterical|pipe organ|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+// 蘋果裝置（iPhone、Mac）只留正式的朗讀聲音：com.apple.voice.*（一般、加強版、高音質）和 Siri；其他 com.apple.* 都是特效或老式機器聲
+const appleOdd = (v) => /^com\.apple\./i.test(v.voiceURI || '') && !/^com\.apple\.(voice\.|ttsbundle\.siri)/i.test(v.voiceURI);
+const novelty = (v) => appleOdd(v) || NOVELTY.test(v.name) || /speech\.synthesis\.voice|eloquence|novelty/i.test(v.voiceURI || '') || /泡泡|氣泡|鈴|風琴|大提琴|低語|悄悄|超級巨星|壞消息|好消息|小丑|機器人|說唱|饒舌/.test(v.name);
+function refreshVoices() {
+  try {
+    const all = speechSynthesis.getVoices().filter((v) => /^en([-_]|$)/i.test(v.lang));
+    voiceList = all.filter((v) => !novelty(v));
+    if (!voiceList.length) voiceList = all; // 萬一只剩這些，總比沒有聲音好
+  } catch {
+    voiceList = [];
+  }
+  const rank = (v) => (/natural|neural|online|enhanced|premium|siri/i.test(v.name) ? 0 : 1) * 10 + (/en[-_]US/i.test(v.lang) ? 0 : /en[-_]GB/i.test(v.lang) ? 1 : 2);
+  voiceList.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+  window.dispatchEvent(new Event('voices-changed'));
+}
+try {
+  refreshVoices();
+  speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
+} catch {}
+
+export function englishVoices() {
+  return voiceList.map((v) => {
+    const lang = v.lang.replace('_', '-');
+    const short = v.name.replace(/^Microsoft\s+/i, '').replace(/\s*(Online)?\s*\(Natural\)/i, '').replace(/\s*-\s*English.*$/i, '').replace(/\s+Desktop$/i, '');
+    const gender = FEMALE.test(v.name) ? '女聲' : MALE.test(v.name) ? '男聲' : '';
+    return { id: v.voiceURI || v.name, name: short, accent: ACCENT[lang] || lang, gender, natural: /natural|neural|online/i.test(v.name), local: v.localService };
+  });
+}
+function pickVoice(id) {
+  if (!voiceList.length) refreshVoices();
+  return voiceList.find((v) => (v.voiceURI || v.name) === id) || voiceList[0] || null;
+}
+
+// 唸之前整理文字：空格線、選項代號、題號、中文都不要唸出來
+export function speechText(text) {
+  return String(text || '')
+    .replace(/[　-〿㐀-鿿＀-￯]+/g, ' ')
+    .replace(/_{2,}|＿+|\.{4,}/g, ' blank, ')
+    .replace(/\(\s*[A-D]\s*\)/g, ', ')
+    .replace(/^\s*\d{1,2}\s*[.、)]\s*/, '')
+    .replace(/\bsb\b/g, 'somebody')
+    .replace(/\bsth\b/g, 'something')
+    .replace(/\bone's\b/g, "one's")
+    .replace(/…|\.\.\./g, ', ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+let noVoiceWarned = false;
+// 單字的真人發音（手機版：維基共享資源的美式錄音，data/words/），有錄音的字優先播錄音
+let wordAudio = null;
+let wordPlayer = null;
+fetch('data/words/index.json').then((r) => (r.ok ? r.json() : null)).then((j) => (wordAudio = j)).catch(() => {});
+function playWord(t) {
+  const e = wordAudio?.[t.trim().toLowerCase()];
+  if (!e) return false;
+  try {
+    speechSynthesis.cancel();
+    wordPlayer ||= new Audio();
+    wordPlayer.src = 'data/words/' + e[0];
+    wordPlayer.play().catch(() => {});
+    return true;
+  } catch {
+    return false;
+  }
+}
+export function speak(text, { voice, rate } = {}) {
+  try {
+    const t = speechText(text);
+    if (!t) return;
+    if (!voice && /^[A-Za-z][A-Za-z' -]{0,30}$/.test(t) && playWord(t)) return;
+    const u = new SpeechSynthesisUtterance(t);
+    const v = pickVoice(voice ?? state.settings?.voice);
+    if (v) {
+      u.voice = v;
+      u.lang = v.lang;
+    } else {
+      u.lang = 'en-US';
+      if (!noVoiceWarned) {
+        noVoiceWarned = true;
+        toastError('這台電腦沒有英文語音，發音可能不正確。請到「設定 → 發音」按「新增英文語音」。');
+      }
+    }
+    u.rate = Number(rate ?? state.settings?.speechRate) || 0.8;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  } catch {}
+}
+
+// 點到 data-open 的連結就用瀏覽器開啟
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-open]');
+  if (!a) return;
+  e.preventDefault();
+  ctx.api?.openExternal(a.dataset.open);
+});

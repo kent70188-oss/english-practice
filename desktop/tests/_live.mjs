@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
+await page.goto('https://kent70188-oss.github.io/english-practice/'); await page.waitForTimeout(4000);
+await page.screenshot({ path: '/tmp/l-1.png' });
+await page.click('[data-tab="library"]'); await page.waitForTimeout(1500);
+await page.evaluate(() => document.querySelector('#shelves .paper[data-id="gsat-114"]')?.click()); await page.waitForTimeout(8000);
+await page.evaluate(() => document.querySelector('.coach button')?.click()); await page.waitForTimeout(800);
+await page.screenshot({ path: '/tmp/l-2.png' });
+await page.evaluate(() => document.querySelector('#btn-back')?.click()); await page.waitForTimeout(800);
+await page.click('[data-tab="dict"]'); await page.fill('#word-q', 'apple'); await page.waitForTimeout(2500);
+await page.screenshot({ path: '/tmp/l-3.png' });
+await page.evaluate(() => document.querySelector('.wl-list button, .wl-list [data-word]')?.click()); await page.waitForTimeout(2000);
+await page.screenshot({ path: '/tmp/l-4.png' });
+console.log(JSON.stringify(errs.slice(0, 5)));
+await b.close();

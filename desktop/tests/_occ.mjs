@@ -1,0 +1,25 @@
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8821, r));
+const b = await chromium.launch();
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+await page.goto('http://localhost:8821/'); await page.waitForTimeout(3000);
+await page.evaluate(() => document.querySelector('[data-tab="dict"]').click()); await page.waitForTimeout(800);
+await page.fill('#word-q', 'start'); await page.waitForTimeout(1500);
+await page.evaluate(() => document.querySelector('.wl-list [data-word="start"]')?.click()); await page.waitForTimeout(2000);
+for (let k = 0; k < 6; k++) { await page.evaluate((k) => document.querySelector('#entry').scrollTo(0, k * 760), k); await page.waitForTimeout(300); await page.screenshot({ path: `/tmp/d-${k}.png` }); }
+await page.evaluate(() => [...document.querySelectorAll('.occ li')].find((li) => /克漏字/.test(li.textContent))?.scrollIntoView());
+await page.waitForTimeout(400);
+await page.screenshot({ path: '/tmp/occ.png' });
+await page.evaluate(() => document.querySelector('[data-act="occ-all"]')?.click()); await page.waitForTimeout(800);
+const lens = await page.evaluate(() => [...document.querySelectorAll('.occ li')].map((li) => li.innerText.length).sort((a, b) => b - a).slice(0, 5));
+console.log('longest', lens);
+const empty = await page.evaluate(() => [...document.querySelectorAll('.occ li')].filter((li) => !li.querySelector('.occ-text') ).map((li) => li.innerText.slice(0, 80)));
+console.log('沒有題目的筆數', empty.length, JSON.stringify(empty.slice(0, 3)));
+const r = await page.evaluate(() => [...document.querySelectorAll('.occ li')].filter((li) => /指考/.test(li.textContent)).slice(0, 4).map((li) => li.innerText.length + ': ' + li.innerText.replace(/\n+/g, ' | ').slice(0, 260)));
+console.log(JSON.stringify({ r, errs }));
+await b.close(); server.close();

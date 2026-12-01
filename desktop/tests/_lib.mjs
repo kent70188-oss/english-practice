@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8822, r));
+const b = await chromium.launch();
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+await page.goto('http://localhost:8822/'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-tab="library"]').click()); await page.waitForTimeout(1200);
+await page.screenshot({ path: '/tmp/lib.png' });
+console.log(await page.evaluate(() => { const e = [...document.querySelectorAll('#view-library button')].find((x) => x.textContent.includes('警專')); const p = e.parentElement; const s = getComputedStyle(p); return [p.className, p.id, s.overflowX, s.flexWrap, p.scrollWidth, p.clientWidth]; }));
+await b.close(); server.close();

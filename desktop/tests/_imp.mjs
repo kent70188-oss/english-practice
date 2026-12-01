@@ -1,0 +1,35 @@
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.pdf': 'application/pdf', '.png': 'image/png', '.wasm': 'application/wasm' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8806, r));
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const page = await ctx.newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
+await page.goto('http://localhost:8806/'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-tab="library"]').click()); await page.waitForTimeout(1000);
+await page.click('#btn-import'); await page.waitForTimeout(400);
+await page.screenshot({ path: '/tmp/i-1.png' });
+await page.fill('#imp-title', '補習班模擬考（測試）');
+await page.setInputFiles('#imp-file', '/home/claude/ep-web-data/site/papers/cap-112/paper.pdf');
+await page.setInputFiles('#imp-ans', '/home/claude/ep-web-data/site/papers/cap-112/answer.pdf');
+await page.click('#dlg-import button[value="ok"]'); await page.waitForTimeout(1500);
+await page.screenshot({ path: '/tmp/i-2.png' });
+const id = await page.evaluate(() => document.querySelector('.paper[data-exam="cap"][data-id^="custom-"], .paper[data-id^="custom-"]')?.dataset.id);
+await page.evaluate((id) => document.querySelector(`.paper[data-id="${id}"]`).click(), id); await page.waitForTimeout(6000);
+await page.evaluate(() => document.querySelector('.coach button')?.click()); await page.waitForTimeout(500);
+const info = await page.evaluate(() => ({ title: document.querySelector('.cmdbar .title b')?.textContent, answered: document.querySelector('#answered')?.parentElement.textContent }));
+// 點幾個選項再交卷
+const hits = await page.evaluate(() => { const hs = [...document.querySelectorAll('#pdf-pages [data-q][data-opt], #pdf-pages .opt')]; hs.slice(0, 20).forEach((h, i) => i % 4 === 0 && h.dispatchEvent(new MouseEvent('click', { bubbles: true }))); return hs.length; });
+await page.waitForTimeout(500);
+await page.evaluate(() => document.querySelector('#btn-submit').click()); await page.waitForTimeout(2000);
+await page.evaluate(() => document.querySelector('dialog[open] .btn.accent, .modal .btn.accent')?.click()); await page.waitForTimeout(2500);
+await page.screenshot({ path: '/tmp/i-3.png' });
+// 重新整理後還在
+await page.reload(); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-tab="library"]').click()); await page.waitForTimeout(1000);
+const still = await page.evaluate(() => !!document.querySelector('.paper[data-id^="custom-"]'));
+console.log(JSON.stringify({ id, info, hits, still, errs }));
+await b.close(); server.close();

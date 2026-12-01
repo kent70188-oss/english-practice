@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+node_modules/
+.pytest_cache/
+# 考卷聽力原始音檔很大（約 250MB），不放 GitHub；手機版用的壓縮版在網站的 data/media/
+renderer/media/

@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = process.argv[2];
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) { console.log('404', u); return res.writeHead(404).end(); } res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8821, r));
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const page = await ctx.newPage();
+page.on('pageerror', (e) => console.log('ERR', e.message)); page.on('console', (m) => console.log('LOG', m.type(), m.text().slice(0, 200)));
+page.on('requestfailed', (r) => console.log('FAIL', r.url().slice(0, 100), r.failure()?.errorText));
+await page.goto('http://localhost:8821/'); await page.waitForTimeout(6000);
+console.log((await page.evaluate(() => document.querySelector('#view-home').innerText)).slice(0, 300));
+await b.close(); server.close();

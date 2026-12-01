@@ -4,7 +4,8 @@
 
 - 網站：https://kent70188-oss.github.io/english-practice/
 - 全部使用繁體中文（畫面、翻譯、說明都不能出現簡體字）。
-- 這是電腦版「英文練習」（Windows，pywebview）的手機網頁版。**電腦版原始碼不在這個倉庫**；這裡只有建置好的網頁和自動更新用的工具。
+- 這個倉庫同時放：電腦版「英文練習」（Windows，pywebview）的原始碼（`desktop/`），以及由它建置出來的手機網頁版（根目錄）。
+- **只改 `desktop/` 裡的原始碼**，再用 `desktop/tools/build_web.py` 建出手機版，複製到根目錄。
 
 ## 檔案結構
 
@@ -22,8 +23,9 @@
 | `data/words/` | 單字真人發音（維基共享資源），`index.json` 是索引。 |
 | `data/dict/` | 字典。 |
 | `data/s2t.json` | 簡轉繁對照表（手機上顯示前會再轉一次）。 |
-| `builder/core/podcast.py` | **Podcast 節目清單（FEEDS）**，group：`au` 澳洲生活／新聞／文化／澳洲英語，`whv` 澳洲打工度假，`general` 一般英語，`bbc`，`voa`。 |
-| `builder/tools/` | 自動更新用的程式（見下面）。 |
+| `desktop/` | **電腦版原始碼**：`app.py`、`core/`（後端）、`renderer/`（畫面，手機版也用）、`tools/`（手機版建置、自動更新、打包）、`tests/`。`desktop/README.md` 最上面的「下一版（尚未發布）」記錄還沒打包的改動。 |
+| `desktop/core/podcast.py` | **Podcast 節目清單（FEEDS）**，group：`au` 澳洲生活／新聞／文化／澳洲英語，`whv` 澳洲打工度假，`general` 一般英語，`bbc`，`voa`。 |
+| `desktop/tools/` | 手機版建置（`build_web.py`、`bridge_web.js`、`web.js`、`web.css`）、自動更新（見下面）、打包（`package.py`）、例行檢查（`routine/check.sh`）。 |
 
 ## 自動更新（.github/workflows/update.yml）
 
@@ -31,7 +33,7 @@
 
 1. 抓新的 Podcast 集數和官方逐字稿（`build_web_data.py --podcasts`）
 2. 檢查新考卷、壓縮聽力音檔、產生 7000 單字例句
-3. **AI 語音辨識**（`web_asr.py`，faster-whisper small.en）：每個節目最新 15 集，聽出每個字的時間；有官方逐字稿就對時並補片頭片尾，沒有就整集聽寫。音檔用 ffmpeg 解碼（不要改回 PyAV，新版 PyAV 會讓它每集都失敗）。
+3. **AI 語音辨識**（`desktop/tools/web_asr.py`，faster-whisper small.en）：每個節目最新 15 集，聽出每個字的時間；有官方逐字稿就對時並補片頭片尾，沒有就整集聽寫。音檔用 ffmpeg 解碼（不要改回 PyAV，新版 PyAV 會讓它每集都失敗）。
 4. 先存一次
 5. 翻譯考卷和逐字稿（`--zh`，補缺的中文）
 6. 7000 單字真人發音（`web_words_audio.py`）
@@ -44,7 +46,29 @@
 1. Actions 最近幾次有沒有失敗：`gh run list -w update.yml`，看 log 裡的 `✗`。
 2. 資料：逐字稿缺中文、簡體字、時間軸倒退或對到比例 <60%、片頭有沒有補、單字發音檔是否存在、新節目抓不抓得到（RSS 失效或 itunes-search 找錯節目）。
 3. 手機版（390×844）：每個分頁、每個按鈕點一次，沒有錯誤、不超出畫面、沒有 undefined／NaN。
-4. 上網找：澳洲各方面、澳洲打工度假各方面、一般英語學習的新 Podcast（加到 `builder/core/podcast.py`，先確認 RSS 能開、是英文、還在更新）；大考中心、心測中心、統測、警專的新英文考卷。
+4. 上網找：澳洲各方面、澳洲打工度假各方面、一般英語學習的新 Podcast（加到 `desktop/core/podcast.py`，同時寫進 `desktop/README.md`「下一版」，先確認 RSS 能開、是英文、還在更新）；大考中心、心測中心、統測、警專的新英文考卷。
+
+## 手機版建置
+
+```
+cd desktop
+python3 tools/build_web.py ../../ep-web        # 建到倉庫外面的資料夾
+cd ../../ep-web && ln -sfn ../english-practice/data data   # 測試時把資料接上（不要把這個連結複製進倉庫）
+# 把 ep-web 裡 data 以外的檔案複製到倉庫根目錄
+```
+
+## 電腦版
+
+- 測試：`cd desktop && python3 -m pytest -q tests`
+- **使用者說「下次改」**：不要打包，把改動寫進 `desktop/README.md` 的「下一版（尚未發布）」。
+- **使用者回報問題（沒說下次）或說「開始做」**：修好後打包。
+- 打包：先把 `desktop/core/version.py` 的版本號加一，把 README「下一版（尚未發布）」改成新版本的更新紀錄，再跑 `python3 desktop/tools/package.py <輸出資料夾>`，產生 `英文練習_v<版本>.zip`（安裝檔範本在 `desktop/release-template/`）。把 zip 交給使用者。
+- 舊版本的 zip 不要搬移或刪除。
+- 考卷聽力的原始音檔（`desktop/renderer/media/`，約 250MB）沒有放進 GitHub；打包不需要它。
+
+## 例行檢查
+
+`bash desktop/tools/routine/check.sh`（約 15–20 分鐘）：Actions 狀態、資料完整性（`routine/data_audit.py`）、手機版全頁點擊測試、網站檔案跟原始碼是否一致、電腦版測試。第一次跑需要 `npm install playwright`、`npx playwright install chromium`（在 `desktop/` 裡）。
 
 ## 推送
 

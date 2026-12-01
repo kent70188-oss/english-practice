@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8813, r));
+const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+const media = []; page.on('request', (r) => r.resourceType() === 'media' && media.push(r.url().slice(0, 70)));
+await page.goto('http://localhost:8813/'); await page.waitForTimeout(2500);
+await page.tap('[data-tab="listen"]'); await page.tap('[data-lsub="bbc"]'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('.pod-ep [data-ep]').click()); await page.waitForTimeout(2000);
+const r = await page.evaluate(async () => { const a = document.querySelector('#pod-audio'); a.muted = true; try { await a.play(); } catch (e) { return 'err ' + e.message; } await new Promise((r) => setTimeout(r, 4000)); return { src: a.src.slice(0, 80), t: a.currentTime, err: a.error?.code }; });
+console.log(JSON.stringify({ r, media }));
+await b.close(); server.close();

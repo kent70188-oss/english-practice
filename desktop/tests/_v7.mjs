@@ -1,0 +1,37 @@
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8810, r));
+const b = await chromium.launch();
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
+await page.addInitScript(() => { window.speechSynthesis.speak = () => {}; });
+await page.goto('http://localhost:8810/'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-v7="per"]') || document.querySelector('.v7-more summary').click());
+await page.evaluate(() => { const s = document.querySelector('[data-v7="per"]'); s.value = '5'; s.dispatchEvent(new Event('change', { bubbles: true })); }); await page.waitForTimeout(400);
+await page.tap('[data-v7="start"]'); await page.waitForTimeout(600);
+await page.screenshot({ path: '/tmp/v-1.png' });
+let k = 0;
+for (let i = 0; i < 120; i++) {
+  if (await page.$('.v7-done')) break;
+  await page.evaluate((k) => { const q = [...document.querySelectorAll("[data-v7opt]")]; (k % 3 ? q[k % 4] : q[0]).click(); }, k++); await page.waitForTimeout(150);
+  if (i === 0) await page.screenshot({ path: '/tmp/v-2.png' });
+  await page.evaluate(() => document.querySelector(".v7-top [data-v7=next]")?.click()); await page.waitForTimeout(150);
+}
+await page.screenshot({ path: '/tmp/v-3.png' });
+await page.tap('.v7-done [data-v7="hist"]'); await page.waitForTimeout(500);
+await page.screenshot({ path: '/tmp/v-4.png' });
+await page.tap('[data-v7="close"]'); await page.waitForTimeout(500);
+await page.evaluate(() => document.querySelector('[data-tab="wrong"]').click()); await page.waitForTimeout(1000);
+await page.screenshot({ path: '/tmp/v-5.png' });
+await page.evaluate(() => document.querySelector('[data-tab="settings"]').click()); await page.waitForTimeout(800);
+await page.evaluate(() => document.querySelector('[data-color="pink"]').click()); await page.waitForTimeout(500);
+await page.evaluate(() => document.querySelector('#color-pick').scrollIntoView()); await page.waitForTimeout(300);
+await page.screenshot({ path: '/tmp/v-6.png' });
+await page.reload(); await page.waitForTimeout(2500);
+const color = await page.evaluate(() => document.documentElement.dataset.color);
+const order = await page.evaluate(() => [...document.querySelectorAll('#view-settings .group-title')].map((h) => h.textContent.slice(0, 6)));
+console.log(JSON.stringify({ color, order, errs }));
+await b.close(); server.close();

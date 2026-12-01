@@ -1,0 +1,2325 @@
+import * as pdfjsLib from './vendor/pdfjs/pdf.min.mjs';
+import { ready } from './bridge.js';
+import {
+  extractPages,
+  parseCapAnswerKey,
+  parseGenericAnswerKey,
+  parseManualKey,
+  parseInlineKey, parseScriptMasks,
+  parsePaper,
+  parseOptionPositions, parseBlankPositions, buildLines, parseCorpus,
+  parseQuestionTexts,
+  classifyQuestion,
+  detailOf,
+  buildExam,
+  grade,
+} from './parser.js';
+import { GRAMMAR } from './grammar.js';
+import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, setStatus, toastError, fmtTime, pct, icon, fillIcons, applyTheme, applyColor, speak, englishVoices } from './ui.js';
+import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wordTimes, alignWords, extraLines } from './align.js';
+import { renderWrong, initWrong } from './wrong.js';
+import { renderWords } from './words.js';
+import './pop.js';
+import { loadCorpus, scanAll } from './corpus.js';
+import { homeCard, weekReport } from './v7000.js';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
+const PDF_OPTS = {
+  cMapUrl: new URL('./vendor/pdfjs/cmaps/', location.href).href,
+  cMapPacked: true,
+  standardFontDataUrl: new URL('./vendor/pdfjs/standard_fonts/', location.href).href,
+  wasmUrl: new URL('./vendor/pdfjs/wasm/', location.href).href,
+};
+let api;
+
+// ---------- 全螢幕（作答專注） ----------
+let full = false;
+async function setFull(on) {
+  if (full === !!on) return;
+  full = !!on;
+  try { await api?.setFullscreen(full); } catch {}
+  if (state.cur) { renderCmdbar(); await rerenderKeepScroll(); }
+}
+document.addEventListener('keydown', (e) => {
+  if (!state.cur) return;
+  if (e.key === 'F11') { e.preventDefault(); setFull(!full); }
+  if (e.key === 'Escape' && full) setFull(false);
+});
+
+// ---------- 導覽 ----------
+const PAGES = ['home', 'library', 'wrong', 'words', 'listen', 'history', 'settings', 'exam'];
+let curTab = 'home';
+export function showTab(tab, { fromBack = false } = {}) {
+  if (!fromBack && curTab && curTab !== tab) navPush();
+  curTab = tab;
+  for (const b of $$('#nav button, .nav-items.bottom button')) {
+    if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  }
+  // 「查字典」和「背單字」共用同一個畫面
+  const view = tab === 'dict' ? 'words' : tab;
+  if (tab === 'dict') state.words.tab = 'dict';
+  else if (tab === 'words' && state.words.tab === 'dict') Object.assign(state.words, { tab: 'word', selected: null, adhoc: false, query: '', dictHits: [] });
+  for (const v of PAGES) $(`#view-${v}`).classList.toggle('hidden', v !== view);
+  $('#to-top').classList.add('hidden');
+  // 作答時隱藏左邊選單，整個版面只留考卷
+  document.body.classList.toggle('exam-focus', tab === 'exam');
+  if (tab !== 'exam') setFull(false);
+  if (tab === 'home') renderHome();
+  if (tab === 'library') renderLibrary();
+  if (tab === 'wrong') renderWrong();
+  if (tab === 'words' || tab === 'dict') renderWords();
+  if (tab === 'history') renderHistory();
+  if (tab === 'listen') renderListen();
+  if (tab === 'settings') renderSettings();
+  updateBadges();
+}
+export function updateBadges() {
+  const items = Object.values(state.book || {}).filter((i) => !i.mastered);
+  $('#nav-wrong').textContent = items.length || '';
+  const words = new Set();
+  for (const i of Object.values(state.book || {})) if (i.words?.length && i.options) [i.options[i.answer], i.mine && i.options[i.mine]].filter(Boolean).forEach((w) => words.add(w.toLowerCase()));
+  $('#nav-words').textContent = words.size || '';
+}
+$$('.nav button[data-tab]').forEach((b) =>
+  b.addEventListener('click', () => {
+    if (b.dataset.tab === 'listen') return toggleListenSub(); // 「聽力」點一下展開下面的分類
+    if (!confirmLeave()) return;
+    leaveExam();
+    showTab(b.dataset.tab);
+  })
+);
+function confirmLeave() {
+  return !(state.cur && !state.cur.submitted) || confirm('要離開這份試卷嗎？作答進度會自動保存。');
+}
+
+// ---------- 首頁 ----------
+function wordCount() {
+  const set = new Set();
+  for (const i of Object.values(state.book || {})) if (i.words?.length && i.options) [i.options[i.answer], i.mine && i.options[i.mine]].filter((w) => w && w.trim().split(/\s+/).length <= 3).forEach((w) => set.add(w.toLowerCase()));
+  for (const [w, v] of Object.entries(state.vocab || {})) if (v.custom) set.add(w);
+  return set.size;
+}
+function renderHome() {
+  const papers = state.catalog.papers.length;
+  const todo = Object.values(state.book || {}).filter((i) => !i.mastered).length;
+  const last = state.history[0];
+  const prog = Object.entries(state.allProgress || {}).filter(([id, p]) => p && Object.values(p.answers || {}).some(Boolean) && state.catalog.papers.some((x) => x.id === id))
+    .sort((a, b) => (b[1].savedAt || '').localeCompare(a[1].savedAt || ''))[0];
+  const hour = new Date().getHours();
+  const hello = hour < 11 ? '早安！' : hour < 18 ? '午安！' : '晚安！';
+  $('#home-body').innerHTML = `
+    <div class="home-hello">${hello}今天想練習什麼？</div>
+    <p class="home-sub">試卷、錯題、單字、聽力和成績都在${matchMedia('(max-width: 760px)').matches ? '下方' : '左邊'}的選單。</p>
+    ${!papers ? `<div class="first-step"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('refresh')}</span><div><b>第一步：下載試題</b><span class="muted">按右邊的按鈕，程式會自動到官方網站下載歷屆英文考題，大約 1～3 分鐘。</span></div><span class="spacer"></span><button class="btn accent big" data-home="download">下載試題</button></div>` : ''}
+    ${prog ? `<div class="first-step"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('clock')}</span><div><b>繼續寫：${esc(state.catalog.papers.find((x) => x.id === prog[0]).title)}</b><span class="muted">上次寫到一半，已經填了 ${Object.values(prog[1].answers).filter(Boolean).length} 題。</span></div><span class="spacer"></span><button class="btn accent big" data-resume="${esc(prog[0])}">繼續寫</button></div>` : ''}
+    <div id="v7-home"></div>
+    <p class="home-tip">小提示：在錯題、單字頁和交卷後的考卷上，<b>按住一個英文字不放</b>可以看中文意思；<b>用滑鼠反白一句話</b>可以看整句翻譯。</p>`;
+  homeCard($('#v7-home'));
+}
+// 官方或公益的免費英文學習網站（在瀏覽器開啟）
+const FREE_LINKS = [
+  { name: '酷英 Cool English', desc: '教育部免費英語學習平台，國小到高中職的聽說讀寫、單字文法和遊戲。', url: 'https://www.coolenglish.edu.tw/' },
+  { name: '英語自主檢測系統', desc: '教育部國教署免費英語檢測，馬上知道自己的程度和要加強的地方。', url: 'https://www.testmyenglish.edu.tw/' },
+  { name: 'GEPT 全民英檢 i 學網', desc: '語言訓練測驗中心的分級聽力、閱讀練習，有詳解和個人化回饋。', url: 'https://prep.gept.org.tw/' },
+  { name: 'BBC Learning English 中文版', desc: '中英對照的短課程、今日短語和小測驗，可下載 PDF 和 mp3。', url: 'https://www.bbc.com/ukchina/trad/learningenglish' },
+  { name: 'TOEFL TestReady 托福', desc: 'ETS 官方免費托福模擬考，有自動評分和四大項回饋（要免費註冊）。', url: 'https://www.toefltestready.org/' },
+  { name: 'IELTS 雅思免費練習考', desc: '英國文化協會的雅思練習考，用歷屆真題，介面和正式考試一樣。', url: 'https://takeielts.britishcouncil.org/prepare-test/practice-tests' },
+  { name: '劍橋英檢 KET／PET 樣題', desc: '劍橋官網的 A2 Key、B1 Preliminary 免費樣題和答案（適合國中到高一）。', url: 'https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/preparation/' },
+  { name: 'TOEIC Bridge 樣題', desc: 'ETS 官網的多益普級聽讀樣題（比多益淺），官方沒有附答案。', url: 'https://www.ets.org/toeic/test-takers/practice/' },
+  { name: 'Duolingo 英檢練習', desc: 'Duolingo English Test 官方練習題，題庫很大，可以一直重做。', url: 'https://englishtest.duolingo.com/' },
+];
+$('#view-home').addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]');
+  if (go) return showTab(go.dataset.go);
+  const res = e.target.closest('[data-resume]');
+  if (res) return openPaper(res.dataset.resume);
+  if (e.target.closest('[data-home="download"]')) {
+    showTab('library');
+    $('#btn-refresh').click();
+  }
+});
+
+// ---------- 題庫 ----------
+
+const EXAM_ORDER = ['cap', 'bctest', 'gsat', 'ast', 'tvet', 'police', 'cert'];
+const tabOf = (p) => (p.custom ? 'custom' : p.exam);
+
+function renderLibrary() {
+  const papers = state.catalog.papers.filter((p) => !p.listen && p.exam !== 'cert'); // 檢定樣題已拿掉
+  // 上方分頁：依考試分類（會考、基測、學測、指考、統測、警專），沒有試題的分類不顯示
+  const tabs = [['all', '全部'], ...EXAM_ORDER.map((e) => [e, EXAMS[e].short]), ['custom', '自行匯入']];
+  const count = (k) => papers.filter((p) => k === 'all' || tabOf(p) === k).length;
+  if (state.level !== 'all' && !count(state.level)) state.level = 'all';
+  $('#level-filters').innerHTML = tabs
+    .filter(([k]) => k === 'all' || count(k))
+    .map(([k, t]) => `<button role="tab" data-level="${k}" aria-selected="${state.level === k}">${t}<span class="count">${count(k)}</span></button>`)
+    .join('');
+  $('#exam-filters').innerHTML = '';
+  // 只顯示「這次沒連上、先保留舊清單」這類提示；找不到某類試題就不打擾
+  $('#lib-errors').innerHTML = (state.catalog.errors || []).filter((e) => !/基測|沒有找到/.test(e)).map((e) => `<div class="infobar warn"><span class="ic">${icon('info')}</span>${esc(e)}</div>`).join('');
+  if (state.catalog.updatedAt) $('#lib-sub').textContent = `共 ${papers.length} 份試題，${new Date(state.catalog.updatedAt).toLocaleDateString('zh-TW')} 更新。`;
+
+  const prog = Object.entries(state.allProgress || {})
+    .filter(([id, p]) => p && Object.values(p.answers || {}).some(Boolean) && papers.some((x) => x.id === id))
+    .sort((a, b) => (b[1].savedAt || '').localeCompare(a[1].savedAt || ''))[0];
+  if (prog) {
+    const [id, p] = prog;
+    const paper = papers.find((x) => x.id === id);
+    $('#resume').innerHTML = `<div class="infobar"><span class="ic">${icon('clock')}</span><div><b>${esc(paper.title)}</b><div class="muted">作答到一半，已填 ${Object.values(p.answers).filter(Boolean).length} 題。</div></div><span class="spacer"></span><button class="btn accent" data-resume="${esc(id)}">繼續作答</button></div>`;
+  } else $('#resume').innerHTML = '';
+
+  const shown = papers.filter((p) => state.level === 'all' || tabOf(p) === state.level);
+  if (!shown.length) {
+    $('#shelves').innerHTML = `<div class="empty"><b>${papers.length ? '這個分類還沒有試題' : '題庫還是空的'}</b>按「上網更新題庫」，程式會到官方網站找歷屆英文試題，大約 1～3 分鐘。</div>`;
+    return;
+  }
+  const groups = [
+    { title: '自行匯入', src: '', list: shown.filter((p) => p.custom) },
+    ...EXAM_ORDER.map((e) => ({ title: EXAMS[e].name, src: `${EXAMS[e].src}`, list: shown.filter((p) => !p.custom && p.exam === e) })),
+  ];
+  $('#shelves').innerHTML = groups
+    .filter((g) => g.list.length)
+    .map((g) => `<section class="shelf"><h2>${esc(g.title)}</h2><span class="src">${g.list.length} 份${g.src ? '　來源：' + esc(g.src) : ''}</span><div class="grid">${g.list.map(cardHtml).join('')}</div></section>`)
+    .join('');
+}
+
+function cardHtml(p) {
+  const ex = EXAMS[p.exam];
+  const last = state.history.find((h) => h.paperId === p.id);
+  const prog = state.allProgress?.[p.id];
+  const answered = prog ? Object.values(prog.answers || {}).filter(Boolean).length : 0;
+  const more = p.custom
+    ? `<button class="icon-btn more" data-del="${esc(p.id)}" title="刪除這份試題" aria-label="刪除">${icon('trash')}</button>`
+    : answered
+      ? `<button class="icon-btn more" data-clearprog="${esc(p.id)}" title="清除作答進度" aria-label="清除作答進度">${icon('x')}</button>`
+      : '';
+  return `<div class="paper" role="button" tabindex="0" data-id="${esc(p.id)}" data-exam="${p.custom ? 'other' : p.exam}" aria-label="${esc(p.title)}">
+    ${more}
+    <span class="tag"><i></i>${esc(p.custom ? '自行匯入' : ex.short)}</span>
+    <span class="year">${p.custom ? esc(p.title) : esc(p.label || p.year)}</span>
+    <span class="unit">${p.custom ? '' : (ex.unit ? ex.unit + (p.round ? '　' : '') : '') + esc(p.round || '')}</span>
+    <span class="foot">${answered ? `<span class="progress-pill">作答中，已填 ${answered} 題</span>` : last ? `上次 ${new Date(last.date).toLocaleDateString('zh-TW')}` : '還沒做過'}
+      ${last && !answered ? `<span class="score-pill ${last.percent >= 80 ? 'good' : ''}">${last.percent}%</span>` : ''}</span>
+  </div>`;
+}
+
+$('#view-library').addEventListener('click', async (e) => {
+  const lv = e.target.closest('[data-level]');
+  if (lv) return (state.level = lv.dataset.level), renderLibrary();
+  const ex = e.target.closest('#exam-filters [data-exam]');
+  if (ex) return (state.exam = ex.dataset.exam), renderLibrary();
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    e.stopPropagation();
+    if (!confirm('確定刪除這份匯入的試題？')) return;
+    await api.deletePaper(del.dataset.del);
+    state.catalog = await api.getCatalog();
+    return renderLibrary();
+  }
+  const cp = e.target.closest('[data-clearprog]');
+  if (cp) {
+    e.stopPropagation();
+    if (!confirm('確定清除這份試卷的作答進度？')) return;
+    await api.clearProgress(cp.dataset.clearprog);
+    delete state.allProgress[cp.dataset.clearprog];
+    return renderLibrary();
+  }
+  const res = e.target.closest('[data-resume]');
+  if (res) return openPaper(res.dataset.resume);
+  const card = e.target.closest('.paper');
+  if (card) openPaper(card.dataset.id);
+});
+// ---------- 左邊選單：可以上下拖動調整順序（記在這台電腦） ----------
+(function navOrder() {
+  const box = $('#nav');
+  try {
+    const order = JSON.parse(localStorage.getItem('nav-order') || '[]');
+    for (const t of order) {
+      const b = box.querySelector(`[data-tab="${t}"]`);
+      if (b) box.appendChild(b);
+    }
+  } catch {}
+  let drag = null;
+  for (const b of box.querySelectorAll('button[data-tab]')) {
+    b.draggable = true;
+    b.title = '可以按住上下拖動，調整順序';
+    b.addEventListener('dragstart', (e) => {
+      drag = b;
+      b.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', b.dataset.tab);
+    });
+    b.addEventListener('dragend', () => {
+      b.classList.remove('dragging');
+      drag = null;
+      try {
+        localStorage.setItem('nav-order', JSON.stringify([...box.querySelectorAll('button[data-tab]')].map((x) => x.dataset.tab)));
+      } catch {}
+    });
+  }
+  box.addEventListener('dragover', (e) => {
+    if (!drag) return;
+    e.preventDefault();
+    const after = [...box.querySelectorAll('button[data-tab]:not(.dragging)')].find((x) => e.clientY < x.getBoundingClientRect().top + x.offsetHeight / 2);
+    if (after) box.insertBefore(drag, after);
+    else box.appendChild(drag);
+  });
+})();
+
+// ---------- 空白鍵：播放／暫停（Podcast 或聽力測驗的語音），打字的時候不算 ----------
+document.addEventListener('keydown', (e) => {
+  if (e.code !== 'Space' && e.key !== ' ') return;
+  if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
+  const t = e.target;
+  if (t.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+  const inExam = state.cur && !$('#view-exam')?.classList.contains('hidden');
+  const au = inExam ? $('#au') : !$('#view-listen').classList.contains('hidden') ? $('#pod-audio') : null;
+  if (!au) return;
+  e.preventDefault();
+  if (au.paused) au.play().catch(() => {});
+  else au.pause();
+});
+
+// ---------- 側邊欄「聽力」：點一下展開分類（測驗、英語 Podcast、澳洲 Podcast、BBC、VOA） ----------
+function placeListenSub() {
+  const b = $('#nav [data-tab="listen"]');
+  const sub = $('#listen-sub');
+  if (b && sub && b.nextElementSibling !== sub) b.after(sub);
+}
+function toggleListenSub(open) {
+  const sub = $('#listen-sub');
+  const show = open ?? sub.classList.contains('hidden');
+  sub.classList.toggle('hidden', !show);
+  $('#nav [data-tab="listen"]').setAttribute('aria-expanded', show);
+  try {
+    localStorage.setItem('listen-sub-open', show ? '1' : '');
+  } catch {}
+}
+placeListenSub();
+if (localStorage.getItem('listen-sub-open')) toggleListenSub(true);
+$('#nav').addEventListener('dragend', () => setTimeout(placeListenSub));
+$('#listen-sub').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-lsub]');
+  if (!b || !confirmLeave()) return;
+  leaveExam();
+  const g = b.dataset.lsub;
+  L.tab = g === 'exam' ? 'exam' : 'pod';
+  if (g !== 'exam' && L.group !== g) {
+    L.group = g;
+    L.feed = null;
+  }
+  showTab('listen');
+});
+const LISTEN_DESC = {
+  exam: '國中教育會考英語聽力、大考中心高中英聽試題示例、托福官方練習卷聽力（試題、語音檔和答案）。打開後上方有播放器，可以調整速度、重聽每一段。',
+  general: '英語學習 Podcast。可以看逐字稿和中文翻譯、一字一字跟著反白；「全部下載這個節目」之後點開就能直接用。',
+  au: '澳洲各方面：生活（醫療、租屋、工作、法律）、新聞、文化、原住民、澳洲口音和俚語。沒有逐字稿的集數可以用語音辨識產生。',
+  whv: '澳洲打工度假：簽證、找工作、88 天農場二簽、租屋、背包客和移居澳洲的真實經驗。沒有逐字稿的集數可以用語音辨識產生。',
+  bbc: 'BBC Learning English 的節目，大部分有官方逐字稿。',
+  voa: 'VOA Learning English（美國之音）：用較慢的語速和基本單字，內容屬於公共領域，大部分有官方逐字稿。',
+};
+const LISTEN_TITLE = { exam: '聽力測驗', general: '英語 Podcast', au: '澳洲 Podcast', whv: '澳洲打工度假', bbc: 'BBC Learning English', voa: 'VOA Learning English' };
+
+// ---------- 回到最上面（任何可以捲動的地方捲下去後，右下角出現按鈕） ----------
+let scrolled = null;
+document.addEventListener(
+  'scroll',
+  (e) => {
+    const el = e.target;
+    if (!(el instanceof HTMLElement) || el.closest('#pop')) return;
+    if (el.scrollTop > 400) {
+      scrolled = el;
+      $('#to-top').classList.remove('hidden');
+    } else if (el === scrolled) {
+      $('#to-top').classList.add('hidden');
+    }
+  },
+  true
+);
+$('#to-top').addEventListener('click', () => {
+  scrolled?.scrollTo({ top: 0, behavior: 'smooth' });
+  $('#to-top').classList.add('hidden');
+});
+
+// ---------- 聽力練習 ----------
+const L = { tab: 'exam', feeds: null, feed: null, data: {}, playing: null, rate: 1 };
+function renderListen() {
+  const g = L.tab === 'pod' ? L.group || 'general' : 'exam';
+  $('#listen-title').textContent = LISTEN_TITLE[g];
+  $('#listen-sub-desc').textContent = LISTEN_DESC[g];
+  $$('#listen-sub [data-lsub]').forEach((b) => b.setAttribute('aria-current', b.dataset.lsub === g && !$('#view-listen').classList.contains('hidden') ? 'page' : 'false'));
+  if (!$('#listen-sub').classList.contains('hidden')) placeListenSub();
+  else toggleListenSub(true);
+  if (L.tab === 'pod') return renderPodcasts();
+  const list = (state.catalog?.papers || []).filter((p) => p.listen);
+  const pa = $('#pod-audio');
+  if (pa && isFinite(pa.currentTime)) L.playPos = pa.currentTime;
+  $('#listen-body').innerHTML = list.length
+    ? ['listen', 'listen_hs', 'listen_toefl']
+        .map((ex) => [ex, list.filter((p) => p.exam === ex)])
+        .filter(([, l]) => l.length)
+        .map(([ex, l]) => `<section class="shelf"><h2>${esc(EXAMS[ex].name)}</h2><span class="src">${l.length} 份　來源：${esc(EXAMS[ex].src)}</span><div class="grid">${l.map(cardHtml).join('')}</div></section>`)
+        .join('')
+    : `<div class="empty"><b>還沒有聽力試題</b>按下面的按鈕，程式會到心測中心、大考中心、ETS 下載會考聽力、高中英聽和托福聽力練習卷（含語音檔）。<p style="margin-top:12px"><button class="btn accent" data-act="listen-refresh">上網更新題庫</button></p></div>`;
+}
+// 英語 Podcast：讀公開的 RSS，直接串流播放
+async function renderPodcasts() {
+  const body = $('#listen-body');
+  if (!L.feeds) {
+    body.innerHTML = '<p class="muted">讀取節目清單…</p>';
+    try {
+      L.feeds = await api.podcastFeeds();
+    } catch (e) {
+      body.innerHTML = `<p class="muted">${esc(errMsg(e))}</p>`;
+      return;
+    }
+  }
+  const feeds = L.feeds.filter((x) => (x.group || 'general') === (L.group || 'general'));
+  if (!feeds.find((x) => x.id === L.feed)) L.feed = feeds[0]?.id;
+  const f = feeds.find((x) => x.id === L.feed);
+  if (!f) {
+    body.innerHTML = '<p class="muted">這個分類還沒有節目，可以按「加入其他 Podcast」加入。</p><button class="btn subtle sm" data-pod="add">加入其他 Podcast（RSS 網址）</button>';
+    return;
+  }
+  const d = L.data[f.id];
+  const oldAu = $('#pod-audio');
+  if (oldAu && isFinite(oldAu.currentTime)) L.playPos = oldAu.currentTime;
+  body.innerHTML = `<div class="pod-top"><label>節目<select class="pick" id="pod-feed">${feeds.map((x) => `<option value="${esc(x.id)}" ${x.id === f.id ? 'selected' : ''}>${esc(x.name)}（${esc(x.level)}）</option>`).join('')}</select></label>
+      <button class="btn subtle sm" data-pod="refresh">重新整理</button><span class="spacer"></span><button class="btn subtle sm" data-pod="add">加入其他 Podcast（RSS 網址）</button></div>
+    <div class="pod-dl">${L.dl ? `<span class="spin"></span><span id="pod-dl-msg">${L.dl.done}/${L.dl.total}　${esc(L.dl.msg)}</span><button class="btn subtle sm" data-pod="dlstop">停止</button>`
+      : `<button class="btn sm" data-pod="dlall">全部下載這個節目</button><label class="muted"><input type="checkbox" id="pod-dl-asr" ${L.dlAsr === false ? '' : 'checked'}> 同時用語音辨識對時；沒有逐字稿的集數用語音辨識產生（每集要幾分鐘）</label>`}</div>
+    <div class="pod-player ${L.playing ? '' : 'hidden'}" id="pod-player">${L.playing ? playerHtml() : ''}</div>
+    ${d?.error ? `<div class="infobar warn"><span class="ic">${icon('info')}</span>${esc(d.error)}</div>` : ''}
+    ${d && !d.error ? `${d.desc ? `<p class="muted" style="font-size:13px">${esc(d.desc)}</p>${zhHtmlP(d.desc)}` : ''}<div class="pod-list">${d.episodes
+      .map((ep, i) => `<div class="pod-ep ${L.playing?.audio === ep.audio ? 'on' : ''}"><button class="icon-btn" data-ep="${i}" aria-label="播放">${icon('speaker')}</button>
+        <div class="pod-info"><b>${esc(ep.title)}</b>${zhHtmlP(ep.title, 'pod-zh-t')}<span class="muted">${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</span>${ep.desc ? `<p>${esc(ep.desc)}</p>${zhHtmlP(ep.desc)}` : ''}</div>
+        <button class="btn subtle sm" data-tr="${i}">逐字稿＋中文</button></div>
+        ${L.tr?.audio === ep.audio ? transcriptHtml(L.tr) : ''}`)
+      .join('')}</div>` : d ? '' : '<p class="muted">讀取節目中…</p>'}
+    <p class="muted" style="font-size:12px;margin-top:14px">Podcast 由各節目官方的公開 RSS 提供，直接從節目網站串流播放，版權屬於原作者。播放時可以反白或按住英文字查意思。</p>`;
+  // 重畫畫面時沿用同一個播放器，播放不會中斷、不會從頭開始
+  const nu = $('#pod-audio');
+  if (oldAu && nu && oldAu.dataset.key === nu.dataset.key) nu.replaceWith(oldAu);
+  else if (nu && L.playPos) nu.addEventListener('loadedmetadata', () => (nu.currentTime = L.playPos), { once: true }); // 回到上次聽到的地方，但不自動播放
+  const sel = $('#pod-feed');
+  sel.onchange = () => ((L.feed = sel.value), renderPodcasts());
+  if (d && !d.error) fillPodZh(d);
+  bindPlayer();
+  syncTranscript(true);
+  if (!d) {
+    try {
+      L.data[f.id] = await api.getPodcast(f.url);
+    } catch (e) {
+      L.data[f.id] = { error: `讀不到「${f.name}」：${errMsg(e)}`, episodes: [] };
+    }
+    await refreshCacheInfo(f);
+    if (L.tab === 'pod' && !$('#view-listen').classList.contains('hidden')) renderPodcasts();
+  } else if (!L.cacheLoaded?.[f.id]) {
+    (L.cacheLoaded ||= {})[f.id] = true;
+    await refreshCacheInfo(f);
+    renderPodcasts();
+  }
+}
+// 節目介紹、每一集的標題和說明的中文翻譯（一次整批翻、記住）
+L.zh = new Map();
+L.zhId = new Map();
+function zhHtmlP(text, cls = 'pod-zh') {
+  const t = (text || '').trim();
+  if (!t) return '';
+  if (!L.zhId.has(t)) L.zhId.set(t, L.zhId.size + 1);
+  const z = L.zh.get(t);
+  return `<p class="${cls}" data-zhid="${L.zhId.get(t)}">${z ? esc(z) : ''}</p>`;
+}
+async function fillPodZh(d) {
+  const texts = [d.desc, ...d.episodes.flatMap((e) => [e.title, e.desc])].map((x) => (x || '').trim()).filter((x) => x && !L.zh.has(x));
+  if (!texts.length || L.zhBusy) return;
+  L.zhBusy = true;
+  try {
+    for (let i = 0; i < texts.length; i += 40) {
+      const res = await api.translateMany(texts.slice(i, i + 40));
+      for (const t of texts.slice(i, i + 40)) {
+        const z = res?.[t.replace(/\s+/g, ' ').slice(0, 600)] || res?.[t];
+        if (z) L.zh.set(t, z);
+      }
+      for (const [t, id] of L.zhId) {
+        const z = L.zh.get(t);
+        if (z) $$(`[data-zhid="${id}"]`).forEach((el) => (el.textContent = z));
+      }
+    }
+  } catch {}
+  L.zhBusy = false;
+}
+function badges(ep) {
+  const c = L.cache?.[ep.audio];
+  if (!c) return '';
+  const b = [];
+  if (c.local) b.push('<span class="pod-badge">已下載</span>');
+  if (c.tr) b.push(`<span class="pod-badge${c.tr === 'ai' || c.tr === 'sync' ? ' ok' : ''}">${{ asr: '語音辨識逐字稿', ai: 'AI 逐字稿＋對時', sync: '逐字稿＋AI 對時' }[c.tr] || '逐字稿'}</span>`);
+  if (localStorage.getItem('tr-timing:' + ep.audio)) b.push('<span class="pod-badge">已對時</span>');
+  return b.length ? '　' + b.join('') : '';
+}
+const fmtDate = (s) => {
+  const d = new Date(s);
+  return isNaN(d) ? s : d.toLocaleDateString('zh-TW');
+};
+const fmtDur = (s) => (/^\d+$/.test(s) ? `${Math.floor(+s / 60)} 分鐘` : s);
+// 逐字稿：英文一句、中文一句；可以只看英文或只看中文翻譯。播放時目前唸到的句子會反白並自動捲動
+L.trSize = +localStorage.getItem('tr-size') || 16;
+function transcriptHtml(t) {
+  if (t.loading) return '<div class="tr-box" id="tr-box"><p class="muted">讀取逐字稿並翻譯成中文…（第一次要等一下）</p></div>';
+  if (t._gen) return `<div class="tr-box" id="tr-box"><p class="muted">用語音辨識產生逐字稿中…</p><p class="muted" id="tr-status">${esc(t._asrMsg || '')}</p></div>`;
+  if (t.error) {
+    const none = /NO_TRANSCRIPT|沒有這一集公開的逐字稿|找不到/.test(t.error);
+    return `<div class="tr-box" id="tr-box"><p class="muted">${esc(t.error.replace('NO_TRANSCRIPT:', ''))}</p>
+      ${t.ep ? `<p><button class="btn sm accent" data-trgen>用語音辨識產生逐字稿＋中文翻譯</button></p><p class="muted" style="font-size:12px">${none ? '這個節目網路上沒有免費的逐字稿。' : ''}軟體會把這一集聽一遍，寫出聽到的英文（一般會有一些錯字，沒有標點），再翻成中文；每個字的時間也會一起對好。大約要等音檔長度的 1/5 時間。</p>` : ''}
+      ${t.link ? `<a href="#" data-open="${esc(t.link)}">到節目網頁看</a>` : ''}</div>`;
+  }
+  const mode = L.trMode || 'both';
+  const missing = t.lines.some((l) => l.en && !l.zh);
+  const live = L.playing?.audio === t.audio;
+  return `<div class="tr-box ${L.trBig ? 'big' : ''}" id="tr-box" style="--tr-size:${L.trSize}px">
+    <div class="tr-tools"><b>${t.engine === 'whisper' ? 'AI 語音辨識逐字稿（可能有少數錯字）' : t.source === 'asr' ? '逐字稿（語音辨識產生，可能有錯字）' : '逐字稿'}</b>
+      ${L.trBig && live ? `<button class="btn sm" data-trp="toggle">${icon('speaker')}播放／暫停</button><button class="btn subtle sm" data-trp="back10">倒退 10 秒</button>` : ''}
+      <span class="spacer"></span>
+      ${[['both', '中英對照'], ['en', '只看英文'], ['zh', '中文翻譯'], ['hide', '遮住英文（聽寫）']].map(([k, n]) => `<button class="chip" data-trmode="${k}" aria-pressed="${mode === k}">${n}</button>`).join('')}
+      <span class="tr-sep"></span>
+      <button class="btn subtle sm" data-trsize="-1" aria-label="字變小">A−</button><button class="btn subtle sm" data-trsize="1" aria-label="字變大">A＋</button>
+      <button class="btn subtle sm" data-trbig>${L.trBig ? '縮小' : '放大'}</button>
+      ${live ? `<button class="btn subtle sm" data-trnow title="捲回正在唸的句子">回到正在唸的</button>
+      <button class="btn subtle sm" data-trauto title="用離線語音辨識聽一遍音檔，找出每個字的時間">${t._align === 'asr' ? '重新自動校正' : '自動校正'}</button>` : ''}
+      ${live ? `<button class="btn ${L.trAlign ? 'accent' : 'subtle'} sm" data-tralign title="反白跟聲音對不上時：打開後，聽到哪一句開始唸，就點那一句">${L.trAlign ? '對齊中（點正在唸的句子）' : '對齊'}</button>` : ''}
+      <a href="#" class="btn subtle sm" data-open="${esc(t.link)}">節目網頁</a></div>
+    ${live ? '<button class="tr-now-fab hidden" data-trnow title="回到正在唸的句子">回到正在唸的句子</button>' : ''}
+    ${missing ? `<div class="infobar"><span class="ic">${icon('info')}</span>有 ${t.lines.filter((l) => l.en && !l.zh).length} 句還沒翻成中文。<a href="#" data-trzh>重新翻譯</a></div>` : ''}
+    <div class="tr-lines">${t.lines
+      .map((l, i) => `<div class="tr-line${l.intro || l.outro ? ' tr-extra' : ''}" data-tl="${i}">${l.intro || l.outro ? `<span class="tr-tag">${l.intro ? '片頭' : '片尾'}（逐字稿沒寫，語音辨識聽寫）</span>` : ''}${live ? `<span class="tr-btns"><button class="tr-go" data-tlgo="${i}" title="從這一句開始聽" aria-label="從這一句開始聽">▶</button></span>` : ''}${mode !== 'zh' ? `<div class="tr-en${mode === 'hide' ? ' tr-hide' : ''}" ${mode === 'hide' ? 'data-reveal' : ''}>${wordsOf(l.en).map((w, k) => `<span class="tw${w.speak ? '' : ' spk'}" data-w="${k}">${esc(w.t)}</span>`).join(' ')}</div>` : ''}${mode !== 'en' && mode !== 'hide' ? (l.zh ? `<div class="tr-zh">${esc(l.zh)}</div>` : mode === 'zh' ? `<div class="tr-zh muted">（${esc(l.en.slice(0, 40))}… 還沒翻譯）</div>` : '') : ''}</div>`)
+      .join('')}</div>
+    <p class="muted" style="font-size:12px;margin:8px 0 0" id="tr-status">${live ? alignStatus(t) : '按左邊的喇叭播放這一集，逐字稿會一字一字跟著反白。'}${t.engine === 'whisper' ? '這一集沒有官方逐字稿，英文是 AI 聽音檔寫出來的' : '英文逐字稿來自節目網頁'}，中文是機器翻譯，僅供參考。</p></div>`;
+}
+// 只重畫逐字稿那一塊（不動播放器）
+function renderTranscript() {
+  const box = $('#tr-box');
+  if (!box || !L.tr) return renderPodcasts();
+  box.outerHTML = transcriptHtml(L.tr);
+  syncTranscript(true);
+}
+function alignStatus(t) {
+  if (t._asrMsg) return t._asrMsg + '　';
+  const how = t.engine === 'whisper' && t._align === 'asr' ? 'AI 語音辨識時已經對好每個字的時間' : t._align === 'asr' ? `已用語音辨識自動校正（${t._asrRate || ''}的字直接對到聲音，其餘依前後推算）` : t._align === 'audio' ? '已依音檔裡的停頓對時（會略過片頭）' : t._align === 'busy' ? '正在分析音檔對時…（先用估算的）' : '依句子長短估算（可能差幾秒）';
+  const n = Object.keys(anchorsOf(t)).length;
+  return `播放時一字一字反白：${how}${n ? `，另有 ${n} 個手動對齊點 <a href="#" data-tralign-clear>清除</a>` : ''}。對不上時按「對齊」，再點正在唸的句子。按句子前面的 ▶ 可以從那一句開始聽。`;
+}
+const anchorKey = (t) => 'tr-anchor:' + t.audio;
+function anchorsOf(t) {
+  try {
+    return JSON.parse(localStorage.getItem(anchorKey(t)) || '{}');
+  } catch {
+    return {};
+  }
+}
+// 每一句的開始時間：音檔分析（或估算）＋手動對齊點
+function timingOf(t) {
+  if (t._timing === undefined) {
+    try {
+      t._timing = JSON.parse(localStorage.getItem('tr-timing:' + t.audio) || 'null') || t.timing || null; // 手機版：事先用語音辨識對好的時間
+    } catch {
+      t._timing = null;
+    }
+    if (t._timing && t._timing.lines?.length !== t.lines.length) t._timing = null;
+    if (t._timing) (t._align = 'asr'), (t._asrRate = t._timing.rate);
+  }
+  return t._timing;
+}
+function timesOf(t, dur) {
+  const tm = timingOf(t);
+  if (tm) {
+    t._auto = tm.lines.map((ws) => ws[0] ?? 0);
+    t._end = tm.end || dur;
+    t._t = applyAnchors(t._auto, t._end, anchorsOf(t));
+    return t._t;
+  }
+  if (!t._auto || t._autoDur !== dur) {
+    const cached = (() => {
+      try {
+        return JSON.parse(localStorage.getItem('tr-pauses:' + t.audio) || 'null');
+      } catch {
+        return null;
+      }
+    })();
+    const w = t.lines.map((l) => lineWeight(l.en));
+    if (cached?.p && Math.abs(cached.dur - dur) < 2) {
+      const r = alignLines(w, cached.p.map(([s, e]) => ({ s, e, t: (s + e) / 2, d: e - s })), dur);
+      Object.assign(t, { _auto: r.starts, _end: r.end, _align: 'audio' });
+    } else {
+      const r = alignLines(w, [], dur);
+      Object.assign(t, { _auto: r.starts, _end: dur * 0.98, _align: t._align === 'busy' ? 'busy' : 'guess' });
+      analyzeAudio(t);
+    }
+    t._autoDur = dur;
+  }
+  t._t = applyAnchors(t._auto, t._end, anchorsOf(t));
+  return t._t;
+}
+// 下載音檔、找出停頓（結果記下來，下次不用再分析）
+async function analyzeAudio(t) {
+  if (t._align === 'busy' || t._analyzed) return;
+  t._align = 'busy';
+  t._analyzed = true;
+  try {
+    const url = await api.podcastAudio(t.audio);
+    const buf = await (await fetch(url)).arrayBuffer();
+    const ctxA = new OfflineAudioContext(1, 1, 8000);
+    const audio = await ctxA.decodeAudioData(buf);
+    const ch = audio.getChannelData(0);
+    const pauses = findPauses(envelope(ch, audio.sampleRate));
+    localStorage.setItem('tr-pauses:' + t.audio, JSON.stringify({ dur: audio.duration, p: pauses.map((p) => [+p.s.toFixed(2), +p.e.toFixed(2)]) }));
+    t._autoDur = null;
+    t._align = 'audio';
+  } catch (e) {
+    console.warn('analyze audio', e);
+    t._align = 'guess';
+  }
+  if (L.tr === t) {
+    const st = $('#tr-status');
+    if (st) st.innerHTML = alignStatus(t) + '英文逐字稿來自節目網頁，中文是機器翻譯，僅供參考。';
+    syncTranscript(true);
+  }
+}
+// 跟讀：用裝置的語音辨識（iPhone 的 Safari、Chrome 有）聽你唸這一句，標出唸對、沒唸到的字
+function shadowLine(i, btn) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const line = L.tr?.lines?.[i];
+  if (!line) return;
+  const box = btn.closest('.tr-line');
+  let out = box.querySelector('.tr-shadow');
+  if (!out) (out = document.createElement('div')), (out.className = 'tr-shadow'), box.append(out);
+  if (!SR) return (out.textContent = '這個瀏覽器沒有語音辨識，沒辦法跟讀評分（iPhone 請用 Safari）。');
+  const au = $('#pod-audio');
+  au?.pause();
+  const rec = new SR();
+  rec.lang = 'en-US';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  out.innerHTML = '🎤 請唸這一句…（唸完停一下就會評分）';
+  btn.classList.add('on');
+  rec.onresult = (ev) => {
+    const said = ev.results[0][0].transcript;
+    const norm = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, '');
+    const heard = new Set(said.split(/\s+/).map(norm).filter(Boolean));
+    const words = wordsOf(line.en).filter((w) => w.speak);
+    const ok = words.filter((w) => heard.has(norm(w.t)));
+    const pct = words.length ? Math.round((ok.length / words.length) * 100) : 0;
+    out.innerHTML = `<b class="${pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'low'}">${pct} 分</b> ${pct >= 80 ? '唸得很好！' : pct >= 50 ? '還不錯，紅色的字再練練。' : '再聽一次原音，跟著唸看看。'}<div class="tr-sw">${words.map((w) => `<span class="${heard.has(norm(w.t)) ? 'ok' : 'miss'}">${esc(w.t)}</span>`).join(' ')}</div><small>聽到你唸：${esc(said)}</small>`;
+  };
+  rec.onerror = (ev) => (out.textContent = ev.error === 'not-allowed' ? '請允許使用麥克風（設定 → Safari → 麥克風）。' : '沒聽清楚，再按一次 🎤 試試看。');
+  rec.onend = () => btn.classList.remove('on');
+  try { rec.start(); } catch { out.textContent = '沒辦法開始錄音，請再試一次。'; }
+}
+function syncTranscript(force) {
+  const au = $('#pod-audio');
+  const box = $('#tr-box');
+  const t = L.tr;
+  if (!au || !box || !t?.lines || L.playing?.audio !== t.audio || !isFinite(au.duration) || !au.duration) return;
+  const times = timesOf(t, au.duration);
+  if (L.loop != null && times[L.loop] != null) { // 重複這一句：唸到下一句的開頭就跳回這一句
+    const ls = times[L.loop], le = L.loop + 1 < times.length ? times[L.loop + 1] : t._end;
+    if (au.currentTime >= le - 0.05 || au.currentTime < ls - 0.5) au.currentTime = ls;
+  }
+  const now = au.currentTime;
+  let i = 0;
+  while (i + 1 < times.length && times[i + 1] <= now) i++;
+  const end = i + 1 < times.length ? times[i + 1] : t._end;
+  const tm = timingOf(t);
+  const shift = tm ? times[i] - t._auto[i] : 0; // 有手動對齊點時整句一起移動
+  const wt = tm ? tm.lines[i].map((x) => x + shift) : wordTimes(t.lines[i].en, times[i], Math.max(times[i] + 0.5, end - 0.25));
+  let k = 0;
+  while (k + 1 < wt.length && wt[k + 1] <= now) k++;
+  if (now < times[0]) k = -1;
+  const lineChanged = i !== t._cur;
+  if (!force && !lineChanged && k === t._curW) return;
+  t._cur = i;
+  t._curW = k;
+  const el = box.querySelector(`[data-tl="${i}"]`);
+  if (lineChanged || force) {
+    box.querySelectorAll('.tr-line.now').forEach((x) => x.classList.remove('now'));
+    el?.classList.add('now');
+  }
+  box.querySelectorAll('.tw.on').forEach((x) => x.classList.remove('on'));
+  if (k >= 0) el?.querySelector(`.tw[data-w="${k}"]`)?.classList.add('on');
+  const list = box.querySelector('.tr-lines');
+  if (el && list && (lineChanged || force) && !L.trHold) list.scrollTo({ top: el.offsetTop - list.offsetTop - list.clientHeight / 3, behavior: force ? 'auto' : 'smooth' });
+  updateNowFab();
+}
+// 正在唸的句子不在畫面上時，逐字稿右下角出現「回到正在唸的句子」
+function updateNowFab() {
+  const box = $('#tr-box');
+  const fab = box?.querySelector('.tr-now-fab');
+  const list = box?.querySelector('.tr-lines');
+  const el = box?.querySelector('.tr-line.now');
+  if (!fab || !list) return;
+  let away = false;
+  if (el) {
+    const a = el.getBoundingClientRect();
+    const b = list.getBoundingClientRect();
+    const v = { top: Math.max(b.top, 0), bottom: Math.min(b.bottom, innerHeight) };
+    away = a.bottom < v.top || a.top > v.bottom;
+  }
+  fab.classList.toggle('hidden', !away);
+}
+function jumpToNow() {
+  clearTimeout(L.trHoldT);
+  L.trHold = false;
+  const box = $('#tr-box');
+  const el = box?.querySelector('.tr-line.now');
+  if (!el) return syncTranscript(true);
+  el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  updateNowFab();
+}
+document.addEventListener('scroll', () => updateNowFab(), true);
+// 自動校正：下載音檔 → 解碼成 16kHz → 分段送去離線語音辨識 → 把辨識出的字對到逐字稿
+// ---------- 語音辨識（離線 Vosk） ----------
+async function ensureAsr(say) {
+  let stt = await api.asrStatus();
+  if (!stt.pkg || !stt.model) {
+    say('第一次使用：正在安裝語音辨識（套件約 7MB＋英文模型約 40MB，只要一次，請稍等 1～3 分鐘）…');
+    stt = await api.asrPrepare();
+  }
+}
+// 下載音檔 → 解碼成 16kHz → 分段送去辨識，回傳 {words: [{w,s,e}], duration}
+async function asrWords(audio, say) {
+  await ensureAsr(say);
+  say('讀取音檔…');
+  const url = await api.podcastAudio(audio);
+  const buf = await (await fetch(url)).arrayBuffer();
+  const dec = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(buf);
+  const f = dec.getChannelData(0);
+  const sid = await api.asrBegin(dec.sampleRate);
+  const step = dec.sampleRate * 15;
+  for (let i = 0; i < f.length; i += step) {
+    if (L.dl?.stop) throw new Error('已停止');
+    say(`語音辨識中… ${Math.round((i / f.length) * 100)}%（約需音檔長度的 1/5 時間）`);
+    const part = f.subarray(i, i + step);
+    const pcm = new Int16Array(part.length);
+    for (let k = 0; k < part.length; k++) pcm[k] = Math.max(-32768, Math.min(32767, part[k] * 32767));
+    const bytes = new Uint8Array(pcm.buffer);
+    let bin = '';
+    for (let k = 0; k < bytes.length; k += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(k, k + 0x8000));
+    await api.asrFeed(sid, btoa(bin));
+  }
+  return { words: await api.asrEnd(sid), duration: dec.duration };
+}
+// 辨識出來的字 → 一句一句（依停頓分句），同時得到每個字的時間
+function wordsToLines(words) {
+  const lines = [];
+  const times = [];
+  let cur = [];
+  const flush = () => {
+    if (!cur.length) return;
+    let t = cur.map((w) => w.w).join(' ').replace(/\bi\b/g, 'I').replace(/\bi'(m|ll|ve|d)\b/g, "I'$1");
+    t = t[0].toUpperCase() + t.slice(1) + '.';
+    lines.push(t);
+    times.push(cur.map((w) => +w.s.toFixed(2)));
+    cur = [];
+  };
+  words.forEach((w, i) => {
+    const gap = i ? w.s - words[i - 1].e : 0;
+    if (cur.length && (gap > 0.7 || (cur.length >= 22 && gap > 0.25) || cur.length >= 36)) flush();
+    cur.push(w);
+  });
+  flush();
+  return { lines, times };
+}
+function saveTiming(audio, tm) {
+  try {
+    localStorage.setItem('tr-timing:' + audio, JSON.stringify(tm));
+  } catch {}
+}
+// 沒有逐字稿的節目：用語音辨識產生逐字稿＋中文翻譯，時間也直接對好
+async function generateTranscript(ep, say, got) {
+  const { words, duration } = got || (await asrWords(ep.audio, say));
+  if (words.length < 20) throw new Error('這一集辨識不出英文（可能是音樂或其他語言）');
+  const { lines, times } = wordsToLines(words);
+  say('翻譯逐字稿…');
+  const res = await api.saveTranscript(ep.audio, lines, ep.link || '');
+  const tm = { lines: times, end: words.at(-1).e || duration, rate: '100%' };
+  saveTiming(ep.audio, tm);
+  localStorage.removeItem('tr-anchor:' + ep.audio);
+  return res;
+}
+// 有逐字稿：用語音辨識找出每個字的時間；對不起來時改用辨識結果當逐字稿
+async function correctTiming(ep, lines, say, ask) {
+  const got = await asrWords(ep.audio, say);
+  const r = alignWords(lines.map((l) => l.en), got.words);
+  if (!r.matched || r.matched < r.total * 0.3) {
+    if (!ask || confirm(`網頁上的逐字稿和聲音只對到 ${r.matched}/${r.total} 個字，可能不是這一集的內容。\n要改用語音辨識產生的逐字稿嗎？（會有一些錯字）`)) return { replaced: await generateTranscript(ep, say, got) };
+    throw new Error(`辨識出的字和逐字稿對不起來（只對到 ${r.matched}/${r.total} 個字）`);
+  }
+  const rate = `${Math.round((r.matched / r.total) * 100)}%`;
+  // 逐字稿沒寫到的片頭、片尾：把聽到的話補進逐字稿（含中文翻譯），時間也一起對好
+  const ex = extraLines(r);
+  let extended = null;
+  if (ex.pre.length || ex.post.length) {
+    say('把逐字稿沒寫的片頭／片尾補進去…');
+    try {
+      extended = await api.extendTranscript(ep.audio, ex.pre.map((x) => x.en), ex.post.map((x) => x.en));
+    } catch {}
+  }
+  const body = r.lines.map((ws) => ws.map((x) => +x.toFixed(2)));
+  const tm = { lines: extended ? [...ex.pre.map((x) => x.times), ...body, ...ex.post.map((x) => x.times)] : body, end: r.end || got.duration, rate };
+  saveTiming(ep.audio, tm);
+  localStorage.removeItem('tr-anchor:' + ep.audio);
+  return { tm, rate, extended };
+}
+function trSay(t) {
+  return (msg) => {
+    t._asrMsg = msg;
+    const st = $('#tr-status');
+    if (st && L.tr === t) st.innerHTML = esc(msg);
+  };
+}
+async function autoCorrect(t) {
+  try {
+    const r = await correctTiming(t.ep || { audio: t.audio, link: t.link }, t.lines, trSay(t), true);
+    if (r.replaced) Object.assign(t, { lines: r.replaced.lines, source: 'asr', _timing: undefined, _auto: null, _asrMsg: '' });
+    else Object.assign(t, { _timing: r.tm, _align: 'asr', _asrRate: r.rate, _asrMsg: '' }, r.extended ? { lines: r.extended.lines } : {});
+    markCached(t.audio, r.replaced ? 'asr' : null);
+  } catch (e) {
+    t._asrMsg = '';
+    toastError(e);
+  }
+  t._asrBusy = false;
+  if (L.tr === t) renderTranscript();
+}
+async function genForCurrent(t) {
+  t._asrBusy = true;
+  t.error = null;
+  t.lines = null;
+  t._gen = true;
+  renderTranscript();
+  try {
+    const res = await generateTranscript(t.ep, trSay(t));
+    Object.assign(t, { lines: res.lines, source: 'asr', link: t.ep.link, _timing: undefined, _auto: null, _asrMsg: '', _gen: false });
+    markCached(t.audio, 'asr');
+  } catch (e) {
+    Object.assign(t, { error: `產生逐字稿失敗：${errMsg(e)}`, _asrMsg: '', _gen: false });
+  }
+  t._asrBusy = false;
+  if (L.tr === t) renderTranscript();
+}
+function markCached(audio, tr) {
+  L.cache ||= {};
+  const c = (L.cache[audio] ||= { tr: '', local: '' });
+  if (tr) c.tr = tr;
+}
+
+// ---------- 全部下載：音檔＋逐字稿＋中文翻譯（＋語音辨識對時），之後點開就能直接用 ----------
+async function refreshCacheInfo(f) {
+  const d = L.data[f.id];
+  if (!d?.episodes?.length) return;
+  try {
+    L.cache = { ...(L.cache || {}), ...(await api.podcastCacheInfo(d.episodes.map((e) => e.audio))) };
+  } catch {}
+}
+// 下載一個節目的每一集：音檔、逐字稿＋中文翻譯，勾選語音辨識時也對好時間（沒有逐字稿的用辨識產生）
+async function downloadFeed(f, eps, useAsr, show, stopped) {
+  const fails = [];
+  L.cache ||= {};
+  for (const ep of eps) {
+    if (stopped()) break;
+    const name = ep.title.slice(0, 40);
+    const info = { link: ep.link || '', audio: ep.audio, title: ep.title, date: ep.date, pages: ep.pages || [], feed: f.url };
+    try {
+      show(`${name}：下載音檔…`);
+      const local = await api.podcastAudio(ep.audio);
+      (L.cache[ep.audio] ||= { tr: '', local: '' }).local = local;
+      let tr = null;
+      show(`${name}：找逐字稿並翻譯…`);
+      try {
+        tr = await api.getTranscript(info.link, false, info);
+        markCached(ep.audio, tr.source || 'page');
+      } catch (e) {
+        if (!useAsr) throw e;
+      }
+      if (useAsr && !localStorage.getItem('tr-timing:' + ep.audio)) {
+        const say = (m) => show(`${name}：${m}`);
+        if (tr) {
+          const r = await correctTiming(info, tr.lines, say, false);
+          if (r.replaced) markCached(ep.audio, 'asr');
+        } else {
+          await generateTranscript(info, say);
+          markCached(ep.audio, 'asr');
+        }
+      }
+    } catch (e) {
+      if (stopped()) break;
+      fails.push(`${name}（${errMsg(e).replace(/^NO_TRANSCRIPT:/, '')}）`);
+    }
+    show.done?.();
+  }
+  return fails;
+}
+async function downloadAll() {
+  const f = L.feeds.find((x) => x.id === L.feed) || L.feeds[0];
+  const eps = L.data[f.id]?.episodes || [];
+  const useAsr = $('#pod-dl-asr')?.checked ?? true;
+  L.dl = { stop: false, done: 0, total: eps.length, msg: '', feed: f.id };
+  const show = (msg) => {
+    L.dl.msg = msg;
+    const el = $('#pod-dl-msg');
+    if (el) el.textContent = `${L.dl.done}/${L.dl.total}　${msg}`;
+  };
+  show.done = () => {
+    L.dl.done++;
+    if (L.tab === 'pod' && $('#listen-body .pod-list')) renderPodcasts();
+  };
+  renderPodcasts();
+  const fails = await downloadFeed(f, eps, useAsr, show, () => L.dl?.stop);
+  const stopped = L.dl.stop;
+  L.dl = null;
+  renderPodcasts();
+  alert(`${stopped ? '已停止。' : '全部下載完成。'}${fails.length ? `\n\n這幾集沒有完成：\n${fails.slice(0, 8).join('\n')}${fails.length > 8 ? `\n…等 ${fails.length} 集` : ''}` : ''}`);
+}
+
+// ---------- 設定：全部資料下載（考卷、聽力語音檔、考卷翻譯、所有 Podcast） ----------
+const BIG = { stop: false, running: false };
+function bigSay(msg) {
+  const el = $('#big-dl-msg');
+  if (el) el.textContent = msg;
+}
+async function downloadEverything() {
+  const want = Object.fromEntries($$('#big-dl [data-big]').map((c) => [c.dataset.big, c.checked]));
+  Object.assign(BIG, { stop: false, running: true });
+  const btn = $('#big-dl-go');
+  btn.textContent = '停止';
+  const fails = [];
+  const stopped = () => BIG.stop;
+  try {
+    if (want.papers) {
+      const papers = state.catalog.papers.filter((p) => p.exam !== 'cert');
+      for (const [i, p] of papers.entries()) {
+        if (stopped()) break;
+        bigSay(`考卷和聽力語音檔 ${i + 1}/${papers.length}：${p.title || p.id}`);
+        try {
+          await api.loadPaper(p.id);
+        } catch (e) {
+          fails.push(`${p.title || p.id}（${errMsg(e)}）`);
+        }
+      }
+      if (!stopped()) {
+        bigSay('整理題庫文字（給單字索引和翻譯用）…');
+        await loadCorpus().catch(() => {});
+        await scanAll().catch(() => {});
+      }
+    }
+    if (want.zh && !stopped()) {
+      const ids = Object.keys(state.corpus || {}).filter((id) => Object.keys(state.corpus[id]?.questions || {}).length);
+      for (const [i, id] of ids.entries()) {
+        if (stopped()) break;
+        bigSay(`考卷中文翻譯 ${i + 1}/${ids.length}`);
+        try {
+          await api.paperZh(id, zhUnits(state.corpus[id]));
+        } catch (e) {
+          fails.push(`翻譯 ${id}（${errMsg(e)}）`);
+        }
+      }
+    }
+    if (want.pod && !stopped()) {
+      L.feeds ||= await api.podcastFeeds();
+      for (const [fi, f] of L.feeds.entries()) {
+        if (stopped()) break;
+        bigSay(`Podcast ${fi + 1}/${L.feeds.length}：${f.name}（讀取節目清單）`);
+        let d;
+        try {
+          d = L.data[f.id] = await api.getPodcast(f.url);
+        } catch (e) {
+          fails.push(`${f.name}（${errMsg(e)}）`);
+          continue;
+        }
+        const eps = d.episodes || [];
+        let k = 0;
+        const show = (m) => bigSay(`Podcast ${fi + 1}/${L.feeds.length}：${f.name}　第 ${k + 1}/${eps.length} 集　${m}`);
+        show.done = () => k++;
+        fails.push(...(await downloadFeed(f, eps, want.asr, show, stopped)).map((x) => `${f.name}：${x}`));
+      }
+    }
+  } finally {
+    BIG.running = false;
+    btn.textContent = '開始全部下載';
+  }
+  bigSay(`${stopped() ? '已停止' : '全部下載完成'}${fails.length ? `，有 ${fails.length} 項沒有完成` : ''}。`);
+  if (fails.length) alert(`這些沒有完成（可以再按一次補下載，已經下載的會跳過）：\n${fails.slice(0, 12).join('\n')}${fails.length > 12 ? `\n…等 ${fails.length} 項` : ''}`);
+}
+$('#big-dl-go')?.addEventListener('click', () => {
+  if (BIG.running) {
+    BIG.stop = true;
+    L.dl && (L.dl.stop = true);
+    bigSay('停止中…（等目前這一步完成）');
+    return;
+  }
+  if (!confirm('要開始全部下載嗎？\n會花比較久（有勾語音辨識的話可能要好幾個小時），下載中可以繼續使用軟體，也可以隨時停止。已經下載過的會跳過。')) return;
+  downloadEverything();
+});
+function playerHtml() {
+  const p = L.playing;
+  return `<div class="pod-now"><b>${esc(p.title)}</b><span class="muted">${esc(p.feed)}</span></div>
+    <audio id="pod-audio" controls preload="auto" data-key="${esc(p.audio)}" data-title="${esc(p.title)}" src="${esc(L.cache?.[p.audio]?.local || p.audio.replace('/proto/http/', '/proto/https/'))}"></audio>
+    <button class="btn subtle sm" data-pod="back10">倒退 10 秒</button>
+    <label class="au-rate">速度<select class="pick" id="pod-rate" style="min-width:80px">${[0.75, 0.9, 1, 1.1, 1.25].map((r) => `<option value="${r}" ${r === L.rate ? 'selected' : ''}>${r}×</option>`).join('')}</select></label>`;
+}
+function bindPlayer() {
+  const au = $('#pod-audio');
+  if (!au) return;
+  au.playbackRate = L.rate;
+  $('#pod-rate').onchange = (e) => ((L.rate = +e.target.value), (au.playbackRate = L.rate));
+  if (!au._trBound) {
+    au._trBound = true;
+    au.addEventListener('timeupdate', () => syncTranscript(false));
+    au.addEventListener('loadedmetadata', () => syncTranscript(true));
+    au.addEventListener('seeked', () => syncTranscript(true));
+  }
+}
+// 同一時間只播一個音檔：開始播考卷聽力就停掉 Podcast，反過來也一樣（不然會聽到兩個聲音、內容跟標題對不上）
+document.addEventListener('play', (e) => {
+  for (const m of document.querySelectorAll('audio, video')) if (m !== e.target && !m.paused) m.pause();
+}, true);
+// 使用者自己捲動逐字稿時，暫停自動捲動 6 秒
+document.addEventListener('wheel', (e) => {
+  if (!e.target.closest?.('.tr-lines')) return;
+  clearTimeout(L.trHoldT);
+  L.trHold = true;
+  L.trHoldT = setTimeout(() => (L.trHold = false), 6000);
+}, { passive: true });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && L.trBig) (L.trBig = false), renderTranscript();
+});
+
+$('#view-listen').addEventListener('change', (e) => {
+  if (e.target.id === 'pod-dl-asr') L.dlAsr = e.target.checked;
+});
+$('#view-listen').addEventListener('click', async (e) => {
+  const lt = e.target.closest('[data-ltab]');
+  if (lt) return (L.tab = lt.dataset.ltab), renderListen();
+  const ep = e.target.closest('[data-ep]');
+  if (ep) {
+    const f = L.feeds.find((x) => x.id === L.feed) || L.feeds[0];
+    const it = L.data[f.id].episodes[+ep.dataset.ep];
+    L.playing = { ...it, feed: f.name };
+    L.playPos = 0;
+    renderPodcasts();
+    $('#pod-audio')?.play().catch(() => {}); // 只有按播放鍵的時候才開始播
+    return;
+  }
+  const trm = e.target.closest('[data-trmode]');
+  if (trm) return (L.trMode = trm.dataset.trmode), renderTranscript();
+  const tsz = e.target.closest('[data-trsize]');
+  if (tsz) {
+    L.trSize = Math.min(34, Math.max(13, L.trSize + 2 * +tsz.dataset.trsize));
+    localStorage.setItem('tr-size', L.trSize);
+    return renderTranscript();
+  }
+  if (e.target.closest('[data-trbig]')) return (L.trBig = !L.trBig), renderTranscript();
+  if (e.target.closest('[data-trnow]')) return jumpToNow();
+  if (e.target.closest('[data-trgen]')) {
+    if (L.tr?.ep && !L.tr._asrBusy) genForCurrent(L.tr);
+    return;
+  }
+  if (e.target.closest('[data-trauto]')) {
+    if (!L.tr || L.tr._asrBusy) return;
+    L.tr._asrBusy = true;
+    return autoCorrect(L.tr);
+  }
+  if (e.target.closest('[data-tralign]')) return (L.trAlign = !L.trAlign), renderTranscript();
+  if (e.target.closest('[data-tralign-clear]')) {
+    e.preventDefault();
+    localStorage.removeItem(anchorKey(L.tr));
+    return renderTranscript();
+  }
+  const aln = L.trAlign && !e.target.closest('[data-tlgo]') && e.target.closest('.tr-line');
+  if (aln && L.tr) {
+    const au = $('#pod-audio');
+    if (!au) return;
+    const a = anchorsOf(L.tr);
+    a[+aln.dataset.tl] = Math.max(0, au.currentTime - 0.4); // 聽到再點，大約慢 0.4 秒
+    localStorage.setItem(anchorKey(L.tr), JSON.stringify(a));
+    aln.classList.add('flash');
+    setTimeout(() => aln.classList.remove('flash'), 400);
+    const st = $('#tr-status');
+    if (st) st.innerHTML = alignStatus(L.tr) + '英文逐字稿來自節目網頁，中文是機器翻譯，僅供參考。';
+    return syncTranscript(true);
+  }
+  const rv = e.target.closest('[data-reveal]');
+  if (rv && !e.target.closest('button')) return rv.classList.toggle('tr-hide');
+  const rp = e.target.closest('[data-tlrep]');
+  if (rp) {
+    const i = +rp.dataset.tlrep;
+    L.loop = L.loop === i ? null : i;
+    const au = $('#pod-audio');
+    if (L.loop != null && au && L.tr?.lines && isFinite(au.duration)) (au.currentTime = timesOf(L.tr, au.duration)[i] || 0), au.play();
+    return renderTranscript();
+  }
+  const sh = e.target.closest('[data-tlsay]');
+  if (sh) return shadowLine(+sh.dataset.tlsay, sh);
+  const go = e.target.closest('[data-tlgo]');
+  if (go) {
+    const au = $('#pod-audio');
+    if (au && L.tr?.lines && isFinite(au.duration)) (au.currentTime = timesOf(L.tr, au.duration)[+go.dataset.tlgo] || 0), au.play();
+    return;
+  }
+  const trp = e.target.closest('[data-trp]')?.dataset.trp;
+  if (trp) {
+    const au = $('#pod-audio');
+    if (!au) return;
+    if (trp === 'toggle') au.paused ? au.play() : au.pause();
+    else au.currentTime = Math.max(0, au.currentTime - 10);
+    return;
+  }
+  if (e.target.closest('[data-trzh]')) {
+    e.preventDefault();
+    const t = L.tr;
+    if (!t?.ep) return;
+    const box = $('#tr-box .infobar');
+    if (box) box.innerHTML = '翻譯中…';
+    try {
+      const res = await api.getTranscript(t.ep.link, false, t.ep);
+      if (L.tr === t) Object.assign(L.tr, { lines: res.lines });
+    } catch (err) {
+      toastError(err);
+    }
+    return renderTranscript();
+  }
+  const trb = e.target.closest('[data-tr]');
+  if (trb) {
+    const f = L.feeds.find((x) => x.id === L.feed) || L.feeds[0];
+    const it = L.data[f.id].episodes[+trb.dataset.tr];
+    if (L.tr?.audio === it.audio && !L.tr.loading) return (L.tr = null), renderPodcasts();
+    const epInfo = { link: it.link, audio: it.audio, title: it.title, date: it.date, pages: it.pages || [], feed: f.url };
+    L.tr = { audio: it.audio, link: it.link, loading: true };
+    renderPodcasts();
+    try {
+      const res = await api.getTranscript(it.link, false, epInfo);
+      if (L.tr?.audio === it.audio) L.tr = { audio: it.audio, link: res.url || it.link, lines: res.lines, ep: epInfo, source: res.source, engine: res.engine, timing: res.timing };
+    } catch (err) {
+      if (L.tr?.audio === it.audio) L.tr = { audio: it.audio, link: it.link, ep: epInfo, error: `讀不到逐字稿：${errMsg(err)}` };
+    }
+    return renderPodcasts();
+  }
+  const pod = e.target.closest('[data-pod]')?.dataset.pod;
+  if (pod === 'back10') {
+    const au = $('#pod-audio');
+    if (au) au.currentTime = Math.max(0, au.currentTime - 10);
+    return;
+  }
+  if (pod === 'dlall') {
+    if (!L.dl) downloadAll();
+    return;
+  }
+  if (pod === 'dlstop') {
+    if (L.dl) (L.dl.stop = true), (L.dl.msg = '停止中…（等目前這一步完成）');
+    const el = $('#pod-dl-msg');
+    if (el) el.textContent = '停止中…（等目前這一步完成）';
+    return;
+  }
+  if (pod === 'refresh') {
+    const f = L.feeds.find((x) => x.id === L.feed);
+    delete L.data[f.id];
+    try {
+      L.data[f.id] = await api.getPodcast(f.url, true);
+    } catch (err) {
+      L.data[f.id] = { error: errMsg(err), episodes: [] };
+    }
+    return renderPodcasts();
+  }
+  if (pod === 'add') {
+    const url = prompt('貼上 Podcast 的 RSS 網址（在 Apple Podcasts、Spotify 以外的節目網站通常找得到）：');
+    if (!url || !/^https?:\/\//.test(url.trim())) return;
+    try {
+      const f = await api.addPodcastFeed(url.trim());
+      L.feeds.push(f);
+      L.feed = f.id;
+    } catch (err) {
+      toastError(err);
+    }
+    return renderPodcasts();
+  }
+  if (e.target.closest('[data-act="listen-refresh"]')) {
+    setStatus('更新題庫中…');
+    try {
+      state.catalog = await api.refreshCatalog();
+    } catch (err) {
+      toastError(err);
+    }
+    return renderListen();
+  }
+  const card = e.target.closest('.paper');
+  if (card) openPaper(card.dataset.id);
+});
+
+// 段落名稱：會考的語音檔名是「序號_序號_題號_」（例如 04_04_1_ 是第 1 題），沒有題號的是考試說明
+function trackLabel(tracks, i) {
+  if (tracks.length <= 1) return '完整語音';
+  const name = decodeURIComponent(String(tracks[i]).split('/').pop());
+  const q = name.match(/^\d+_\d+_(\d+)_?\.\w+$/) || name.match(/(?:^|[_\s-])(?:q|第)?(\d{1,2})(?:題)?\.\w+$/i);
+  const anyQ = tracks.some((t) => /^\d+_\d+_\d+_?\.\w+$/.test(decodeURIComponent(String(t).split('/').pop())));
+  if (anyQ) {
+    const m = name.match(/^\d+_\d+_(\d+)_?\.\w+$/);
+    if (m) return `第 ${+m[1]} 題`;
+    const firstQ = tracks.findIndex((t) => /^\d+_\d+_\d+_?\.\w+$/.test(decodeURIComponent(String(t).split('/').pop())));
+    if (i < firstQ) return `開場說明 ${i + 1}`;
+    if (i === tracks.length - 1) return '結束';
+    return '大題說明';
+  }
+  return q ? `第 ${i + 1} 段` : `第 ${i + 1} 段`;
+}
+// 聽力播放器：分段播放、調整速度
+function renderAudio() {
+  const c = state.cur;
+  const bar = $('#audio-bar');
+  const tracks = c?.exam?.meta?.audio || [];
+  const meta = c?.exam?.meta || {};
+  if (!tracks.length && (meta.audioError || meta.listen)) {
+    bar.classList.remove('hidden');
+    bar.innerHTML = `<span class="ic">${icon('headphones')}</span><span>聽力語音檔沒有載入：${esc(meta.audioError || '找不到語音檔')}</span>
+      <button class="btn subtle sm" data-au="retry">重新下載語音檔</button>${meta.audioUrl ? `<a href="#" class="btn subtle sm" data-open="${esc(meta.audioUrl)}">用瀏覽器下載</a>` : ''}`;
+    return;
+  }
+  if (!tracks.length) {
+    bar.classList.add('hidden');
+    bar.innerHTML = '';
+    return;
+  }
+  c.track ||= 0;
+  bar.classList.remove('hidden');
+  bar.innerHTML = `<span class="ic">${icon('headphones')}</span>
+    <button class="btn subtle sm" data-au="prev" ${c.track ? '' : 'disabled'}>上一段</button>
+    <select class="pick" id="au-track" aria-label="選擇段落" style="min-width:120px">${tracks.map((t, i) => `<option value="${i}" ${i === c.track ? 'selected' : ''}>${trackLabel(tracks, i)}</option>`).join('')}</select>
+    <button class="btn subtle sm" data-au="next" ${c.track < tracks.length - 1 ? '' : 'disabled'}>下一段</button>
+    <audio id="au" controls preload="auto" src="${esc(tracks[c.track])}"></audio>
+    <label class="au-rate">速度<select class="pick" id="au-rate" style="min-width:80px">${[0.75, 0.9, 1, 1.1, 1.25].map((r) => `<option value="${r}" ${r === (c.rate || 1) ? 'selected' : ''}>${r}×</option>`).join('')}</select></label>
+    <span class="muted au-tip">${tracks.length > 1 ? '播完會自動接下一段。' : '語音第 1 分鐘是安靜的（正式考試的檢查時間）。'}</span>`;
+  const au = $('#au');
+  au.playbackRate = c.rate || 1;
+  au.onended = () => {
+    if (c.track < tracks.length - 1) {
+      c.track++;
+      renderAudio();
+      $('#au')?.play().catch(() => {});
+    }
+  };
+  $('#au-track').onchange = (ev) => ((c.track = +ev.target.value), renderAudio(), $('#au')?.play().catch(() => {}));
+  $('#au-rate').onchange = (ev) => ((c.rate = +ev.target.value), (au.playbackRate = c.rate));
+}
+$('#audio-bar').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-au]');
+  const c = state.cur;
+  if (!b || !c) return;
+  if (b.dataset.au === 'retry') return openPaper(c.id);
+  c.track += b.dataset.au === 'next' ? 1 : -1;
+  renderAudio();
+  $('#au')?.play().catch(() => {});
+});
+
+$('#view-library').addEventListener('keydown', (e) => {
+  const card = e.target.closest('.paper');
+  if (card && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    openPaper(card.dataset.id);
+  }
+});
+// 全部考卷翻成中文：用背景掃描好的題庫文字，一份一份翻好存起來
+$('#btn-zh-all').addEventListener('click', async () => {
+  const b = $('#btn-zh-all');
+  if (b.dataset.busy) return (b.dataset.stop = '1'), (b.textContent = '停止中…');
+  const ids = Object.keys(state.corpus || {}).filter((id) => Object.keys(state.corpus[id]?.questions || {}).length);
+  if (!ids.length) return alert('考卷還在背景掃描中，等一下再按。');
+  if (!confirm(`要把 ${ids.length} 份考卷的文章和題目翻成中文嗎？\n大約要幾分鐘到十幾分鐘，翻過的會跳過。翻譯中可以繼續使用，再按一次按鈕可以停止。`)) return;
+  b.dataset.busy = '1';
+  let done = 0;
+  let fail = 0;
+  for (const id of ids) {
+    if (b.dataset.stop) break;
+    b.textContent = `翻譯中 ${done}/${ids.length}（按這裡停止）`;
+    try {
+      await api.paperZh(id, zhUnits(state.corpus[id]));
+    } catch {
+      fail++;
+    }
+    done++;
+  }
+  delete b.dataset.busy;
+  delete b.dataset.stop;
+  b.textContent = '全部考卷翻成中文';
+  alert(`翻好了 ${done - fail} 份${fail ? `，${fail} 份沒有成功（可以再按一次補翻）` : ''}。交卷後按「全卷中文翻譯」就能看。`);
+});
+
+$('#btn-refresh').addEventListener('click', async () => {
+  const b = $('#btn-refresh');
+  b.disabled = true;
+  try {
+    state.catalog = await api.refreshCatalog();
+    scanAll().catch(() => {});
+    renderLibrary();
+  } catch (e) {
+    toastError(e);
+  } finally {
+    b.disabled = false;
+  }
+});
+$('#btn-import').addEventListener('click', () => $('#dlg-import').showModal());
+$('#dlg-import').addEventListener('close', async () => {
+  if ($('#dlg-import').returnValue !== 'ok') return;
+  try {
+    const meta = await api.importPaper({ title: $('#imp-title').value.trim(), exam: $('#imp-exam').value, keyText: $('#imp-key').value.trim() });
+    if (meta) {
+      state.catalog = await api.getCatalog();
+      renderLibrary();
+    }
+  } catch (e) {
+    toastError(e);
+  }
+});
+
+// ---------- 開啟試卷 ----------
+async function loadPdf(bytes) {
+  const task = pdfjsLib.getDocument({ data: bytes, ...PDF_OPTS });
+  return { task, doc: await task.promise };
+}
+
+export async function openPaper(id, { jump, fromBack = false } = {}) {
+  if (state.cur) leaveExam();
+  try {
+    setStatus('準備試題中');
+    const data = await api.loadPaper(id);
+    const { task: pdfTask, doc: pdfDoc } = await loadPdf(data.paper);
+    setStatus('分析試題中');
+    const pages = await extractPages(pdfDoc);
+    const paperInfo = parsePaper(pages);
+    const meta = data.meta;
+    let key = {};
+    let masks = {};
+    if (data.manualKey) key = parseManualKey(data.manualKey);
+    else if (meta.inlineKey) ({ key, masks } = parseInlineKey(pages));
+    // 托福練習卷：錄音稿印在題目旁邊，作答時先遮住
+    if (meta.exam === 'listen_toefl') masks = parseScriptMasks(pages);
+    else if (data.answer) {
+      const a = await loadPdf(data.answer);
+      const ansPages = await extractPages(a.doc);
+      key = meta.exam === 'cap' ? parseCapAnswerKey(ansPages) : meta.exam === 'listen' ? parseCapAnswerKey(ansPages, '聽') : parseGenericAnswerKey(ansPages);
+      a.task.destroy();
+    }
+    const exam = buildExam({ meta, paperInfo, key });
+    if (!exam.questions.length) throw new Error('讀不出這份試題的選擇題答案。可以用「匯入 PDF」自己輸入答案。');
+    const saved = await api.getProgress(id);
+    const optionPosFix = {};
+    state.cur = {
+      id,
+      exam,
+      pdfDoc,
+      pdfTask,
+      masks,
+      optionPos: parseOptionPositions(pages, exam.questions.map((q) => q.q)),
+      crop: contentCrop(pages),
+      corpus: (() => {
+        try {
+          return parseCorpus(pages);
+        } catch {
+          return null;
+        }
+      })(),
+      freeSections: freeSectionsOf(pages, meta),
+      blankPos: (() => {
+        const op = parseOptionPositions(pages, exam.questions.map((q) => q.q));
+        // 選擇題後面的混合題（填充、多選、簡答）沒有答案可以自動批改，但一樣可以在卷子上作答
+        const maxQ = Math.max(0, ...exam.questions.map((q) => q.q));
+        const have = new Set(exam.questions.map((q) => q.q));
+        const free = Array.from({ length: maxQ + 12 }, (_, i) => i + 1).filter((n) => !have.has(n) && n > maxQ - 15);
+        const bp = parseBlankPositions(pages, exam.questions.filter((q) => !op[q.q]).map((q) => q.q), free);
+        // 題目下面找得到 (A)(B)(C) 的 → 直接變成卷子上的選項，不在旁邊另外放按鈕
+        for (const [q, p] of Object.entries(bp)) if (p.opts) (optionPosFix[q] = p.opts), delete bp[q];
+        return bp;
+      })(),
+      texts: parseQuestionTexts(pages),
+      answers: saved?.answers || {},
+      remaining: saved?.remaining ?? meta.minutes * 60,
+      elapsed: saved?.elapsed || 0,
+      submitted: false,
+      youtube: data.youtube || null,
+      web: data.web || null,
+      open: new Set(),
+      zoom: 1,
+      onlyWrong: false,
+    };
+    Object.assign(state.cur.optionPos, optionPosFix);
+    setStatus('');
+    showTab('exam', { fromBack });
+    $('#result-pane').classList.add('hidden');
+    renderCmdbar();
+    renderAudio();
+    await renderPdf();
+    if (jump) setTimeout(() => jumpTo(jump), 200);
+    showCoach();
+    startTimer();
+  } catch (e) {
+    toastError(e);
+  }
+}
+
+export function leaveExam() {
+  const c = state.cur;
+  $('#coach')?.classList.add('hidden');
+  try {
+    $('#au')?.pause();
+  } catch {}
+  $('#audio-bar').classList.add('hidden');
+  $('#audio-bar').innerHTML = '';
+  if (!c) return;
+  stopTimer();
+  if (!c.submitted) saveProgress();
+  c.observer?.disconnect();
+  c.pdfTask?.destroy();
+  state.cur = null;
+  $('#pdf-pages').innerHTML = '';
+  $('#flyout').classList.add('hidden');
+}
+
+const unplaced = () => state.cur.exam.questions.filter((q) => !state.cur.optionPos[q.q]);
+
+function renderCmdbar() {
+  const c = state.cur;
+  const qs = c.exam.questions;
+  const answered = qs.filter((q) => c.answers[q.q]).length;
+  const meta = c.exam.meta;
+  let sub = c.submitted ? `${EXAMS[meta.exam]?.name || '自行匯入'}　綠色是正確答案，紅色是選錯的` : c.exam.warnings[0] || (c.exam.questions.some((q) => q.multi) ? '直接點卷子上的選項作答，再點一次取消；多重選擇題可以選好幾個' : '直接點卷子上的 (A)(B)(C)(D) 作答，再點一次可以取消');
+  const others = unplaced().length;
+  if (!c.submitted && others) {
+    const nums = unplaced().filter((q) => !c.blankPos?.[q.q]).map((q) => q.q);
+    if (!nums.length) sub = '直接點卷子上的 (A)(B)(C)(D) 作答；文意選填、篇章結構可以直接點文章裡的空格選答案';
+    else
+    sub = `第 ${nums.length > 6 ? `${nums.slice(0, 5).join('、')}…` : nums.join('、')} 題沒辦法直接點卷子，請按上方「其他 ${others} 題」作答；其他題目直接點卷子上的 (A)(B)(C)(D)`;
+  }
+  let right;
+  if (!c.submitted) {
+    right = `<span class="pill ${c.remaining < 300 ? 'low' : ''}" id="timer-pill"><span class="ic">${icon('clock')}</span><span id="timer">${fmtTime(Math.max(0, c.remaining))}</span></span>
+      <span class="pill">已作答 <b id="answered">${answered}</b>/${qs.length}</span>
+      ${others ? `<button class="btn subtle" id="btn-others"><span class="ic">${icon('list')}</span>其他 ${others} 題</button>` : ''}
+      ${c.freeSections?.length ? `<button class="btn subtle" id="btn-free" title="${esc(c.freeSections.join('、'))}">非選擇題作答</button>` : ''}
+      <span class="sep"></span>
+      <span class="zoom"><button class="icon-btn" id="zoom-out" aria-label="縮小">${icon('minus')}</button><span id="zoom-label">${Math.round(c.zoom * 100)}%</span><button class="icon-btn" id="zoom-in" aria-label="放大">${icon('plus')}</button></span>
+      ${c.crop ? `<button class="btn subtle" id="btn-crop" title="卷面左右空白很多時，裁掉白邊讓字變大">${c.noCrop ? '裁掉白邊' : '顯示整頁'}</button>` : ''}
+      <span class="sep"></span>
+      <button class="btn subtle" id="btn-full" title="全螢幕（F11）"><span class="ic">${icon(full ? 'shrink' : 'expand')}</span>${full ? '離開全螢幕' : '全螢幕'}</button>
+      <button class="btn subtle" id="btn-clear">清除作答</button>
+      <button class="btn accent" id="btn-submit">交卷</button>`;
+  } else {
+    const r = c.result;
+    const high = isHigh(meta.exam);
+    right = `<span class="pill score">${high ? `${r.score} / ${r.maxScore} 分` : `答對 ${r.correct} / ${r.total}`}</span>
+      ${others ? `<button class="btn subtle" id="btn-others"><span class="ic">${icon('list')}</span>其他 ${others} 題</button>` : ''}
+      ${c.freeSections?.length ? `<button class="btn subtle" id="btn-free" title="${esc(c.freeSections.join('、'))}">非選擇題作答</button>` : ''}
+      <button class="btn subtle" id="btn-zh">全卷中文翻譯</button>
+      <span class="sep"></span>
+      <span class="zoom"><button class="icon-btn" id="zoom-out" aria-label="縮小">${icon('minus')}</button><span id="zoom-label">${Math.round(c.zoom * 100)}%</span><button class="icon-btn" id="zoom-in" aria-label="放大">${icon('plus')}</button></span>
+      <span class="sep"></span>
+      <button class="btn subtle" id="btn-full" title="全螢幕（F11）"><span class="ic">${icon(full ? 'shrink' : 'expand')}</span>${full ? '離開全螢幕' : '全螢幕'}</button>
+      <button class="btn" id="btn-toggle-res">${$('#result-pane').classList.contains('hidden') ? '顯示成績' : '隱藏成績'}</button>
+      <button class="btn accent" id="btn-retry">重新作答</button>`;
+  }
+  $('#cmdbar').innerHTML = `<button class="btn subtle" id="btn-back"><span class="ic">${icon('back')}</span>回上一頁</button>
+    <div class="title"><b>${esc(meta.title)}</b><span>${esc(sub)}</span></div><span class="spacer"></span>${right}`;
+}
+
+$('#cmdbar').addEventListener('click', async (e) => {
+  const c = state.cur;
+  if (!c) return;
+  const id = e.target.closest('button')?.id;
+  if (id === 'btn-back') {
+    if (!confirmLeave()) return;
+    if (nav.stack.length) return navBack();
+    leaveExam();
+    return showTab('library', { fromBack: true });
+  }
+  if (id === 'zoom-in' || id === 'zoom-out') return zoom(id === 'zoom-in' ? 0.15 : -0.15);
+  if (id === 'btn-crop') return (state.cur.noCrop = !state.cur.noCrop), zoom(0);
+  if (id === 'btn-others') return (state.cur.flyMode = 'others'), toggleFlyout(true);
+  if (id === 'btn-zh') return (state.cur.flyMode = 'zh'), toggleFlyout(true);
+  if (id === 'btn-free') return (state.cur.flyMode = 'free'), toggleFlyout(true);
+  if (id === 'btn-full') return setFull(!full);
+  if (id === 'btn-clear') {
+    if (!confirm('確定清除這份試卷的所有作答？')) return;
+    c.answers = {};
+    saveProgress();
+    refreshBubbles();
+    renderFlyout();
+    return renderCmdbar();
+  }
+  if (id === 'btn-submit') return submit();
+  if (id === 'btn-toggle-res') {
+    $('#result-pane').classList.toggle('hidden');
+    return renderCmdbar();
+  }
+  if (id === 'btn-retry') {
+    Object.assign(c, { answers: {}, submitted: false, remaining: c.exam.meta.minutes * 60, elapsed: 0, result: null, open: new Set() });
+    $('#result-pane').classList.add('hidden');
+    renderCmdbar();
+    await renderPdf();
+    renderFlyout();
+    startTimer();
+  }
+});
+
+// 第一次作答時的說明
+function showCoach() {
+  let seen = false;
+  try {
+    seen = localStorage.getItem('coach-exam') === '1';
+  } catch {}
+  if (seen) return;
+  const box = $('#coach');
+  box.innerHTML = `<h3>怎麼寫這份考卷？</h3><ol>
+    <li>直接用滑鼠點卷子上的選項，例如 (B)，它會變成 <span class="demo">B</span>。</li>
+    <li>點錯了？點別的選項就會換掉，再點一次同一個可以取消。</li>
+    <li>寫完按右上角藍色的「交卷」。</li>
+    <li>交卷後，<span class="demo ok">D</span> 綠色是正確答案，<span class="demo bad">A</span> 紅色是選錯的。</li>
+    <li>寫考卷時不會有翻譯和查字提示，就跟真的考試一樣。交卷後，用滑鼠反白句子就能看翻譯、按住英文字可以查意思。</li></ol>
+    <button class="btn accent big" id="coach-ok">我知道了，開始寫</button>`;
+  box.classList.remove('hidden');
+  $('#coach-ok').onclick = () => {
+    box.classList.add('hidden');
+    try {
+      localStorage.setItem('coach-exam', '1');
+    } catch {}
+  };
+}
+
+// 非選擇題（中譯英、作文、句子重組…）的大題名稱：在「非選擇題」之後的「I. 填充」「二、英文作文」等標題
+function freeSectionsOf(pages, meta) {
+  const lines = pages.flatMap((p) => buildLines(p.items).map((l) => l.text.trim()));
+  const start = lines.findIndex((t) => /非選擇題/.test(t));
+  const out = [];
+  if (start >= 0) {
+    for (const t of lines.slice(start)) {
+      const m = t.match(/^(?:[IVX]{1,4}|[一二三四五])\s*[.、．]\s*([^（(，,]{2,12})/);
+      if (m && /翻譯|中譯英|作文|重組|填充|寫作|簡答|問答|配合/.test(m[1]) && !out.includes(m[1].trim())) out.push(m[1].trim());
+    }
+  }
+  if (!out.length && ['gsat', 'ast'].includes(meta.exam)) out.push('中譯英', '英文作文');
+  return out;
+}
+
+// 卷面左右空白很多（例如托福練習卷文字只占中間一半）→ 裁掉白邊，讓文字放大到整個畫面寬度
+function contentCrop(pages) {
+  const L = [];
+  const R = [];
+  for (const p of pages) {
+    if (!p.width) continue;
+    for (const it of p.items) {
+      if (!it.str?.trim()) continue;
+      L.push(it.x / p.width);
+      R.push((it.x + (it.w || 0)) / p.width);
+    }
+  }
+  if (L.length < 30) return null;
+  L.sort((a, b) => a - b);
+  R.sort((a, b) => a - b);
+  const x0 = Math.max(0, L[Math.floor(L.length * 0.01)] - 0.035);
+  const x1 = Math.min(1, R[Math.floor(R.length * 0.99)] + 0.035);
+  return x1 - x0 < 0.78 ? { x0, x1 } : null;
+}
+
+// ---------- 試卷 ----------
+async function renderPdf() {
+  const c = state.cur;
+  const wrap = $('#pdf-pages');
+  wrap.innerHTML = '';
+  c.observer?.disconnect();
+  const pane = $('#pdf-scroll');
+  const avail = Math.min(pane.clientWidth - 48, 1200);
+  c.pageEls = [];
+  for (let i = 1; i <= c.pdfDoc.numPages; i++) {
+    const page = await c.pdfDoc.getPage(i);
+    const vp = page.getViewport({ scale: 1 });
+    const crop = c.crop && !c.noCrop ? c.crop : { x0: 0, x1: 1 };
+    const scale = (avail / (vp.width * (crop.x1 - crop.x0))) * c.zoom;
+    const div = document.createElement('div');
+    div.className = 'pdf-page';
+    div.style.width = `${vp.width * scale}px`;
+    div.style.height = `${vp.height * scale}px`;
+    div.innerHTML = '<div class="overlay"></div>';
+    Object.assign(div, { _page: page, _scale: scale, _index: i - 1, _h: vp.height, _w: vp.width });
+    if (crop.x0 > 0 || crop.x1 < 1) {
+      // 外面包一層只露出中間有文字的部分
+      const clip = document.createElement('div');
+      clip.className = 'pdf-clip';
+      clip.style.width = `${vp.width * (crop.x1 - crop.x0) * scale}px`;
+      div.style.marginLeft = `${-vp.width * crop.x0 * scale}px`;
+      clip.appendChild(div);
+      wrap.appendChild(clip);
+    } else wrap.appendChild(div);
+    c.pageEls.push(div);
+    buildOverlay(div);
+  }
+  c.observer = new IntersectionObserver((entries) => entries.forEach((en) => en.isIntersecting && !en.target._rendered && drawPage(en.target)), { root: pane, rootMargin: '800px' });
+  c.pageEls.forEach((el) => c.observer.observe(el));
+}
+
+function buildOverlay(div) {
+  const c = state.cur;
+  const s = div._scale;
+  const html = [];
+  for (const [q, slot] of Object.entries(c.optionPos)) {
+    for (const [L, p] of Object.entries(slot)) {
+      if (p.page !== div._index) continue;
+      const d = p.h * 1.5 * s;
+      const cx = (p.x + p.w / 2) * s;
+      const cy = (div._h - p.y - p.h * 0.32) * s;
+      html.push(`<button class="bub" data-q="${q}" data-l="${L}" aria-label="第 ${q} 題選 ${L}" style="left:${cx - d / 2}px;top:${cy - d / 2}px;width:${d}px;height:${d}px;font-size:${Math.max(9, d * 0.5)}px">${L}</button>`);
+    }
+  }
+  for (const [q, p] of Object.entries(c.blankPos || {})) {
+    if (p.page !== div._index) continue;
+    const h = p.h * 1.7 * s;
+    if (p.text) {
+      const top = (div._h - p.y - p.h * 1.05) * s;
+      const label = esc(p.label || q);
+      if (p.essay) html.push(`<button class="blank-bub essay" data-eq="${q}" data-label="${label}" aria-label="第 ${label} 題作答" style="left:${Math.max(2, p.x * s)}px;top:${top}px;height:${h}px;font-size:${Math.max(10, h * 0.5)}px">✎ ${label}</button>`);
+      else {
+        // 每個打字格左上角標題號，才知道是哪一題
+        html.push(`<span class="blank-tag" style="left:${p.x * s}px;top:${top - Math.max(9, h * 0.42)}px;font-size:${Math.max(9, h * 0.36)}px">${label}</span>`);
+        html.push(`<input class="blank-in${p.line ? ' line' : ''}" data-tq="${q}" aria-label="第 ${label} 題作答" placeholder="${label}" spellcheck="false" autocomplete="off" style="left:${p.x * s}px;top:${top}px;width:${Math.max(p.w * s, h * 3)}px;height:${h}px;font-size:${Math.max(11, h * 0.62)}px">`);
+      }
+      continue;
+    }
+    html.push(`<button class="blank-bub" data-bq="${q}" aria-label="第 ${q} 題作答" style="left:${p.x * s}px;top:${(div._h - p.y - p.h * 1.05) * s}px;min-width:${p.w * s}px;height:${h}px;font-size:${Math.max(10, h * 0.55)}px"></button>`);
+  }
+  div.querySelector('.overlay').innerHTML = html.join('');
+  refreshBubbles(div);
+}
+
+// 多選題的作答是像 "ACD" 的字串
+const picked = (q, L) => {
+  const a = state.cur?.answers[q] || '';
+  return a === L || (a.length > 1 && a.includes(L));
+};
+function refreshBubbles(root = $('#pdf-pages')) {
+  const c = state.cur;
+  for (const b of $$('.bub', root)) {
+    const q = Number(b.dataset.q);
+    const L = b.dataset.l;
+    b.className = 'bub';
+    if (c.submitted) {
+      b.classList.add('done');
+      const ans = c.exam.questions.find((x) => x.q === q)?.answer || '';
+      if (ans.includes(L)) b.classList.add('ok');
+      else if (picked(q, L)) b.classList.add('bad');
+    } else if (picked(q, L)) b.classList.add('sel');
+  }
+  for (const b of $$('.blank-in', root)) {
+    b.value = c.answers['t' + b.dataset.tq] || '';
+    b.disabled = !!c.submitted;
+    if (c.submitted) b.title = '混合題沒有自動批改：參考答案請看大考中心公布的「非選擇題評分原則」或右邊的網路詳解';
+  }
+  for (const b of $$('.blank-bub.essay', root)) {
+    const v = c.answers['t' + b.dataset.eq] || '';
+    b.classList.toggle('sel', !!v);
+    b.textContent = v ? `✎ ${b.dataset.label || b.dataset.eq} ✓` : `✎ ${b.dataset.label || b.dataset.eq}`;
+    b.title = v;
+  }
+  for (const b of $$('.blank-bub:not(.essay)', root)) {
+    const q = Number(b.dataset.bq);
+    const mine = c.answers[q] || '';
+    const ans = c.exam.questions.find((x) => x.q === q)?.answer || '';
+    b.className = 'blank-bub' + (c.submitted ? (mine === ans ? ' ok' : ' bad') : mine ? ' sel' : '');
+    b.textContent = c.submitted ? (mine === ans ? `${q} ${ans} ✓` : `${q} ${mine || '—'}→${ans}`) : `${q} ${mine || '▾'}`;
+  }
+}
+// 混合題：多選、簡答 → 跳出文字框
+function openEssayPop(btn) {
+  const c = state.cur;
+  const q = btn.dataset.eq;
+  $('#blank-pop')?.remove();
+  const pop = document.createElement('div');
+  pop.id = 'blank-pop';
+  pop.className = 'essay';
+  pop.innerHTML = `<div class="bp-title">第 ${esc(btn.dataset.label || q)} 題（直接寫答案；多選題寫英文字母，例如 ACE）</div>
+    <textarea data-eqt="${q}" rows="3" ${c.submitted ? 'disabled' : ''}>${esc(c.answers['t' + q] || '')}</textarea>
+    <div class="bp-foot">${c.submitted ? '參考答案請看大考中心公布的「非選擇題評分原則」或右邊的網路詳解' : '<button class="btn sm accent" data-eqdone>完成</button>'}</div>`;
+  btn.parentElement.appendChild(pop);
+  pop.style.left = `${btn.offsetLeft}px`;
+  pop.style.top = `${btn.offsetTop + btn.offsetHeight + 4}px`;
+  pop.querySelector('textarea').focus();
+}
+function saveFree(q, v) {
+  const c = state.cur;
+  if (!c || c.submitted) return;
+  c.answers['t' + q] = v.trim();
+  saveProgress();
+}
+$('#pdf-pages').addEventListener('input', (e) => {
+  const i = e.target.closest('.blank-in');
+  if (i) return saveFree(i.dataset.tq, i.value);
+  const t = e.target.closest('[data-eqt]');
+  if (t) saveFree(t.dataset.eqt, t.value);
+});
+// 點文章裡的空格 → 跳出選項
+function openBlankPop(btn) {
+  const c = state.cur;
+  const q = Number(btn.dataset.bq);
+  const qq = c.exam.questions.find((x) => x.q === q);
+  if (!qq || c.submitted) return;
+  $('#blank-pop')?.remove();
+  const pop = document.createElement('div');
+  pop.id = 'blank-pop';
+  pop.innerHTML = `<div class="bp-title">第 ${q} 題</div><div class="bp-opts">${qq.options.map((o) => `<button class="fopt ${picked(q, o) ? 'sel' : ''}" data-bpo="${o}">${o}</button>`).join('')}</div>`;
+  btn.parentElement.appendChild(pop);
+  pop.style.left = `${btn.offsetLeft}px`;
+  pop.style.top = `${btn.offsetTop + btn.offsetHeight + 4}px`;
+  pop.dataset.q = q;
+}
+
+$('#pdf-pages').addEventListener('click', (e) => {
+  const bo = e.target.closest('[data-bpo]');
+  if (bo) {
+    const q = Number(bo.closest('#blank-pop').dataset.q);
+    setAnswer(q, bo.dataset.bpo);
+    $('#blank-pop')?.remove();
+    refreshBubbles();
+    return;
+  }
+  if (e.target.closest('[data-eqdone]')) {
+    $('#blank-pop')?.remove();
+    return refreshBubbles();
+  }
+  if (e.target.closest('.blank-in')) return;
+  const eb = e.target.closest('.blank-bub.essay');
+  if (eb) return openEssayPop(eb);
+  const bb = e.target.closest('.blank-bub');
+  if (bb) return openBlankPop(bb);
+  if (!e.target.closest('#blank-pop')) $('#blank-pop')?.remove();
+  const b = e.target.closest('.bub');
+  if (b && !state.cur?.submitted) setAnswer(Number(b.dataset.q), b.dataset.l);
+});
+
+async function drawPage(div) {
+  div._rendered = true;
+  const c = state.cur;
+  div.querySelectorAll('canvas, .textLayer').forEach((n) => n.remove());
+  const dpr = window.devicePixelRatio || 1;
+  const vp = div._page.getViewport({ scale: div._scale * dpr });
+  const canvas = document.createElement('canvas');
+  canvas.width = vp.width;
+  canvas.height = vp.height;
+  div.prepend(canvas);
+  await div._page.render({ canvasContext: canvas.getContext('2d'), viewport: vp, canvas }).promise.catch(() => {});
+  await addTextLayer(div);
+  const rects = c?.masks?.[div._index];
+  if (rects && !c.submitted) {
+    const g = canvas.getContext('2d');
+    const [a, b, cc, d, e, f] = vp.transform;
+    const pt = (x, y) => [a * x + cc * y + e, b * x + d * y + f];
+    g.fillStyle = '#fff';
+    for (const r of rects) {
+      const [x1, y1] = pt(r[0], r[1]);
+      const [x2, y2] = pt(r[2], r[3]);
+      g.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
+    }
+  }
+}
+
+// 透明文字層：讓卷子上的字可以反白翻譯、按住查單字
+async function addTextLayer(div) {
+  const c = state.cur;
+  try {
+    const tl = document.createElement('div');
+    tl.className = 'textLayer selectable';
+    tl.style.setProperty('--total-scale-factor', div._scale);
+    tl.style.setProperty('--scale-factor', div._scale);
+    div.insertBefore(tl, div.querySelector('.overlay'));
+    const layer = new pdfjsLib.TextLayer({ textContentSource: await div._page.getTextContent(), container: tl, viewport: div._page.getViewport({ scale: div._scale }) });
+    await layer.render();
+    // 基測解答卷：交卷前把印好的答案從文字層拿掉，避免反白時看到
+    if (c?.masks?.[div._index] && !c.submitted) {
+      for (const sp of tl.querySelectorAll('span')) {
+        if (/^\s*[（(]\s*[A-DＡ-Ｄ]\s*[）)]/.test(sp.textContent)) sp.textContent = sp.textContent.replace(/^\s*[（(]\s*[A-DＡ-Ｄ]\s*[）)]/, '');
+      }
+    }
+  } catch (e) {
+    console.warn('text layer', e);
+  }
+}
+
+function jumpTo(q) {
+  const c = state.cur;
+  const qq = c.exam.questions.find((x) => x.q === q);
+  if (!qq?.pos) return;
+  const el = c.pageEls[qq.pos.page];
+  $('#pdf-scroll').scrollTo({ top: el.offsetTop - 24 + el.clientHeight * qq.pos.top, behavior: 'smooth' });
+}
+
+// 視窗大小改變（放大、全螢幕）時，考卷跟著重新排版填滿畫面
+let resizeT, lastW = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeT);
+  resizeT = setTimeout(() => {
+    const w = $('#pdf-scroll')?.clientWidth || 0;
+    if (state.cur?.pdfDoc && Math.abs(w - lastW) > 40) { lastW = w; zoom(0); }
+  }, 250);
+});
+async function rerenderKeepScroll() {
+  await new Promise((r) => setTimeout(r, 300)); // 等視窗大小改變完成
+  if (state.cur) await zoom(0);
+}
+async function zoom(d) {
+  const c = state.cur;
+  const sc = $('#pdf-scroll');
+  const ratio = sc.scrollTop / (sc.scrollHeight || 1);
+  c.zoom = Math.min(2.5, Math.max(0.5, c.zoom + d));
+  renderCmdbar();
+  await renderPdf();
+  sc.scrollTop = ratio * sc.scrollHeight;
+}
+
+// 卷面上找不到選項位置的題目（例如文意選填），用小面板作答
+function toggleFlyout(keepOpenIfModeChanged) {
+  const f = $('#flyout');
+  if (keepOpenIfModeChanged && !f.classList.contains('hidden') && f.dataset.mode !== state.cur.flyMode) f.classList.add('hidden');
+  f.classList.toggle('hidden');
+  if (!f.classList.contains('hidden')) renderFlyout();
+}
+function renderFlyout() {
+  const c = state.cur;
+  const f = $('#flyout');
+  if (!c || f.classList.contains('hidden')) return;
+  f.dataset.mode = c.flyMode || 'others';
+  f.classList.toggle('wide', c.flyMode === 'zh');
+  if (c.flyMode === 'zh') return renderZhPanel(f);
+  if (c.flyMode === 'free') return renderFreePanel(f);
+  f.innerHTML = `<h3>其他題目</h3><p>這些題目在卷子上沒有獨立的選項（例如文意選填），請在這裡作答。點題號可以跳到卷子上的位置。</p>
+    ${unplaced()
+      .map(
+        (q) => `<div class="frow"><button class="btn subtle sm n" data-jump="${q.q}">${q.q}</button><div class="fopts">${q.options
+          .map((o) => {
+            let cls = '';
+            if (c.submitted) cls = q.answer.includes(o) ? 'ok' : picked(q.q, o) ? 'bad' : '';
+            else if (picked(q.q, o)) cls = 'sel';
+            return `<button class="fopt ${cls}" data-fq="${q.q}" data-fo="${o}" ${c.submitted ? 'disabled' : ''}>${o}</button>`;
+          })
+          .join('')}</div></div>`
+      )
+      .join('')}`;
+}
+// ---------- 全卷中文翻譯（交卷後）：文章和每一題的中文 ----------
+function zhUnits(corpus) {
+  if (!corpus) return [];
+  const u = (corpus.passages || []).map((p, i) => [`p${i}`, p.text]);
+  for (const [n, t] of Object.entries(corpus.questions || {})) u.push([`q${n}`, t]);
+  return u;
+}
+async function renderZhPanel(f) {
+  const c = state.cur;
+  const corpus = c.corpus || state.corpus?.[c.id];
+  if (!corpus || !Object.keys(corpus.questions || {}).length) {
+    f.innerHTML = '<h3>全卷中文翻譯</h3><p>這份考卷讀不出文字（可能是掃描的圖片），沒辦法翻譯。</p>';
+    return;
+  }
+  if (!c.zh) {
+    f.innerHTML = '<h3>全卷中文翻譯</h3><p>翻譯中…（第一次要等一下，翻好會存起來）</p>';
+    try {
+      c.zh = await api.paperZh(c.id, zhUnits(corpus));
+    } catch (e) {
+      f.innerHTML = `<h3>全卷中文翻譯</h3><p>${esc(errMsg(e))}</p>`;
+      return;
+    }
+    if (f.dataset.mode !== 'zh' || f.classList.contains('hidden')) return;
+  }
+  const shown = new Set();
+  const rows = [];
+  const qs = Object.keys(corpus.questions).map(Number).sort((a, b) => a - b);
+  for (const n of qs) {
+    (corpus.passages || []).forEach((p, i) => {
+      if (shown.has(i) || !p.qs?.includes(n)) return;
+      shown.add(i);
+      rows.push(`<div class="zh-pass"><div class="zh-h">文章（第 ${p.qs[0]}～${p.qs.at(-1)} 題）<button class="btn subtle sm" data-zh-en="p${i}">看英文</button></div>
+        <div class="zh-zh">${esc(c.zh[`p${i}`] || '（沒有翻譯）')}</div><div class="zh-en hidden" id="zh-en-p${i}">${esc(p.text)}</div></div>`);
+    });
+    rows.push(`<div class="zh-q"><button class="btn subtle sm n" data-jump="${n}">${n}</button><div><div class="zh-zh">${esc(c.zh[`q${n}`] || '（沒有翻譯）')}</div>
+      <div class="zh-en muted">${esc(corpus.questions[n])}</div></div></div>`);
+  }
+  f.innerHTML = `<h3>全卷中文翻譯</h3><p>機器翻譯，僅供參考。點題號可以跳到卷子上的位置。</p>${rows.join('')}`;
+}
+
+// 非選擇題（填充、句子重組、中譯英、作文）：寫在這裡，交卷後看參考範文
+function renderFreePanel(f) {
+  const c = state.cur;
+  const essay = c.freeSections.some((x) => /作文|寫作/.test(x));
+  f.innerHTML = `<h3>非選擇題作答</h3><p>非選擇題沒有自動批改。寫在這裡會自動保存；卷子上的填充空格也可以直接打字。</p>
+    ${c.freeSections.map((sec) => `<label class="free-sec"><b>${esc(sec)}</b><textarea data-free="${esc(sec)}" rows="${/作文|寫作/.test(sec) ? 10 : 3}" ${c.submitted ? 'disabled' : ''} placeholder="${/作文/.test(sec) ? '英文作文（約 120 字以上）' : '在這裡作答'}">${esc(c.answers['n:' + sec] || '')}</textarea>
+      ${/作文|寫作/.test(sec) ? `<span class="muted wc" data-wc="${esc(sec)}">${essayWords(c.answers['n:' + sec])} 字</span>` : ''}</label>`).join('')}
+    ${essay ? `<div class="essay-ref"><button class="btn sm" data-essays>看網路上的高分範文</button>
+      <span class="muted">${c.submitted ? '' : '建議先自己寫完再看'}</span><div id="essay-list">${c.essays ? essayListHtml(c.essays) : ''}</div></div>` : ''}`;
+}
+const essayWords = (t) => ((t || '').match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || []).length;
+function essayListHtml(list) {
+  if (!list.length) return '<p class="muted">網路上找不到這一年的作文範文。</p>';
+  return list
+    .map((e, i) => `<div class="essay-card"><div class="essay-src">${e.official ? '<span class="pod-badge">大考中心官方</span>' : ''}${e.score >= 2 && !e.official ? '<span class="pod-badge">標示為範文／高分</span>' : ''}
+      <a href="#" data-open="${esc(e.url)}">${esc(e.domain)}</a>　${e.words} 字</div>
+      <div class="essay-text">${esc(e.text)}</div>
+      <button class="btn subtle sm" data-essay-zh="${i}">中文翻譯</button><div class="essay-zh" id="essay-zh-${i}"></div></div>`)
+    .join('');
+}
+$('#flyout').addEventListener('input', (e) => {
+  const t = e.target.closest('[data-free]');
+  const c = state.cur;
+  if (!t || !c || c.submitted) return;
+  c.answers['n:' + t.dataset.free] = t.value;
+  const wc = $(`[data-wc="${CSS.escape(t.dataset.free)}"]`);
+  if (wc) wc.textContent = `${essayWords(t.value)} 字`;
+  saveProgress();
+});
+$('#flyout').addEventListener('click', async (e) => {
+  const c = state.cur;
+  const zen = e.target.closest('[data-zh-en]');
+  if (zen) {
+    const el = $(`#zh-en-${zen.dataset.zhEn}`);
+    el?.classList.toggle('hidden');
+    zen.textContent = el?.classList.contains('hidden') ? '看英文' : '收起英文';
+    return;
+  }
+  if (e.target.closest('[data-essays]')) {
+    const box = $('#essay-list');
+    box.innerHTML = '<p class="muted">上網找範文中…（大考中心樣卷、老師和補習班公布的範文）</p>';
+    try {
+      c.essays = await api.findEssays(c.id);
+    } catch (err) {
+      box.innerHTML = `<p class="muted">${esc(errMsg(err))}</p>`;
+      return;
+    }
+    box.innerHTML = essayListHtml(c.essays);
+    return;
+  }
+  const z = e.target.closest('[data-essay-zh]');
+  if (z) {
+    const i = +z.dataset.essayZh;
+    const out = $(`#essay-zh-${i}`);
+    out.textContent = '翻譯中…';
+    try {
+      out.textContent = await api.translateText(c.essays[i].text);
+    } catch (err) {
+      out.textContent = errMsg(err);
+    }
+  }
+});
+$('#flyout').addEventListener('click', (e) => {
+  const o = e.target.closest('[data-fo]');
+  if (o) return setAnswer(Number(o.dataset.fq), o.dataset.fo);
+  const j = e.target.closest('[data-jump]');
+  if (j) jumpTo(Number(j.dataset.jump));
+});
+
+// ---------- 計時與進度 ----------
+function startTimer() {
+  stopTimer();
+  const c = state.cur;
+  c.timer = setInterval(() => {
+    if (c.submitted) return;
+    c.remaining--;
+    c.elapsed++;
+    const t = $('#timer');
+    if (t) {
+      t.textContent = c.remaining >= 0 ? fmtTime(c.remaining) : '超時 ' + fmtTime(-c.remaining);
+      $('#timer-pill')?.classList.toggle('low', c.remaining < 300);
+    }
+    if (c.elapsed % 15 === 0) saveProgress();
+  }, 1000);
+}
+function stopTimer() {
+  if (state.cur?.timer) clearInterval(state.cur.timer);
+}
+function saveProgress() {
+  const c = state.cur;
+  if (!c || c.submitted) return;
+  const st = { answers: c.answers, remaining: c.remaining, elapsed: c.elapsed, savedAt: new Date().toISOString() };
+  state.allProgress[c.id] = st;
+  api.saveProgress(c.id, st);
+}
+function setAnswer(q, o) {
+  const c = state.cur;
+  const qq = c.exam.questions.find((x) => x.q === q);
+  if (qq?.multi) {
+    // 多選題：點一下加入、再點一下取消，可以選好幾個
+    const cur = new Set((c.answers[q] || '').split('').filter(Boolean));
+    cur.has(o) ? cur.delete(o) : cur.add(o);
+    c.answers[q] = [...cur].sort().join('');
+  } else c.answers[q] = c.answers[q] === o ? '' : o;
+  $$(`.bub[data-q="${q}"]`).forEach((b) => b.classList.toggle('sel', picked(q, b.dataset.l)));
+  if (c.blankPos?.[q]) refreshBubbles();
+  const n = c.exam.questions.filter((x) => c.answers[x.q]).length;
+  if ($('#answered')) $('#answered').textContent = n;
+  renderFlyout();
+  saveProgress();
+}
+
+// ---------- 交卷 ----------
+async function submit() {
+  const c = state.cur;
+  const blank = c.exam.questions.filter((q) => !c.answers[q.q]).length;
+  if (blank && !confirm(`還有 ${blank} 題沒有作答，確定要交卷嗎？`)) return;
+  c.submitted = true;
+  stopTimer();
+  c.result = grade(c.exam, c.answers);
+  const r = c.result;
+  const high = isHigh(c.exam.meta.exam);
+  const rec = {
+    paperId: c.id,
+    title: c.exam.meta.title,
+    date: new Date().toISOString(),
+    correct: r.correct,
+    total: r.total,
+    score: r.score,
+    maxScore: r.maxScore,
+    percent: r.percent,
+    scoreText: high ? `${r.score} / ${r.maxScore} 分` : `答對 ${r.correct} / ${r.total} 題`,
+    seconds: c.elapsed,
+  };
+  await api.addHistory(rec);
+  state.history.unshift(rec);
+  await api.saveProgress(c.id, null);
+  delete state.allProgress[c.id];
+  const now = new Date().toISOString();
+  const items = r.rows.filter((x) => !x.multi).map((x) => {
+    const t = c.texts[x.q] || { stem: '', options: {} };
+    const cls = classifyQuestion({ stem: t.stem, options: t.options, answer: x.answer, section: x.section });
+    return {
+      correct: x.ok, paperId: c.id, title: c.exam.meta.title, exam: c.exam.meta.exam, year: c.exam.meta.year, q: x.q, section: x.section,
+      stem: t.stem, options: t.options, answer: x.answer, mine: x.mine || '', category: cls.category,
+      detail: detailOf(cls.category, t.options[x.answer] || ''), words: cls.words, lastWrong: now, addedAt: now,
+    };
+  });
+  try {
+    state.book = await api.addWrong(items);
+  } catch (e) {
+    console.error(e);
+  }
+  // 卷面：顯示原本遮住的答案，正確答案變綠色，選錯的變紅色
+  c.pageEls.forEach((el) => {
+    if (Object.keys(c.masks || {}).length) {
+      el._rendered = false;
+      el.querySelectorAll('canvas, .textLayer').forEach((n) => n.remove());
+      c.observer.unobserve(el);
+      c.observer.observe(el);
+    }
+  });
+  refreshBubbles();
+  renderFlyout();
+  $('#result-pane').classList.remove('hidden');
+  renderCmdbar();
+  renderResult();
+  updateBadges();
+  loadSources();
+}
+
+// ---------- 成績與講解 ----------
+async function loadSources(refresh = '') {
+  const c = state.cur;
+  const jobs = [];
+  if (!c.web || refresh === 'web') {
+    c.webLoading = true;
+    jobs.push(api.findWebExplanations(c.id, refresh === 'web').then((w) => (c.web = w)).catch(() => {}).finally(() => (c.webLoading = false)));
+  }
+  if (!c.youtube || refresh === 'yt') {
+    c.ytLoading = true;
+    jobs.push(api.findYoutube(c.id, refresh === 'yt').then((y) => (c.youtube = y)).catch(() => {}).finally(() => (c.ytLoading = false)));
+  }
+  if (!jobs.length) return;
+  renderResult();
+  await Promise.all(jobs);
+  if (state.cur === c) renderResult();
+}
+const webFor = (q) => state.cur.web?.perQuestion?.[q] || [];
+const ytFor = (q) => state.cur.youtube?.perQuestion?.[q] || [];
+const ytUrl = (id, s) => `https://www.youtube.com/watch?v=${id}${s ? `&t=${s}s` : ''}`;
+
+function explainHtml(x) {
+  const c = state.cur;
+  const parts = [];
+  const web = webFor(x.q)[0];
+  if (web) parts.push(`<h4>詳解</h4><div class="ex-text">${esc(web.text)}</div><div class="ex-src">來源：<a href="#" data-open="${esc(web.url)}">${esc(web.domain)}</a></div>`);
+  const vids = ytFor(x.q).slice(0, 2);
+  if (vids.length)
+    parts.push(
+      `<h4>影片</h4>${vids
+        .map((v) => `<button class="yt" data-open="${esc(ytUrl(v.videoId, v.seconds))}"><span class="yt-time">${v.seconds ? fmtTime(v.seconds) : '播放'}</span><span class="yt-title">${esc(v.title)}<small>${esc(v.channel || '')}</small></span></button>`)
+        .join('')}`
+    );
+  const t = c.texts[x.q] || { options: {} };
+  const cls = classifyQuestion({ stem: t.stem, options: t.options, answer: x.answer, section: x.section });
+  const g = GRAMMAR[cls.category] || GRAMMAR['其他'];
+  const detail = detailOf(cls.category, t.options[x.answer] || '');
+  const hasSrc = parts.length > 0;
+  if (!hasSrc) parts.push(`<p class="muted">${c.webLoading || c.ytLoading ? '正在網路上找這題的詳解…' : '網路上沒有找到這一題的詳解或影片。'}</p>`);
+  parts.push(`<details class="point" ${hasSrc ? '' : 'open'}><summary>考點：${esc(cls.category)}${detail ? '（' + esc(detail) + '）' : ''}</summary><p>${esc(g.tip)}</p>${g.points.length ? `<dl>${g.points.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}</details>`);
+  return `<div class="ex"><a href="#" data-goto="${x.q}">在卷子上看這題</a>${parts.join('')}</div>`;
+}
+
+function renderResult() {
+  const c = state.cur;
+  if (!c?.result) return;
+  const r = c.result;
+  const high = isHigh(c.exam.meta.exam);
+  const rows = c.onlyWrong ? r.rows.filter((x) => !x.ok) : r.rows;
+  const list = $('#result-pane .res-list');
+  const keep = list ? list.scrollTop : 0;
+  const nWeb = Object.keys(c.web?.perQuestion || {}).length;
+  const nYt = Object.keys(c.youtube?.perQuestion || {}).length;
+  const srcLine = c.webLoading || c.ytLoading ? '正在網路上找詳解和影片…' : `網路詳解 ${nWeb} 題，影片 ${nYt} 題。${c.web?.sources?.length ? '來源：' + c.web.sources.map((s) => `<a href="#" data-open="${esc(s.url)}">${esc(s.domain)}</a>`).join('、') + '。' : ''} <a href="#" data-retry>重新搜尋</a>`;
+  $('#result-pane').innerHTML = `
+    <div class="res-head">
+      <div class="res-score"><span class="big num">${high ? r.score : r.correct}</span><span class="of">/ ${high ? r.maxScore : r.total}${high ? ' 分' : ' 題'}</span></div>
+      <div class="res-sum">答對 ${r.correct} 題，答錯 ${r.total - r.correct} 題，得分率 ${r.percent}%，用時 ${fmtTime(c.elapsed)}</div>
+      <div class="res-secs">${r.bySection.map((s) => `<div class="res-sec"><span>${esc(s.title)}</span><span>${s.correct}/${s.total}</span><div class="bar"><i style="width:${pct(s.correct, s.total)}%"></i></div></div>`).join('')}</div>
+    </div>
+    <div class="res-src">${srcLine}</div>
+    <div class="res-tools"><div class="pivot" style="margin:0;border:0"><button data-f="all" aria-selected="${!c.onlyWrong}">全部</button><button data-f="wrong" aria-selected="${c.onlyWrong}">只看錯題</button></div></div>
+    <div class="res-list">${
+      rows
+        .map((x) => {
+          const srcs = [webFor(x.q).length ? '<span class="src-dot">詳解</span>' : '', ytFor(x.q).length ? '<span class="src-dot">影片</span>' : ''].join('');
+          return `<div class="ritem"><button class="rh" data-q="${x.q}" aria-expanded="${c.open.has(x.q)}">
+            <span class="mark ${x.ok ? 'ok' : 'bad'}">${icon(x.ok ? 'check' : 'x')}</span><span class="q num">${x.q}</span>
+            <span class="ans">${x.ok ? `答案 <b>${esc(x.answer)}</b>` : `你選 <s>${esc(x.mine || '未答')}</s>　答案 <b>${esc(x.answer)}</b>`}</span>
+            <span class="srcs">${srcs}</span></button>${c.open.has(x.q) ? explainHtml(x) : ''}</div>`;
+        })
+        .join('') || '<div class="empty"><b>全部答對</b></div>'
+    }</div>`;
+  $('#result-pane .res-list').scrollTop = keep;
+}
+
+$('#result-pane').addEventListener('click', (e) => {
+  const c = state.cur;
+  if (!c?.result) return;
+  const f = e.target.closest('[data-f]');
+  if (f) return (c.onlyWrong = f.dataset.f === 'wrong'), renderResult();
+  if (e.target.closest('[data-retry]')) {
+    e.preventDefault();
+    return loadSources('web'), loadSources('yt');
+  }
+  const go = e.target.closest('[data-goto]');
+  if (go) {
+    e.preventDefault();
+    return jumpTo(Number(go.dataset.goto));
+  }
+  const rh = e.target.closest('.rh');
+  if (rh) {
+    const q = Number(rh.dataset.q);
+    c.open.has(q) ? c.open.delete(q) : (c.open.add(q), jumpTo(q));
+    renderResult();
+  }
+});
+
+// ---------- 成績：每份試卷一張長條圖，比較每次有沒有進步 ----------
+function examOf(rec) {
+  const p = state.catalog.papers.find((x) => x.id === rec.paperId);
+  return p?.custom ? 'custom' : p?.exam || rec.paperId?.split('-')[0] || 'custom';
+}
+function renderHistory() {
+  weekReport($('#week-report'));
+  const h = state.history;
+  $('#btn-clear-history').disabled = !h.length;
+  if (!h.length) {
+    $('#hist-sub').textContent = '';
+    $('#history-list').innerHTML = '<div class="empty"><b>還沒有成績</b>寫完一份考卷並交卷後，分數會記錄在這裡。同一份考卷寫好幾次，就能看到有沒有進步。</div>';
+    return;
+  }
+  const names = { cap: '會考', bctest: '基測', gsat: '學測', ast: '指考', tvet: '統測', police: '警專', cert: '檢定', custom: '自行匯入' };
+  const exams = ['cap', 'bctest', 'gsat', 'ast', 'tvet', 'police', 'cert', 'custom'].filter((e) => h.some((r) => examOf(r) === e));
+  if (!exams.includes(state.hist.exam)) state.hist.exam = exams[0];
+  const recs = h.filter((r) => examOf(r) === state.hist.exam);
+  const byPaper = new Map();
+  for (const r of [...recs].reverse()) {
+    if (!byPaper.has(r.paperId)) byPaper.set(r.paperId, []);
+    byPaper.get(r.paperId).push(r);
+  }
+  const groups = [...byPaper.entries()].sort((a, b) => b[1].at(-1).date.localeCompare(a[1].at(-1).date));
+  $('#hist-sub').textContent = '每一份考卷一張圖，長條越高代表分數越好。最右邊深色的是最近一次。';
+  const md = (d) => new Date(d).toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' });
+  $('#history-list').innerHTML = `
+    <div class="pivot" role="tablist">${exams.map((e) => `<button role="tab" data-hexam="${e}" aria-selected="${state.hist.exam === e}">${names[e]}<span class="count">${h.filter((r) => examOf(r) === e).length}</span></button>`).join('')}</div>
+    ${groups
+      .map(([pid, list]) => {
+        const shown = list.slice(-10);
+        const lastR = list.at(-1);
+        const prev = list.at(-2);
+        const diff = prev ? Math.round((lastR.percent - prev.percent) * 10) / 10 : null;
+        const trend = diff == null ? '<span class="trend same">再寫一次就能比較</span>' : diff > 0 ? `<span class="trend up">比上次進步 ${diff}%</span>` : diff < 0 ? `<span class="trend down">比上次退步 ${-diff}%</span>` : '<span class="trend same">和上次一樣</span>';
+        return `<div class="pcard"><header><h3>${esc(lastR.title)}</h3><span class="muted">寫了 ${list.length} 次</span>${trend}</header>
+          <div class="bars" role="img" aria-label="${esc(lastR.title)} 每次的得分率">${shown.map((r, i) => `<div class="bar ${i === shown.length - 1 ? 'last' : ''}"><span class="v">${Math.round(r.percent)}%</span><i style="height:${Math.max(2, r.percent)}%"></i></div>`).join('')}</div>
+          <div class="bar-labels">${shown.map((r, i) => `<span>第 ${list.length - shown.length + i + 1} 次<br>${md(r.date)}</span>`).join('')}</div>
+          <details class="attempts"><summary>每次的詳細成績</summary>${[...list].reverse().map((r) => `<div class="att"><span class="num">${new Date(r.date).toLocaleString('zh-TW', { dateStyle: 'short', timeStyle: 'short' })}</span><b>${esc(r.scoreText)}</b><span>${r.percent}%</span><span class="muted">用時 ${fmtTime(r.seconds || 0)}</span><span class="spacer"></span><button class="icon-btn" data-delhist="${esc(r.date)}" title="刪除這筆成績" aria-label="刪除這筆成績">${icon('trash')}</button></div>`).join('')}</details>
+        </div>`;
+      })
+      .join('')}`;
+}
+$('#view-history').addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-hexam]');
+  if (t) return (state.hist.exam = t.dataset.hexam), renderHistory();
+  const d = e.target.closest('[data-delhist]');
+  if (d) {
+    if (!confirm('確定刪除這一筆成績？')) return;
+    await api.deleteHistory(d.dataset.delhist);
+    state.history = state.history.filter((h) => h.date !== d.dataset.delhist);
+    return renderHistory();
+  }
+  if (e.target.closest('#btn-clear-history') && confirm('確定清除所有成績紀錄？這個動作無法復原。')) {
+    await api.clearHistory();
+    state.history = [];
+    renderHistory();
+  }
+});
+
+// ---------- 設定 ----------
+function rateLabel(r) {
+  return r <= 0.6 ? '很慢' : r <= 0.8 ? '慢一點' : r <= 1.0 ? '正常' : '快';
+}
+function renderSettings() {
+  $('#free-links').innerHTML = FREE_LINKS.map((l) => `<a class="link-card" href="#" data-open="${esc(l.url)}"><b>${esc(l.name)}</b><span>${esc(l.desc)}</span></a>`).join('');
+  const t = state.settings?.theme || 'system';
+  $$('[data-theme-opt]').forEach((b) => b.setAttribute('aria-checked', b.dataset.themeOpt === t));
+  $$('[data-color]').forEach((b) => b.setAttribute('aria-checked', b.dataset.color === (state.settings?.color || 'blue')));
+  const r = Number(state.settings?.speechRate) || 0.8;
+  $('#speech-rate').value = r;
+  $('#speech-rate-val').textContent = rateLabel(r);
+  renderVoices();
+}
+const SAMPLE = 'Jane started as an amateur art designer, but now she has a professional studio of her own.';
+function renderVoices() {
+  const list = englishVoices();
+  const cur = state.settings?.voice && list.some((v) => v.id === state.settings.voice) ? state.settings.voice : list[0]?.id;
+  $('#voice-list').innerHTML = list.length
+    ? list.map((v) => `<div class="voice" role="radio" tabindex="0" data-voice="${esc(v.id)}" aria-checked="${v.id === cur}">
+        <span class="vname">${esc(v.name)}${v.natural ? '<span class="vtag">自然</span>' : ''}</span>
+        <span class="vmeta">${esc([v.accent, v.gender].filter(Boolean).join('・'))}</span>
+        <button class="icon-btn" data-try="${esc(v.id)}" aria-label="試聽 ${esc(v.name)}">${icon('speaker')}</button></div>`).join('')
+    : '<p class="muted">這台電腦沒有英文語音，唸出來可能會有中文口音。請按右邊「新增英文語音」，在 Windows 設定裡加入「English (United States)」。</p>';
+  $('#voice-note').textContent = list.length ? `這台電腦有 ${list.length} 個英文聲音。想要更多，可以到 Windows 設定新增。` : '';
+}
+window.addEventListener('voices-changed', () => !$('#view-settings').classList.contains('hidden') && renderVoices());
+$('#voice-list').addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-try]');
+  if (t) return speak(SAMPLE, { voice: t.dataset.try });
+  const v = e.target.closest('[data-voice]');
+  if (!v) return;
+  state.settings.voice = v.dataset.voice;
+  renderVoices();
+  speak(SAMPLE);
+  await api.setSettings({ voice: state.settings.voice });
+});
+$('#voice-list').addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.voice) (e.preventDefault(), e.target.click());
+});
+$('#voice-add').addEventListener('click', () => api.openExternal('ms-settings:speech'));
+$('#speech-rate').addEventListener('input', (e) => {
+  const r = Number(e.target.value);
+  state.settings.speechRate = r;
+  $('#speech-rate-val').textContent = rateLabel(r);
+});
+$('#speech-rate').addEventListener('change', () => api.setSettings({ speechRate: state.settings.speechRate }));
+$('#speech-test').addEventListener('click', () => speak('The teaching vacancy at the famous high school soon attracted more than a dozen applicants.'));
+$('#theme-pick').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-theme-opt]');
+  if (!b) return;
+  state.settings.theme = b.dataset.themeOpt;
+  applyTheme(state.settings.theme);
+  renderSettings();
+  await api.setSettings({ theme: state.settings.theme });
+});
+$('#color-pick').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-color]');
+  if (!b) return;
+  state.settings.color = b.dataset.color;
+  applyColor(state.settings.color);
+  renderSettings();
+  await api.setSettings({ color: state.settings.color });
+});
+$('#view-settings').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-clear]');
+  if (!b) return;
+  const what = { history: '所有成績紀錄', progress: '所有作答進度', wrong: '錯題與單字本', cache: '下載的試卷、詳解與字典資料' }[b.dataset.clear];
+  if (!confirm(`確定清除${what}？這個動作無法復原。`)) return;
+  if (b.dataset.clear === 'history') await api.clearHistory(), (state.history = []);
+  if (b.dataset.clear === 'progress') await api.clearProgress(), (state.allProgress = {});
+  if (b.dataset.clear === 'wrong') await api.clearWrongbook(), (state.book = {}), (state.vocab = {});
+  if (b.dataset.clear === 'cache') await api.clearCache(), (state.words.dict = {});
+  updateBadges();
+  b.textContent = '已清除';
+  setTimeout(() => (b.textContent = '清除'), 2000);
+});
+
+// ---------- 返回上一筆 ----------
+nav.snapshot = () => ({
+  tab: curTab,
+  paper: curTab === 'exam' ? state.cur?.id || null : null,
+  w: { tab: state.words.tab, selected: state.words.selected, adhoc: !!state.words.adhoc, query: state.words.query || '', paper: state.words.paper || 'all' },
+  wr: { cat: state.wrong.cat, paper: state.wrong.paper },
+});
+nav.restore = async (s) => {
+  Object.assign(state.words, s.w, { flash: null, dictHits: [], showAll: false });
+  Object.assign(state.wrong, s.wr, { practice: null });
+  if (state.cur && !(s.tab === 'exam' && s.paper === state.cur.id)) leaveExam();
+  if (s.tab === 'exam' && s.paper) {
+    if (state.cur?.id !== s.paper) return openPaper(s.paper, { fromBack: true });
+    return showTab('exam', { fromBack: true });
+  }
+  showTab(s.tab, { fromBack: true });
+  if (s.w.query && (s.tab === 'words' || s.tab === 'dict')) document.querySelector('#word-q')?.dispatchEvent(new Event('input'));
+};
+nav.onChange = () => {
+  const b = $('#nav-back');
+  if (b) b.disabled = !nav.stack.length;
+};
+function goBack() {
+  if (!nav.stack.length) return;
+  if (state.cur && curTab === 'exam' && !confirmLeave()) return;
+  navBack();
+}
+$('#nav-back').addEventListener('click', goBack);
+// 滑鼠側邊的「上一頁」鍵、Alt＋←
+document.addEventListener('mouseup', (e) => {
+  if (e.button === 3) (e.preventDefault(), goBack());
+});
+document.addEventListener('keydown', (e) => {
+  if (e.altKey && e.key === 'ArrowLeft') (e.preventDefault(), goBack());
+});
+
+// ---------- 啟動 ----------
+(async function init() {
+  fillIcons();
+  api = ctx.api = await ready;
+  api.onProgress(setStatus);
+  [state.catalog, state.history, state.settings, state.allProgress, state.book, state.vocab] = await Promise.all([
+    api.getCatalog(),
+    api.getHistory(),
+    api.getSettings(),
+    api.getAllProgress().catch(() => ({})),
+    api.getWrongbook().catch(() => ({})),
+    api.getVocabState().catch(() => ({})),
+  ]);
+  applyTheme(state.settings?.theme || 'system');
+  applyColor(state.settings?.color || 'blue');
+  try {
+    const info = await api.getAppInfo();
+    $('#about-ver').textContent = `${info.name}　版本 ${info.version}`;
+    document.title = `${info.name} v${info.version}`;
+  } catch {}
+  initWrong({ openPaper, updateBadges });
+  showTab('home');
+  // 題庫索引：背景掃描所有考卷，找單字出現在哪一題（已掃描過的會跳過）
+  loadCorpus().then(() => setTimeout(() => scanAll().catch(() => {}), 4000));
+  // 新版加了新的考試（統測、警專、英文檢定）：舊的題庫清單沒有，就在背景自動更新一次
+  if (state.catalog?.updatedAt && !(state.catalog.sources || []).includes('listen_toefl')) {
+    api.refreshCatalog().then((c) => {
+      state.catalog = c;
+      scanAll().catch(() => {});
+      if (!$('#view-library').classList.contains('hidden')) renderLibrary();
+    }).catch(() => {});
+  }
+})();

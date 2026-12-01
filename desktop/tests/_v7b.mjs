@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8811, r));
+const b = await chromium.launch();
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+await page.goto('http://localhost:8811/'); await page.waitForTimeout(2500);
+await page.tap('[data-v7="start"]'); await page.waitForTimeout(600);
+await page.tap('[data-v7opt="0"]'); await page.waitForTimeout(400);
+const before = await page.evaluate(() => document.querySelector('.v7-top .muted').textContent);
+const nb = await page.evaluate(() => document.querySelectorAll('[data-v7="next"]').length);
+await page.tap('.v7-top [data-v7="next"]'); await page.waitForTimeout(400);
+const after = await page.evaluate(() => document.querySelector('.v7-top .muted').textContent);
+console.log(JSON.stringify({ before, nb, after, errs }));
+await b.close(); server.close();
