@@ -157,7 +157,13 @@ setInterval(showUpdated, 1500);
 // 1. 不能用雙指放大（只能用工具列的 ＋／－ 縮放，畫面才不會亂跳）
 const inExam = () => !$('#view-exam')?.classList.contains('hidden');
 document.addEventListener('gesturestart', (e) => inExam() && e.preventDefault(), { passive: false });
-document.addEventListener('touchmove', (e) => { if (inExam() && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', (e) => {
+  if (!inExam()) return;
+  if (e.touches.length > 1) return e.preventDefault(); // 不能雙指放大
+  // 卷子以外的地方（工具列、空白）拖動時，整個畫面不要跟著動
+  const sc = e.target.closest?.('#pdf-scroll, .cmdbar, .result-pane, .flyout, .audio-bar, select');
+  if (!sc) e.preventDefault();
+}, { passive: false });
 // 2. 上面的工具列、播放列：往下捲收起來，往上捲或按「工具」按鈕再出現
 const top = document.createElement('div');
 top.className = 'exam-top';
@@ -186,7 +192,8 @@ document.addEventListener('scroll', (e) => {
   if (!hidden && dy > 12 && y > 80) (showBars(false), (lockUntil = Date.now() + 400));
   else if (hidden && (dy < -30 || y < 10)) (showBars(true), (lockUntil = Date.now() + 400));
 }, { capture: true, passive: true });
-// 卷子放大超過 100% 才可以左右移動；100% 以下固定在中間
+// 卷子放大超過 100% 才可以左右移動；100% 以下固定在中間。放大時先停在正中間
+let lastZoom = 100;
 setInterval(() => {
   const sc = $('#pdf-scroll');
   if (!sc || !inExam()) return;
@@ -194,7 +201,24 @@ setInterval(() => {
   const zoomed = z > 100;
   sc.classList.toggle('zoomed', zoomed);
   if (!zoomed && sc.scrollLeft) sc.scrollLeft = 0;
-}, 400);
+  if (z !== lastZoom) {
+    lastZoom = z;
+    setTimeout(() => (sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2), 150);
+  }
+}, 300);
+// 放大時的左右移動：一次拖動只走一個方向（主要往上下拖，就完全不會左右偏）
+let pan = null;
+document.addEventListener('touchstart', (e) => {
+  const sc = e.target.closest?.('#pdf-scroll');
+  pan = sc && sc.classList.contains('zoomed') && e.touches.length === 1 ? { sc, x: e.touches[0].clientX, y: e.touches[0].clientY, left: sc.scrollLeft, dir: null } : null;
+}, { passive: true });
+document.addEventListener('touchmove', (e) => {
+  if (!pan || e.touches.length !== 1) return;
+  const dx = e.touches[0].clientX - pan.x, dy = e.touches[0].clientY - pan.y;
+  if (!pan.dir && Math.hypot(dx, dy) > 8) pan.dir = Math.abs(dx) > Math.abs(dy) * 1.3 ? 'x' : 'y';
+  if (pan.dir === 'x') pan.sc.scrollLeft = pan.left - dx;
+}, { passive: true });
+document.addEventListener('touchend', () => (pan = null), { passive: true });
 // 換到別的頁面、打開新的試卷時，工具列先出現
 new MutationObserver(() => !inExam() && showBars(true)).observe(ex || document.body, { attributes: true, attributeFilter: ['class'] });
 

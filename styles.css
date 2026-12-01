@@ -811,3 +811,4 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
   .tr-line:not(:has(.tr-btns)) > * { grid-column: 1; }
 }
 @media (max-width: 760px) { .tr-box { margin-left: 0 !important; } }
+.v7-hrow { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }

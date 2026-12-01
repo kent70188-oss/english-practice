@@ -183,8 +183,9 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
   body.exam-bars-hidden #mini-player { display: none !important; }
   body.exam-bars-hidden.has-mini .main { padding-top: 0; }
   .pdf-scroll { touch-action: pan-y; overflow-x: hidden; overscroll-behavior-x: none; } /* 不能雙指放大，卷子固定在中間只能上下捲 */
-  .pdf-scroll.zoomed { touch-action: pan-x pan-y; overflow-x: auto; } /* 用 ＋ 放大之後才可以左右移動 */
-  #pdf-pages { align-items: center; }
+  .pdf-scroll.zoomed { overflow-x: auto; } /* 用 ＋ 放大之後才可以左右移動（左右由程式處理，上下捲時不會偏） */
+  #pdf-pages { align-items: flex-start; min-width: 100%; width: max-content; }
+  #pdf-pages > * { margin-left: auto; margin-right: auto; }
   #exam-fab { display: none; position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 49; width: 56px; height: 56px; flex-direction: column; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--accent); color: #fff; font: 600 11px/14px var(--font); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
   #exam-fab span { font-size: 20px; line-height: 20px; }
   body.exam-bars-hidden:has(#view-exam:not(.hidden)) #exam-fab { display: flex; }
@@ -202,3 +203,10 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
 .bk-btns { display: flex; gap: 8px; flex-shrink: 0; }
 #bk-row { border-color: color-mix(in srgb, var(--accent) 40%, var(--stroke)); }
 @media (max-width: 760px) { .bk-btns { flex: 1 1 100%; } .bk-btns .btn { flex: 1; justify-content: center; } }
+@media (max-width: 760px) {
+  /* 作答時：整個畫面固定，只有卷子本身捲動（iPhone 拖到頂端／底端整頁不會跟著彈） */
+  html:has(#view-exam:not(.hidden)), body:has(#view-exam:not(.hidden)) { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+  #pdf-scroll { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .exam-top { touch-action: none; }
+  .exam-top .cmdbar { touch-action: pan-x; overflow-x: auto; }
+}
