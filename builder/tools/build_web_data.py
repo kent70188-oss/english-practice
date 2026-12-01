@@ -131,9 +131,67 @@ def export_extra(b, out: Path, log):
     log(f"題庫索引 {len(corpus)} 份，中文翻譯 {n} 份")
 
 
+def build_zh(b, out: Path, log, minutes=40):
+    """整份考卷的中文翻譯（用題庫索引裡的文章和題目），還有逐字稿缺的中文。
+    翻譯網站有次數限制：每次最多跑 minutes 分鐘，被擋就先停，下次接著翻。"""
+    import re
+
+    from core import translate
+
+    start = time.time()
+    corpus = load(out / "corpus.json", {})
+    done = 0
+    for pid, c in corpus.items():
+        dst = out / "papers" / pid / "zh.json"
+        if dst.exists() or not (out / "papers" / pid).exists():
+            continue
+        if time.time() - start > minutes * 60:
+            break
+        units = [[f"p{i}", p.get("text", "")] for i, p in enumerate(c.get("passages") or [])]
+        units += [[f"q{n}", t] for n, t in (c.get("questions") or {}).items()]
+        if not units:
+            continue
+        try:
+            zh = b.paper_zh(pid, units)
+        except Exception as e:
+            log(f"  翻譯被擋，下次再接著翻：{e}")
+            break
+        if len([v for v in zh.values() if v]) < len(units) * 0.8:  # 只翻到一部分：先不存，下次重翻
+            log(f"  {pid} 只翻了 {len(zh)}/{len(units)}，下次再試")
+            continue
+        dump(dst, zh)
+        done += 1
+        log(f"  ✓ {pid} 翻好 {len(zh)} 段")
+        time.sleep(3)
+    left = sum(1 for pid in corpus if (out / "papers" / pid).exists() and not (out / "papers" / pid / "zh.json").exists())
+    log(f"考卷翻譯：這次 {done} 份，還剩 {left} 份")
+    # 逐字稿缺中文的補上
+    fixed = 0
+    for f in sorted((out / "podcast" / "tr").glob("*.json")):
+        if time.time() - start > (minutes + 10) * 60:
+            break
+        tr = load(f, None)
+        miss = [l for l in (tr or {}).get("lines", []) if l.get("en") and not l.get("zh")]
+        if not miss:
+            continue
+        try:
+            zh = []
+            for i in range(0, len(miss), 20):
+                zh += translate.translate_lines(b.http, [re.sub(r"\s+", " ", l["en"]) for l in miss[i:i + 20]], raise_error=True)
+                time.sleep(2)
+        except Exception as e:
+            log(f"  逐字稿翻譯被擋：{e}")
+            break
+        for l, z in zip(miss, zh):
+            l["zh"] = z
+        dump(f, tr)
+        fixed += 1
+    log(f"逐字稿補中文：{fixed} 集")
+
+
 def main():
     out = Path(sys.argv[1]).resolve()
-    args = set(sys.argv[2:]) or {"--papers", "--podcasts", "--translate"}
+    args = set(sys.argv[2:]) or {"--papers", "--podcasts", "--zh"}
     store = Store(out.parent / (out.name + "-cache"))
     b = Backend(Http(), store, lambda m: None)
     from core import s2t
@@ -147,6 +205,8 @@ def main():
         export_extra(b, out, log)
     if "--podcasts" in args:
         build_podcasts(b, out, log)
+    if "--zh" in args:
+        build_zh(b, out, log, int(next((a.split("=")[1] for a in args if a.startswith("--minutes=")), 40)))
 
 
 if __name__ == "__main__":

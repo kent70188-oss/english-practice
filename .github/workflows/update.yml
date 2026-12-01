@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: '23 19 * * *'   # 台灣時間每天凌晨 3:23
   workflow_dispatch:
+concurrency:
+  group: data-update
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -22,4 +25,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/podcast
-          git diff --cached --quiet || (git commit -m "每天更新 Podcast（$(date +%F)）" && git push)
+          git diff --cached --quiet || (git commit -m "每天更新 Podcast（$(date +%F)）" && git pull --rebase -q && git push)
