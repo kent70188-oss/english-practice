@@ -1,0 +1,143 @@
+"""英語學習 Podcast：讀公開的 RSS，列出每一集的標題、日期、長度和音檔網址（直接串流播放，不另外保存）"""
+import re
+import xml.etree.ElementTree as ET
+from html import unescape
+
+ITUNES = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
+
+# 預設的節目（都是官方公開的 RSS）。group：bbc／voa／au（澳洲）／general（其他英語學習）
+# url 可以是 RSS 網址，或「itunes:Apple Podcasts 編號」「itunes-search:搜尋字|節目名稱要包含的字」，第一次打開時用 Apple 公開的查詢服務找到 RSS
+FEEDS = [
+    {"id": "bbc-6min", "group": "bbc", "name": "BBC 6 Minute English", "level": "中級", "url": "https://podcasts.files.bbci.co.uk/p02pc9tn.rss"},
+    {"id": "bbc-grammar", "group": "bbc", "name": "BBC 6 Minute Grammar", "level": "中級", "url": "https://podcasts.files.bbci.co.uk/p02pc9wq.rss"},
+    {"id": "bbc-wespeak", "group": "bbc", "name": "BBC The English We Speak", "level": "中級", "url": "https://podcasts.files.bbci.co.uk/p02pc9zn.rss"},
+    {"id": "bbc-stories", "group": "bbc", "name": "BBC Learning English Stories", "level": "中高級", "url": "itunes-search:Learning English Stories BBC|stories"},
+    {"id": "bbc-news", "group": "bbc", "name": "BBC Learning English from the News", "level": "中高級", "url": "itunes-search:Learning English from the News BBC|news"},
+    # VOA 官方 RSS（learningenglish.voanews.com/podcasts）
+    {"id": "voa-podcast", "group": "voa", "name": "VOA Learning English Podcast（每日 30 分鐘）", "level": "初中級", "url": "https://learningenglish.voanews.com/podcast/?zoneId=1689"},
+    {"id": "voa-asitis", "group": "voa", "name": "VOA As It Is（新聞）", "level": "中級", "url": "https://learningenglish.voanews.com/podcast/?zoneId=3521"},
+    {"id": "voa-grammar", "group": "voa", "name": "VOA Everyday Grammar", "level": "初中級", "url": "https://learningenglish.voanews.com/podcast/?zoneId=4456"},
+    {"id": "voa-words", "group": "voa", "name": "VOA Words and Their Stories（俚語、片語）", "level": "初中級", "url": "https://learningenglish.voanews.com/podcast/?zoneId=987"},
+    {"id": "voa-stories", "group": "voa", "name": "VOA American Stories（美國文學故事）", "level": "中級", "url": "https://learningenglish.voanews.com/podcast/?zoneId=1581"},
+    {"id": "voa-teacher", "group": "voa", "name": "VOA Ask a Teacher", "level": "初中級", "url": "https://learningenglish.voanews.com/podcast/?zoneId=5535"},
+    {"id": "voa-science", "group": "voa", "name": "VOA Science & Technology", "level": "中級", "url": "https://learningenglish.voanews.com/podcast/?zoneId=1579"},
+    {"id": "voa-minute", "group": "voa", "name": "VOA English in a Minute（影片）", "level": "初級", "url": "https://learningenglish.voanews.com/podcast/video.aspx?zoneId=3619"},
+    {"id": "au-sbs", "group": "au", "name": "SBS Learn English（澳洲公共廣播）", "level": "初中級", "url": "itunes:1598253687|SBS Learn English|learn english"},
+    {"id": "au-sbs-repeat", "group": "au", "name": "SBS English on Repeat（跟讀）", "level": "初級", "url": "itunes:1818527169|SBS English on Repeat|repeat"},
+    {"id": "au-sbs-news", "group": "au", "name": "SBS News in Easy English", "level": "初中級", "url": "itunes-search:SBS News in Easy English|easy english"},
+    {"id": "au-ewaa", "group": "au", "name": "English With An Aussie", "level": "中級", "url": "itunes-search:English With An Aussie Adriana|aussie"},
+    {"id": "au-aussie", "group": "au", "name": "Aussie English（Pete Smissen）", "level": "中高級", "url": "itunes:1089059076|Aussie English Pete Smissen|aussie english"},
+    {"id": "au-ate", "group": "au", "name": "Australians Teach English", "level": "中高級", "url": "itunes:1522953548|Australians Teach English|australians teach"},
+    # 打工度假、移居澳洲的真實經驗（英國腔、澳洲腔的一般對話，比較快）
+    {"id": "au-whv-living", "group": "au", "name": "Living in Australia（打工度假、找工作）", "level": "打工度假", "url": "itunes-search:Living in Australia podcast|living in australia"},
+    {"id": "au-whv-brit", "group": "au", "name": "BRITstralian（背包客、移居經驗）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/1649290.rss"},
+    {"id": "au-whv-johnston", "group": "au", "name": "That Johnston Life（移居澳洲訪談）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/2075123.rss"},
+    {"id": "au-whv-oz", "group": "au", "name": "Journey to Oz（移民故事）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/1845612.rss"},
+    {"id": "eslpod", "group": "general", "name": "ESL Podcast", "level": "初中級", "url": "https://www.eslpod.com/feed.xml"},
+    {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
+]
+GROUPS = {"general": "英語 Podcast", "au": "澳洲 Podcast", "bbc": "BBC", "voa": "VOA"}
+
+
+def resolve_url(http, spec):
+    """「itunes:編號」「itunes-search:字|必須包含」→ 真正的 RSS 網址"""
+    import json
+    from urllib.parse import quote
+    if spec.startswith("itunes:"):
+        pid, _, rest = spec[7:].partition("|")
+        url = ""
+        try:
+            r = http("https://itunes.apple.com/lookup?entity=podcast&id=" + pid, timeout=20)
+            items = json.loads(r.text).get("results", []) if r.ok else []
+            url = next((x.get("feedUrl") for x in items if x.get("feedUrl")), "")
+        except Exception:
+            pass
+        if not url and rest:  # 編號查不到 → 改用節目名稱搜尋
+            return resolve_url(http, "itunes-search:" + rest)
+    elif spec.startswith("itunes-search:"):
+        term, _, must = spec[14:].partition("|")
+        r = http("https://itunes.apple.com/search?media=podcast&limit=10&term=" + quote(term), timeout=20)
+        items = json.loads(r.text).get("results", []) if r.ok else []
+        must = must.lower()
+        pick = [x for x in items if x.get("feedUrl") and (not must or must in (x.get("collectionName", "") + " " + x.get("artistName", "")).lower())]
+        url = pick[0]["feedUrl"] if pick else ""
+    else:
+        return spec
+    if not url:
+        raise RuntimeError("在 Apple Podcasts 找不到這個節目的 RSS")
+    return url
+
+
+def _text(el, tag):
+    x = el.find(tag)
+    return (x.text or "").strip() if x is not None and x.text else ""
+
+
+def strip(s):
+    s = re.sub(r"<[^>]+>", " ", unescape(s or ""))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+SKIP_LINK = re.compile(r"(?i)followus|newsletter|/podcasts?\b|facebook|instagram|twitter|x\.com|youtube|tiktok|apple\.com|spotify|patreon|\.(mp3|m4a|jpg|png)$")
+
+
+def page_links(raw):
+    """說明文字裡可能放逐字稿的網址（BBC 會寫「Find a full transcript … at: 網址」）"""
+    txt = unescape(raw or "")
+    urls = []
+    for u in re.findall(r"https?://[^\s\"'<>)\]]+", txt):
+        u = u.rstrip(".,;:!?")
+        if u not in urls and not SKIP_LINK.search(u):
+            urls.append(u)
+    # 看起來像單集頁面的排前面（有 ep-、transcript 或很長的路徑）
+    urls.sort(key=lambda u: (0 if re.search(r"(?i)/ep-\d|transcript|/\d{6}\b", u) else 1, -len(u)))
+    return urls[:6]
+
+
+def guess_pages(feed_url, date):
+    """BBC 節目：用播出日期推出 Learning English 的單集網址（ep-YYMMDD），前後一週都試"""
+    from email.utils import parsedate_to_datetime
+    from datetime import timedelta
+    slug = {"p02pc9tn": "6-minute-english", "p02pc9zn": "the-english-we-speak", "p02pc9wq": "6-minute-grammar"}
+    key = next((k for k in slug if k in (feed_url or "")), None)
+    if not key or not date:
+        return []
+    try:
+        d = parsedate_to_datetime(date)
+    except Exception:
+        return []
+    out = []
+    for off in (0, -7, -1, -2, 7, -3):
+        x = d + timedelta(days=off)
+        base = f"https://www.bbc.co.uk/learningenglish/english/features/{slug[key]}"
+        out.append(f"{base}_{x.year}/ep-{x:%y%m%d}")
+        if key != "p02pc9tn":
+            out.append(f"{base}/ep-{x:%y%m%d}")
+    return out
+
+
+def parse_rss(xml):
+    root = ET.fromstring(xml.encode("utf-8") if isinstance(xml, str) else xml)
+    ch = root.find("channel")
+    if ch is None:
+        raise ValueError("不是 Podcast 的 RSS")
+    items = []
+    for it in ch.findall("item"):
+        enc = it.find("enclosure")
+        url = enc.get("url") if enc is not None else ""
+        if not url:
+            continue
+        items.append({
+            "title": strip(_text(it, "title")),
+            "date": _text(it, "pubDate"),
+            "audio": url,
+            "duration": _text(it, ITUNES + "duration"),
+            "link": _text(it, "link"),
+            "desc": strip(_text(it, "description") or _text(it, ITUNES + "summary"))[:300],
+            "pages": page_links(_text(it, "description") + " " + _text(it, ITUNES + "summary") + " " + _text(it, "{http://purl.org/rss/1.0/modules/content/}encoded")),
+        })
+        if len(items) >= 60:
+            break
+    img = ch.find("image/url")
+    return {"title": strip(_text(ch, "title")), "desc": strip(_text(ch, "description"))[:300],
+            "image": (img.text or "").strip() if img is not None and img.text else "", "episodes": items}
