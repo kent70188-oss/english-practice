@@ -796,3 +796,18 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .tr-btns { display: flex; gap: 4px; margin: 0 0 2px; }
 .tr-btns .tr-go { position: static; opacity: .85; font-size: 14px; padding: 2px 6px; border-radius: 6px; background: var(--layer); color: var(--text-2); }
 .tr-btns .tr-go:hover { opacity: 1; }
+@media (max-width: 760px) {
+  .tr-btns { display: inline-flex; margin: 0 4px 0 0; }
+  .tr-btns .tr-go { padding: 0 4px; font-size: 12px; background: none; }
+}
+@media (max-width: 760px) {
+  /* 逐字稿：▶ 放在句子左邊一小格，左邊不留大空白 */
+  .tr-box { padding-left: 10px !important; padding-right: 10px !important; }
+  .tr-lines { padding-left: 0 !important; margin-left: 0 !important; }
+  .tr-line { display: grid; grid-template-columns: 20px 1fr; column-gap: 4px; padding-left: 4px !important; margin-left: 0 !important; }
+  .tr-line > .tr-btns { grid-column: 1; grid-row: 1 / span 3; align-self: start; margin: 4px 0 0; }
+  .tr-line > .tr-en, .tr-line > .tr-zh, .tr-line > .tr-shadow { grid-column: 2; }
+  .tr-line:not(:has(.tr-btns)) { grid-template-columns: 1fr; }
+  .tr-line:not(:has(.tr-btns)) > * { grid-column: 1; }
+}
+@media (max-width: 760px) { .tr-box { margin-left: 0 !important; } }

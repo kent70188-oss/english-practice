@@ -492,9 +492,8 @@ function transcriptHtml(t) {
     ${live ? '<button class="tr-now-fab hidden" data-trnow title="回到正在唸的句子">回到正在唸的句子</button>' : ''}
     ${missing ? `<div class="infobar"><span class="ic">${icon('info')}</span>有 ${t.lines.filter((l) => l.en && !l.zh).length} 句還沒翻成中文。<a href="#" data-trzh>重新翻譯</a></div>` : ''}
     <div class="tr-lines">${t.lines
-      .map((l, i) => `<div class="tr-line" data-tl="${i}">${live ? `<span class="tr-btns"><button class="tr-go" data-tlgo="${i}" title="從這一句開始聽" aria-label="從這一句開始聽">▶</button><button class="tr-go ${L.loop === i ? 'on' : ''}" data-tlrep="${i}" title="一直重複這一句" aria-label="重複這一句">🔁</button><button class="tr-go" data-tlsay="${i}" title="跟讀：唸這一句，看唸得準不準" aria-label="跟讀這一句">🎤</button></span>` : ''}${mode !== 'zh' ? `<div class="tr-en${mode === 'hide' ? ' tr-hide' : ''}" ${mode === 'hide' ? 'data-reveal' : ''}>${wordsOf(l.en).map((w, k) => `<span class="tw${w.speak ? '' : ' spk'}" data-w="${k}">${esc(w.t)}</span>`).join(' ')}</div>` : ''}${mode !== 'en' && mode !== 'hide' ? (l.zh ? `<div class="tr-zh">${esc(l.zh)}</div>` : mode === 'zh' ? `<div class="tr-zh muted">（${esc(l.en.slice(0, 40))}… 還沒翻譯）</div>` : '') : ''}</div>`)
+      .map((l, i) => `<div class="tr-line" data-tl="${i}">${live ? `<span class="tr-btns"><button class="tr-go" data-tlgo="${i}" title="從這一句開始聽" aria-label="從這一句開始聽">▶</button></span>` : ''}${mode !== 'zh' ? `<div class="tr-en${mode === 'hide' ? ' tr-hide' : ''}" ${mode === 'hide' ? 'data-reveal' : ''}>${wordsOf(l.en).map((w, k) => `<span class="tw${w.speak ? '' : ' spk'}" data-w="${k}">${esc(w.t)}</span>`).join(' ')}</div>` : ''}${mode !== 'en' && mode !== 'hide' ? (l.zh ? `<div class="tr-zh">${esc(l.zh)}</div>` : mode === 'zh' ? `<div class="tr-zh muted">（${esc(l.en.slice(0, 40))}… 還沒翻譯）</div>` : '') : ''}</div>`)
       .join('')}</div>
-    ${live ? '<p class="muted" style="font-size:12px;margin:8px 0 0">每一句前面：▶ 從這句開始聽、🔁 一直重複這一句（再按一次取消）、🎤 跟讀（唸完看哪些字唸對了）。「遮住英文」可以先聽再點句子看答案。</p>' : ''}
     <p class="muted" style="font-size:12px;margin:8px 0 0" id="tr-status">${live ? alignStatus(t) : '按左邊的喇叭播放這一集，逐字稿會一字一字跟著反白。'}英文逐字稿來自節目網頁，中文是機器翻譯，僅供參考。</p></div>`;
 }
 // 只重畫逐字稿那一塊（不動播放器）
