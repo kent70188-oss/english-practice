@@ -8,6 +8,13 @@ export function initWrong(d) {
   deps = d;
 }
 
+// 遺忘曲線：答對後隔 1、2、4、7、15、30 天再練；連續答對 4 次（撐過 7 天的間隔）算學會；答錯明天再練
+const GAPS = [1, 2, 4, 7, 15, 30];
+const MASTER = 4;
+const dayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return dayStr(d); };
+const dueDay = (i) => (i.due ? (i.due.length > 10 ? dayStr(new Date(i.due)) : i.due) : '0000-00-00');
+const isDue = (i) => dueDay(i) <= dayStr();
 const all = () => Object.values(state.book || {}).sort((a, b) => (b.wrongCount || 1) - (a.wrongCount || 1) || (b.lastWrong || '').localeCompare(a.lastWrong || ''));
 const source = (i) => (i.paperId === 'v7000' ? '7000 單字測驗' : `${paperLabel(i)} 第 ${i.q} 題`);
 
@@ -106,7 +113,9 @@ export function renderWrong() {
   const items = all();
   const todo = items.filter((i) => !i.mastered);
   const learned = items.length - todo.length;
-  $('#wrong-sub').textContent = items.length ? `${todo.length} 題還沒學會${learned ? `，${learned} 題已學會` : ''}。按「開始練習」把錯題再做一次，連續答對 2 次就算學會。` : '';
+  const dueN = todo.filter(isDue).length;
+  $('#wrong-sub').textContent = items.length ? `今天要複習 ${dueN} 題，${todo.length} 題還沒學會${learned ? `，${learned} 題已學會` : ''}。照遺忘曲線，答對後隔 1、2、4、7… 天再練，連續答對 ${MASTER} 次就算學會；答錯明天再練。` : '';
+  $('#btn-practice').textContent = dueN ? `開始今天的複習（${Math.min(dueN, 20)} 題）` : todo.length ? '提前練習' : '開始練習';
   $('#btn-practice').disabled = !todo.length;
   if (!items.length) {
     $('#wrong-body').innerHTML = '<div class="empty"><b>還沒有錯題</b>交卷後，答錯的題目會自動收到這裡，並依時態、介係詞、單字等考點分類。</div>';
@@ -158,7 +167,9 @@ function bindWrongPaper() {
 // ---------- 練習 ----------
 function startPractice() {
   const w = state.wrong;
-  const pool = all().filter((i) => !i.mastered && (w.cat === 'all' || i.category === w.cat) && (w.paper === 'all' || i.paperId === w.paper));
+  const cand = all().filter((i) => !i.mastered && (w.cat === 'all' || i.category === w.cat) && (w.paper === 'all' || i.paperId === w.paper));
+  const due = cand.filter(isDue);
+  const pool = due.length ? due : cand.sort((a, b) => dueDay(a).localeCompare(dueDay(b))); // 今天沒有到期的就提前練
   if (!pool.length) return;
   w.practice = { queue: pool.slice(0, 20).map((i) => i.key), i: 0, picked: null, right: 0 };
   renderWrong();
@@ -191,6 +202,7 @@ function renderPractice() {
           <p class="muted">${esc(g.tip)}${it.detail ? `正確答案是${esc(it.detail)}。` : ''}</p>
           ${zhHtml(it)}
           <div id="practice-web"></div>
+          <p class="muted" style="font-size:13px;margin:8px 0 0">${it.mastered ? '這一題已經學會了！' : `下次在 ${dueDay(it).slice(5).replace('-', '/')} 再練（已連續答對 ${it.streak || 0} 次）`}</p>
           <div style="display:flex;gap:8px;margin-top:12px"><span class="spacer"></span><button class="btn accent" data-act="next">下一題</button></div></div>`
         : ''
     }</div>`;
@@ -213,8 +225,9 @@ async function pick(L) {
   const patch = L === it.answer ? { streak: (it.streak || 0) + 1 } : { streak: 0, wrongCount: (it.wrongCount || 1) + 1, mine: L };
   if (L === it.answer) {
     p.right++;
-    patch.mastered = patch.streak >= 2;
-  } else patch.mastered = false;
+    patch.mastered = patch.streak >= MASTER;
+    patch.due = addDays(GAPS[Math.min(patch.streak - 1, GAPS.length - 1)]);
+  } else (patch.mastered = false), (patch.due = addDays(1));
   Object.assign(it, patch);
   ctx.api.updateWrong(it.key, patch).catch(() => {});
   renderPractice();
@@ -243,7 +256,7 @@ $('#view-wrong').addEventListener('click', async (e) => {
     return deps.openPaper(it.paperId, { jump: it.q });
   }
   if (act === 'learn') {
-    const patch = { mastered: !it.mastered, streak: it.mastered ? 0 : 2 };
+    const patch = { mastered: !it.mastered, streak: it.mastered ? 0 : MASTER, due: it.mastered ? addDays(0) : addDays(30) };
     Object.assign(it, patch);
     await ctx.api.updateWrong(key, patch);
   }

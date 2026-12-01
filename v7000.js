@@ -341,3 +341,41 @@ function practice(only) {
   run = { queue: shuffle(ws.map((x) => ({ x, isNew: false }))), i: 0, ok: 0, bad: 0, total: ws.length, wrongAgain: [], practice: true };
   next();
 }
+
+// ---------- 每週學習報告（我的成績頁最上面） ----------
+export async function weekReport(box) {
+  if (!box) return;
+  try { await load(); } catch { return; }
+  const days = [...Array(7)].map((_, k) => { const d = new Date(); d.setDate(d.getDate() - (6 - k)); return dayStr(d); });
+  const prevDays = [...Array(7)].map((_, k) => { const d = new Date(); d.setDate(d.getDate() - (13 - k)); return dayStr(d); });
+  const inWeek = (iso, set) => iso && set.includes(dayStr(new Date(iso)));
+  const hist = state.history || [];
+  const wk = hist.filter((r) => inWeek(r.date, days));
+  const pw = hist.filter((r) => inWeek(r.date, prevDays));
+  const avg = (a) => (a.length ? Math.round(a.reduce((x, r) => x + (r.percent || 0), 0) / a.length) : null);
+  const mins = Math.round(wk.reduce((x, r) => x + (r.seconds || 0), 0) / 60);
+  const wordsDone = days.reduce((x, d) => x + (S.log[d] || 0), 0);
+  const newW = days.reduce((x, d) => x + (S.newToday?.[d] || 0), 0);
+  const master = Object.values(S.words).filter((v) => v[0] >= MASTER).length;
+  const book = Object.values(state.book || {});
+  const newWrong = book.filter((i) => inWeek(i.lastWrong, days));
+  const cats = {};
+  for (const i of newWrong) cats[i.category] = (cats[i.category] || 0) + 1;
+  const top = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const act = days.map((d) => (S.log[d] || 0) + hist.filter((r) => inWeek(r.date, [d])).length * 20);
+  const mx = Math.max(1, ...act);
+  const activeDays = act.filter(Boolean).length;
+  const a = avg(wk), b = avg(pw);
+  const wd = ['日', '一', '二', '三', '四', '五', '六'];
+  box.innerHTML = `<section class="wr">
+    <div class="wr-h"><b>這週的學習報告</b><span class="muted">${+days[0].slice(5, 7)}/${+days[0].slice(8)}～${+days[6].slice(5, 7)}/${+days[6].slice(8)}・有練習 ${activeDays} 天</span></div>
+    <div class="wr-grid">
+      <div><b>${wk.length}</b><span>寫了幾份考卷</span></div>
+      <div><b>${a == null ? '－' : a + '%'}</b><span>平均得分${a != null && b != null ? `（上週 ${b}%${a > b ? '，進步了！' : ''}）` : ''}</span></div>
+      <div><b>${wordsDone}</b><span>單字測驗題數</span></div>
+      <div><b>${newW}</b><span>新學的單字（共記住 ${master} 個）</span></div>
+    </div>
+    <div class="wr-bars">${act.map((v, k) => `<div><i style="height:${Math.round((v / mx) * 48)}px" class="${v ? '' : 'zero'}"></i><small>${wd[new Date(days[k]).getDay()]}</small></div>`).join('')}</div>
+    <p class="wr-note">${newWrong.length ? `這週多了 ${newWrong.length} 題錯題，最常錯的是：${top.map(([c, n]) => `<b>${esc(c)}</b>（${n} 題）`).join('、')}。到「錯題練習」選這個考點多練幾次。` : '這週沒有新的錯題。'}${mins ? `作答時間共 ${mins} 分鐘。` : ''}</p>
+  </section>`;
+}

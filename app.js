@@ -21,7 +21,7 @@ import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
 import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
-import { homeCard } from './v7000.js';
+import { homeCard, weekReport } from './v7000.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
 const PDF_OPTS = {
@@ -481,7 +481,7 @@ function transcriptHtml(t) {
     <div class="tr-tools"><b>${t.source === 'asr' ? '逐字稿（語音辨識產生，可能有錯字）' : '逐字稿'}</b>
       ${L.trBig && live ? `<button class="btn sm" data-trp="toggle">${icon('speaker')}播放／暫停</button><button class="btn subtle sm" data-trp="back10">倒退 10 秒</button>` : ''}
       <span class="spacer"></span>
-      ${[['both', '中英對照'], ['en', '只看英文'], ['zh', '中文翻譯']].map(([k, n]) => `<button class="chip" data-trmode="${k}" aria-pressed="${mode === k}">${n}</button>`).join('')}
+      ${[['both', '中英對照'], ['en', '只看英文'], ['zh', '中文翻譯'], ['hide', '遮住英文（聽寫）']].map(([k, n]) => `<button class="chip" data-trmode="${k}" aria-pressed="${mode === k}">${n}</button>`).join('')}
       <span class="tr-sep"></span>
       <button class="btn subtle sm" data-trsize="-1" aria-label="字變小">A−</button><button class="btn subtle sm" data-trsize="1" aria-label="字變大">A＋</button>
       <button class="btn subtle sm" data-trbig>${L.trBig ? '縮小' : '放大'}</button>
@@ -492,8 +492,9 @@ function transcriptHtml(t) {
     ${live ? '<button class="tr-now-fab hidden" data-trnow title="回到正在唸的句子">回到正在唸的句子</button>' : ''}
     ${missing ? `<div class="infobar"><span class="ic">${icon('info')}</span>有 ${t.lines.filter((l) => l.en && !l.zh).length} 句還沒翻成中文。<a href="#" data-trzh>重新翻譯</a></div>` : ''}
     <div class="tr-lines">${t.lines
-      .map((l, i) => `<div class="tr-line" data-tl="${i}">${live ? `<button class="tr-go" data-tlgo="${i}" title="從這一句開始聽" aria-label="從這一句開始聽">▶</button>` : ''}${mode !== 'zh' ? `<div class="tr-en">${wordsOf(l.en).map((w, k) => `<span class="tw${w.speak ? '' : ' spk'}" data-w="${k}">${esc(w.t)}</span>`).join(' ')}</div>` : ''}${mode !== 'en' ? (l.zh ? `<div class="tr-zh">${esc(l.zh)}</div>` : mode === 'zh' ? `<div class="tr-zh muted">（${esc(l.en.slice(0, 40))}… 還沒翻譯）</div>` : '') : ''}</div>`)
+      .map((l, i) => `<div class="tr-line" data-tl="${i}">${live ? `<span class="tr-btns"><button class="tr-go" data-tlgo="${i}" title="從這一句開始聽" aria-label="從這一句開始聽">▶</button><button class="tr-go ${L.loop === i ? 'on' : ''}" data-tlrep="${i}" title="一直重複這一句" aria-label="重複這一句">🔁</button><button class="tr-go" data-tlsay="${i}" title="跟讀：唸這一句，看唸得準不準" aria-label="跟讀這一句">🎤</button></span>` : ''}${mode !== 'zh' ? `<div class="tr-en${mode === 'hide' ? ' tr-hide' : ''}" ${mode === 'hide' ? 'data-reveal' : ''}>${wordsOf(l.en).map((w, k) => `<span class="tw${w.speak ? '' : ' spk'}" data-w="${k}">${esc(w.t)}</span>`).join(' ')}</div>` : ''}${mode !== 'en' && mode !== 'hide' ? (l.zh ? `<div class="tr-zh">${esc(l.zh)}</div>` : mode === 'zh' ? `<div class="tr-zh muted">（${esc(l.en.slice(0, 40))}… 還沒翻譯）</div>` : '') : ''}</div>`)
       .join('')}</div>
+    ${live ? '<p class="muted" style="font-size:12px;margin:8px 0 0">每一句前面：▶ 從這句開始聽、🔁 一直重複這一句（再按一次取消）、🎤 跟讀（唸完看哪些字唸對了）。「遮住英文」可以先聽再點句子看答案。</p>' : ''}
     <p class="muted" style="font-size:12px;margin:8px 0 0" id="tr-status">${live ? alignStatus(t) : '按左邊的喇叭播放這一集，逐字稿會一字一字跟著反白。'}英文逐字稿來自節目網頁，中文是機器翻譯，僅供參考。</p></div>`;
 }
 // 只重畫逐字稿那一塊（不動播放器）
@@ -585,12 +586,46 @@ async function analyzeAudio(t) {
     syncTranscript(true);
   }
 }
+// 跟讀：用裝置的語音辨識（iPhone 的 Safari、Chrome 有）聽你唸這一句，標出唸對、沒唸到的字
+function shadowLine(i, btn) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const line = L.tr?.lines?.[i];
+  if (!line) return;
+  const box = btn.closest('.tr-line');
+  let out = box.querySelector('.tr-shadow');
+  if (!out) (out = document.createElement('div')), (out.className = 'tr-shadow'), box.append(out);
+  if (!SR) return (out.textContent = '這個瀏覽器沒有語音辨識，沒辦法跟讀評分（iPhone 請用 Safari）。');
+  const au = $('#pod-audio');
+  au?.pause();
+  const rec = new SR();
+  rec.lang = 'en-US';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  out.innerHTML = '🎤 請唸這一句…（唸完停一下就會評分）';
+  btn.classList.add('on');
+  rec.onresult = (ev) => {
+    const said = ev.results[0][0].transcript;
+    const norm = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, '');
+    const heard = new Set(said.split(/\s+/).map(norm).filter(Boolean));
+    const words = wordsOf(line.en).filter((w) => w.speak);
+    const ok = words.filter((w) => heard.has(norm(w.t)));
+    const pct = words.length ? Math.round((ok.length / words.length) * 100) : 0;
+    out.innerHTML = `<b class="${pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'low'}">${pct} 分</b> ${pct >= 80 ? '唸得很好！' : pct >= 50 ? '還不錯，紅色的字再練練。' : '再聽一次原音，跟著唸看看。'}<div class="tr-sw">${words.map((w) => `<span class="${heard.has(norm(w.t)) ? 'ok' : 'miss'}">${esc(w.t)}</span>`).join(' ')}</div><small>聽到你唸：${esc(said)}</small>`;
+  };
+  rec.onerror = (ev) => (out.textContent = ev.error === 'not-allowed' ? '請允許使用麥克風（設定 → Safari → 麥克風）。' : '沒聽清楚，再按一次 🎤 試試看。');
+  rec.onend = () => btn.classList.remove('on');
+  try { rec.start(); } catch { out.textContent = '沒辦法開始錄音，請再試一次。'; }
+}
 function syncTranscript(force) {
   const au = $('#pod-audio');
   const box = $('#tr-box');
   const t = L.tr;
   if (!au || !box || !t?.lines || L.playing?.audio !== t.audio || !isFinite(au.duration) || !au.duration) return;
   const times = timesOf(t, au.duration);
+  if (L.loop != null && times[L.loop] != null) { // 重複這一句：唸到下一句的開頭就跳回這一句
+    const ls = times[L.loop], le = L.loop + 1 < times.length ? times[L.loop + 1] : t._end;
+    if (au.currentTime >= le - 0.05 || au.currentTime < ls - 0.5) au.currentTime = ls;
+  }
   const now = au.currentTime;
   let i = 0;
   while (i + 1 < times.length && times[i + 1] <= now) i++;
@@ -999,6 +1034,18 @@ $('#view-listen').addEventListener('click', async (e) => {
     if (st) st.innerHTML = alignStatus(L.tr) + '英文逐字稿來自節目網頁，中文是機器翻譯，僅供參考。';
     return syncTranscript(true);
   }
+  const rv = e.target.closest('[data-reveal]');
+  if (rv && !e.target.closest('button')) return rv.classList.toggle('tr-hide');
+  const rp = e.target.closest('[data-tlrep]');
+  if (rp) {
+    const i = +rp.dataset.tlrep;
+    L.loop = L.loop === i ? null : i;
+    const au = $('#pod-audio');
+    if (L.loop != null && au && L.tr?.lines && isFinite(au.duration)) (au.currentTime = timesOf(L.tr, au.duration)[i] || 0), au.play();
+    return renderTranscript();
+  }
+  const sh = e.target.closest('[data-tlsay]');
+  if (sh) return shadowLine(+sh.dataset.tlsay, sh);
   const go = e.target.closest('[data-tlgo]');
   if (go) {
     const au = $('#pod-audio');
@@ -2045,6 +2092,7 @@ function examOf(rec) {
   return p?.custom ? 'custom' : p?.exam || rec.paperId?.split('-')[0] || 'custom';
 }
 function renderHistory() {
+  weekReport($('#week-report'));
   const h = state.history;
   $('#btn-clear-history').disabled = !h.length;
   if (!h.length) {

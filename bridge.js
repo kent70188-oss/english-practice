@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.8.3（手機版 12/01 15:50 更新）';
+const VERSION = '3.8.3（手機版 12/01 15:53 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -256,7 +256,9 @@ function addWrong(items) {
     if (it.correct) {
       if (old) {
         old.streak = (old.streak || 0) + 1;
-        old.mastered = old.streak >= 3;
+        old.mastered = old.streak >= 4;
+        const d = new Date(); d.setDate(d.getDate() + [1, 2, 4, 7, 15, 30][Math.min(old.streak - 1, 5)]);
+        old.due = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
       continue;
     }

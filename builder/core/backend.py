@@ -386,8 +386,12 @@ class Backend:
             old = book.get(key)
             if it.get("correct"):
                 if old:
+                    import datetime
+
                     old["streak"] = old.get("streak", 0) + 1
-                    old["mastered"] = old["streak"] >= 3
+                    old["mastered"] = old["streak"] >= 4
+                    gap = [1, 2, 4, 7, 15, 30][min(old["streak"] - 1, 5)]
+                    old["due"] = (datetime.date.today() + datetime.timedelta(days=gap)).isoformat()
                 continue
             if old:
                 old.update({k: v for k, v in it.items() if k not in ("addedAt",)})
