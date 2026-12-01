@@ -952,7 +952,7 @@ $('#big-dl-go')?.addEventListener('click', () => {
 function playerHtml() {
   const p = L.playing;
   return `<div class="pod-now"><b>${esc(p.title)}</b><span class="muted">${esc(p.feed)}</span></div>
-    <audio id="pod-audio" controls preload="auto" data-key="${esc(p.audio)}" src="${esc(L.cache?.[p.audio]?.local || p.audio.replace('/proto/http/', '/proto/https/'))}"></audio>
+    <audio id="pod-audio" controls preload="auto" data-key="${esc(p.audio)}" data-title="${esc(p.title)}" src="${esc(L.cache?.[p.audio]?.local || p.audio.replace('/proto/http/', '/proto/https/'))}"></audio>
     <button class="btn subtle sm" data-pod="back10">倒退 10 秒</button>
     <label class="au-rate">速度<select class="pick" id="pod-rate" style="min-width:80px">${[0.75, 0.9, 1, 1.1, 1.25].map((r) => `<option value="${r}" ${r === L.rate ? 'selected' : ''}>${r}×</option>`).join('')}</select></label>`;
 }
@@ -968,6 +968,10 @@ function bindPlayer() {
     au.addEventListener('seeked', () => syncTranscript(true));
   }
 }
+// 同一時間只播一個音檔：開始播考卷聽力就停掉 Podcast，反過來也一樣（不然會聽到兩個聲音、內容跟標題對不上）
+document.addEventListener('play', (e) => {
+  for (const m of document.querySelectorAll('audio, video')) if (m !== e.target && !m.paused) m.pause();
+}, true);
 // 使用者自己捲動逐字稿時，暫停自動捲動 6 秒
 document.addEventListener('wheel', (e) => {
   if (!e.target.closest?.('.tr-lines')) return;

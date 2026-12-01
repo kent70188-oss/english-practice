@@ -81,6 +81,7 @@ document.addEventListener('click', (e) => {
 }, true);
 document.addEventListener('play', (e) => {
   if (e.target.id === 'pod-audio') playingGroup = curGroup;
+  if (lastAudio && lastAudio !== e.target && !lastAudio.isConnected && !lastAudio.paused) lastAudio.pause(); // 不在畫面上的舊播放器也要停
 }, true);
 function tickMini() {
   const au = $('#pod-audio') || (lastAudio?.isConnected ? lastAudio : null);
@@ -91,7 +92,7 @@ function tickMini() {
   mp.classList.toggle('hidden', !show);
   document.body.classList.toggle('has-mini', show);
   if (!show) return;
-  const title = $('#pod-player b, .pod-now b')?.textContent || '正在聽';
+  const title = au.dataset.title || $('#pod-player b, .pod-now b')?.textContent || '正在聽'; // 用音檔本身記的標題，不會跟畫面上別的節目搞混
   mp.querySelector('b').textContent = title;
   mp.querySelector('span').textContent = `${fmt(au.currentTime)} / ${fmt(au.duration)}${au.paused ? '　已暫停' : ''}`;
   const pb = mp.querySelector('.mp-play');

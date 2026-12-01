@@ -210,3 +210,23 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
   .exam-top { touch-action: none; }
   .exam-top .cmdbar { touch-action: pan-x; overflow-x: auto; }
 }
+
+/* 逐字稿（手機）：工具列排成一排、可以左右滑；「自動校正」手機上不能用，不顯示 */
+.tr-tools [data-trauto] { display: none !important; }
+@media (max-width: 760px) {
+  .tr-tools { flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 0 -10px 8px; padding: 2px 10px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tr-tools::-webkit-scrollbar { display: none; }
+  .tr-tools > * { flex: none; white-space: nowrap; }
+  .tr-tools > b, .tr-tools .spacer { display: none; }
+  #tr-status { font-size: 11px !important; line-height: 1.5; }
+  /* 放大：整個螢幕都給逐字稿，下面的選單、說明文字都收起來 */
+  .tr-box.big { inset: 0 !important; z-index: 300; border: 0; border-radius: 0; box-shadow: none;
+    padding: calc(env(safe-area-inset-top, 0px) + 8px) 10px calc(env(safe-area-inset-bottom, 0px) + 6px) !important; }
+  .tr-box.big [data-trbig] { order: -2; } .tr-box.big [data-trp] { order: -1; }
+  .tr-box.big .tr-sep, .tr-box.big [data-open], .tr-box.big #tr-status, .tr-box.big .infobar { display: none !important; }
+  .tr-box.big .tr-lines { padding-left: 22px; padding-right: 2px; overscroll-behavior: contain; }
+  .tr-box.big .tr-now-fab { bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); right: 14px; }
+  body:has(#view-listen:not(.hidden) .tr-box.big) .nav,
+  body:has(#view-listen:not(.hidden) .tr-box.big) #nav-fab,
+  body:has(#view-listen:not(.hidden) .tr-box.big) #mini-player { display: none !important; }
+}

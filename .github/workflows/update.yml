@@ -27,6 +27,8 @@ jobs:
           path: ~/.cache/vosk-model-small-en-us-0.15
           key: vosk-small-en-us-0.15
       - run: pip install requests pypdf truststore vosk
+      - name: 安裝 ffmpeg（對時、單字發音、壓縮音檔都要用）
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: 抓新的 Podcast 集數和逐字稿
         run: timeout 20m python builder/tools/build_web_data.py data --podcasts || true
       - name: 檢查有沒有新的考卷（考試單位公布新的考卷就會加進來）
