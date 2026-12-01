@@ -918,7 +918,7 @@ $('#big-dl-go')?.addEventListener('click', () => {
 function playerHtml() {
   const p = L.playing;
   return `<div class="pod-now"><b>${esc(p.title)}</b><span class="muted">${esc(p.feed)}</span></div>
-    <audio id="pod-audio" controls preload="auto" data-key="${esc(p.audio)}" src="${esc(L.cache?.[p.audio]?.local || p.audio)}"></audio>
+    <audio id="pod-audio" controls preload="auto" data-key="${esc(p.audio)}" src="${esc(L.cache?.[p.audio]?.local || p.audio.replace('/proto/http/', '/proto/https/'))}"></audio>
     <button class="btn subtle sm" data-pod="back10">倒退 10 秒</button>
     <label class="au-rate">速度<select class="pick" id="pod-rate" style="min-width:80px">${[0.75, 0.9, 1, 1.1, 1.25].map((r) => `<option value="${r}" ${r === L.rate ? 'selected' : ''}>${r}×</option>`).join('')}</select></label>`;
 }
