@@ -348,7 +348,7 @@ function occHtml(v) {
       .map((o) => {
         const q = o.kind === '題目' ? questionText(o) : null;
         return `<li><div class="occ-head"><b>${esc(o.label)}</b><span>${o.kind === '文章' ? `第 ${o.qs?.length > 1 ? `${o.qs[0]}～${o.qs[o.qs.length - 1]}` : o.q} 題的閱讀文章` : `第 ${o.q} 題`}</span></div>
-          ${q ? `<div class="occ-text">${markHit(q.stem, o.hit)}</div>${q.opts.length ? `<div class="occ-opts">${q.opts.map(([L, t]) => `<span><b>(${L})</b> ${markHit(t, o.hit)}</span>`).join('')}</div>` : ''}` : `<div class="occ-text">${markHit(o.text, o.hit)}</div>`}</li>`;
+          ${q ? `${q.cloze ? `<div class="occ-kind">${q.stem ? '克漏字／文意選填（文章裡的空格）' : '克漏字／文意選填（題目在閱讀文章的空格）'}</div>` : ''}${q.stem ? `<div class="occ-text">${markHit(q.stem, o.hit)}</div>` : ''}${q.opts.length ? `<div class="occ-opts">${q.opts.map(([L, t]) => `<span><b>(${L})</b> ${markHit(t, o.hit)}</span>`).join('')}</div>` : ''}` : `<div class="occ-text">${markHit(o.text, o.hit)}</div>`}</li>`;
       })
       .join('')}</ul>
     ${occ.length > 12 ? `<button class="more-btn" data-act="occ-all">${w.occAll ? '只看前 12 筆' : `顯示全部 ${occ.length} 筆`}</button>` : ''}`;
@@ -363,7 +363,20 @@ function questionText(o) {
     const parts = raw.slice(i).split(/\(([A-L])\)/);
     for (let k = 1; k < parts.length; k += 2) opts.push([parts[k], parts[k + 1].trim()]);
   }
-  return { stem: stem || o.text, opts };
+  if (!stem) {
+    // 克漏字、文意選填：題目是文章裡的空格，找出空格所在的那一句當題目
+    const g = (state.corpus?.[o.paperId]?.passages || []).find((x) => x.qs?.includes(o.q));
+    const m = g?.text.match(new RegExp(`(?<=[A-Za-z,;:'’"”)]\\s)_*${o.q}_*(?=\\s+[A-Za-z(“"])`)); // 空格就是夾在兩個英文字中間的題號
+    if (g && m) {
+      let a = m.index, b = m.index + m[0].length;
+      while (a > 0 && m.index - a < 220 && !/[.!?。]/.test(g.text[a - 1])) a--;
+      while (b < g.text.length && b - m.index < 220 && !/[.!?。]/.test(g.text[b])) b++;
+      const sent = g.text.slice(a, m.index).trim() + ` ＿(${o.q})＿ ` + g.text.slice(m.index + m[0].length, Math.min(g.text.length, b + 1)).trim();
+      return { stem: (a > 0 ? '…' : '') + sent.replace(/\s+/g, ' '), opts, cloze: true };
+    }
+    return { stem: '', opts, cloze: true };
+  }
+  return { stem, opts };
 }
 function markHit(text, hit) {
   const t = esc(text);
