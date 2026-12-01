@@ -1,5 +1,5 @@
 /* 手機網頁版：電腦版才有的功能先藏起來 */
-html.web #btn-import, html.web #btn-refresh, html.web #btn-zh-all, html.web #big-dl, html.web #voice-add,
+html.web #btn-refresh, html.web #btn-zh-all, html.web #big-dl, html.web #voice-add,
 html.web .group-title:has(+ #big-dl), html.web .setting:has([data-clear="cache"]),
 html.web [data-pod="dlall"], html.web label:has(#pod-dl-asr), html.web [data-trgen], html.web [data-trgen] ~ *, html.web p:has(> [data-trgen]) + p,
 html.web [data-trauto] { display: none !important; }
@@ -158,3 +158,15 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
 }
 #mini-player { display: none; }
 @media (max-width: 760px) { #mini-player:not(.hidden) { display: flex; } }
+
+@media (max-width: 760px) {
+  dialog { width: calc(100vw - 24px); max-width: none; margin: auto; padding: 18px 16px; border-radius: 14px; }
+  dialog input[type=file] { font-size: 14px; }
+}
+#pod-updated { font-size: 12px; margin: -12px 0 14px; }
+@media (max-width: 760px) {
+  /* 試卷分類：一排左右滑動，不換行 */
+  .pivot { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 2px; }
+  .pivot::-webkit-scrollbar { display: none; }
+  .pivot button { flex: 0 0 auto; white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+}

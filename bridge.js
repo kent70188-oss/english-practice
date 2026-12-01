@@ -224,20 +224,65 @@ function setVocab(word, patch) {
 }
 const SETTINGS = { model: '', explainAll: false, theme: 'system', speechRate: 0.8, voice: '' };
 
+// ---------- 自己匯入的試卷：PDF 存在這支手機的瀏覽器資料庫（IndexedDB），不會上傳 ----------
+const idb = () => new Promise((ok, bad) => {
+  const r = indexedDB.open('ep-files', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('files');
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => bad(r.error);
+});
+async function fileOp(mode, key, val) {
+  const db = await idb();
+  return new Promise((ok, bad) => {
+    const tx = db.transaction('files', mode === 'get' ? 'readonly' : 'readwrite');
+    const st = tx.objectStore('files');
+    const r = mode === 'get' ? st.get(key) : mode === 'put' ? st.put(val, key) : st.delete(key);
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => bad(r.error);
+  });
+}
+const readFile = (f) => (f ? f.arrayBuffer().then((b) => new Uint8Array(b)) : null);
+async function importPaper(opts) {
+  const pf = document.getElementById('imp-file')?.files?.[0];
+  if (!pf) throw new Error('請先選擇試卷 PDF');
+  const af = document.getElementById('imp-ans')?.files?.[0];
+  if (!af && !opts.keyText) throw new Error('請輸入答案，或選擇答案 PDF');
+  const id = 'custom-' + Date.now();
+  await fileOp('put', id, { paper: await readFile(pf), answer: af ? await readFile(af) : null, key: opts.keyText || null });
+  const level = ['gsat', 'ast', 'tvet', 'police'].includes(opts.exam) ? 'senior' : 'junior';
+  const meta = { id, custom: true, exam: opts.exam || 'other', examName: '自行匯入', level, year: null, title: opts.title || pf.name.replace(/\.pdf$/i, ''), minutes: level === 'senior' ? 100 : 60 };
+  write('custom', [meta, ...read('custom', [])]);
+  for (const k of ['imp-file', 'imp-ans']) document.getElementById(k) && (document.getElementById(k).value = '');
+  return meta;
+}
+
 let progressCb = () => {};
 const api = {
   getAppInfo: async () => ({ name: '英文練習', version: VERSION, web: true }),
-  getCatalog: () => getJSON('catalog.json'),
-  refreshCatalog: () => getJSON('catalog.json'),
+  getCatalog: async () => {
+    const c = await getJSON('catalog.json');
+    return { ...c, papers: [...read('custom', []), ...c.papers] };
+  },
+  refreshCatalog: () => api.getCatalog(),
   loadPaper: async (id) => {
+    if (id.startsWith('custom-')) {
+      const meta = read('custom', []).find((p) => p.id === id);
+      const f = await fileOp('get', id);
+      if (!meta || !f) throw new Error('找不到這份匯入的試卷（可能已經被刪除）');
+      return { meta, paper: f.paper, answer: f.answer || null, manualKey: f.key || null, explanations: {}, youtube: null, web: null };
+    }
     const m = await getJSON(`papers/${id}/meta.json`);
     const [paper, answer] = await Promise.all([getBytes(`papers/${id}/paper.pdf`), m.hasAnswer ? getBytes(`papers/${id}/answer.pdf`) : null]);
     const meta = { ...m.meta, audio: (m.meta.audio || []).map((a) => DATA + a) };
     return { meta, paper, answer: m.hasAnswer ? answer : null, manualKey: m.manualKey || null, explanations: {}, youtube: null, web: null };
   },
   loadSchoolExplain: async () => null,
-  importPaper: () => NO('匯入 PDF'),
-  deletePaper: () => NO('刪除試卷'),
+  importPaper: (opts) => importPaper(opts || {}),
+  deletePaper: async (id) => {
+    write('custom', read('custom', []).filter((p) => p.id !== id));
+    await fileOp('del', id).catch(() => {});
+    return true;
+  },
   getSettings: async () => ({ ...SETTINGS, ...read('settings', {}), hasKey: false, keyPreview: '', models: [] }),
   setSettings: async (patch) => {
     const s = read('settings', {});

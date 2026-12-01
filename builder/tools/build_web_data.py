@@ -113,6 +113,7 @@ def build_podcasts(b, out: Path, log, per_feed=15):
                 got += 1
                 n_tr += 1
         log(f"  ✓ {f['id']}：{len(p.get('episodes', []))} 集，逐字稿 {got} 集")
+    dump(out / "podcast" / "updated.json", {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "newTranscripts": n_tr})
     log(f"新增逐字稿 {n_tr} 集")
 
 

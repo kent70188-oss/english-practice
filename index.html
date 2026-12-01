@@ -159,13 +159,15 @@
   <dialog id="dlg-import">
     <form method="dialog">
       <h2>匯入自己的試題 PDF</h2>
-      <p class="muted">適合學校段考、模擬考。接著會請你選擇試題 PDF，再選答案 PDF；也可以直接在下面輸入答案。</p>
+      <p class="muted">適合學校段考、模擬考、補習班或出版社的試卷。檔案只存在這支手機裡，不會上傳。PDF 裡的字可以選取的（電子檔）最好用；掃描檔要先做文字辨識才能直接點選項作答。</p>
+      <label>試卷 PDF<input type="file" id="imp-file" accept="application/pdf,.pdf" /></label>
+      <label>答案 PDF（選填，或在下面直接輸入答案）<input type="file" id="imp-ans" accept="application/pdf,.pdf" /></label>
       <label>名稱<input id="imp-title" placeholder="例如：第一次模擬考" /></label>
       <label>程度<select id="imp-exam"><option value="cap">國中（四選一）</option><option value="gsat">高中</option></select></label>
       <label>答案（選填）<textarea id="imp-key" rows="3" placeholder="例如：1 A 2 C 3 D，或連續輸入 ACDB"></textarea></label>
       <div class="dlg-actions">
         <button class="btn" value="cancel">取消</button>
-        <button class="btn accent" value="ok">選擇檔案</button>
+        <button class="btn accent" value="ok">匯入</button>
       </div>
     </form>
   </dialog>

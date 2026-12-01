@@ -112,3 +112,23 @@ mp.addEventListener('click', (e) => {
 
 // 手機上一打開不要先跳出聽力分類小選單
 if (mobile()) setTimeout(() => $('#listen-sub')?.classList.add('hidden'), 0);
+
+// 聽力頁：顯示 Podcast 上次自動更新的時間（每 3 小時自動抓新的集數）
+let upd = null;
+async function showUpdated() {
+  const sub = $('#listen-sub-desc');
+  if (!sub || $('#view-listen')?.classList.contains('hidden')) return;
+  if (upd === null) {
+    try { upd = (await (await fetch('data/podcast/updated.json', { cache: 'no-store' })).json()).at || ''; } catch { upd = ''; }
+  }
+  let el = $('#pod-updated');
+  if (!el) {
+    el = document.createElement('p');
+    el.id = 'pod-updated';
+    el.className = 'muted';
+    sub.after(el);
+  }
+  const d = upd ? new Date(upd) : null;
+  el.textContent = `Podcast 每 3 小時自動更新新的集數、逐字稿和中文翻譯${d && !isNaN(d) ? `（上次更新：${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}）` : ''}。`;
+}
+setInterval(showUpdated, 1500);
