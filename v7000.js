@@ -79,8 +79,7 @@ export async function homeCard(box) {
       <div><b>${st.master}</b><span>已經記住</span></div>
     </div>
     <button class="btn accent big v7-go" data-v7="start" ${st.due || nNew ? '' : 'disabled'}>${st.due || nNew ? '開始今天的單字測驗' : '今天的單字都做完了'}</button>
-    ${S.hist[today()] ? `<div class="v7-todaywords" data-v7="hist"><b>今天學的字（${Object.keys(S.hist[today()]).length} 個）</b><div>${Object.entries(S.hist[today()]).slice(0, 30).map(([w, ok]) => `<span class="${ok ? '' : 'bad'}">${esc(w)}</span>`).join('')}</div><small>點這裡看意思、聽發音、再練一次 ›</small></div>` : ''}
-    ${Object.keys(S.hist).length ? '<button class="btn v7-go v7-review" data-v7="hist">看今天和前幾天考過的單字</button>' : ''}
+    ${Object.keys(S.hist).length ? '<button class="btn v7-go v7-review" data-v7="hist">看我前幾天考過的單字</button>' : ''}
     <details class="v7-more" ${moreOpen ? 'open' : ''}><summary>要考哪幾級、每天幾個新單字</summary>
       <div class="v7-lv">${byLv.map((x) => `<label class="v7-lvrow"><input type="checkbox" data-v7lv="${x.l}" ${S.levels.includes(x.l) ? 'checked' : ''}><span class="v7-lvname"><b>${LV_NAME[x.l]}</b><small>${LV_NOTE[x.l]}</small></span><span class="v7-bar"><i style="width:${(x.got / x.all) * 100}%"></i><em style="width:${(x.seen / x.all) * 100}%"></em></span><span class="v7-num">${x.got}／${x.all}</span></label>`).join('')}</div>
       <label class="v7-per">每天新單字 <select data-v7="per">${[5, 10, 15, 20, 30, 50].map((n) => `<option ${n === S.perDay ? 'selected' : ''}>${n}</option>`).join('')}</select> 個</label>
