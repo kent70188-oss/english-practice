@@ -15,13 +15,17 @@ if (!pdfjsLib.GlobalWorkerOptions.workerSrc) pdfjsLib.GlobalWorkerOptions.worker
 export const scan = { running: false, done: 0, total: 0, failed: 0, listeners: new Set(), version: 0 };
 const notify = () => scan.listeners.forEach((f) => f());
 
-export async function loadCorpus() {
-  try {
-    state.corpus = (await ctx.api.getCorpus?.()) || {};
-  } catch {
-    state.corpus = {};
-  }
-  scan.version++;
+let loading = null; // 題庫索引讀好之前不要開始掃描（不然會以為每一份都沒掃過、全部重掃）
+export function loadCorpus() {
+  loading = (async () => {
+    try {
+      state.corpus = (await ctx.api.getCorpus?.()) || {};
+    } catch {
+      state.corpus = {};
+    }
+    scan.version++;
+  })();
+  return loading;
 }
 
 export function scannable() {
@@ -34,6 +38,8 @@ export function missing() {
 // 依序下載、讀出每一份考卷的文字（已掃描過的會跳過）
 export async function scanAll() {
   if (scan.running) return;
+  if (!loading) loadCorpus();
+  await loading;
   const todo = missing();
   if (!todo.length) return;
   scan.running = true;

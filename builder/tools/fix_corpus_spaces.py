@@ -63,7 +63,7 @@ def fix_word(w):
     if not parts or len(parts) < 2:
         return w
     costs = [cost[w.lower().replace("’", "'")[a:b]] for a, b in parts]
-    if w[0].isupper() or len(w) < 7:
+    if (w[0].isupper() and len(w) < 14) or len(w) < 7:
         # 大寫開頭（可能是人名、地名）或比較短的字：要拆成 3 個以上常用字才拆（Yellowstone、Oddsson 不會被拆）
         if len(parts) < 3 or max(costs) > 3.4 or sum(costs) / len(costs) > 2.4:
             return w

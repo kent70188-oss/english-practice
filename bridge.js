@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.8.3（手機版 12/01 16:38 更新）';
+const VERSION = '3.8.3（手機版 12/01 16:46 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -317,7 +317,8 @@ const api = {
   getAppInfo: async () => ({ name: '英文練習', version: VERSION, web: true }),
   getCatalog: async () => {
     const c = await getJSON('catalog.json');
-    return { ...c, papers: [...read('custom', []), ...c.papers] };
+    // sources：告訴介面題庫清單已經是新版的（手機版不用在背景重新抓題庫清單）
+    return { ...c, sources: ['cap', 'gsat', 'ast', 'tvet', 'police', 'listen', 'listen_hs', 'listen_toefl'], papers: [...read('custom', []), ...c.papers] };
   },
   refreshCatalog: () => api.getCatalog(),
   loadPaper: async (id) => {
@@ -388,7 +389,12 @@ const api = {
     return (await translateMany([t]))[t] || '';
   },
   translateMany: (ts) => translateMany(ts),
-  getCorpus: async () => ({ ...(await getJSON('corpus.json', {})), ...read('corpus-extra', {}) }),
+  getCorpus: async () => {
+    // 網站上已經整理好的考卷用網站的（文字有修正過）；手機自己掃描的只補網站上沒有的考卷（例如自己匯入的）
+    const site = await getJSON('corpus.json', {});
+    const extra = Object.fromEntries(Object.entries(read('corpus-extra', {})).filter(([k]) => !site[k]));
+    return { ...site, ...extra };
+  },
   saveCorpusPaper: async (id, d) => (write('corpus-extra', { ...read('corpus-extra', {}), [id]: d }), true),
   paperZh: async (pid, units) => {
     // 事先翻好的 → 這支手機翻過的 → 現在翻（長文章切成句子，翻好存在手機裡）

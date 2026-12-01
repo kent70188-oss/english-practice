@@ -346,10 +346,9 @@ function occHtml(v) {
   return `<div class="section-title">在歷屆考卷出現 ${occ.length} 次（${byPaper.size} 回）</div>
     <ul class="occ">${shown
       .map((o) => {
-        let q = o.kind === '題目' ? questionText(o) : null;
-        if (q && q.opts.length > 12) q = null; // 題目讀錯了：只顯示有這個字的那一句
+        const q = o.kind === '題目' ? questionText(o) : null;
         return `<li><div class="occ-head"><b>${esc(o.label)}</b><span>${o.kind === '文章' ? `第 ${o.qs?.length > 1 ? `${o.qs[0]}～${o.qs[o.qs.length - 1]}` : o.q} 題的閱讀文章` : `第 ${o.q} 題`}</span></div>
-          ${q ? `${q.cloze ? `<div class="occ-kind">${q.stem ? '克漏字／文意選填（文章裡的空格）' : '克漏字／文意選填（題目在閱讀文章的空格）'}</div>` : ''}${q.stem ? `<div class="occ-text">${markHit(around(q.stem, o.hit), o.hit)}</div>` : ''}${optsHtml(q.opts, o.hit)}` : `<div class="occ-text">${markHit(around(o.text, o.hit), o.hit)}</div>`}</li>`;
+          ${q ? `${q.cloze ? `<div class="occ-kind">${q.stem ? '克漏字／文意選填（文章裡的空格）' : '克漏字／文意選填（考卷檔案裡讀不到空格那一句，只列選項）'}</div>` : ''}${q.stem ? `<div class="occ-text">${markHit(around(q.stem, o.hit), o.hit)}</div>` : ''}${optsHtml(q.opts, o.hit)}` : `<div class="occ-text">${markHit(around(o.text, o.hit), o.hit)}</div>`}</li>`;
       })
       .join('')}</ul>
     ${occ.length > 12 ? `<button class="more-btn" data-act="occ-all">${w.occAll ? '只看前 12 筆' : `顯示全部 ${occ.length} 筆`}</button>` : ''}`;
@@ -366,8 +365,11 @@ function questionText(o) {
   }
   if (!stem) {
     // 克漏字、文意選填：題目是文章裡的空格，找出空格所在的那一句當題目
-    const g = (state.corpus?.[o.paperId]?.passages || []).find((x) => x.qs?.includes(o.q));
-    const m = g?.text.match(new RegExp(`(?<=[A-Za-z,;:'’"”)]\\s)_*${o.q}_*(?=\\s+[A-Za-z(“"])`)); // 空格就是夾在兩個英文字中間的題號
+    // 空格就是夾在英文中間的題號（後面可能直接接標點）；先找這一題所屬的文章，找不到就找整份考卷的每一篇
+    const re = new RegExp(`(?<=[A-Za-z,;:.?!'’"”)]\\s)_*${o.q}_*(?=\\s*[,.;:!?—]|\\s+[A-Za-z(“"])`);
+    const ps = state.corpus?.[o.paperId]?.passages || [];
+    let g = ps.find((x) => x.qs?.includes(o.q) && re.test(x.text)) || ps.find((x) => re.test(x.text));
+    const m = g?.text.match(re);
     if (g && m) {
       let a = m.index, b = m.index + m[0].length;
       while (a > 0 && m.index - a < 220 && !/[.!?。]/.test(g.text[a - 1])) a--;
@@ -380,7 +382,12 @@ function questionText(o) {
   return { stem, opts };
 }
 // 去掉 PDF 的頁首頁尾（「- 4 - 第 5 頁 106年指考 共 7 頁 英 文 考 科」這類）
-const cleanPdf = (t) => String(t || '').replace(/-\s*\d+\s*-/g, ' ').replace(/[\u3400-\u9fff\uff08\uff09\uff0c\u3002\u3001\uff1a]+(?:\s*\d*\s*[\u3400-\u9fff]+)*/g, ' ').replace(/(?:\(\s*[A-L]\s*\)\s*){2,}/g, ' ').replace(/\s{2,}/g, ' ').trim();
+const cleanPdf = (t) => String(t || '')
+  .replace(/-\s*\d+\s*-/g, ' ')
+  .replace(/第\s*\d+\s*頁|共\s*\d+\s*頁|\d+\s*(?:學年度|年)\s*(?:指考|學測|會考|統測|分科)?|英\s*文\s*考\s*科|請記得在答題卷簽名欄位以正楷簽全名|請翻頁繼續作答|－\s*\d+\s*－/g, ' ')
+  .replace(/(?:\(\s*[A-L]\s*\)\s*){2,}/g, ' ')
+  .replace(/\s{2,}/g, ' ')
+  .trim();
 // 太長的題目（整段文章、篇章結構）：只留查的字所在的那一句
 function around(text, hit, max = 200) {
   text = cleanPdf(text);
@@ -394,9 +401,9 @@ function around(text, hit, max = 200) {
 }
 // 選項很多（文意選填 A～L）：只列出有這個字的選項
 function optsHtml(opts, hit) {
-  if (!opts.length || opts.length > 12) return ''; // 超過 12 個選項：PDF 讀錯（混到別題的選項），不列
+  if (!opts.length) return '';
   const has = (t) => hit && t.toLowerCase().includes(hit.toLowerCase());
-  const show = opts.length > 5 ? opts.filter(([, t]) => has(t)) : opts;
+  const show = opts.length > 5 ? opts.filter(([, t]) => has(t)).slice(0, 4) : opts; // 選項很多：最多列 4 個有這個字的
   const rest = opts.length - show.length;
   return `<div class="occ-opts">${show.map(([L, t]) => `<span><b>(${L})</b> ${markHit(around(t, hit, 120), hit)}</span>`).join('')}${rest ? `<span class="muted">（其他 ${rest} 個選項省略）</span>` : ''}</div>`;
 }
