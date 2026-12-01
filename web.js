@@ -155,12 +155,25 @@ document.body.append(tools);
 const showBars = (show) => document.body.classList.toggle('exam-bars-hidden', !show && mobile());
 tools.onclick = () => showBars(true);
 let examY = 0;
+let lockUntil = 0;
 document.addEventListener('scroll', (e) => {
   if (e.target.id !== 'pdf-scroll' || !mobile()) return;
   const y = e.target.scrollTop;
-  if (y > examY + 8 && y > 40) showBars(false);
-  else if (y < examY - 12 || y < 10) showBars(true);
+  const dy = y - examY;
   examY = y;
+  if (Date.now() < lockUntil) return; // 剛收起或叫出來：等一下再判斷，避免來回閃動
+  const hidden = document.body.classList.contains('exam-bars-hidden');
+  if (!hidden && dy > 12 && y > 80) (showBars(false), (lockUntil = Date.now() + 400));
+  else if (hidden && (dy < -30 || y < 10)) (showBars(true), (lockUntil = Date.now() + 400));
 }, { capture: true, passive: true });
+// 卷子放大超過 100% 才可以左右移動；100% 以下固定在中間
+setInterval(() => {
+  const sc = $('#pdf-scroll');
+  if (!sc || !inExam()) return;
+  const z = parseInt($('#zoom-label')?.textContent || '100', 10);
+  const zoomed = z > 100;
+  sc.classList.toggle('zoomed', zoomed);
+  if (!zoomed && sc.scrollLeft) sc.scrollLeft = 0;
+}, 400);
 // 換到別的頁面、打開新的試卷時，工具列先出現
 new MutationObserver(() => !inExam() && showBars(true)).observe(ex || document.body, { attributes: true, attributeFilter: ['class'] });

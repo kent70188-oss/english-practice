@@ -175,15 +175,18 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
   #view-exam { position: relative; }
   .exam-top { position: absolute; left: 0; right: 0; top: 0; z-index: 30; background: var(--layer); box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .25s ease; }
   .exam-top .cmdbar { border-bottom: 1px solid var(--stroke); }
-  #view-exam .exam-body { padding-top: var(--exam-top, 96px); transition: padding .25s ease; }
+  /* 工具列蓋在卷子上面滑進滑出，卷子本身不移動（不然會一直閃） */
+  #view-exam .exam-body { padding-top: 0; }
+  #pdf-scroll { padding-top: calc(var(--exam-top, 96px) + 6px) !important; }
   body.exam-bars-hidden .exam-top { transform: translateY(-105%); }
-  body.exam-bars-hidden #view-exam .exam-body { padding-top: 0; }
   body.exam-bars-hidden #mini-player { display: none !important; }
   body.exam-bars-hidden.has-mini .main { padding-top: 0; }
-  .pdf-scroll { touch-action: pan-x pan-y; } /* 不能雙指放大，只能捲動 */
+  .pdf-scroll { touch-action: pan-y; overflow-x: hidden; overscroll-behavior-x: none; } /* 不能雙指放大，卷子固定在中間只能上下捲 */
+  .pdf-scroll.zoomed { touch-action: pan-x pan-y; overflow-x: auto; } /* 用 ＋ 放大之後才可以左右移動 */
+  #pdf-pages { align-items: center; }
   #exam-fab { display: none; position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 49; width: 56px; height: 56px; flex-direction: column; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--accent); color: #fff; font: 600 11px/14px var(--font); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
   #exam-fab span { font-size: 20px; line-height: 20px; }
   body.exam-bars-hidden:has(#view-exam:not(.hidden)) #exam-fab { display: flex; }
   body:has(#view-exam:not(.hidden)) .to-top { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .exam-top, #view-exam .exam-body { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .exam-top { transition: none !important; } }
