@@ -163,6 +163,38 @@ def export_extra(b, out: Path, log):
     log(f"題庫索引 {len(corpus)} 份，中文翻譯 {n} 份")
 
 
+_CJK = None
+
+
+def clean_en(text):
+    """考卷英文文章翻譯前先清掉 PDF 裡混進來的中文頁首、說明（例如「99年學測第2頁」「二、綜合測驗」），
+    PDF 的粗體字會重複印好幾次，不清掉的話翻譯會出現「二、二二二、綜合測驗、、綜合測驗」這種亂碼"""
+    import re
+
+    global _CJK
+    _CJK = _CJK or re.compile(r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]")
+    text = re.sub(r"-\s*\d+\s*-", " ", text or "")
+    toks = text.split()
+    cjk = [bool(_CJK.search(w)) for w in toks]
+    words = []
+    for i, w in enumerate(toks):
+        if cjk[i]:
+            continue
+        # 夾在中文頁首中間的數字（第 2 頁、共 7 頁、1 5 分）也一起拿掉
+        if re.fullmatch(r"[\d()（）.]+", w) and ((i and cjk[i - 1]) or (i + 1 < len(toks) and cjk[i + 1])):
+            continue
+        words.append(w)
+    return re.sub(r"\s+", " ", " ".join(words)).strip()
+
+
+def garbled(zh):
+    """舊的翻譯裡有沒有 PDF 頁首重複的亂碼"""
+    import re
+
+    t = json.dumps(zh, ensure_ascii=False)
+    return len(re.findall(r"(.)\1\1|（（|、、|驗驗|分分|第\s*\d+\s*頁|共\s*\d+\s*頁", t)) > 3
+
+
 def build_zh(b, out: Path, log, minutes=40):
     """整份考卷的中文翻譯（用題庫索引裡的文章和題目），還有逐字稿缺的中文。
     翻譯網站有次數限制：每次最多跑 minutes 分鐘，被擋就先停，下次接著翻。"""
@@ -175,12 +207,15 @@ def build_zh(b, out: Path, log, minutes=40):
     done = 0
     for pid, c in corpus.items():
         dst = out / "papers" / pid / "zh.json"
-        if dst.exists() or not (out / "papers" / pid).exists():
+        if not (out / "papers" / pid).exists():
+            continue
+        if dst.exists() and not garbled(load(dst, {})):
             continue
         if time.time() - start > minutes * 60:
             break
-        units = [[f"p{i}", p.get("text", "")] for i, p in enumerate(c.get("passages") or [])]
-        units += [[f"q{n}", t] for n, t in (c.get("questions") or {}).items()]
+        units = [[f"p{i}", clean_en(p.get("text", ""))] for i, p in enumerate(c.get("passages") or [])]
+        units += [[f"q{n}", clean_en(t)] for n, t in (c.get("questions") or {}).items()]
+        units = [u for u in units if len(u[1]) > 3]
         if not units:
             continue
         try:

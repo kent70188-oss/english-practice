@@ -15,6 +15,7 @@
 
 ## 下一版（尚未發布）
 
+- 澳洲打工度假新增 Work in Progress（SBS）、The DUC Migrating to Australia；SBS Examines 改用英文版 RSS（之前抓到越南語版）。
 - 補片頭片尾時不會把廣告當成片頭（跟節目之間有停頓、或有廣告用語就略過）；Podcast 音檔前面的廣告長度跟對時當時不同時，逐字稿時間會自動整段移動。
 - 擴大 Podcast 來源：BBC Learning English Conversations、BBC Learning Easy English、English Learning for Curious Minds、Simple English News Daily、All Ears English、Thinking in English、Speak Better English with Harry。
 - 聽力新增「澳洲打工度假」分類（簽證、找工作、88 天農場二簽、移居經驗）；澳洲 Podcast 新增 SBS Australia Explained、SBS Examines、ABC News Daily、The Daily Aus、ABC Word Up、Keen on Australia，打工度假新增 The Expat Reality；Aussie English 改用還在更新的 RSS。
