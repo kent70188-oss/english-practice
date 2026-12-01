@@ -190,3 +190,11 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
   body:has(#view-exam:not(.hidden)) .to-top { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .exam-top { transition: none !important; } }
+.m-lgroups { display: none; }
+@media (max-width: 760px) {
+  #listen-sub { display: none !important; }
+  .m-lgroups { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 0 12px; padding-bottom: 2px; }
+  .m-lgroups::-webkit-scrollbar { display: none; }
+  .m-lgroups button { flex: none; padding: 8px 14px; border: 1px solid var(--stroke); border-radius: 18px; background: var(--card); color: var(--text); font: 600 14px var(--font); }
+  .m-lgroups button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+}

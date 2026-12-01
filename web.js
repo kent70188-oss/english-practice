@@ -118,6 +118,7 @@ let upd = null;
 async function showUpdated() {
   const sub = $('#listen-sub-desc');
   if (!sub || $('#view-listen')?.classList.contains('hidden')) return;
+  if ($('#pod-updated')) $('#pod-updated').hidden = $('#listen-title')?.textContent === '聽力測驗';
   if (upd === null) {
     try { upd = (await (await fetch('data/podcast/updated.json', { cache: 'no-store' })).json()).at || ''; } catch { upd = ''; }
   }
@@ -177,3 +178,33 @@ setInterval(() => {
 }, 400);
 // 換到別的頁面、打開新的試卷時，工具列先出現
 new MutationObserver(() => !inExam() && showBars(true)).observe(ex || document.body, { attributes: true, attributeFilter: ['class'] });
+
+// ---------- 手機：點「聽力」直接打開聽力頁，分類改放在頁面上方 ----------
+// （iPhone 的 Safari 會把放在可左右滑動的選單裡的彈出選單裁掉，所以不用彈出選單）
+const LGROUPS = [['exam', '測驗'], ['general', '英語 Podcast'], ['au', '澳洲 Podcast'], ['bbc', 'BBC'], ['voa', 'VOA']];
+let lastGroup = 'bbc';
+document.addEventListener('click', (e) => {
+  const g = e.target.closest('#listen-sub [data-lsub]')?.dataset.lsub;
+  if (g) lastGroup = g;
+  const b = e.target.closest('.nav [data-tab="listen"]');
+  if (!b || !mobile()) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  $('#listen-sub')?.classList.add('hidden');
+  $(`#listen-sub [data-lsub="${lastGroup}"]`)?.click();
+}, true);
+const lbar = document.createElement('div');
+lbar.className = 'm-lgroups';
+lbar.innerHTML = LGROUPS.map(([k, t]) => `<button data-mlg="${k}">${t}</button>`).join('');
+$('#view-listen .page-head')?.before(lbar);
+lbar.addEventListener('click', (e) => {
+  const k = e.target.closest('[data-mlg]')?.dataset.mlg;
+  if (!k) return;
+  lastGroup = k;
+  $(`#listen-sub [data-lsub="${k}"]`)?.click();
+  $('#listen-sub')?.classList.add('hidden');
+});
+setInterval(() => {
+  if ($('#view-listen')?.classList.contains('hidden')) return;
+  for (const b of lbar.querySelectorAll('[data-mlg]')) b.setAttribute('aria-pressed', b.dataset.mlg === lastGroup);
+}, 400);
