@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '41 */3 * * *'   # 每 3 小時一次
   workflow_dispatch:
+  push:
+    paths: ['.github/run-now']   # 改這個檔案就會馬上跑一次
 permissions:
   contents: write
 concurrency:
@@ -32,10 +34,16 @@ jobs:
           timeout 15m python builder/tools/build_web_data.py data --papers || true
           find data/media -name "*.mp3" -print0 | xargs -0 -r -n 8 sh builder/tools/shrink_audio.sh || true
           python builder/tools/build_v7_examples.py data v7000.json || true
-      - name: 翻譯考卷和逐字稿
-        run: timeout 35m python builder/tools/build_web_data.py data --zh --minutes=30 || true
       - name: 逐字稿對時（語音辨識）
         run: python builder/tools/web_timing.py data 35 || true
+      - name: 先存一次（對時好的先上線）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/podcast data/papers data/catalog.json data/media data/corpus.json data/v7000_ex.json
+          git diff --cached --quiet || (git commit -m "自動更新：逐字稿對時（$(date +%F)）" && git pull --rebase -q && git push) || true
+      - name: 翻譯考卷和逐字稿
+        run: timeout 35m python builder/tools/build_web_data.py data --zh --minutes=30 || true
       - name: 7000 單字真人發音（維基共享資源，慢慢下載）
         run: python builder/tools/web_words_audio.py data v7000.json 35 || true
       - name: 存回網站

@@ -56,16 +56,18 @@ def words_of(m, url):
 
 def main():
     start = time.time()
-    audio = {}
+    audio, rank = {}, {}
     for f in (data / "podcast").glob("*.json"):
-        if f.name == "feeds.json":
+        if f.name in ("feeds.json", "updated.json"):
             continue
-        for e in json.loads(f.read_text("utf-8")).get("episodes", []):
+        for n, e in enumerate(json.loads(f.read_text("utf-8")).get("episodes", [])):
             a = e.get("audio") or e.get("link") or ""
-            audio[hashlib.sha1(a.encode()).hexdigest()[:16]] = e.get("audio")
+            k = hashlib.sha1(a.encode()).hexdigest()[:16]
+            audio[k] = (e.get("audio") or "").replace("/proto/http/", "/proto/https/")
+            rank[k] = min(rank.get(k, 99), n)  # 每個節目最新的集數先對時
     m = None
     done = 0
-    for f in sorted((data / "podcast" / "tr").glob("*.json")):
+    for f in sorted((data / "podcast" / "tr").glob("*.json"), key=lambda f: rank.get(f.stem, 99)):
         if time.time() - start > limit * 60:
             break
         tr = json.loads(f.read_text("utf-8"))
