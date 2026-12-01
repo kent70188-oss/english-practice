@@ -1,0 +1,401 @@
+// 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
+// 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
+window.EP_WEB = true;
+const VERSION = '3.8.3';
+const DATA = 'data/';
+const mem = {};
+const read = (k, d) => {
+  if (k in mem) return structuredClone(mem[k]);
+  try {
+    const v = localStorage.getItem('ep-' + k);
+    return v == null ? d : JSON.parse(v);
+  } catch {
+    return d;
+  }
+};
+const write = (k, v) => {
+  mem[k] = structuredClone(v);
+  try {
+    localStorage.setItem('ep-' + k, JSON.stringify(v));
+  } catch {}
+  return v;
+};
+const NO = (what) => Promise.reject(new Error(`手機版沒有「${what}」，請用電腦版。`));
+const cacheJ = new Map();
+async function getJSON(path, fallback) {
+  if (cacheJ.has(path)) return cacheJ.get(path);
+  const p = fetch(DATA + path)
+    .then((r) => (r.ok ? r.json() : fallback === undefined ? Promise.reject(new Error('找不到資料')) : fallback))
+    .catch((e) => {
+      cacheJ.delete(path);
+      if (fallback !== undefined) return fallback;
+      throw e;
+    });
+  cacheJ.set(path, p);
+  return p;
+}
+const getBytes = async (path) => {
+  const r = await fetch(DATA + path);
+  if (!r.ok) return null;
+  return new Uint8Array(await r.arrayBuffer());
+};
+async function sha16(s) {
+  const h = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s));
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+}
+
+// ---------- 離線字典（依前兩個字母分檔） ----------
+const dkey = (w) => (w.slice(0, 2) + '__').slice(0, 2).replace(/[^a-z]/g, '_');
+const shard = (kind, w) => getJSON(`dict/${kind}-${dkey(w)}.json`, {});
+const glossText = (zh) => {
+  if (!zh?.length) return '';
+  return zh[0].text.split(/[;；,，]/).map((x) => x.trim()).filter(Boolean).slice(0, 2).join('、').slice(0, 40);
+};
+async function row(w) {
+  const r = (await shard('w', w))[w];
+  if (!r) return null;
+  const [phon, zh, en, levels, forms, kind] = r;
+  return { word: w, phon, zh, en, levels: levels ? levels.split(' ') : [], forms, kind: kind || (w.includes(' ') ? 'phrase' : 'word'), phrases: w.includes(' ') ? [] : await related(w) };
+}
+async function related(w) {
+  return ((await shard('p', w))[w] || []).map(([word, gloss]) => ({ word, gloss }));
+}
+async function baseOf(tok) {
+  return (await shard('f', tok))[tok]?.[0] || tok;
+}
+async function lookup(word) {
+  let w = (word || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/^[^a-z]+|[^a-z]+$/g, '');
+  if (!w) return null;
+  const hit = await row(w);
+  if (hit) return hit;
+  if (w.includes(' ')) {
+    const toks = w.split(' ');
+    for (const t of [toks, [await baseOf(toks[0]), ...toks.slice(1)]]) {
+      for (let n = t.length; n > 1; n--) {
+        const cand = t.slice(0, n).join(' ');
+        const h = await row(cand);
+        if (h) return cand !== w ? { ...h, from: { word: w, kind: '片語' } } : h;
+        if (n === 2)
+          for (const holder of ['sb', 'sth']) {
+            const h2 = await row(`${t[0]} ${holder} ${t[1]}`);
+            if (h2) return { ...h2, from: { word: w, kind: '片語' } };
+          }
+      }
+    }
+    return null;
+  }
+  const f = (await shard('f', w))[w];
+  if (f) {
+    const b = await row(f[0]);
+    if (b) return { ...b, from: { word: w, kind: f[1] } };
+  }
+  for (const [suf, rep] of [['ies', 'y'], ['es', ''], ['s', ''], ['ed', ''], ['ed', 'e'], ['ing', ''], ['ing', 'e'], ['ly', '']]) {
+    if (w.endsWith(suf) && w.length > suf.length + 2) {
+      const b = await row(w.slice(0, -suf.length) + rep);
+      if (b) return { ...b, from: { word: w, kind: '變化形' } };
+    }
+  }
+  return null;
+}
+const index = () => getJSON('dict/index.json', []); // [字, 簡短中文, kind, 有級數, 中文]
+async function searchWords(q, limit = 60) {
+  q = (q || '').trim().toLowerCase();
+  if (!q) return [];
+  const idx = await index();
+  if (/[a-z]/.test(q)) {
+    const rows = idx.filter((r) => r[0].startsWith(q));
+    rows.sort((a, b) => (b[0] === q) - (a[0] === q) || (a[2] === 'phrase') - (b[2] === 'phrase') || b[3] - a[3] || a[0].length - b[0].length || (a[0] < b[0] ? -1 : 1));
+    const out = rows.slice(0, limit).map((r) => ({ word: r[0], gloss: r[1], kind: r[2] }));
+    const base = await lookup(q);
+    if (base && !out.some((o) => o.word === base.word)) out.unshift({ word: base.word, gloss: glossText(base.zh), kind: base.kind, from: q });
+    return out;
+  }
+  const rows = idx.filter((r) => r[4].includes(q));
+  rows.sort((a, b) => (a[2] === 'phrase') - (b[2] === 'phrase') || b[4].startsWith(q) - a[4].startsWith(q) || b[3] - a[3] || a[0].length - b[0].length);
+  return rows.slice(0, limit).map((r) => ({ word: r[0], gloss: r[1], kind: r[2] }));
+}
+async function searchPhrases(q, limit = 60) {
+  q = (q || '').trim().toLowerCase();
+  if (!q) return [];
+  const idx = (await index()).filter((r) => r[2] === 'phrase');
+  let rows;
+  if (/[a-z]/.test(q)) {
+    const toks = q.split(/\s+/);
+    const alt = [(await baseOf(toks[0])), ...toks.slice(1)].join(' ');
+    rows = idx.filter((r) => r[0].startsWith(q) || r[0].includes(' ' + q) || r[0].startsWith(alt));
+    rows.sort((a, b) => b[0].startsWith(q) - a[0].startsWith(q) || a[0].length - b[0].length);
+  } else {
+    rows = idx.filter((r) => r[4].includes(q));
+    rows.sort((a, b) => b[4].startsWith(q) - a[4].startsWith(q) || a[0].length - b[0].length);
+  }
+  return rows.slice(0, limit).map((r) => ({ word: r[0], gloss: r[1] }));
+}
+
+// ---------- 翻譯：先找事先翻好的，沒有就在手機上直接連翻譯服務 ----------
+const tcache = () => read('translations', {});
+async function liveTranslate(lines) {
+  const q = lines.join('\n');
+  try {
+    const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q=' + encodeURIComponent(q);
+    const r = await fetch(u);
+    if (r.ok) {
+      const j = await r.json();
+      const zh = j[0].map((x) => x[0]).join('');
+      const parts = zh.split('\n');
+      if (parts.length === lines.length) return parts.map((s) => s.trim());
+      if (lines.length === 1) return [zh.trim()];
+    }
+  } catch {}
+  // 備用：MyMemory（一次一句）
+  const out = [];
+  for (const t of lines) {
+    try {
+      const r = await fetch('https://api.mymemory.translated.net/get?langpair=en|zh-TW&q=' + encodeURIComponent(t.slice(0, 480)));
+      out.push(r.ok ? (await r.json()).responseData?.translatedText || '' : '');
+    } catch {
+      out.push('');
+    }
+  }
+  return out;
+}
+async function translateMany(texts) {
+  texts = (texts || []).map((t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 600));
+  const cache = tcache();
+  const pre = await getJSON('translations.json', {});
+  const out = {};
+  const todo = [];
+  for (const t of texts) {
+    if (!t) continue;
+    if (cache[t] || pre[t]) out[t] = cache[t] || pre[t];
+    else if (!todo.includes(t)) todo.push(t);
+  }
+  const fresh = {};
+  // 每次連線的網址不能太長：照字數分批（約 1500 字元一批）
+  const batches = [];
+  let cur = [], len = 0;
+  for (const t of todo) {
+    if (cur.length && (len + t.length > 1500 || cur.length >= 15)) batches.push(cur), (cur = []), (len = 0);
+    cur.push(t);
+    len += t.length;
+  }
+  if (cur.length) batches.push(cur);
+  for (const part of batches) {
+    const zh = await liveTranslate(part);
+    part.forEach((t, k) => zh[k] && (fresh[t] = zh[k]));
+  }
+  if (Object.keys(fresh).length) {
+    const all = { ...cache, ...fresh };
+    const keys = Object.keys(all);
+    write('translations', keys.length > 3000 ? Object.fromEntries(keys.slice(-2000).map((k) => [k, all[k]])) : all);
+  }
+  Object.assign(out, fresh);
+  if (todo.length && !Object.keys(fresh).length) throw new Error('翻譯失敗，請確認手機有連上網路');
+  return out;
+}
+
+// ---------- 錯題、單字、紀錄 ----------
+function addWrong(items) {
+  const book = read('wrongbook', {});
+  for (const it of items || []) {
+    const key = `${it.paperId}#${it.q}`;
+    const old = book[key];
+    if (it.correct) {
+      if (old) {
+        old.streak = (old.streak || 0) + 1;
+        old.mastered = old.streak >= 3;
+      }
+      continue;
+    }
+    if (old) {
+      for (const [k, v] of Object.entries(it)) if (k !== 'addedAt') old[k] = v;
+      old.wrongCount = (old.wrongCount || 1) + 1;
+      old.streak = 0;
+      old.mastered = false;
+      old.due = it.lastWrong;
+    } else book[key] = { ...it, key, wrongCount: 1, streak: 0, mastered: false, due: it.lastWrong };
+  }
+  return write('wrongbook', book);
+}
+function setVocab(word, patch) {
+  const v = read('vocab', {});
+  v[word] = { ...(v[word] || {}), ...patch };
+  write('vocab', v);
+  return v[word];
+}
+const SETTINGS = { model: '', explainAll: false, theme: 'system', speechRate: 0.8, voice: '' };
+
+let progressCb = () => {};
+const api = {
+  getAppInfo: async () => ({ name: '英文練習', version: VERSION, web: true }),
+  getCatalog: () => getJSON('catalog.json'),
+  refreshCatalog: () => getJSON('catalog.json'),
+  loadPaper: async (id) => {
+    progressCb('下載試題中…');
+    try {
+      const [m, paper, answer] = await Promise.all([getJSON(`papers/${id}/meta.json`), getBytes(`papers/${id}/paper.pdf`), getBytes(`papers/${id}/answer.pdf`)]);
+      const meta = { ...m.meta, audio: (m.meta.audio || []).map((a) => DATA + a) };
+      return { meta, paper, answer: m.hasAnswer ? answer : null, manualKey: m.manualKey || null, explanations: {}, youtube: null, web: null };
+    } finally {
+      progressCb('');
+    }
+  },
+  loadSchoolExplain: async () => null,
+  importPaper: () => NO('匯入 PDF'),
+  deletePaper: () => NO('刪除試卷'),
+  getSettings: async () => ({ ...SETTINGS, ...read('settings', {}), hasKey: false, keyPreview: '', models: [] }),
+  setSettings: async (patch) => {
+    const s = read('settings', {});
+    for (const k of ['theme', 'speechRate', 'voice']) if (k in patch) s[k] = patch[k];
+    write('settings', s);
+    return true;
+  },
+  testAi: () => NO('AI 詳解'),
+  explain: () => NO('AI 詳解'),
+  aiAnswerKey: () => NO('AI 對答案'),
+  findWebExplanations: async () => ({ items: [] }),
+  findYoutube: async () => ({ items: [] }),
+  findEssays: async () => ({ items: [] }),
+  getWrongbook: async () => read('wrongbook', {}),
+  addWrong: async (items) => addWrong(items),
+  updateWrong: async (key, patch) => {
+    const book = read('wrongbook', {});
+    if (book[key]) Object.assign(book[key], patch), write('wrongbook', book);
+    return book[key] || null;
+  },
+  deleteWrong: async (key) => {
+    const book = read('wrongbook', {});
+    delete book[key];
+    write('wrongbook', book);
+    return true;
+  },
+  getVocabState: async () => read('vocab', {}),
+  setVocabState: async (word, patch) => setVocab(word, patch),
+  lookupWord: async (w) => {
+    const d = await lookup(w);
+    if (!d) throw new Error('內建字典查不到這個字');
+    return { ...d, offline: true };
+  },
+  lookupOffline: (w) => lookup(w),
+  offlineGloss: async (ws) => {
+    const out = {};
+    for (const w of (ws || []).slice(0, 500)) out[w] = glossText((await lookup(w))?.zh);
+    return out;
+  },
+  searchWords: (q) => searchWords(q),
+  searchPhrases: (q) => searchPhrases(q),
+  translateText: async (t) => {
+    t = (t || '').replace(/\s+/g, ' ').trim().slice(0, 2000);
+    if (!t) return '';
+    return (await translateMany([t]))[t] || '';
+  },
+  translateMany: (ts) => translateMany(ts),
+  getCorpus: async () => ({ ...(await getJSON('corpus.json', {})), ...read('corpus-extra', {}) }),
+  saveCorpusPaper: async (id, d) => (write('corpus-extra', { ...read('corpus-extra', {}), [id]: d }), true),
+  paperZh: async (pid, units) => {
+    // 事先翻好的 → 這支手機翻過的 → 現在翻（長文章切成句子，翻好存在手機裡）
+    const pre = await getJSON(`papers/${pid}/zh.json`, {});
+    const mine = read('zh-' + pid, {});
+    const out = { ...pre };
+    const todo = [];
+    for (const [k, t0] of units || []) {
+      const t = (t0 || '').replace(/\s+/g, ' ').trim();
+      if (!t || out[k]) continue;
+      if (mine[k]?.en === t) out[k] = mine[k].zh;
+      else todo.push([k, t]);
+    }
+    if (todo.length) {
+      const pieces = [];
+      for (const [k, t] of todo) {
+        let buf = '';
+        for (const sen of t.split(/(?<=[.!?"”])\s+(?=[A-Z(“"])/)) {
+          if (buf && buf.length + sen.length > 450) pieces.push([k, buf]), (buf = '');
+          buf += (buf ? ' ' : '') + sen;
+        }
+        if (buf) pieces.push([k, buf]);
+      }
+      const zh = {};
+      for (let i = 0; i < pieces.length; i += 15) {
+        progressCb(`翻譯考卷…（${Math.min(i + 15, pieces.length)}/${pieces.length}）`);
+        const part = pieces.slice(i, i + 15);
+        let res = {};
+        try {
+          res = await translateMany(part.map((p) => p[1]));
+        } catch (e) {
+          if (!i) throw e;
+        }
+        for (const [k, en] of part) zh[k] = (zh[k] || '') + (res[en.replace(/\s+/g, ' ').trim().slice(0, 600)] || '');
+      }
+      progressCb('');
+      for (const [k, t] of todo) if (zh[k]) (mine[k] = { en: t, zh: zh[k] }), (out[k] = zh[k]);
+      write('zh-' + pid, mine);
+    }
+    return out;
+  },
+  podcastFeeds: () => getJSON('podcast/feeds.json', []),
+  getPodcast: async (url) => {
+    const feeds = await getJSON('podcast/feeds.json', []);
+    const f = feeds.find((x) => x.url === url);
+    if (!f) throw new Error('找不到這個節目');
+    return getJSON(`podcast/${f.id}.json`);
+  },
+  podcastAudio: async (url) => url,
+  getTranscript: async (url, refresh, ep) => {
+    const key = await sha16((ep && (ep.audio || ep.link)) || url);
+    const r = await fetch(`${DATA}podcast/tr/${key}.json`);
+    if (!r.ok) throw new Error('這一集還沒有逐字稿（手機版只有每個節目最新幾集，每天自動更新）');
+    const tr = await r.json();
+    const miss = (tr.lines || []).filter((l) => l.en && !l.zh);
+    if (miss.length) {
+      try {
+        const zh = await translateMany(miss.map((l) => l.en));
+        for (const l of miss) l.zh = zh[l.en.replace(/\s+/g, ' ').trim().slice(0, 600)] || '';
+      } catch {}
+    }
+    return tr;
+  },
+  saveTranscript: () => NO('語音辨識逐字稿'),
+  podcastCacheInfo: async (audios) => {
+    const out = {};
+    for (const a of audios || []) out[a] = { tr: '', local: '' };
+    return out;
+  },
+  asrStatus: async () => ({ ready: false, web: true }),
+  asrPrepare: () => NO('語音辨識'),
+  asrBegin: () => NO('語音辨識'),
+  asrFeed: () => NO('語音辨識'),
+  asrEnd: () => NO('語音辨識'),
+  addPodcastFeed: () => NO('新增節目'),
+  addCustomWord: async (word) => {
+    const w = (word || '').trim().toLowerCase().replace(/[^a-z' -]/g, '').trim();
+    if (!w) throw new Error('請選一個英文單字');
+    return setVocab(w, { custom: true, addedAt: new Date().toISOString() });
+  },
+  getHistory: async () => read('history', []),
+  addHistory: async (rec) => (write('history', [rec, ...read('history', [])].slice(0, 500)), true),
+  deleteHistory: async (date) => (write('history', read('history', []).filter((h) => h.date !== date)), true),
+  clearHistory: async () => (write('history', []), true),
+  clearWrongbook: async () => (write('wrongbook', {}), write('vocab', {}), true),
+  getAllProgress: async () => read('progress', {}),
+  getProgress: async (id) => read('progress', {})[id] || null,
+  saveProgress: async (id, st) => {
+    const all = read('progress', {});
+    if (st) all[id] = st;
+    else delete all[id];
+    write('progress', all);
+    return true;
+  },
+  clearProgress: async (id = null) => {
+    if (id) return api.saveProgress(id, null);
+    write('progress', {});
+    return true;
+  },
+  clearCache: async () => (cacheJ.clear(), true),
+  openExternal: async (url) => {
+    if (/^https?:\/\//.test(url)) window.open(url, '_blank', 'noopener');
+    return true;
+  },
+  setFullscreen: async () => true,
+  onProgress: (cb) => (progressCb = cb || (() => {})),
+};
+
+export const ready = Promise.resolve((window.api = api));

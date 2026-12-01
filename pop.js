@@ -1,0 +1,246 @@
+// 按住英文字不放 → 單字卡（中文、用法、例句）；用手指反白一段話 → 整段翻譯
+import { ctx, state, $, esc, icon, speak, errMsg, navPush } from './ui.js';
+
+const AREAS = '#view-wrong, #view-words .entry, #result-pane, #wrong-body, #pdf-pages .textLayer, #view-listen .tr-lines, #view-listen .pod-info, #flyout .zh-pass, #flyout .zh-q, #flyout .essay-card';
+// 反白翻譯：整個內容區都可以（輸入框除外）
+const SELECT_AREAS = 'main, .main, #pdf-pages, #result-pane, .page, .entry';
+const pop = () => $('#pop');
+let timer = null;
+let start = null;
+let suppressClick = false;
+let pressedWord = null;
+
+// 寫考卷時（還沒交卷）不給任何翻譯或查字提示，跟真的考試一樣；交卷後才開放
+function examLocked(el) {
+  return !!(el.closest('#view-exam') && state.cur && !state.cur.submitted);
+}
+function inArea(el) {
+  return el && el.closest && el.closest(AREAS) && !el.closest('#pop') && !examLocked(el);
+}
+function inSelectArea(el) {
+  return el && el.closest && el.closest(SELECT_AREAS) && !el.closest('#pop, input, textarea, select, .nav') && !examLocked(el);
+}
+
+function wordAt(x, y) {
+  const r = document.caretRangeFromPoint?.(x, y);
+  if (!r || r.startContainer.nodeType !== 3) return null;
+  const node = r.startContainer;
+  const t = node.textContent;
+  const isW = (c) => /[A-Za-z'’-]/.test(c || '');
+  let a = r.startOffset;
+  let b = r.startOffset;
+  while (a > 0 && isW(t[a - 1])) a--;
+  while (b < t.length && isW(t[b])) b++;
+  const w = t.slice(a, b).replace(/^['’-]+|['’-]+$/g, '');
+  if (w.length < 2) return null;
+  // 讓使用者看到選到哪個字
+  try {
+    const range = document.createRange();
+    range.setStart(node, a);
+    range.setEnd(node, b);
+    const sel = getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  } catch {}
+  return w;
+}
+
+function place(x, y) {
+  const p = pop();
+  p.classList.remove('hidden');
+  const W = p.offsetWidth;
+  const H = p.offsetHeight;
+  const left = Math.min(Math.max(8, x - W / 2), innerWidth - W - 8);
+  const top = y + 18 + H > innerHeight ? Math.max(8, y - H - 14) : y + 18;
+  p.style.left = `${left}px`;
+  p.style.top = `${top}px`;
+}
+
+function close() {
+  pop().classList.add('hidden');
+}
+
+function zhLines(d) {
+  const g = d?.zh?.google || [];
+  if (g.length) return g.slice(0, 3).map((x) => `<div class="pzh"><span class="ppos">${esc(x.pos)}</span>${esc(x.terms.slice(0, 5).join('、'))}</div>`).join('');
+  const y = d?.zh?.yahoo || [];
+  if (y.length) return y.slice(0, 3).map((x) => `<div class="pzh"><span class="ppos">${esc(x.pos)}</span>${esc(x.meanings.slice(0, 3).join('；'))}</div>`).join('');
+  const c = d?.cambridge?.[0]?.senses?.[0]?.zh;
+  if (c) return `<div class="pzh">${esc(c)}</div>`;
+  return d?.zh?.short ? `<div class="pzh">${esc(d.zh.short)}</div>` : '';
+}
+
+function offLines(o) {
+  if (!o?.zh?.length) return '';
+  return o.zh.slice(0, 3).map((x) => `<div class="pzh">${x.pos ? `<span class="ppos">${esc(x.pos)}</span>` : ''}${esc(x.text.replace(/,\s*/g, '、'))}</div>`).join('');
+}
+
+function card(word, w, off, d, loading) {
+  const ox = d?.oxford?.[0];
+  let phon = Object.entries({ ...(ox?.phon || {}), ...(d?.cambridge?.[0]?.ipa || {}) }).slice(0, 2).map(([k, v]) => `${k} ${esc(v)}`).join('　');
+  if (!phon && off?.phon) phon = `/${esc(off.phon)}/`;
+  const senses = (ox?.senses || []).slice(0, 2);
+  const inBook = !!state.vocab?.[w]?.custom;
+  const isPh = /\s/.test(w);
+  const from = off?.from && off.word !== w ? `<p class="muted" style="font-size:12px;margin:2px 0 6px">原形：<b>${esc(off.word)}</b>（${esc(off.from.kind === '片語' ? '片語' : off.from.kind)}）</p>` : '';
+  const zh = zhLines(d) || offLines(off);
+  return `<div class="pw"><b>${esc(word)}</b><button class="icon-btn" data-say="${esc(word)}" aria-label="聽發音">${icon('speaker')}</button><span class="pph">${phon}</span></div>
+    ${from}${zh || (loading ? '' : '<p class="muted">沒有找到中文意思。</p>')}
+    ${senses
+      .map(
+        (s) => `<div class="pdef">${s.patterns?.[0] ? `<b>${esc(s.patterns[0])}</b><br>` : ''}<span class="en">${esc(s.def)}</span>${s.def_zh ? `<br>${esc(s.def_zh)}` : ''}
+        ${s.examples?.[0] ? `<div class="pex">${esc(s.examples[0])}${s.examples_zh?.[0] ? `<span>${esc(s.examples_zh[0])}</span>` : ''}</div>` : ''}</div>`
+      )
+      .join('')}
+    ${loading ? `<p class="muted" style="font-size:12px">${zh ? '正在找例句…' : '查字典中…'}</p>` : ''}
+    <div class="pact"><button class="btn sm ${inBook ? '' : 'accent'}" data-addword="${esc(w)}" ${inBook ? 'disabled' : ''}>${inBook ? (isPh ? '已在片語本' : '已在單字本') : isPh ? '加入片語本' : '加入單字本'}</button>
+      <button class="btn sm" data-openword="${esc(w)}">看完整解釋</button></div>`;
+}
+
+let popSeq = 0;
+export async function showWord(word, x, y, off) {
+  const w = word.toLowerCase().trim();
+  const p = pop();
+  const seq = ++popSeq;
+  // 先用內建字典（瞬間），再補上牛津的例句
+  if (off === undefined) {
+    try {
+      off = await ctx.api.lookupOffline?.(w);
+    } catch {}
+  }
+  const cached = state.words.dict[w];
+  p.innerHTML = card(word, w, off, cached, !cached);
+  place(x, y);
+  if (cached) return;
+  let d;
+  try {
+    d = state.words.dict[w] = await ctx.api.lookupWord(w);
+  } catch (e) {
+    if (seq !== popSeq || p.classList.contains('hidden')) return;
+    p.innerHTML = off ? card(word, w, off, null, false) : `<div class="pw"><b>${esc(word)}</b></div><p class="muted">${esc(errMsg(e))}</p>`;
+    return place(x, y);
+  }
+  if (seq !== popSeq || p.classList.contains('hidden')) return;
+  p.innerHTML = card(word, w, off || d.offline, d, false);
+  place(x, y);
+}
+
+export async function showSentence(text, x, y) {
+  const p = pop();
+  const t = text.replace(/\s+/g, ' ').trim().slice(0, 1500);
+  // 反白的是片語（2～5 個字）→ 先查內建片語字典
+  const bare = t.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '');
+  if (/^[A-Za-z'-]+( [A-Za-z'-]+){1,4}$/.test(bare)) {
+    try {
+      const off = await ctx.api.lookupOffline?.(bare);
+      if (off?.kind === 'phrase') return showWord(bare, x, y, off);
+    } catch {}
+  }
+  p.innerHTML = `<div class="orig">${esc(t)}</div><div class="tr muted">翻譯中…</div>`;
+  place(x, y);
+  try {
+    const zh = await ctx.api.translateText(t);
+    if (p.classList.contains('hidden')) return;
+    p.innerHTML = `<div class="orig">${esc(t)}</div><div class="tr">${esc(zh) || '沒有翻譯結果'}</div>
+      <div class="pact"><button class="btn sm" data-say="${esc(t)}"><span class="ic">${icon('speaker')}</span>聽英文</button></div><div class="phint">機器翻譯，僅供參考</div>`;
+  } catch (e) {
+    p.querySelector('.tr').textContent = errMsg(e);
+  }
+  place(x, y);
+}
+
+// 按住不放
+document.addEventListener('pointerdown', (e) => {
+  if (!inArea(e.target) || e.button > 0) return;
+  start = { x: e.clientX, y: e.clientY };
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    const w = wordAt(start.x, start.y);
+    if (!w) return;
+    suppressClick = true;
+    pressedWord = w;
+    showWord(w, start.x, start.y);
+  }, 480);
+});
+document.addEventListener('pointermove', (e) => {
+  if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) clearTimeout(timer);
+});
+document.addEventListener('pointerup', () => clearTimeout(timer));
+document.addEventListener('pointercancel', () => clearTimeout(timer));
+// 長按後放開，不要觸發按鈕（例如練習時的選項）
+document.addEventListener(
+  'click',
+  (e) => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    if (!e.target.closest('#pop')) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  },
+  true
+);
+document.addEventListener('contextmenu', (e) => {
+  if (inArea(e.target)) e.preventDefault();
+});
+
+// 反白：用手指左鍵拖曳選取一段英文 → 放開後跳出翻譯
+// （先按住不放再拖曳也可以：拖出的範圍比原本那個字長，就改成翻譯整段）
+let lastSel = '';
+document.addEventListener('mouseup', (e) => {
+  if (e.button !== 0 || e.target.closest?.('#pop')) return;
+  const word = pressedWord;
+  pressedWord = null;
+  setTimeout(() => {
+    const sel = getSelection();
+    const text = sel.toString().replace(/\s+/g, ' ').trim();
+    if (!text || !/[A-Za-z]/.test(text) || text.length > 1500) return (lastSel = '');
+    const node = sel.anchorNode?.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+    if (!inSelectArea(node) && !inSelectArea(e.target)) return;
+    if (word && text.toLowerCase() === word.toLowerCase()) return; // 只是按住查字
+    if (text === lastSel && !pop().classList.contains('hidden')) return;
+    lastSel = text;
+    let x = e.clientX;
+    let y = e.clientY;
+    try {
+      const r = sel.getRangeAt(0).getBoundingClientRect();
+      if (r.width) (x = r.left + r.width / 2), (y = r.bottom);
+    } catch {}
+    if (/^[A-Za-z'’-]+$/.test(text)) showWord(text, x, y);
+    else showSentence(text, x, y);
+  }, 10);
+});
+// 鍵盤選取（Shift＋方向鍵）後按 Enter 也可以翻譯
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.target.closest?.('input, textarea')) return;
+  if (state.cur && !state.cur.submitted && !document.querySelector('#view-exam').classList.contains('hidden')) return;
+  const text = getSelection().toString().trim();
+  if (text && /[A-Za-z]/.test(text) && /\s/.test(text)) showSentence(text, innerWidth / 2, innerHeight / 3);
+});
+
+// 關閉與按鈕
+document.addEventListener('mousedown', (e) => {
+  if (!e.target.closest('#pop') && !pop().classList.contains('hidden')) (close(), (lastSel = ''));
+});
+document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
+$('#pop').addEventListener('click', async (e) => {
+  const say = e.target.closest('[data-say]');
+  if (say) return speak(say.dataset.say);
+  const add = e.target.closest('[data-addword]');
+  if (add) {
+    const w = add.dataset.addword;
+    state.vocab[w] = await ctx.api.addCustomWord(w);
+    add.textContent = '已加入單字本';
+    add.disabled = true;
+    add.classList.remove('accent');
+    return;
+  }
+  const open = e.target.closest('[data-openword]');
+  if (open) {
+    const w = open.dataset.openword;
+    if (!document.querySelector('#view-words').classList.contains('hidden')) navPush();
+    Object.assign(state.words, { selected: w, adhoc: true, tab: /\s/.test(w) ? 'phrase' : 'word', query: '', dictHits: [], flash: null });
+    close();
+    document.querySelector('.nav [data-tab=words]').click();
+  }
+});
