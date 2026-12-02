@@ -52,6 +52,8 @@ function makeApi(py) {
     kvGet: (n) => py.kv_get(n),
     kvSet: (n, v) => py.kv_set(n, v),
     exportBackup: () => py.export_backup(),
+    backupData: () => py.backup_data(),
+    importBackupData: (d) => py.import_backup_data(d),
     importBackup: () => py.import_backup(),
     podcastCacheInfo: (audios) => py.podcast_cache_info(audios),
     asrStatus: () => py.asr_status(),

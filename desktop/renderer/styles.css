@@ -838,3 +838,14 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
   .lresume b { font-size: 15px; line-height: 1.4; }
   .lresume .btn { flex: 1 1 100%; justify-content: center; }
 }
+/* 雲端備份 */
+.cloud-bk { flex: 1; min-width: 0; }
+.cloud-bk p { margin: 4px 0; }
+.cloud-steps { margin: 6px 0; padding-left: 20px; font-size: 13px; line-height: 1.7; }
+.cloud-f { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; }
+.cloud-f input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--stroke, #ccc); font: inherit; background: var(--layer, #fff); color: inherit; }
+.cloud-err { color: #c0392b; }
+.cloud-note, .cloud-msg { font-size: 12px; }
+.cloud-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.cloud-item { justify-content: space-between; }
+.cloud-item small { opacity: .7; margin-left: 8px; }

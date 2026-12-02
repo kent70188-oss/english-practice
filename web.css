@@ -245,3 +245,7 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
 .a2hs-note ol { margin: 4px 0; padding-left: 18px; font-size: 13px; }
 /* 電腦版專用的設定（手機版有自己的備份列） */
 .desk-only { display: none !important; }
+@media (max-width: 760px) {
+  #bk-row, #cloud-box { flex-wrap: wrap; }
+  #bk-row > div:first-child { flex: 1 1 100%; }
+}

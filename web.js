@@ -1,4 +1,5 @@
 // 手機版的小調整（不改電腦版程式）
+import { makeCloud } from './cloud.js';
 const $ = (s, r = document) => r.querySelector(s);
 const mobile = () => matchMedia('(max-width: 760px)').matches;
 
@@ -290,10 +291,20 @@ function idbPut(key, v) {
     };
   });
 }
-async function exportBackup() {
+async function buildBackup() {
   const ls = {};
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (KEEP(k)) ls[k] = localStorage.getItem(k); }
-  const data = { app: 'english-practice', version: 1, at: new Date().toISOString(), ls, files: await idbAll() };
+  return { app: 'english-practice', version: 1, at: new Date().toISOString(), ls, files: await idbAll() };
+}
+async function applyBackup(data) {
+  for (const k of Object.keys(localStorage).filter(KEEP)) localStorage.removeItem(k);
+  for (const [k, v] of Object.entries(data.ls)) try { localStorage.setItem(k, v); } catch {}
+  for (const [k, v] of data.files || []) await idbPut(k, v);
+  alert('還原好了，畫面會重新整理。');
+  location.reload();
+}
+async function exportBackup() {
+  const data = await buildBackup();
   const d = new Date();
   const name = `英文練習備份_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
   const file = new File([JSON.stringify(data)], name, { type: 'application/json' });
@@ -313,12 +324,17 @@ async function importBackup(f) {
   if (data?.app !== 'english-practice' || !data.ls) return alert('這不是英文練習的備份檔');
   const when = new Date(data.at).toLocaleString('zh-TW');
   if (!confirm(`要用 ${when} 的備份取代這支手機現在的紀錄嗎？（錯題、單字進度、成績、設定都會換成備份裡的）`)) return;
-  for (const k of Object.keys(localStorage).filter(KEEP)) localStorage.removeItem(k);
-  for (const [k, v] of Object.entries(data.ls)) try { localStorage.setItem(k, v); } catch {}
-  for (const [k, v] of data.files || []) await idbPut(k, v);
-  alert('還原好了，畫面會重新整理。');
-  location.reload();
+  await applyBackup(data);
 }
+// 雲端備份（GitHub 私人倉庫）：設定存在 gh-backup（不會放進備份檔）
+const cloud = makeCloud({
+  device: 'phone',
+  loadCfg: async () => { try { return JSON.parse(localStorage.getItem('gh-backup') || 'null'); } catch { return null; } },
+  saveCfg: async (c) => { try { localStorage.setItem('gh-backup', JSON.stringify(c)); if (c.last) localStorage.setItem('bk-last', c.last); } catch {} },
+  getData: buildBackup,
+  restore: applyBackup,
+});
+setTimeout(() => cloud.auto(), 6000);
 function addBackupUi() {
   const list = $('[data-clear="history"]')?.closest('.setting-list');
   if (!list || $('#bk-row')) return;
@@ -328,6 +344,11 @@ function addBackupUi() {
   row.innerHTML = `<div><b>備份／換手機</b><p>紀錄只存在這支手機。<b>刪除主畫面的「英文練習」圖示會連紀錄一起刪掉</b>（要更新只要把 App 往上滑掉關閉再打開，不用刪圖示）。換手機、刪圖示或清除 Safari 資料前，先按「匯出備份」把檔案存到「檔案」App、LINE 或 AirDrop；之後按「匯入備份」選這個檔案就能接著用。</p></div>
     <div class="bk-btns"><button class="btn accent" id="bk-out">匯出備份</button><label class="btn" for="bk-in">匯入備份</label><input type="file" id="bk-in" accept="application/json,.json" hidden></div>`;
   list.prepend(row);
+  const cb = document.createElement('div');
+  cb.id = 'cloud-box';
+  row.after(cb);
+  cb.className = 'setting';
+  cloud.mount(cb);
   $('#bk-out').onclick = () => exportBackup().then(() => { try { localStorage.setItem('bk-last', Date.now()); } catch {} }).catch((e) => alert('匯出失敗：' + e.message));
   $('#bk-in').onchange = (e) => e.target.files[0] && importBackup(e.target.files[0]);
 }

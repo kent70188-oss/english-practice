@@ -110,6 +110,12 @@ class Api:
         path = path if isinstance(path, str) else path[0]
         return self._b.export_backup(path)
 
+    def backup_data(self):
+        return self._b.backup_data()
+
+    def import_backup_data(self, data):
+        return self._b.import_backup_data(data)
+
     def import_backup(self):
         import webview
 

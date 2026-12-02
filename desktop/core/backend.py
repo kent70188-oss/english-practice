@@ -752,10 +752,13 @@ class Backend:
         return str(path)
 
     def import_backup(self, path):
-        """匯入手機（或另一台電腦）的備份，取代這台電腦的紀錄；匯入前先把目前的紀錄另存一份"""
+        """匯入手機（或另一台電腦）的備份檔，取代這台電腦的紀錄；匯入前先把目前的紀錄另存一份"""
+        return self.import_backup_data(json.loads(Path(path).read_text("utf-8")))
+
+    def import_backup_data(self, data):
+        """用備份內容（手機版備份格式）還原；雲端還原也用這個"""
         import time
 
-        data = json.loads(Path(path).read_text("utf-8"))
         if data.get("app") != "english-practice" or not isinstance(data.get("ls"), dict):
             raise RuntimeError("這不是「英文練習」的備份檔")
         safe = "backups/匯入前_" + time.strftime("%Y%m%d_%H%M%S") + ".json"

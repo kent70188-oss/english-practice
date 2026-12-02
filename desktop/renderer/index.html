@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob:; media-src 'self' data: blob: https: http:" />
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://api.github.com; media-src 'self' data: blob: https: http:" />
   <title>英文練習</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -134,6 +134,7 @@
       <div class="setting-list">
         <div class="setting desk-only" id="bk-desk"><div><b>備份／跟手機互通</b><p>匯出的檔案跟手機版的備份格式一樣：電腦匯出、手機「設定 → 備份 → 匯入備份」就能接著用；手機匯出的檔案也能在這裡匯入。匯入會取代這台電腦的成績、錯題、單字進度（匯入前會先自動另存一份）。AI 金鑰不會放進備份。</p></div>
           <div class="bk-btns"><button class="btn accent" data-bk="out">匯出備份</button><button class="btn" data-bk="in">匯入備份</button></div></div>
+        <div class="setting desk-only" id="cloud-box-desk"></div>
         <div class="setting"><div><b>成績紀錄</b><p>刪除所有交卷分數。</p></div><button class="btn" data-clear="history">清除</button></div>
         <div class="setting"><div><b>作答進度</b><p>刪除還沒交卷的試卷進度。</p></div><button class="btn" data-clear="progress">清除</button></div>
         <div class="setting"><div><b>錯題與單字</b><p>清空錯題列表和單字本。</p></div><button class="btn" data-clear="wrong">清除</button></div>

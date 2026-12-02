@@ -1,3 +1,4 @@
+import { makeCloud } from './cloud.js';
 import * as pdfjsLib from './vendor/pdfjs/pdf.min.mjs';
 import { ready } from './bridge.js';
 import {
@@ -70,6 +71,7 @@ export function showTab(tab, { fromBack = false } = {}) {
   if (tab === 'wrong') renderWrong();
   if (tab === 'words' || tab === 'dict') renderWords();
   if (tab === 'history') renderHistory();
+  if (tab === 'settings' && deskCloud) deskCloud.mount($('#cloud-box-desk'));
   if (tab === 'listen') renderListen();
   if (tab === 'settings') renderSettings();
   updateBadges();
@@ -2465,6 +2467,7 @@ document.addEventListener('keydown', (e) => {
 (async function init() {
   fillIcons();
   api = ctx.api = await ready;
+  initDeskCloud();
   api.onProgress(setStatus);
   [state.catalog, state.history, state.settings, state.allProgress, state.book, state.vocab] = await Promise.all([
     api.getCatalog(),
@@ -2494,6 +2497,24 @@ document.addEventListener('keydown', (e) => {
     }).catch(() => {});
   }
 })();
+
+// ---------- 電腦版：雲端備份（GitHub 私人倉庫），設定存在 kv-cloud（不會放進備份檔） ----------
+let deskCloud = null;
+function initDeskCloud() {
+  if (!api.backupData) return;
+  deskCloud = makeCloud({
+    device: 'pc',
+    loadCfg: async () => { try { return await api.kvGet('cloud'); } catch { return null; } },
+    saveCfg: (c) => api.kvSet('cloud', c),
+    getData: () => api.backupData(),
+    restore: async (d) => {
+      const r = await api.importBackupData(d);
+      alert(`還原好了（${r.items} 項紀錄）。畫面會重新整理。\n原本的紀錄另存在：${r.saved}`);
+      location.reload();
+    },
+  });
+  setTimeout(() => deskCloud.auto(), 8000);
+}
 
 // ---------- 電腦版：備份（跟手機版同一種格式） ----------
 document.addEventListener('click', async (e) => {
