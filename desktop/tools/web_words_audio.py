@@ -11,6 +11,9 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from clean_word_audio import clean, VER as CLEAN_VER  # noqa: E402
 
 data = Path(sys.argv[1]).resolve()
 words_file = Path(sys.argv[2])
@@ -72,6 +75,8 @@ def fetch(url):
 
 
 def main():
+    cleaned_f = out / ".cleaned.json"
+    cleaned = json.loads(cleaned_f.read_text("utf-8")) if cleaned_f.exists() else {}
     start = time.time()
     todo = [w for w in heads() if w not in idx and w not in missing]
     print(f"還要找 {len(todo)} 個字")
@@ -92,9 +97,8 @@ def main():
             with tempfile.NamedTemporaryFile(suffix=".ogg") as tmp:
                 tmp.write(data_)
                 tmp.flush()
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp.name, "-af",
-                                "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
-                                "-ac", "1", "-ar", "22050", "-b:a", "40k", str(out / name)], check=True)
+                clean(tmp.name, out / name)  # 去雜音、頭尾淡入淡出、修爆音、音量統一
+                cleaned[name] = CLEAN_VER
             idx[w] = [name, title]
         n += 1
         if n % 25 == 0:
@@ -104,6 +108,7 @@ def main():
         time.sleep(2.5)
     idx_file.write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), "utf-8")
     miss_file.write_text(json.dumps(sorted(missing), ensure_ascii=False), "utf-8")
+    cleaned_f.write_text(json.dumps(cleaned, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"真人錄音 {len(idx)} 個字，沒有錄音 {len(missing)} 個字，還沒找 {len(todo) - n} 個")
 
 

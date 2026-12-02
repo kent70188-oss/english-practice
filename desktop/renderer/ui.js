@@ -196,8 +196,9 @@ function playWord(t, rate) {
     speechSynthesis.cancel();
     wordPlayer ||= new Audio();
     wordPlayer.src = 'data/words/' + e[0];
-    // 真人錄音也照「設定 → 播放語速」放慢／加快（音調不變）
-    const r = Math.min(2, Math.max(0.5, Number(rate ?? state.settings?.speechRate) || 1));
+    // 真人錄音也照「設定 → 唸英文的速度」放慢／加快（音調不變）。
+    // 錄音是用拉長聲音的方式放慢，太慢（低於 0.75 倍）母音會拖得不自然、有回音感，所以最慢只放到 0.75 倍
+    const r = Math.min(1.5, Math.max(0.75, Number(rate ?? state.settings?.speechRate) || 1));
     wordPlayer.preservesPitch = true;
     wordPlayer.webkitPreservesPitch = true;
     wordPlayer.defaultPlaybackRate = r;
