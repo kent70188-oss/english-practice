@@ -111,3 +111,24 @@ TIP: 說 The trip was funny 是「這趟旅行很好笑」，想說「很好玩�
 Q: We had a lot of ___ at the beach. || *fun || funny || funs || have fun 是「玩得開心」，fun 不可數。
 Q: That joke is so ___! || *funny || fun || fan || 笑話「好笑」用 funny。
 Q: 「我花太多錢了」？ || *I spent too much money. || I spent too many money. || I spent a lot too money. || money 不可數，用 too much。
+
+=== lose-miss|lose 和 miss（錯過、遺失）|🎯|初級
+lose 和 miss 都可能翻成「失去、錯過」，但用的情況不一樣。
+
+## lose：弄丟、輸掉
+> I lost my phone on the train. || 我在火車上弄丟手機了。
+> Our team lost the game. || 我們隊輸了比賽。
+
+## miss：錯過、想念、沒打中
+> I missed the bus. || 我錯過公車了。
+> I miss my family. || 我想念我的家人。
+> You missed a spot. || 你漏掉一個地方沒擦到。
+
+## 澳洲常聽到
+> Don't miss out! || 別錯過！（廣告常用）
+> I'm lost. Can you help me? || 我迷路了，可以幫我嗎？
+
+TIP: 「我迷路了」是 I'm lost（形容詞），不是 I lost（那是「我輸了／我弄丟了」）。
+Q: I ___ my wallet yesterday. （弄丟） || *lost || missed || loosed || 弄丟東西用 lose，過去式 lost。
+Q: Hurry up or we'll ___ the train! || *miss || lose || lost || 錯過車班用 miss。
+Q: 「我迷路了」？ || *I'm lost. || I lost. || I'm missing. || 迷路用 be lost。
