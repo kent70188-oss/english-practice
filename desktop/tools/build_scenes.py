@@ -9,6 +9,7 @@ from kk import kk  # noqa: E402
 from scenes_src import GROUPS, SCENES  # noqa: E402
 
 v7 = {x["w"].lower(): x.get("l") for x in json.loads((ROOT / "renderer" / "v7000.json").read_text("utf-8"))}
+MANUAL_KK = {"hairbrush": "[ˋhɛrˏbrʌʃ]", "housemate": "[ˋhaʊsˏmet]"}  # 發音字典沒收的複合字
 out = {"groups": [{"id": g, "name": n} for g, n in GROUPS], "scenes": []}
 seen_ids = set()
 nokk = []
@@ -20,7 +21,7 @@ for sid, group, name, icon, desc, body in SCENES:
         parts = line.split("|")
         assert len(parts) == 4, f"{sid}: {line}"
         e, w, pos, zh = (p.strip() for p in parts)
-        k = kk(w) or ""
+        k = kk(w) or MANUAL_KK.get(w, "")
         if not k:
             nokk.append(w)
         words.append({"w": w, "pos": pos, "zh": zh, "e": e, "k": k, **({"l": v7[w.lower()]} if w.lower() in v7 else {})})
