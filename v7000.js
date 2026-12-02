@@ -27,11 +27,21 @@ async function load() {
     S.perDay ||= 15;
     S.log ||= {}; // 日期: 這天做了幾題
     S.hist ||= {}; // 日期: {字: 第一次有沒有答對}（給「複習考過的字」用，留 30 天）
-    // 舊版沒有記錄考過哪些字：從複習排程推回來（今天考的字，下次複習是明天）
-    if (S.log[today()] && !S.hist[today()]) {
-      const h = {};
-      for (const [w, v] of Object.entries(S.words)) if (v[0] === 0 && v[1] === addDays(1)) h[w] = v[3] === 0;
-      if (Object.keys(h).length) S.hist[today()] = h;
+    // 以前沒有記到「哪天考了哪些字」的日子：從複習排程推回來
+    // 每個字最後一次作答的日子 ＝ 下次複習日 − 這一階段的間隔（只推得到最後一次，更早的作答沒辦法還原）
+    const back = {};
+    for (const [w, v] of Object.entries(S.words)) {
+      const gap = v[0] < GAPS.length ? GAPS[v[0]] : 60;
+      const d = new Date(v[1] + 'T00:00:00');
+      d.setDate(d.getDate() - gap);
+      const day = dayStr(d);
+      if (day < addDays(-30) || day > today()) continue;
+      (back[day] ||= {})[w] = !(v[0] === 0 && v[3] > 0); // 還在第 0 階段又答錯過 → 當作答錯
+    }
+    for (const [day, h] of Object.entries(back)) {
+      if (S.hist[day]) { for (const [w, ok] of Object.entries(h)) if (!(w in S.hist[day])) S.hist[day][w] = ok; }
+      else S.hist[day] = h;
+      S.log[day] ||= Object.keys(h).length; // 那天有練習
     }
   }
 }
@@ -48,6 +58,21 @@ const stats = () => {
   const master = Object.values(S.words).filter((s) => s[0] >= MASTER).length;
   return { seen, master, due: due().length };
 };
+// 中斷：最近一次練習之後沒練的天數（今天還沒練不算中斷）；這 30 天裡沒練的天數（從第一次練習那天算起）
+function breaks() {
+  const days = Object.keys(S.log).filter((d) => S.log[d]).sort();
+  if (!days.length) return { now: 0, month: 0 };
+  const last = days.at(-1);
+  const diff = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
+  const now = Math.max(0, diff(last, today()) - 1);
+  const from = days[0] > addDays(-29) ? days[0] : addDays(-29);
+  let month = 0;
+  for (let k = 0; k <= diff(from, addDays(-1)); k++) {
+    const d = new Date(from + 'T00:00:00'); d.setDate(d.getDate() + k);
+    if (!S.log[dayStr(d)]) month++;
+  }
+  return { now, month };
+}
 function streak() {
   let n = 0;
   for (let k = S.log[today()] ? 0 : 1; ; k++) {
@@ -71,8 +96,13 @@ export async function homeCard(box) {
     return { l, all: all.length, got, seen };
   });
   const sk = streak();
+  const streakHtml = (n) => {
+    const b = breaks();
+    if (!n && !b.now && !b.month) return '';
+    return `<span class="v7-streak">${n ? `連續 ${n} 天` : '連續 0 天'}${b.now ? `<small>已經中斷 ${b.now} 天</small>` : b.month ? `<small>這 30 天中斷 ${b.month} 天</small>` : ''}</span>`;
+  };
   box.innerHTML = `<section class="v7-card">
-    <div class="v7-head"><div><h2>7000 單字測驗</h2><p class="muted">大考中心高中英文參考詞彙表 6 個級別（含國中小 2000 字），照遺忘曲線安排複習</p></div>${sk ? `<span class="v7-streak">連續 ${sk} 天</span>` : ''}</div>
+    <div class="v7-head"><div><h2>7000 單字測驗</h2><p class="muted">大考中心高中英文參考詞彙表 6 個級別（含國中小 2000 字），照遺忘曲線安排複習</p></div>${streakHtml(sk)}</div>
     <div class="v7-today">
       <div><b>${Math.min(st.due, 60)}</b><span>今天要複習</span></div>
       <div><b>${nNew || (S.newToday?.[today()] ? '✓' : 0)}</b><span>${nNew || !S.newToday?.[today()] ? '今天的新單字' : `新單字 ${S.newToday[today()]} 個完成`}</span></div>

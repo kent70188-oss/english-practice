@@ -646,6 +646,7 @@ select.pick { height: 32px; padding: 0 10px; border: 1px solid var(--stroke); bo
 .v7-head h2 { margin: 0; font: 600 22px/30px var(--font-display); }
 .v7-head p { margin: 2px 0 0; font-size: 13px; }
 .v7-streak { margin-left: auto; flex-shrink: 0; padding: 3px 10px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 600; font-size: 13px; }
+.v7-streak small { display: block; font-weight: 500; font-size: 11px; opacity: .85; text-align: center; }
 .v7-today { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
 .v7-today div { display: flex; flex-direction: column; align-items: center; padding: 10px 4px; border-radius: 10px; background: var(--layer); }
 .v7-today b { font: 600 28px/34px var(--font-display); }
