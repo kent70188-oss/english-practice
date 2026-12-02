@@ -121,6 +121,12 @@ SCENES = [
 🧺|laundry basket|n.|髒衣籃
 🪠|plunger|n.|通馬桶的吸盤
 🌀|drain|n.|排水孔
+🪮|hairbrush|n.|髮梳（圓梳、氣墊梳）
+🧴|shaving cream|n.|刮鬍泡
+🦻|cotton bud|n.|棉花棒（澳式；美式 Q-tip）
+🤧|tissue|n.|面紙
+⚖️|scale|n.|體重計（也說 bathroom scales）
+🗄️|bathroom cabinet|n.|浴室收納櫃
 🚿|flush|v.|沖（馬桶）
 🧼|wash|v.|洗
 🪥|brush|v.|刷（牙）
