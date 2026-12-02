@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.9.0（手機版 12/03 01:41 更新）';
+const VERSION = '3.9.0（手機版 12/03 03:53 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {

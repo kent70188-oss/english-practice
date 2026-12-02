@@ -224,3 +224,28 @@ TIP: 澳洲人說 bank details 是指帳戶名稱、BSB（分行代碼）和帳�
 Q: TFN 是什麼？ || *澳洲的稅號 || 銀行帳號 || 電話號碼 || TFN 是 Tax File Number，工作前要先申請。
 Q: 卡片不見了想停卡？ || *I've lost my card. Can you block it? || My card is missing me. || I lose card, stop it. || block a card 是「停卡」。
 Q: 「我們什麼時候發薪水？」 || *When do we get paid? || When do we pay? || When are we salary? || get paid 是「領到薪水」。
+
+=== farm|農場與工廠工作|🚜|初中級
+打工度假常做的農場、包裝廠工作，主管交代事情和安全規定會用到的句子。
+
+## 第一天上工
+> What time do we start tomorrow? || 我們明天幾點開工？
+> Where should I put these boxes? || 這些箱子要放哪裡？
+> Can you show me how to do it? || 可以示範給我看怎麼做嗎？
+> Is this the right way? || 這樣做對嗎？
+
+## 聽懂主管的指示
+> Pick only the red ones. || 只摘紅的。
+> Fill the bucket, then bring it to the shed. || 裝滿水桶，再拿到倉庫。
+> Take a break at ten. || 十點休息一下。
+> We're paid by the bin. || 我們是按箱計酬。
+
+## 安全與身體狀況
+> Wear your gloves and a hat. || 戴手套和帽子。
+> I need some water. It's really hot. || 我需要喝水，真的好熱。
+> I hurt my hand. || 我的手受傷了。
+
+TIP: 農場常見兩種算薪方式：hourly rate（時薪）和 piece rate（按件計酬，例如 by the bin、by the kilo）。做之前先問清楚。
+Q: We're paid by the bin. 意思是？ || *我們按箱計酬 || 我們用垃圾桶付錢 || 我們領現金 || by the bin 是「按一箱」計算，屬於按件計酬。
+Q: 想請別人示範？ || *Can you show me how to do it? || Can you look me do it? || Show me do it how? || show someone how to do 是「示範怎麼做」。
+Q: piece rate 是指？ || *按件計酬 || 時薪 || 加班費 || piece rate 依做的數量算錢。

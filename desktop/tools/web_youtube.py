@@ -13,6 +13,10 @@ from pathlib import Path
 CHANNELS = [
     ("yt-btn", "au", "BTN Behind the News", "UCcbE7twlpJfQVF2dO21fB1A", "初中級",
      "澳洲 ABC 給學生看的新聞，每則幾分鐘，講話清楚，最適合練澳洲腔。"),
+    ("yt-abcin", "au", "ABC News In-depth", "UCxcrzzhQDj5zKJbXfIscCtg", "中高級",
+     "澳洲 ABC 的深度報導：澳洲社會、生活費、工作、環境議題，講得清楚、有英文字幕。"),
+    ("yt-aussie", "au", "Aussie English", "@AussieEnglish", "初中級",
+     "澳洲老師 Pete 的頻道：澳洲口音、俚語、文化，很多打工度假和移居的主題。"),
     ("yt-bbcle", "uk", "BBC Learning English", "@bbclearningenglish", "初級～中高級",
      "BBC 的英語教學頻道：6 Minute English、新聞英語、日常會話、職場短劇。"),
     ("yt-dwdoc", "uk", "DW Documentary", "UCW39zufHfsuGgpLviKh297Q", "中高級",

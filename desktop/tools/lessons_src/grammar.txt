@@ -264,3 +264,25 @@ TIP: can 後面一定是原形：She can speaks 是錯的，要說 She can speak
 Q: He can ___ three languages. || *speak || speaks || speaking || can 後面接原形動詞。
 Q: 對主管請求，比較客氣的是？ || *Could you check this, please? || Check this. || You can check this? || could 比 can 更有禮貌。
 Q: 「她不會開車」？ || *She can't drive. || She doesn't can drive. || She can no drive. || can 的否定是 can't／cannot。
+
+=== compare|比較級與最高級|📏|初級
+比較兩個東西用比較級（bigger、more expensive），三個以上裡面最…用最高級（the biggest、the most expensive）。
+
+## 短的形容詞：加 -er、-est
+> Sydney is bigger than Brisbane. || 雪梨比布里斯本大。
+> This is the cheapest room. || 這是最便宜的房間。
+> It's hotter today than yesterday. || 今天比昨天熱。（hot 要重複 t）
+
+## 長的形容詞：more、the most
+> This job is more interesting than my last one. || 這份工作比我上一份有趣。
+> It's the most expensive city in Australia. || 這是澳洲最貴的城市。
+
+## 不規則
+good → better → the best；bad → worse → the worst；far → further → the furthest。
+> My English is better now. || 我的英文現在比較好了。
+> That was the worst day ever. || 那是最糟的一天。
+
+TIP: 比較的對象前面用 than：bigger than，不是 bigger then。
+Q: Melbourne is ___ than Perth. （冷） || *colder || more cold || coldest || 短形容詞加 -er。
+Q: This is ___ restaurant in town. （最好的） || *the best || the better || the goodest || good 的最高級是 the best。
+Q: The bus is ___ than a taxi. （便宜） || *cheaper || more cheap || cheapest || cheap 是短字，用 cheaper。
