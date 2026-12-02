@@ -2413,6 +2413,7 @@ $('#speech-rate').addEventListener('input', (e) => {
   $('#speech-rate-val').textContent = rateLabel(r);
 });
 $('#speech-rate').addEventListener('change', () => api.setSettings({ speechRate: state.settings.speechRate }));
+$('#speech-test-word').addEventListener('click', () => speak('famous'));
 $('#speech-test').addEventListener('click', () => speak('The teaching vacancy at the famous high school soon attracted more than a dozen applicants.'));
 $('#theme-pick').addEventListener('click', async (e) => {
   const b = e.target.closest('[data-theme-opt]');

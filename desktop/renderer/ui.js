@@ -189,13 +189,19 @@ let noVoiceWarned = false;
 let wordAudio = null;
 let wordPlayer = null;
 fetch('data/words/index.json').then((r) => (r.ok ? r.json() : null)).then((j) => (wordAudio = j)).catch(() => {});
-function playWord(t) {
+function playWord(t, rate) {
   const e = wordAudio?.[t.trim().toLowerCase()];
   if (!e) return false;
   try {
     speechSynthesis.cancel();
     wordPlayer ||= new Audio();
     wordPlayer.src = 'data/words/' + e[0];
+    // 真人錄音也照「設定 → 播放語速」放慢／加快（音調不變）
+    const r = Math.min(2, Math.max(0.5, Number(rate ?? state.settings?.speechRate) || 1));
+    wordPlayer.preservesPitch = true;
+    wordPlayer.webkitPreservesPitch = true;
+    wordPlayer.defaultPlaybackRate = r;
+    wordPlayer.playbackRate = r;
     wordPlayer.play().catch(() => {});
     return true;
   } catch {
@@ -206,7 +212,7 @@ export function speak(text, { voice, rate } = {}) {
   try {
     const t = speechText(text);
     if (!t) return;
-    if (!voice && /^[A-Za-z][A-Za-z' -]{0,30}$/.test(t) && playWord(t)) return;
+    if (!voice && /^[A-Za-z][A-Za-z' -]{0,30}$/.test(t) && playWord(t, rate)) return;
     const u = new SpeechSynthesisUtterance(t);
     const v = pickVoice(voice ?? state.settings?.voice);
     if (v) {
