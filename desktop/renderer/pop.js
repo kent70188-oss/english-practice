@@ -45,8 +45,25 @@ function wordAt(x, y) {
   return w;
 }
 
+// 手機、平板：翻譯框不跟著文字，固定貼在螢幕上緣或下緣（離反白的地方遠的那一邊），
+// 才不會蓋住反白的字和拖曳的把手；框開著時再調整反白，框留在原地只更新內容
+const COARSE = matchMedia('(pointer: coarse)').matches;
+let selRect = null;
+let dockSide = null;
 function place(x, y) {
   const p = pop();
+  if (COARSE) {
+    if (p.classList.contains('hidden') || !dockSide) {
+      const mid = selRect ? (selRect.top + selRect.bottom) / 2 : y;
+      dockSide = mid > innerHeight * 0.5 ? 'top' : 'bottom';
+    }
+    p.classList.remove('hidden');
+    p.classList.add('docked');
+    p.dataset.dock = dockSide;
+    p.style.left = '';
+    p.style.top = '';
+    return;
+  }
   p.classList.remove('hidden');
   const W = p.offsetWidth;
   const H = p.offsetHeight;
@@ -58,6 +75,7 @@ function place(x, y) {
 
 function close() {
   pop().classList.add('hidden');
+  dockSide = null;
 }
 
 function zhLines(d) {
@@ -198,9 +216,10 @@ function handleSelection(target, cx, cy, word) {
   lastSel = text;
   let x = cx;
   let y = cy;
+  selRect = null;
   try {
     const r = sel.getRangeAt(0).getBoundingClientRect();
-    if (r.width) (x = r.left + r.width / 2), (y = r.bottom);
+    if (r.width) (x = r.left + r.width / 2), (y = r.bottom), (selRect = r);
   } catch {}
   if (/^[A-Za-z'’-]+$/.test(text)) showWord(text, x, y);
   else showSentence(text, x, y);
@@ -211,8 +230,8 @@ document.addEventListener('mouseup', (e) => {
   pressedWord = null;
   setTimeout(() => handleSelection(e.target, e.clientX, e.clientY, word), 10);
 });
-// 手機：拖動選取範圍的把手時不會有「放開滑鼠」，所以改成選取範圍停下來半秒後就翻譯（每次改變選取都會重新翻）
-if (matchMedia('(pointer: coarse)').matches) {
+// 手機：拖動選取範圍的把手時不會有「放開滑鼠」，所以改成選取範圍停下來 0.8 秒後才翻譯（每次改變選取都會重新翻）
+if (COARSE) {
   let selT = null;
   document.addEventListener('selectionchange', () => {
     clearTimeout(selT);
@@ -222,7 +241,7 @@ if (matchMedia('(pointer: coarse)').matches) {
       const n = sel.anchorNode?.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
       if (!n || n.closest?.('#pop, input, textarea')) return;
       handleSelection(n, innerWidth / 2, innerHeight / 3, null);
-    }, 550);
+    }, 800);
   });
 }
 // 鍵盤選取（Shift＋方向鍵）後按 Enter 也可以翻譯

@@ -849,3 +849,7 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .cloud-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 .cloud-item { justify-content: space-between; }
 .cloud-item small { opacity: .7; margin-left: 8px; }
+/* 手機、平板：翻譯框貼在螢幕上緣或下緣，不蓋住反白的字 */
+.pop.docked { left: 8px !important; right: 8px; width: auto; max-height: 40vh; padding: 12px 14px; }
+.pop.docked[data-dock="top"] { top: calc(env(safe-area-inset-top, 0px) + 8px) !important; bottom: auto; }
+.pop.docked[data-dock="bottom"] { top: auto !important; bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); }
