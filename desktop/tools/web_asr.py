@@ -18,6 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MAX_MIN = 32  # 太長的集數（超過 32 分鐘）先不做，免得一集就把時間用完
+MAX_MIN_AU = 60  # 澳洲、打工度假的節目（使用者最需要）放寬到 60 分鐘
 MODEL_NAME = "small.en"
 VER = 2  # 規則改了就加一，之前做過的集數會重做（2：記錄音檔長度、對到 <60% 改用 AI 聽寫、片頭不收廣告）
 
@@ -68,6 +69,10 @@ def align(lines, words, dur, extra):
 def plan(data, per_feed):
     """要做的集數：每個節目最新的幾集，還沒用 AI 對過時間的"""
     todo = []
+    try:
+        group = {x["id"]: x.get("group") for x in json.loads((data / "podcast" / "feeds.json").read_text("utf-8"))}
+    except Exception:
+        group = {}
     for f in sorted((data / "podcast").glob("*.json")):
         if f.name in ("feeds.json", "updated.json"):
             continue
@@ -81,7 +86,7 @@ def plan(data, per_feed):
             if tr and ((tr.get("timingBy") == "whisper" and tr.get("timingVer", 1) >= VER) or tr.get("aiFailed", 0) >= 2):
                 continue
             d = secs(e.get("duration"))
-            if d and d > MAX_MIN * 60:
+            if d and d > (MAX_MIN_AU if group.get(f.stem) in ("au", "whv") else MAX_MIN) * 60:
                 continue
             todo.append((rank, f.stem, e, dst, tr))
     # 每個節目最新的集數先做；完全沒做過的優先於要照新規則重做的
