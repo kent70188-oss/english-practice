@@ -113,9 +113,11 @@ function renderHome() {
     <p class="home-sub">試卷、錯題、單字、聽力和成績都在${matchMedia('(max-width: 760px)').matches ? '下方' : '左邊'}的選單。</p>
     ${!papers ? `<div class="first-step"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('refresh')}</span><div><b>第一步：下載試題</b><span class="muted">按右邊的按鈕，程式會自動到官方網站下載歷屆英文考題，大約 1～3 分鐘。</span></div><span class="spacer"></span><button class="btn accent big" data-home="download">下載試題</button></div>` : ''}
     ${prog ? `<div class="first-step"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('clock')}</span><div><b>繼續寫：${esc(state.catalog.papers.find((x) => x.id === prog[0]).title)}</b><span class="muted">上次寫到一半，已經填了 ${Object.values(prog[1].answers).filter(Boolean).length} 題。</span></div><span class="spacer"></span><button class="btn accent big" data-resume="${esc(prog[0])}">繼續寫</button></div>` : ''}
+    ${lresumeHtml()}
     <div id="v7-home"></div>
     <p class="home-tip">小提示：在錯題、單字頁和交卷後的考卷上，<b>按住一個英文字不放</b>可以看中文意思；<b>用手指反白一句話</b>可以看整句翻譯。</p>`;
   homeCard($('#v7-home'));
+  if (!LPOS.d) lposLoad().then(() => LPOS.d.last && curTab === 'home' && renderHome());
 }
 // 官方或公益的免費英文學習網站（在瀏覽器開啟）
 const FREE_LINKS = [
@@ -351,10 +353,11 @@ function renderListen() {
   $$('#listen-sub [data-lsub]').forEach((b) => b.setAttribute('aria-current', b.dataset.lsub === g && !$('#view-listen').classList.contains('hidden') ? 'page' : 'false'));
   if (!$('#listen-sub').classList.contains('hidden')) placeListenSub();
   else toggleListenSub(true);
+  if (!LPOS.d) lposLoad().then(() => L.tab === 'pod' && !$('#view-listen').classList.contains('hidden') && renderPodcasts());
   if (L.tab === 'pod') return renderPodcasts();
   const list = (state.catalog?.papers || []).filter((p) => p.listen);
   const pa = $('#pod-audio');
-  if (pa && isFinite(pa.currentTime)) L.playPos = pa.currentTime;
+  if (pa && pa.readyState > 0 && isFinite(pa.currentTime)) L.playPos = pa.currentTime;
   $('#listen-body').innerHTML = list.length
     ? ['listen', 'listen_hs', 'listen_toefl']
         .map((ex) => [ex, list.filter((p) => p.exam === ex)])
@@ -363,6 +366,76 @@ function renderListen() {
         .join('')
     : `<div class="empty"><b>還沒有聽力試題</b>按下面的按鈕，程式會到心測中心、大考中心、ETS 下載會考聽力、高中英聽和托福聽力練習卷（含語音檔）。<p style="margin-top:12px"><button class="btn accent" data-act="listen-refresh">上網更新題庫</button></p></div>`;
 }
+// ---------- 聽到哪裡：每一集、每份聽力考卷都記住，下次接著聽（存在 kv-listen，會一起備份） ----------
+const LPOS = { d: null, t: 0, rec: 0 };
+async function lposLoad() {
+  if (!LPOS.d) {
+    try { LPOS.d = (await api.kvGet?.('listen')) || {}; } catch { LPOS.d = {}; }
+    LPOS.d.eps ||= {};
+    LPOS.d.exams ||= {};
+  }
+  return LPOS.d;
+}
+function lposSave(now) {
+  clearTimeout(LPOS.t);
+  const go = () => api.kvSet?.('listen', LPOS.d).catch(() => {});
+  if (now) go();
+  else LPOS.t = setTimeout(go, 1500);
+}
+addEventListener('pagehide', () => LPOS.d && lposSave(true));
+document.addEventListener('visibilitychange', () => document.hidden && LPOS.d && lposSave(true));
+const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+// Podcast 播放器：每 5 秒、暫停、播完時記下來
+function bindEpPos(au) {
+  if (!au || au.dataset.pos) return;
+  au.dataset.pos = '1';
+  const rec = (force) => {
+    const p = L.playing;
+    if (!LPOS.d || !p || au.dataset.key !== p.audio || !isFinite(au.duration) || !au.duration) return;
+    if (!force && Date.now() - LPOS.rec < 5000) return;
+    LPOS.rec = Date.now();
+    const t = au.currentTime, dur = au.duration;
+    const done = dur - t < 20;
+    LPOS.d.eps[p.audio] = { t: done ? 0 : Math.round(t), dur: Math.round(dur), done, at: Date.now(), title: p.title, feed: p.feed, feedId: p.feedId, link: p.link };
+    if (!done && t > 5) LPOS.d.last = p.audio;
+    else if (done && LPOS.d.last === p.audio) delete LPOS.d.last;
+    const ks = Object.keys(LPOS.d.eps);
+    if (ks.length > 300) ks.sort((x, y) => LPOS.d.eps[x].at - LPOS.d.eps[y].at).slice(0, ks.length - 300).forEach((k) => delete LPOS.d.eps[k]);
+    lposSave(force);
+  };
+  au.addEventListener('timeupdate', () => rec(false));
+  au.addEventListener('pause', () => rec(true));
+  au.addEventListener('ended', () => rec(true));
+}
+// 集數清單上的進度
+function epPosBadge(ep) {
+  const p = LPOS.d?.eps?.[ep.audio];
+  if (!p) return '';
+  return p.done ? '<span class="pod-badge ok">已聽完 ✓</span>' : p.t > 5 ? `<span class="pod-badge">聽到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</span>` : '';
+}
+// 「繼續收聽」卡片（首頁、聽力頁上方）
+function lresumeHtml() {
+  const k = LPOS.d?.last;
+  const p = k && LPOS.d.eps[k];
+  if (!p || p.done || L.playing?.audio === k) return '';
+  return `<div class="first-step lresume"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('headphones')}</span><div><b>繼續收聽：${esc(p.title)}</b><span class="muted">${esc(p.feed || '')}　上次聽到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</span></div><span class="spacer"></span><button class="btn accent big" data-lresume>繼續聽</button></div>`;
+}
+async function resumeListening() {
+  const k = LPOS.d?.last;
+  const p = k && LPOS.d.eps[k];
+  if (!p) return;
+  if (!L.feeds) { try { L.feeds = await api.podcastFeeds(); } catch {} }
+  const f = (L.feeds || []).find((x) => x.id === p.feedId);
+  L.tab = 'pod';
+  if (f) (L.group = f.group || 'general'), (L.feed = f.id);
+  L.playing = { audio: k, title: p.title, feed: p.feed, feedId: p.feedId, link: p.link };
+  L.playPos = p.t;
+  showTab('listen');
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-lresume]')) resumeListening();
+});
+
 // 英語 Podcast：讀公開的 RSS，直接串流播放
 async function renderPodcasts() {
   const body = $('#listen-body');
@@ -384,8 +457,8 @@ async function renderPodcasts() {
   }
   const d = L.data[f.id];
   const oldAu = $('#pod-audio');
-  if (oldAu && isFinite(oldAu.currentTime)) L.playPos = oldAu.currentTime;
-  body.innerHTML = `<div class="pod-top"><label>節目<select class="pick" id="pod-feed">${feeds.map((x) => `<option value="${esc(x.id)}" ${x.id === f.id ? 'selected' : ''}>${esc(x.name)}（${esc(x.level)}）</option>`).join('')}</select></label>
+  if (oldAu && oldAu.readyState > 0 && isFinite(oldAu.currentTime)) L.playPos = oldAu.currentTime; // 還沒載入的播放器時間是 0，不要蓋掉要接著聽的位置
+  body.innerHTML = `${lresumeHtml()}<div class="pod-top"><label>節目<select class="pick" id="pod-feed">${feeds.map((x) => `<option value="${esc(x.id)}" ${x.id === f.id ? 'selected' : ''}>${esc(x.name)}（${esc(x.level)}）</option>`).join('')}</select></label>
       <button class="btn subtle sm" data-pod="refresh">重新整理</button><span class="spacer"></span><button class="btn subtle sm" data-pod="add">加入其他 Podcast（RSS 網址）</button></div>
     <div class="pod-dl">${L.dl ? `<span class="spin"></span><span id="pod-dl-msg">${L.dl.done}/${L.dl.total}　${esc(L.dl.msg)}</span><button class="btn subtle sm" data-pod="dlstop">停止</button>`
       : `<button class="btn sm" data-pod="dlall">全部下載這個節目</button><label class="muted"><input type="checkbox" id="pod-dl-asr" ${L.dlAsr === false ? '' : 'checked'}> 同時用語音辨識對時；沒有逐字稿的集數用語音辨識產生（每集要幾分鐘）</label>`}</div>
@@ -393,15 +466,16 @@ async function renderPodcasts() {
     ${d?.error ? `<div class="infobar warn"><span class="ic">${icon('info')}</span>${esc(d.error)}</div>` : ''}
     ${d && !d.error ? `${d.desc ? `<p class="muted" style="font-size:13px">${esc(d.desc)}</p>${zhHtmlP(d.desc)}` : ''}<div class="pod-list">${d.episodes
       .map((ep, i) => `<div class="pod-ep ${L.playing?.audio === ep.audio ? 'on' : ''}"><button class="icon-btn" data-ep="${i}" aria-label="播放">${icon('speaker')}</button>
-        <div class="pod-info"><b>${esc(ep.title)}</b>${zhHtmlP(ep.title, 'pod-zh-t')}<span class="muted">${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</span>${ep.desc ? `<p>${esc(ep.desc)}</p>${zhHtmlP(ep.desc)}` : ''}</div>
+        <div class="pod-info"><b>${esc(ep.title)}</b>${zhHtmlP(ep.title, 'pod-zh-t')}<span class="muted">${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}${epPosBadge(ep)}</span>${ep.desc ? `<p>${esc(ep.desc)}</p>${zhHtmlP(ep.desc)}` : ''}</div>
         <button class="btn subtle sm" data-tr="${i}">逐字稿＋中文</button></div>
         ${L.tr?.audio === ep.audio ? transcriptHtml(L.tr) : ''}`)
       .join('')}</div>` : d ? '' : '<p class="muted">讀取節目中…</p>'}
     <p class="muted" style="font-size:12px;margin-top:14px">Podcast 由各節目官方的公開 RSS 提供，直接從節目網站串流播放，版權屬於原作者。播放時可以反白或按住英文字查意思。</p>`;
   // 重畫畫面時沿用同一個播放器，播放不會中斷、不會從頭開始
   const nu = $('#pod-audio');
+  bindEpPos(nu);
   if (oldAu && nu && oldAu.dataset.key === nu.dataset.key) nu.replaceWith(oldAu);
-  else if (nu && L.playPos) nu.addEventListener('loadedmetadata', () => (nu.currentTime = L.playPos), { once: true }); // 回到上次聽到的地方，但不自動播放
+  else if (nu && L.playPos) { const pos = L.playPos; nu.addEventListener('loadedmetadata', () => (nu.currentTime = pos), { once: true }); } // 回到上次聽到的地方，但不自動播放
   const sel = $('#pod-feed');
   sel.onchange = () => ((L.feed = sel.value), renderPodcasts());
   if (d && !d.error) fillPodZh(d);
@@ -1020,8 +1094,9 @@ $('#view-listen').addEventListener('click', async (e) => {
   if (ep) {
     const f = L.feeds.find((x) => x.id === L.feed) || L.feeds[0];
     const it = L.data[f.id].episodes[+ep.dataset.ep];
-    L.playing = { ...it, feed: f.name };
-    L.playPos = 0;
+    L.playing = { ...it, feed: f.name, feedId: f.id };
+    const saved = LPOS.d?.eps?.[it.audio];
+    L.playPos = saved && !saved.done && saved.t > 10 ? saved.t : 0; // 上次聽到一半：從那裡接著聽
     renderPodcasts();
     $('#pod-audio')?.play().catch(() => {}); // 只有按播放鍵的時候才開始播
     return;
@@ -1206,7 +1281,12 @@ function renderAudio() {
     bar.innerHTML = '';
     return;
   }
-  c.track ||= 0;
+  // 上次聽到第幾段、幾秒（第一次打開這份考卷時接著聽）
+  if (c.track == null) {
+    const ex = LPOS.d?.exams?.[c.id];
+    c.track = ex && ex.track < tracks.length ? ex.track : 0;
+    c.auResume = ex?.t > 3 ? ex.t : 0;
+  }
   bar.classList.remove('hidden');
   bar.innerHTML = `<span class="ic">${icon('headphones')}</span>
     <button class="btn subtle sm" data-au="prev" ${c.track ? '' : 'disabled'}>上一段</button>
@@ -1219,6 +1299,20 @@ function renderAudio() {
   const au = $('#au');
   au.playbackRate = c.rate || 1;
   bindScript(c, au);
+  if (c.auResume) {
+    const t = c.auResume;
+    c.auResume = 0;
+    au.addEventListener('loadedmetadata', () => (au.currentTime = Math.min(t, (au.duration || t) - 1)), { once: true });
+  }
+  let last = 0;
+  const rec = (force) => {
+    if (!LPOS.d || (!force && Date.now() - last < 4000)) return;
+    last = Date.now();
+    LPOS.d.exams[c.id] = { track: c.track, t: Math.round(au.currentTime), at: Date.now() };
+    lposSave(force);
+  };
+  au.addEventListener('timeupdate', () => rec(false));
+  au.addEventListener('pause', () => rec(true));
   au.onended = () => {
     if (c.track < tracks.length - 1) {
       c.track++;

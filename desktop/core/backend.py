@@ -557,6 +557,14 @@ class Backend:
         self.store.write(name, res)
         return res
 
+    def kv_get(self, name):
+        """小筆資料（例如聽到哪裡），檔名 kv-名稱.json（跟手機版 localStorage 的 ep-kv-名稱 對應，會一起備份）"""
+        return self.store.read("kv-" + re.sub(r"[^\w-]", "_", name) + ".json", None)
+
+    def kv_set(self, name, value):
+        self.store.write("kv-" + re.sub(r"[^\w-]", "_", name) + ".json", value)
+        return True
+
     def get_listen_script(self, pid):
         """聽力考卷的 AI 聽寫和中文（手機版網站每 2 小時自動更新產生），下載後存起來，一天更新一次"""
         import time
@@ -723,7 +731,7 @@ class Backend:
 
     # ---------- 題庫索引（掃描所有考卷的文字，查單字出現在哪一題） ----------
     # ---------- 備份：跟手機版同一種格式，電腦和手機可以互相匯入 ----------
-    SYNC = ("history", "progress", "wrongbook", "vocab", "v7000", "settings", "translations")
+    SYNC = ("history", "progress", "wrongbook", "vocab", "v7000", "settings", "translations", "kv-listen")
 
     def backup_data(self):
         """手機版備份格式：{"app", "version", "at", "ls": {"ep-名稱": JSON 字串}, "files": []}"""

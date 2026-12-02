@@ -205,6 +205,12 @@ class Api:
     def save_transcript(self, audio, en_lines, link=""):
         return self._b.save_transcript(audio, en_lines, link)
 
+    def kv_get(self, name):
+        return self._b.kv_get(name)
+
+    def kv_set(self, name, value):
+        return self._b.kv_set(name, value)
+
     def get_listen_script(self, pid):
         return self._b.get_listen_script(pid)
 

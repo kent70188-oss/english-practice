@@ -830,3 +830,11 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .tr-skipad { margin: 0 0 4px 6px; padding: 2px 10px; font-size: 12px; }
 .tr-skip-fab { position: absolute; left: 22px; bottom: 44px; z-index: 3; padding: 8px 14px; border-radius: 999px; border: 0; background: #d4a017; color: #111; font: inherit; font-size: 13px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.3); cursor: pointer; }
 .tr-skip-fab.hidden { display: none; }
+.lresume { margin-bottom: 12px; }
+@media (max-width: 760px) {
+  .lresume { flex-wrap: wrap; gap: 8px; }
+  .lresume > .ic, .lresume > .spacer { display: none; }
+  .lresume > div { flex: 1 1 100%; }
+  .lresume b { font-size: 15px; line-height: 1.4; }
+  .lresume .btn { flex: 1 1 100%; justify-content: center; }
+}

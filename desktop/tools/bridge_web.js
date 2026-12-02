@@ -445,6 +445,9 @@ const api = {
     return getJSON(`podcast/${f.id}.json`);
   },
   podcastAudio: async (url) => (url || '').replace('/proto/http/', '/proto/https/').replace(/^http:\/\//, 'https://'),
+  // 小筆資料（例如聽到哪裡），存在 ep-kv-名稱，會一起備份
+  kvGet: async (n) => read('kv-' + n, null),
+  kvSet: async (n, v) => (write('kv-' + n, v), true),
   // 聽力考卷的 AI 聽寫（每 2 小時的自動更新產生）
   getListenScript: async (pid) => {
     const d = await getJSON(`papers/${encodeURIComponent(pid)}/listen.json`, null);

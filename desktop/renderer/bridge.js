@@ -49,6 +49,8 @@ function makeApi(py) {
     saveTranscript: (audio, lines, link = '') => py.save_transcript(audio, lines, link),
     extendTranscript: (audio, pre, post) => py.extend_transcript(audio, pre, post),
     getListenScript: (pid) => py.get_listen_script(pid),
+    kvGet: (n) => py.kv_get(n),
+    kvSet: (n, v) => py.kv_set(n, v),
     exportBackup: () => py.export_backup(),
     importBackup: () => py.import_backup(),
     podcastCacheInfo: (audios) => py.podcast_cache_info(audios),
