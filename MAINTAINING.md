@@ -19,6 +19,9 @@
 | `data/media/` | 考卷聽力音檔。 |
 | `data/podcast/*.json` | 每個 Podcast 節目的集數；`feeds.json` 節目清單；`updated.json` 最近更新時間和集數清單。 |
 | `data/podcast/tr/<sha1(音檔網址)前16碼>.json` | 每一集的逐字稿：`lines`（en、zh，`intro`／`outro` 是 AI 補的片頭片尾），`timing`（每句每個字的開始秒數），`timingBy: "whisper"` 表示 AI 對過時間，`engine: "whisper"` 表示整份是 AI 聽寫。 |
+| `data/papers/<考卷>/listen.json` | 聽力考卷的 AI 聽寫：`{"tracks": {"音檔名": {"lines": [{en, zh}], "timing": {...}}}}`，考卷音檔列的「原文」用。 |
+| 逐字稿裡的 `ad: true` | AI 標出的廣告句子（有官方逐字稿的：聽到逐字稿沒有的一大段話；AI 聽寫的：用廣告用語判斷），手機版顯示「廣告」和「跳過廣告」。 |
+| `data/corpus.json` 裡的 `ocr: true` | 掃描版考卷用 tesseract 文字辨識產生的題庫（`desktop/tools/ocr_corpus.mjs`），電腦版也會下載這幾筆。 |
 | `data/podcast/ai.json` | 哪些集數 AI 對好時間（sync）／AI 聽寫（ai）。 |
 | `data/words/` | 單字真人發音（維基共享資源），`index.json` 是索引。 |
 | `data/dict/` | 字典。 |
@@ -47,6 +50,12 @@
 2. 資料：逐字稿缺中文、簡體字、時間軸倒退或對到比例 <60%、片頭有沒有補、單字發音檔是否存在、新節目抓不抓得到（RSS 失效或 itunes-search 找錯節目）。
 3. 手機版（390×844）：每個分頁、每個按鈕點一次，沒有錯誤、不超出畫面、沒有 undefined／NaN。
 4. 上網找：澳洲各方面、澳洲打工度假各方面、一般英語學習的新 Podcast（加到 `desktop/core/podcast.py`，同時寫進 `desktop/README.md`「下一版」，先確認 RSS 能開、是英文、還在更新）；大考中心、心測中心、統測、警專的新英文考卷。
+
+## 使用者資料（都只存在使用者的裝置）
+
+- 手機版：localStorage 的 `ep-*`（成績、錯題、單字、7000 單字 `ep-v7000`、聽到哪裡 `ep-kv-listen`…），匯出／雲端備份都用同一種格式 `{app, version, ls, files}`。
+- 電腦版：資料夾裡的 `history.json`、`v7000.json`、`kv-listen.json`…，備份格式跟手機版相同，可以互相匯入（`core/backend.py` 的 `backup_data`／`import_backup_data`）。
+- 雲端備份：`renderer/cloud.js`，用使用者自己的 GitHub 私人倉庫（設定在手機 `gh-backup`、電腦 `kv-cloud.json`，**不會放進備份檔**），每天第一次打開自動備份一次，倉庫 `backups/` 保留最近 60 個。
 
 ## 手機版建置
 

@@ -17,7 +17,7 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MAX_MIN = 32  # 太長的集數（超過 32 分鐘）先不做，免得一集就把時間用完
+MAX_MIN = 36  # 太長的集數（超過 36 分鐘）先不做，免得一集就把時間用完
 MAX_MIN_AU = 60  # 澳洲、打工度假的節目（使用者最需要）放寬到 60 分鐘
 MODEL_NAME = "small.en"  # 聽寫用（比較準）
 FAST_MODEL = "base.en"  # 已經有官方逐字稿、只要對時間時用（快 2–3 倍，對時間夠準）
