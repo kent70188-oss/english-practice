@@ -943,3 +943,25 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .ls-why.bad { color: var(--bad, #c62828); }
 .ls-result { font-weight: 600; }
 .ls-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.ls-rv { border-color: var(--accent); } .rv-zh { font-size: 22px; margin: 6px 0 14px; }
+/* 邊聽邊讀 */
+.rd-art { background: var(--card); border: 1px solid var(--stroke); border-radius: 14px; padding: 16px; max-width: 760px; }
+.rd-art h2 { margin: 0 0 8px; }
+.rd-bar { position: sticky; top: 0; z-index: 2; background: var(--card); padding: 6px 0 8px; border-bottom: 1px solid var(--stroke); margin-bottom: 10px; }
+.rd-bar audio { width: 100%; }
+.rd-text { font-size: 18px; line-height: 1.85; }
+.rd-s { cursor: pointer; border-radius: 4px; transition: background 0.2s; }
+.rd-s.on { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+.rd-zh { display: block; font-size: 15px; line-height: 1.6; color: var(--muted); margin: 2px 0 8px; padding-left: 10px; border-left: 3px solid var(--accent); }
+/* 今日任務 */
+.today-card { border: 1px solid var(--accent); border-radius: 14px; background: var(--card); padding: 12px 14px; margin: 10px 0; }
+.today-card.all { border-color: var(--good, #2e7d32); }
+.today-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.today-head b { font-size: 17px; }
+.today-head span { color: var(--muted); font-size: 13px; }
+.today-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 4px; border: 0; border-top: 1px solid var(--stroke); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.today-item b { display: block; }
+.today-item small { color: var(--muted); font-size: 12px; }
+.today-ck { width: 24px; height: 24px; flex: none; border: 2px solid var(--stroke); border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; }
+.today-item.done .today-ck { background: var(--good, #2e7d32); border-color: var(--good, #2e7d32); }
+.today-item.done b { text-decoration: line-through; opacity: 0.7; }

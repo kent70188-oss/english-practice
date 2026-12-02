@@ -1,7 +1,7 @@
 // 7000 單字測驗：大考中心《高中英文參考詞彙表》（111 學年度起適用）第 1～6 級，約 6,000 個詞條（第 1、2 級就是國中小常用 2000 字）。
 // KK 音標：由美式發音字典 CMU Pronouncing Dictionary（卡內基美隆大學，BSD 授權）轉換（tools/kk.py）。
 // 用艾賓浩斯遺忘曲線排複習：學會的字在第 1、2、4、7、15、30 天回來考；答錯就從明天重新開始。
-import { ctx, state, $, esc, speak } from './ui.js';
+import { ctx, state, $, esc, speak, markDaily } from './ui.js';
 
 const GAPS = [1, 2, 4, 7, 15, 30];
 const MASTER = 4; // 撐過 15 天的間隔，算「記住了」
@@ -363,6 +363,7 @@ function answer(i, typed) {
   } else if (!q.right) run.wrongAgain.push({ x: q.x, isNew: q.isNew });
   if (run.practice && !q.retry) q.right ? run.ok++ : (run.bad++, run.wrongAgain.push({ x: q.x, isNew: false }));
   if (!q.retry && !run.practice) {
+    markDaily('words');
     const h = (S.hist[today()] ||= {});
     if (!(w in h)) h[w] = q.right;
     for (const k of Object.keys(S.hist)) if (k < addDays(-30)) delete S.hist[k];

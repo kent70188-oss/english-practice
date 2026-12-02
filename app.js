@@ -16,7 +16,7 @@ import {
   grade,
 } from './parser.js';
 import { GRAMMAR } from './grammar.js';
-import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, setStatus, toastError, fmtTime, pct, icon, fillIcons, applyTheme, applyColor, speak, englishVoices } from './ui.js';
+import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, setStatus, toastError, fmtTime, pct, icon, fillIcons, applyTheme, applyColor, speak, englishVoices, dailyGet, markDaily } from './ui.js';
 import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wordTimes, alignWords, extraLines } from './align.js';
 import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
@@ -49,7 +49,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ---------- 導覽 ----------
-const PAGES = ['home', 'library', 'wrong', 'words', 'listen', 'lessons', 'video', 'history', 'settings', 'exam'];
+const PAGES = ['home', 'library', 'wrong', 'words', 'listen', 'lessons', 'read', 'video', 'history', 'settings', 'exam'];
 let curTab = 'home';
 export function showTab(tab, { fromBack = false } = {}) {
   if (!fromBack && curTab && curTab !== tab) navPush();
@@ -76,6 +76,7 @@ export function showTab(tab, { fromBack = false } = {}) {
   if (tab === 'listen') renderListen();
   if (tab === 'video') renderVideos();
   if (tab === 'lessons') renderLessons();
+  if (tab === 'read') renderRead();
   if (tab === 'settings') renderSettings();
   updateBadges();
 }
@@ -105,6 +106,40 @@ function wordCount() {
   for (const [w, v] of Object.entries(state.vocab || {})) if (v.custom) set.add(w);
   return set.size;
 }
+// ---------- 首頁「今日任務」：單字複習、聽一集或看一支影片、一課教學或句子複習 ----------
+const TASKS = [
+  ['words', '單字複習', '做一次 7000 單字或場景單字測驗', 'words'],
+  ['listen', '聽一集或看一支影片', 'Podcast、邊聽邊讀、影片都算（聽滿 1 分鐘）', 'listen'],
+  ['lesson', '一課教學或句子複習', '做完一課的小測驗，或複習到期的句子', 'lessons'],
+];
+function todayHtml() {
+  const d = dailyGet();
+  const n = TASKS.filter(([k]) => d[k]).length;
+  return `<section class="today-card${n === 3 ? ' all' : ''}"><div class="today-head"><b>今日任務</b><span>${n === 3 ? '🎉 今天 3 項都完成了！' : `完成 ${n}／3 項`}</span></div>
+    ${TASKS.map(([k, name, desc, go]) => `<button class="today-item${d[k] ? ' done' : ''}" data-today="${go}"><span class="today-ck">${d[k] ? '✓' : ''}</span><span><b>${name}</b><small>${desc}</small></span></button>`).join('')}</section>`;
+}
+document.addEventListener('ep-daily', () => { const b = $('#today-box'); if (b) b.innerHTML = todayHtml(); });
+// 聽、看滿 1 分鐘就算完成今天的「聽一集或看一支影片」
+const heard = new WeakMap();
+document.addEventListener('timeupdate', (e) => {
+  const m = e.target;
+  if (!(m instanceof HTMLMediaElement) || m.paused) return;
+  const r = heard.get(m) || { last: m.currentTime, sum: 0 };
+  const dt = m.currentTime - r.last;
+  if (dt > 0 && dt < 2) r.sum += dt;
+  r.last = m.currentTime;
+  heard.set(m, r);
+  if (r.sum >= 60) markDaily('listen');
+}, true);
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-today]');
+  if (!t) return;
+  const go = t.dataset.today;
+  if (go === 'words') { const b = $('[data-v7="start"]'); if (b) return b.click(); }
+  showTab(go);
+});
+// YouTube 影片在別的網域播放，抓不到播放時間：點開播放就算
+document.addEventListener('click', (e) => { if (e.target.closest('[data-yt]')) setTimeout(() => markDaily('listen'), 60000); });
 function renderHome() {
   const papers = state.catalog.papers.length;
   const todo = Object.values(state.book || {}).filter((i) => !i.mastered).length;
@@ -118,6 +153,7 @@ function renderHome() {
     <p class="home-sub">試卷、錯題、單字、聽力和成績都在${matchMedia('(max-width: 760px)').matches ? '下方' : '左邊'}的選單。</p>
     ${!papers ? `<div class="first-step"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('refresh')}</span><div><b>第一步：下載試題</b><span class="muted">按右邊的按鈕，程式會自動到官方網站下載歷屆英文考題，大約 1～3 分鐘。</span></div><span class="spacer"></span><button class="btn accent big" data-home="download">下載試題</button></div>` : ''}
     ${prog ? `<div class="first-step"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('clock')}</span><div><b>繼續寫：${esc(state.catalog.papers.find((x) => x.id === prog[0]).title)}</b><span class="muted">上次寫到一半，已經填了 ${Object.values(prog[1].answers).filter(Boolean).length} 題。</span></div><span class="spacer"></span><button class="btn accent big" data-resume="${esc(prog[0])}">繼續寫</button></div>` : ''}
+    <div id="today-box">${todayHtml()}</div>
     ${lresumeHtml()}
     <div id="v7-home"></div>
     <p class="home-tip">小提示：在錯題、單字頁和交卷後的考卷上，<b>按住一個英文字不放</b>可以看中文意思；<b>用手指反白一句話</b>可以看整句翻譯。</p>`;
@@ -452,6 +488,105 @@ async function vidClick(e) {
     return;
   }
   ytClick(e);
+}
+// ---------- 邊聽邊讀：VOA 慢速英語短文，朗讀時反白正在唸的句子，點句子看中文 ----------
+const READ_FEEDS = ['voa-asitis', 'voa-science', 'voa-words', 'voa-teacher'];
+const R = { feed: null, data: {}, ep: null, tr: null, n: 15, open: {} };
+async function renderRead() {
+  const box = $('#read-body');
+  if (!L.feeds) { try { L.feeds = await api.podcastFeeds(); } catch { L.feeds = []; } }
+  const feeds = READ_FEEDS.map((id) => L.feeds.find((f) => f.id === id)).filter(Boolean);
+  R.feed ||= feeds[0]?.id;
+  const f = feeds.find((x) => x.id === R.feed);
+  if (R.ep) return renderArticle(box, f);
+  const d = R.data[R.feed];
+  box.innerHTML = `<div class="vid-chips">${feeds.map((x) => `<button class="vid-chip" data-rf="${esc(x.id)}" aria-pressed="${x.id === R.feed}"><b>${esc(x.name.replace(/^VOA /, '').replace(/（.*）/, ''))}</b><small>${esc(x.level)}</small></button>`).join('')}</div>
+    ${!f ? '<p class="muted">讀不到節目清單。</p>' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-eps">${d.episodes.slice(0, R.n).map((ep, i) => `<button class="vid-ep" data-rep="${i}"><span class="vid-play">📖</span><span><b>${esc(ep.title)}</b><small>${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</small></span></button>`).join('')}</div>${d.episodes.length > R.n ? '<button class="btn subtle sm" data-rmore>看更多篇</button>' : ''}` : '<p class="muted">讀取文章中…</p>'}`;
+  box.onclick = readClick;
+  if (f && !d) {
+    try { R.data[f.id] = await api.getPodcast(f.url); } catch (e) { R.data[f.id] = { error: `讀不到「${f.name}」：${errMsg(e)}`, episodes: [] }; }
+    if (R.feed === f.id && !R.ep && !$('#view-read').classList.contains('hidden')) renderRead();
+  }
+}
+function renderArticle(box, f) {
+  const ep = R.ep;
+  const t = R.tr;
+  const body = !t ? '<p class="muted">載入文章中…</p>' : t.error ? `<p class="muted">${esc(t.error)}</p>`
+    : t.lines.map((l, i) => l.ad ? '' : `<span class="rd-s" data-rs="${i}">${esc(l.en)} </span>${R.open[i] ? `<span class="rd-zh">${esc(l.zh || '（還沒有翻譯）')}</span>` : ''}${l.para || (i + 1) % 4 === 0 ? '<br><br>' : ''}`).join('');
+  box.innerHTML = `<div class="ls-top"><button class="btn subtle sm" data-rback>← 回到文章列表</button><span class="muted">${esc(f?.name || '')}</span></div>
+    <article class="rd-art"><h2>${esc(ep.title)}</h2>
+    <div class="rd-bar"><audio id="rd-audio" controls preload="auto" data-key="${esc(ep.audio)}" src="${esc(ep.audio)}"></audio>
+    <div class="vid-ctl"><button class="btn subtle sm" data-rzh>${R.allZh ? '收起全部中文' : '顯示全部中文'}</button><label class="au-rate">速度<select class="pick" id="rd-rate">${[0.75, 0.9, 1].map((r) => `<option value="${r}" ${r === (R.rate || 1) ? 'selected' : ''}>${r}×</option>`).join('')}</select></label></div></div>
+    <div class="rd-text">${body}</div></article>`;
+  const au = $('#rd-audio');
+  if (R.pos) { const p = R.pos; au.addEventListener('loadedmetadata', () => (au.currentTime = p), { once: true }); }
+  au.playbackRate = R.rate || 1;
+  au.addEventListener('ratechange', () => {});
+  $('#rd-rate').onchange = (e) => ((R.rate = +e.target.value), (au.playbackRate = R.rate));
+  au.ontimeupdate = () => readSync();
+  box.onclick = readClick;
+}
+function readSync() {
+  const au = $('#rd-audio');
+  const t = R.tr;
+  if (!au || !t?.lines || !timingOf(t) || !isFinite(au.duration)) return;
+  let times;
+  try { times = timesOf(t, au.duration); } catch { return; }
+  const now = au.currentTime;
+  let cur = -1;
+  for (let i = 0; i < times.length; i++) if (times[i] != null && times[i] <= now + 0.05) cur = i;
+  if (cur === R.cur) return;
+  R.cur = cur;
+  $$('#read-body .rd-s.on').forEach((x) => x.classList.remove('on'));
+  const el = $(`#read-body [data-rs="${cur}"]`);
+  if (el) {
+    el.classList.add('on');
+    const r = el.getBoundingClientRect();
+    if (r.top < 120 || r.bottom > innerHeight - 80) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+}
+async function readClick(e) {
+  const chip = e.target.closest('[data-rf]');
+  if (chip) return (R.feed = chip.dataset.rf), (R.n = 15), renderRead();
+  if (e.target.closest('[data-rmore]')) return (R.n += 15), renderRead();
+  if (e.target.closest('[data-rback]')) { R.pos = 0; R.ep = null; R.tr = null; R.open = {}; R.cur = null; return renderRead(); }
+  if (e.target.closest('[data-rzh]')) {
+    R.allZh = !R.allZh;
+    R.open = {};
+    if (R.allZh) R.tr?.lines?.forEach((_, i) => (R.open[i] = true));
+    R.pos = $('#rd-audio')?.currentTime || 0; R.cur = null;
+    const playing = !$('#rd-audio')?.paused;
+    renderRead();
+    if (playing) $('#rd-audio')?.play().catch(() => {});
+    return;
+  }
+  const s = e.target.closest('[data-rs]');
+  if (s) {
+    if (getSelection().toString().trim()) return; // 正在反白查字，不要切換中文
+    const i = +s.dataset.rs;
+    R.open[i] = !R.open[i];
+    const zh = s.nextElementSibling?.classList.contains('rd-zh') ? s.nextElementSibling : null;
+    if (zh) zh.remove();
+    else s.insertAdjacentHTML('afterend', `<span class="rd-zh">${esc(R.tr.lines[i].zh || '（還沒有翻譯）')}</span>`);
+    return;
+  }
+  const epb = e.target.closest('[data-rep]');
+  if (epb) {
+    const f = L.feeds.find((x) => x.id === R.feed);
+    const ep = R.data[R.feed].episodes[+epb.dataset.rep];
+    document.querySelectorAll('audio, video').forEach((m) => !m.paused && m.pause());
+    R.ep = ep; R.tr = null; R.open = {}; R.pos = 0; R.cur = null; R.allZh = false;
+    renderRead();
+    window.scrollTo(0, 0);
+    try {
+      const res = await api.getTranscript(ep.link, false, { link: ep.link, audio: ep.audio, title: ep.title, date: ep.date, pages: ep.pages || [], feed: f.url });
+      R.tr = { audio: ep.audio, lines: res.lines, timing: res.timing };
+      if (R.tr.lines.some((l) => l.en && !l.zh)) {
+        try { const z = await api.translateMany(R.tr.lines.filter((l) => !l.zh).map((l) => l.en)); R.tr.lines.forEach((l) => (l.zh ||= z?.[l.en] || '')); } catch {}
+      }
+    } catch (err) { R.tr = { error: `這篇還沒有文字稿（${errMsg(err)}）` }; }
+    if (R.ep === ep) { R.pos = $('#rd-audio')?.currentTime || 0; renderRead(); }
+  }
 }
 // YouTube 官方頻道：用 YouTube 官方嵌入播放器在 App 裡播放（清單由自動更新從頻道的官方 RSS 抓）
 let YT = null;
