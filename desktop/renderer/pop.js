@@ -169,7 +169,8 @@ export async function showSentence(text, x, y) {
 
 // 按住不放
 document.addEventListener('pointerdown', (e) => {
-  if (!inArea(e.target) || e.button > 0) return;
+  // 觸控螢幕：長按交給 iPhone／平板自己的反白（兩個一起搶會選不起來），反白停下來後再查字、翻譯
+  if (COARSE || !inArea(e.target) || e.button > 0) return;
   start = { x: e.clientX, y: e.clientY };
   clearTimeout(timer);
   timer = setTimeout(() => {
@@ -225,7 +226,7 @@ function handleSelection(target, cx, cy, word) {
   else showSentence(text, x, y);
 }
 document.addEventListener('mouseup', (e) => {
-  if (e.button !== 0 || e.target.closest?.('#pop')) return;
+  if (COARSE || e.button !== 0 || e.target.closest?.('#pop')) return;
   const word = pressedWord;
   pressedWord = null;
   setTimeout(() => handleSelection(e.target, e.clientX, e.clientY, word), 10);
@@ -233,15 +234,35 @@ document.addEventListener('mouseup', (e) => {
 // 手機：拖動選取範圍的把手時不會有「放開滑鼠」，所以改成選取範圍停下來 0.8 秒後才翻譯（每次改變選取都會重新翻）
 if (COARSE) {
   let selT = null;
+  let closeT = null;
+  let touching = false;
+  let inPop = 0;
+  document.addEventListener('touchstart', (e) => { touching = true; if (e.target.closest?.('#pop')) inPop = Date.now(); }, { passive: true, capture: true });
+  const up = () => { touching = false; };
+  document.addEventListener('touchend', up, { passive: true, capture: true });
+  document.addEventListener('touchcancel', up, { passive: true, capture: true });
   document.addEventListener('selectionchange', () => {
     clearTimeout(selT);
-    selT = setTimeout(() => {
+    const sel0 = getSelection();
+    // 反白消失了（點了別的地方）才關掉翻譯框；剛點翻譯框裡的按鈕不算
+    if (!sel0.rangeCount || sel0.isCollapsed) {
+      clearTimeout(closeT);
+      closeT = setTimeout(() => {
+        const s2 = getSelection();
+        if ((!s2.rangeCount || s2.isCollapsed) && Date.now() - inPop > 1500) (close(), (lastSel = ''));
+      }, 350);
+      return;
+    }
+    clearTimeout(closeT);
+    const fire = () => {
+      if (touching) return (selT = setTimeout(fire, 300)); // 手指還在螢幕上（正在拉把手）：等放開
       const sel = getSelection();
       if (!sel.rangeCount || sel.isCollapsed) return;
       const n = sel.anchorNode?.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
       if (!n || n.closest?.('#pop, input, textarea')) return;
       handleSelection(n, innerWidth / 2, innerHeight / 3, null);
-    }, 800);
+    };
+    selT = setTimeout(fire, 800);
   });
 }
 // 鍵盤選取（Shift＋方向鍵）後按 Enter 也可以翻譯
@@ -254,6 +275,7 @@ document.addEventListener('keydown', (e) => {
 
 // 關閉與按鈕
 document.addEventListener('mousedown', (e) => {
+  if (COARSE) return; // 觸控螢幕：反白消失時才關（見上面 selectionchange），碰一下螢幕調整反白不會關掉再跳出來
   if (!e.target.closest('#pop') && !pop().classList.contains('hidden')) (close(), (lastSel = ''));
 });
 document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
