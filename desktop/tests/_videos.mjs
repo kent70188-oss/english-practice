@@ -16,5 +16,8 @@ console.log('超出畫面：', await page.evaluate(() => [...document.querySelec
 await page.screenshot({ path: '/tmp/vid.png' });
 await page.evaluate(() => document.querySelector('[data-mlg="bbc"]').click()); await page.waitForTimeout(1500);
 console.log('切回 BBC：', await page.evaluate(() => document.querySelector('#listen-title').textContent), await page.evaluate(() => !!document.querySelector('.vid-card')));
+await page.evaluate(() => document.querySelector('[data-mlg="video"]').click()); await page.waitForTimeout(1200);
+await page.evaluate(() => document.querySelector('[data-vfeed="voa-minute"]').click()); await page.waitForTimeout(2500);
+console.log('在 App 裡看：', await page.evaluate(() => [document.querySelector('#listen-title').textContent, document.querySelector('#pod-feed')?.value]));
 console.log('錯誤：', errs);
 await b.close(); server.close();

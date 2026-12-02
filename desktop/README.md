@@ -20,7 +20,7 @@
 - **影片雙語字幕**：影片類節目（VOA English in a Minute、English @ the Movies）改用影片播放器，字幕用 AI 語音辨識的時間軸和中文翻譯做成，可以切換雙語／英文／中文／關閉，全螢幕也看得到；按播放會自動載入逐字稿。
 - **真人發音去雜音**：4294 個單字錄音全部重新處理：去掉開頭的背景沙沙聲和低頻嗡嗡聲、頭尾淡入淡出（不會「啪」一聲）、修補 164 個爆音的檔案、音量統一。之後新下載的錄音也會自動處理（tools/clean_word_audio.py）。
 - **真人發音也照語速**：「設定 → 唸英文的速度」以前只對電腦語音有效，手機版的真人錄音單字一律原速；現在真人錄音也會照設定放慢或加快（音調不變；最慢 0.75 倍，再慢會失真）。設定頁多一個「試聽單字」按鈕。
-- **英語影片（新）**：聽力選單多了「英語影片」，整理可以免費、合法看英語影片的官方平台，分成澳洲（ABC Australia iview 海外版、BTN、到澳洲後的 ABC iview／SBS On Demand）、英國・歐洲（BBC English at Work、BBC 短劇、British Council 影片、DW 紀錄片）、美國（VOA Let's Learn English、English @ the Movies）、國際（TED），每個都寫了程度、長度、字幕和怎麼看。VOA 分類新增 English @ the Movies 節目。
+- **英語影片（新）**：聽力選單多了「英語影片」，整理可以免費、合法看英語影片的官方平台，分成澳洲（ABC Australia iview 海外版、BTN、到澳洲後的 ABC iview／SBS On Demand）、英國・歐洲（BBC English at Work、BBC 短劇、British Council 影片、DW 紀錄片）、美國（VOA Let's Learn English、English @ the Movies）、國際（TED），每個都寫了程度、長度、字幕和怎麼看。VOA 分類新增 English @ the Movies、Everyday Grammar Video、How to Pronounce 三個影片節目（有雙語字幕）；「英語影片」最上面多一區「在 App 裡直接看」。
 - **場景單字（新）**：首頁 7000 單字下面多了「場景單字」，依生活場景（共 16 個：身體部位、工作職業、天氣、情緒感受、廚房、浴室、客廳與臥室、清潔與洗衣、家具與擺設、衣著配件、餐廳點餐、機場、交通工具、澳洲超市、澳洲租屋、看醫生；約 500 字）整理常用字，每個字有圖示、KK 音標、中文和發音。先看整頁、點字聽發音，再按「開始學」測驗；學過的字跟 7000 單字共用同一套遺忘曲線複習，答錯會進錯題本。測驗的錯誤選項從同一個場景挑，比較有鑑別度。場景單字不會佔用每天 7000 新單字的名額。
 
 - 英語 Podcast 新增 TED Talks Daily（TED 官方的演講音訊，每個平日一則）。

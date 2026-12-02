@@ -2,6 +2,52 @@
   "note": "都是官方免費、合法的來源。影片版權屬於各電視台，App 只放連結，點了會用瀏覽器或對方的 App 播放。",
   "groups": [
     {
+      "id": "app",
+      "name": "在 App 裡直接看（有雙語字幕）",
+      "items": [
+        {
+          "name": "VOA English in a Minute",
+          "org": "VOA 美國之音",
+          "level": "初級",
+          "len": "每集約 1 分鐘",
+          "sub": "雙語字幕（AI 對時）",
+          "desc": "一分鐘解釋一個美國人常說的片語或俚語。",
+          "how": "按「在 App 裡看」，點集數播放，字幕可以切換雙語／英文／中文／關閉。",
+          "feed": "voa-minute"
+        },
+        {
+          "name": "VOA English @ the Movies",
+          "org": "VOA 美國之音",
+          "level": "初中級",
+          "len": "每集約 2 分鐘",
+          "sub": "雙語字幕（AI 對時）",
+          "desc": "從電影片段學一句道地說法，老師解釋意思和用法。",
+          "how": "同上。新加入的節目，自動更新做好語音辨識和翻譯後就有字幕。",
+          "feed": "voa-movies"
+        },
+        {
+          "name": "VOA Everyday Grammar Video",
+          "org": "VOA 美國之音",
+          "level": "初中級",
+          "len": "每集 3～5 分鐘",
+          "sub": "雙語字幕（AI 對時）",
+          "desc": "用生活情境講一個文法重點，例子很多、講得慢。",
+          "how": "同上。",
+          "feed": "voa-grammar-tv"
+        },
+        {
+          "name": "VOA How to Pronounce",
+          "org": "VOA 美國之音",
+          "level": "初中級",
+          "len": "每集 2～5 分鐘",
+          "sub": "雙語字幕（AI 對時）",
+          "desc": "教美式發音：連音、停頓、重音，每集一個重點，可以跟著唸。",
+          "how": "同上。",
+          "feed": "voa-pron"
+        }
+      ]
+    },
+    {
       "id": "au",
       "name": "澳洲",
       "items": [

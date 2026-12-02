@@ -382,7 +382,13 @@ async function renderVideos() {
   box.innerHTML = `${VIDEOS.groups.map((g) => `<section class="shelf vid-group"><h2>${esc(g.name)}</h2><div class="vid-list">${g.items.map((v) => `<article class="vid-card">
     <h3>${esc(v.name)}</h3><p class="vid-meta">${[v.org, v.level, v.len, v.sub].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('')}</p>
     <p>${esc(v.desc)}</p><p class="vid-how"><b>怎麼看：</b>${esc(v.how)}</p>${v.tip ? `<p class="vid-tip">💡 ${esc(v.tip)}</p>` : ''}
-    ${v.url ? `<a href="#" class="btn sm" data-open="${esc(v.url)}">打開網站</a>` : ''}</article>`).join('')}</div></section>`).join('')}`;
+    ${v.feed ? `<button class="btn sm accent" data-vfeed="${esc(v.feed)}">在 App 裡看</button>` : ''}${v.url ? `<a href="#" class="btn sm" data-open="${esc(v.url)}">打開網站</a>` : ''}</article>`).join('')}</div></section>`).join('')}`;
+  box.querySelectorAll('[data-vfeed]').forEach((b) => (b.onclick = () => {
+    L.tab = 'pod';
+    L.group = 'voa';
+    L.feed = b.dataset.vfeed;
+    showTab('listen');
+  }));
 }
 // ---------- 聽到哪裡：每一集、每份聽力考卷都記住，下次接著聽（存在 kv-listen，會一起備份） ----------
 const LPOS = { d: null, t: 0, rec: 0 };
