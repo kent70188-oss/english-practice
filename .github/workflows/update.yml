@@ -41,7 +41,7 @@ jobs:
           find data/media -name "*.mp3" -print0 | xargs -0 -r -n 8 sh desktop/tools/shrink_audio.sh || true
           python desktop/tools/build_v7_examples.py data v7000.json || true
       - name: AI 語音辨識（Whisper）：每個字對到聲音的時間、補上片頭片尾；沒有逐字稿的集數直接聽寫
-        run: timeout 45m python desktop/tools/web_asr.py data 35 15 || true
+        run: timeout 70m python desktop/tools/web_asr.py data 60 15 || true
       - name: 先存一次（AI 對時、聽寫好的先上線）
         run: |
           git config user.name "github-actions[bot]"
