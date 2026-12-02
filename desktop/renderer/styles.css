@@ -823,3 +823,4 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .au-line .en { font-size: 15px; }
 .au-line .zh { font-size: 13px; color: var(--text-2); }
 .au-line.on { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.bk-btns { display: flex; gap: 8px; flex-shrink: 0; }

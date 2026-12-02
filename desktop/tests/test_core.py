@@ -250,3 +250,29 @@ def test_cap_school_fallback():
         return Response(404, {"content-type": "text/html"}, b"")
     res = sources.crawl_cap(http, from_year=108, to_year=108)
     assert res and res[0]["paperUrl"].endswith(quote("108年會考英語試題.pdf")) and "學校" in res[0]["source"]
+
+
+def test_backup_roundtrip_with_phone_format(tmp_path):
+    """電腦版備份跟手機版同一種格式：匯出不含 AI 金鑰；匯入手機備份會取代紀錄、保留這台的金鑰、先另存一份"""
+    import json
+
+    from core.backend import Backend
+    from core.storage import Store
+
+    b = Backend(lambda *a, **k: None, Store(tmp_path / "a"), None)
+    b.store.write("history.json", [{"date": "2026-12-01", "score": 88}])
+    b.store.write("settings.json", {"apiKey": "sk-secret", "color": "teal"})
+    out = tmp_path / "out.json"
+    b.export_backup(out)
+    text = out.read_text("utf-8")
+    assert "sk-secret" not in text
+    data = json.loads(text)
+    assert data["app"] == "english-practice" and isinstance(data["ls"]["ep-history"], str)
+
+    b2 = Backend(lambda *a, **k: None, Store(tmp_path / "b"), None)
+    b2.store.write("settings.json", {"apiKey": "mine"})
+    r = b2.import_backup(out)
+    assert r["items"] == 2
+    assert b2.get_history() == [{"date": "2026-12-01", "score": 88}]
+    assert b2.store.read("settings.json", {}) == {"apiKey": "mine", "color": "teal"}
+    assert (tmp_path / "b" / "backups").exists()

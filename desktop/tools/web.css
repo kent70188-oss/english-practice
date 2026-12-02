@@ -242,3 +242,5 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
 .pod-badge.ok { background: color-mix(in srgb, #2e9d57 22%, transparent); }
 .a2hs-note p { margin: 4px 0; font-size: 13px; }
 .a2hs-note ol { margin: 4px 0; padding-left: 18px; font-size: 13px; }
+/* 電腦版專用的設定（手機版有自己的備份列） */
+.desk-only { display: none !important; }

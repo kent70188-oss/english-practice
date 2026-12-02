@@ -2384,3 +2384,23 @@ document.addEventListener('keydown', (e) => {
     }).catch(() => {});
   }
 })();
+
+// ---------- 電腦版：備份（跟手機版同一種格式） ----------
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('#bk-desk [data-bk]');
+  if (!b || !api.exportBackup) return;
+  try {
+    if (b.dataset.bk === 'out') {
+      const p = await api.exportBackup();
+      if (p) alert('備份好了：\n' + p + '\n\n把這個檔案傳到手機（LINE、AirDrop、雲端硬碟），在手機版「設定 → 備份 → 匯入備份」選它。');
+    } else {
+      if (!confirm('匯入備份會取代這台電腦的成績、錯題和單字進度。\n（匯入前會先自動另存一份目前的紀錄）\n確定要匯入嗎？')) return;
+      const r = await api.importBackup();
+      if (!r) return;
+      alert(`匯入好了（${r.items} 項紀錄）。畫面會重新整理。\n原本的紀錄另存在：${r.saved}`);
+      location.reload();
+    }
+  } catch (err) {
+    alert((b.dataset.bk === 'out' ? '匯出' : '匯入') + '失敗：' + (err?.message || err));
+  }
+});

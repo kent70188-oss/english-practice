@@ -96,6 +96,29 @@ class Api:
             answer = answer[0]
         return self._b.import_files(opts.get("title"), opts.get("exam"), opts.get("keyText"), paper[0], answer)
 
+    # 備份（跟手機版同一種格式）
+    def export_backup(self):
+        import time
+
+        import webview
+
+        save = webview.FileDialog.SAVE if hasattr(webview, "FileDialog") else webview.SAVE_DIALOG
+        name = "英文練習備份_" + time.strftime("%Y%m%d") + ".json"
+        path = self._window.create_file_dialog(save, save_filename=name, file_types=("備份檔 (*.json)",))
+        if not path:
+            return None
+        path = path if isinstance(path, str) else path[0]
+        return self._b.export_backup(path)
+
+    def import_backup(self):
+        import webview
+
+        open_dialog = webview.FileDialog.OPEN if hasattr(webview, "FileDialog") else webview.OPEN_DIALOG
+        path = self._window.create_file_dialog(open_dialog, file_types=("備份檔 (*.json)", "所有檔案 (*.*)"))
+        if not path:
+            return None
+        return self._b.import_backup(path[0])
+
     # 設定與 AI
     def get_settings(self):
         return self._b.get_settings()

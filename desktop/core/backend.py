@@ -722,6 +722,52 @@ class Backend:
         return out
 
     # ---------- 題庫索引（掃描所有考卷的文字，查單字出現在哪一題） ----------
+    # ---------- 備份：跟手機版同一種格式，電腦和手機可以互相匯入 ----------
+    SYNC = ("history", "progress", "wrongbook", "vocab", "v7000", "settings", "translations")
+
+    def backup_data(self):
+        """手機版備份格式：{"app", "version", "at", "ls": {"ep-名稱": JSON 字串}, "files": []}"""
+        import time
+
+        ls = {}
+        for k in self.SYNC:
+            v = self.store.read(k + ".json", None)
+            if v is None:
+                continue
+            if k == "settings":
+                v = {x: y for x, y in v.items() if x not in ("apiKey", "model")}  # AI 金鑰不放進備份
+            ls["ep-" + k] = json.dumps(v, ensure_ascii=False)
+        return {"app": "english-practice", "version": 1, "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "ls": ls, "files": []}
+
+    def export_backup(self, path):
+        Path(path).write_text(json.dumps(self.backup_data(), ensure_ascii=False), "utf-8")
+        return str(path)
+
+    def import_backup(self, path):
+        """匯入手機（或另一台電腦）的備份，取代這台電腦的紀錄；匯入前先把目前的紀錄另存一份"""
+        import time
+
+        data = json.loads(Path(path).read_text("utf-8"))
+        if data.get("app") != "english-practice" or not isinstance(data.get("ls"), dict):
+            raise RuntimeError("這不是「英文練習」的備份檔")
+        safe = "backups/匯入前_" + time.strftime("%Y%m%d_%H%M%S") + ".json"
+        self.store.write(safe, self.backup_data())
+        n = 0
+        for k, v in data["ls"].items():
+            name = k[3:] if k.startswith("ep-") else None
+            if name not in self.SYNC:
+                continue
+            try:
+                obj = json.loads(v) if isinstance(v, str) else v
+            except Exception:
+                continue
+            if name == "settings":
+                cur = self.store.read("settings.json", {})
+                obj = {**cur, **{x: y for x, y in obj.items() if x not in ("apiKey", "model")}}
+            self.store.write(name + ".json", obj)
+            n += 1
+        return {"items": n, "saved": str(self.store.root / safe)}
+
     def get_corpus(self):
         c = self.store.read("corpus.json", {})
         # 掃描版考卷（PDF 只有圖片、讀不到字）：用手機版網站文字辨識（OCR）好的內容補上
