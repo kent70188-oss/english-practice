@@ -341,7 +341,7 @@ function addBackupUi() {
   const row = document.createElement('div');
   row.className = 'setting';
   row.id = 'bk-row';
-  row.innerHTML = `<div><b>備份／換手機</b><p>紀錄只存在這支手機。<b>刪除主畫面的「英文練習」圖示會連紀錄一起刪掉</b>（要更新只要把 App 往上滑掉關閉再打開，不用刪圖示）。換手機、刪圖示或清除 Safari 資料前，先按「匯出備份」把檔案存到「檔案」App、LINE 或 AirDrop；之後按「匯入備份」選這個檔案就能接著用。</p></div>
+  row.innerHTML = `<div><b>備份／換手機</b><p>${(() => { try { return JSON.parse(localStorage.getItem('gh-backup') || '{}').token; } catch { return ''; } })() ? '紀錄存在這支手機，每天也會自動備份到下面的雲端（GitHub）。' : '紀錄只存在這支手機。'}<b>刪除主畫面的「英文練習」圖示會連紀錄一起刪掉</b>（要更新只要把 App 往上滑掉關閉再打開，不用刪圖示）。換手機、刪圖示或清除 Safari 資料前，先按「匯出備份」把檔案存到「檔案」App、LINE 或 AirDrop；之後按「匯入備份」選這個檔案就能接著用。</p></div>
     <div class="bk-btns"><button class="btn accent" id="bk-out">匯出備份</button><label class="btn" for="bk-in">匯入備份</label><input type="file" id="bk-in" accept="application/json,.json" hidden></div>`;
   list.prepend(row);
   const cb = document.createElement('div');
