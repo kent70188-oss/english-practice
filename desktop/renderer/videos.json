@@ -1,0 +1,141 @@
+{
+  "note": "都是官方免費、合法的來源。影片版權屬於各電視台，App 只放連結，點了會用瀏覽器或對方的 App 播放。",
+  "groups": [
+    {
+      "id": "au",
+      "name": "澳洲",
+      "items": [
+        {
+          "name": "ABC Australia iview（海外版 App）",
+          "org": "ABC 澳洲廣播公司",
+          "level": "中級～中高級",
+          "len": "每集 5～30 分鐘",
+          "sub": "多數節目有英文字幕",
+          "desc": "ABC 給澳洲以外觀眾用的免費 App（2019 年推出，實際能看的節目以 App 裡為準）。有澳洲人物故事（Australian Story）、園藝節目（Gardening Australia）、兒童新聞（BTN）、ABC 新聞台直播。",
+          "how": "在 iPhone 的 App Store 搜尋「ABC Australia iview」下載。注意：一般版的「ABC iview」在台灣會被擋，要下載名稱有「Australia」的海外版。",
+          "tip": "建議從 BTN 或 Gardening Australia 開始，講話速度比新聞慢。"
+        },
+        {
+          "name": "Behind The News（BTN）",
+          "org": "ABC 澳洲廣播公司",
+          "level": "初中級（推薦先看）",
+          "len": "每則 3～10 分鐘",
+          "sub": "官網有逐字稿（老師資源區，PDF／Word）",
+          "desc": "給澳洲中小學生看的新聞節目，用簡單的英文把時事、科學、澳洲社會講清楚，很適合練澳洲腔又不會太難。",
+          "how": "到 BTN 官網看；每週的「Teacher Resources」可以下載逐字稿。如果官網影片在台灣播不了，就用上面的 ABC Australia iview App 看。",
+          "url": "https://www.abc.net.au/btn",
+          "tip": "先不看逐字稿看一遍，再對照逐字稿看第二遍。"
+        },
+        {
+          "name": "ABC iview、SBS On Demand（到澳洲後）",
+          "org": "ABC、SBS 澳洲公共電視",
+          "level": "中級～高級",
+          "len": "影集、電影、紀錄片",
+          "sub": "大部分有英文字幕（CC）",
+          "desc": "澳洲兩家公共電視的免費串流平台，有大量澳洲影集、電影和紀錄片，最能聽到道地的澳洲腔和俚語。",
+          "how": "只能在澳洲境內看，到澳洲後下載 ABC iview、SBS On Demand 兩個 App，註冊免費帳號就能看。",
+          "url": "https://iview.abc.net.au/"
+        }
+      ]
+    },
+    {
+      "id": "uk",
+      "name": "英國・歐洲",
+      "items": [
+        {
+          "name": "BBC Learning English：English at Work（職場短劇）",
+          "org": "BBC 英國廣播公司",
+          "level": "中級",
+          "len": "每集約 5 分鐘",
+          "sub": "官網有逐字稿",
+          "desc": "以倫敦一間做塑膠假水果的小公司為背景的職場喜劇，每集一個辦公室情境：面試、處理客訴、開會、請假。到澳洲打工也用得到。",
+          "how": "到 BBC Learning English 官網找「English at Work」。語音版已經在 App 的「BBC」分類（BBC Learning English Stories），可以邊聽邊看逐字稿和翻譯。",
+          "url": "https://www.bbc.co.uk/learningenglish"
+        },
+        {
+          "name": "BBC Learning English：Dramas（短篇廣播劇）",
+          "org": "BBC 英國廣播公司",
+          "level": "中級以上",
+          "len": "每集 6～10 分鐘",
+          "sub": "官網有逐字稿",
+          "desc": "BBC 為學習者改編的短劇，例如原創冒險劇《The Race》、改編的《愛麗絲夢遊仙境》，每集還會教幾個用法。",
+          "how": "點下面的連結到 BBC 的劇集列表；語音版在 App 的「BBC」分類。",
+          "url": "https://bbc.in/2JhO5so"
+        },
+        {
+          "name": "British Council：Word on the Street",
+          "org": "英國文化協會",
+          "level": "中級（B1～B2）",
+          "len": "每段 3～5 分鐘",
+          "sub": "每段有逐字稿和練習題",
+          "desc": "兩位主持人在英國各地拍的生活短片（倫敦市集、英國天氣、英國食物），之後老師再講解片中用到的句型和單字。",
+          "how": "到 British Council LearnEnglish 官網的 Video series 看，免費、不用註冊。",
+          "url": "https://learnenglish.britishcouncil.org/general-english/video-series/word-street"
+        },
+        {
+          "name": "British Council：其他影片系列",
+          "org": "英國文化協會",
+          "level": "初級～中高級",
+          "len": "每集 15～30 分鐘（含練習）",
+          "sub": "有逐字稿",
+          "desc": "包含職場短劇（一間 IT 公司招聘業務總監的故事）等多個系列，每集有看前準備、影片、逐字稿和練習。",
+          "how": "到 LearnEnglish 官網的影片系列頁選一個系列，每天看一集。",
+          "url": "https://learnenglish.britishcouncil.org/free-resources/general/video-series"
+        },
+        {
+          "name": "DW Documentary（德國之聲紀錄片）",
+          "org": "DW 德國之聲（英語）",
+          "level": "中高級",
+          "len": "每部 15～50 分鐘",
+          "sub": "YouTube 字幕",
+          "desc": "德國國際廣播電台的英語紀錄片，題材很廣：歷史、科學、旅遊、文化、社會議題。英文清楚，口音是歐洲人講的國際英語。",
+          "how": "在 YouTube 搜尋「DW Documentary」，打開英文字幕看。",
+          "url": "https://www.youtube.com/dwdocumentary"
+        }
+      ]
+    },
+    {
+      "id": "us",
+      "name": "美國",
+      "items": [
+        {
+          "name": "VOA：Let's Learn English（情境短劇課程）",
+          "org": "VOA 美國之音",
+          "level": "初級（推薦先看）",
+          "len": "每集 3～5 分鐘",
+          "sub": "有逐字稿、單字表",
+          "desc": "跟著主角 Anna 在華盛頓的工作和生活學英文，像一部慢速的生活影集，共 52 課，講話慢、句子短。",
+          "how": "點下面的連結從第 1 課開始，每天一課。",
+          "url": "https://learningenglish.voanews.com/amp/let-s-learn-english---level-1---lesson-1-welcome-/5781394.html",
+          "tip": "VOA 的內容屬於公共領域，是最沒有版權問題的來源。"
+        },
+        {
+          "name": "VOA：English @ the Movies（電影台詞教學）",
+          "org": "VOA 美國之音",
+          "level": "初中級",
+          "len": "每集約 2 分鐘",
+          "sub": "老師講解",
+          "desc": "每集從一部電影裡挑一句常用的片語或俚語，由老師解釋意思和用法，用短短兩分鐘就學到電影裡的道地說法。",
+          "how": "已經加進 App 的「VOA」分類（English @ the Movies），點開就能播；也可以到官網看。",
+          "url": "https://learningenglish.voanews.com/z/4691"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "name": "國際（各國講者）",
+      "items": [
+        {
+          "name": "TED Talks",
+          "org": "TED",
+          "level": "中級～高級",
+          "len": "每場 5～20 分鐘",
+          "sub": "官網有逐字稿、繁體中文字幕",
+          "desc": "各國講者的演講，主題從心理、科學到人生經驗都有。官網每場都有英文逐字稿，大多也有中文字幕。",
+          "how": "到 TED 官網看，可以選擇英文或中文字幕。語音版已在 App 的「英語 Podcast」分類（TED Talks Daily），有逐字稿和翻譯。",
+          "url": "https://www.ted.com/talks"
+        }
+      ]
+    }
+  ]
+}

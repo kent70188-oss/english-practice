@@ -21,6 +21,7 @@ FEEDS = [
     {"id": "voa-stories", "group": "voa", "name": "VOA American Stories（美國文學故事）", "level": "中級", "url": "https://learningenglish.voanews.com/podcast/?zoneId=1581"},
     {"id": "voa-teacher", "group": "voa", "name": "VOA Ask a Teacher", "level": "初中級", "url": "https://learningenglish.voanews.com/podcast/?zoneId=5535"},
     {"id": "voa-science", "group": "voa", "name": "VOA Science & Technology", "level": "中級", "url": "https://learningenglish.voanews.com/podcast/?zoneId=1579"},
+    {"id": "voa-movies", "group": "voa", "name": "VOA English @ the Movies（電影台詞教學，影片）", "level": "初中級", "url": "https://learningenglish.voanews.com/podcast/video.aspx?zoneId=4691"},
     {"id": "voa-minute", "group": "voa", "name": "VOA English in a Minute（影片）", "level": "初級", "url": "https://learningenglish.voanews.com/podcast/video.aspx?zoneId=3619"},
     {"id": "au-sbs", "group": "au", "name": "SBS Learn English（澳洲公共廣播）", "level": "初中級", "url": "itunes:1598253687|SBS Learn English|learn english"},
     {"id": "au-sbs-repeat", "group": "au", "name": "SBS English on Repeat（跟讀）", "level": "初級", "url": "itunes:1818527169|SBS English on Repeat|repeat"},

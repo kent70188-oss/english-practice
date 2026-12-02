@@ -316,6 +316,7 @@ $('#listen-sub').addEventListener('click', (e) => {
   showTab('listen');
 });
 const LISTEN_DESC = {
+  video: '可以看英語影片的官方免費平台，依地區分類：澳洲、英國・歐洲、美國、國際。影片版權屬於各電視台，這裡只放連結和建議的看法，點了會用瀏覽器或對方的 App 播放。',
   exam: '國中教育會考英語聽力、大考中心高中英聽試題示例、托福官方練習卷聽力（試題、語音檔和答案）。打開後上方有播放器，可以調整速度、重聽每一段。',
   general: '英語學習 Podcast。可以看逐字稿和中文翻譯、一字一字跟著反白；「全部下載這個節目」之後點開就能直接用。',
   au: '澳洲各方面：生活（醫療、租屋、工作、法律）、新聞、文化、原住民、澳洲口音和俚語。沒有逐字稿的集數可以用語音辨識產生。',
@@ -323,7 +324,7 @@ const LISTEN_DESC = {
   bbc: 'BBC Learning English 的節目，大部分有官方逐字稿。',
   voa: 'VOA Learning English（美國之音）：用較慢的語速和基本單字，內容屬於公共領域，大部分有官方逐字稿。',
 };
-const LISTEN_TITLE = { exam: '聽力測驗', general: '英語 Podcast', au: '澳洲 Podcast', whv: '澳洲打工度假', bbc: 'BBC Learning English', voa: 'VOA Learning English' };
+const LISTEN_TITLE = { video: '英語影片', exam: '聽力測驗', general: '英語 Podcast', au: '澳洲 Podcast', whv: '澳洲打工度假', bbc: 'BBC Learning English', voa: 'VOA Learning English' };
 
 // ---------- 回到最上面（任何可以捲動的地方捲下去後，右下角出現按鈕） ----------
 let scrolled = null;
@@ -356,6 +357,7 @@ function renderListen() {
   if (!$('#listen-sub').classList.contains('hidden')) placeListenSub();
   else toggleListenSub(true);
   if (!LPOS.d) lposLoad().then(() => L.tab === 'pod' && !$('#view-listen').classList.contains('hidden') && renderPodcasts());
+  if (L.tab === 'pod' && L.group === 'video') return renderVideos();
   if (L.tab === 'pod') return renderPodcasts();
   const list = (state.catalog?.papers || []).filter((p) => p.listen);
   const pa = $('#pod-audio');
@@ -367,6 +369,20 @@ function renderListen() {
         .map(([ex, l]) => `<section class="shelf"><h2>${esc(EXAMS[ex].name)}</h2><span class="src">${l.length} 份　來源：${esc(EXAMS[ex].src)}</span><div class="grid">${l.map(cardHtml).join('')}</div></section>`)
         .join('')
     : `<div class="empty"><b>還沒有聽力試題</b>按下面的按鈕，程式會到心測中心、大考中心、ETS 下載會考聽力、高中英聽和托福聽力練習卷（含語音檔）。<p style="margin-top:12px"><button class="btn accent" data-act="listen-refresh">上網更新題庫</button></p></div>`;
+}
+// ---------- 英語影片：官方免費平台的連結（依地區分類） ----------
+let VIDEOS = null;
+async function renderVideos() {
+  const box = $('#listen-body');
+  if (!VIDEOS) {
+    box.innerHTML = '<p class="muted">載入中…</p>';
+    try { VIDEOS = await (await fetch('videos.json')).json(); } catch { box.innerHTML = '<p class="muted">讀不到影片清單，請檢查網路後重新整理。</p>'; return; }
+    if (L.group !== 'video') return;
+  }
+  box.innerHTML = `${VIDEOS.groups.map((g) => `<section class="shelf vid-group"><h2>${esc(g.name)}</h2><div class="vid-list">${g.items.map((v) => `<article class="vid-card">
+    <h3>${esc(v.name)}</h3><p class="vid-meta">${[v.org, v.level, v.len, v.sub].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('')}</p>
+    <p>${esc(v.desc)}</p><p class="vid-how"><b>怎麼看：</b>${esc(v.how)}</p>${v.tip ? `<p class="vid-tip">💡 ${esc(v.tip)}</p>` : ''}
+    ${v.url ? `<a href="#" class="btn sm" data-open="${esc(v.url)}">打開網站</a>` : ''}</article>`).join('')}</div></section>`).join('')}`;
 }
 // ---------- 聽到哪裡：每一集、每份聽力考卷都記住，下次接著聽（存在 kv-listen，會一起備份） ----------
 const LPOS = { d: null, t: 0, rec: 0 };
@@ -440,6 +456,7 @@ document.addEventListener('click', (e) => {
 
 // 英語 Podcast：讀公開的 RSS，直接串流播放
 async function renderPodcasts() {
+  if (L.group === 'video') return renderVideos();
   const body = $('#listen-body');
   if (!L.feeds) {
     body.innerHTML = '<p class="muted">讀取節目清單…</p>';

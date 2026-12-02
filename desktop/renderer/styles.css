@@ -869,3 +869,14 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .v7-smark { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .v7-srow .v7-hw { flex: 1; }
 .v7-snext { display: block; color: var(--accent) !important; font-weight: 600; }
+
+/* 英語影片 */
+.vid-note { margin: 0 0 8px; }
+.vid-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.vid-card { border: 1px solid var(--stroke); border-radius: 12px; background: var(--card); padding: 14px 16px; }
+.vid-card h3 { margin: 0 0 6px; font-size: 17px; }
+.vid-card p { margin: 6px 0; line-height: 1.6; }
+.vid-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.vid-meta span { font-size: 12px; color: var(--muted); border: 1px solid var(--stroke); border-radius: 999px; padding: 1px 8px; }
+.vid-how, .vid-tip { font-size: 14px; }
+.vid-tip { color: var(--muted); }
