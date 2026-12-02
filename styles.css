@@ -853,3 +853,19 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .pop.docked { left: 8px !important; right: 8px; width: auto; max-height: 40vh; padding: 12px 14px; }
 .pop.docked[data-dock="top"] { top: calc(env(safe-area-inset-top, 0px) + 8px) !important; bottom: auto; }
 .pop.docked[data-dock="bottom"] { top: auto !important; bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); }
+
+/* 場景單字 */
+.v7-scenes { margin-top: 14px; }
+.v7-sgroup { margin-top: 12px; }
+.v7-sgroup > b { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.v7-schips { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.v7-schip { display: flex; align-items: center; gap: 8px; padding: 10px; border: 1px solid var(--stroke); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.v7-schip b { display: block; }
+.v7-schip small { color: var(--muted); font-size: 12px; }
+.v7-schip.next { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.v7-schip.done small { color: var(--good, #2e7d32); }
+.v7-sicon { font-size: 26px; line-height: 1; }
+.v7-semoji { font-size: 24px; width: 32px; text-align: center; flex: none; }
+.v7-smark { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.v7-srow .v7-hw { flex: 1; }
+.v7-snext { display: block; color: var(--accent) !important; font-weight: 600; }

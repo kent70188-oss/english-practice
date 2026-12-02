@@ -5,9 +5,9 @@ import { ctx, state, $, esc, speak } from './ui.js';
 
 const GAPS = [1, 2, 4, 7, 15, 30];
 const MASTER = 4; // 撐過 15 天的間隔，算「記住了」
-const POS_ZH = { n: '名詞', v: '動詞', adj: '形容詞', adv: '副詞', prep: '介系詞', conj: '連接詞', pron: '代名詞', aux: '助動詞', art: '冠詞', int: '感嘆詞', num: '數詞', det: '限定詞' };
+const POS_ZH = { phr: '片語', n: '名詞', v: '動詞', adj: '形容詞', adv: '副詞', prep: '介系詞', conj: '連接詞', pron: '代名詞', aux: '助動詞', art: '冠詞', int: '感嘆詞', num: '數詞', det: '限定詞' };
 const posText = (p) => p.split('/').map((x) => x.replace(/[()]/g, '').replace('.', '')).filter(Boolean).map((x) => `${x}. ${POS_ZH[x] || ''}`.trim()).join('／');
-const LV_NAME = ['', '第 1 級', '第 2 級', '第 3 級', '第 4 級', '第 5 級', '第 6 級'];
+const LV_NAME = ['場景單字', '第 1 級', '第 2 級', '第 3 級', '第 4 級', '第 5 級', '第 6 級'];
 const LV_NOTE = ['', '國小～國中基礎', '國中', '高中', '高中', '高中（學測）', '高中進階（分科）'];
 let LIST = null; // [{w, h, p, l, z}]
 let S = null; // 自己的進度
@@ -18,8 +18,27 @@ const dayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return dayStr(d); };
 const today = () => dayStr();
 
+let SCN = null; // 場景單字 { groups, scenes }
+const zhOf = (x) => (run?.scene && x.sz) || x.z; // 場景測驗用場景裡的意思
 async function load() {
-  if (!LIST) LIST = await (await fetch('v7000.json')).json();
+  if (!LIST) {
+    LIST = await (await fetch('v7000.json')).json();
+    // 場景單字：跟 7000 單字共用同一套複習排程；不在字表裡的字加進來（級別 0＝場景單字，不會出現在每天的新單字）
+    try {
+      SCN = await (await fetch('scenes.json')).json();
+      const byW = new Map(LIST.map((x) => [x.w.toLowerCase(), x]));
+      for (const sc of SCN.scenes) {
+        sc.items = sc.words.map((w) => {
+          let x = byW.get(w.w.toLowerCase());
+          if (!x) (x = { w: w.w, h: w.w, p: w.pos, l: 0, z: w.zh, k: w.k }), LIST.push(x), byW.set(w.w.toLowerCase(), x);
+          x.e ||= w.e;
+          x.sz = w.zh; // 場景裡用的中文（比較貼近這個場景的意思）
+          (x.scenes ||= []).includes(sc.id) || x.scenes.push(sc.id);
+          return x;
+        });
+      }
+    } catch { SCN = null; }
+  }
   if (!S) {
     try { S = (await ctx.api.getV7k?.()) || {}; } catch { S = {}; }
     S.words ||= {}; // 字: [階段, 下次複習日期, 答對次數, 答錯次數]
@@ -124,9 +143,12 @@ export async function homeCard(box) {
       <label class="v7-per">每天新單字 <select data-v7="per">${[5, 10, 15, 20, 30, 50].map((n) => `<option ${n === S.perDay ? 'selected' : ''}>${n}</option>`).join('')}</select> 個</label>
       <p class="muted v7-note">深色長條是已經記住的字（連續答對、撐過 15 天的複習），淺色是學過的字。學過的字會在第 1、2、4、7、15、30 天回來考，答錯就從明天重新開始。學測主要考第 1～5 級。</p>
     </details>
-  </section>`;
+  </section>
+  ${sceneCard()}`;
   box.querySelector('.v7-more').addEventListener('toggle', (e) => (moreOpen = e.target.open));
   box.onclick = (e) => {
+    const scb = e.target.closest('[data-v7scene]');
+    if (scb) return openScene(scb.dataset.v7scene);
     if (e.target.closest('[data-v7="start"]')) start();
     if (e.target.closest('[data-v7="hist"]')) (histDay = today()), openHist();
   };
@@ -147,13 +169,53 @@ export async function homeCard(box) {
   };
 }
 
+// ---------- 場景單字：依生活場景分類，每天 1～2 個場景，學完照遺忘曲線複習 ----------
+const sceneStat = (sc) => {
+  const got = sc.items.filter((x) => S.words[x.w]).length;
+  const master = sc.items.filter((x) => S.words[x.w]?.[0] >= MASTER).length;
+  return { got, master, all: sc.items.length };
+};
+function sceneCard() {
+  if (!SCN?.scenes?.length) return '';
+  const next = SCN.scenes.find((sc) => sceneStat(sc).got < sc.items.length);
+  return `<section class="v7-card v7-scenes"><div class="v7-head"><div><h2>場景單字</h2><p class="muted">依生活場景記單字：同一個場景的字一起學，比一個一個背更好記。建議每天 1～2 個場景，學過的字會照遺忘曲線回來複習。</p></div></div>
+    ${SCN.groups.map((g) => { const list = SCN.scenes.filter((sc) => sc.group === g.id); return list.length ? `<div class="v7-sgroup"><b>${esc(g.name)}</b><div class="v7-schips">${list.map((sc) => { const st = sceneStat(sc); return `<button class="v7-schip${st.got === st.all ? ' done' : ''}${sc === next ? ' next' : ''}" data-v7scene="${sc.id}"><span class="v7-sicon">${sc.icon}</span><span><b>${esc(sc.name)}</b><small>${st.got === st.all ? '學完了 ✓' : st.got ? `學了 ${st.got}／${st.all}` : `${st.all} 個字`}</small>${sc === next ? '<small class="v7-snext">建議今天學這個</small>' : ''}</span></button>`; }).join('')}</div></div>` : ''; }).join('')}
+  </section>`;
+}
+let sceneOpen = null;
+function openScene(id) {
+  const sc = SCN.scenes.find((x) => x.id === id);
+  if (!sc) return;
+  sceneOpen = id;
+  openOverlay();
+  const st = sceneStat(sc);
+  const nNew = sc.items.filter((x) => !S.words[x.w]).length;
+  $('#v7-run').innerHTML = `<div class="v7-box">
+    <div class="v7-top"><button class="btn subtle" data-v7="close">回首頁</button><b class="v7-htitle">${sc.icon} ${esc(sc.name)}</b></div>
+    <p class="muted v7-hsum">${esc(sc.desc)}。共 ${st.all} 個字，學過 ${st.got} 個、記住 ${st.master} 個。先把整頁看一遍、每個字點一下聽發音並跟著唸，再按「開始學」測驗。</p>
+    <div class="v7-hbtns"><button class="btn accent" data-v7="scenelearn" ${nNew ? '' : 'disabled'}>${nNew ? `開始學（${nNew} 個新字）` : '這個場景都學過了'}</button><button class="btn" data-v7="scenepractice">全部練一次</button></div>
+    <div class="v7-hlist">${sc.words.map((w, i) => { const x = sc.items[i]; const s = S.words[x.w]; return `<button class="v7-hrow v7-srow" data-v7say="${esc(x.h)}"><span class="v7-semoji" aria-hidden="true">${w.e}</span><span class="v7-hw"><b>${esc(w.w)}</b><small>${esc(w.k || '')}　${esc(posText(w.pos))}${x.l ? `　（7000 單字第 ${x.l} 級）` : ''}</small><span>${esc(w.zh)}</span></span><span class="v7-smark">${s ? (s[0] >= MASTER ? '記住了' : '學過') : ''}</span><span aria-hidden="true">🔊</span></button>`; }).join('')}</div>
+    <p class="muted v7-note">「開始學」的新字會加進遺忘曲線，在第 1、2、4、7、15、30 天跟 7000 單字一起回來複習；「全部練一次」不改變複習日期。點單字聽發音，長按查字典。</p></div>`;
+}
+function startScene(practiceAll) {
+  const sc = SCN.scenes.find((x) => x.id === sceneOpen);
+  if (!sc) return;
+  const items = practiceAll ? sc.items : sc.items.filter((x) => !S.words[x.w]);
+  if (!items.length) return;
+  run = { queue: shuffle(items.map((x) => ({ x, isNew: !practiceAll }))), i: 0, ok: 0, bad: 0, total: items.length, wrongAgain: [], scene: sc.id, practice: !!practiceAll };
+  next();
+}
+
 // ---------- 測驗 ----------
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function options(item, mode) {
-  const pool = LIST.filter((x) => x !== item && Math.abs(x.l - item.l) <= 1 && x.z !== item.z && x.p.split('/')[0] === item.p.split('/')[0]);
+  // 場景單字：錯的選項從同一個場景挑（例如廚房的字跟廚房的字比），比較有鑑別度
+  const sc = run?.scene && SCN?.scenes.find((x) => x.id === run.scene);
+  const same = sc ? sc.items.filter((x) => x !== item && x.z !== item.z && (x.sz || x.z) !== (item.sz || item.z)) : [];
+  const pool = same.length >= 3 ? same : LIST.filter((x) => x !== item && Math.abs(x.l - item.l) <= 1 && x.z !== item.z && x.p.split('/')[0] === item.p.split('/')[0]);
   const pick = shuffle(pool.slice()).slice(0, 3);
   while (pick.length < 3) pick.push(LIST[Math.floor(Math.random() * LIST.length)]);
-  return shuffle([item, ...pick]).map((x) => ({ x, text: mode === 'en' ? x.z : x.w }));
+  return shuffle([item, ...pick]).map((x) => ({ x, text: mode === 'en' ? zhOf(x) : x.w }));
 }
 
 function start() {
@@ -237,10 +299,10 @@ function next() {
 function questionHtml(q) {
   const pos = `<div class="v7-pos">${esc(posText(q.x.p))}</div>`;
   if (q.mode === 'en') return `<button class="v7-word" data-v7="say">${esc(q.x.w)} <span aria-hidden="true">🔊</span></button>${q.x.k ? `<div class="v7-kk">${esc(q.x.k)}</div>` : ''}${pos}<p class="muted">選出正確的中文意思</p>`;
-  if (q.mode === 'zh') return `<div class="v7-zh">${esc(q.x.z)}</div>${pos}<p class="muted">選出正確的英文單字</p>`;
+  if (q.mode === 'zh') return `<div class="v7-zh">${esc(zhOf(q.x))}</div>${pos}<p class="muted">選出正確的英文單字</p>`;
   if (q.mode === 'listen') return `<button class="v7-listen" data-v7="say" aria-label="再聽一次">🔊</button><p class="muted">聽發音，選出你聽到的單字（可以再按一次喇叭）</p>`;
   if (q.mode === 'cloze') return `<div class="v7-cloze">${markWord(q.ex[1], q.x.h, true)}</div><div class="v7-src">${esc(q.ex[0])} 考古題</div><p class="muted">選出空格裡的單字（可能要變化成適當的形式）</p>`;
-  return `<div class="v7-zh">${esc(q.x.z)}</div>${pos}<button class="btn subtle" data-v7="say">🔊 聽發音</button><p class="muted">拼出這個英文單字（第一個字母是 ${esc(q.x.h[0])}，共 ${q.x.h.length} 個字母）</p>`;
+  return `<div class="v7-zh">${esc(zhOf(q.x))}</div>${pos}<button class="btn subtle" data-v7="say">🔊 聽發音</button><p class="muted">拼出這個英文單字（第一個字母是 ${esc(q.x.h[0])}，共 ${q.x.h.length} 個字母）</p>`;
 }
 function draw() {
   const q = run.queue[run.i];
@@ -250,7 +312,7 @@ function draw() {
   const ex = exs(q.x)[0];
   $('#v7-run').innerHTML = `<div class="v7-box">
     <div class="v7-top"><button class="btn subtle" data-v7="close">結束</button><span class="v7-prog"><i style="width:${(run.i / run.queue.length) * 100}%"></i></span><span class="muted">${n}／${run.queue.length}</span>${done ? '<button class="btn accent" data-v7="next">下一題</button>' : ''}</div>
-    <div class="v7-tags"><span class="v7-tag">${LV_NAME[q.x.l]}</span>${q.isNew && !q.retry ? '<span class="v7-tag new">新單字</span>' : q.retry ? '<span class="v7-tag again">再考一次</span>' : `<span class="v7-tag">複習第 ${(s?.[0] || 0) + 1} 次</span>`}<span class="v7-tag">${{ en: '看英文選中文', zh: '看中文選英文', listen: '聽音選字', cloze: '例句填空', spell: '拼字' }[q.mode]}</span></div>
+    <div class="v7-tags"><span class="v7-tag">${run.scene ? esc(SCN.scenes.find((x) => x.id === run.scene)?.name || '') : LV_NAME[q.x.l]}</span>${q.isNew && !q.retry ? '<span class="v7-tag new">新單字</span>' : q.retry ? '<span class="v7-tag again">再考一次</span>' : `<span class="v7-tag">複習第 ${(s?.[0] || 0) + 1} 次</span>`}<span class="v7-tag">${{ en: '看英文選中文', zh: '看中文選英文', listen: '聽音選字', cloze: '例句填空', spell: '拼字' }[q.mode]}</span></div>
     <div class="v7-q">${questionHtml(q)}</div>
     ${q.mode === 'spell'
       ? `<form class="v7-spellbox" data-v7form><input id="v7-spell" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="latin" value="${esc(q.typed)}" ${done ? 'disabled' : ''} placeholder="在這裡輸入英文"><button class="btn accent" ${done ? 'disabled' : ''}>確定</button></form>${done && !q.right ? `<p class="v7-yours">你拼的是：<s>${esc(q.typed || '（空白）')}</s></p>` : ''}`
@@ -294,7 +356,7 @@ function answer(i, typed) {
       run.bad++;
       run.wrongAgain.push({ x: q.x, isNew: q.isNew });
     }
-    if (q.isNew) (S.newToday ||= {})[today()] = (S.newToday[today()] || 0) + 1;
+    if (q.isNew && !run.scene) (S.newToday ||= {})[today()] = (S.newToday[today()] || 0) + 1;
     S.log[today()] = (S.log[today()] || 0) + 1;
     for (const k of Object.keys(S.newToday || {})) if (k < addDays(-7)) delete S.newToday[k];
   } else if (!q.right) run.wrongAgain.push({ x: q.x, isNew: q.isNew });
@@ -312,6 +374,14 @@ function answer(i, typed) {
 
 function finish() {
   const st = stats();
+  if (run.scene) {
+    const sc = SCN.scenes.find((x) => x.id === run.scene);
+    $('#v7-run').innerHTML = `<div class="v7-box v7-done"><h2>${sc.icon} ${esc(sc.name)}：${run.practice ? '練習' : '學習'}完成！</h2>
+      <div class="v7-today"><div><b>${run.ok}</b><span>第一次就答對</span></div><div><b>${run.bad}</b><span>答錯</span></div><div><b>${sceneStat(sc).got}／${sc.items.length}</b><span>這個場景學過</span></div></div>
+      <p class="muted">${run.practice ? '練習不會改變複習日期。' : '這些字會照遺忘曲線，跟 7000 單字一起在每天的測驗裡回來複習。'}</p>
+      <button class="btn big" data-v7="sceneback">回到這個場景</button><button class="btn accent big" data-v7="close">回首頁</button></div>`;
+    return;
+  }
   $('#v7-run').innerHTML = `<div class="v7-box v7-done">
     <h2>今天的單字測驗完成了！</h2>
     <div class="v7-today"><div><b>${run.ok}</b><span>第一次就答對</span></div><div><b>${run.bad}</b><span>答錯（明天再考）</span></div><div><b>${st.master}</b><span>已經記住</span></div></div>
@@ -341,6 +411,9 @@ function onClick(e) {
   if (a === 'next') return run.i++, next();
   if (a === 'close') return close();
   if (a === 'hist') return (histDay = today()), openHist();
+  if (a === 'scenelearn') return startScene(false);
+  if (a === 'scenepractice') return startScene(true);
+  if (a === 'sceneback') return openScene(sceneOpen);
 }
 
 // ---------- 答錯的字收進「錯題練習」（考點：7000 單字），答對 3 次算學會 ----------
@@ -352,8 +425,8 @@ function toWrongbook(q) {
   const ans = L[opts.findIndex((o) => o.x === q.x)];
   const now = new Date().toISOString();
   const item = { correct: q.right, paperId: 'v7000', title: '7000 單字測驗', year: null, q: q.x.w, section: '7000 單字',
-    stem: q.mode === 'en' ? `${q.x.w} ${q.x.k || ''}　${posText(q.x.p)}　的中文意思是？` : `「${q.x.z}」（${posText(q.x.p)}）的英文是？`,
-    options: optMap, answer: ans, mine: q.opts.length ? L[q.answered] : '', category: '7000 單字', detail: q.x.z, words: [q.x.h], lastWrong: now, addedAt: now };
+    stem: q.mode === 'en' ? `${q.x.w} ${q.x.k || ''}　${posText(q.x.p)}　的中文意思是？` : `「${zhOf(q.x)}」（${posText(q.x.p)}）的英文是？`,
+    options: optMap, answer: ans, mine: q.opts.length ? L[q.answered] : '', category: run?.scene ? '場景單字' : '7000 單字', detail: zhOf(q.x), words: [q.x.h], lastWrong: now, addedAt: now };
   ctx.api.addWrong?.([item]).then((book) => { if (book) state.book = book; }).catch(() => {});
 }
 
