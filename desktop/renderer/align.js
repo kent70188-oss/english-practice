@@ -251,33 +251,50 @@ export function alignWords(lines, rec) {
   });
   pending.forEach((p) => (timesOut[p.li][p.k] = last));
   const mB = match.filter((x, i) => x >= 0 && fixed[i] != null);
-  return { lines: timesOut, matched: known.length, total: n, end: B.at(-1).e, firstB: mB.length ? Math.min(...mB) : -1, lastB: mB.length ? Math.max(...mB) : -1, B };
+  // 節目中間的廣告：前後兩個對到的字之間，聽到一大段逐字稿沒有的話（≥15 個字、≥12 秒），逐字稿本身卻是接著的
+  const gaps = [];
+  let pi = -1;
+  for (let i = 0; i < n; i++) {
+    if (match[i] < 0 || fixed[i] == null) continue;
+    if (pi >= 0) {
+      const j1 = match[pi], j2 = match[i];
+      if (j2 - j1 - 1 >= 15 && B[j2].s - B[j1].e >= 12 && i - pi <= 3) {
+        // 插在下一句前面；廣告剛好卡在一句話中間就放在那一句後面
+        const at = A[i].k === 0 || A[i].li !== A[pi].li ? A[i].li : A[pi].li + 1;
+        gaps.push({ at, words: B.slice(j1 + 1, j2) });
+      }
+    }
+    pi = i;
+  }
+  return { lines: timesOut, matched: known.length, total: n, end: B.at(-1).e, firstB: mB.length ? Math.min(...mB) : -1, lastB: mB.length ? Math.max(...mB) : -1, B, gaps };
 }
 
 // 逐字稿沒寫到的開頭、結尾（例如節目片頭的開場白）：用語音辨識聽到的字補成句子，時間也一起帶上
 // r：alignWords 的結果。回傳 { pre: [{en, times}], post: [{en, times}] }
+// 把聽到的字分成一句一句（停頓 0.7 秒以上或太長就斷），每句帶上每個字的時間
+export function groupWords(ws) {
+  const res = [];
+  let cur = [];
+  const flush = () => {
+    if (!cur.length) return;
+    const en = cur.map((w) => w.w).join(' ');
+    const tk = wordsOf(en); // 時間要跟畫面上一個一個字的切法一樣多
+    const off = tk.length - cur.length;
+    res.push({ en, times: tk.map((_, i) => +cur[Math.max(0, Math.min(cur.length - 1, i - off))].s.toFixed(2)) });
+    cur = [];
+  };
+  ws.forEach((w, i) => {
+    const gap = i ? w.s - ws[i - 1].e : 0;
+    if (cur.length && (gap > 0.7 || (cur.length >= 22 && gap > 0.25) || cur.length >= 36)) flush();
+    cur.push(w);
+  });
+  flush();
+  return res;
+}
 export function extraLines(r, minWords = 4) {
   const out = { pre: [], post: [] };
   if (!r?.B || r.firstB < 0) return out;
-  const group = (ws) => {
-    const res = [];
-    let cur = [];
-    const flush = () => {
-      if (!cur.length) return;
-      const en = cur.map((w) => w.w).join(' ');
-      const tk = wordsOf(en); // 時間要跟畫面上一個一個字的切法一樣多
-      const off = tk.length - cur.length;
-      res.push({ en, times: tk.map((_, i) => +cur[Math.max(0, Math.min(cur.length - 1, i - off))].s.toFixed(2)) });
-      cur = [];
-    };
-    ws.forEach((w, i) => {
-      const gap = i ? w.s - ws[i - 1].e : 0;
-      if (cur.length && (gap > 0.7 || (cur.length >= 22 && gap > 0.25) || cur.length >= 36)) flush();
-      cur.push(w);
-    });
-    flush();
-    return res;
-  };
+  const group = groupWords;
   // 廣告通常跟節目之間有一段停頓（或音樂）：片頭只取緊接著第一句、中間沒有超過 2 秒空檔的那一段；片尾同理
   let a = r.firstB;
   while (a > 0 && r.B[a].s - r.B[a - 1].e <= 2) a--;
@@ -292,4 +309,9 @@ export function extraLines(r, minWords = 4) {
   if (pre.length >= minWords && r.B[r.firstB].s - pre[0].s > 1.5) out.pre = group(pre);
   if (post.length >= minWords && post.at(-1).e - post[0].s > 1.5) out.post = group(post);
   return out;
+}
+
+// 節目中間的廣告 → [{ at: 插在第幾句前面, lines: [{ en, times }] }]
+export function midAds(r) {
+  return (r?.gaps || []).map((g) => ({ at: g.at, lines: groupWords(g.words) }));
 }

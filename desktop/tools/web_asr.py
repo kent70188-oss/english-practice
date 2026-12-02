@@ -21,7 +21,10 @@ MAX_MIN = 32  # 太長的集數（超過 32 分鐘）先不做，免得一集就
 MAX_MIN_AU = 60  # 澳洲、打工度假的節目（使用者最需要）放寬到 60 分鐘
 MODEL_NAME = "small.en"  # 聽寫用（比較準）
 FAST_MODEL = "base.en"  # 已經有官方逐字稿、只要對時間時用（快 2–3 倍，對時間夠準）
-VER = 2  # 規則改了就加一，之前做過的集數會重做（2：記錄音檔長度、對到 <60% 改用 AI 聽寫、片頭不收廣告）
+VER = 3  # 規則改了就加一，之前做過的集數會重做（2：記錄音檔長度、對到 <60% 改用 AI 聽寫、片頭不收廣告；3：標出節目中間的廣告）
+VER_AI = 2  # AI 聽寫的集數不用重聽：廣告用文字判斷（mark_ads）就好
+# 廣告用語（AI 聽寫的集數沒有官方逐字稿可以比對，用這些字判斷）
+AD_RE = re.compile(r"\b(sponsored by|brought to you by|supported by ads|promo code|use (the )?code|terms and conditions apply|terms apply|visit [a-z0-9-]+\.(com|com\.au|org)|learn more at|download (the )?app|free trial|% off|per cent off|percent off)\b", re.I)
 
 
 def secs(d):
@@ -58,6 +61,32 @@ def to_lines(words):
         else:
             lines.append(cur)
     return lines
+
+
+def mark_ads(tr):
+    """AI 聽寫的集數：有廣告用語的句子標成廣告，連同緊接著的「網址、優惠」句子；回傳標了幾句"""
+    ls = tr.get("lines", [])
+    n = 0
+    for i, l in enumerate(ls):
+        if AD_RE.search(l.get("en", "")):
+            l["ad"] = True
+            n += 1
+    tr["adsVer"] = 1
+    return n
+
+
+def mark_all_ads(data):
+    """之前 AI 聽寫好的集數，不用重聽，直接用文字標廣告"""
+    n = 0
+    for f in (data / "podcast" / "tr").glob("*.json"):
+        t = json.loads(f.read_text("utf-8"))
+        if t.get("engine") != "whisper" or t.get("adsVer"):
+            continue
+        if mark_ads(t):
+            n += 1
+        f.write_text(json.dumps(t, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    if n:
+        print(f"AI 聽寫的集數用文字標出廣告：{n} 集")
 
 
 class Recognizer:
@@ -144,7 +173,8 @@ def plan(data, per_feed):
             key = hashlib.sha1((e.get("audio") or e.get("link") or "").encode()).hexdigest()[:16]
             dst = data / "podcast" / "tr" / f"{key}.json"
             tr = json.loads(dst.read_text("utf-8")) if dst.exists() else None
-            if tr and ((tr.get("timingBy") == "whisper" and tr.get("timingVer", 1) >= VER) or tr.get("aiFailed", 0) >= 2):
+            need = VER_AI if tr and tr.get("engine") == "whisper" else VER
+            if tr and ((tr.get("timingBy") == "whisper" and tr.get("timingVer", 1) >= need) or tr.get("aiFailed", 0) >= 2):
                 continue
             d = secs(e.get("duration"))
             if d and d > (MAX_MIN_AU if group.get(f.stem) in ("au", "whv") else MAX_MIN) * 60:
@@ -174,6 +204,7 @@ def main():
     limit = float(sys.argv[2]) if len(sys.argv) > 2 else 30
     per_feed = int(sys.argv[3]) if len(sys.argv) > 3 else 15
     start = time.time()
+    mark_all_ads(data)
     rec = Recognizer()
     # 先做聽力考卷（最多用三分之一的時間），再做 Podcast
     try:
@@ -223,14 +254,22 @@ def main():
             if tm and int(str(tm.get("rate", "0")).rstrip("%") or 0) < 60:
                 tm = None  # 官方逐字稿不是逐字的（例如 SBS 會註明 not a word-for-word transcript），改用 AI 聽寫比較準
             if tm:
-                pre, post = tm.pop("pre", []), tm.pop("post", [])
+                pre, post, ads = tm.pop("pre", []), tm.pop("post", []), tm.pop("ads", [])
+                # 節目中間的廣告：插在那一句前面，標成廣告（後面的先插，前面的位置才不會跑掉）
+                times = tm["lines"]
+                for ad in sorted(ads, key=lambda a: -a["at"]):
+                    body[ad["at"]:ad["at"]] = [{"en": x["en"], "zh": "", "ad": True} for x in ad["lines"]]
+                    times[ad["at"]:ad["at"]] = [x["times"] for x in ad["lines"]]
+                tm["lines"] = times
                 tr["lines"] = ([{"en": x["en"], "zh": "", "intro": True} for x in pre] + body
                                + [{"en": x["en"], "zh": "", "outro": True} for x in post])
                 tm["lines"] = [x["times"] for x in pre] + tm["lines"] + [x["times"] for x in post]
-                msg = f"對時 {tm['rate']}" + (f"，補片頭 {len(pre)} 句" if pre else "") + (f"，補片尾 {len(post)} 句" if post else "")
+                msg = f"對時 {tm['rate']}" + (f"，補片頭 {len(pre)} 句" if pre else "") + (f"，補片尾 {len(post)} 句" if post else "") + (f"，中間廣告 {len(ads)} 段" if ads else "")
             else:
                 msg = "官方逐字稿跟聲音對不起來（不是逐字稿或不是同一集），改用 AI 聽寫"
                 tr = None
+        if tr and tr.get("engine") == "whisper":
+            mark_ads(tr)
         if not tm:
             if used != MODEL_NAME:  # 要整集聽寫：改用比較準的模型重聽一次
                 words, dur = rec(audio, MODEL_NAME)
@@ -240,6 +279,7 @@ def main():
             except Exception as ex:
                 print("    對時失敗：", ex)
             tr = {"url": e.get("link", ""), "source": "asr", "engine": "whisper", "lines": [{"en": l, "zh": ""} for l in lines]}
+            mark_ads(tr)
             msg = msg or f"AI 聽寫 {len(lines)} 句"
         tr.pop("noTiming", None)
         if tm:

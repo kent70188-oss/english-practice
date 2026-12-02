@@ -1,6 +1,6 @@
 // 用電腦版的對齊方法（align.js）：把語音辨識出的字對到逐字稿的每一句
-// 輸入 {lines, words, dur, extra}；extra=true 時，逐字稿沒寫到的片頭／片尾也一起回傳（pre、post）
-import { alignWords, extraLines } from '../renderer/align.js';
+// 輸入 {lines, words, dur, extra}；extra=true 時，逐字稿沒寫到的片頭／片尾（pre、post）和節目中間的廣告（ads）也一起回傳
+import { alignWords, extraLines, midAds } from '../renderer/align.js';
 let s = '';
 process.stdin.on('data', (d) => (s += d));
 process.stdin.on('end', () => {
@@ -12,6 +12,7 @@ process.stdin.on('end', () => {
     const ex = extraLines(r);
     out.pre = ex.pre;
     out.post = ex.post;
+    out.ads = midAds(r);
   }
   process.stdout.write(JSON.stringify(out));
 });

@@ -824,3 +824,9 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .au-line .zh { font-size: 13px; color: var(--text-2); }
 .au-line.on { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .bk-btns { display: flex; gap: 8px; flex-shrink: 0; }
+/* 逐字稿裡的廣告 */
+.tr-tag.ad { background: color-mix(in srgb, #d4a017 25%, transparent); color: inherit; }
+.tr-line.tr-ad .tr-en, .tr-line.tr-ad .tr-zh { opacity: .6; }
+.tr-skipad { margin: 0 0 4px 6px; padding: 2px 10px; font-size: 12px; }
+.tr-skip-fab { position: absolute; left: 22px; bottom: 44px; z-index: 3; padding: 8px 14px; border-radius: 999px; border: 0; background: #d4a017; color: #111; font: inherit; font-size: 13px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.3); cursor: pointer; }
+.tr-skip-fab.hidden { display: none; }

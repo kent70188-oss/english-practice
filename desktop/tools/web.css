@@ -226,6 +226,7 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
   .tr-box.big .tr-sep, .tr-box.big [data-open], .tr-box.big #tr-status, .tr-box.big .infobar { display: none !important; }
   .tr-box.big .tr-lines { padding-left: 22px; padding-right: 2px; overscroll-behavior: contain; }
   .tr-box.big .tr-now-fab { bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); right: 14px; }
+  .tr-box.big .tr-skip-fab { bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); left: 14px; }
   body:has(#view-listen:not(.hidden) .tr-box.big) .nav,
   body:has(#view-listen:not(.hidden) .tr-box.big) #nav-fab,
   body:has(#view-listen:not(.hidden) .tr-box.big) #mini-player { display: none !important; }

@@ -491,11 +491,12 @@ function transcriptHtml(t) {
       ${live ? `<button class="btn ${L.trAlign ? 'accent' : 'subtle'} sm" data-tralign title="反白跟聲音對不上時：打開後，聽到哪一句開始唸，就點那一句">${L.trAlign ? '對齊中（點正在唸的句子）' : '對齊'}</button>` : ''}
       <a href="#" class="btn subtle sm" data-open="${esc(t.link)}">節目網頁</a></div>
     ${live ? '<button class="tr-now-fab hidden" data-trnow title="回到正在唸的句子">回到正在唸的句子</button>' : ''}
+    ${live && t.lines.some((l) => l.ad) ? '<button class="tr-skip-fab hidden" data-skipad="now">跳過廣告 ⏭</button>' : ''}
     ${missing ? `<div class="infobar"><span class="ic">${icon('info')}</span>有 ${t.lines.filter((l) => l.en && !l.zh).length} 句還沒翻成中文。<a href="#" data-trzh>重新翻譯</a></div>` : ''}
     <div class="tr-lines">${t.lines
-      .map((l, i) => `<div class="tr-line${l.intro || l.outro ? ' tr-extra' : ''}" data-tl="${i}">${l.intro || l.outro ? `<span class="tr-tag">${l.intro ? '片頭' : '片尾'}（逐字稿沒寫，語音辨識聽寫）</span>` : ''}${live ? `<span class="tr-btns"><button class="tr-go" data-tlgo="${i}" title="從這一句開始聽" aria-label="從這一句開始聽">▶</button></span>` : ''}${mode !== 'zh' ? `<div class="tr-en${mode === 'hide' ? ' tr-hide' : ''}" ${mode === 'hide' ? 'data-reveal' : ''}>${wordsOf(l.en).map((w, k) => `<span class="tw${w.speak ? '' : ' spk'}" data-w="${k}">${esc(w.t)}</span>`).join(' ')}</div>` : ''}${mode !== 'en' && mode !== 'hide' ? (l.zh ? `<div class="tr-zh">${esc(l.zh)}</div>` : mode === 'zh' ? `<div class="tr-zh muted">（${esc(l.en.slice(0, 40))}… 還沒翻譯）</div>` : '') : ''}</div>`)
+      .map((l, i) => `<div class="tr-line${l.intro || l.outro ? ' tr-extra' : ''}${l.ad ? ' tr-ad' : ''}" data-tl="${i}">${l.ad ? (i && t.lines[i - 1].ad ? '' : `<span class="tr-tag ad">廣告</span>${live ? `<button class="btn subtle sm tr-skipad" data-skipad="${i}">跳過廣告</button>` : ''}`) : l.intro || l.outro ? `<span class="tr-tag">${l.intro ? '片頭' : '片尾'}（逐字稿沒寫，語音辨識聽寫）</span>` : ''}${live ? `<span class="tr-btns"><button class="tr-go" data-tlgo="${i}" title="從這一句開始聽" aria-label="從這一句開始聽">▶</button></span>` : ''}${mode !== 'zh' ? `<div class="tr-en${mode === 'hide' ? ' tr-hide' : ''}" ${mode === 'hide' ? 'data-reveal' : ''}>${wordsOf(l.en).map((w, k) => `<span class="tw${w.speak ? '' : ' spk'}" data-w="${k}">${esc(w.t)}</span>`).join(' ')}</div>` : ''}${mode !== 'en' && mode !== 'hide' ? (l.zh ? `<div class="tr-zh">${esc(l.zh)}</div>` : mode === 'zh' ? `<div class="tr-zh muted">（${esc(l.en.slice(0, 40))}… 還沒翻譯）</div>` : '') : ''}</div>`)
       .join('')}</div>
-    <p class="muted" style="font-size:12px;margin:8px 0 0" id="tr-status">${live ? alignStatus(t) : '按左邊的喇叭播放這一集，逐字稿會一字一字跟著反白。'}${t.engine === 'whisper' ? '這一集沒有官方逐字稿，英文是 AI 聽音檔寫出來的' : '英文逐字稿來自節目網頁'}，中文是機器翻譯，僅供參考。</p></div>`;
+    <p class="muted" style="font-size:12px;margin:8px 0 0" id="tr-status">${live ? alignStatus(t) : '按左邊的喇叭播放這一集，逐字稿會一字一字跟著反白。'}${t.engine === 'whisper' ? '這一集沒有官方逐字稿，英文是 AI 聽音檔寫出來的' : '英文逐字稿來自節目網頁'}，中文是機器翻譯，僅供參考。${t.lines.some((l) => l.ad) ? '標「廣告」的段落是 AI 聽到的廣告（每個人聽到的廣告可能不同），可以按「跳過廣告」。' : ''}</p></div>`;
 }
 // 只重畫逐字稿那一塊（不動播放器）
 function renderTranscript() {
@@ -649,9 +650,22 @@ function syncTranscript(force) {
   }
   box.querySelectorAll('.tw.on').forEach((x) => x.classList.remove('on'));
   if (k >= 0) el?.querySelector(`.tw[data-w="${k}"]`)?.classList.add('on');
+  box.querySelector('.tr-skip-fab')?.classList.toggle('hidden', !(t.lines[i]?.ad && now >= times[i]));
   const list = box.querySelector('.tr-lines');
   if (el && list && (lineChanged || force) && !L.trHold) list.scrollTo({ top: el.offsetTop - list.offsetTop - list.clientHeight / 3, behavior: force ? 'auto' : 'smooth' });
   updateNowFab();
+}
+// 跳過廣告：跳到這段廣告之後第一句節目內容
+function skipAd(i) {
+  const t = L.tr;
+  const au = $('#pod-audio');
+  if (!t?.lines || i == null || !au) return;
+  let j = i;
+  while (j < t.lines.length && t.lines[j].ad) j++;
+  const times = timesOf(t, au.duration);
+  au.currentTime = j < t.lines.length ? Math.max(0, times[j] + 0.02) : t._end || au.duration;
+  if (au.paused) au.play().catch(() => {});
+  syncTranscript(true);
 }
 // 正在唸的句子不在畫面上時，逐字稿右下角出現「回到正在唸的句子」
 function updateNowFab() {
@@ -1022,6 +1036,8 @@ $('#view-listen').addEventListener('click', async (e) => {
   }
   if (e.target.closest('[data-trbig]')) return (L.trBig = !L.trBig), renderTranscript();
   if (e.target.closest('[data-trnow]')) return jumpToNow();
+  const sk = e.target.closest('[data-skipad]');
+  if (sk) return skipAd(sk.dataset.skipad === 'now' ? L.tr?._cur : +sk.dataset.skipad);
   if (e.target.closest('[data-trgen]')) {
     if (L.tr?.ep && !L.tr._asrBusy) genForCurrent(L.tr);
     return;
