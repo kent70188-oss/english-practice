@@ -325,10 +325,10 @@ function addBackupUi() {
   const row = document.createElement('div');
   row.className = 'setting';
   row.id = 'bk-row';
-  row.innerHTML = `<div><b>備份／換手機</b><p>紀錄只存在這支手機。換手機或清除 Safari 資料前，先按「匯出備份」把檔案存到「檔案」App、LINE 或 AirDrop；新手機按「匯入備份」選這個檔案就能接著用。</p></div>
+  row.innerHTML = `<div><b>備份／換手機</b><p>紀錄只存在這支手機。<b>刪除主畫面的「英文練習」圖示會連紀錄一起刪掉</b>（要更新只要把 App 往上滑掉關閉再打開，不用刪圖示）。換手機、刪圖示或清除 Safari 資料前，先按「匯出備份」把檔案存到「檔案」App、LINE 或 AirDrop；之後按「匯入備份」選這個檔案就能接著用。</p></div>
     <div class="bk-btns"><button class="btn accent" id="bk-out">匯出備份</button><label class="btn" for="bk-in">匯入備份</label><input type="file" id="bk-in" accept="application/json,.json" hidden></div>`;
   list.prepend(row);
-  $('#bk-out').onclick = () => exportBackup().catch((e) => alert('匯出失敗：' + e.message));
+  $('#bk-out').onclick = () => exportBackup().then(() => { try { localStorage.setItem('bk-last', Date.now()); } catch {} }).catch((e) => alert('匯出失敗：' + e.message));
   $('#bk-in').onchange = (e) => e.target.files[0] && importBackup(e.target.files[0]);
 }
 new MutationObserver(addBackupUi).observe(document.body, { childList: true, subtree: true });
@@ -373,4 +373,51 @@ addBackupUi();
   el.innerHTML = `<div><b>上次打開之後的更新${when}</b><ul>${news.map((n) => `<li>${n}</li>`).join('')}</ul><span class="muted">Podcast 清單上，對好時間的集數會標「逐字稿＋AI 對時」或「AI 逐字稿＋對時」。</span></div><button class="btn small">知道了</button>`;
   el.querySelector('button').onclick = () => { save(); el.remove(); };
   document.querySelector('#view-home')?.prepend(el);
+})();
+
+// ---------- 保護資料：請瀏覽器永久保存；在 Safari 分頁裡打開時，提醒加到主畫面 ----------
+try { navigator.storage?.persist?.(); } catch {}
+(() => {
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let hide = false;
+  try { hide = !!localStorage.getItem('a2hs-tip-off'); } catch {}
+  if (standalone || !ios || hide) return;
+  const el = document.createElement('div');
+  el.className = 'upd-note a2hs-note';
+  el.innerHTML = `<div><b>建議把「英文練習」加到主畫面</b>
+    <p>直接在 Safari 裡用的話，7 天沒打開，Safari 會清掉你的進度（單字、錯題、成績）；無痕分頁關掉也會清掉。加到主畫面後就不會被清。</p>
+    <ol><li>先到「設定 → 備份」按「匯出備份」，把目前的進度存起來</li>
+    <li>按 Safari 下方的「分享」<span aria-hidden="true">⬆︎</span>，選「加入主畫面」</li>
+    <li>從主畫面打開，到「設定 → 備份」按「匯入備份」（主畫面的 App 跟 Safari 的資料是分開的）</li></ol>
+    <p>之後要更新，把 App 往上滑掉關閉再打開就好，<b>不要刪除主畫面圖示</b>（會連紀錄一起刪掉）。</p></div>
+    <button class="btn small">知道了</button>`;
+  el.querySelector('button').onclick = () => { try { localStorage.setItem('a2hs-tip-off', '1'); } catch {} el.remove(); };
+  const put = () => document.querySelector('#view-home')?.prepend(el);
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', put) : put();
+})();
+
+// ---------- 備份提醒：有練習紀錄、超過 7 天沒備份，首頁提醒一下 ----------
+(() => {
+  let last = 0, has = false, snooze = 0;
+  try {
+    last = +localStorage.getItem('bk-last') || 0;
+    snooze = +localStorage.getItem('bk-snooze') || 0;
+    has = Object.keys(JSON.parse(localStorage.getItem('ep-v7000') || '{}').words || {}).length > 20 || (localStorage.getItem('ep-history') || '[]').length > 2;
+  } catch {}
+  const day = 86400000;
+  if (!has || Date.now() - last < 7 * day || Date.now() < snooze) return;
+  const el = document.createElement('div');
+  el.className = 'upd-note bk-note';
+  el.innerHTML = `<div><b>${last ? `上次備份是 ${Math.floor((Date.now() - last) / day)} 天前` : '還沒有備份過'}</b><p>紀錄只存在這支手機，刪除主畫面圖示或換手機都會不見。建議每週匯出一次備份。</p></div>
+    <div class="bk-btns"><button class="btn accent small" data-bk="go">去備份</button><button class="btn small" data-bk="later">下週再說</button></div>`;
+  el.onclick = (e) => {
+    const b = e.target.closest('[data-bk]');
+    if (!b) return;
+    if (b.dataset.bk === 'later') { try { localStorage.setItem('bk-snooze', Date.now() + 7 * day); } catch {} }
+    else document.querySelector('[data-tab="settings"]')?.click(), setTimeout(() => document.querySelector('#bk-row')?.scrollIntoView({ block: 'center' }), 300);
+    el.remove();
+  };
+  const put = () => document.querySelector('#view-home')?.prepend(el);
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', put) : put();
 })();

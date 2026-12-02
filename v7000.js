@@ -48,8 +48,17 @@ async function load() {
 let saveT;
 function save() {
   clearTimeout(saveT);
-  saveT = setTimeout(() => ctx.api.saveV7k?.(S).catch(() => {}), 300);
+  saveT = setTimeout(() => ((saveT = null), ctx.api.saveV7k?.(S).catch(() => {})), 300);
 }
+// 答完馬上切走或關掉頁面時，不等 0.3 秒，立刻存（不然最後一題可能沒存到）
+function flush() {
+  if (!saveT || !S) return;
+  clearTimeout(saveT);
+  saveT = null;
+  ctx.api.saveV7k?.(S).catch(() => {});
+}
+addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', () => document.hidden && flush());
 
 const due = () => LIST.filter((x) => { const s = S.words[x.w]; return s && s[1] <= today(); });
 const fresh = () => LIST.filter((x) => S.levels.includes(x.l) && !S.words[x.w]);

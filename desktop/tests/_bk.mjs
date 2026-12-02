@@ -1,0 +1,16 @@
+import { chromium, devices } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = process.env.EP_WEB || '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8871, r));
+const b = await chromium.launch();
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+page.on('pageerror', (e) => console.log('ERR', e.message));
+await page.addInitScript(() => { if (!localStorage.getItem('ep-history')) localStorage.setItem('ep-history', JSON.stringify([{ date: '2026-12-01', score: 80 }])); });
+await page.goto('http://localhost:8871/'); await page.waitForTimeout(3000);
+console.log('提醒：', await page.evaluate(() => document.querySelector('.bk-note b')?.textContent));
+await page.screenshot({ path: '/tmp/bk.png' });
+await page.evaluate(() => document.querySelector('[data-bk="go"]').click()); await page.waitForTimeout(900);
+console.log('跳到設定、備份說明：', await page.evaluate(() => document.querySelector('#bk-row p')?.innerText.slice(0, 60)));
+await b.close(); server.close();
