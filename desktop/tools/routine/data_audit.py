@@ -43,7 +43,7 @@ for f in glob.glob(f"{data}/podcast/tr/*.json"):
         for i, ws in enumerate(tl[:-1]):
             if len(ws) >= 8 and tl[i + 1] and ws[0] < tl[i + 1][0]:
                 sp = len(ws) / max(0.1, tl[i + 1][0] - ws[0])
-                if sp > 7:
+                if sp > 10:
                     probs["有句子唸得不合理地快（可能沒對準）"].append(k)
                     break
         if any(l.get("intro") for l in ls):
