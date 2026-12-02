@@ -816,3 +816,10 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .occ-kind { font-size: 12px; color: var(--text-2); margin: 2px 0; }
 .tr-tag { display: inline-block; margin: 0 0 2px; padding: 0 6px; border-radius: 4px; font-size: 11px; background: var(--subtle-2, rgba(127,127,127,.15)); color: var(--text-2); }
 .tr-line.tr-extra .tr-en { color: var(--text-2); }
+/* 聽力原文 */
+#audio-bar .au-script { flex-basis: 100%; max-height: 38vh; overflow-y: auto; margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: var(--card, rgba(127,127,127,.08)); border: 1px solid var(--line, rgba(127,127,127,.2)); }
+.au-script .au-note { font-size: 12px; margin: 0 0 6px; }
+.au-line { padding: 5px 6px; border-radius: 6px; cursor: pointer; }
+.au-line .en { font-size: 15px; }
+.au-line .zh { font-size: 13px; color: var(--text-2); }
+.au-line.on { background: color-mix(in srgb, var(--accent) 16%, transparent); }

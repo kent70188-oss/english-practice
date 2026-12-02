@@ -48,6 +48,7 @@ function makeApi(py) {
     paperZh: (pid, units) => py.paper_zh(pid, units),
     saveTranscript: (audio, lines, link = '') => py.save_transcript(audio, lines, link),
     extendTranscript: (audio, pre, post) => py.extend_transcript(audio, pre, post),
+    getListenScript: (pid) => py.get_listen_script(pid),
     podcastCacheInfo: (audios) => py.podcast_cache_info(audios),
     asrStatus: () => py.asr_status(),
     asrPrepare: () => py.asr_prepare(),

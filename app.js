@@ -1198,9 +1198,11 @@ function renderAudio() {
     <button class="btn subtle sm" data-au="next" ${c.track < tracks.length - 1 ? '' : 'disabled'}>下一段</button>
     <audio id="au" controls preload="auto" src="${esc(tracks[c.track])}"></audio>
     <label class="au-rate">速度<select class="pick" id="au-rate" style="min-width:80px">${[0.75, 0.9, 1, 1.1, 1.25].map((r) => `<option value="${r}" ${r === (c.rate || 1) ? 'selected' : ''}>${r}×</option>`).join('')}</select></label>
-    <span class="muted au-tip">${tracks.length > 1 ? '播完會自動接下一段。' : '語音第 1 分鐘是安靜的（正式考試的檢查時間）。'}</span>`;
+    <span class="muted au-tip">${tracks.length > 1 ? '播完會自動接下一段。' : '語音第 1 分鐘是安靜的（正式考試的檢查時間）。'}</span>
+    ${scriptHtml(c, tracks)}`;
   const au = $('#au');
   au.playbackRate = c.rate || 1;
+  bindScript(c, au);
   au.onended = () => {
     if (c.track < tracks.length - 1) {
       c.track++;
@@ -1211,10 +1213,67 @@ function renderAudio() {
   $('#au-track').onchange = (ev) => ((c.track = +ev.target.value), renderAudio(), $('#au')?.play().catch(() => {}));
   $('#au-rate').onchange = (ev) => ((c.rate = +ev.target.value), (au.playbackRate = c.rate));
 }
+// ---------- 聽力原文：AI 聽寫的英文＋中文，跟著播放反白，點句子跳到那裡 ----------
+function scriptOf(c, tracks) {
+  const name = decodeURIComponent(String(tracks[c.track] || '').split('/').pop());
+  return c.script?.tracks?.[name] || null;
+}
+function scriptHtml(c, tracks) {
+  if (c.script === undefined) {
+    c.script = null;
+    api.getListenScript?.(c.id).then((d) => {
+      if (state.cur !== c || !d?.tracks || !Object.keys(d.tracks).length) return;
+      c.script = d;
+      renderAudio();
+    }).catch(() => {});
+    return '';
+  }
+  if (!c.script) return '';
+  const t = scriptOf(c, tracks);
+  const btn = `<button class="btn subtle sm" data-au="script" aria-pressed="${!!c.showScript}">${c.showScript ? '收起原文' : '原文'}</button>`;
+  if (!c.showScript) return btn;
+  const body = !t ? '<p class="muted">這一段還沒有原文（AI 每 2 小時自動聽寫一批）。</p>'
+    : !t.lines.length ? '<p class="muted">這一段沒有人說話（音樂或安靜時間）。</p>'
+    : t.lines.map((l, i) => `<div class="au-line" data-auline="${i}"><div class="en">${esc(l.en)}</div>${l.zh ? `<div class="zh">${esc(l.zh)}</div>` : ''}</div>`).join('');
+  return `${btn}<div class="au-script" id="au-script"><p class="muted au-note">英文是 AI 聽寫的，可能有少數錯字；中文是機器翻譯。點句子可以從那裡播。</p>${body}</div>`;
+}
+function bindScript(c, au) {
+  const box = $('#au-script');
+  if (!box) return;
+  const t = scriptOf(c, c.exam.meta.audio || []);
+  const starts = t?.timing?.lines?.map((ws) => ws[0]) || [];
+  let cur = -1;
+  au.addEventListener('timeupdate', () => {
+    if (!starts.length) return;
+    let i = starts.findIndex((x, k) => au.currentTime >= x && (k === starts.length - 1 || au.currentTime < starts[k + 1]));
+    if (i === cur) return;
+    box.querySelector('.au-line.on')?.classList.remove('on');
+    cur = i;
+    const el = i >= 0 && box.querySelector(`[data-auline="${i}"]`);
+    if (el) el.classList.add('on'), el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  box.addEventListener('click', (e) => {
+    const l = e.target.closest('[data-auline]');
+    if (!l || !starts.length) return;
+    au.currentTime = Math.max(0, starts[+l.dataset.auline] - 0.2);
+    au.play().catch(() => {});
+  });
+}
+
 $('#audio-bar').addEventListener('click', (e) => {
   const b = e.target.closest('[data-au]');
   const c = state.cur;
   if (!b || !c) return;
+  if (b.dataset.au === 'script') {
+    if (!c.showScript && !c.submitted && !confirm('原文會直接看到這一段唸的內容，作答前看等於先看答案。\n確定要打開嗎？（交卷後再看就不會影響成績）')) return;
+    c.showScript = !c.showScript;
+    const t = $('#au')?.currentTime || 0;
+    const playing = $('#au') && !$('#au').paused;
+    renderAudio();
+    const au2 = $('#au');
+    if (au2) { au2.currentTime = t; if (playing) au2.play().catch(() => {}); }
+    return;
+  }
   if (b.dataset.au === 'retry') return openPaper(c.id);
   c.track += b.dataset.au === 'next' ? 1 : -1;
   renderAudio();

@@ -1,0 +1,23 @@
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = process.env.EP_WEB || '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.pdf': 'application/pdf', '.mp3': 'audio/mpeg' };
+const seg = { lines: [{ en: 'Look at the picture. What is the boy doing?', zh: '看圖片。這個男孩在做什麼？' }, { en: 'He is riding a bike to school.', zh: '他騎腳踏車上學。' }], timing: { lines: [[1, 1.3, 1.5, 1.8, 2, 2.4, 2.6, 2.8, 3], [4, 4.2, 4.4, 4.6, 4.8, 5, 5.2]], end: 6, dur: 15 } }; const fake = { tracks: { '01_01_.mp3': seg, '04_04_1_.mp3': seg } };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]);
+  if (u.endsWith('/listen-cap-113/listen.json')) { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify(fake)); }
+  if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8880, r));
+const b = await chromium.launch();
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+page.on('pageerror', (e) => console.log('ERR', e.message));
+page.on('dialog', (d) => { console.log('確認框：', d.message().split('\n')[0]); d.accept(); });
+await page.goto('http://localhost:8880/'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-tab="listen"]').click()); await page.waitForTimeout(1200); await page.evaluate(() => document.querySelector('[data-mlg="exam"]')?.click()); await page.waitForTimeout(1500); console.log('聽力考卷：', await page.evaluate(() => [...document.querySelectorAll('[data-id^="listen-"]')].slice(0,4).map(x=>x.dataset.id)));
+await page.evaluate(() => document.querySelector('[data-id="listen-cap-113"]')?.click()); await page.waitForTimeout(4000);
+console.log('音檔列有原文按鈕：', await page.evaluate(() => !!document.querySelector('[data-au="script"]')));
+await page.screenshot({ path: '/tmp/lscript0.png' }); console.log(await page.evaluate(() => ({ exam: !document.querySelector('#view-exam').classList.contains('hidden'), bar: document.querySelector('#audio-bar').outerHTML.slice(0, 300), cards: [...document.querySelectorAll('.paper')].slice(0,3).map(x=>x.dataset.id) }))); await page.evaluate(() => document.querySelector('[data-au="script"]')?.click()); await page.waitForTimeout(600);
+console.log('原文：', await page.evaluate(() => [...document.querySelectorAll('.au-line')].map((x) => x.innerText.replace(/\n/g, ' / '))));
+await page.evaluate(() => { const a = document.querySelector('#au'); Object.defineProperty(a, 'currentTime', { value: 4.5, writable: true }); a.dispatchEvent(new Event('timeupdate')); }); await page.waitForTimeout(300);
+console.log('播到 4.5 秒反白第幾句：', await page.evaluate(() => document.querySelector('.au-line.on')?.dataset.auline));
+await page.screenshot({ path: '/tmp/lscript.png' });
+await b.close(); server.close();

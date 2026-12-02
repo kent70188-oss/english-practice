@@ -7,6 +7,7 @@ import time
 import webbrowser
 from pathlib import Path
 
+import json
 import re
 
 from . import ai, dictionary, offline_dict, sources, translate, webexplain, youtube
@@ -556,6 +557,27 @@ class Backend:
         self.store.write(name, res)
         return res
 
+    def get_listen_script(self, pid):
+        """聽力考卷的 AI 聽寫和中文（手機版網站每 2 小時自動更新產生），下載後存起來，一天更新一次"""
+        import time
+        import urllib.parse
+
+        name = "listen/" + re.sub(r"[^\w.-]", "_", pid) + ".json"
+        cur = self.store.read(name, None)
+        if cur and time.time() - cur.get("_at", 0) < 86400 and cur.get("tracks"):
+            return cur
+        url = "https://kent70188-oss.github.io/english-practice/data/papers/" + urllib.parse.quote(pid) + "/listen.json"
+        try:
+            r = self.http(url, timeout=30)
+            if r.ok:
+                d = json.loads(r.content.decode("utf-8"))
+                d["_at"] = time.time()
+                self.store.write(name, d)
+                return d
+        except Exception:
+            pass
+        return cur
+
     def get_transcript(self, url, refresh=False, ep=None):
         """Podcast 某一集的逐字稿＋中文翻譯（存起來，下次直接用）。
         依序試：說明文字裡的網址 → BBC 用日期推的單集網址 → 節目網頁 → 網路搜尋標題"""
@@ -701,7 +723,29 @@ class Backend:
 
     # ---------- 題庫索引（掃描所有考卷的文字，查單字出現在哪一題） ----------
     def get_corpus(self):
-        return self.store.read("corpus.json", {})
+        c = self.store.read("corpus.json", {})
+        # 掃描版考卷（PDF 只有圖片、讀不到字）：用手機版網站文字辨識（OCR）好的內容補上
+        for pid, d in self._site_ocr().items():
+            cur = c.get(pid)
+            if not cur or not (cur.get("passages") or cur.get("questions")):
+                c[pid] = d
+        return c
+
+    def _site_ocr(self):
+        import time
+
+        cache = self.store.read("site-ocr.json", None)
+        if cache and time.time() - cache.get("_at", 0) < 86400:
+            return cache.get("items", {})
+        items = (cache or {}).get("items", {})
+        try:
+            r = self.http("https://kent70188-oss.github.io/english-practice/data/corpus.json", timeout=60)
+            if r.ok:
+                items = {k: v for k, v in json.loads(r.content.decode("utf-8")).items() if v.get("ocr")}
+        except Exception:
+            pass
+        self.store.write("site-ocr.json", {"_at": time.time(), "items": items})
+        return items
 
     def save_corpus_paper(self, pid, data):
         with self.store.lock:

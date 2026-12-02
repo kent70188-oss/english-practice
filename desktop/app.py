@@ -182,6 +182,9 @@ class Api:
     def save_transcript(self, audio, en_lines, link=""):
         return self._b.save_transcript(audio, en_lines, link)
 
+    def get_listen_script(self, pid):
+        return self._b.get_listen_script(pid)
+
     def extend_transcript(self, audio, pre, post):
         return self._b.extend_transcript(audio, pre, post)
 

@@ -445,6 +445,11 @@ const api = {
     return getJSON(`podcast/${f.id}.json`);
   },
   podcastAudio: async (url) => (url || '').replace('/proto/http/', '/proto/https/').replace(/^http:\/\//, 'https://'),
+  // 聽力考卷的 AI 聽寫（每 2 小時的自動更新產生）
+  getListenScript: async (pid) => {
+    const d = await getJSON(`papers/${encodeURIComponent(pid)}/listen.json`, null);
+    return d ? twDeep(d) : null;
+  },
   getTranscript: async (url, refresh, ep) => {
     const key = await sha16((ep && (ep.audio || ep.link)) || url);
     const r = await fetch(`${DATA}podcast/tr/${key}.json`);

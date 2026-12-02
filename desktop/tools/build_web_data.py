@@ -216,7 +216,8 @@ def build_zh(b, out: Path, log, minutes=40):
             break
         units = [[f"p{i}", clean_en(p.get("text", ""))] for i, p in enumerate(c.get("passages") or [])]
         units += [[f"q{n}", clean_en(t)] for n, t in (c.get("questions") or {}).items()]
-        units = [u for u in units if len(u[1]) > 3]
+        # 至少要有 3 個英文字才翻（掃描版考卷的文字辨識會有一些雜訊）
+        units = [u for u in units if len(re.findall(r"[A-Za-z]{3,}", u[1])) >= 3]
         if not units:
             continue
         try:
@@ -235,11 +236,13 @@ def build_zh(b, out: Path, log, minutes=40):
     log(f"考卷翻譯：這次 {done} 份，還剩 {left} 份")
     # 逐字稿缺中文的補上
     fixed = 0
-    for f in sorted((out / "podcast" / "tr").glob("*.json")):
+    # 聽力考卷的 AI 聽寫（papers/*/listen.json）也一起補中文
+    for f in sorted((out / "papers").glob("*/listen.json")) + sorted((out / "podcast" / "tr").glob("*.json")):
         if time.time() - start > (minutes + 10) * 60:
             break
         tr = load(f, None)
-        miss = [l for l in (tr or {}).get("lines", []) if l.get("en") and not l.get("zh")]
+        lines = [l for t in (tr or {}).get("tracks", {}).values() for l in t.get("lines", [])] if "tracks" in (tr or {}) else (tr or {}).get("lines", [])
+        miss = [l for l in lines if l.get("en") and not l.get("zh")]
         if not miss:
             continue
         try:

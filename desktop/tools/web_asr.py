@@ -19,7 +19,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 MAX_MIN = 32  # 太長的集數（超過 32 分鐘）先不做，免得一集就把時間用完
 MAX_MIN_AU = 60  # 澳洲、打工度假的節目（使用者最需要）放寬到 60 分鐘
-MODEL_NAME = "small.en"
+MODEL_NAME = "small.en"  # 聽寫用（比較準）
+FAST_MODEL = "base.en"  # 已經有官方逐字稿、只要對時間時用（快 2–3 倍，對時間夠準）
 VER = 2  # 規則改了就加一，之前做過的集數會重做（2：記錄音檔長度、對到 <60% 改用 AI 聽寫、片頭不收廣告）
 
 
@@ -59,11 +60,71 @@ def to_lines(words):
     return lines
 
 
+class Recognizer:
+    """Whisper 模型（用到才載入，載入一次重複用）。rec(audio, 模型名稱) → (每個字的時間, 音檔秒數)"""
+
+    def __init__(self):
+        self.models = {}
+
+    def __call__(self, audio, name=MODEL_NAME):
+        if name not in self.models:
+            from faster_whisper import WhisperModel
+
+            self.models[name] = WhisperModel(name, device="cpu", compute_type="int8")
+        segs, info = self.models[name].transcribe(audio, language="en", word_timestamps=True, vad_filter=True,
+                                                  beam_size=1, condition_on_previous_text=False)
+        words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)}
+                 for s in segs for w in (s.words or []) if w.word.strip()]
+        return words, info.duration
+
+
 def align(lines, words, dur, extra):
     res = subprocess.run(["node", str(HERE / "web_align.mjs")],
                          input=json.dumps({"lines": lines, "words": words, "dur": dur, "extra": extra}),
                          capture_output=True, text=True, check=True)
     return json.loads(res.stdout)
+
+
+def do_exams(data, rec, minutes):
+    """聽力考卷：每一段音檔用 AI 聽寫成英文、對好時間，存成 data/papers/<考卷>/listen.json
+    {"tracks": {"檔名": {"lines": [{"en", "zh"}], "timing": {...}}}}，中文交給之後的翻譯步驟。
+    每做完一段就存，時間到了下次接著做。"""
+    import numpy as np
+
+    start = time.time()
+    n = 0
+    for mdir in sorted((data / "media").iterdir()) if (data / "media").exists() else []:
+        if not mdir.is_dir() or not (data / "papers" / mdir.name).exists():
+            continue
+        dst = data / "papers" / mdir.name / "listen.json"
+        cur = json.loads(dst.read_text("utf-8")) if dst.exists() else {"tracks": {}}
+        for f in sorted(mdir.glob("*.mp3")):
+            if f.name in cur["tracks"]:
+                continue
+            if time.time() - start > minutes * 60:
+                print(f"聽力考卷 AI 聽寫：這次 {n} 段，時間到了下次接著做")
+                return n
+            pcm = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(f), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                                 capture_output=True, check=True).stdout
+            audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
+            words, dur = rec(audio, MODEL_NAME)
+            item = {"lines": [], "dur": round(dur, 2)}
+            if words:
+                lines = [" ".join(w["w"] for w in g) for g in to_lines(words)]
+                item["lines"] = [{"en": l, "zh": ""} for l in lines]
+                try:
+                    tm = align(lines, words, dur, False)
+                    if tm:
+                        tm["dur"] = round(dur, 2)
+                        item["timing"] = tm
+                except Exception as ex:
+                    print("    對時失敗：", ex)
+            cur["tracks"][f.name] = item
+            dst.write_text(json.dumps(cur, ensure_ascii=False, separators=(",", ":")), "utf-8")
+            n += 1
+            print(f"  ✓ {mdir.name}／{f.name}：{len(item['lines'])} 句（{round(dur)} 秒）")
+    print(f"聽力考卷 AI 聽寫：這次 {n} 段，全部做完了")
+    return n
 
 
 def plan(data, per_feed):
@@ -113,16 +174,18 @@ def main():
     limit = float(sys.argv[2]) if len(sys.argv) > 2 else 30
     per_feed = int(sys.argv[3]) if len(sys.argv) > 3 else 15
     start = time.time()
+    rec = Recognizer()
+    # 先做聽力考卷（最多用三分之一的時間），再做 Podcast
+    try:
+        do_exams(data, rec, limit / 3)
+    except Exception as ex:
+        print("聽力考卷 AI 聽寫失敗：", ex)
     todo = plan(data, per_feed)
     print(f"要用 AI 語音辨識的集數：{len(todo)}（有逐字稿要對時 {sum(1 for x in todo if x[4])}，沒有逐字稿要聽寫 {sum(1 for x in todo if not x[4])}）")
     if not todo:
         write_index(data)
         return
     import numpy as np
-    from faster_whisper import WhisperModel
-
-
-    model = WhisperModel(MODEL_NAME, device="cpu", compute_type="int8")
     done = 0
     for rank, feed, e, dst, tr in todo:
         if time.time() - start > limit * 60:
@@ -137,11 +200,8 @@ def main():
                 pcm = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(src), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
                                      capture_output=True, check=True).stdout
                 audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
-                segs, info = model.transcribe(audio, language="en", word_timestamps=True, vad_filter=True,
-                                              beam_size=1, condition_on_previous_text=False)
-                words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)}
-                         for s in segs for w in (s.words or []) if w.word.strip()]
-                dur = info.duration
+                used = FAST_MODEL if tr and tr.get("lines") else MODEL_NAME
+                words, dur = rec(audio, used)
         except Exception as ex:
             print(f"  ✗ {feed}：{title}　{ex}")
             if tr:
@@ -172,6 +232,8 @@ def main():
                 msg = "官方逐字稿跟聲音對不起來（不是逐字稿或不是同一集），改用 AI 聽寫"
                 tr = None
         if not tm:
+            if used != MODEL_NAME:  # 要整集聽寫：改用比較準的模型重聽一次
+                words, dur = rec(audio, MODEL_NAME)
             lines = [" ".join(w["w"] for w in g) for g in to_lines(words)]
             try:
                 tm = align(lines, words, dur, False)
