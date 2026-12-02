@@ -226,7 +226,7 @@ new MutationObserver(() => !inExam() && showBars(true)).observe(ex || document.b
 
 // ---------- 手機：點「聽力」直接打開聽力頁，分類改放在頁面上方 ----------
 // （iPhone 的 Safari 會把放在可左右滑動的選單裡的彈出選單裁掉，所以不用彈出選單）
-const LGROUPS = [['exam', '測驗'], ['general', '英語 Podcast'], ['au', '澳洲 Podcast'], ['whv', '澳洲打工度假'], ['bbc', 'BBC'], ['voa', 'VOA'], ['video', '英語影片']];
+const LGROUPS = [['exam', '測驗'], ['general', '英語 Podcast'], ['au', '澳洲 Podcast'], ['whv', '澳洲打工度假'], ['bbc', 'BBC'], ['voa', 'VOA']];
 let lastGroup = 'bbc';
 document.addEventListener('click', (e) => {
   const g = e.target.closest('#listen-sub [data-lsub]')?.dataset.lsub;

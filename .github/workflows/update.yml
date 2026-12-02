@@ -35,6 +35,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: 抓新的 Podcast 集數和逐字稿
         run: timeout 25m python desktop/tools/build_web_data.py data --podcasts || true
+      - name: 英語影片：官方 YouTube 頻道的最新影片清單（App 用官方嵌入播放器播放）
+        run: timeout 5m python desktop/tools/web_youtube.py data || true
       - name: 檢查有沒有新的考卷（考試單位公布新的考卷就會加進來）
         run: |
           timeout 15m python desktop/tools/build_web_data.py data --papers || true

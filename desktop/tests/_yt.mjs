@@ -1,0 +1,30 @@
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = process.env.EP_WEB || '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8866, r));
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const vids = (n, p) => [...Array(n)].map((_, i) => ({ id: `${p}${String(i).padStart(9, '0')}`, title: `Sample video ${i + 1} about Australia`, date: '2026-12-01', desc: '' }));
+const fake = { updated: 'x', channels: [
+  { id: 'yt-btn', group: 'au', name: 'BTN Behind the News', yt: 'UCx', level: '初中級', desc: '澳洲 ABC 給學生看的新聞。', videos: vids(15, 'btn') },
+  { id: 'yt-ted', group: 'world', name: 'TED', yt: 'UCy', level: '中級～高級', desc: '各國講者的演講。', videos: vids(8, 'ted') }] };
+await ctx.route(/videos-yt\.json/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fake) }));
+await ctx.route(/translate\.googleapis/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([fake.channels.flatMap((c) => c.videos).map(() => ['關於澳洲的範例影片', 'x'])]) }));
+await ctx.route(/ytimg|youtube-nocookie/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<html><body style="background:#222">player</body></html>' }));
+const page = await ctx.newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => m.type() === 'error' && !/ytimg|404/.test(m.text()) && errs.push(m.text()));
+await page.goto('http://localhost:8866/'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-tab="listen"]').click()); await page.waitForTimeout(600);
+await page.evaluate(() => document.querySelector('[data-mlg="video"]').click()); await page.waitForTimeout(2500);
+console.log('頻道卡：', await page.evaluate(() => [...document.querySelectorAll('.yt-card')].map((c) => c.closest('.vid-group').dataset.vg + ':' + c.querySelector('h3').firstChild.textContent + ' ' + c.querySelectorAll('.yt-item').length)));
+await page.evaluate(() => document.querySelector('[data-ytmore="yt-btn"]').click()); await page.waitForTimeout(300);
+console.log('看更多後：', await page.evaluate(() => document.querySelectorAll('[data-ytc="yt-btn"] .yt-item').length));
+await page.evaluate(() => document.querySelector('[data-yt="btn000000002"]').click()); await page.waitForTimeout(1200);
+console.log('播放器：', await page.evaluate(() => { const f = document.querySelector('.yt-frame iframe'); const r = f?.getBoundingClientRect(); return f && [f.src.split('?')[0], Math.round(r.width), Math.round(r.height)]; }));
+console.log('中文標題：', await page.evaluate(() => document.querySelector('.yt-zh')?.textContent));
+console.log('超出畫面：', await page.evaluate(() => [...document.querySelectorAll('.yt-card, .yt-item')].filter((c) => c.getBoundingClientRect().right > innerWidth + 1).length));
+await page.screenshot({ path: '/tmp/yt.png' });
+console.log('錯誤：', errs);
+await b.close(); server.close();

@@ -32,7 +32,7 @@ h = (out / "index.html").read_text("utf-8")
 h = h.replace('<html lang="zh-Hant">', '<html lang="zh-Hant" class="web">', 1)
 h = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*/>', '''<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://api.github.com https://translate.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; media-src 'self' data: blob: https: http:" />
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://api.github.com https://translate.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; frame-src https://www.youtube-nocookie.com; media-src 'self' data: blob: https: http:" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="英文練習" />
   <meta name="theme-color" content="#0f6cbd" />

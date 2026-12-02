@@ -885,3 +885,29 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .pod-video { width: 100%; max-height: 56vh; background: #000; border-radius: 10px; display: block; margin: 6px 0; }
 .pod-video::cue { font-size: 1.05em; line-height: 1.4; background: rgba(0, 0, 0, 0.72); color: #fff; }
 .pod-subnote { font-size: 12px; margin: 4px 0 0; }
+.yt-chans { display: grid; gap: 12px; margin-bottom: 12px; }
+.yt-badge { font-size: 12px; font-weight: 600; color: var(--accent); margin-left: 8px; }
+.yt-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 8px 0; }
+.yt-item { display: flex; gap: 10px; align-items: flex-start; text-align: left; background: none; border: 1px solid var(--stroke); border-radius: 10px; padding: 6px; color: var(--text); font: inherit; cursor: pointer; }
+.yt-item img { width: 120px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; flex: none; background: #000; }
+.yt-item b { display: block; font-size: 14px; line-height: 1.35; }
+.yt-item small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.yt-item .yt-zh { color: var(--text); opacity: 0.8; }
+.yt-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+.yt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-tip { font-size: 12px; margin: 6px 0; }
+/* 影片頁 */
+.vid-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.vid-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 12px; border: 1px solid var(--stroke); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; cursor: pointer; text-align: left; }
+.vid-chip small { color: var(--muted); font-size: 12px; }
+.vid-chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.vid-desc { margin: 0 0 8px; font-size: 14px; }
+.vid-stage { background: var(--card); border: 1px solid var(--stroke); border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+.vid-now { display: block; margin-bottom: 4px; }
+.vid-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
+.vid-eps { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px; }
+.vid-ep { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--stroke); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.vid-ep.on { border-color: var(--accent); }
+.vid-ep b { display: block; font-weight: 600; line-height: 1.35; }
+.vid-ep small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+.vid-play { color: var(--accent); flex: none; }

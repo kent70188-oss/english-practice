@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://api.github.com https://translate.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; media-src 'self' data: blob: https: http:" />
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://api.github.com https://translate.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; frame-src https://www.youtube-nocookie.com; media-src 'self' data: blob: https: http:" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="英文練習" />
   <meta name="theme-color" content="#0f6cbd" />
@@ -32,8 +32,8 @@
         <button data-lsub="whv">澳洲打工度假</button>
         <button data-lsub="bbc">BBC</button>
         <button data-lsub="voa">VOA</button>
-        <button data-lsub="video">英語影片</button>
       </div>
+      <button data-tab="video"><span class="ic" data-icon="video"></span>影片</button>
       <button data-tab="history"><span class="ic" data-icon="chart"></span>我的成績</button>
     </div>
     <div class="nav-items bottom">
@@ -94,6 +94,12 @@
     </section>
 
     <!-- 聽力 -->
+    <section id="view-video" class="page hidden">
+      <header class="page-head"><h1>英語影片</h1></header>
+      <p class="page-sub">都可以直接在 App 裡看。VOA 影片有 AI 語音辨識的雙語字幕（可以切換雙語／英文／中文／關閉）；各地區的官方 YouTube 頻道用 YouTube 播放器播放，可以開英文字幕或自動翻譯成中文。</p>
+      <div id="video-body"></div>
+    </section>
+
     <section id="view-listen" class="page hidden">
       <header class="page-head"><h1 id="listen-title">聽力</h1></header>
       <p class="page-sub" id="listen-sub-desc"></p>

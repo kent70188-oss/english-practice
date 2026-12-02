@@ -1,0 +1,79 @@
+"""英語影片：抓官方 YouTube 頻道的最新影片清單（YouTube 官方公開的頻道 RSS），存成 data/videos-yt.json。
+App 用 YouTube 官方嵌入播放器播放（youtube-nocookie.com），不下載影片。
+用法：python web_youtube.py <data 資料夾>"""
+import json
+import re
+import sys
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+# id、分類（跟 renderer/videos.json 的地區一致）、名稱、頻道（UC 開頭的 ID 或 @帳號）、程度、說明（自己寫的）
+CHANNELS = [
+    ("yt-btn", "au", "BTN Behind the News", "UCcbE7twlpJfQVF2dO21fB1A", "初中級",
+     "澳洲 ABC 給學生看的新聞，每則幾分鐘，講話清楚，最適合練澳洲腔。"),
+    ("yt-bbcle", "uk", "BBC Learning English", "@bbclearningenglish", "初級～中高級",
+     "BBC 的英語教學頻道：6 Minute English、新聞英語、日常會話、職場短劇。"),
+    ("yt-dwdoc", "uk", "DW Documentary", "UCW39zufHfsuGgpLviKh297Q", "中高級",
+     "德國之聲的英語紀錄片：歷史、科學、旅遊、社會議題。"),
+    ("yt-ted", "world", "TED", "UCAuUUnT6oDeKwE6v1NGQxug", "中級～高級",
+     "各國講者的演講，大多有英文字幕，也常有中文字幕。"),
+]
+NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
+UA = {"User-Agent": "Mozilla/5.0 (english-practice; +https://github.com/kent70188-oss/english-practice)", "Accept-Language": "en"}
+
+
+def get(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def channel_id(spec):
+    if spec.startswith("UC"):
+        return spec
+    html = get(f"https://www.youtube.com/{spec}")
+    m = re.search(r'"(?:channelId|externalId)":"(UC[\w-]{22})"', html) or re.search(r'channel/(UC[\w-]{22})', html)
+    if not m:
+        raise ValueError(f"找不到 {spec} 的頻道 ID")
+    return m.group(1)
+
+
+def fetch(spec):
+    cid = channel_id(spec)
+    root = ET.fromstring(get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"))
+    out = []
+    for e in root.findall("a:entry", NS):
+        vid = e.findtext("yt:videoId", "", NS)
+        title = e.findtext("a:title", "", NS)
+        if not vid or not title:
+            continue
+        desc = (e.findtext("media:group/media:description", "", NS) or "").strip().split("\n")[0][:200]
+        out.append({"id": vid, "title": title, "date": e.findtext("a:published", "", NS)[:10], "desc": desc})
+    return cid, out
+
+
+def main(data):
+    f = Path(data) / "videos-yt.json"
+    old = json.loads(f.read_text("utf-8")) if f.exists() else {}
+    old_ch = {c["id"]: c for c in old.get("channels", [])}
+    chans = []
+    for cid_, group, name, spec, level, desc in CHANNELS:
+        try:
+            ytid, vids = fetch(spec)
+            # 留住以前抓過的影片（RSS 只有最新 15 支），最多 40 支
+            seen = {v["id"] for v in vids}
+            vids += [v for v in old_ch.get(cid_, {}).get("videos", []) if v["id"] not in seen]
+            vids = vids[:40]
+            print(f"{name}：{len(vids)} 支")
+        except Exception as e:
+            print(f"{name}：抓不到（{e}），沿用上次的清單")
+            ytid, vids = old_ch.get(cid_, {}).get("yt", ""), old_ch.get(cid_, {}).get("videos", [])
+        chans.append({"id": cid_, "group": group, "name": name, "yt": ytid, "level": level, "desc": desc, "videos": vids})
+        time.sleep(1)
+    f.write_text(json.dumps({"updated": time.strftime("%Y-%m-%d %H:%M"), "channels": chans}, ensure_ascii=False, separators=(",", ":")), "utf-8")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "data")
