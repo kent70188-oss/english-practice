@@ -9,7 +9,11 @@ from kk import kk  # noqa: E402
 from scenes_src import GROUPS, SCENES  # noqa: E402
 
 v7 = {x["w"].lower(): x.get("l") for x in json.loads((ROOT / "renderer" / "v7000.json").read_text("utf-8"))}
-MANUAL_KK = {"hairbrush": "[ˋhɛrˏbrʌʃ]", "housemate": "[ˋhaʊsˏmet]"}  # 發音字典沒收的複合字
+MANUAL_KK = {"hairbrush": "[ˋhɛrˏbrʌʃ]", "housemate": "[ˋhaʊsˏmet]", "dustpan": "[ˋdʌstˏpæn]", "clothesline": "[ˋkloðzˏlaɪn]",
+    "beanbag": "[ˋbinˏbæg]", "unfurnished": "[ʌnˋfɝnɪʃt]", "hoodie": "[ˋhʊdɪ]", "singlet": "[ˋsɪŋglɪt]", "thongs": "[θɔŋz]",
+    "smashed avo": "[smæʃt ˋævo]", "BYO": "[ˏbiwaɪˋo]", "GP": "[ˏdʒiˋpi]", "stomachache": "[ˋstʌməkˏek]", "toothache": "[ˋtuθˏek]",
+    "bushfire": "[ˋbʊʃˏfaɪr]", "heatwave": "[ˋhitˏwev]", "rideshare": "[ˋraɪdˏʃɛr]", "ute": "[jut]", "campervan": "[ˋkæmpɚˏvæn]",
+    "learner's permit": "[ˋlɝnɚz ˋpɝmɪt]"}  # 發音字典沒收的複合字
 out = {"groups": [{"id": g, "name": n} for g, n in GROUPS], "scenes": []}
 seen_ids = set()
 nokk = []

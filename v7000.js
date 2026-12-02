@@ -19,7 +19,7 @@ const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); retur
 const today = () => dayStr();
 
 let SCN = null; // 場景單字 { groups, scenes }
-const zhOf = (x) => (run?.scene && x.sz) || x.z; // 場景測驗用場景裡的意思
+const zhOf = (x) => (run?.scene && (x.szBy?.[run.scene] || x.sz)) || x.z; // 場景測驗用場景裡的意思
 async function load() {
   if (!LIST) {
     LIST = await (await fetch('v7000.json')).json();
@@ -33,6 +33,7 @@ async function load() {
           if (!x) (x = { w: w.w, h: w.w, p: w.pos, l: 0, z: w.zh, k: w.k }), LIST.push(x), byW.set(w.w.toLowerCase(), x);
           x.e ||= w.e;
           x.sz = w.zh; // 場景裡用的中文（比較貼近這個場景的意思）
+          (x.szBy ||= {})[sc.id] = w.zh; // 同一個字在不同場景意思不同（cold：感冒／冷的）
           (x.scenes ||= []).includes(sc.id) || x.scenes.push(sc.id);
           return x;
         });
@@ -211,7 +212,7 @@ const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math
 function options(item, mode) {
   // 場景單字：錯的選項從同一個場景挑（例如廚房的字跟廚房的字比），比較有鑑別度
   const sc = run?.scene && SCN?.scenes.find((x) => x.id === run.scene);
-  const same = sc ? sc.items.filter((x) => x !== item && x.z !== item.z && (x.sz || x.z) !== (item.sz || item.z)) : [];
+  const same = sc ? sc.items.filter((x) => x !== item && zhOf(x) !== zhOf(item)) : [];
   const pool = same.length >= 3 ? same : LIST.filter((x) => x !== item && Math.abs(x.l - item.l) <= 1 && x.z !== item.z && x.p.split('/')[0] === item.p.split('/')[0]);
   const pick = shuffle(pool.slice()).slice(0, 3);
   while (pick.length < 3) pick.push(LIST[Math.floor(Math.random() * LIST.length)]);

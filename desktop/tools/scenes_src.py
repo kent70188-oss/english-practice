@@ -300,4 +300,261 @@ SCENES = [
 🏡|house|n.|透天房子
 🏘️|suburb|n.|郊區；區域（澳洲地址都寫 suburb）
 """),
+    ("cleaning", "home", "清潔與洗衣", "🧹", "打掃房間、洗衣服、倒垃圾", """
+🧹|broom|n.|掃把
+🧹|dustpan|n.|畚箕
+🧽|mop|n./v.|拖把；拖地
+🪣|bucket|n.|水桶
+🌀|vacuum cleaner|n.|吸塵器（口語 vacuum）
+🧤|rubber gloves|n.|橡膠手套
+🧽|scrub brush|n.|刷子
+🧻|cloth|n.|抹布
+🍽️|tea towel|n.|擦碗布（澳式；美式 dish towel）
+🧴|spray bottle|n.|噴瓶
+🧪|bleach|n.|漂白水
+🧴|cleaner|n.|清潔劑
+🧺|washing machine|n.|洗衣機
+🌬️|dryer|n.|烘衣機
+🧼|laundry detergent|n.|洗衣精
+🧴|fabric softener|n.|衣物柔軟精
+🪢|clothesline|n.|曬衣繩
+📎|peg|n.|曬衣夾（澳式；美式 clothespin）
+👕|hanger|n.|衣架
+♨️|iron|n./v.|熨斗；燙衣服
+🟫|ironing board|n.|燙衣板
+🗑️|bin bag|n.|垃圾袋（美式 trash bag）
+♻️|recycling|n.|資源回收（澳洲是黃蓋垃圾桶）
+🧹|sweep|v.|掃地
+🧽|wipe|v.|擦
+🪟|dust|v.|撣灰塵
+🧺|do the laundry|phr.|洗衣服
+🍽️|do the dishes|phr.|洗碗（澳式也說 wash up）
+🗑️|take out the rubbish|phr.|倒垃圾
+🧹|tidy up|phr.|整理；收拾
+"""),
+    ("furniture", "home", "家具與擺設", "🪑", "買家具、布置房間、看租屋廣告", """
+🪑|furniture|n.|家具（不可數）
+🪑|chair|n.|椅子
+🍽️|dining table|n.|餐桌
+💻|desk|n.|書桌
+🪑|stool|n.|凳子
+🛋️|recliner|n.|躺椅
+📺|TV stand|n.|電視櫃
+🫖|side table|n.|邊桌（也說 end table）
+💡|floor lamp|n.|立燈
+🪟|blinds|n.|百葉窗
+🏺|vase|n.|花瓶
+🗄️|shelf|n.|架子（複數 shelves）
+🗄️|cabinet|n.|櫥櫃
+🛏️|bedside table|n.|床頭櫃
+🛏️|bunk bed|n.|上下鋪（背包客棧常見）
+🛏️|single bed|n.|單人床
+🛏️|double bed|n.|雙人床
+🛏️|queen bed|n.|加大雙人床
+🧳|chest of drawers|n.|五斗櫃
+🪞|full-length mirror|n.|全身鏡
+🟫|rug|n.|小地毯
+🖼️|poster|n.|海報
+🕰️|clock|n.|時鐘
+🧸|beanbag|n.|懶骨頭
+🪴|pot plant|n.|盆栽（澳式說法）
+🔧|assemble|v.|組裝（買 IKEA 家具要自己組）
+🛒|second-hand|adj.|二手的
+🛋️|unfurnished|adj.|不附家具的
+"""),
+    ("clothes", "wear", "衣著配件", "👕", "買衣服、描述穿著、看天氣穿衣", """
+👕|T-shirt|n.|T 恤
+👔|shirt|n.|襯衫
+👕|polo shirt|n.|Polo 衫
+🧥|hoodie|n.|連帽上衣
+🧶|jumper|n.|毛衣（澳式；美式 sweater）
+🧥|jacket|n.|夾克；外套
+🧥|coat|n.|大衣
+🎽|singlet|n.|背心（澳式；美式 tank top）
+👖|jeans|n.|牛仔褲
+👖|trousers|n.|長褲（美式 pants）
+🩳|shorts|n.|短褲
+👗|dress|n.|洋裝
+👗|skirt|n.|裙子
+🩲|underwear|n.|內衣褲
+🧦|socks|n.|襪子
+👟|sneakers|n.|運動鞋（澳式也說 runners）
+🩴|thongs|n.|夾腳拖（澳式！美式 flip-flops）
+👢|boots|n.|靴子
+🦺|work boots|n.|工作安全鞋（工地、農場要穿）
+👠|high heels|n.|高跟鞋
+🧢|cap|n.|鴨舌帽
+👒|hat|n.|帽子（澳洲太陽大，戶外工作一定要戴）
+🧣|scarf|n.|圍巾
+🧤|gloves|n.|手套
+🕶️|sunglasses|n.|太陽眼鏡（澳式口語 sunnies）
+👜|handbag|n.|手提包
+🎒|backpack|n.|後背包
+👛|wallet|n.|皮夾
+⌚|watch|n.|手錶
+🩱|swimsuit|n.|泳衣（澳式口語 swimmers、cossie）
+☂️|umbrella|n.|雨傘
+📏|size|n.|尺寸
+👀|try on|phr.|試穿
+✅|fit|v.|（尺寸）合身
+"""),
+    ("restaurant", "food", "餐廳點餐", "🍽️", "外食、咖啡廳、外帶", """
+🍽️|menu|n.|菜單
+🪑|table for two|phr.|兩位（入座時說）
+📞|booking|n.|訂位（美式 reservation）
+🥗|starter|n.|前菜（美式 appetizer）
+🍝|main|n.|主餐（澳式；美式 entrée 是主菜）
+🍰|dessert|n.|甜點
+🥤|drink|n.|飲料
+💧|tap water|n.|自來水（澳洲餐廳免費提供）
+🧾|bill|n.|帳單（美式 check）
+💰|tip|n./v.|小費（澳洲不強制給）
+🥡|takeaway|n.|外帶（澳式；美式 takeout）
+🍴|dine in|phr.|內用
+🧑‍🍳|order|n./v.|點餐；點的餐
+🙋|I'd like...|phr.|我想要……
+⏳|ready|adj.|好了（例：Are you ready to order?）
+🥩|medium rare|adj.|三分熟
+🌶️|spicy|adj.|辣的
+🥜|allergy|n.|過敏
+🥬|vegetarian|adj./n.|素食的；素食者
+🌱|vegan|adj./n.|全素的；全素者
+☕|flat white|n.|小白咖啡（澳洲最常見的咖啡）
+☕|long black|n.|澳式美式咖啡
+🥑|smashed avo|n.|酪梨抹醬吐司（澳洲早午餐招牌）
+🥧|meat pie|n.|肉派（澳洲國民小吃）
+🍟|chips|n.|薯條（澳式；美式 fries）
+🧂|sauce|n.|醬（澳洲說 tomato sauce＝番茄醬）
+🍻|BYO|phr.|可自帶酒水（Bring Your Own）
+💳|split the bill|phr.|分開付
+😋|delicious|adj.|好吃的
+🍽️|share|v.|分著吃
+"""),
+    ("doctor", "au", "看醫生", "🩺", "在澳洲看 GP、拿藥、描述症狀", """
+🩺|GP|n.|家庭醫生（General Practitioner，澳洲看病先找 GP）
+🏥|clinic|n.|診所（澳洲也說 medical centre）
+🏥|hospital|n.|醫院
+🚑|emergency|n.|急診（澳洲急救電話 000）
+📅|appointment|n.|預約
+💊|chemist|n.|藥局（澳式；也說 pharmacy）
+📝|prescription|n.|處方箋
+💊|medicine|n.|藥
+💊|tablet|n.|藥錠
+🩹|bandage|n.|繃帶（小 OK 繃澳洲叫 band-aid）
+🌡️|fever|n.|發燒
+🤧|cold|n.|感冒
+🤒|flu|n.|流感
+😷|cough|n./v.|咳嗽
+🤕|headache|n.|頭痛
+🤢|stomachache|n.|胃痛；肚子痛
+🦷|toothache|n.|牙痛
+🗣️|sore throat|n.|喉嚨痛
+👃|runny nose|n.|流鼻水
+🤢|feel sick|phr.|想吐；不舒服
+😵|dizzy|adj.|頭暈的
+🩸|bleed|v.|流血
+🦴|broken|adj.|骨折的；斷了的
+🤕|injury|n.|受傷
+🔥|burn|n.|燒燙傷
+🐝|allergic|adj.|過敏的
+💉|vaccine|n.|疫苗
+🩻|X-ray|n.|X 光
+🧾|health insurance|n.|醫療保險（打工度假要自己買）
+💳|Medicare|n.|澳洲全民健保（部分國家才能用）
+☀️|sunburn|n.|曬傷
+"""),
+    ("weather", "people", "天氣", "⛅", "聊天氣、看氣象、決定穿什麼", """
+☀️|sunny|adj.|晴朗的
+☁️|cloudy|adj.|多雲的
+🌧️|rainy|adj.|下雨的
+⛈️|storm|n.|暴風雨
+⚡|lightning|n.|閃電
+🌩️|thunder|n.|雷
+🌬️|windy|adj.|颳風的
+🌫️|foggy|adj.|有霧的
+🌡️|temperature|n.|溫度（澳洲用攝氏）
+🔥|hot|adj.|熱的
+🥵|humid|adj.|潮濕悶熱的
+🧊|cold|adj.|冷的
+🍃|cool|adj.|涼爽的
+😊|mild|adj.|溫和的
+❄️|freezing|adj.|極冷的
+🌦️|shower|n.|陣雨
+🌈|rainbow|n.|彩虹
+☀️|UV|n.|紫外線（澳洲很強，要擦防曬）
+🔥|bushfire|n.|森林大火（澳洲夏天常見）
+🌊|flood|n.|淹水
+🌀|cyclone|n.|熱帶氣旋（澳洲北部的颱風）
+💨|heatwave|n.|熱浪
+🌸|spring|n.|春天（澳洲是 9～11 月）
+🏖️|summer|n.|夏天（澳洲是 12～2 月）
+🍂|autumn|n.|秋天（澳洲是 3～5 月）
+⛄|winter|n.|冬天（澳洲是 6～8 月）
+📺|forecast|n.|天氣預報
+🌤️|What's the weather like?|phr.|天氣怎麼樣？
+"""),
+    ("feelings", "people", "情緒感受", "😊", "說出自己的感覺、關心別人", """
+😊|happy|adj.|開心的
+😢|sad|adj.|難過的
+😠|angry|adj.|生氣的
+😨|scared|adj.|害怕的
+😰|nervous|adj.|緊張的
+😟|worried|adj.|擔心的
+😫|stressed|adj.|有壓力的
+😴|tired|adj.|累的
+🥱|bored|adj.|無聊的
+🤩|excited|adj.|興奮的
+😌|relaxed|adj.|放鬆的
+😲|surprised|adj.|驚訝的
+😕|confused|adj.|困惑的
+😳|embarrassed|adj.|尷尬的
+🥹|proud|adj.|驕傲的；自豪的
+😔|lonely|adj.|寂寞的
+🏠|homesick|adj.|想家的
+😤|frustrated|adj.|挫折的；氣惱的
+🙏|grateful|adj.|感激的
+😌|calm|adj.|冷靜的
+🤗|comfortable|adj.|自在的；舒服的
+😒|annoyed|adj.|煩躁的
+😞|disappointed|adj.|失望的
+💪|confident|adj.|有自信的
+😬|anxious|adj.|焦慮的
+🙂|How are you going?|phr.|你好嗎？（澳式打招呼）
+👍|I'm good, thanks.|phr.|我很好，謝謝。
+🫂|Are you OK?|phr.|你還好嗎？
+"""),
+    ("transport", "go", "交通工具", "🚌", "通勤、搭車、開車、問路", """
+🚗|car|n.|汽車
+🚌|bus|n.|公車
+🚆|train|n.|火車
+🚊|tram|n.|路面電車（墨爾本很多）
+🚇|subway|n.|地鐵（澳洲多說 metro）
+⛴️|ferry|n.|渡輪（雪梨、布里斯本常搭）
+🚕|taxi|n.|計程車
+📱|rideshare|n.|叫車服務（Uber 等）
+🚲|bicycle|n.|腳踏車（口語 bike）
+🛴|e-scooter|n.|電動滑板車
+🏍️|motorbike|n.|機車（澳式；美式 motorcycle）
+🚐|van|n.|廂型車
+🛻|ute|n.|皮卡貨車（澳式；美式 pickup truck）
+🚜|tractor|n.|拖拉機（農場會看到）
+🚚|truck|n.|卡車
+🚐|campervan|n.|露營車
+🚏|bus stop|n.|公車站
+🚉|platform|n.|月台
+🎫|Opal card|n.|雪梨交通卡（墨爾本叫 myki）
+💳|tap on|phr.|上車刷卡
+💳|tap off|phr.|下車刷卡
+🔁|change|v.|轉車
+🛣️|highway|n.|公路（澳洲也說 freeway、motorway）
+🚦|traffic light|n.|紅綠燈
+🚸|pedestrian crossing|n.|行人穿越道
+🅿️|car park|n.|停車場（美式 parking lot）
+⛽|petrol station|n.|加油站（美式 gas station）
+🪪|driver licence|n.|駕照（澳式拼法 licence）
+🪪|learner's permit|n.|學習駕照（L 牌）
+🚗|give way|phr.|讓路（澳洲路標，美式 yield）
+↩️|roundabout|n.|圓環（澳洲非常多，先讓右邊來車）
+⏰|timetable|n.|時刻表
+"""),
 ]
