@@ -17,8 +17,8 @@ const shown = () => page.evaluate(() => !document.querySelector('#pop').classLis
 const sel = (n) => page.evaluate((n) => { const el = [...document.querySelectorAll('.pod-info p')].filter((p) => p.firstChild?.nodeType === 3 && p.textContent.length > 80)[1]; el.scrollIntoView({ block: 'center' }); const r = document.createRange(); r.setStart(el.firstChild, 0); r.setEnd(el.firstChild, n); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }, n);
 const touch = (t) => page.evaluate((t) => document.querySelector('.pod-info p').dispatchEvent(new TouchEvent(t, { bubbles: true, touches: [] })), t);
 // 1. 手指還在螢幕上（拉把手）時不跳出來，放開才出現
-await touch('touchstart'); await sel(20); await page.waitForTimeout(1300);
-console.log('1. 手指還按著：', (await shown()) ? '跳出來了 ✗' : '沒有跳出來 ✓');
+await touch('touchstart'); await sel(20); await page.waitForTimeout(700);
+console.log('1. 手指還按著（0.7 秒）：', (await shown()) ? '跳出來了 ✗' : '沒有跳出來 ✓');
 await touch('touchend'); await page.waitForTimeout(700);
 console.log('   放開後：', (await shown()) ? '出現 ✓' : '沒出現 ✗');
 // 2. 再碰螢幕調整反白：框不會先關掉再跳出來（不閃）
@@ -34,4 +34,10 @@ console.log('3. 反白消失後：', (await shown()) ? '還開著 ✗' : '關掉
 await page.evaluate(() => { const el = document.querySelector('.pod-info p'); const r = el.getBoundingClientRect(); el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: r.left + 20, clientY: r.top + 8, pointerType: 'touch' })); });
 await page.waitForTimeout(800);
 console.log('4. 長按 0.8 秒：', (await page.evaluate(() => getSelection().toString())) ? '程式自己選了字 ✗' : '交給 iPhone 自己反白 ✓');
+// 5. iPhone 拉把手收不到「放開」：先選一個字，再往後拉成一段 → 要翻整段
+await page.evaluate(() => getSelection().removeAllRanges()); await page.waitForTimeout(600);
+await sel(5); await page.waitForTimeout(1000);
+await touch('touchstart'); await sel(30); await page.waitForTimeout(1800);
+const txt = await page.evaluate(() => document.querySelector('#pop .orig')?.textContent || document.querySelector('#pop')?.innerText.slice(0, 40));
+console.log('5. 拉把手沒收到放開：', (await shown()) && (txt || '').includes(' ') && (await page.evaluate(() => document.querySelector('#pop .tr')?.textContent)) === '（翻譯）' ? '整段翻譯 ✓' : '沒翻整段 ✗ ' + txt);
 await b.close(); server.close();

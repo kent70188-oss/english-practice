@@ -240,6 +240,7 @@ document.addEventListener('mouseup', (e) => {
 // 手機：拖動選取範圍的把手時不會有「放開滑鼠」，所以改成選取範圍停下來 0.8 秒後才翻譯（每次改變選取都會重新翻）
 if (COARSE) {
   let selT = null;
+  let selChangedAt = 0;
   let preT = null;
   let closeT = null;
   let touching = false;
@@ -261,8 +262,10 @@ if (COARSE) {
       return;
     }
     clearTimeout(closeT);
+    selChangedAt = Date.now();
     const fire = () => {
-      if (touching) return (selT = setTimeout(fire, 150)); // 手指還在螢幕上（正在拉把手）：等放開
+      // 手指還在螢幕上（正在拉把手）：等放開。但 iPhone 拉反白把手時常常收不到「放開」，反白 1 秒沒再變就直接翻整段
+      if (touching && Date.now() - selChangedAt < 1000) return (selT = setTimeout(fire, 150));
       const sel = getSelection();
       if (!sel.rangeCount || sel.isCollapsed) return;
       const n = sel.anchorNode?.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
