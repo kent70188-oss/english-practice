@@ -880,3 +880,8 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .vid-meta span { font-size: 12px; color: var(--muted); border: 1px solid var(--stroke); border-radius: 999px; padding: 1px 8px; }
 .vid-how, .vid-tip { font-size: 14px; }
 .vid-tip { color: var(--muted); }
+
+/* 影片播放器＋字幕 */
+.pod-video { width: 100%; max-height: 56vh; background: #000; border-radius: 10px; display: block; margin: 6px 0; }
+.pod-video::cue { font-size: 1.05em; line-height: 1.4; background: rgba(0, 0, 0, 0.72); color: #fff; }
+.pod-subnote { font-size: 12px; margin: 4px 0 0; }

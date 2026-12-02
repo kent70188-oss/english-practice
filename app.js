@@ -713,6 +713,7 @@ function shadowLine(i, btn) {
   try { rec.start(); } catch { out.textContent = '沒辦法開始錄音，請再試一次。'; }
 }
 function syncTranscript(force) {
+  if (force) buildSubs();
   const au = $('#pod-audio');
   const box = $('#tr-box');
   const t = L.tr;
@@ -1072,15 +1073,46 @@ $('#big-dl-go')?.addEventListener('click', () => {
 function playerHtml() {
   const p = L.playing;
   return `<div class="pod-now"><b>${esc(p.title)}</b><span class="muted">${esc(p.feed)}</span></div>
-    <audio id="pod-audio" controls preload="auto" data-key="${esc(p.audio)}" data-title="${esc(p.title)}" src="${esc(L.cache?.[p.audio]?.local || p.audio.replace('/proto/http/', '/proto/https/'))}"></audio>
+    ${isVideo(p.audio)
+      ? `<video id="pod-audio" class="pod-video" controls playsinline preload="metadata" data-key="${esc(p.audio)}" data-title="${esc(p.title)}" src="${esc(L.cache?.[p.audio]?.local || p.audio.replace('/proto/http/', '/proto/https/'))}"></video>`
+      : `<audio id="pod-audio" controls preload="auto" data-key="${esc(p.audio)}" data-title="${esc(p.title)}" src="${esc(L.cache?.[p.audio]?.local || p.audio.replace('/proto/http/', '/proto/https/'))}"></audio>`}
     <button class="btn subtle sm" data-pod="back10">倒退 10 秒</button>
-    <label class="au-rate">速度<select class="pick" id="pod-rate" style="min-width:80px">${[0.75, 0.9, 1, 1.1, 1.25].map((r) => `<option value="${r}" ${r === L.rate ? 'selected' : ''}>${r}×</option>`).join('')}</select></label>`;
+    <label class="au-rate">速度<select class="pick" id="pod-rate" style="min-width:80px">${[0.75, 0.9, 1, 1.1, 1.25].map((r) => `<option value="${r}" ${r === L.rate ? 'selected' : ''}>${r}×</option>`).join('')}</select></label>
+    ${isVideo(p.audio) ? `<label class="au-rate">字幕<select class="pick" id="pod-submode" style="min-width:96px">${SUB_MODES.map(([k, n]) => `<option value="${k}" ${k === subMode() ? 'selected' : ''}>${n}</option>`).join('')}</select></label><p class="muted pod-subnote">字幕用 AI 語音辨識的時間軸和中文翻譯做成，全螢幕也看得到。還沒辨識好的集數會先沒有字幕。</p>` : ''}`;
+}
+// ---------- 影片字幕：用逐字稿的時間軸和中文翻譯做成字幕（雙語／英文／中文／關閉） ----------
+const isVideo = (u) => /\.(mp4|m4v|mov|webm)(\?|$)/i.test(u || '');
+const SUB_MODES = [['both', '雙語'], ['en', '英文'], ['zh', '中文'], ['off', '關閉']];
+function subMode() {
+  try { return localStorage.getItem('ep-submode') || 'both'; } catch { return 'both'; }
+}
+function buildSubs() {
+  const v = $('#pod-audio');
+  const t = L.tr;
+  if (!v || v.tagName !== 'VIDEO' || !t?.lines || t.audio !== v.dataset.key || !isFinite(v.duration) || !v.duration) return;
+  const mode = subMode();
+  const tr = (v._subTrack ||= v.addTextTrack('subtitles', '字幕', 'en'));
+  for (const c of [...(tr.cues || [])]) tr.removeCue(c);
+  tr.mode = mode === 'off' ? 'hidden' : 'showing';
+  if (mode === 'off') return;
+  let times;
+  try { times = timesOf(t, v.duration); } catch { return; }
+  t.lines.forEach((l, i) => {
+    const st = times[i];
+    const en = i + 1 < times.length ? times[i + 1] : t._end || v.duration;
+    if (st == null || !(en > st)) return;
+    const txt = mode === 'en' ? l.en : mode === 'zh' ? l.zh || l.en : [l.en, l.zh].filter(Boolean).join('\n');
+    if (!txt) return;
+    try { tr.addCue(new VTTCue(st, Math.min(en, st + 12), (l.ad ? '［廣告］' : '') + txt)); } catch {}
+  });
 }
 function bindPlayer() {
   const au = $('#pod-audio');
   if (!au) return;
   au.playbackRate = L.rate;
   $('#pod-rate').onchange = (e) => ((L.rate = +e.target.value), (au.playbackRate = L.rate));
+  const sm = $('#pod-submode');
+  if (sm) sm.onchange = (e) => { try { localStorage.setItem('ep-submode', e.target.value); } catch {} buildSubs(); };
   if (!au._trBound) {
     au._trBound = true;
     au.addEventListener('timeupdate', () => syncTranscript(false));
@@ -1118,6 +1150,8 @@ $('#view-listen').addEventListener('click', async (e) => {
     L.playPos = saved && !saved.done && saved.t > 10 ? saved.t : 0; // 上次聽到一半：從那裡接著聽
     renderPodcasts();
     $('#pod-audio')?.play().catch(() => {}); // 只有按播放鍵的時候才開始播
+    // 影片：自動載入逐字稿，字幕才出得來
+    if (isVideo(it.audio) && L.tr?.audio !== it.audio) $(`[data-tr="${ep.dataset.ep}"]`)?.click();
     return;
   }
   const trm = e.target.closest('[data-trmode]');
