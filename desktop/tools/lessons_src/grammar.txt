@@ -241,3 +241,26 @@ TIP: 不確定怎麼問時，最安全的開頭是 Can I ...? 或 Could you ...?
 Q: ___ does the train leave? || *When || Who || What || 問時間用 when。
 Q: 「要花多久時間？」 || *How long does it take? || How much time it takes? || How long it take? || 問花多久時間用 How long does it take?
 Q: ___ do you go to the beach? — Twice a week. || *How often || How long || How much || 回答是頻率，用 How often。
+
+=== can-could|can、could：能力和請求|🙏|初級
+can 和 could 後面都接原形動詞，用來說「會、能」和「可以嗎？」。
+
+## 能力：會、能
+> I can drive. || 我會開車。
+> She can't swim. || 她不會游泳。
+> I could read when I was five. || 我五歲就會讀書了。（could 是 can 的過去式）
+
+## 請求：可以…嗎？
+could 比 can 更客氣，對陌生人、主管用 could 比較好。
+> Can I sit here? || 我可以坐這裡嗎？
+> Could you help me, please? || 可以請你幫我一下嗎？
+> Could you say that again? || 可以再說一次嗎？
+
+## 回答
+> Sure. / Of course. || 當然可以。
+> Sorry, I can't. || 抱歉，我沒辦法。
+
+TIP: can 後面一定是原形：She can speaks 是錯的，要說 She can speak。
+Q: He can ___ three languages. || *speak || speaks || speaking || can 後面接原形動詞。
+Q: 對主管請求，比較客氣的是？ || *Could you check this, please? || Check this. || You can check this? || could 比 can 更有禮貌。
+Q: 「她不會開車」？ || *She can't drive. || She doesn't can drive. || She can no drive. || can 的否定是 can't／cannot。

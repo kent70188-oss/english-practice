@@ -200,3 +200,27 @@ TIP: 聽不清楚指示時，用 Just to check, ...? 重複一次你理解的內
 Q: 「我會晚到」最自然的說法是？ || *I'm running late. || I'm running fast. || I'm late running. || be running late 是「快遲到了、會晚到」。
 Q: 打電話自我介紹「我是 Kent」？ || *This is Kent speaking. || I am Kent speaking. || Here is Kent talking. || 電話裡說 This is ...，不說 I am ...。
 Q: 想請假，可以說？ || *Can I take Friday off? || Can I off Friday? || Can I holiday Friday? || take ... off 是「請…天假」。
+
+=== bank|銀行開戶與稅號|🏦|初中級
+剛到澳洲要辦的事：開銀行帳戶、申請稅號（TFN）、處理卡片問題。
+
+## 開戶
+> I'd like to open a bank account. || 我想開一個銀行帳戶。
+> I'm on a working holiday visa. Here's my passport. || 我是打工度假簽證，這是我的護照。
+> Can I get a debit card today? || 今天可以拿到金融卡嗎？
+
+## 稅號與薪水
+TFN 是澳洲的稅號，開始工作前要申請，給雇主之後薪水才會用正確的稅率扣稅。
+> I've applied for my TFN. || 我已經申請稅號了。
+> My employer needs my bank details. || 我的老闆需要我的銀行帳戶資料。
+> When do we get paid? || 我們什麼時候發薪水？
+
+## 卡片問題
+> I've lost my card. Can you block it? || 我的卡掉了，可以幫我停卡嗎？
+> My card isn't working. || 我的卡不能用。
+> I'd like to transfer money to Taiwan. || 我想匯錢回台灣。
+
+TIP: 澳洲人說 bank details 是指帳戶名稱、BSB（分行代碼）和帳號，發薪水時要給雇主。
+Q: TFN 是什麼？ || *澳洲的稅號 || 銀行帳號 || 電話號碼 || TFN 是 Tax File Number，工作前要先申請。
+Q: 卡片不見了想停卡？ || *I've lost my card. Can you block it? || My card is missing me. || I lose card, stop it. || block a card 是「停卡」。
+Q: 「我們什麼時候發薪水？」 || *When do we get paid? || When do we pay? || When are we salary? || get paid 是「領到薪水」。
