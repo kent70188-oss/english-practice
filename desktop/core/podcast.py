@@ -44,6 +44,7 @@ FEEDS = [
     {"id": "au-whv-oz", "group": "whv", "name": "Journey to Oz（移民故事）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/1845612.rss"},
     {"id": "bbc-conv", "group": "bbc", "name": "BBC Learning English Conversations（日常會話）", "level": "中級", "url": "itunes-search:Learning English Conversations BBC|conversations"},
     {"id": "bbc-easy", "group": "bbc", "name": "BBC Learning Easy English（短、簡單）", "level": "初級", "url": "itunes-search:Learning Easy English BBC|easy english"},
+    {"id": "ted-daily", "group": "general", "name": "TED Talks Daily（TED 演講，每個平日一則）", "level": "中高級", "url": "itunes:160904630|TED Talks Daily|ted talks daily"},
     {"id": "curious", "group": "general", "name": "English Learning for Curious Minds（有趣的世界知識）", "level": "中高級", "url": "itunes:1489301603|English Learning for Curious Minds|curious minds"},
     {"id": "send7", "group": "general", "name": "Simple English News Daily（7 分鐘簡易英文新聞）", "level": "中級", "url": "itunes-search:Simple English News Daily SEND7|simple english news"},
     {"id": "allears", "group": "general", "name": "All Ears English（美式日常會話）", "level": "中高級", "url": "itunes-search:All Ears English Podcast|all ears english"},
