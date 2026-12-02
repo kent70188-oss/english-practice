@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.9.0（手機版 12/02 21:30 更新）';
+const VERSION = '3.9.0（手機版 12/02 21:31 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -186,11 +186,13 @@ const twDeep = (o) => (typeof o === 'string' ? tw(o) : Array.isArray(o) ? o.map(
 
 // ---------- 翻譯：先找事先翻好的，沒有就在手機上直接連翻譯服務 ----------
 const tcache = () => read('translations', {});
+const inflight = new Map();
 async function liveTranslate(lines) {
   const q = lines.join('\n');
   try {
     const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q=' + encodeURIComponent(q);
-    const r = await fetch(u);
+    // 4 秒沒回應就改用備用翻譯，不要一直等
+    const r = await fetch(u, { signal: AbortSignal.timeout?.(4000) });
     if (r.ok) {
       const j = await r.json();
       const zh = j[0].map((x) => x[0]).join('');
@@ -203,7 +205,7 @@ async function liveTranslate(lines) {
   const out = [];
   for (const t of lines) {
     try {
-      const r = await fetch('https://api.mymemory.translated.net/get?langpair=en|zh-TW&q=' + encodeURIComponent(t.slice(0, 480)));
+      const r = await fetch('https://api.mymemory.translated.net/get?langpair=en|zh-TW&q=' + encodeURIComponent(t.slice(0, 480)), { signal: AbortSignal.timeout?.(6000) });
       out.push(r.ok ? (await r.json()).responseData?.translatedText || '' : '');
     } catch {
       out.push('');
@@ -386,7 +388,13 @@ const api = {
   translateText: async (t) => {
     t = (t || '').replace(/\s+/g, ' ').trim().slice(0, 2000);
     if (!t) return '';
-    return (await translateMany([t]))[t] || '';
+    // 同一句正在翻（例如反白時背景先開始翻）就等同一個結果，不重複連線
+    if (!inflight.has(t)) {
+      const p = translateMany([t]).then((o) => o[t] || '');
+      inflight.set(t, p);
+      p.finally(() => inflight.delete(t)).catch(() => {});
+    }
+    return inflight.get(t);
   },
   translateMany: (ts) => translateMany(ts),
   getCorpus: async () => {

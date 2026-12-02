@@ -143,22 +143,28 @@ export async function showWord(word, x, y, off) {
   place(x, y);
 }
 
+let sentSeq = 0;
 export async function showSentence(text, x, y) {
   const p = pop();
   const t = text.replace(/\s+/g, ' ').trim().slice(0, 1500);
-  // 反白的是片語（2～5 個字）→ 先查內建片語字典
+  // 翻譯跟片語字典同時開始查（以前是先查完片語才開始翻，片語要等兩次網路）
+  const seq = ++sentSeq;
+  const trP = ctx.api.translateText(t);
+  trP.catch(() => {});
+  p.innerHTML = `<div class="orig">${esc(t)}</div><div class="tr muted">翻譯中…</div>`;
+  place(x, y);
+  // 反白的是片語（2～5 個字）→ 片語字典有收就顯示片語解釋
   const bare = t.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '');
   if (/^[A-Za-z'-]+( [A-Za-z'-]+){1,4}$/.test(bare)) {
     try {
       const off = await ctx.api.lookupOffline?.(bare);
+      if (seq !== sentSeq) return;
       if (off?.kind === 'phrase') return showWord(bare, x, y, off);
     } catch {}
   }
-  p.innerHTML = `<div class="orig">${esc(t)}</div><div class="tr muted">翻譯中…</div>`;
-  place(x, y);
   try {
-    const zh = await ctx.api.translateText(t);
-    if (p.classList.contains('hidden')) return;
+    const zh = await trP;
+    if (seq !== sentSeq || p.classList.contains('hidden')) return;
     p.innerHTML = `<div class="orig">${esc(t)}</div><div class="tr">${esc(zh) || '沒有翻譯結果'}</div>
       <div class="pact"><button class="btn sm" data-say="${esc(t)}"><span class="ic">${icon('speaker')}</span>聽英文</button></div><div class="phint">機器翻譯，僅供參考</div>`;
   } catch (e) {
@@ -234,6 +240,7 @@ document.addEventListener('mouseup', (e) => {
 // 手機：拖動選取範圍的把手時不會有「放開手指」，所以改成選取範圍停下來 0.8 秒後才翻譯（每次改變選取都會重新翻）
 if (COARSE) {
   let selT = null;
+  let preT = null;
   let closeT = null;
   let touching = false;
   let inPop = 0;
@@ -255,14 +262,20 @@ if (COARSE) {
     }
     clearTimeout(closeT);
     const fire = () => {
-      if (touching) return (selT = setTimeout(fire, 300)); // 手指還在螢幕上（正在拉把手）：等放開
+      if (touching) return (selT = setTimeout(fire, 150)); // 手指還在螢幕上（正在拉把手）：等放開
       const sel = getSelection();
       if (!sel.rangeCount || sel.isCollapsed) return;
       const n = sel.anchorNode?.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
       if (!n || n.closest?.('#pop, input, textarea')) return;
       handleSelection(n, innerWidth / 2, innerHeight / 3, null);
     };
-    selT = setTimeout(fire, 800);
+    // 選取停 0.2 秒就先在背景開始翻（還不顯示），0.45 秒沒再動才跳出翻譯框；這時翻譯多半已經回來了
+    clearTimeout(preT);
+    preT = setTimeout(() => {
+      const t = getSelection().toString().replace(/\s+/g, ' ').trim();
+      if (t.includes(' ') && /[A-Za-z]/.test(t) && t.length <= 1500) ctx.api.translateText(t.slice(0, 1500)).catch(() => {});
+    }, 200);
+    selT = setTimeout(fire, 450);
   });
 }
 // 鍵盤選取（Shift＋方向鍵）後按 Enter 也可以翻譯
