@@ -132,3 +132,25 @@ TIP: 「我迷路了」是 I'm lost（形容詞），不是 I lost（那是「�
 Q: I ___ my wallet yesterday. （弄丟） || *lost || missed || loosed || 弄丟東西用 lose，過去式 lost。
 Q: Hurry up or we'll ___ the train! || *miss || lose || lost || 錯過車班用 miss。
 Q: 「我迷路了」？ || *I'm lost. || I lost. || I'm missing. || 迷路用 be lost。
+
+=== job-work|job 和 work（工作）|💼|初級
+job 和 work 都是「工作」，但 job 是可數名詞（一份工作），work 當名詞是不可數（工作這件事）。
+
+## job：一份工作（可數）
+> I'm looking for a job. || 我在找一份工作。
+> She has two part-time jobs. || 她有兩份兼職工作。
+> What's your job? || 你做什麼工作？
+
+## work：工作這件事、上班的地方（不可數）
+> I have a lot of work today. || 我今天工作很多。
+> I'm at work. || 我在上班。
+> I go to work by bus. || 我搭公車上班。
+
+## work 當動詞
+> I work at a cafe. || 我在咖啡廳工作。
+> This machine doesn't work. || 這台機器壞了。（work 也有「運作」的意思）
+
+TIP: 不能說 a work 或 works（指工作量時），要說 a job 或 some work。
+Q: I found a new ___. || *job || work || works || 一份工作用 a job。
+Q: I have too much ___ today. || *work || job || jobs || 工作量是 work，不可數。
+Q: The printer doesn't ___. （壞了） || *work || job || working || work 當動詞也有「運作」的意思。

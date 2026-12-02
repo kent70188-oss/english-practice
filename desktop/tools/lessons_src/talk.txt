@@ -249,3 +249,27 @@ TIP: 農場常見兩種算薪方式：hourly rate（時薪）和 piece rate（�
 Q: We're paid by the bin. 意思是？ || *我們按箱計酬 || 我們用垃圾桶付錢 || 我們領現金 || by the bin 是「按一箱」計算，屬於按件計酬。
 Q: 想請別人示範？ || *Can you show me how to do it? || Can you look me do it? || Show me do it how? || show someone how to do 是「示範怎麼做」。
 Q: piece rate 是指？ || *按件計酬 || 時薪 || 加班費 || piece rate 依做的數量算錢。
+
+=== phone|辦手機門號與網路|📱|初級
+剛到澳洲辦 SIM 卡、儲值、處理網路問題時用的句子。
+
+## 買 SIM 卡
+> I'd like a prepaid SIM card, please. || 我想買一張預付卡。
+> How much data does this plan have? || 這個方案有多少流量？
+> Does it include international calls? || 有包含國際電話嗎？
+> How long does the plan last? || 這個方案可以用多久？
+
+## 儲值與帳單
+> I need to top up my phone. || 我要幫手機儲值。
+> My data has run out. || 我的流量用完了。
+> Is it a contract or prepaid? || 是綁約還是預付？
+
+## 網路問題
+> What's the Wi-Fi password? || Wi-Fi 密碼是什麼？
+> I can't connect to the internet. || 我連不上網路。
+> My phone has no signal here. || 我的手機在這裡沒訊號。
+
+TIP: 澳洲常說 top up 是「儲值」，plan 是「資費方案」。偏遠地區（農場）訊號不好，選電信公司前可以先問當地人哪一家訊號最好。
+Q: top up 在手機上是指？ || *儲值 || 往上滑 || 開機 || top up 是加值、儲值。
+Q: 「我的流量用完了」？ || *My data has run out. || My data is finish. || My data ran away. || run out 是「用完」。
+Q: prepaid 是什麼意思？ || *預付的 || 已經付過的帳單 || 免費的 || prepaid 是先付錢再用。
