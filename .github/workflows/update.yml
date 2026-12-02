@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/podcast data/papers data/catalog.json data/media data/corpus.json data/v7000_ex.json
+          git add data/podcast data/papers data/catalog.json data/media data/corpus.json data/v7000_ex.json data/videos-yt.json
           git diff --cached --quiet && exit 0
           git commit -q -m "自動更新：逐字稿對時（$(date +%F)）"
           # 跟別人剛推上去的資料衝突時，以這次新產生的為準；推不上去就重試
@@ -61,7 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/podcast data/papers data/catalog.json data/media data/words data/corpus.json data/v7000_ex.json
+          git add data/podcast data/papers data/catalog.json data/media data/words data/corpus.json data/v7000_ex.json data/videos-yt.json
           git diff --cached --quiet && exit 0
           git commit -q -m "自動更新（$(date +%F)）"
           for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
