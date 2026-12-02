@@ -20,6 +20,7 @@ import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, s
 import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wordTimes, alignWords, extraLines } from './align.js';
 import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
+import { renderLessons } from './lessons.js';
 import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
 import { homeCard, weekReport } from './v7000.js';
@@ -48,7 +49,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ---------- 導覽 ----------
-const PAGES = ['home', 'library', 'wrong', 'words', 'listen', 'video', 'history', 'settings', 'exam'];
+const PAGES = ['home', 'library', 'wrong', 'words', 'listen', 'lessons', 'video', 'history', 'settings', 'exam'];
 let curTab = 'home';
 export function showTab(tab, { fromBack = false } = {}) {
   if (!fromBack && curTab && curTab !== tab) navPush();
@@ -74,6 +75,7 @@ export function showTab(tab, { fromBack = false } = {}) {
   if (tab === 'settings' && deskCloud) deskCloud.mount($('#cloud-box-desk'));
   if (tab === 'listen') renderListen();
   if (tab === 'video') renderVideos();
+  if (tab === 'lessons') renderLessons();
   if (tab === 'settings') renderSettings();
   updateBadges();
 }

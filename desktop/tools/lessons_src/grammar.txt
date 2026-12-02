@@ -1,0 +1,243 @@
+@cat grammar|基礎文法|📘|從最常用的文法開始，每課一個重點，看例句比背規則更好懂。
+
+=== be|be 動詞：am、is、are|🧩|初級
+be 動詞是「是、在」的意思，用來說明身分、狀態、位置。主詞不同，be 動詞就不同。
+
+## 三種形式
+I 配 am；he、she、it 和單數名詞配 is；you、we、they 和複數名詞配 are。
+> I am a student. || 我是學生。
+> She is tired. || 她很累。
+> They are in the kitchen. || 他們在廚房。
+
+## 否定和問句
+否定在 be 動詞後面加 not；問句把 be 動詞放到最前面。
+> I'm not hungry. || 我不餓。
+> Is he your boss? || 他是你的老闆嗎？
+> Are you ready? || 你準備好了嗎？
+
+## 縮寫
+口語常用縮寫：I'm、you're、he's、it's、we're、they're、isn't、aren't。
+> It's hot today. || 今天很熱。
+> We aren't busy. || 我們不忙。
+
+TIP: 中文常省略「是」（我很累），英文不能省：要說 I am tired，不能說 I tired。
+Q: My friends ___ from Japan. || *are || is || am || friends 是複數，用 are。
+Q: 「我不餓」哪一句對？ || *I'm not hungry. || I not hungry. || I don't hungry. || 形容詞前面要有 be 動詞，否定加 not。
+Q: ___ she a nurse? || *Is || Are || Does || she 用 is，問句把 is 放前面。
+
+=== present|現在簡單式：每天、習慣|🔁|初級
+說習慣、常做的事、不變的事實時用現在簡單式。
+
+## 基本用法
+主詞是 he、she、it 或單數名詞時，動詞要加 s 或 es。
+> I work in a cafe. || 我在咖啡廳工作。
+> She works on weekends. || 她週末上班。
+> The bus leaves at 8. || 公車 8 點開。
+
+## 否定和問句
+用 do／does 幫忙；用了 does 之後，動詞變回原形。
+> I don't like coffee. || 我不喜歡咖啡。
+> He doesn't drive. || 他不開車。
+> Do you live near here? || 你住這附近嗎？
+> Does she speak English? || 她會說英文嗎？
+
+## 常一起出現的字
+always（總是）、usually（通常）、often（常常）、sometimes（有時）、never（從不）、every day（每天）。
+> I usually get up at seven. || 我通常七點起床。
+> We never eat out on Mondays. || 我們星期一從不外食。
+
+TIP: 最常犯的錯是忘記第三人稱加 s：He work → He works。
+Q: She ___ in a hotel. || *works || work || working || she 是第三人稱單數，動詞加 s。
+Q: ___ he like sushi? || *Does || Do || Is || he 的問句用 does，後面動詞用原形 like。
+Q: 「我從不喝酒」？ || *I never drink alcohol. || I don't never drink alcohol. || I never drinks alcohol. || never 本身就是否定，不用再加 don't。
+
+=== progressive|現在進行式：正在做|⏳|初級
+說「現在正在做」的事，用 be 動詞 + 動詞 ing。
+
+## 正在發生的事
+> I'm cooking dinner. || 我正在煮晚餐。
+> It's raining. || 正在下雨。
+> They're waiting for the bus. || 他們在等公車。
+
+## 這段時間的事
+不一定是這一秒，也可以是最近這陣子。
+> I'm working at a farm this month. || 這個月我在農場工作。
+> She's studying English these days. || 她最近在學英文。
+
+## 和現在簡單式比較
+習慣用現在簡單式，正在發生用進行式。
+> I usually walk to work, but today I'm taking the bus. || 我平常走路上班，但今天搭公車。
+
+TIP: like、know、want、need 這類「狀態」動詞通常不用進行式：說 I want a coffee，不說 I'm wanting a coffee。
+Q: Look! The baby ___. || *is sleeping || sleeps || sleep || Look! 表示現在正在發生，用進行式。
+Q: 哪一句是對的？ || *I know the answer. || I'm knowing the answer. || I knowing the answer. || know 是狀態動詞，不用進行式。
+Q: 「這個月我在農場工作」？ || *I'm working at a farm this month. || I work at a farm now month. || I'm work at a farm this month. || 這陣子暫時的事用進行式 be + ing。
+
+=== past|過去簡單式：昨天、上週|⏮️|初級
+說已經結束的過去的事，動詞用過去式。
+
+## 規則動詞加 ed
+> I worked yesterday. || 我昨天有上班。
+> We watched a movie last night. || 我們昨晚看了電影。
+
+## 常見不規則動詞
+go → went、have → had、get → got、eat → ate、see → saw、buy → bought、take → took、come → came。
+> I went to the beach on Sunday. || 我星期天去了海灘。
+> She bought a new phone. || 她買了新手機。
+
+## 否定和問句
+用 did 幫忙，動詞變回原形。
+> I didn't sleep well. || 我沒睡好。
+> Did you get paid? || 你領到薪水了嗎？
+
+TIP: 用了 did 就不要再用過去式：Did you went? 是錯的，要說 Did you go?
+Q: I ___ to Sydney last year. || *went || go || goed || go 的過去式是 went。
+Q: ___ you see the email? || *Did || Do || Was || 過去的問句用 did。
+Q: 「我昨天沒上班」？ || *I didn't work yesterday. || I didn't worked yesterday. || I not worked yesterday. || didn't 後面動詞用原形。
+
+=== future|未來：will 和 be going to|⏭️|初級
+說未來的事有兩種常見說法，意思有一點不同。
+
+## will：當下決定、承諾、預測
+> I'll call you tonight. || 我今晚打給你。
+> I think it will rain tomorrow. || 我覺得明天會下雨。
+> Don't worry, I'll help you. || 別擔心，我會幫你。
+
+## be going to：已經計畫好的事
+> I'm going to move to Melbourne next month. || 我下個月要搬去墨爾本。
+> We're going to visit the farm on Saturday. || 我們星期六要去農場。
+
+## 現在進行式也能說未來
+已經安排好時間的事，口語常用進行式。
+> I'm starting my new job on Monday. || 我星期一開始新工作。
+
+TIP: 口語裡 going to 常唸成 gonna，聽到 I'm gonna... 就是 I'm going to...。
+Q: 電話響了，你說「我來接」？ || *I'll get it. || I'm going to get it. || I get it tomorrow. || 當下決定的事用 will。
+Q: 「我下個月要搬家（已經計畫好）」？ || *I'm going to move next month. || I move next month will. || I will moving next month. || 已計畫好的事用 be going to。
+Q: gonna 是什麼的口語唸法？ || *going to || go now || gone to || gonna = going to。
+
+=== prep-time|介系詞：時間的 in、on、at|🕒|初級
+in、on、at 都可以表示時間，範圍從大到小：in（月、年、季節）> on（日期、星期）> at（時刻）。
+
+## at：時刻
+> at 7 o'clock || 在 7 點
+> at night || 在晚上
+> at the weekend || 在週末（英式、澳式說法）
+
+## on：某一天
+> on Monday || 在星期一
+> on 25 December || 在 12 月 25 日
+> on my birthday || 在我生日那天
+
+## in：一段比較長的時間
+> in July || 在七月
+> in 2027 || 在 2027 年
+> in the morning || 在早上
+> in summer || 在夏天
+
+TIP: 有 every、next、last、this 的時候不用介系詞：說 next Monday，不說 on next Monday。
+Q: The shop opens ___ 9 am. || *at || on || in || 時刻用 at。
+Q: I was born ___ May. || *in || on || at || 月份用 in。
+Q: 「下週一見」哪一句對？ || *See you next Monday. || See you on next Monday. || See you at next Monday. || next 前面不用介系詞。
+
+=== prep-place|介系詞：地點與位置|📍|初級
+說東西在哪裡、人在哪裡。
+
+## in、on、at
+in 是「在裡面」，on 是「在表面上」，at 是「在某個點、某個地方」。
+> The keys are in my bag. || 鑰匙在我包包裡。
+> Your phone is on the table. || 你的手機在桌上。
+> I'm at the bus stop. || 我在公車站。
+
+## 位置
+next to（旁邊）、between（中間）、behind（後面）、in front of（前面）、opposite（對面）、under（下面）。
+> The bank is next to the post office. || 銀行在郵局旁邊。
+> The cafe is opposite the station. || 咖啡廳在車站對面。
+> The cat is under the bed. || 貓在床底下。
+
+## 交通工具
+大的、可以走動的用 on，小的用 in。
+> I'm on the bus. || 我在公車上。
+> She's in the car. || 她在車裡。
+
+TIP: at home、at work、at school 不加 the，這是固定說法。
+Q: The milk is ___ the fridge. || *in || on || at || 在冰箱「裡面」用 in。
+Q: I'm ___ work now. || *at || in || on || at work 是固定說法「在上班」。
+Q: 「我在火車上」？ || *I'm on the train. || I'm in the train. || I'm at train. || 火車、公車、飛機用 on。
+
+=== articles|冠詞：a、an、the|🔤|初中級
+a／an 是「一個（不特定的）」，the 是「那個（彼此都知道的）」。
+
+## a 和 an
+看「發音」不是看字母：母音開頭用 an。
+> a banana || 一根香蕉
+> an apple || 一顆蘋果
+> an hour || 一個小時（h 不發音）
+> a university || 一所大學（u 唸 ju）
+
+## the：特定的那個
+第一次提到用 a，之後再提到就用 the；大家都知道是哪一個也用 the。
+> I bought a shirt. The shirt is blue. || 我買了一件襯衫。那件襯衫是藍色的。
+> Can you close the door? || 你可以關門嗎？（就是這扇門）
+> The sun is very strong in Australia. || 澳洲的太陽很強。
+
+## 不用冠詞
+一般說法的複數名詞、不可數名詞、三餐、語言不用冠詞。
+> I like dogs. || 我喜歡狗。
+> We have lunch at 12. || 我們 12 點吃午餐。
+> She speaks English. || 她會說英文。
+
+TIP: 中文沒有冠詞，最容易漏掉 a。單數可數名詞前面幾乎一定要有 a、the 或 my 這類字。
+Q: I need ___ umbrella. || *an || a || the || umbrella 是母音開頭，用 an。
+Q: 「我喜歡貓（一般說法）」？ || *I like cats. || I like the cats. || I like a cats. || 泛指一類用複數，不加 the。
+Q: She is ___ honest person. || *an || a || the || honest 的 h 不發音，開頭是母音，用 an。
+
+=== countable|可數與不可數名詞|🔢|初中級
+英文名詞分成可以一個一個數的（可數）和不能直接數的（不可數），用法不同。
+
+## 可數名詞
+可以加 a、可以變複數。
+> an egg → two eggs || 一顆蛋 → 兩顆蛋
+> a job → many jobs || 一份工作 → 很多工作
+
+## 不可數名詞
+不能加 a、沒有複數，數量用單位表示。常見的有 water、money、information、advice、furniture、luggage、work。
+> some water / a bottle of water || 一些水／一瓶水
+> a piece of advice || 一個建議
+> How much money do you have? || 你有多少錢？
+
+## much、many、a few、a little
+many、a few 配可數；much、a little 配不可數。
+> How many people are coming? || 有幾個人要來？
+> I only have a little time. || 我只有一點點時間。
+> There are a few problems. || 有幾個問題。
+
+TIP: luggage、information、advice 在英文是不可數，不能說 luggages、informations、advices。
+Q: How ___ water do you drink a day? || *much || many || a few || water 是不可數，用 much。
+Q: 哪一個是對的？ || *some information || an information || informations || information 不可數。
+Q: I have ___ friends in Perth. || *a few || a little || much || friends 可數，用 a few。
+
+=== questions|問句：Wh- 問句|❓|初級
+用 what、where、when、who、why、how 開頭問問題。
+
+## 常用疑問詞
+> What time is it? || 現在幾點？
+> Where do you live? || 你住在哪裡？
+> When does the shop close? || 店幾點關門？
+> Who is your manager? || 誰是你的經理？
+> Why are you late? || 你為什麼遲到？
+
+## how 的各種問法
+> How much is it? || 多少錢？
+> How many hours do you work? || 你工作幾個小時？
+> How long does it take? || 要花多久時間？
+> How often do you go to the gym? || 你多久去一次健身房？
+
+## 問句的順序
+疑問詞 + do／does／did 或 be 動詞 + 主詞 + 動詞。
+> Where did you go last weekend? || 你上週末去哪裡？
+
+TIP: 不確定怎麼問時，最安全的開頭是 Can I ...? 或 Could you ...?，幾乎什麼情況都能用。
+Q: ___ does the train leave? || *When || Who || What || 問時間用 when。
+Q: 「要花多久時間？」 || *How long does it take? || How much time it takes? || How long it take? || 問花多久時間用 How long does it take?
+Q: ___ do you go to the beach? — Twice a week. || *How often || How long || How much || 回答是頻率，用 How often。

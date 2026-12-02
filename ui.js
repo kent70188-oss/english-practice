@@ -97,6 +97,7 @@ const P = {
   shrink: '<path d="M7.5 3.5v4h-4M12.5 3.5v4h4M7.5 16.5v-4h-4M12.5 16.5v-4h4"/>',
   clock: '<circle cx="10" cy="10" r="6.5"/><path d="M10 6.5V10l2.3 1.5"/>',
   trash: '<path d="M4 6h12M8 6V4.5h4V6M5.5 6l.8 10h7.4l.8-10"/>',
+  lesson: '<path d="M3 5.5L10 3l7 2.5L10 8 3 5.5z"/><path d="M6 7v4.5c0 1.2 1.8 2.5 4 2.5s4-1.3 4-2.5V7"/><path d="M17 5.5v5"/>',
   video: '<rect x="2.5" y="4.5" width="11" height="11" rx="2"/><path d="M13.5 8.5l4-2.5v8l-4-2.5"/>',
   headphones: '<path d="M4 13v-2.5a6 6 0 0 1 12 0V13"/><rect x="3" y="12.5" width="3.5" height="5" rx="1.2"/><rect x="13.5" y="12.5" width="3.5" height="5" rx="1.2"/>',
   speaker: '<path d="M3.5 8h3l4-3v10l-4-3h-3z"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.5 5.5a6.3 6.3 0 0 1 0 9"/>',

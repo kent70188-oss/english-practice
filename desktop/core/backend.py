@@ -731,7 +731,7 @@ class Backend:
 
     # ---------- 題庫索引（掃描所有考卷的文字，查單字出現在哪一題） ----------
     # ---------- 備份：跟手機版同一種格式，電腦和手機可以互相匯入 ----------
-    SYNC = ("history", "progress", "wrongbook", "vocab", "v7000", "settings", "translations", "kv-listen")
+    SYNC = ("history", "progress", "wrongbook", "vocab", "v7000", "settings", "translations", "kv-listen", "kv-lessons")
 
     def backup_data(self):
         """手機版備份格式：{"app", "version", "at", "ls": {"ep-名稱": JSON 字串}, "files": []}"""

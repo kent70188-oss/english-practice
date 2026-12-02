@@ -1,0 +1,113 @@
+@cat confusing|易混淆字|⚖️|中文翻譯一樣、但英文用法不同的字，一組一組比較最清楚。
+
+=== borrow-lend|borrow 和 lend（借）|🔄|初級
+中文都叫「借」，方向不一樣：borrow 是「借進來」，lend 是「借出去」。
+
+## borrow：向別人借
+> Can I borrow your pen? || 我可以借你的筆嗎？
+> I borrowed $20 from my friend. || 我跟朋友借了 20 塊。
+
+## lend：借給別人
+> Can you lend me your pen? || 你可以借我你的筆嗎？
+> I lent him my car. || 我把車借給他。
+
+TIP: 記法：borrow from（從…借），lend to（借給…）。lend 的過去式是 lent。
+Q: Can I ___ your charger? （我向你借） || *borrow || lend || rent || 自己向別人借用 borrow。
+Q: Could you ___ me $10? || *lend || borrow || give back || 請別人借給你用 lend me。
+Q: lend 的過去式是？ || *lent || lended || lend || lend → lent → lent。
+
+=== say-tell|say、tell、speak、talk（說）|🗣️|初中級
+四個都是「說」，搭配不同。
+
+## say：說出內容
+後面直接接說的話，不直接接人。
+> She said she was tired. || 她說她很累。
+> What did he say? || 他說了什麼？
+
+## tell：告訴「某人」
+後面要接人。
+> Tell me the truth. || 告訴我實話。
+> He told me to wait. || 他叫我等一下。
+
+## speak 和 talk
+speak 比較正式，也用在「會說某種語言」；talk 是聊天、交談。
+> Do you speak English? || 你會說英文嗎？
+> Can I talk to you for a minute? || 我可以跟你聊一下嗎？
+
+TIP: 錯誤常見句：He said me... → 要說 He told me... 或 He said to me...。
+Q: He ___ me he was busy. || *told || said || spoke || 後面直接接人（me）用 tell。
+Q: What did she ___? || *say || tell || talk || 問說了什麼內容用 say。
+Q: Do you ___ Chinese? || *speak || say || tell || 會說某種語言用 speak。
+
+=== bored-boring|-ed 和 -ing 形容詞|😴|初級
+bored／boring、tired／tiring、interested／interesting：-ed 是「人的感覺」，-ing 是「事情讓人有這種感覺」。
+
+## -ed：人覺得…
+> I'm bored. || 我覺得很無聊。
+> She's interested in art. || 她對藝術有興趣。
+> We were tired after work. || 下班後我們很累。
+
+## -ing：東西、事情令人…
+> This movie is boring. || 這部電影很無聊。
+> The tour was really interesting. || 這趟導覽很有趣。
+> Farm work is tiring. || 農場的工作很累人。
+
+TIP: 說 I'm boring 是「我是個無聊的人」，想說「我好無聊」要說 I'm bored！
+Q: 「我好無聊」？ || *I'm bored. || I'm boring. || I bore. || 人的感覺用 -ed。
+Q: The job was very ___. （很累人） || *tiring || tired || tire || 事情讓人累用 -ing。
+Q: I'm ___ in Australian history. || *interested || interesting || interest || 人對某事有興趣用 interested in。
+
+=== see-look-watch|see、look、watch（看）|👁️|初級
+三個都是「看」，用法不一樣。
+
+## see：看到（自然看見）
+> I can see the beach from my room. || 從我房間看得到海灘。
+> Did you see that? || 你有看到嗎？
+
+## look：刻意去看（後面接 at）
+> Look at this photo! || 看這張照片！
+> She looked at the menu. || 她看了菜單。
+
+## watch：看一段時間、會動的東西
+> We watched a movie. || 我們看了一部電影。
+> I like watching football. || 我喜歡看足球。
+
+TIP: 看電影可以說 watch a movie 或 see a movie（去電影院看），但看電視一定是 watch TV。
+Q: ___ at me! || *Look || See || Watch || 刻意看某個東西用 look at。
+Q: I ___ TV every night. || *watch || see || look || 看電視用 watch。
+Q: I can't ___ anything. It's too dark. || *see || look || watch || 「看得到、看不到」用 see。
+
+=== hear-listen|hear 和 listen（聽）|👂|初級
+hear 是「聽到」（自然傳進耳朵），listen 是「注意聽」（刻意去聽，後面接 to）。
+
+## hear
+> Can you hear me? || 你聽得到我嗎？
+> I heard a noise outside. || 我聽到外面有聲音。
+
+## listen
+> Listen to me. || 聽我說。
+> I listen to podcasts on the bus. || 我在公車上聽 Podcast。
+
+TIP: listen 後面有受詞時一定要加 to：listen to music，不能說 listen music。
+Q: I ___ to music every day. || *listen || hear || listen to to || listen to + 東西。
+Q: Sorry, I can't ___ you. It's too noisy. || *hear || listen || listen to || 聽不聽得到用 hear。
+Q: 「聽我說」？ || *Listen to me. || Hear me. || Listen me. || 要人注意聽用 listen to。
+
+=== fun-much|fun 和 funny、a lot of 和 too much|🎈|初中級
+兩組常被用錯的字。
+
+## fun 和 funny
+fun 是「好玩、愉快的」，funny 是「好笑的」。
+> The party was fun. || 派對很好玩。
+> He told a funny story. || 他講了一個好笑的故事。
+
+## a lot of 和 too much、too many
+a lot of 是「很多（中性）」，too much／too many 是「太多（有問題）」。
+> There are a lot of jobs in summer. || 夏天有很多工作。
+> I ate too much. || 我吃太多了。
+> There are too many people here. || 這裡人太多了。
+
+TIP: 說 The trip was funny 是「這趟旅行很好笑」，想說「很好玩」要用 fun。
+Q: We had a lot of ___ at the beach. || *fun || funny || funs || have fun 是「玩得開心」，fun 不可數。
+Q: That joke is so ___! || *funny || fun || fan || 笑話「好笑」用 funny。
+Q: 「我花太多錢了」？ || *I spent too much money. || I spent too many money. || I spent a lot too money. || money 不可數，用 too much。
