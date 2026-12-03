@@ -273,3 +273,28 @@ TIP: 澳洲常說 top up 是「儲值」，plan 是「資費方案」。偏遠�
 Q: top up 在手機上是指？ || *儲值 || 往上滑 || 開機 || top up 是加值、儲值。
 Q: 「我的流量用完了」？ || *My data has run out. || My data is finish. || My data ran away. || run out 是「用完」。
 Q: prepaid 是什麼意思？ || *預付的 || 已經付過的帳單 || 免費的 || prepaid 是先付錢再用。
+
+=== emergency|緊急狀況與求助|🚨|初級
+遇到危險、受傷、東西被偷時要會說的句子。澳洲的緊急電話是 000（警察、救護車、消防）。
+
+## 打 000
+接通後對方會先問你要哪一種服務，再問地址。
+> I need an ambulance. || 我需要救護車。
+> There's a fire. || 失火了。
+> I need the police. || 我需要警察。
+> The address is 12 King Street, Cairns. || 地址是凱恩斯國王街 12 號。
+
+## 向路人求助
+> Help! || 救命！
+> Can you call an ambulance, please? || 可以幫我叫救護車嗎？
+> I'm lost. Can you help me? || 我迷路了，可以幫我嗎？
+
+## 東西不見、被偷
+> My wallet has been stolen. || 我的皮夾被偷了。
+> I want to report a theft. || 我要報案（東西被偷）。
+> I lost my passport. || 我的護照不見了。
+
+TIP: 不是緊急狀況、但需要警察時，打 131 444（警察一般專線）。護照遺失要找台灣駐澳洲的辦事處補辦。
+Q: 澳洲的緊急電話是？ || *000 || 911 || 119 || 澳洲是 000。
+Q: 「我需要救護車」？ || *I need an ambulance. || I need a hospital car. || I want doctor car. || ambulance 是救護車。
+Q: My wallet has been stolen. 意思是？ || *我的皮夾被偷了 || 我的皮夾掉了 || 我買了新皮夾 || stolen 是 steal（偷）的過去分詞。

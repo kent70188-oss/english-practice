@@ -286,3 +286,30 @@ TIP: 比較的對象前面用 than：bigger than，不是 bigger then。
 Q: Melbourne is ___ than Perth. （冷） || *colder || more cold || coldest || 短形容詞加 -er。
 Q: This is ___ restaurant in town. （最好的） || *the best || the better || the goodest || good 的最高級是 the best。
 Q: The bus is ___ than a taxi. （便宜） || *cheaper || more cheap || cheapest || cheap 是短字，用 cheaper。
+
+=== have-to|have to、must、should（必須、應該）|📌|初中級
+說「必須」和「應該」的三種常用說法，語氣強弱不同。
+
+## have to：必須（外在規定）
+規定、工作要求，口語最常用 have to。
+> I have to work on Saturday. || 我星期六必須上班。
+> You have to wear a helmet. || 你必須戴安全帽。
+> Do I have to pay now? || 我現在就要付錢嗎？
+
+## must：必須（很強、正式，常在告示上）
+> You must show your ID. || 你必須出示證件。
+> Staff must wash their hands. || 員工必須洗手。
+
+## should：應該（建議）
+> You should wear sunscreen. || 你應該擦防曬。
+> You shouldn't swim here. || 你不應該在這裡游泳。
+
+## don't have to 和 mustn't 不一樣
+don't have to 是「不必」，mustn't 是「不可以」。
+> You don't have to come. || 你不用來。
+> You mustn't smoke here. || 這裡禁止抽菸。
+
+TIP: 給別人建議時用 should 最自然，用 must 會聽起來像命令。
+Q: You ___ wear sunscreen. It's very sunny. （建議） || *should || must not || don't have to || 給建議用 should。
+Q: You don't have to pay. 意思是？ || *你不必付錢 || 你不可以付錢 || 你一定要付錢 || don't have to 是「不必」。
+Q: 「我明天必須早起」？ || *I have to get up early tomorrow. || I have get up early tomorrow. || I must to get up early tomorrow. || have to + 原形；must 後面不加 to。

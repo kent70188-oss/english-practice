@@ -15,7 +15,7 @@ CHANNELS = [
      "澳洲 ABC 給學生看的新聞，每則幾分鐘，講話清楚，最適合練澳洲腔。"),
     ("yt-abcin", "au", "ABC News In-depth", "UCxcrzzhQDj5zKJbXfIscCtg", "中高級",
      "澳洲 ABC 的深度報導：澳洲社會、生活費、工作、環境議題，講得清楚、有英文字幕。"),
-    ("yt-aussie", "au", "Aussie English", "@AussieEnglish", "初中級",
+    ("yt-aussie", "au", "Aussie English", "video:q3bj7Cey5ns", "初中級",
      "澳洲老師 Pete 的頻道：澳洲口音、俚語、文化，很多打工度假和移居的主題。"),
     ("yt-bbcle", "uk", "BBC Learning English", "@bbclearningenglish", "初級～中高級",
      "BBC 的英語教學頻道：6 Minute English、新聞英語、日常會話、職場短劇。"),
@@ -37,6 +37,12 @@ def get(url):
 def channel_id(spec):
     if spec.startswith("UC"):
         return spec
+    if spec.startswith("video:"):  # 用頻道上的某一支影片找出頻道 ID
+        html = get(f"https://www.youtube.com/watch?v={spec[6:]}")
+        m = re.search(r'"channelId":"(UC[\w-]{22})"', html) or re.search(r'"externalChannelId":"(UC[\w-]{22})"', html)
+        if not m:
+            raise ValueError(f"找不到 {spec} 的頻道 ID")
+        return m.group(1)
     html = get(f"https://www.youtube.com/{spec}")
     m = re.search(r'"(?:channelId|externalId)":"(UC[\w-]{22})"', html) or re.search(r'channel/(UC[\w-]{22})', html)
     if not m:
@@ -66,6 +72,8 @@ def main(data):
     for cid_, group, name, spec, level, desc in CHANNELS:
         try:
             ytid, vids = fetch(spec)
+            if not vids:
+                raise ValueError("頻道沒有影片")
             # 留住以前抓過的影片（RSS 只有最新 15 支），最多 40 支
             seen = {v["id"] for v in vids}
             vids += [v for v in old_ch.get(cid_, {}).get("videos", []) if v["id"] not in seen]
