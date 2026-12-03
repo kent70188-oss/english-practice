@@ -7,6 +7,7 @@ on:
     paths: ['.github/run-now']   # 改這個檔案就會馬上跑一次
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: data-update
   cancel-in-progress: false
@@ -37,6 +38,13 @@ jobs:
         run: timeout 25m python desktop/tools/build_web_data.py data --podcasts || true
       - name: 英語影片：官方 YouTube 頻道的最新影片清單（App 用官方嵌入播放器播放）
         run: timeout 5m python desktop/tools/web_youtube.py data || true
+      - name: 清掉舊的網站部署暫存檔（每次更新網站 GitHub 會留一份約 200 MB 的副本，只留最新 2 份）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '[.artifacts[]|select(.name=="github-pages")]|sort_by(.created_at)|reverse|.[2:]|.[].id' \
+            | while read id; do gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" >/dev/null || true; done
+          true
       - name: 檢查有沒有新的考卷（考試單位公布新的考卷就會加進來）
         run: |
           timeout 15m python desktop/tools/build_web_data.py data --papers || true
