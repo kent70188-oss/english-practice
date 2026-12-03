@@ -313,3 +313,26 @@ TIP: 給別人建議時用 should 最自然，用 must 會聽起來像命令。
 Q: You ___ wear sunscreen. It's very sunny. （建議） || *should || must not || don't have to || 給建議用 should。
 Q: You don't have to pay. 意思是？ || *你不必付錢 || 你不可以付錢 || 你一定要付錢 || don't have to 是「不必」。
 Q: 「我明天必須早起」？ || *I have to get up early tomorrow. || I have get up early tomorrow. || I must to get up early tomorrow. || have to + 原形；must 後面不加 to。
+
+=== present-perfect|現在完成式：have done|✅|初中級
+現在完成式（have／has + 過去分詞）連接過去和現在：說「到現在為止的經驗」、「剛做完」、「從以前持續到現在」。
+
+## 經驗：有沒有做過
+> Have you ever been to Melbourne? || 你去過墨爾本嗎？
+> I've never seen a kangaroo. || 我從來沒看過袋鼠。
+> She has worked on a farm before. || 她以前在農場工作過。
+
+## 剛做完、已經、還沒
+> I've just finished work. || 我剛下班。
+> Have you eaten yet? || 你吃過了嗎？
+> I haven't found a job yet. || 我還沒找到工作。
+
+## 持續到現在：for 和 since
+for 接一段時間，since 接起點。
+> I've lived here for three months. || 我住在這裡三個月了。
+> I've been in Australia since July. || 我從七月就在澳洲了。
+
+TIP: 有明確的過去時間（yesterday、last week、in 2024）就用過去式，不用現在完成式：I went there yesterday，不說 I've gone there yesterday。
+Q: ___ you ever tried Vegemite? || *Have || Did || Are || 問經驗用 Have you ever ...?
+Q: I've lived in Sydney ___ two years. || *for || since || from || 一段時間用 for。
+Q: 哪一句對？ || *I saw him yesterday. || I've seen him yesterday. || I've saw him yesterday. || 有 yesterday 這種明確過去時間，用過去式。
