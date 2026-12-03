@@ -74,13 +74,35 @@ def ensure(http, folder):
         return True
 
 
+# 大陸用語 → 台灣用語（OpenCC 沒換到的常見說法；renderer 端 bridge_web.js 的 TW_TERMS 要跟這裡一樣）
+TW_TERMS = [
+    (r"(\d)\s*平方米", r"\1平方公尺"), (r"(\d)\s*立方米", r"\1立方公尺"), (r"(\d)\s*厘米", r"\1公分"), (r"(\d)\s*毫米", r"\1公釐"),
+    (r"(\d)\s*千米", r"\1公里"), (r"(\d)\s*米(?![飯粉糕酒])", r"\1公尺"),
+    ("視頻", "影片"), ("軟件", "軟體"), ("硬件", "硬體"), ("網絡", "網路"), ("互聯網", "網際網路"), ("數據庫", "資料庫"),
+    ("鼠標", "滑鼠"), ("短信", "簡訊"), ("打印", "列印"), ("屏幕", "螢幕"), ("激光", "雷射"), ("服務器", "伺服器"),
+    ("智能手機", "智慧型手機"), ("數碼", "數位"), ("博客", "部落格"), ("鏈接", "連結"), ("默認", "預設"),
+    ("出租車", "計程車"), ("自行車", "腳踏車"), ("西紅柿", "番茄"), ("菠蘿", "鳳梨"), ("酸奶", "優格"), ("方便面", "泡麵"),
+    ("土豆泥", "馬鈴薯泥"), ("U盤", "隨身碟"), ("充電寶", "行動電源"),
+]
+_TW_RE = [(re.compile(a), b) for a, b in TW_TERMS]
+
+
+def tw_terms(text):
+    """把大陸用語換成台灣說法"""
+    if not text or not isinstance(text, str) or not CJK.search(text):
+        return text
+    for r, b in _TW_RE:
+        text = r.sub(b, text)
+    return text
+
+
 def convert(text):
-    """把文字裡的簡體字換成繁體（沒有對照表時原樣回傳）"""
+    """把文字裡的簡體字換成繁體（沒有對照表時原樣回傳），再換成台灣用語"""
     if not text or not isinstance(text, str) or not CJK.search(text):
         return text
     chars, phrases, maxlen = _state["chars"], _state["phrases"], _state["maxlen"]
     if chars is None:
-        return text
+        return tw_terms(text)
     out = []
     i, n = 0, len(text)
     while i < n:
@@ -97,7 +119,7 @@ def convert(text):
         else:
             out.append(chars.get(text[i], text[i]))
             i += 1
-    return "".join(out)
+    return tw_terms("".join(out))
 
 
 def deep(obj):

@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.9.0（手機版 12/03 07:58 更新）';
+const VERSION = '3.9.0（手機版 12/03 09:49 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -168,8 +168,16 @@ const s2tReady = getJSON('s2t.json', null).then((d) => {
   S2T = { map, p: d.p, maxLen };
 });
 const CJK = /[\u3400-\u9fff]/;
+// 大陸用語 → 台灣用語（跟 core/s2t.py 的 TW_TERMS 一樣）
+const TW_TERMS = [
+  [/(\d)\s*平方米/g, '$1平方公尺'], [/(\d)\s*立方米/g, '$1立方公尺'], [/(\d)\s*厘米/g, '$1公分'], [/(\d)\s*毫米/g, '$1公釐'],
+  [/(\d)\s*千米/g, '$1公里'], [/(\d)\s*米(?![飯粉糕酒])/g, '$1公尺'],
+  ...[['視頻', '影片'], ['軟件', '軟體'], ['硬件', '硬體'], ['網絡', '網路'], ['互聯網', '網際網路'], ['數據庫', '資料庫'], ['鼠標', '滑鼠'], ['短信', '簡訊'], ['打印', '列印'], ['屏幕', '螢幕'], ['激光', '雷射'], ['服務器', '伺服器'], ['智能手機', '智慧型手機'], ['數碼', '數位'], ['博客', '部落格'], ['鏈接', '連結'], ['默認', '預設'], ['出租車', '計程車'], ['自行車', '腳踏車'], ['西紅柿', '番茄'], ['菠蘿', '鳳梨'], ['酸奶', '優格'], ['方便面', '泡麵'], ['土豆泥', '馬鈴薯泥'], ['U盤', '隨身碟'], ['充電寶', '行動電源']].map(([a, b]) => [new RegExp(a, 'g'), b]),
+];
+const twTerms = (t) => TW_TERMS.reduce((x, [r, b]) => x.replace(r, b), t);
 function tw(text) {
-  if (!S2T || !text || typeof text !== 'string' || !CJK.test(text)) return text;
+  if (!text || typeof text !== 'string' || !CJK.test(text)) return text;
+  if (!S2T) return twTerms(text);
   const ch = [...text]; // 用「字」來算（有些中文字在 JavaScript 裡佔兩格）
   let out = '';
   for (let i = 0; i < ch.length; ) {
@@ -180,7 +188,7 @@ function tw(text) {
     }
     if (!hit) { out += S2T.map.get(ch[i]) || ch[i]; i++; }
   }
-  return out;
+  return twTerms(out);
 }
 const twDeep = (o) => (typeof o === 'string' ? tw(o) : Array.isArray(o) ? o.map(twDeep) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, twDeep(v)])) : o);
 
