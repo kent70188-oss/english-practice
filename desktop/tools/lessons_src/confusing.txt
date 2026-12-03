@@ -154,3 +154,24 @@ TIP: 不能說 a work 或 works（指工作量時），要說 a job 或 some wor
 Q: I found a new ___. || *job || work || works || 一份工作用 a job。
 Q: I have too much ___ today. || *work || job || jobs || 工作量是 work，不可數。
 Q: The printer doesn't ___. （壞了） || *work || job || working || work 當動詞也有「運作」的意思。
+
+=== bring-take|bring 和 take（帶）|🎒|初級
+bring 和 take 都是「帶」，差別在方向：bring 是「帶過來（往說話的人這邊）」，take 是「帶過去（離開這裡）」。
+
+## bring：帶來
+> Can you bring your passport tomorrow? || 你明天可以把護照帶來嗎？
+> Bring a jacket. It gets cold at night. || 帶件外套來，晚上會冷。
+
+## take：帶走、帶去
+> Take an umbrella with you. || 帶把傘出去。
+> I'll take you to the station. || 我帶你去車站。
+> Can I take this home? || 我可以把這個帶回家嗎？
+
+## 外帶與烤肉聚會
+> Is it to take away? || 是要外帶嗎？
+> Bring a plate to the barbie! || 烤肉帶一道菜來！（澳洲聚會常說 bring a plate）
+
+TIP: 澳洲朋友說 Bring a plate，不是叫你帶空盤子，是請你帶一道菜來分享。
+Q: Please ___ your ID card to the interview. || *bring || take || took || 帶到說話者所在的地方用 bring。
+Q: Don't forget to ___ your keys when you leave. || *take || bring || brought || 離開時帶走用 take。
+Q: 澳洲人說 Bring a plate. 是什麼意思？ || *帶一道菜來分享 || 帶一個空盤子 || 幫忙洗盤子 || 這是澳洲聚會的習慣說法。
