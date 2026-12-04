@@ -7,7 +7,7 @@ await new Promise((r) => server.listen(8833, r));
 const b = await chromium.launch();
 const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
 const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
-await page.addInitScript(() => { window.speechSynthesis.speak = () => {}; });
+await page.addInitScript(() => { window.__said = []; window.speechSynthesis.speak = (u) => window.__said.push(u.text); });
 await page.goto('http://localhost:8833/'); await page.waitForTimeout(2500);
 await page.evaluate(() => document.querySelector('[data-v7="per"]') || document.querySelector('.v7-more summary').click());
 await page.evaluate(() => { window.api.translateText = async () => '（測試翻譯）'; });
@@ -22,7 +22,10 @@ await page.evaluate(() => document.querySelector('[data-v7opt]').click()); await
 const after = await selEn(); await page.waitForTimeout(1500);
 const popAfter = await popOn();
 const z = await page.evaluate(() => [getComputedStyle(document.querySelector('#pop')).zIndex, getComputedStyle(document.querySelector('#v7-run')).zIndex]);
-await page.screenshot({ path: '/tmp/v7sel.png' });
+for (let i = 0; i < 30 && !(await page.$(".v7-ex")); i++) { await page.evaluate(() => document.querySelector("#v7-run [data-v7=next]")?.click()); await page.waitForTimeout(200); await page.evaluate(() => document.querySelector("[data-v7opt]")?.click()); await page.waitForTimeout(300); }
+await page.evaluate(() => { window.__said = []; document.querySelector(".v7-exbtns [data-v7say]").click(); document.querySelector(".v7-exbtns [data-v7tr]").click(); }); await page.waitForTimeout(800);
+const said = await page.evaluate(() => [window.__said, document.querySelector(".v7-ex p").textContent, !!document.querySelector(".v7-exbtns .v7-extr")]); console.log("聽例句：", JSON.stringify(said)); if (said[0][0] !== said[1] || !said[2]) errs.push("例句沒唸");
+await page.evaluate(() => document.querySelector(".v7-ex").scrollIntoView()); await page.screenshot({ path: "/tmp/v7sel.png" });
 console.log(JSON.stringify({ before, popBefore, after, popAfter, z, errs }));
 console.log(!popBefore && popAfter && !errs.length ? 'OK' : '問題');
 await b.close(); server.close();

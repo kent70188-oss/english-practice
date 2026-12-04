@@ -768,6 +768,9 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .v7-ex small { color: var(--text-2); font-size: 12px; }
 .v7-ex p { margin: 4px 0 6px; font-size: 15px; line-height: 23px; }
 .v7-ex b, .v7-hw em b { color: var(--accent); }
+.v7-exbtns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-start; }
+.v7-exbtns .btn { margin: 0; width: auto; }
+.v7-exbtns .v7-extr { flex-basis: 100%; }
 .v7-extr { margin: 4px 0 0; font-size: 14px; color: var(--text-2); }
 .v7-hw em { font-style: normal; font-size: 13px; color: var(--text-2); margin-top: 4px; line-height: 19px; }
 .v7-hw em small { font-size: 11px; }

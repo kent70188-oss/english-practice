@@ -324,7 +324,7 @@ function draw() {
       }).join('')}</div>`}
     ${done ? `<div class="v7-fb ${q.right ? 'ok' : 'bad'}"><b>${q.right ? '答對了！' : run.practice ? '答錯了' : '答錯了，明天會再考這個字'}</b>
       <div class="v7-ans"><button class="v7-word sm" data-v7="say">${esc(q.x.w)} 🔊</button>${q.x.k ? `<span class="v7-kk">${esc(q.x.k)}</span>` : ''}</div><div class="v7-pos sm">${esc(posText(q.x.p))}</div><div class="v7-zhans">${esc(q.x.z)}</div>
-      ${ex ? `<div class="v7-ex"><small>考古題例句・${esc(ex[0])}</small><p>${markWord(ex[1], q.x.h, false)}</p><button class="btn subtle sm" data-v7tr="${esc(ex[1])}">看中文翻譯</button></div>` : ''}
+      ${ex ? `<div class="v7-ex"><small>考古題例句・${esc(ex[0])}</small><p>${markWord(ex[1], q.x.h, false)}</p><div class="v7-exbtns"><button class="btn subtle sm" data-v7say="${esc(ex[1])}" aria-label="聽例句">🔊 聽例句</button><button class="btn subtle sm" data-v7tr="${esc(ex[1])}">看中文翻譯</button></div></div>` : ''}
       <p class="muted">${run.practice ? '練習模式不會改變複習日期' : q.right ? `下次在 ${S.words[q.x.w][1].slice(5).replace('-', '/')} 複習` : '等一下這一輪最後會再考一次'}</p>
       <button class="btn accent big" data-v7="next">下一題</button></div>` : ''}
   </div>`;
