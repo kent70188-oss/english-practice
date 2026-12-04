@@ -1,0 +1,30 @@
+menu|Could we see the menu, please? || 可以給我們看一下菜單嗎？
+table for two|Hi, a table for two, please. || 你好，兩位。
+booking|I have a booking for 7 pm. || 我有訂晚上七點的位子。
+starter|We'll share a starter. || 我們要分一份前菜。
+main|What would you like for your main? || 主餐想點什麼？
+dessert|Let's save room for dessert. || 留點肚子吃甜點吧。
+drink|Can I get you a drink first? || 要先幫您點飲料嗎？
+tap water|Can we have some tap water, please? || 可以給我們一些開水嗎？
+bill|Could we have the bill, please? || 麻煩給我們帳單。
+tip|You don't have to leave a tip in Australia. || 在澳洲不一定要給小費。
+takeaway|Is that for here or takeaway? || 內用還是外帶？
+dine in|We'd like to dine in. || 我們要內用。
+order|Are you ready to order? || 您準備好點餐了嗎？
+I'd like...|I'd like the fish and chips, please. || 我想要炸魚薯條，謝謝。
+ready|Your coffee is ready. || 您的咖啡好了。
+medium rare|I'd like my steak medium rare. || 我的牛排要三分熟。
+spicy|Is this dish spicy? || 這道菜會辣嗎？
+allergy|I have a nut allergy. || 我對堅果過敏。
+vegetarian|Do you have any vegetarian dishes? || 你們有素食的菜嗎？
+vegan|Is the burger vegan? || 這個漢堡是全素的嗎？
+flat white|Can I get a large flat white? || 我要一杯大杯的小白咖啡。
+long black|A long black, no sugar, please. || 一杯澳式美式咖啡，不加糖。
+smashed avo|I'll have the smashed avo on toast. || 我要酪梨抹醬吐司。
+meat pie|A meat pie with sauce, please. || 一個肉派，加番茄醬。
+chips|Can I get a side of chips? || 可以加點一份薯條嗎？
+sauce|Do you want sauce with your chips? || 薯條要加醬嗎？
+BYO|This restaurant is BYO. || 這家餐廳可以自帶酒水。
+split the bill|Can we split the bill? || 我們可以分開付嗎？
+delicious|The food was delicious. || 東西很好吃。
+share|Let's order a pizza to share. || 我們點一個披薩一起分著吃。

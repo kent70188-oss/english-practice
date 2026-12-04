@@ -1,4 +1,4 @@
-"""考古題例句的 AI 語音（美國腔女聲 af_heart，開源 Kokoro，Apache-2.0）。
+"""例句的 AI 語音（考古題、教學、場景單字）（美國腔女聲 af_heart，開源 Kokoro，Apache-2.0）。
 把 data/v7000_ex.json 的每一句錄成 data/exsay/<編號>.mp3，index.json 記錄已經錄好的編號。
 編號 = 句子 UTF-8 的 FNV-1a 64 位元雜湊（App 的 ui.js exId() 算法一樣）。
 有時間限制：錄到時間就先存檔離開，下次從沒錄過的句子繼續。
@@ -17,8 +17,24 @@ def ex_id(s):
 
 
 def sentences(data):
+    """要錄的句子：考古題例句、教學例句（含句子複習）、場景單字的生活例句。"""
     ex = json.loads((data / 'v7000_ex.json').read_text('utf-8'))
-    return sorted({e[1] for v in ex.values() for e in v if len(e) > 1 and e[1].strip()})
+    out = {e[1] for v in ex.values() for e in v if len(e) > 1 and e[1].strip()}
+    ren = pathlib.Path(__file__).resolve().parent.parent / 'renderer'
+    try:
+        for c in json.loads((ren / 'lessons.json').read_text('utf-8'))['cats']:
+            for l in c['lessons']:
+                for pt in l.get('points', []):
+                    out.update(e[0] for e in pt.get('ex', []) if e and e[0].strip())
+    except FileNotFoundError:
+        pass
+    try:
+        for sc in json.loads((ren / 'scenes.json').read_text('utf-8'))['scenes']:
+            out.update(w['x'][0] for w in sc['words'] if w.get('x'))
+    except FileNotFoundError:
+        pass
+    # 先錄短的（教學、場景的生活例句比考古題短很多，很快就能全部錄完）
+    return sorted(out, key=lambda t: (len(t) > 80, t))
 
 
 def main():

@@ -1,0 +1,34 @@
+toilet|Where's the toilet, please? || 請問廁所在哪裡？
+toilet paper|We need more toilet paper. || 我們需要多買一些衛生紙。
+shower|I take a shower every morning. || 我每天早上沖澡。
+bathtub|Our place doesn't have a bathtub. || 我們住的地方沒有浴缸。
+basin|Wash your hands in the basin. || 在洗手台洗手。
+mirror|She checked her hair in the mirror. || 她照鏡子看看頭髮。
+soap|Wash your hands with soap. || 用肥皂洗手。
+shampoo|This shampoo smells nice. || 這瓶洗髮精很香。
+conditioner|I use conditioner after shampoo. || 我洗完頭會用潤髮乳。
+body wash|Can I borrow your body wash? || 我可以借用你的沐浴乳嗎？
+toothbrush|I forgot to pack my toothbrush. || 我忘了帶牙刷。
+toothpaste|The toothpaste is almost empty. || 牙膏快用完了。
+dental floss|The dentist told me to use dental floss. || 牙醫叫我用牙線。
+mouthwash|I use mouthwash after brushing. || 我刷完牙會用漱口水。
+towel|Don't forget your towel. || 別忘了你的毛巾。
+bath mat|The bath mat is wet. || 浴室踏墊濕了。
+razor|He shaves with a razor every day. || 他每天用刮鬍刀刮鬍子。
+hair dryer|Is there a hair dryer in the room? || 房間裡有吹風機嗎？
+comb|I always carry a comb. || 我身上都會帶一把梳子。
+lotion|My skin is dry, so I use lotion. || 我的皮膚很乾，所以會擦乳液。
+sunscreen|Put on sunscreen before you go out. || 出門前要擦防曬乳。
+laundry basket|Put your dirty clothes in the laundry basket. || 把髒衣服放進髒衣籃。
+plunger|The toilet is blocked. Where's the plunger? || 馬桶塞住了，吸盤在哪裡？
+drain|Hair is blocking the drain. || 頭髮把排水孔塞住了。
+hairbrush|She brushed her hair with a hairbrush. || 她用髮梳梳頭髮。
+shaving cream|I need to buy shaving cream. || 我需要買刮鬍泡。
+cotton bud|Don't put a cotton bud too deep in your ear. || 棉花棒不要伸進耳朵太深。
+tissue|Do you have a tissue? || 你有面紙嗎？
+scale|I stood on the scale this morning. || 我今天早上量了體重。
+bathroom cabinet|The medicine is in the bathroom cabinet. || 藥在浴室收納櫃裡。
+flush|Please flush the toilet. || 上完廁所請沖水。
+wash|Wash your hands before dinner. || 吃晚餐前要洗手。
+brush|Brush your teeth before bed. || 睡前要刷牙。
+dry|Dry your hair before you go to sleep. || 睡覺前把頭髮吹乾。

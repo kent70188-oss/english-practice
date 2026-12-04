@@ -1,0 +1,34 @@
+T-shirt|I wear a T-shirt in summer. || 夏天我穿 T 恤。
+shirt|He wore a white shirt to the interview. || 他穿白襯衫去面試。
+polo shirt|The staff wear blue polo shirts. || 員工都穿藍色的 Polo 衫。
+hoodie|Bring a hoodie, it gets cold at night. || 帶件連帽上衣，晚上會變冷。
+jumper|Put on a jumper, it's chilly. || 有點冷，穿件毛衣吧。
+jacket|Take a jacket just in case. || 帶件外套以防萬一。
+coat|I need a warm coat for winter. || 我需要一件保暖的冬季大衣。
+singlet|It's so hot, I'm just wearing a singlet. || 好熱，我只穿一件背心。
+jeans|These jeans are too tight. || 這條牛仔褲太緊了。
+trousers|You need black trousers for this job. || 這份工作要穿黑色長褲。
+shorts|Everyone wears shorts in summer here. || 這裡夏天大家都穿短褲。
+dress|She bought a new dress for the party. || 她為了派對買了一件新洋裝。
+skirt|I like your skirt. || 我喜歡你的裙子。
+underwear|Pack enough underwear for the trip. || 旅行要帶夠內衣褲。
+socks|I need a new pair of socks. || 我需要一雙新襪子。
+sneakers|Wear comfortable sneakers for the walk. || 健行要穿舒服的運動鞋。
+thongs|Don't wear thongs on the farm. || 在農場不要穿夾腳拖。
+boots|These boots are good for rainy days. || 這雙靴子很適合雨天穿。
+work boots|You must wear work boots on site. || 在工地一定要穿工作安全鞋。
+high heels|My feet hurt from wearing high heels. || 穿高跟鞋穿得我腳好痛。
+cap|He wore a cap to block the sun. || 他戴鴨舌帽遮太陽。
+hat|Always wear a hat when you work outside. || 在戶外工作一定要戴帽子。
+scarf|She wore a scarf around her neck. || 她脖子上圍了一條圍巾。
+gloves|Wear gloves when you pick the fruit. || 採水果時要戴手套。
+sunglasses|I left my sunglasses in the car. || 我把太陽眼鏡留在車上了。
+handbag|She keeps her phone in her handbag. || 她把手機放在手提包裡。
+backpack|I travelled around Australia with a backpack. || 我背著背包環遊澳洲。
+wallet|I lost my wallet on the bus. || 我的皮夾掉在公車上了。
+watch|My watch stopped working. || 我的手錶不走了。
+swimsuit|Don't forget your swimsuit for the beach. || 去海邊別忘了帶泳衣。
+umbrella|Take an umbrella, it might rain. || 帶把傘，可能會下雨。
+size|What size are you? || 你穿幾號？
+try on|Can I try this on? || 這件我可以試穿嗎？
+fit|These shoes don't fit me. || 這雙鞋我穿不合腳。

@@ -1,0 +1,28 @@
+sunny|It's sunny today, let's go to the beach. || 今天天氣晴朗，我們去海邊吧。
+cloudy|It's cloudy, but it's not raining. || 天氣多雲，不過沒有下雨。
+rainy|It's been rainy all week. || 整個禮拜都在下雨。
+storm|A big storm is coming tonight. || 今晚有大暴風雨要來。
+lightning|Stay inside when there's lightning. || 有閃電時要待在室內。
+thunder|The thunder woke me up. || 打雷把我吵醒了。
+windy|It's too windy to go out on the boat. || 風太大，不能搭船出去。
+foggy|It's foggy, so drive slowly. || 有霧，開慢一點。
+temperature|The temperature will reach 35 degrees. || 氣溫會到 35 度。
+hot|It's really hot today. || 今天真的很熱。
+humid|Brisbane is very humid in summer. || 布里斯本夏天很潮濕悶熱。
+cold|It's cold in Melbourne in winter. || 墨爾本冬天很冷。
+cool|It's cool in the evening. || 傍晚很涼爽。
+mild|The weather is mild in autumn. || 秋天的天氣很溫和。
+freezing|It's freezing this morning! || 今天早上冷死了！
+shower|There might be a few showers this afternoon. || 今天下午可能會有幾陣雨。
+rainbow|Look, there's a rainbow! || 你看，有彩虹！
+UV|The UV is very high today. || 今天紫外線很強。
+bushfire|The bushfire is getting close to the town. || 森林大火越來越靠近小鎮了。
+flood|The road is closed because of the flood. || 道路因為淹水封閉了。
+cyclone|A cyclone is heading for the coast. || 一個熱帶氣旋正往海岸移動。
+heatwave|Drink lots of water during a heatwave. || 熱浪來的時候要多喝水。
+spring|Spring starts in September here. || 這裡的春天從九月開始。
+summer|Christmas is in summer in Australia. || 在澳洲，聖誕節是在夏天。
+autumn|The leaves turn red in autumn. || 秋天樹葉會變紅。
+winter|It rarely snows here in winter. || 這裡冬天很少下雪。
+forecast|What's the forecast for tomorrow? || 明天的天氣預報怎麼說？
+What's the weather like?|What's the weather like in Perth? || 伯斯的天氣怎麼樣？

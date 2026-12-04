@@ -2,7 +2,7 @@ name: 例句 AI 語音
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/ex-audio.yml', 'desktop/tools/web_ex_audio.py']
+    paths: ['.github/workflows/ex-audio.yml', 'desktop/tools/web_ex_audio.py', 'desktop/renderer/lessons.json', 'desktop/renderer/scenes.json']
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:

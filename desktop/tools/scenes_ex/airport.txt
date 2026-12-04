@@ -1,0 +1,32 @@
+passport|May I see your passport, please? || 請給我看一下您的護照。
+visa|I'm here on a working holiday visa. || 我是拿打工度假簽證來的。
+ticket|I booked a cheap ticket online. || 我在網路上訂了一張便宜機票。
+boarding pass|Please show your boarding pass at the gate. || 請在登機門出示登機證。
+check-in counter|The check-in counter opens at six. || 報到櫃台六點開始。
+luggage|How much luggage can I bring? || 我可以帶多少行李？
+suitcase|My suitcase is too heavy. || 我的行李箱太重了。
+carry-on|Is this bag OK as a carry-on? || 這個包包可以當隨身行李嗎？
+baggage claim|Let's meet at baggage claim. || 我們在行李提領處碰面。
+overweight|Your bag is two kilos overweight. || 您的行李超重兩公斤。
+customs|We have to go through customs. || 我們必須過海關。
+immigration|There was a long line at immigration. || 入境審查排了很長的隊。
+security check|Take your laptop out for the security check. || 安檢時要把筆電拿出來。
+gate|Our flight leaves from Gate 12. || 我們的班機從 12 號登機門出發。
+departure|Check the departure board for your gate. || 看出發航班看板找你的登機門。
+arrival|The arrival hall is on the ground floor. || 入境大廳在一樓。
+transfer|I have to transfer in Singapore. || 我要在新加坡轉機。
+delay|There's a two-hour delay. || 班機延誤兩小時。
+cancel|They might cancel the flight because of the storm. || 班機可能會因為暴風雨取消。
+aisle seat|Can I have an aisle seat, please? || 我可以坐靠走道的位子嗎？
+window seat|I like the window seat. || 我喜歡坐靠窗的位子。
+flight attendant|The flight attendant brought me water. || 空服員拿水給我。
+pilot|The pilot said we'll land soon. || 機長說我們很快就會降落。
+seat belt|Please fasten your seat belt. || 請繫好安全帶。
+take off|The plane will take off in ten minutes. || 飛機十分鐘後起飛。
+land|We landed in Sydney at 7 am. || 我們早上七點降落在雪梨。
+flight|How long is the flight? || 這班飛機要飛多久？
+board|We will begin boarding soon. || 我們即將開始登機。
+currency exchange|Is there a currency exchange near here? || 這附近有外幣兌換處嗎？
+duty-free|I bought chocolate at the duty-free shop. || 我在免稅店買了巧克力。
+declare|Do you have anything to declare? || 您有任何東西要申報嗎？
+quarantine|Food must go through quarantine. || 食物必須經過檢疫。

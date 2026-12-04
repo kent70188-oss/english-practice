@@ -1,0 +1,37 @@
+teacher|My English teacher is very patient. || 我的英文老師很有耐心。
+doctor|You should see a doctor. || 你應該去看醫生。
+nurse|The nurse checked my temperature. || 護理師幫我量體溫。
+dentist|I have a dentist appointment tomorrow. || 我明天約了牙醫。
+pharmacist|Ask the pharmacist about this medicine. || 這個藥可以問藥師。
+police officer|A police officer helped me find the way. || 一位警察幫我找路。
+firefighter|The firefighters put out the fire quickly. || 消防員很快就把火撲滅了。
+chef|The chef cooked a great dinner. || 主廚煮了一頓很棒的晚餐。
+cook|I work as a cook in a café. || 我在一家咖啡店當廚師。
+waiter|The waiter brought us the menu. || 服務生把菜單拿給我們。
+barista|She works as a barista in Melbourne. || 她在墨爾本當咖啡師。
+cleaner|The hotel is hiring cleaners. || 飯店在徵清潔人員。
+farmer|The farmer gave us a lift to town. || 農夫載我們到鎮上。
+fruit picker|Fruit pickers start work at 6 am. || 採果工早上六點開始上工。
+builder|The builders are working on the new house. || 建築工人正在蓋新房子。
+electrician|We need an electrician to fix the lights. || 我們需要請電工來修燈。
+plumber|Call a plumber, the pipe is leaking. || 水管在漏水，快叫水電工。
+mechanic|The mechanic fixed my car. || 修車師傅把我的車修好了。
+driver|The bus driver was very friendly. || 公車司機很親切。
+warehouse worker|I got a job as a warehouse worker. || 我找到一份倉庫工人的工作。
+hairdresser|My hairdresser cut my hair too short. || 美髮師把我的頭髮剪得太短了。
+cashier|The cashier gave me the wrong change. || 收銀員找錯錢給我。
+receptionist|Ask the receptionist for the room key. || 跟櫃台人員拿房間鑰匙。
+accountant|An accountant can help with your tax return. || 會計師可以幫你報稅。
+lawyer|She wants to be a lawyer. || 她想當律師。
+engineer|My brother is an engineer. || 我哥哥是工程師。
+designer|He works as a graphic designer. || 他是平面設計師。
+journalist|The journalist asked a lot of questions. || 記者問了很多問題。
+manager|Can I speak to the manager? || 我可以跟經理談談嗎？
+colleague|My colleagues are really nice. || 我的同事人都很好。
+boss|My boss gave me the day off. || 老闆讓我放一天假。
+salary|The salary is paid every two weeks. || 薪水每兩週發一次。
+part-time|I'm looking for a part-time job. || 我在找兼職工作。
+full-time|She works full-time at a hotel. || 她在飯店做全職。
+night shift|I'm working the night shift this week. || 我這個禮拜上夜班。
+resume|Send your resume by email. || 用電子郵件寄你的履歷。
+interview|I have a job interview on Monday. || 我禮拜一有一個工作面試。

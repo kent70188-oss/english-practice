@@ -1,0 +1,42 @@
+head|I hit my head on the door. || 我的頭撞到門了。
+hair|She has long black hair. || 她有一頭黑色長髮。
+face|Wash your face before bed. || 睡前要洗臉。
+forehead|Your forehead feels hot. || 你的額頭摸起來很燙。
+eyebrow|He raised one eyebrow. || 他挑起一邊眉毛。
+eye|Close your eyes and relax. || 閉上眼睛放鬆一下。
+eyelash|There's an eyelash on your cheek. || 你的臉頰上有一根睫毛。
+ear|My left ear hurts. || 我的左耳很痛。
+nose|My nose is red from the cold. || 我的鼻子凍得紅紅的。
+mouth|Don't talk with your mouth full. || 嘴巴裡有東西時不要講話。
+lip|My lips are dry. || 我的嘴唇很乾。
+tooth|I broke a tooth on a hard lolly. || 我咬硬糖果咬斷了一顆牙。
+tongue|I burnt my tongue on the soup. || 我喝湯燙到舌頭了。
+cheek|The baby has chubby cheeks. || 寶寶的臉頰胖嘟嘟的。
+chin|He has a small cut on his chin. || 他的下巴有一個小傷口。
+neck|My neck is stiff this morning. || 我今天早上脖子很僵硬。
+throat|I have a sore throat. || 我喉嚨痛。
+shoulder|She carried the bag on her shoulder. || 她把包包背在肩膀上。
+arm|He broke his arm playing footy. || 他踢足球摔斷了手臂。
+elbow|Don't put your elbows on the table. || 不要把手肘放在桌上。
+wrist|She wears a watch on her wrist. || 她手腕上戴著一支錶。
+hand|Raise your hand if you have a question. || 有問題請舉手。
+finger|I cut my finger with a knife. || 我被刀子割到手指。
+thumb|Give me a thumbs up if you're ready. || 準備好了就比個讚。
+nail|I need to cut my nails. || 我該剪指甲了。
+chest|I feel a pain in my chest. || 我覺得胸口痛。
+stomach|My stomach hurts after lunch. || 午餐後我的肚子很痛。
+back|Lifting boxes hurt my back. || 搬箱子讓我背痛。
+waist|These pants are too big around the waist. || 這條褲子的腰太大了。
+hip|She fell and hurt her hip. || 她跌倒傷到了臀部。
+leg|My legs are tired after the walk. || 走完路我的腿好累。
+knee|He hurt his knee while running. || 他跑步時傷到了膝蓋。
+ankle|I twisted my ankle on the stairs. || 我在樓梯上扭到腳踝。
+foot|My left foot is sore from walking. || 走路走到我的左腳好痠。
+heel|These shoes hurt my heels. || 這雙鞋磨得我腳跟痛。
+toe|I stubbed my toe on the bed. || 我的腳趾踢到床。
+heart|Exercise is good for your heart. || 運動對心臟有好處。
+brain|Sleep helps your brain rest. || 睡眠讓大腦休息。
+bone|Milk is good for your bones. || 牛奶對骨頭有好處。
+blood|The nurse took some blood. || 護理師抽了一些血。
+skin|The sun here is strong for your skin. || 這裡的陽光對皮膚很傷。
+muscle|My muscles ache after the gym. || 健身後我的肌肉很痠。

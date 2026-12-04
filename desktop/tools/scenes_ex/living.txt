@@ -1,0 +1,28 @@
+sofa|He fell asleep on the sofa. || 他在沙發上睡著了。
+armchair|Grandpa sat in his armchair. || 爺爺坐在他的單人沙發上。
+coffee table|Put your drink on the coffee table. || 把飲料放在茶几上。
+television|We watched the news on television. || 我們看電視新聞。
+remote control|Where's the remote control? || 遙控器在哪裡？
+carpet|Don't spill juice on the carpet. || 不要把果汁灑在地毯上。
+curtain|Close the curtains, it's too bright. || 把窗簾拉上，太亮了。
+window|Can you open the window? || 你可以把窗戶打開嗎？
+door|Please lock the door when you leave. || 離開時請鎖門。
+lamp|Turn on the lamp, it's getting dark. || 天快黑了，把檯燈打開。
+light switch|The light switch is next to the door. || 電燈開關在門旁邊。
+power point|Is there a power point near the bed? || 床邊有插座嗎？
+picture frame|She put our photo in a picture frame. || 她把我們的照片放進相框。
+plant|Don't forget to water the plants. || 別忘了幫盆栽澆水。
+bookshelf|My books are on the bookshelf. || 我的書放在書架上。
+bed|I go to bed at eleven. || 我十一點上床睡覺。
+pillow|This pillow is too soft. || 這個枕頭太軟了。
+blanket|Can I have an extra blanket? || 可以多給我一條毯子嗎？
+sheet|I changed the sheets today. || 我今天換了床單。
+mattress|The mattress is really comfortable. || 這張床墊很舒服。
+cushion|She put a cushion behind her back. || 她在背後放了一個靠墊。
+wardrobe|Hang your clothes in the wardrobe. || 把衣服掛在衣櫃裡。
+drawer|The keys are in the top drawer. || 鑰匙在最上面的抽屜。
+alarm clock|My alarm clock goes off at six. || 我的鬧鐘六點響。
+dresser|She keeps her socks in the dresser. || 她把襪子放在五斗櫃裡。
+air conditioner|Turn on the air conditioner, it's hot. || 好熱，開冷氣吧。
+fan|The fan is too noisy. || 電風扇太吵了。
+heater|It's cold. Can we use the heater? || 好冷，我們可以開暖氣嗎？

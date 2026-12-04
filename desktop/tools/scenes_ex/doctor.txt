@@ -1,0 +1,31 @@
+GP|I need to see a GP about my cough. || 我咳嗽要去看家庭醫生。
+clinic|The clinic opens at 8 am. || 診所早上八點開門。
+hospital|He was taken to hospital. || 他被送到醫院了。
+emergency|In an emergency, call triple zero. || 緊急狀況打 000。
+appointment|I'd like to make an appointment. || 我想預約看診。
+chemist|You can buy it at the chemist. || 你可以在藥局買到。
+prescription|You need a prescription for this medicine. || 這種藥需要處方箋。
+medicine|Take this medicine after meals. || 這個藥飯後吃。
+tablet|Take two tablets every four hours. || 每四個小時吃兩顆藥。
+bandage|The nurse put a bandage on my arm. || 護理師在我手臂上包了繃帶。
+fever|She has a high fever. || 她發高燒。
+cold|I think I'm getting a cold. || 我好像感冒了。
+flu|I've had the flu for three days. || 我得流感三天了。
+cough|I've had a bad cough all week. || 我咳嗽咳了一整個禮拜。
+headache|I have a terrible headache. || 我頭痛得很厲害。
+stomachache|I have a stomachache after dinner. || 我晚餐後肚子痛。
+toothache|I've got a toothache. || 我牙痛。
+sore throat|Drink warm water for a sore throat. || 喉嚨痛就多喝溫水。
+runny nose|I have a runny nose and a cough. || 我流鼻水又咳嗽。
+feel sick|I feel sick on the bus. || 我搭公車會想吐。
+dizzy|I feel dizzy when I stand up. || 我站起來會頭暈。
+bleed|My finger is bleeding. || 我的手指在流血。
+broken|The X-ray shows a broken bone. || X 光顯示骨頭斷了。
+injury|He had a back injury at work. || 他工作時背部受傷了。
+burn|Put cold water on the burn. || 燙傷要沖冷水。
+allergic|Are you allergic to any medicine? || 你對什麼藥過敏嗎？
+vaccine|Have you had the flu vaccine? || 你打過流感疫苗了嗎？
+X-ray|You need an X-ray on your ankle. || 你的腳踝需要照 X 光。
+health insurance|Don't forget to buy health insurance. || 別忘了買醫療保險。
+Medicare|Can I use Medicare here? || 我在這裡可以用澳洲健保嗎？
+sunburn|I got sunburn at the beach. || 我在海邊曬傷了。

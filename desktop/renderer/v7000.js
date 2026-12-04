@@ -34,6 +34,7 @@ async function load() {
           x.e ||= w.e;
           x.sz = w.zh; // 場景裡用的中文（比較貼近這個場景的意思）
           (x.szBy ||= {})[sc.id] = w.zh; // 同一個字在不同場景意思不同（cold：感冒／冷的）
+          if (w.x) ((x.sxBy ||= {})[sc.id] = w.x), (x.sx ||= w.x); // 生活例句 [英文, 中文]
           (x.scenes ||= []).includes(sc.id) || x.scenes.push(sc.id);
           return x;
         });
@@ -195,8 +196,8 @@ function openScene(id) {
     <div class="v7-top"><button class="btn subtle" data-v7="close">回首頁</button><b class="v7-htitle">${sc.icon} ${esc(sc.name)}</b></div>
     <p class="muted v7-hsum">${esc(sc.desc)}。共 ${st.all} 個字，學過 ${st.got} 個、記住 ${st.master} 個。先把整頁看一遍、每個字點一下聽發音並跟著唸，再按「開始學」測驗。</p>
     <div class="v7-hbtns"><button class="btn accent" data-v7="scenelearn" ${nNew ? '' : 'disabled'}>${nNew ? `開始學（${nNew} 個新字）` : '這個場景都學過了'}</button><button class="btn" data-v7="scenepractice">全部練一次</button></div>
-    <div class="v7-hlist">${sc.words.map((w, i) => { const x = sc.items[i]; const s = S.words[x.w]; return `<button class="v7-hrow v7-srow" data-v7say="${esc(x.h)}"><span class="v7-semoji" aria-hidden="true">${w.e}</span><span class="v7-hw"><b>${esc(w.w)}</b><small>${esc(w.k || '')}　${esc(posText(w.pos))}${x.l ? `　（7000 單字第 ${x.l} 級）` : ''}</small><span>${esc(w.zh)}</span></span><span class="v7-smark">${s ? (s[0] >= MASTER ? '記住了' : '學過') : ''}</span><span aria-hidden="true">🔊</span></button>`; }).join('')}</div>
-    <p class="muted v7-note">「開始學」的新字會加進遺忘曲線，在第 1、2、4、7、15、30 天跟 7000 單字一起回來複習；「全部練一次」不改變複習日期。點單字聽發音，長按查字典。</p></div>`;
+    <div class="v7-hlist">${sc.words.map((w, i) => { const x = sc.items[i]; const s = S.words[x.w]; return `<div class="v7-hrow v7-hrow2 v7-srow"><span class="v7-semoji" aria-hidden="true">${w.e}</span><div class="v7-hbody"><button class="v7-hword" data-v7say="${esc(x.h)}" data-v7lp="${esc(x.h)}"><span class="v7-hw"><b>${esc(w.w)}</b><small>${esc(w.k || '')}　${esc(posText(w.pos))}${x.l ? `　（7000 單字第 ${x.l} 級）` : ''}</small><span>${esc(w.zh)}</span></span><span class="v7-smark">${s ? (s[0] >= MASTER ? '記住了' : '學過') : ''}</span><span aria-hidden="true">🔊</span></button>${w.x ? `<div class="v7-hex"><p>${markWord(w.x[0], x.h, false)}</p><p class="v7-hzh">${esc(w.x[1])}</p><button class="btn subtle sm" data-v7say="${esc(w.x[0])}">🔊 聽例句</button></div>` : ''}</div></div>`; }).join('')}</div>
+    <p class="muted v7-note">「開始學」的新字會加進遺忘曲線，在第 1、2、4、7、15、30 天跟 7000 單字一起回來複習；「全部練一次」不改變複習日期。點單字聽發音，長按查字典；例句可以反白看翻譯、按「聽例句」聽整句。</p></div>`;
 }
 function startScene(practiceAll) {
   const sc = SCN.scenes.find((x) => x.id === sceneOpen);
@@ -261,6 +262,8 @@ const exLoad = () => (EX ||= fetch('data/v7000_ex.json').then((r) => (r.ok ? r.j
 let EXD = {};
 exLoad().then((d) => (EXD = d || {}));
 const exs = (x) => EXD[x.w] || [];
+// 場景單字的生活例句：可以反白翻譯、聽例句，中文按一下才顯示（先自己猜意思）
+const lifeEx = (lx, h) => `<div class="v7-ex"><small>生活例句</small><p>${markWord(lx[0], h, false)}</p><div class="v7-exbtns"><button class="btn subtle sm" data-v7say="${esc(lx[0])}" aria-label="聽例句">🔊 聽例句</button><button class="btn subtle sm" data-v7zh="${esc(lx[1])}">看中文翻譯</button></div></div>`;
 // 例句裡把這個字（含變化形）標出來／挖空
 function markWord(sent, h, blank) {
   const w = h.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -310,7 +313,8 @@ function draw() {
   const n = Math.min(run.i + 1, run.queue.length);
   const s = S.words[q.x.w];
   const done = q.answered != null;
-  const ex = exs(q.x)[0];
+  const lx = (run.scene && q.x.sxBy?.[run.scene]) || (!exs(q.x)[0] && q.x.sx) || null; // 場景單字用生活例句
+  const ex = lx ? null : exs(q.x)[0];
   $('#v7-run').innerHTML = `<div class="v7-box">
     <div class="v7-top"><button class="btn subtle" data-v7="close">結束</button><span class="v7-prog"><i style="width:${(run.i / run.queue.length) * 100}%"></i></span><span class="muted">${n}／${run.queue.length}</span>${done ? '<button class="btn accent" data-v7="next">下一題</button>' : ''}</div>
     <div class="v7-tags"><span class="v7-tag">${run.scene ? esc(SCN.scenes.find((x) => x.id === run.scene)?.name || '') : LV_NAME[q.x.l]}</span>${q.isNew && !q.retry ? '<span class="v7-tag new">新單字</span>' : q.retry ? '<span class="v7-tag again">再考一次</span>' : `<span class="v7-tag">複習第 ${(s?.[0] || 0) + 1} 次</span>`}<span class="v7-tag">${{ en: '看英文選中文', zh: '看中文選英文', listen: '聽音選字', cloze: '例句填空', spell: '拼字' }[q.mode]}</span></div>
@@ -324,6 +328,7 @@ function draw() {
       }).join('')}</div>`}
     ${done ? `<div class="v7-fb ${q.right ? 'ok' : 'bad'}"><b>${q.right ? '答對了！' : run.practice ? '答錯了' : '答錯了，明天會再考這個字'}</b>
       <div class="v7-ans"><button class="v7-word sm" data-v7="say">${esc(q.x.w)} 🔊</button>${q.x.k ? `<span class="v7-kk">${esc(q.x.k)}</span>` : ''}</div><div class="v7-pos sm">${esc(posText(q.x.p))}</div><div class="v7-zhans">${esc(q.x.z)}</div>
+      ${lx ? lifeEx(lx, q.x.h) : ''}
       ${ex ? `<div class="v7-ex"><small>考古題例句・${esc(ex[0])}</small><p>${markWord(ex[1], q.x.h, false)}</p><div class="v7-exbtns"><button class="btn subtle sm" data-v7say="${esc(ex[1])}" aria-label="聽例句">🔊 聽例句</button><button class="btn subtle sm" data-v7tr="${esc(ex[1])}">看中文翻譯</button></div></div>` : ''}
       <p class="muted">${run.practice ? '練習模式不會改變複習日期' : q.right ? `下次在 ${S.words[q.x.w][1].slice(5).replace('-', '/')} 複習` : '等一下這一輪最後會再考一次'}</p>
       <button class="btn accent big" data-v7="next">下一題</button></div>` : ''}
@@ -395,6 +400,8 @@ function finish() {
 function onClick(e) {
   const o = e.target.closest('[data-v7opt]');
   if (o) return answer(+o.dataset.v7opt);
+  const zb = e.target.closest('[data-v7zh]');
+  if (zb) return void (zb.outerHTML = `<p class="v7-extr">${esc(zb.dataset.v7zh)}</p>`);
   const tr = e.target.closest('[data-v7tr]');
   if (tr) {
     tr.disabled = true;

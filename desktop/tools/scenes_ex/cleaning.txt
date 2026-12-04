@@ -1,0 +1,30 @@
+broom|The broom is behind the door. || 掃把在門後面。
+dustpan|Hold the dustpan for me, please. || 請幫我拿著畚箕。
+mop|Mop the floor after you sweep it. || 掃完地再拖地。
+bucket|Fill the bucket with warm water. || 把水桶裝滿溫水。
+vacuum cleaner|The vacuum cleaner is in the cupboard. || 吸塵器在櫃子裡。
+rubber gloves|Wear rubber gloves when you use bleach. || 用漂白水時要戴橡膠手套。
+scrub brush|Use a scrub brush on the shower floor. || 用刷子刷淋浴間的地板。
+cloth|Wipe the table with a damp cloth. || 用濕抹布擦桌子。
+tea towel|Dry the plates with a tea towel. || 用擦碗布把盤子擦乾。
+spray bottle|The cleaner is in the spray bottle. || 清潔劑裝在噴瓶裡。
+bleach|Don't mix bleach with other cleaners. || 漂白水不要跟其他清潔劑混在一起。
+cleaner|This cleaner works well on glass. || 這種清潔劑擦玻璃很好用。
+washing machine|The washing machine is broken. || 洗衣機壞了。
+dryer|Don't put wool in the dryer. || 羊毛衣物不要放進烘衣機。
+laundry detergent|Use a little laundry detergent. || 放一點洗衣精就好。
+fabric softener|Fabric softener makes towels soft. || 柔軟精讓毛巾變得軟軟的。
+clothesline|Hang the washing on the clothesline. || 把洗好的衣服晾在曬衣繩上。
+peg|We need more pegs for the washing. || 我們需要多一點曬衣夾。
+hanger|Can I borrow a few hangers? || 我可以借幾個衣架嗎？
+iron|I need to iron my shirt for work. || 我要燙上班穿的襯衫。
+ironing board|The ironing board is in the laundry. || 燙衣板在洗衣間。
+bin bag|Put a new bin bag in the bin. || 在垃圾桶裡套一個新的垃圾袋。
+recycling|Bottles go in the recycling. || 瓶子要丟資源回收。
+sweep|Can you sweep the kitchen floor? || 你可以掃一下廚房地板嗎？
+wipe|Wipe the bench after cooking. || 煮完飯要擦流理台。
+dust|I dust the shelves once a week. || 我每週撣一次架子上的灰塵。
+do the laundry|I do the laundry on Sundays. || 我星期天洗衣服。
+do the dishes|It's your turn to do the dishes. || 輪到你洗碗了。
+take out the rubbish|Can you take out the rubbish tonight? || 你今晚可以倒垃圾嗎？
+tidy up|Please tidy up your room. || 請整理一下你的房間。

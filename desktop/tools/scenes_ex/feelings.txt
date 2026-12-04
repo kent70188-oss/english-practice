@@ -1,0 +1,28 @@
+happy|I'm so happy to see you. || 看到你我好開心。
+sad|She felt sad when her friend left. || 朋友離開時她很難過。
+angry|He was angry about the late bus. || 公車遲到讓他很生氣。
+scared|I'm scared of spiders. || 我很怕蜘蛛。
+nervous|I'm nervous about my interview. || 面試讓我很緊張。
+worried|My mum is worried about me. || 我媽媽很擔心我。
+stressed|I feel stressed about money. || 錢的事讓我壓力很大。
+tired|I'm tired after a long day. || 忙了一整天我好累。
+bored|I'm bored. Let's go out. || 好無聊，我們出去吧。
+excited|I'm excited about the trip. || 我對這趟旅行很興奮。
+relaxed|I feel relaxed at the beach. || 在海邊我覺得很放鬆。
+surprised|I was surprised by the price. || 價錢讓我很驚訝。
+confused|I'm confused. Can you explain it again? || 我有點糊塗了，可以再解釋一次嗎？
+embarrassed|I was embarrassed when I fell over. || 我跌倒時覺得好尷尬。
+proud|I'm proud of you. || 我以你為傲。
+lonely|I felt lonely when I first arrived. || 我剛到的時候覺得很寂寞。
+homesick|I get homesick at Christmas. || 我聖誕節的時候會想家。
+frustrated|I'm frustrated because I can't find a job. || 找不到工作讓我很挫折。
+grateful|I'm grateful for your help. || 很感謝你的幫忙。
+calm|Stay calm and call for help. || 保持冷靜，打電話求救。
+comfortable|I don't feel comfortable speaking English yet. || 我說英文還不太自在。
+annoyed|I was annoyed by the loud music. || 很吵的音樂讓我很煩躁。
+disappointed|I was disappointed with the result. || 我對這個結果很失望。
+confident|She's confident about her English now. || 她現在對自己的英文很有自信。
+anxious|I feel anxious before exams. || 考試前我會很焦慮。
+How are you going?|Hey mate, how are you going? || 嘿，朋友，你好嗎？
+I'm good, thanks.|I'm good, thanks. And you? || 我很好，謝謝。你呢？
+Are you OK?|You look pale. Are you OK? || 你臉色好蒼白，你還好嗎？

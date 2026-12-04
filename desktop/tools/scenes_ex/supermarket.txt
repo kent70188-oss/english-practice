@@ -1,0 +1,32 @@
+trolley|Grab a trolley at the entrance. || 在入口拿一台推車。
+basket|I only need a basket today. || 我今天只需要一個購物籃。
+aisle|The rice is in aisle five. || 米在第五排走道。
+receipt|Do you want your receipt? || 您要收據嗎？
+card|Can I pay by card? || 我可以刷卡嗎？
+cash|I'll pay in cash. || 我付現金。
+bag|Do you need a bag? || 您需要袋子嗎？
+self-checkout|The self-checkout is faster. || 自助結帳比較快。
+price tag|There's no price tag on this. || 這個沒有價格標籤。
+on special|Chicken is on special this week. || 雞肉這個禮拜特價。
+fruit|I eat fruit every day. || 我每天都吃水果。
+vegetable|Fresh vegetables are cheap at the market. || 市場的新鮮蔬菜很便宜。
+meat|Meat is expensive this week. || 這個禮拜肉很貴。
+chicken|Let's have chicken for dinner. || 我們晚餐吃雞肉吧。
+seafood|I'm allergic to seafood. || 我對海鮮過敏。
+milk|We're out of milk. || 牛奶喝完了。
+cheese|I'd like a cheese sandwich. || 我想要一份起司三明治。
+egg|A dozen eggs, please. || 請給我一打蛋。
+bread|This bread is still warm. || 這個麵包還是熱的。
+rice|I cook rice every night. || 我每天晚上煮飯。
+pasta|Pasta is quick and cheap to make. || 義大利麵煮起來又快又便宜。
+frozen food|Frozen food is in the last aisle. || 冷凍食品在最後一排。
+canned food|Canned food lasts a long time. || 罐頭可以放很久。
+juice|Orange juice is on sale. || 柳橙汁在特價。
+snack|I bought some snacks for the road trip. || 我買了一些零食在公路旅行時吃。
+toilet roll|Toilet rolls are cheaper in big packs. || 捲筒衛生紙買大包裝比較便宜。
+detergent|Which detergent do you use? || 你用哪一種洗衣精？
+per kilo|Bananas are three dollars per kilo. || 香蕉一公斤三塊錢。
+use-by date|Check the use-by date on the milk. || 看一下牛奶的食用期限。
+best-before date|It's past the best-before date, but it's still OK. || 已經過了最佳賞味期限，不過還可以吃。
+discount|Students get a ten percent discount. || 學生打九折。
+refund|Can I get a refund for this? || 這個可以退款嗎？

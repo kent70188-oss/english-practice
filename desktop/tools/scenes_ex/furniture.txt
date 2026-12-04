@@ -1,0 +1,28 @@
+furniture|We bought some second-hand furniture. || 我們買了一些二手家具。
+chair|Please take a chair. || 請坐。
+dining table|We eat dinner at the dining table. || 我們在餐桌吃晚餐。
+desk|I study at my desk every night. || 我每天晚上在書桌前讀書。
+stool|Sit on the stool by the counter. || 坐在流理台旁邊的凳子上。
+recliner|Dad loves his new recliner. || 爸爸很喜歡他的新躺椅。
+TV stand|The TV stand has two drawers. || 電視櫃有兩個抽屜。
+side table|Put the lamp on the side table. || 把檯燈放在邊桌上。
+floor lamp|A floor lamp makes the room warmer. || 立燈讓房間感覺比較溫暖。
+blinds|Open the blinds to let the light in. || 把百葉窗打開讓光線進來。
+vase|She put the flowers in a vase. || 她把花插在花瓶裡。
+shelf|Put the books on the top shelf. || 把書放在最上面那層架子。
+cabinet|The glasses are in the cabinet. || 玻璃杯在櫥櫃裡。
+bedside table|My phone is on the bedside table. || 我的手機在床頭櫃上。
+bunk bed|I took the top bunk bed. || 我睡上鋪。
+single bed|The room has a single bed. || 這個房間是單人床。
+double bed|We'd like a room with a double bed. || 我們想要一間雙人床的房間。
+queen bed|The queen bed is very comfortable. || 加大雙人床很舒服。
+chest of drawers|My clothes are in the chest of drawers. || 我的衣服在五斗櫃裡。
+full-length mirror|There's a full-length mirror in the hall. || 走廊上有一面全身鏡。
+rug|The rug makes the room cosy. || 地毯讓房間很溫馨。
+poster|He put a poster on the wall. || 他在牆上貼了一張海報。
+clock|The clock on the wall is slow. || 牆上的時鐘慢了。
+beanbag|The kids love sitting on the beanbag. || 小朋友很喜歡坐懶骨頭。
+pot plant|We have a pot plant on the balcony. || 我們陽台上有一盆盆栽。
+assemble|It took two hours to assemble the desk. || 組裝這張書桌花了兩個小時。
+second-hand|I bought a second-hand bike. || 我買了一台二手腳踏車。
+unfurnished|The unit is unfurnished, so we need a bed. || 這間公寓不附家具，所以我們需要買床。

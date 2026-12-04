@@ -1,0 +1,39 @@
+stove|Don't leave the stove on. || 不要讓爐子一直開著。
+oven|The bread is in the oven. || 麵包在烤箱裡。
+microwave|Heat it up in the microwave. || 用微波爐加熱一下。
+refrigerator|Put the milk back in the refrigerator. || 把牛奶放回冰箱。
+freezer|There's ice cream in the freezer. || 冷凍庫裡有冰淇淋。
+sink|Leave the dishes in the sink. || 把碗盤放在水槽裡。
+tap|Turn off the tap, please. || 請把水龍頭關掉。
+dishwasher|Can you empty the dishwasher? || 你可以把洗碗機裡的碗拿出來嗎？
+cupboard|The cups are in the top cupboard. || 杯子在上面的櫥櫃裡。
+counter|Don't leave food on the counter. || 不要把食物留在流理台上。
+frying pan|Heat some oil in the frying pan. || 在平底鍋裡熱一點油。
+pot|Fill the pot with water. || 把鍋子裝滿水。
+kettle|I'll put the kettle on. || 我去燒個開水。
+toaster|The toaster burnt my bread. || 烤麵包機把我的麵包烤焦了。
+blender|I make smoothies with the blender. || 我用果汁機打果昔。
+knife|Be careful, the knife is sharp. || 小心，刀子很利。
+cutting board|Use a different cutting board for meat. || 切肉要用另一塊砧板。
+spoon|Can I have a spoon for my soup? || 可以給我一支湯匙喝湯嗎？
+fork|I eat pasta with a fork. || 我用叉子吃義大利麵。
+chopsticks|Can you use chopsticks? || 你會用筷子嗎？
+bowl|I had a bowl of rice. || 我吃了一碗飯。
+plate|Put the cake on a plate. || 把蛋糕放在盤子上。
+mug|This mug is my favourite. || 這是我最喜歡的馬克杯。
+glass|Can I have a glass of water? || 可以給我一杯水嗎？
+ladle|Use the ladle to serve the soup. || 用湯杓盛湯。
+spatula|Flip the egg with a spatula. || 用鍋鏟把蛋翻面。
+sponge|The sponge is next to the sink. || 海綿在水槽旁邊。
+dish soap|We've run out of dish soap. || 洗碗精用完了。
+paper towel|Wipe it up with a paper towel. || 用廚房紙巾擦乾淨。
+rubbish bin|The rubbish bin is full. || 垃圾桶滿了。
+salt|Add a pinch of salt. || 加一小撮鹽。
+pepper|Could you pass the pepper? || 可以把胡椒遞給我嗎？
+oil|Don't use too much oil. || 不要用太多油。
+boil|Boil the eggs for eight minutes. || 蛋煮八分鐘。
+fry|I'll fry some eggs for breakfast. || 我來煎幾顆蛋當早餐。
+stir-fry|Let's stir-fry the vegetables. || 我們來炒青菜吧。
+bake|My housemate likes to bake cakes. || 我室友喜歡烤蛋糕。
+chop|Chop the onion into small pieces. || 把洋蔥切成小塊。
+rinse|Rinse the rice before cooking it. || 煮飯前先把米洗一洗。

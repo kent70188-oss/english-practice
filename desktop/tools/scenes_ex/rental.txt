@@ -1,0 +1,29 @@
+rent|The rent is due every Monday. || 每週一要付房租。
+rental|It's hard to find a rental in Sydney. || 在雪梨很難找到房子租。
+landlord|I'll ask the landlord to fix it. || 我會請房東來修。
+real estate agent|The real estate agent showed us the unit. || 房仲帶我們看那間公寓。
+housemate|My housemate is from Japan. || 我的室友是日本人。
+share house|I live in a share house with four people. || 我跟四個人住在一間分租的房子。
+room|Is the room still available? || 那個房間還有在出租嗎？
+furnished|The room is fully furnished. || 這個房間附全套家具。
+lease|I signed a six-month lease. || 我簽了半年的租約。
+bond|The bond is four weeks' rent. || 押金是四週的房租。
+per week|It's 250 dollars per week. || 一週 250 元。
+bills included|The rent is 200 a week, bills included. || 房租一週 200 元，含水電網路費。
+electricity|Electricity is expensive in winter. || 冬天電費很貴。
+water|Water is included in the rent. || 水費包含在房租裡。
+internet|The internet is really slow today. || 今天網路好慢。
+inspection|The inspection is on Saturday at 10. || 看房時間是星期六十點。
+application|I sent my rental application. || 我送出了租屋申請。
+reference|Can you be my reference? || 你可以當我的推薦人嗎？
+repair|The heater needs a repair. || 暖氣機需要修理。
+pest|There are pests in the kitchen. || 廚房裡有害蟲。
+bond clean|We hired someone to do the bond clean. || 我們請人來做退租大掃除。
+move in|When can I move in? || 我什麼時候可以搬進來？
+move out|I want to move out next month. || 我想下個月搬出去。
+notice|You need to give two weeks' notice. || 你要提前兩週通知。
+parking|Is there parking for my car? || 有我可以停車的車位嗎？
+laundry|The laundry is behind the kitchen. || 洗衣間在廚房後面。
+unit|She rents a small unit near the beach. || 她在海邊附近租了一間小公寓。
+house|They live in a big house. || 他們住在一棟大房子裡。
+suburb|Which suburb do you live in? || 你住在哪一區？

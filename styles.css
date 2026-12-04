@@ -824,6 +824,7 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .v7-hex p { margin: 0 0 6px; font-size: 13px; line-height: 19px; color: var(--text-2); }
 .v7-hex p b { color: var(--accent); }
 .v7-hex p small { font-size: 11px; }
+.v7-hex p.v7-hzh { margin-top: -2px; font-size: 12px; color: var(--text-3, var(--text-2)); opacity: .85; }
 .v7-hex .btn { margin: 0; width: auto; -webkit-user-select: none; user-select: none; }
 .occ-kind { font-size: 12px; color: var(--text-2); margin: 2px 0; }
 .tr-tag { display: inline-block; margin: 0 0 2px; padding: 0 6px; border-radius: 4px; font-size: 11px; background: var(--subtle-2, rgba(127,127,127,.15)); color: var(--text-2); }

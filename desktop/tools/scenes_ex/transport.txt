@@ -1,0 +1,32 @@
+car|I drove my car to work. || 我開車去上班。
+bus|I take the bus to work. || 我搭公車上班。
+train|The train is running late. || 火車誤點了。
+tram|Take the tram to the city centre. || 搭路面電車到市中心。
+subway|The subway is the fastest way to get there. || 搭地鐵去那裡最快。
+ferry|We took the ferry to Manly. || 我們搭渡輪去曼利。
+taxi|Let's get a taxi to the hotel. || 我們搭計程車去飯店吧。
+rideshare|A rideshare is cheaper than a taxi. || 叫車服務比計程車便宜。
+bicycle|I ride my bicycle to school. || 我騎腳踏車上學。
+e-scooter|You can rent an e-scooter with the app. || 你可以用手機程式租電動滑板車。
+motorbike|He rides a motorbike to work. || 他騎機車上班。
+van|We moved with a small van. || 我們用一台小廂型車搬家。
+ute|The farmer drives a ute. || 那個農夫開一台皮卡貨車。
+tractor|The tractor is in the field. || 拖拉機在田裡。
+truck|A big truck blocked the road. || 一台大卡車擋住了路。
+campervan|We travelled up the coast in a campervan. || 我們開露營車沿著海岸北上。
+bus stop|Where's the nearest bus stop? || 最近的公車站在哪裡？
+platform|The train leaves from platform 3. || 火車從第 3 月台出發。
+Opal card|Top up your Opal card before you get on. || 上車前先儲值你的交通卡。
+tap on|Don't forget to tap on. || 別忘了上車刷卡。
+tap off|Tap off when you get off the train. || 下火車時要刷卡。
+change|Change trains at Central Station. || 在中央車站換車。
+highway|Drive carefully on the highway. || 在公路上開車要小心。
+traffic light|Turn left at the traffic light. || 在紅綠燈左轉。
+pedestrian crossing|Cross the road at the pedestrian crossing. || 從行人穿越道過馬路。
+car park|The car park is full. || 停車場滿了。
+petrol station|We need to stop at a petrol station. || 我們得去加油站加油。
+driver licence|Can I use my overseas driver licence? || 我可以用我的國外駕照嗎？
+learner's permit|She just got her learner's permit. || 她剛拿到學習駕照。
+give way|You must give way to buses. || 你必須讓公車先行。
+roundabout|Take the second exit at the roundabout. || 在圓環走第二個出口。
+timetable|Check the bus timetable online. || 上網看公車時刻表。
