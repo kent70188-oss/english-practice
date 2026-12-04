@@ -358,3 +358,25 @@ TIP: 常見錯誤是說 Here have a shop.，正確是 There is a shop here.。�
 Q: ___ three cafes on this street. || *There are || There is || It has || cafes 是複數，用 there are。
 Q: ___ any milk left? || *Is there || Are there || Has it || milk 不可數，用 is。
 Q: Yesterday ___ a big storm. || *there was || there is || there were || 過去的單數用 there was。
+
+=== pronouns|代名詞：I、me、my、mine|👥|初級
+英文的「我、你、他」會依照在句子裡的位置變形：當主詞用 I，當受詞用 me，表示「我的」後面接名詞用 my，單獨用就是 mine。
+
+## 主詞和受詞
+> I work at a café. || 我在一家咖啡店工作。
+> My boss called me this morning. || 我老闆今天早上打電話給我。
+> She helped us move house. || 她幫我們搬家。
+> Can you give it to him? || 你可以把它交給他嗎？
+
+## 所有格：my、your、his、her、our、their
+> This is my room. || 這是我的房間。
+> Their landlord is very nice. || 他們的房東人很好。
+
+## 單獨用：mine、yours、his、hers、ours、theirs
+> Is this phone yours? || 這支手機是你的嗎？
+> No, it's not mine. It's hers. || 不是，不是我的，是她的。
+
+TIP: 常見錯誤：Me and my friend went…，正式一點要說 My friend and I went…。its（它的）沒有撇號，it's 是 it is。
+Q: My manager gave ___ a pay rise. || *me || I || my || 動詞後面的受詞用 me。
+Q: This bag isn't ___. It's my sister's. || *mine || my || me || 後面沒有名詞，用 mine。
+Q: ___ car is parked outside. || *Our || Ours || Us || 後面接名詞 car，用所有格 our。
