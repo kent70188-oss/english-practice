@@ -965,3 +965,11 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .today-ck { width: 24px; height: 24px; flex: none; border: 2px solid var(--stroke); border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; }
 .today-item.done .today-ck { background: var(--good, #2e7d32); border-color: var(--good, #2e7d32); }
 .today-item.done b { text-decoration: line-through; opacity: 0.7; }
+/* 逐字稿進度條（工具列下方，可以拖動） */
+.tr-seek { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tr-seek input[type="range"] { flex: 1; min-width: 0; height: 28px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: none; }
+.tr-seek input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--p, 0%), var(--stroke) var(--p, 0%)); }
+.tr-seek input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--p, 0%), var(--stroke) var(--p, 0%)); }
+.tr-seek input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+.tr-seek input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; }
+.tr-box.big .tr-seek { flex: none; }

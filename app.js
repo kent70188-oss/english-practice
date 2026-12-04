@@ -826,10 +826,8 @@ function transcriptHtml(t) {
       <span class="tr-sep"></span>
       <button class="btn subtle sm" data-trsize="-1" aria-label="字變小">A−</button><button class="btn subtle sm" data-trsize="1" aria-label="字變大">A＋</button>
       <button class="btn subtle sm" data-trbig>${L.trBig ? '縮小' : '放大'}</button>
-      ${live ? `<button class="btn subtle sm" data-trnow title="捲回正在唸的句子">回到正在唸的</button>
-      <button class="btn subtle sm" data-trauto title="用離線語音辨識聽一遍音檔，找出每個字的時間">${t._align === 'asr' ? '重新自動校正' : '自動校正'}</button>` : ''}
-      ${live ? `<button class="btn ${L.trAlign ? 'accent' : 'subtle'} sm" data-tralign title="反白跟聲音對不上時：打開後，聽到哪一句開始唸，就點那一句">${L.trAlign ? '對齊中（點正在唸的句子）' : '對齊'}</button>` : ''}
-      <a href="#" class="btn subtle sm" data-open="${esc(t.link)}">節目網頁</a></div>
+</div>
+    ${live ? `<div class="tr-seek"><span id="trs-cur">0:00</span><input type="range" id="trs-range" min="0" max="1" step="0.1" value="0" aria-label="播放進度（可以拖動）"><span id="trs-dur">--:--</span></div>` : ''}
     ${live ? '<button class="tr-now-fab hidden" data-trnow title="回到正在唸的句子">回到正在唸的句子</button>' : ''}
     ${live && t.lines.some((l) => l.ad) ? '<button class="tr-skip-fab hidden" data-skipad="now">跳過廣告 ⏭</button>' : ''}
     ${missing ? `<div class="infobar"><span class="ic">${icon('info')}</span>有 ${t.lines.filter((l) => l.en && !l.zh).length} 句還沒翻成中文。<a href="#" data-trzh>重新翻譯</a></div>` : ''}
@@ -959,7 +957,35 @@ function shadowLine(i, btn) {
   rec.onend = () => btn.classList.remove('on');
   try { rec.start(); } catch { out.textContent = '沒辦法開始錄音，請再試一次。'; }
 }
+// 逐字稿上方的進度條：顯示目前時間，可以拖動跳到任何地方
+const fmtT = (x) => { x = Math.max(0, Math.floor(x || 0)); const h = Math.floor(x / 3600), m = Math.floor((x % 3600) / 60), ss = String(x % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`; };
+function syncSeek() {
+  const au = $('#pod-audio');
+  const r = $('#trs-range');
+  if (!au || !r || r._drag) return;
+  const d = isFinite(au.duration) ? au.duration : 0;
+  if (d && +r.max !== d) r.max = d;
+  r.value = au.currentTime || 0;
+  r.style.setProperty('--p', d ? `${(100 * au.currentTime) / d}%` : '0%');
+  $('#trs-cur').textContent = fmtT(au.currentTime);
+  $('#trs-dur').textContent = d ? fmtT(d) : '--:--';
+}
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'trs-range') return;
+  const r = e.target;
+  r._drag = true;
+  r.style.setProperty('--p', `${(100 * r.value) / (r.max || 1)}%`);
+  $('#trs-cur').textContent = fmtT(+r.value);
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id !== 'trs-range') return;
+  const au = $('#pod-audio');
+  if (au) au.currentTime = +e.target.value;
+  e.target._drag = false;
+  syncTranscript(true);
+});
 function syncTranscript(force) {
+  syncSeek();
   if (force) buildSubs();
   const au = $('#pod-audio');
   const box = $('#tr-box');

@@ -1,0 +1,40 @@
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = process.env.EP_WEB || '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8872, r));
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const MP4 = fs.readFileSync('/tmp/test70.mp4');
+await ctx.route(/\.(mp3|mp4|m4a)(\?|$)/, (r) => {
+  if (r.request().url().startsWith('http://localhost')) return r.continue();
+  const m = /bytes=(\d+)-(\d*)/.exec(r.request().headers().range || '');
+  if (!m) return r.fulfill({ status: 200, contentType: 'audio/mp4', headers: { 'accept-ranges': 'bytes' }, body: MP4 });
+  const a = +m[1], z = m[2] ? +m[2] : MP4.length - 1;
+  return r.fulfill({ status: 206, contentType: 'audio/mp4', headers: { 'accept-ranges': 'bytes', 'content-range': `bytes ${a}-${z}/${MP4.length}` }, body: MP4.subarray(a, z + 1) });
+});
+await ctx.route(/translate\.googleapis|mymemory|dictionaryapi/, (r) => r.fulfill({ status: 200, contentType: 'text/plain', body: '' }));
+const page = await ctx.newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+await page.goto('http://localhost:8872/'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-tab="listen"]').click()); await page.waitForTimeout(600);
+await page.evaluate(() => document.querySelector('[data-mlg="bbc"]').click()); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-ep="0"]').click()); await page.waitForTimeout(1500);
+await page.evaluate(() => document.querySelector('[data-tr="0"]')?.click()); await page.waitForTimeout(3500);
+await page.evaluate(async () => { const a = document.querySelector('#pod-audio'); a.muted = true; await a.play().catch(() => {}); }); await page.waitForTimeout(1500);
+const st = () => page.evaluate(() => { const r = document.querySelector('#trs-range'); const a = document.querySelector('#pod-audio'); return r && { max: Math.round(r.max), val: Math.round(r.value), audio: Math.round(a.currentTime), cur: document.querySelector('#trs-cur').textContent, dur: document.querySelector('#trs-dur').textContent }; });
+console.log('進度條：', await st());
+console.log('工具列按鈕：', await page.evaluate(() => [...document.querySelectorAll('.tr-tools button, .tr-tools a')].map((x) => x.textContent.trim()).join('｜')));
+// 拖動：用觸控拖到 75% 的位置
+const box = await page.evaluate(() => { const r = document.querySelector('#trs-range').getBoundingClientRect(); return { x: r.left, y: r.top + r.height / 2, w: r.width }; });
+await page.evaluate(() => document.querySelector('#trs-range').scrollIntoView({ block: 'center' }));
+const bb = await page.evaluate(() => { const r = document.querySelector('#trs-range').getBoundingClientRect(); return { x: r.left, y: r.top + r.height / 2, w: r.width }; });
+await page.mouse.move(bb.x + 5, bb.y); await page.mouse.down(); await page.mouse.move(bb.x + bb.w * 0.75, bb.y, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(800);
+console.log('拖到 75% 之後：', await st());
+// 放大模式
+await page.evaluate(() => document.querySelector('[data-trbig]').click()); await page.waitForTimeout(800);
+console.log('放大模式進度條：', await page.evaluate(() => { const r = document.querySelector('#trs-range')?.getBoundingClientRect(); const t = document.querySelector('.tr-tools').getBoundingClientRect(); return r && { 可見: r.width > 100 && r.top >= 0 && r.bottom < innerHeight, 在工具列下方: r.top >= t.bottom - 2 }; }));
+await page.screenshot({ path: '/tmp/seek.png' });
+console.log('錯誤：', errs);
+await b.close(); server.close();
