@@ -36,6 +36,7 @@ FEEDS = [
     {"id": "au-sbs-examines", "group": "au", "name": "SBS Examines（澳洲社會議題、破解假消息）", "level": "中高級", "url": "https://feeds.sbs.com.au/sbs-examines"},
     {"id": "au-abc-daily", "group": "au", "name": "ABC News Daily（澳洲每日新聞）", "level": "中高級", "url": "itunes-search:ABC News Daily|abc news daily"},
     {"id": "au-daily-aus", "group": "au", "name": "The Daily Aus（年輕人看的澳洲新聞）", "level": "中高級", "url": "itunes-search:The Daily Aus|daily aus"},
+    {"id": "au-history", "group": "au", "name": "ABC The History Listen（澳洲歷史故事，每週更新）", "level": "中高級", "url": "itunes-search:The History Listen|history listen"},
     {"id": "au-word-up", "group": "au", "name": "ABC Word Up（澳洲原住民語言與文化）", "level": "中級", "url": "itunes-search:Word Up ABC|word up"},
     {"id": "au-keen", "group": "au", "name": "Keen on Australia（新移民的澳洲生活、俚語）", "level": "中級", "url": "https://feeds.buzzsprout.com/2398667.rss"},
     {"id": "au-whv-wip", "group": "whv", "name": "Work in Progress（SBS：新移民在澳洲找工作、轉職、熱門行業）", "level": "打工度假", "url": "itunes:1843754931|Work in Progress Australia Explained|work in progress"},
