@@ -192,21 +192,43 @@ let noVoiceWarned = false;
 let wordAudio = null;
 let wordPlayer = null;
 fetch('data/words/index.json').then((r) => (r.ok ? r.json() : null)).then((j) => (wordAudio = j)).catch(() => {});
+// 考古題例句的 AI 語音（美國腔女聲，GitHub 自動錄好放在 data/exsay/）；編號算法要跟 tools/web_ex_audio.py 一樣
+let exAudio = null;
+fetch('data/exsay/index.json').then((r) => (r.ok ? r.json() : null)).then((j) => (exAudio = j ? new Set(j) : null)).catch(() => {});
+export function exId(s) {
+  let h = 0xcbf29ce484222325n;
+  for (const b of new TextEncoder().encode(s)) h = ((h ^ BigInt(b)) * 0x100000001b3n) & 0xffffffffffffffffn;
+  return h.toString(16).padStart(16, '0');
+}
+function playClip(src, rate) {
+  speechSynthesis.cancel();
+  wordPlayer ||= new Audio();
+  wordPlayer.src = src;
+  // 真人錄音也照「設定 → 唸英文的速度」放慢／加快（音調不變）。
+  // 錄音是用拉長聲音的方式放慢，太慢（低於 0.75 倍）母音會拖得不自然、有回音感，所以最慢只放到 0.75 倍
+  const r = Math.min(1.5, Math.max(0.75, Number(rate ?? state.settings?.speechRate) || 1));
+  wordPlayer.preservesPitch = true;
+  wordPlayer.webkitPreservesPitch = true;
+  wordPlayer.defaultPlaybackRate = r;
+  wordPlayer.playbackRate = r;
+  return wordPlayer.play();
+}
+function playEx(t, rate) {
+  if (!exAudio || t.length < 12) return false;
+  const id = exId(t);
+  if (!exAudio.has(id)) return false;
+  try {
+    playClip(`data/exsay/${id}.mp3`, rate).catch(() => speakTts(t, {}, rate));
+    return true;
+  } catch {
+    return false;
+  }
+}
 function playWord(t, rate) {
   const e = wordAudio?.[t.trim().toLowerCase()];
   if (!e) return false;
   try {
-    speechSynthesis.cancel();
-    wordPlayer ||= new Audio();
-    wordPlayer.src = 'data/words/' + e[0];
-    // 真人錄音也照「設定 → 唸英文的速度」放慢／加快（音調不變）。
-    // 錄音是用拉長聲音的方式放慢，太慢（低於 0.75 倍）母音會拖得不自然、有回音感，所以最慢只放到 0.75 倍
-    const r = Math.min(1.5, Math.max(0.75, Number(rate ?? state.settings?.speechRate) || 1));
-    wordPlayer.preservesPitch = true;
-    wordPlayer.webkitPreservesPitch = true;
-    wordPlayer.defaultPlaybackRate = r;
-    wordPlayer.playbackRate = r;
-    wordPlayer.play().catch(() => {});
+    playClip('data/words/' + e[0], rate).catch(() => {});
     return true;
   } catch {
     return false;
@@ -217,6 +239,12 @@ export function speak(text, { voice, rate } = {}) {
     const t = speechText(text);
     if (!t) return;
     if (!voice && /^[A-Za-z][A-Za-z' -]{0,30}$/.test(t) && playWord(t, rate)) return;
+    if (!voice && (playEx(String(text).trim(), rate) || playEx(t, rate))) return;
+    speakTts(t, { voice }, rate);
+  } catch {}
+}
+function speakTts(t, { voice } = {}, rate) {
+  try {
     const u = new SpeechSynthesisUtterance(t);
     const v = pickVoice(voice ?? state.settings?.voice);
     if (v) {

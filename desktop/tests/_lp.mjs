@@ -5,11 +5,12 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javasc
 const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
 await new Promise((r) => server.listen(8819, r));
 const b = await chromium.launch();
-const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' })).newPage();
 const errs = []; page.on('pageerror', (e) => errs.push(e.message));
 const day = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
 await page.addInitScript((o) => localStorage.setItem('ep-v7000', JSON.stringify(o)), { words: { abandon: [0, day(1), 1, 0] }, levels: [1], perDay: 15, log: { [day(0)]: 2 }, hist: { [day(0)]: { abandon: true, museum: false } } });
-await page.addInitScript(() => { window.__said = []; window.speechSynthesis.speak = (u) => window.__said.push(u.text); });
+await page.addInitScript(() => { window.__said = []; window.__played = []; window.speechSynthesis.speak = (u) => window.__said.push(u.text); HTMLMediaElement.prototype.play = function () { window.__played.push(this.src); return Promise.resolve(); }; });
+await page.route('**/data/exsay/**', (r) => { const f = '/tmp/exsay/' + r.request().url().split('/exsay/')[1]; return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404 }); });
 await page.goto('http://localhost:8819/'); await page.waitForTimeout(2500);
 await page.evaluate(() => { window.api.translateText = async () => '（測試翻譯）'; });
 await page.tap('[data-v7="hist"]'); await page.waitForTimeout(600);
@@ -22,6 +23,11 @@ const popOk = await page.evaluate(() => !document.querySelector('#pop').classLis
 await page.evaluate(() => { getSelection().removeAllRanges(); document.querySelector('#pop')?.classList.add('hidden'); window.__said = []; document.querySelector('.v7-hex [data-v7say]').click(); }); await page.waitForTimeout(300);
 const said = await page.evaluate(() => window.__said[0] === document.querySelector('.v7-hex [data-v7say]').dataset.v7say && window.__said[0].includes(' '));
 await page.screenshot({ path: '/tmp/lp0.png' });
+// 有錄好 AI 語音的例句（museum）要放 mp3，沒錄的（abandon）用手機語音
+await page.evaluate(() => { window.__said = []; window.__played = []; [...document.querySelectorAll('.v7-hex [data-v7say]')].forEach((b) => b.click()); }); await page.waitForTimeout(300);
+const pl = await page.evaluate(async () => [window.__played, window.__said.length, await (await fetch('data/exsay/index.json')).text(), [...document.querySelectorAll('.v7-hex [data-v7say]')].map((b) => b.dataset.v7say.slice(0, 30))]);
+console.log('AI 語音：', JSON.stringify(pl));
+if (!(pl[0].length === 1 && pl[0][0].includes('/data/exsay/39c7a200c38d5553.mp3') && pl[1] === 1)) errs.push('例句 AI 語音沒播');
 console.log('例句長按留在原頁：', stay, '反白翻譯：', popOk, '聽例句：', said);
 if (!stay || !popOk || !said) errs.push('例句功能有問題');
 const row = await page.$('[data-v7lp="museum"]'); const bb = await row.boundingBox();
