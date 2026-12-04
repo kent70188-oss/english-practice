@@ -72,7 +72,15 @@ for f in sorted(glob.glob(f"{data}/podcast/*.json")):
     if os.path.basename(f) in ("feeds.json", "updated.json", "ai.json", "silent.json"):
         continue
     eps = [e for e in json.load(open(f)).get("episodes", []) if e.get("audio") not in _silent]  # 整集沒聲音的不算
+    def _mins(d):
+        try:
+            p = [int(x) for x in str(d or "").split(":")]
+            return (p[0] * 60 + p[1] + p[2] / 60) if len(p) == 3 else (p[0] + p[1] / 60) if len(p) == 2 else p[0] / 60
+        except Exception:
+            return 0
     for e in eps[:3]:
+        if _mins(e.get("duration")) > 60:  # 超過 1 小時的集數本來就不做 AI 聽寫（太花時間）
+            continue
         key = hashlib.sha1((e.get("audio") or e.get("link") or "").encode()).hexdigest()[:16]
         if not os.path.exists(f"{data}/podcast/tr/{key}.json"):
             no_tr.append(os.path.basename(f)[:-5])
