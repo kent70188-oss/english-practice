@@ -347,3 +347,26 @@ TIP: dorm 是多人房；female dorm 只給女生住，mixed dorm 男女都有�
 Q: 你想問「有含早餐嗎？」 || *Is breakfast included? || Is breakfast include? || Does breakfast included? || include 要用被動 is included。
 Q: 退房後想寄放行李，要怎麼說？ || *Can I leave my bag here after check-out? || Can I forget my bag here? || Can I lose my bag here? || 寄放用 leave。
 Q: mixed dorm 是什麼？ || *男女混住的多人房 || 只給女生的房間 || 雙人套房 || mixed 是混合，男女都可以住。
+
+=== smalltalk|閒聊：跟同事、室友聊天|☕|初級
+澳洲人很愛閒聊（small talk），在咖啡店、工作休息時間、等公車時都會聊兩句。話題通常很輕鬆：週末、天氣、運動、食物。會問也會回，就很容易交到朋友。
+
+## 開頭
+> How was your weekend? || 你週末過得怎麼樣？
+> Did you do anything fun? || 有做什麼好玩的事嗎？
+> Busy day today? || 今天很忙嗎？
+
+## 回答並把話題丟回去
+> Pretty good, thanks. I went to the beach. How about you? || 還不錯，謝謝。我去了海邊，你呢？
+> Not much, just relaxed at home. || 沒做什麼，就在家休息。
+> Flat out! It's been a crazy day. || 超忙的！今天忙翻了。
+
+## 接話與結束
+> Oh, really? That sounds great. || 喔，真的嗎？聽起來很棒。
+> Anyway, I'd better get back to work. || 好啦，我該回去工作了。
+> Catch you later! || 待會見！
+
+TIP: flat out 是澳洲口語「非常忙」。回答完記得反問 How about you?，對話才接得下去。
+Q: 同事問 How was your weekend?，比較自然的回答是？ || *Pretty good, thanks. How about you? || Yes, I was. || I am weekend. || 簡單回答後反問對方。
+Q: 澳洲人說 I'm flat out today. 是什麼意思？ || *我今天超忙 || 我今天很累想躺平 || 我今天放假 || flat out＝非常忙。
+Q: 想禮貌地結束聊天回去工作，可以說？ || *Anyway, I'd better get back to work. || Go away, please. || I don't want to talk. || I'd better 表示「我最好……」，語氣自然。
