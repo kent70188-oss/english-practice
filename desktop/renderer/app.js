@@ -16,7 +16,7 @@ import {
   grade,
 } from './parser.js';
 import { GRAMMAR } from './grammar.js';
-import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, setStatus, toastError, fmtTime, pct, icon, fillIcons, applyTheme, applyColor, speak, englishVoices, dailyGet, markDaily } from './ui.js';
+import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, setStatus, toastError, fmtTime, pct, icon, fillIcons, applyTheme, applyColor, speak, englishVoices, dailyGet, markDaily, isSeen, markSeen, trackDone } from './ui.js';
 import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wordTimes, alignWords, extraLines } from './align.js';
 import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
@@ -237,12 +237,12 @@ function cardHtml(p) {
     : answered
       ? `<button class="icon-btn more" data-clearprog="${esc(p.id)}" title="清除作答進度" aria-label="清除作答進度">${icon('x')}</button>`
       : '';
-  return `<div class="paper" role="button" tabindex="0" data-id="${esc(p.id)}" data-exam="${p.custom ? 'other' : p.exam}" aria-label="${esc(p.title)}">
+  return `<div class="paper${last && !answered ? ' done' : ''}" role="button" tabindex="0" data-id="${esc(p.id)}" data-exam="${p.custom ? 'other' : p.exam}" aria-label="${esc(p.title)}">
     ${more}
     <span class="tag"><i></i>${esc(p.custom ? '自行匯入' : ex.short)}</span>
     <span class="year">${p.custom ? esc(p.title) : esc(p.label || p.year)}</span>
     <span class="unit">${p.custom ? '' : (ex.unit ? ex.unit + (p.round ? '　' : '') : '') + esc(p.round || '')}</span>
-    <span class="foot">${answered ? `<span class="progress-pill">作答中，已填 ${answered} 題</span>` : last ? `上次 ${new Date(last.date).toLocaleDateString('zh-TW')}` : '還沒做過'}
+    <span class="foot">${answered ? `<span class="progress-pill">作答中，已填 ${answered} 題</span>` : last ? `<span class="done-pill">✓ 已完成</span> ${new Date(last.date).toLocaleDateString('zh-TW')}` : '還沒做過'}
       ${last && !answered ? `<span class="score-pill ${last.percent >= 80 ? 'good' : ''}">${last.percent}%</span>` : ''}</span>
   </div>`;
 }
@@ -434,7 +434,7 @@ async function renderVideos() {
       <video id="vid-player" class="pod-video" controls playsinline preload="metadata" data-key="${esc(V.playing.audio)}" src="${esc(V.playing.audio)}"></video>
       <div class="vid-ctl"><label class="au-rate">字幕<select class="pick" id="vid-submode">${SUB_MODES.map(([k, n]) => `<option value="${k}" ${k === subMode() ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <span class="muted" id="vid-subnote">${V.tr?.loading ? '載入字幕中…' : V.tr?.lines ? '' : V.tr?.error ? esc(V.tr.error) : ''}</span></div>` : ''}</div>
-    ${!f ? '' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-eps">${d.episodes.slice(0, V.n).map((ep, i) => `<button class="vid-ep${V.playing?.audio === ep.audio ? ' on' : ''}" data-vep="${i}"><span class="vid-play">▶</span><span><b>${esc(ep.title.replace(/^[^:]+:\s*/, ''))}</b><small>${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</small></span></button>`).join('')}</div>
+    ${!f ? '' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-eps">${d.episodes.slice(0, V.n).map((ep, i) => `<button class="vid-ep${V.playing?.audio === ep.audio ? ' on' : ''}${isSeen('v:' + ep.audio) ? ' seen' : ''}" data-vep="${i}"><span class="vid-play">${isSeen('v:' + ep.audio) ? '✓' : '▶'}</span><span><b>${esc(ep.title.replace(/^[^:]+:\s*/, ''))}</b><small>${isSeen('v:' + ep.audio) ? '<span class="done-pill">✓ 已看完</span> ' : ''}${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</small></span></button>`).join('')}</div>
       ${d.episodes.length > V.n ? '<button class="btn subtle sm" data-vmore>看更多集</button>' : ''}` : '<p class="muted">讀取節目中…</p>'}
   </section>
   ${VIDEOS.groups.filter((g) => g.id !== 'app').map((g) => `<section class="shelf vid-group hidden" data-vg="${esc(g.id)}"><h2>${esc(g.name)}</h2></section>`).join('')}`;
@@ -442,6 +442,7 @@ async function renderVideos() {
   if (v) {
     if (V.pos) { const p = V.pos; v.addEventListener('loadedmetadata', () => (v.currentTime = p), { once: true }); }
     v.addEventListener('loadedmetadata', () => vidSubs());
+    trackDone(v, 'v:' + v.dataset.key);
     v.playbackRate = 1;
     $('#vid-submode').onchange = (e) => { try { localStorage.setItem('ep-submode', e.target.value); } catch {} vidSubs(); };
     if (v.readyState > 0) vidSubs();
@@ -501,7 +502,7 @@ async function renderRead() {
   if (R.ep) return renderArticle(box, f);
   const d = R.data[R.feed];
   box.innerHTML = `<div class="vid-chips">${feeds.map((x) => `<button class="vid-chip" data-rf="${esc(x.id)}" aria-pressed="${x.id === R.feed}"><b>${esc(x.name.replace(/^VOA /, '').replace(/（.*）/, ''))}</b><small>${esc(x.level)}</small></button>`).join('')}</div>
-    ${!f ? '<p class="muted">讀不到節目清單。</p>' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-eps">${d.episodes.slice(0, R.n).map((ep, i) => `<button class="vid-ep" data-rep="${i}"><span class="vid-play">📖</span><span><b>${esc(ep.title)}</b><small>${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</small></span></button>`).join('')}</div>${d.episodes.length > R.n ? '<button class="btn subtle sm" data-rmore>看更多篇</button>' : ''}` : '<p class="muted">讀取文章中…</p>'}`;
+    ${!f ? '<p class="muted">讀不到節目清單。</p>' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-eps">${d.episodes.slice(0, R.n).map((ep, i) => `<button class="vid-ep${isSeen('r:' + ep.audio) ? ' seen' : ''}" data-rep="${i}"><span class="vid-play">${isSeen('r:' + ep.audio) ? '✓' : '📖'}</span><span><b>${esc(ep.title)}</b><small>${isSeen('r:' + ep.audio) ? '<span class="done-pill">✓ 已讀完</span> ' : ''}${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</small></span></button>`).join('')}</div>${d.episodes.length > R.n ? '<button class="btn subtle sm" data-rmore>看更多篇</button>' : ''}` : '<p class="muted">讀取文章中…</p>'}`;
   box.onclick = readClick;
   if (f && !d) {
     try { R.data[f.id] = await api.getPodcast(f.url); } catch (e) { R.data[f.id] = { error: `讀不到「${f.name}」：${errMsg(e)}`, episodes: [] }; }
@@ -524,6 +525,7 @@ function renderArticle(box, f) {
   au.addEventListener('ratechange', () => {});
   $('#rd-rate').onchange = (e) => ((R.rate = +e.target.value), (au.playbackRate = R.rate));
   au.ontimeupdate = () => readSync();
+  trackDone(au, 'r:' + ep.audio);
   box.onclick = readClick;
 }
 function readSync() {
@@ -611,7 +613,7 @@ function ytRender() {
       return `<article class="vid-card yt-card" data-ytc="${esc(c.id)}"><h3>${esc(c.name)}<span class="yt-badge">在 App 裡播放</span></h3>
         <p class="vid-meta"><span>YouTube 官方頻道</span><span>${esc(c.level)}</span><span>英文字幕（CC）</span></p><p>${esc(c.desc)}</p>
         <div class="yt-player hidden"></div>
-        <div class="yt-list">${c.videos.slice(0, n).map((v) => `<button class="yt-item" data-yt="${esc(v.id)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg"><span><b>${esc(v.title)}</b>${YT.zh?.[v.title] ? `<small class="yt-zh">${esc(YT.zh[v.title])}</small>` : ''}<small>${esc(v.date)}</small></span></button>`).join('')}</div>
+        <div class="yt-list">${c.videos.slice(0, n).map((v) => `<button class="yt-item${isSeen('yt:' + v.id) ? ' seen' : ''}" data-yt="${esc(v.id)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg"><span><b>${esc(v.title)}</b>${YT.zh?.[v.title] ? `<small class="yt-zh">${esc(YT.zh[v.title])}</small>` : ''}<small>${isSeen('yt:' + v.id) ? '<span class="done-pill">✓ 看過</span> ' : ''}${esc(v.date)}</small></span></button>`).join('')}</div>
         ${c.videos.length > n ? `<button class="btn subtle sm" data-ytmore="${esc(c.id)}">再看 ${Math.min(6, c.videos.length - n)} 支</button>` : ''}</article>`;
     }).join('')}</div>`);
   }
@@ -626,6 +628,10 @@ function ytClick(e) {
   // 同一時間只放一個 YouTube 播放器；App 裡其他聲音先停
   $$('#video-body .yt-player').forEach((p) => p !== card.querySelector('.yt-player') && (p.innerHTML = '', p.classList.add('hidden')));
   document.querySelectorAll('audio, video').forEach((m) => !m.paused && m.pause());
+  markSeen('yt:' + it.dataset.yt);
+  it.classList.add('seen');
+  const sm = it.querySelector('small:last-of-type');
+  if (sm && !sm.querySelector('.done-pill')) sm.insertAdjacentHTML('afterbegin', '<span class="done-pill">✓ 看過</span> ');
   const box = card.querySelector('.yt-player');
   box.classList.remove('hidden');
   box.innerHTML = `<div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(it.dataset.yt)}?playsinline=1&rel=0&cc_load_policy=1&cc_lang_pref=en&hl=zh-TW&autoplay=1" title="YouTube 影片" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -677,7 +683,7 @@ function bindEpPos(au) {
 function epPosBadge(ep) {
   const p = LPOS.d?.eps?.[ep.audio];
   if (!p) return '';
-  return p.done ? '<span class="pod-badge ok">已聽完 ✓</span>' : p.t > 5 ? `<span class="pod-badge">聽到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</span>` : '';
+  return p.done ? '<span class="done-pill">✓ 已聽完</span>' : p.t > 5 ? `<span class="pod-badge">聽到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</span>` : '';
 }
 // 「繼續收聽」卡片（首頁、聽力頁上方）
 function lresumeHtml() {
@@ -732,8 +738,7 @@ async function renderPodcasts() {
     ${d?.error ? `<div class="infobar warn"><span class="ic">${icon('info')}</span>${esc(d.error)}</div>` : ''}
     ${d && !d.error ? `${d.desc ? `<p class="muted" style="font-size:13px">${esc(d.desc)}</p>${zhHtmlP(d.desc)}` : ''}<div class="pod-list">${d.episodes
       .map((ep, i) => `<div class="pod-ep ${L.playing?.audio === ep.audio ? 'on' : ''}"><button class="icon-btn" data-ep="${i}" aria-label="播放">${icon('speaker')}</button>
-        <div class="pod-info"><b>${esc(ep.title)}</b>${zhHtmlP(ep.title, 'pod-zh-t')}<span class="muted">${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}${epPosBadge(ep)}</span>${ep.desc ? `<p>${esc(ep.desc)}</p>${zhHtmlP(ep.desc)}` : ''}</div>
-        <button class="btn subtle sm" data-tr="${i}">逐字稿＋中文</button></div>
+        <div class="pod-info" data-tr="${i}" role="button" title="點一下打開逐字稿和中文翻譯"><b>${esc(ep.title)}</b>${zhHtmlP(ep.title, 'pod-zh-t')}<span class="muted">${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}${epPosBadge(ep)}</span>${ep.desc ? `<p>${esc(ep.desc)}</p>${zhHtmlP(ep.desc)}` : ''}<span class="pod-open">${L.tr?.audio === ep.audio ? '▲ 收起逐字稿' : '▼ 點標題看逐字稿和中文'}</span></div></div>
         ${L.tr?.audio === ep.audio ? transcriptHtml(L.tr) : ''}`)
       .join('')}</div>` : d ? '' : '<p class="muted">讀取節目中…</p>'}
     <p class="muted" style="font-size:12px;margin-top:14px">Podcast 由各節目官方的公開 RSS 提供，直接從節目網站串流播放，版權屬於原作者。播放時可以反白或按住英文字查意思。</p>`;
@@ -1427,8 +1432,8 @@ $('#view-listen').addEventListener('click', async (e) => {
     L.playPos = saved && !saved.done && saved.t > 10 ? saved.t : 0; // 上次聽到一半：從那裡接著聽
     renderPodcasts();
     $('#pod-audio')?.play().catch(() => {}); // 只有按播放鍵的時候才開始播
-    // 影片：自動載入逐字稿，字幕才出得來
-    if (isVideo(it.audio) && L.tr?.audio !== it.audio) $(`[data-tr="${ep.dataset.ep}"]`)?.click();
+    // 按播放就自動打開這一集的逐字稿和中文
+    if (L.tr?.audio !== it.audio) $(`.pod-info[data-tr="${ep.dataset.ep}"]`)?.click();
     return;
   }
   const trm = e.target.closest('[data-trmode]');
@@ -1512,6 +1517,7 @@ $('#view-listen').addEventListener('click', async (e) => {
     return renderTranscript();
   }
   const trb = e.target.closest('[data-tr]');
+  if (trb && trb.classList.contains('pod-info') && getSelection().toString().trim()) return; // 正在反白查字，不要開關逐字稿
   if (trb) {
     const f = L.feeds.find((x) => x.id === L.feed) || L.feeds[0];
     const it = L.data[f.id].episodes[+trb.dataset.tr];

@@ -973,3 +973,10 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .tr-seek input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
 .tr-seek input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; }
 .tr-box.big .tr-seek { flex: none; }
+/* 完成標記（測驗、Podcast、影片、閱讀、教學、場景單字） */
+.done-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.6; color: #fff; background: var(--good, #2e7d32); white-space: nowrap; vertical-align: 1px; }
+.paper.done { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--good, #2e7d32) 55%, transparent); }
+.vid-ep.seen, .yt-item.seen, .ls-item.done { background: color-mix(in srgb, var(--good, #2e7d32) 7%, var(--card)); }
+.vid-ep.seen .vid-play { color: var(--good, #2e7d32); font-weight: 700; }
+.pod-info[data-tr] { cursor: pointer; }
+.pod-open { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--accent); }

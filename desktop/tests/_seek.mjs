@@ -21,7 +21,7 @@ await page.goto('http://localhost:8872/'); await page.waitForTimeout(2500);
 await page.evaluate(() => document.querySelector('[data-tab="listen"]').click()); await page.waitForTimeout(600);
 await page.evaluate(() => document.querySelector('[data-mlg="bbc"]').click()); await page.waitForTimeout(2500);
 await page.evaluate(() => document.querySelector('[data-ep="0"]').click()); await page.waitForTimeout(1500);
-await page.evaluate(() => document.querySelector('[data-tr="0"]')?.click()); await page.waitForTimeout(3500);
+await page.waitForTimeout(3500);
 await page.evaluate(async () => { const a = document.querySelector('#pod-audio'); a.muted = true; await a.play().catch(() => {}); }); await page.waitForTimeout(1500);
 const st = () => page.evaluate(() => { const r = document.querySelector('#trs-range'); const a = document.querySelector('#pod-audio'); return r && { max: Math.round(r.max), val: Math.round(r.value), audio: Math.round(a.currentTime), cur: document.querySelector('#trs-cur').textContent, dur: document.querySelector('#trs-dur').textContent }; });
 console.log('進度條：', await st());

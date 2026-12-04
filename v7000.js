@@ -180,7 +180,7 @@ function sceneCard() {
   if (!SCN?.scenes?.length) return '';
   const next = SCN.scenes.find((sc) => sceneStat(sc).got < sc.items.length);
   return `<section class="v7-card v7-scenes"><div class="v7-head"><div><h2>場景單字</h2><p class="muted">依生活場景記單字：同一個場景的字一起學，比一個一個背更好記。建議每天 1～2 個場景，學過的字會照遺忘曲線回來複習。</p></div></div>
-    ${SCN.groups.map((g) => { const list = SCN.scenes.filter((sc) => sc.group === g.id); return list.length ? `<div class="v7-sgroup"><b>${esc(g.name)}</b><div class="v7-schips">${list.map((sc) => { const st = sceneStat(sc); return `<button class="v7-schip${st.got === st.all ? ' done' : ''}${sc === next ? ' next' : ''}" data-v7scene="${sc.id}"><span class="v7-sicon">${sc.icon}</span><span><b>${esc(sc.name)}</b><small>${st.got === st.all ? '學完了 ✓' : st.got ? `學了 ${st.got}／${st.all}` : `${st.all} 個字`}</small>${sc === next ? '<small class="v7-snext">建議今天學這個</small>' : ''}</span></button>`; }).join('')}</div></div>` : ''; }).join('')}
+    ${SCN.groups.map((g) => { const list = SCN.scenes.filter((sc) => sc.group === g.id); return list.length ? `<div class="v7-sgroup"><b>${esc(g.name)}</b><div class="v7-schips">${list.map((sc) => { const st = sceneStat(sc); return `<button class="v7-schip${st.got === st.all ? ' done' : ''}${sc === next ? ' next' : ''}" data-v7scene="${sc.id}"><span class="v7-sicon">${sc.icon}</span><span><b>${esc(sc.name)}</b><small>${st.got === st.all ? '<span class="done-pill">✓ 已學完</span>' : st.got ? `學了 ${st.got}／${st.all}` : `${st.all} 個字`}</small>${sc === next ? '<small class="v7-snext">建議今天學這個</small>' : ''}</span></button>`; }).join('')}</div></div>` : ''; }).join('')}
   </section>`;
 }
 let sceneOpen = null;

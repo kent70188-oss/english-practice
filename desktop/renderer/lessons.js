@@ -56,7 +56,7 @@ export async function renderLessons() {
   const nCards = Object.keys(P.cards).length;
   box.innerHTML = `<div class="ls-sum ls-rv"><b>句子複習</b>${nDue ? `<span>今天有 ${nDue} 句要複習</span><button class="btn accent sm" data-rvstart>開始複習</button>` : nCards ? `<span>今天的句子都複習完了，學過 ${nCards} 句。</span>` : '<span>學完一課（做完小測驗）後，那課的重點句子會照遺忘曲線回來考你。</span>'}</div><div class="ls-sum"><b>已經學完 ${doneN}／${all.length} 課</b>${next ? `<button class="btn accent sm" data-ls="${esc(next.id)}">繼續下一課：${esc(next.title)}</button>` : '<span>全部學完了！可以隨時回來複習。</span>'}</div>
     ${DATA.cats.map((c) => `<section class="shelf ls-cat"><h2>${c.icon} ${esc(c.name)}</h2><p class="muted ls-cdesc">${esc(c.desc)}</p>
-      <div class="ls-list">${c.lessons.map((l) => { const d = P.done[l.id]; return `<button class="ls-item${d ? ' done' : ''}" data-ls="${esc(l.id)}"><span class="ls-icon">${l.icon}</span><span><b>${esc(l.title)}</b><small>${esc(l.level)}${d ? `　✓ 測驗 ${d.score}／${d.total}` : ''}</small></span></button>`; }).join('')}</div></section>`).join('')}`;
+      <div class="ls-list">${c.lessons.map((l) => { const d = P.done[l.id]; return `<button class="ls-item${d ? ' done' : ''}" data-ls="${esc(l.id)}"><span class="ls-icon">${d ? '✅' : l.icon}</span><span><b>${esc(l.title)}</b><small>${d ? `<span class="done-pill">✓ 已完成</span> 測驗 ${d.score}／${d.total}　` : ''}${esc(l.level)}</small></span></button>`; }).join('')}</div></section>`).join('')}`;
 }
 
 function renderLesson(box) {

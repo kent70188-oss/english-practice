@@ -259,3 +259,22 @@ export function markDaily(k) {
     document.dispatchEvent(new CustomEvent('ep-daily', { detail: k }));
   } catch {}
 }
+
+// ---------- 看過／做完的紀錄（影片、YouTube、閱讀文章）：{ 代號: 完成時間 } ----------
+let SEEN = null;
+const seenAll = () => { if (!SEEN) { try { SEEN = JSON.parse(localStorage.getItem('ep-seen') || '{}'); } catch { SEEN = {}; } } return SEEN; };
+export const isSeen = (k) => !!seenAll()[k];
+export function markSeen(k) {
+  const s = seenAll();
+  if (s[k]) return;
+  s[k] = Date.now();
+  try { localStorage.setItem('ep-seen', JSON.stringify(s)); } catch {}
+  document.dispatchEvent(new CustomEvent('ep-seen', { detail: k }));
+}
+// 播放到 90% 以上或播完，就算看完／聽完
+export function trackDone(media, key) {
+  if (!media || !key) return;
+  const chk = () => { if (media.duration && (media.ended || media.currentTime / media.duration >= 0.9)) markSeen(key); };
+  media.addEventListener('timeupdate', chk);
+  media.addEventListener('ended', chk);
+}
