@@ -1,0 +1,28 @@
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8833, r));
+const b = await chromium.launch();
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
+await page.addInitScript(() => { window.speechSynthesis.speak = () => {}; });
+await page.goto('http://localhost:8833/'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-v7="per"]') || document.querySelector('.v7-more summary').click());
+await page.evaluate(() => { window.api.translateText = async () => '（測試翻譯）'; });
+await page.tap('[data-v7="start"]'); await page.waitForTimeout(600);
+// 找有英文的題目（看英文選中文）
+const selEn = () => page.evaluate(() => { const box = document.querySelector('#v7-run'); const w = box.querySelector('.v7-ex p') || [...box.querySelectorAll('.v7-q *, .v7-opts *, .v7-ex, .v7-box p, .v7-box div')].find((e) => e.children.length === 0 && /[A-Za-z]{4,}/.test(e.textContent)); if (!w) return ''; const r = document.createRange(); r.selectNodeContents(w); getSelection().removeAllRanges(); getSelection().addRange(r); return getSelection().toString(); });
+const popOn = () => page.evaluate(() => { const p = document.querySelector('#pop'); return !!p && !p.classList.contains('hidden') && p.innerText.length > 0; });
+const before = await selEn(); await page.waitForTimeout(1200);
+const popBefore = await popOn();
+await page.evaluate(() => getSelection().removeAllRanges());
+await page.evaluate(() => document.querySelector('[data-v7opt]').click()); await page.waitForTimeout(400);
+const after = await selEn(); await page.waitForTimeout(1500);
+const popAfter = await popOn();
+const z = await page.evaluate(() => [getComputedStyle(document.querySelector('#pop')).zIndex, getComputedStyle(document.querySelector('#v7-run')).zIndex]);
+await page.screenshot({ path: '/tmp/v7sel.png' });
+console.log(JSON.stringify({ before, popBefore, after, popAfter, z, errs }));
+console.log(!popBefore && popAfter && !errs.length ? 'OK' : '問題');
+await b.close(); server.close();

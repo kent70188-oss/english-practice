@@ -26,7 +26,7 @@ await page.goto('http://localhost:8895/'); await page.waitForTimeout(2500);
 await page.evaluate(() => document.querySelector('[data-tab="listen"]').click()); await page.waitForTimeout(1000);
 await page.evaluate(() => document.querySelector('[data-mlg="bbc"]')?.click()); await page.waitForSelector('[data-ep]', { timeout: 20000 });
 await page.evaluate(() => document.querySelector('[data-ep]').click()); await page.waitForTimeout(600);
-await page.evaluate(() => document.querySelector('[data-tr]').click()); await page.waitForTimeout(2000);
+await page.waitForTimeout(2000); // 按播放就會自動打開逐字稿
 console.log('廣告標籤：', await page.evaluate(() => [...document.querySelectorAll('.tr-tag.ad')].length), '跳過按鈕：', await page.evaluate(() => document.querySelectorAll('[data-skipad]').length));
 await page.evaluate(() => { const a = document.querySelector('#pod-audio'); a.currentTime = 7; a.dispatchEvent(new Event('timeupdate')); }); await page.waitForTimeout(400);
 console.log('播到廣告（7 秒）浮動按鈕出現：', await page.evaluate(() => !document.querySelector('.tr-skip-fab').classList.contains('hidden')));

@@ -3,7 +3,7 @@ import { ctx, state, $, esc, icon, speak, errMsg, navPush } from './ui.js';
 
 const AREAS = '#view-wrong, #view-words .entry, #result-pane, #wrong-body, #pdf-pages .textLayer, #view-listen .tr-lines, #view-listen .pod-info, #flyout .zh-pass, #flyout .zh-q, #flyout .essay-card';
 // 反白翻譯：整個內容區都可以（輸入框除外）
-const SELECT_AREAS = 'main, .main, #pdf-pages, #result-pane, .page, .entry';
+const SELECT_AREAS = 'main, .main, #pdf-pages, #result-pane, .page, .entry, #v7-run';
 const pop = () => $('#pop');
 let timer = null;
 let start = null;
@@ -12,7 +12,10 @@ let pressedWord = null;
 
 // 寫考卷時（還沒交卷）不給任何翻譯或查字提示，跟真的考試一樣；交卷後才開放
 function examLocked(el) {
-  return !!(el.closest('#view-exam') && state.cur && !state.cur.submitted);
+  if (el.closest('#view-exam') && state.cur && !state.cur.submitted) return true;
+  // 單字測驗：還沒作答前不給翻譯（不然等於直接看答案），答完才開放
+  const ov = el.closest('#v7-run');
+  return !!(ov && ov.querySelector('.v7-q') && !ov.querySelector('[data-v7="next"]'));
 }
 function inArea(el) {
   return el && el.closest && el.closest(AREAS) && !el.closest('#pop') && !examLocked(el);

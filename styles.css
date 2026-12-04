@@ -390,7 +390,7 @@ dialog input, dialog select, dialog textarea { font-weight: 400; padding: 7px 10
 .coach .demo.ok { background: var(--ok); color: #fff; } .coach .demo.bad { background: var(--bad); color: #fff; }
 
 /* ---------- 長按／反白翻譯 ---------- */
-.pop { position: fixed; z-index: 100; width: 380px; max-height: 70vh; overflow: auto; background: var(--card); color: var(--text); border: 1px solid var(--stroke); border-radius: 12px; box-shadow: 0 16px 48px rgba(0, 0, 0, .3); padding: 16px 18px; font-size: 15px; line-height: 24px; }
+.pop { position: fixed; z-index: 300; width: 380px; max-height: 70vh; overflow: auto; background: var(--card); color: var(--text); border: 1px solid var(--stroke); border-radius: 12px; box-shadow: 0 16px 48px rgba(0, 0, 0, .3); padding: 16px 18px; font-size: 15px; line-height: 24px; }
 .pop .pw { display: flex; align-items: center; gap: 8px; }
 .pop .pw b { font: 600 26px/34px var(--font-display); }
 .pop .pph { color: var(--text-2); font-size: 13px; }
