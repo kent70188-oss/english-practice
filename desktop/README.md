@@ -15,7 +15,8 @@
 
 ## 下一版（尚未發布）
 
-- 新增 Podcast：ABC The History Listen（澳洲歷史故事）。
+- 教學新增 1 課：「price、cost、fee、fare（費用）」（易混淆字）。
+- 新增 Podcast：ABC Rewind（澳洲歷史故事，原 The History Listen）。
 - 教學新增 2 課：「背包客棧入住與退房」（日常會話）、「there is、there are：有……」（基礎文法）。
 - 每日單字的考古題例句改用 AI 語音（美國腔女聲，開源 Kokoro），GitHub 每 3 小時自動補錄，還沒錄好的句子先用手機語音；語速一樣照設定（0.75～1.5 倍）。
 - 每日單字「考過的單字」：例句可以反白看翻譯，也加上「🔊 聽例句」；長按只有在單字上才會跳到字典。

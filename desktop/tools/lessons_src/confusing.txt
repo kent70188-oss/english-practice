@@ -175,3 +175,27 @@ TIP: 澳洲朋友說 Bring a plate，不是叫你帶空盤子，是請你帶一�
 Q: Please ___ your ID card to the interview. || *bring || take || took || 帶到說話者所在的地方用 bring。
 Q: Don't forget to ___ your keys when you leave. || *take || bring || brought || 離開時帶走用 take。
 Q: 澳洲人說 Bring a plate. 是什麼意思？ || *帶一道菜來分享 || 帶一個空盤子 || 幫忙洗盤子 || 這是澳洲聚會的習慣說法。
+
+=== price-cost|price、cost、fee、fare（費用）|💲|初級
+中文都說「價錢、費用」，英文要看付的是什麼。買東西看 price，搭車付 fare，服務或手續付 fee，cost 則是「花掉多少」。
+
+## price：東西標的價格
+> What's the price of this jacket? || 這件外套多少錢？
+> Prices are higher in the city. || 市區的物價比較高。
+
+## cost：花費（也可以當動詞）
+> How much does it cost? || 這個要花多少錢？
+> The cost of living in Sydney is high. || 雪梨的生活開銷很高。
+
+## fee：服務、手續、入場的費用
+> There's a small booking fee. || 有一筆小額的訂位手續費。
+> The visa application fee went up. || 簽證申請費漲價了。
+
+## fare：交通票價
+> The train fare is cheaper after 9 am. || 早上 9 點以後火車票價比較便宜。
+> How much is the bus fare to the airport? || 搭公車到機場要多少錢？
+
+TIP: cost 當動詞時過去式還是 cost，例如 It cost me 20 dollars.。問價錢最簡單的說法是 How much is it?。
+Q: 搭公車付的錢叫什麼？ || *fare || fee || price || 交通票價用 fare。
+Q: The ___ of living here is quite high. || *cost || fare || fee || 生活開銷是 cost of living。
+Q: 申請簽證要付的錢比較適合用哪個字？ || *fee || fare || price || 手續、申請的費用用 fee。
