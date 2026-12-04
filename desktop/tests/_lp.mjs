@@ -9,9 +9,22 @@ const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, 
 const errs = []; page.on('pageerror', (e) => errs.push(e.message));
 const day = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
 await page.addInitScript((o) => localStorage.setItem('ep-v7000', JSON.stringify(o)), { words: { abandon: [0, day(1), 1, 0] }, levels: [1], perDay: 15, log: { [day(0)]: 2 }, hist: { [day(0)]: { abandon: true, museum: false } } });
+await page.addInitScript(() => { window.__said = []; window.speechSynthesis.speak = (u) => window.__said.push(u.text); });
 await page.goto('http://localhost:8819/'); await page.waitForTimeout(2500);
+await page.evaluate(() => { window.api.translateText = async () => '（測試翻譯）'; });
 await page.tap('[data-v7="hist"]'); await page.waitForTimeout(600);
-const row = await page.$('.v7-hrow[data-v7say="museum"]'); const bb = await row.boundingBox();
+// 例句：長按不跳字典、可以反白翻譯、聽例句會唸整句
+const ex = await page.$('.v7-hex p'); const eb = await ex.boundingBox();
+await page.mouse.move(eb.x + 40, eb.y + 8); await page.mouse.down(); await page.waitForTimeout(800); await page.mouse.up(); await page.waitForTimeout(600);
+const stay = await page.evaluate(() => !!document.querySelector('#v7-run:not(.hidden) .v7-hex'));
+await page.evaluate(() => { const p = document.querySelector('.v7-hex p'); const r = document.createRange(); r.selectNodeContents(p.firstChild.nodeType === 3 ? p : p); getSelection().removeAllRanges(); getSelection().addRange(r); }); await page.waitForTimeout(1500);
+const popOk = await page.evaluate(() => !document.querySelector('#pop').classList.contains('hidden') && document.querySelector('#pop').innerText.includes('測試翻譯'));
+await page.evaluate(() => { getSelection().removeAllRanges(); document.querySelector('#pop')?.classList.add('hidden'); window.__said = []; document.querySelector('.v7-hex [data-v7say]').click(); }); await page.waitForTimeout(300);
+const said = await page.evaluate(() => window.__said[0] === document.querySelector('.v7-hex [data-v7say]').dataset.v7say && window.__said[0].includes(' '));
+await page.screenshot({ path: '/tmp/lp0.png' });
+console.log('例句長按留在原頁：', stay, '反白翻譯：', popOk, '聽例句：', said);
+if (!stay || !popOk || !said) errs.push('例句功能有問題');
+const row = await page.$('[data-v7lp="museum"]'); const bb = await row.boundingBox();
 await page.mouse.move(bb.x + 50, bb.y + 20); await page.mouse.down(); await page.waitForTimeout(800); await page.mouse.up();
 await page.waitForTimeout(2500);
 const r = await page.evaluate(() => ({ tab: !document.querySelector('#view-words').classList.contains('hidden'), q: document.querySelector('#word-q')?.value, entry: document.querySelector('#entry')?.innerText.slice(0, 60) }));

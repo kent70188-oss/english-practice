@@ -445,9 +445,9 @@ function openHist() {
   $('#v7-run').innerHTML = `<div class="v7-box">
     <div class="v7-top"><button class="btn subtle" data-v7="close">回首頁</button><b class="v7-htitle">考過的單字</b></div>
     <div class="v7-days">${days.map((d) => `<button data-v7day="${d}" aria-pressed="${d === histDay}">${label(d)}<small>${Object.keys(S.hist[d]).length}</small></button>`).join('')}</div>
-    <p class="muted v7-hsum">${label(histDay)}考了 ${ws.length} 個字，答錯 ${ws.filter(([, ok]) => !ok).length} 個。點單字聽發音，長按單字查字典。</p>
+    <p class="muted v7-hsum">${label(histDay)}考了 ${ws.length} 個字，答錯 ${ws.filter(([, ok]) => !ok).length} 個。點單字聽發音，長按單字查字典；例句可以反白看翻譯。</p>
     <div class="v7-hbtns"><button class="btn accent" data-v7="practice" data-only="wrong" ${ws.some(([, ok]) => !ok) ? '' : 'disabled'}>只練答錯的字</button><button class="btn" data-v7="practice" data-only="all">全部再練一次</button></div>
-    <div class="v7-hlist">${ws.map(([w, ok]) => { const x = item(w); return x ? `<button class="v7-hrow ${ok ? '' : 'bad'}" data-v7say="${esc(x.h)}"><span class="v7-hmark">${ok ? '✓' : '✗'}</span><span class="v7-hw"><b>${esc(x.w)}</b><small>${esc(x.k || '')}　${esc(posText(x.p))}</small><span>${esc(x.z)}</span>${exs(x)[0] ? `<em>${markWord(exs(x)[0][1], x.h, false)}<small>（${esc(exs(x)[0][0])}）</small></em>` : ''}</span><span aria-hidden="true">🔊</span></button>` : ''; }).join('')}</div>
+    <div class="v7-hlist">${ws.map(([w, ok]) => { const x = item(w); const ex = exs(x)[0]; return x ? `<div class="v7-hrow v7-hrow2 ${ok ? '' : 'bad'}"><span class="v7-hmark">${ok ? '✓' : '✗'}</span><div class="v7-hbody"><button class="v7-hword" data-v7say="${esc(x.h)}" data-v7lp="${esc(x.h)}"><span class="v7-hw"><b>${esc(x.w)}</b><small>${esc(x.k || '')}　${esc(posText(x.p))}</small><span>${esc(x.z)}</span></span><span aria-hidden="true">🔊</span></button>${ex ? `<div class="v7-hex"><p>${markWord(ex[1], x.h, false)}<small>（${esc(ex[0])}）</small></p><button class="btn subtle sm" data-v7say="${esc(ex[1])}">🔊 聽例句</button></div>` : ''}</div></div>` : ''; }).join('')}</div>
     <p class="muted v7-note">「再練一次」不會改變遺忘曲線的複習日期，只是讓你多練習。</p></div>`;
 }
 // 長按考過的字：跳到字典，打開這個字的解釋
@@ -473,21 +473,21 @@ function openInDict(word) {
 let pressT = null, pressed = false, pressXY = null;
 function bindLongPress(ov) {
   ov.addEventListener('pointerdown', (e) => {
-    const row = e.target.closest('.v7-hrow');
+    const row = e.target.closest('[data-v7lp], button.v7-hrow');
     if (!row) return;
     pressed = false;
     pressXY = [e.clientX, e.clientY];
     pressT = setTimeout(() => {
       pressed = true;
       navigator.vibrate?.(15);
-      openInDict(row.dataset.v7say);
+      openInDict(row.dataset.v7lp || row.dataset.v7say);
     }, 550);
   });
   const cancel = (e) => {
     if (pressT && (e.type !== 'pointermove' || Math.hypot(e.clientX - pressXY[0], e.clientY - pressXY[1]) > 10)) clearTimeout(pressT), (pressT = null);
   };
   for (const t of ['pointerup', 'pointercancel', 'pointermove', 'pointerleave']) ov.addEventListener(t, cancel);
-  ov.addEventListener('contextmenu', (e) => e.target.closest('.v7-hrow') && e.preventDefault());
+  ov.addEventListener('contextmenu', (e) => e.target.closest('[data-v7lp], button.v7-hrow') && e.preventDefault());
 }
 function practice(only) {
   const ws = Object.entries(S.hist[histDay] || {}).filter(([, ok]) => only === 'all' || !ok).map(([w]) => LIST.find((x) => x.w === w)).filter(Boolean);

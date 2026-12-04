@@ -816,6 +816,15 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 }
 @media (max-width: 760px) { .tr-box { margin-left: 0 !important; } }
 .v7-hrow { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.v7-hrow2 { align-items: flex-start; cursor: default; }
+.v7-hrow2 .v7-hmark { padding-top: 2px; }
+.v7-hbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.v7-hword { display: flex; align-items: center; gap: 10px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.v7-hex { -webkit-touch-callout: default; -webkit-user-select: text; user-select: text; }
+.v7-hex p { margin: 0 0 6px; font-size: 13px; line-height: 19px; color: var(--text-2); }
+.v7-hex p b { color: var(--accent); }
+.v7-hex p small { font-size: 11px; }
+.v7-hex .btn { margin: 0; width: auto; -webkit-user-select: none; user-select: none; }
 .occ-kind { font-size: 12px; color: var(--text-2); margin: 2px 0; }
 .tr-tag { display: inline-block; margin: 0 0 2px; padding: 0 6px; border-radius: 4px; font-size: 11px; background: var(--subtle-2, rgba(127,127,127,.15)); color: var(--text-2); }
 .tr-line.tr-extra .tr-en { color: var(--text-2); }
