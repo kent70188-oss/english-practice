@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.9.0（手機版 12/04 23:27 更新）';
+const VERSION = '3.9.0（手機版 12/05 00:01 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -458,7 +458,11 @@ const api = {
     const feeds = await getJSON('podcast/feeds.json', []);
     const f = feeds.find((x) => x.url === url);
     if (!f) throw new Error('找不到這個節目');
-    return getJSON(`podcast/${f.id}.json`);
+    const [d, silent] = await Promise.all([getJSON(`podcast/${f.id}.json`), getJSON('podcast/silent.json', {})]);
+    // 原始音檔整集都沒聲音的集數（例如 VOA 停播後的空白節目）不要列出來
+    const sl = silent?.silent || [];
+    if (d?.episodes && sl.length) d.episodes = d.episodes.filter((e) => !sl.includes(e.audio));
+    return d;
   },
   podcastAudio: async (url) => (url || '').replace('/proto/http/', '/proto/https/').replace(/^http:\/\//, 'https://'),
   // 小筆資料（例如聽到哪裡），存在 ep-kv-名稱，會一起備份

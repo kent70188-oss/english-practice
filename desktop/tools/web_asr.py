@@ -156,17 +156,34 @@ def do_exams(data, rec, minutes):
     return n
 
 
+def silent_set(data):
+    """原始音檔整集都沒有聲音的集數（例如 VOA 2025 年 3 月停播後的空白節目）"""
+    try:
+        return set(json.loads((data / "podcast" / "silent.json").read_text("utf-8")).get("silent", []))
+    except Exception:
+        return set()
+
+
+def mark_silent(data, audio):
+    s = silent_set(data)
+    s.add(audio)
+    # 存成 {"silent": [...]}（不是清單），其他讀 podcast/*.json 的程式用 .get("episodes") 才不會壞
+    (data / "podcast" / "silent.json").write_text(json.dumps({"silent": sorted(s)}, ensure_ascii=False, indent=0), "utf-8")
+
+
 def plan(data, per_feed):
     """要做的集數：每個節目最新的幾集，還沒用 AI 對過時間的"""
     todo = []
+    silent = silent_set(data)
     try:
         group = {x["id"]: x.get("group") for x in json.loads((data / "podcast" / "feeds.json").read_text("utf-8"))}
     except Exception:
         group = {}
     for f in sorted((data / "podcast").glob("*.json")):
-        if f.name in ("feeds.json", "updated.json"):
+        if f.name in ("feeds.json", "updated.json", "silent.json", "ai.json"):
             continue
         eps = json.loads(f.read_text("utf-8")).get("episodes", [])
+        eps = [e for e in eps if e.get("audio") not in silent]
         for rank, e in enumerate(eps[:per_feed]):
             if not e.get("audio"):
                 continue
@@ -240,7 +257,8 @@ def main():
                 dst.write_text(json.dumps(tr, ensure_ascii=False, separators=(",", ":")), "utf-8")
             continue
         if len(words) < 20:
-            print(f"  － {feed}：{title}　聽不到說話")
+            print(f"  － {feed}：{title}　聽不到說話（整集都沒聲音，記進 silent.json，App 不會列出這一集）")
+            mark_silent(data, e["audio"])
             continue
         msg = ""
         tm = None

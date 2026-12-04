@@ -679,17 +679,40 @@ function bindEpPos(au) {
   au.addEventListener('pause', () => rec(true));
   au.addEventListener('ended', () => rec(true));
 }
+// 接著聽的位置：聽超過 9 成（或剩不到 1 分鐘）就當作聽完，從頭開始
+function resumeAt(p) {
+  if (!p || p.done || !(p.t > 10)) return 0;
+  if (p.dur && (p.t >= p.dur * 0.9 || p.dur - p.t < 60)) return 0;
+  return p.t;
+}
+// 跳到上次的位置；iPhone 有些長音檔跳到後段會卡住不播，按播放後 10 秒都沒前進就改從頭播
+function resumeSeek(au, pos) {
+  au.addEventListener('loadedmetadata', () => {
+    if (isFinite(au.duration) && au.duration && pos >= au.duration - 5) return;
+    au.currentTime = pos;
+  }, { once: true });
+  au.addEventListener('play', () => {
+    let t1 = -1;
+    setTimeout(() => (t1 = au.currentTime), 2000);
+    setTimeout(() => {
+      if (au.paused || !au.isConnected || t1 < 0 || au.currentTime > t1 + 0.5) return;
+      au.currentTime = 0;
+      au.play().catch(() => {});
+      setStatus('從上次的位置接不上，改從頭播放');
+    }, 12000);
+  }, { once: true });
+}
 // 集數清單上的進度
 function epPosBadge(ep) {
   const p = LPOS.d?.eps?.[ep.audio];
   if (!p) return '';
-  return p.done ? '<span class="done-pill">✓ 已聽完</span>' : p.t > 5 ? `<span class="pod-badge">聽到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</span>` : '';
+  return p.done || !resumeAt(p) && p.t > 10 ? '<span class="done-pill">✓ 已聽完</span>' : p.t > 5 ? `<span class="pod-badge">聽到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</span>` : '';
 }
 // 「繼續收聽」卡片（首頁、聽力頁上方）
 function lresumeHtml() {
   const k = LPOS.d?.last;
   const p = k && LPOS.d.eps[k];
-  if (!p || p.done || L.playing?.audio === k) return '';
+  if (!p || p.done || !resumeAt(p) || L.playing?.audio === k) return '';
   return `<div class="first-step lresume"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('headphones')}</span><div><b>繼續收聽：${esc(p.title)}</b><span class="muted">${esc(p.feed || '')}　上次聽到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</span></div><span class="spacer"></span><button class="btn accent big" data-lresume>繼續聽</button></div>`;
 }
 async function resumeListening() {
@@ -701,7 +724,7 @@ async function resumeListening() {
   L.tab = 'pod';
   if (f) (L.group = f.group || 'general'), (L.feed = f.id);
   L.playing = { audio: k, title: p.title, feed: p.feed, feedId: p.feedId, link: p.link };
-  L.playPos = p.t;
+  L.playPos = resumeAt(p);
   showTab('listen');
 }
 document.addEventListener('click', (e) => {
@@ -746,7 +769,7 @@ async function renderPodcasts() {
   const nu = $('#pod-audio');
   bindEpPos(nu);
   if (oldAu && nu && oldAu.dataset.key === nu.dataset.key) nu.replaceWith(oldAu);
-  else if (nu && L.playPos) { const pos = L.playPos; nu.addEventListener('loadedmetadata', () => (nu.currentTime = pos), { once: true }); } // 回到上次聽到的地方，但不自動播放
+  else if (nu && L.playPos) resumeSeek(nu, L.playPos); // 回到上次聽到的地方，但不自動播放
   const sel = $('#pod-feed');
   sel.onchange = () => ((L.feed = sel.value), renderPodcasts());
   if (d && !d.error) fillPodZh(d);
@@ -1429,7 +1452,7 @@ $('#view-listen').addEventListener('click', async (e) => {
     const it = L.data[f.id].episodes[+ep.dataset.ep];
     L.playing = { ...it, feed: f.name, feedId: f.id };
     const saved = LPOS.d?.eps?.[it.audio];
-    L.playPos = saved && !saved.done && saved.t > 10 ? saved.t : 0; // 上次聽到一半：從那裡接著聽
+    L.playPos = resumeAt(saved); // 上次聽到一半：從那裡接著聽（快聽完的就從頭開始）
     renderPodcasts();
     $('#pod-audio')?.play().catch(() => {}); // 只有按播放鍵的時候才開始播
     // 按播放就自動打開這一集的逐字稿和中文

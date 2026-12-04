@@ -458,7 +458,11 @@ const api = {
     const feeds = await getJSON('podcast/feeds.json', []);
     const f = feeds.find((x) => x.url === url);
     if (!f) throw new Error('找不到這個節目');
-    return getJSON(`podcast/${f.id}.json`);
+    const [d, silent] = await Promise.all([getJSON(`podcast/${f.id}.json`), getJSON('podcast/silent.json', {})]);
+    // 原始音檔整集都沒聲音的集數（例如 VOA 停播後的空白節目）不要列出來
+    const sl = silent?.silent || [];
+    if (d?.episodes && sl.length) d.episodes = d.episodes.filter((e) => !sl.includes(e.audio));
+    return d;
   },
   podcastAudio: async (url) => (url || '').replace('/proto/http/', '/proto/https/').replace(/^http:\/\//, 'https://'),
   // 小筆資料（例如聽到哪裡），存在 ep-kv-名稱，會一起備份

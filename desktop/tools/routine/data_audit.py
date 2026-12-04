@@ -64,10 +64,14 @@ for p, v in probs.items():
 import hashlib
 
 no_tr = []
+try:
+    _silent = set(json.load(open(f"{data}/podcast/silent.json")).get("silent", []))
+except Exception:
+    _silent = set()
 for f in sorted(glob.glob(f"{data}/podcast/*.json")):
-    if os.path.basename(f) in ("feeds.json", "updated.json", "ai.json"):
+    if os.path.basename(f) in ("feeds.json", "updated.json", "ai.json", "silent.json"):
         continue
-    eps = json.load(open(f)).get("episodes", [])
+    eps = [e for e in json.load(open(f)).get("episodes", []) if e.get("audio") not in _silent]  # 整集沒聲音的不算
     for e in eps[:3]:
         key = hashlib.sha1((e.get("audio") or e.get("link") or "").encode()).hexdigest()[:16]
         if not os.path.exists(f"{data}/podcast/tr/{key}.json"):
