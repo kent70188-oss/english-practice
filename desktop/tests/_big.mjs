@@ -12,7 +12,7 @@ await page.goto('http://localhost:8820/'); await page.waitForTimeout(2500);
 await page.evaluate(() => document.querySelector('[data-tab="listen"]').click()); await page.waitForTimeout(1500);
 await page.evaluate(() => document.querySelector('[data-mlg="bbc"]')?.click()); await page.waitForTimeout(2000);
 await page.screenshot({path:"/tmp/big-pre.png"}); await page.waitForSelector('[data-ep]',{timeout:20000}); await page.evaluate(() => document.querySelector("[data-ep]").click()); await page.waitForTimeout(800);
-await page.evaluate(() => document.querySelector('[data-tr="0"]').click()); await page.waitForTimeout(3000);
+await page.waitForTimeout(3000); // 按播放就會自動打開逐字稿
 await page.screenshot({ path: '/tmp/big-0.png' });
 await page.evaluate(() => document.querySelector('[data-trbig]').click()); await page.waitForTimeout(800);
 await page.screenshot({ path: '/tmp/big-1.png' });

@@ -336,3 +336,25 @@ TIP: 有明確的過去時間（yesterday、last week、in 2024）就用過去�
 Q: ___ you ever tried Vegemite? || *Have || Did || Are || 問經驗用 Have you ever ...?
 Q: I've lived in Sydney ___ two years. || *for || since || from || 一段時間用 for。
 Q: 哪一句對？ || *I saw him yesterday. || I've seen him yesterday. || I've saw him yesterday. || 有 yesterday 這種明確過去時間，用過去式。
+
+=== there-is|there is、there are：有……|🏘️|初級
+中文說「這裡有一間超市」，英文不用 have，要用 there is／there are。後面的名詞是單數或不可數用 is，複數用 are。
+
+## 單數和不可數：there is
+> There is a supermarket near the station. || 車站附近有一間超市。
+> There's some milk in the fridge. || 冰箱裡有一些牛奶。
+> Is there a bus stop around here? || 這附近有公車站嗎？
+
+## 複數：there are
+> There are two beds in the room. || 房間裡有兩張床。
+> Are there any jobs on the farm? || 農場有工作嗎？
+> There aren't many people here today. || 今天這裡人不多。
+
+## 過去：there was、there were
+> There was a long line at the bank. || 銀行排了很長的隊。
+> There were no seats on the train. || 火車上沒有座位了。
+
+TIP: 常見錯誤是說 Here have a shop.，正確是 There is a shop here.。口語常把 there is 縮成 there's。
+Q: ___ three cafes on this street. || *There are || There is || It has || cafes 是複數，用 there are。
+Q: ___ any milk left? || *Is there || Are there || Has it || milk 不可數，用 is。
+Q: Yesterday ___ a big storm. || *there was || there is || there were || 過去的單數用 there was。

@@ -322,3 +322,28 @@ TIP: 報稅用 lodge a tax return；收入證明叫 income statement（以前叫
 Q: 「報稅」英文最常用的說法是？ || *lodge a tax return || pay a tax return || send tax money || 澳洲說 lodge a tax return。
 Q: 澳洲的會計年度在哪一天結束？ || *6 月 30 日 || 12 月 31 日 || 3 月 31 日 || 澳洲的 financial year 是 7 月 1 日到隔年 6 月 30 日。
 Q: super 在澳洲工作時是指？ || *退休金 || 超市 || 加班費 || super 是 superannuation（退休金）的簡稱。
+
+=== hostel|背包客棧入住與退房|🛏️|初級
+剛到澳洲，很多人先住背包客棧（hostel）。入住時會被問住幾晚、要哪種房間，櫃台也會講廚房、洗衣和退房的規定。先把這幾句聽熟，check-in 就不緊張。
+
+## 入住
+> Hi, I have a booking under the name Chen. || 你好，我有訂房，名字是 Chen。
+> I'd like a bed in a mixed dorm for three nights. || 我要男女混住的多人房床位，住三晚。
+> Is breakfast included? || 有含早餐嗎？
+> Do I need to pay a key deposit? || 需要付鑰匙押金嗎？
+
+## 問設施
+> Where's the kitchen? || 廚房在哪裡？
+> How much is the laundry? || 洗衣服要多少錢？
+> What's the Wi-Fi password? || Wi-Fi 密碼是什麼？
+> Are there lockers in the room? || 房間裡有置物櫃嗎？
+
+## 退房與延長
+> What time is check-out? || 幾點要退房？
+> Can I stay one more night? || 我可以多住一晚嗎？
+> Can I leave my bag here after check-out? || 退房後可以把行李寄放在這裡嗎？
+
+TIP: dorm 是多人房；female dorm 只給女生住，mixed dorm 男女都有。廚房冰箱的食物要寫上名字和日期，不然可能被清掉。
+Q: 你想問「有含早餐嗎？」 || *Is breakfast included? || Is breakfast include? || Does breakfast included? || include 要用被動 is included。
+Q: 退房後想寄放行李，要怎麼說？ || *Can I leave my bag here after check-out? || Can I forget my bag here? || Can I lose my bag here? || 寄放用 leave。
+Q: mixed dorm 是什麼？ || *男女混住的多人房 || 只給女生的房間 || 雙人套房 || mixed 是混合，男女都可以住。
