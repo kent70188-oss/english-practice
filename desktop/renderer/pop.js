@@ -1,5 +1,5 @@
 // 按住英文字不放 → 單字卡（中文、用法、例句）；用滑鼠反白一段話 → 整段翻譯
-import { ctx, state, $, esc, icon, speak, errMsg, navPush } from './ui.js';
+import { ctx, state, $, esc, icon, speak, errMsg, navPush, navBack } from './ui.js';
 
 const AREAS = '#view-wrong, #view-words .entry, #result-pane, #wrong-body, #pdf-pages .textLayer, #view-listen .tr-lines, #view-listen .pod-info, #flyout .zh-pass, #flyout .zh-q, #flyout .essay-card';
 // 反白翻譯：整個內容區都可以（輸入框除外）
@@ -313,9 +313,43 @@ $('#pop').addEventListener('click', async (e) => {
   const open = e.target.closest('[data-openword]');
   if (open) {
     const w = open.dataset.openword;
-    if (!document.querySelector('#view-words').classList.contains('hidden')) navPush();
+    // 記住現在在哪裡（哪一頁、捲到哪、上面有沒有開著單字測驗），看完解釋可以按「回到剛才的頁面」回來
+    const ov = [...document.querySelectorAll('#v7-run')].find((el) => el.offsetParent !== null || getComputedStyle(el).display !== 'none');
+    const back = { ov, ovTop: ov?.scrollTop || 0, scrolls: [...document.querySelectorAll('main, .main, .page, .view:not(.hidden)')].map((el) => [el, el.scrollTop]), win: window.scrollY };
+    navPush();
+    if (ov) ov.style.display = 'none';
     Object.assign(state.words, { selected: w, adhoc: true, tab: /\s/.test(w) ? 'phrase' : 'word', query: '', dictHits: [], flash: null });
     close();
     document.querySelector('.nav [data-tab=words]').click();
+    showReturn(back);
   }
 });
+
+// 從反白翻譯跳去看完整解釋後，畫面上的「← 回到剛才的頁面」按鈕
+function showReturn(back) {
+  document.querySelector('#ret-fab')?.remove();
+  const b = document.createElement('button');
+  b.id = 'ret-fab';
+  b.className = 'ret-fab';
+  b.textContent = '← 回到剛才的頁面';
+  document.body.appendChild(b);
+  const done = () => {
+    b.remove();
+    document.removeEventListener('click', onNav, true);
+  };
+  // 自己點了別的頁面：就不用回去了
+  const onNav = (e) => { if (e.isTrusted && e.target.closest('.nav [data-tab]')) { done(); if (back.ov) back.ov.style.display = ''; } };
+  setTimeout(() => document.addEventListener('click', onNav, true), 0);
+  b.addEventListener('click', async () => {
+    done();
+    await navBack();
+    if (back.ov) {
+      back.ov.style.display = '';
+      back.ov.scrollTop = back.ovTop;
+    }
+    setTimeout(() => {
+      back.scrolls.forEach(([el, t]) => el.isConnected && (el.scrollTop = t));
+      window.scrollTo(0, back.win);
+    }, 60);
+  });
+}

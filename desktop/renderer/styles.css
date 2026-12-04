@@ -993,3 +993,7 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .vid-ep.seen .vid-play { color: var(--good, #2e7d32); font-weight: 700; }
 .pod-info[data-tr] { cursor: pointer; }
 .pod-open { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--accent); }
+
+/* 看完整解釋後回到剛才的頁面 */
+.ret-fab { position: fixed; z-index: 260; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); padding: 10px 18px; border: 0; border-radius: 22px; background: var(--accent); color: var(--on-accent, #001018); font: inherit; font-size: 15px; font-weight: 600; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); cursor: pointer; }
+@media (min-width: 1101px) { .ret-fab { bottom: 24px; } }
