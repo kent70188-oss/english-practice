@@ -79,9 +79,11 @@ for f in sorted(glob.glob(f"{data}/podcast/*.json")):
         except Exception:
             return 0
     for e in eps[:3]:
-        if _mins(e.get("duration")) > 36:  # 超過 36 分鐘的集數本來就不做 AI 聽寫（web_asr.py 的 MAX_MIN）
+        if _mins(e.get("duration")) > 180:  # 超過 3 小時的集數不做 AI 聽寫（web_asr.py 的 LONG_MAX_MIN）
             continue
         key = hashlib.sha1((e.get("audio") or e.get("link") or "").encode()).hexdigest()[:16]
+        if os.path.exists(f"{data}/podcast/asr-part/{key}.json"):  # 長集數正在分段聽，還沒聽完
+            continue
         if not os.path.exists(f"{data}/podcast/tr/{key}.json"):
             no_tr.append(os.path.basename(f)[:-5])
             break

@@ -19,6 +19,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 MAX_MIN = 36  # 太長的集數（超過 36 分鐘）先不做，免得一集就把時間用完
 MAX_MIN_AU = 60  # 澳洲、打工度假的節目（使用者最需要）放寬到 60 分鐘
+# 比上面還長的集數：切成一段一段聽（每段 15 分鐘），這次沒聽完的段落存起來，下次接著聽，全部聽完才做逐字稿
+LONG_MAX_MIN = 180  # 超過 3 小時的還是不做
+LONG_RANK = 3  # 只做每個節目最新的 3 集長集數（免得把每次的時間都用在長集數）
+PART_SEC = 15 * 60
 MODEL_NAME = "small.en"  # 聽寫用（比較準）
 FAST_MODEL = "base.en"  # 已經有官方逐字稿、只要對時間時用（快 2–3 倍，對時間夠準）
 VER = 3  # 規則改了就加一，之前做過的集數會重做（2：記錄音檔長度、對到 <60% 改用 AI 聽寫、片頭不收廣告；3：標出節目中間的廣告）
@@ -194,11 +198,12 @@ def plan(data, per_feed):
             if tr and ((tr.get("timingBy") == "whisper" and tr.get("timingVer", 1) >= need) or tr.get("aiFailed", 0) >= 2):
                 continue
             d = secs(e.get("duration"))
-            if d and d > (MAX_MIN_AU if group.get(f.stem) in ("au", "whv") else MAX_MIN) * 60:
+            long = bool(d and d > (MAX_MIN_AU if group.get(f.stem) in ("au", "whv") else MAX_MIN) * 60)
+            if long and (d > LONG_MAX_MIN * 60 or rank >= LONG_RANK or (tr and tr.get("timingBy") == "whisper")):
                 continue
-            todo.append((rank, f.stem, e, dst, tr))
-    # 每個節目最新的集數先做；完全沒做過的優先於要照新規則重做的
-    todo.sort(key=lambda x: (x[0], bool(x[4] and x[4].get("timingBy") == "whisper"), x[4] is None))  # 每個節目最新的集數先做
+            todo.append((rank, f.stem, e, dst, tr, long))
+    # 一般長度的先做（每個節目最新的集數先做；完全沒做過的優先於要照新規則重做的），長集數排最後、分段慢慢聽
+    todo.sort(key=lambda x: (x[5], x[0], bool(x[4] and x[4].get("timingBy") == "whisper"), x[4] is None))
     return todo
 
 
@@ -216,6 +221,43 @@ def write_index(data):
     return idx
 
 
+def part_file(data, key):
+    return data / "podcast" / "asr-part" / f"{key}.json"
+
+
+def part_progress(data, key):
+    try:
+        p = json.loads(part_file(data, key).read_text("utf-8"))
+        return f"{round(p['next'] / 60)}／{round(p['dur'] / 60)} 分鐘"
+    except Exception:
+        return "0 分鐘"
+
+
+def listen_parts(data, key, audio, rec, deadline):
+    """長集數一段一段聽（每段 15 分鐘）：聽到的字（含時間）存在 data/podcast/asr-part/，時間快用完就先停，下次接著聽。
+    全部聽完回傳 (每個字的時間, 音檔秒數)；還沒聽完回傳 None"""
+    sr = 16000
+    dur = len(audio) / sr
+    pf = part_file(data, key)
+    p = json.loads(pf.read_text("utf-8")) if pf.exists() else {"next": 0.0, "words": []}
+    p["dur"] = round(dur, 2)
+    while p["next"] < dur - 1:
+        if time.time() > deadline - 6 * 60:  # 一段大約要 4–5 分鐘，時間不夠就留到下次
+            break
+        s0 = p["next"]
+        s1 = min(dur, s0 + PART_SEC + 10)  # 多聽 10 秒，切點附近的字才不會被切斷
+        ws, _ = rec(audio[int(s0 * sr):int(s1 * sr)], MODEL_NAME)
+        cut = s0 + PART_SEC
+        keep = [dict(w, s=round(w["s"] + s0, 2), e=round(w["e"] + s0, 2)) for w in ws if w["s"] + s0 < cut or s1 >= dur]
+        p["words"] += keep
+        p["next"] = dur if s1 >= dur else (keep[-1]["e"] if keep else cut)
+        pf.parent.mkdir(parents=True, exist_ok=True)
+        pf.write_text(json.dumps(p, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    if p["next"] < dur - 1:
+        return None
+    return p["words"], dur
+
+
 def main():
     data = Path(sys.argv[1]).resolve()
     limit = float(sys.argv[2]) if len(sys.argv) > 2 else 30
@@ -229,13 +271,13 @@ def main():
     except Exception as ex:
         print("聽力考卷 AI 聽寫失敗：", ex)
     todo = plan(data, per_feed)
-    print(f"要用 AI 語音辨識的集數：{len(todo)}（有逐字稿要對時 {sum(1 for x in todo if x[4])}，沒有逐字稿要聽寫 {sum(1 for x in todo if not x[4])}）")
+    print(f"要用 AI 語音辨識的集數：{len(todo)}（有逐字稿要對時 {sum(1 for x in todo if x[4])}，沒有逐字稿要聽寫 {sum(1 for x in todo if not x[4])}，其中長集數分段聽 {sum(1 for x in todo if x[5])}）")
     if not todo:
         write_index(data)
         return
     import numpy as np
     done = 0
-    for rank, feed, e, dst, tr in todo:
+    for rank, feed, e, dst, tr, long in todo:
         if time.time() - start > limit * 60:
             break
         t0 = time.time()
@@ -248,8 +290,16 @@ def main():
                 pcm = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(src), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
                                      capture_output=True, check=True).stdout
                 audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
-                used = FAST_MODEL if tr and tr.get("lines") else MODEL_NAME
-                words, dur = rec(audio, used)
+                if long:
+                    used = MODEL_NAME
+                    res = listen_parts(data, dst.stem, audio, rec, start + limit * 60)
+                    if res is None:
+                        print(f"  … {feed}：{title}　長集數分段聽，這次聽到 {part_progress(data, dst.stem)}，下次接著聽")
+                        continue
+                    words, dur = res
+                else:
+                    used = FAST_MODEL if tr and tr.get("lines") else MODEL_NAME
+                    words, dur = rec(audio, used)
         except Exception as ex:
             print(f"  ✗ {feed}：{title}　{ex}")
             if tr:
@@ -289,7 +339,7 @@ def main():
         if tr and tr.get("engine") == "whisper":
             mark_ads(tr)
         if not tm:
-            if used != MODEL_NAME:  # 要整集聽寫：改用比較準的模型重聽一次
+            if used != MODEL_NAME:  # 要整集聽寫：改用比較準的模型重聽一次（分段聽的長集數本來就用準的模型）
                 words, dur = rec(audio, MODEL_NAME)
             lines = [" ".join(w["w"] for w in g) for g in to_lines(words)]
             try:
@@ -310,6 +360,7 @@ def main():
             tr["aiFailed"] = tr.get("aiFailed", 0) + 1  # 失敗兩次就不再試
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text(json.dumps(tr, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        (data / "podcast" / "asr-part" / f"{dst.stem}.json").unlink(missing_ok=True)  # 分段聽的暫存可以刪了
         done += 1
         print(f"  ✓ {feed}：{title}　{msg}（{round(dur / 60)} 分鐘的音檔，花 {round(time.time() - t0)} 秒）")
     idx = write_index(data)
