@@ -79,7 +79,7 @@ for f in sorted(glob.glob(f"{data}/podcast/*.json")):
         except Exception:
             return 0
     for e in eps[:3]:
-        if _mins(e.get("duration")) > 60:  # 超過 1 小時的集數本來就不做 AI 聽寫（太花時間）
+        if _mins(e.get("duration")) > 36:  # 超過 36 分鐘的集數本來就不做 AI 聽寫（web_asr.py 的 MAX_MIN）
             continue
         key = hashlib.sha1((e.get("audio") or e.get("link") or "").encode()).hexdigest()[:16]
         if not os.path.exists(f"{data}/podcast/tr/{key}.json"):

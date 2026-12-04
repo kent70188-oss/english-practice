@@ -199,3 +199,27 @@ TIP: cost 當動詞時過去式還是 cost，例如 It cost me 20 dollars.。問
 Q: 搭公車付的錢叫什麼？ || *fare || fee || price || 交通票價用 fare。
 Q: The ___ of living here is quite high. || *cost || fare || fee || 生活開銷是 cost of living。
 Q: 申請簽證要付的錢比較適合用哪個字？ || *fee || fare || price || 手續、申請的費用用 fee。
+
+=== say-tell|say、tell、speak、talk（說）|🗣️|初級
+四個字都是「說」，但用法不同：tell 後面要接「人」，say 後面接「說的內容」，speak 偏向語言或正式場合，talk 是聊天、談話。
+
+## say：說出內容
+> She said she was tired. || 她說她很累。
+> How do you say this in English? || 這個英文怎麼說？
+
+## tell：告訴某人
+> Can you tell me the way to the station? || 你可以告訴我去車站怎麼走嗎？
+> My boss told us to start at seven. || 老闆叫我們七點開始。
+
+## speak：講某種語言、正式地說
+> Do you speak Chinese? || 你會說中文嗎？
+> Could I speak to the manager? || 我可以跟經理說話嗎？
+
+## talk：聊天、談話
+> We talked for hours last night. || 我們昨晚聊了好幾個小時。
+> I need to talk to you about the rent. || 我需要跟你談一下房租的事。
+
+TIP: 不能說 She said me…，要說 She told me… 或 She said to me…。語言前面用 speak，例如 speak English。
+Q: My housemate ___ me the Wi-Fi password. || *told || said || spoke || 後面直接接人（me），用 tell。
+Q: Do you ___ Japanese? || *speak || say || tell || 會說某種語言用 speak。
+Q: He ___ that the shop opens at nine. || *said || told || talked || 後面接說的內容（that…），用 say。
