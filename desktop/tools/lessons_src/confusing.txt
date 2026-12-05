@@ -223,3 +223,23 @@ TIP: 不能說 She said me…，要說 She told me… 或 She said to me…。�
 Q: My housemate ___ me the Wi-Fi password. || *told || said || spoke || 後面直接接人（me），用 tell。
 Q: Do you ___ Japanese? || *speak || say || tell || 會說某種語言用 speak。
 Q: He ___ that the shop opens at nine. || *said || told || talked || 後面接說的內容（that…），用 say。
+
+=== look-see-watch|look、see、watch（看）|👀|初級
+三個字都是「看」：see 是眼睛自然看到；look 是刻意把目光轉過去（後面接人或東西要加 at）；watch 是盯著會動、會變化的東西看一段時間。
+
+## see：看到、看見
+> I saw a kangaroo on the way to work. || 我上班途中看到一隻袋鼠。
+> Can you see the sign over there? || 你看得到那邊的招牌嗎？
+
+## look (at)：刻意看
+> Look at this photo! || 你看這張照片！
+> She looked at the menu for a long time. || 她看菜單看了很久。
+
+## watch：盯著看、觀看
+> We watched the footy on TV last night. || 我們昨晚看電視轉播的澳式足球。
+> Watch your step. || 小心腳步。
+
+TIP: 看電影、看比賽、看電視用 watch；去電影院看電影也可以說 see a movie。look 後面直接接東西時要加 at。
+Q: 我們昨晚 ___ a movie at home. || *watched || looked || saw at || 在家看電影用 watch。
+Q: ___ at that bird! || *Look || See || Watch || 後面有 at，用 look。
+Q: I ___ my friend at the station this morning. || *saw || watched || looked || 剛好看到、遇到用 see。
