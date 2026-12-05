@@ -1034,3 +1034,16 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .dg-fb.bad { background: color-mix(in srgb, #e55 15%, transparent); }
 .dg-done { margin-top: 16px; }
 .dg-done .row { display: flex; gap: 8px; }
+
+/* 聽力小練習 */
+.dr { text-align: center; }
+.dr-play { width: 96px; height: 96px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent, #fff); font-size: 40px; cursor: pointer; margin: 8px auto; display: block; }
+.dr-hint { margin: 4px 0 14px; }
+.dr-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.dr-opt { padding: 14px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--layer); color: inherit; font: inherit; font-size: 17px; cursor: pointer; }
+.dr-opt.right { border-color: #3a3; background: color-mix(in srgb, #3c9 18%, transparent); font-weight: 600; }
+.dr-opt.wrong { border-color: #d44; background: color-mix(in srgb, #e55 18%, transparent); text-decoration: line-through; }
+.dr-opt.dim { opacity: .55; }
+.dr .dg-fb { text-align: left; }
+.dr-cmp { display: flex; gap: 8px; margin-top: 6px; }
+.dr-cmp .btn { width: auto; margin: 0; }

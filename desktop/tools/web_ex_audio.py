@@ -38,6 +38,10 @@ def sentences(data):
             out.update(st['en'] for st in d['steps'])
     except FileNotFoundError:
         pass
+    try:
+        out.update(x['say'] for x in json.loads((ren / 'drills.json').read_text('utf-8'))['num']['items'])
+    except FileNotFoundError:
+        pass
     # 先錄短的（教學、場景的生活例句比考古題短很多，很快就能全部錄完）
     return sorted(out, key=lambda t: (len(t) > 80, t))
 

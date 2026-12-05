@@ -99,7 +99,45 @@ function dialogShelf() {
     <div class="ls-list">${DLG.dialogs.map((d) => { const r = P.done['dlg:' + d.id]; return `<button class="ls-item${r ? ' done' : ''}" data-dlg="${esc(d.id)}"><span class="ls-icon">${r ? '✅' : d.icon}</span><span><b>${esc(d.title)}</b><small>${r ? `<span class="done-pill">✓ 已完成</span> 選對 ${r.score}／${r.total}　` : ''}對象：${esc(d.who)}</small></span></button>`; }).join('')}</div></section>`;
 }
 
+// ---------- 聽力小練習：數字聽力、發音分辨（內容在 drills.json，tools/build_drills.py 產生）----------
+let DRL = null;
+let drill = null; // { type: 'num'|'pair', cat, queue, i, ok, ans }
+function startDrill(type, cat) {
+  let queue;
+  if (type === 'num') queue = shuffle(DRL.num.items.filter((x) => !cat || x.k === cat)).slice(0, 10).map((x) => ({ ...x, opts: shuffle(x.opts) }));
+  else queue = shuffle(DRL.pairs).slice(0, 10).map((p) => { const ans = Math.random() < 0.5 ? p.a : p.b; return { say: ans, ans, opts: shuffle([p.a, p.b]), tip: p.tip }; });
+  drill = { type, cat, queue, i: 0, ok: 0, ans: null };
+  renderLessons();
+  window.scrollTo(0, 0);
+  setTimeout(() => speak(queue[0].say), 300);
+}
+function drillHtml() {
+  const name = drill.type === 'num' ? `數字聽力${drill.cat ? '：' + DRL.num.cats.find((c) => c.k === drill.cat).name : ''}` : '發音分辨';
+  if (drill.i >= drill.queue.length) {
+    return `<div class="ls-top"><button class="btn subtle sm" data-drend>← 回到課程列表</button></div><article class="ls-lesson"><h2>${name}完成！</h2><p>10 題答對 ${drill.ok} 題。${drill.ok >= 9 ? '耳朵很厲害！' : drill.ok >= 6 ? '不錯，多練幾次會更準。' : '多聽幾次，慢慢就聽得出差別。'}</p><div class="row dg-done"><div class="row"><button class="btn" data-drill="${drill.type}" data-drcat="${drill.cat || ''}">再練 10 題</button><button class="btn accent" data-drend>回到課程列表</button></div></div></article>`;
+  }
+  const q = drill.queue[drill.i];
+  const done = drill.ans != null;
+  return `<div class="ls-top"><button class="btn subtle sm" data-drend>← 結束</button><span class="muted">${name}　第 ${drill.i + 1}／${drill.queue.length} 題</span></div>
+    <article class="ls-lesson dr"><button class="dr-play" data-say="${esc(q.say)}" aria-label="再聽一次">🔊</button>
+      <p class="muted dr-hint">${drill.type === 'num' ? '聽一段話，選出你聽到的數字（可以重複聽）' : '聽一個字，選出你聽到的是哪一個（可以重複聽）'}</p>
+      <div class="dr-opts">${q.opts.map((o) => `<button class="dr-opt ${done ? (o === q.ans ? 'right' : o === drill.ans ? 'wrong' : 'dim') : ''}" data-drpick="${esc(o)}" ${done ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+      ${done ? `<div class="dg-fb ${drill.ans === q.ans ? 'ok' : 'bad'}"><b>${drill.ans === q.ans ? '✓ 答對了！' : `✗ 正確答案是「${esc(q.ans)}」`}</b><span>${drill.type === 'num' ? `剛剛說的是：${esc(q.say)}` : `${esc(q.tip)}。可以按下面兩個字比較看看。`}</span>
+        ${drill.type === 'pair' ? `<span class="dr-cmp">${q.opts.map((o) => `<button class="btn subtle sm" data-say="${esc(o)}">🔊 ${esc(o)}</button>`).join('')}</span>` : ''}</div>
+        <button class="btn accent" data-drnext>${drill.i + 1 < drill.queue.length ? '下一題' : '看結果'}</button>` : ''}
+    </article>`;
+}
+function drillShelf() {
+  if (!DRL) return '';
+  const r1 = P.done['drill:num'], r2 = P.done['drill:pair'];
+  return `<section class="shelf ls-cat"><h2>🎧 聽力小練習</h2><p class="muted ls-cdesc">到超市、看房子、約時間最常聽錯的就是數字；台灣人也常分不出 ship 和 sheep 這類字。每次 10 題，聽完選答案。</p>
+    <div class="ls-list"><button class="ls-item${r1 ? ' done' : ''}" data-drill="num"><span class="ls-icon">🔢</span><span><b>數字聽力（全部）</b><small>${r1 ? `<span class="done-pill">✓ 練過</span> 最好 ${r1.score}／10　` : ''}價錢、電話、時間、日期、地址</small></span></button>
+    ${DRL.num.cats.map((c) => `<button class="ls-item" data-drill="num" data-drcat="${c.k}"><span class="ls-icon">🔢</span><span><b>只練${esc(c.name)}</b><small>10 題</small></span></button>`).join('')}
+    <button class="ls-item${r2 ? ' done' : ''}" data-drill="pair"><span class="ls-icon">👂</span><span><b>發音分辨</b><small>${r2 ? `<span class="done-pill">✓ 練過</span> 最好 ${r2.score}／10　` : ''}ship／sheep、light／right、think／sink…</small></span></button></div></section>`;
+}
+
 async function load() {
+  if (!DRL) DRL = await (await fetch('drills.json')).json().catch(() => null);
   if (!DLG) DLG = await (await fetch('dialogs.json')).json().catch(() => ({ dialogs: [] }));
   if (!DATA) DATA = await (await fetch('lessons.json')).json();
   if (!P) {
@@ -116,6 +154,7 @@ export async function renderLessons() {
   const box = $('#lessons-body');
   try { await load(); } catch { box.innerHTML = '<p class="muted">讀不到教學內容，請檢查網路後重新整理。</p>'; return; }
   if (dlg) return (box.innerHTML = dialogHtml());
+  if (drill) return (box.innerHTML = drillHtml());
   if (open) return renderLesson(box);
   const all = allLessons();
   const doneN = all.filter((l) => P.done[l.id]).length;
@@ -125,6 +164,7 @@ export async function renderLessons() {
   const nCards = Object.keys(P.cards).length;
   box.innerHTML = `<div class="ls-sum ls-rv"><b>句子複習</b>${nDue ? `<span>今天有 ${nDue} 句要複習</span><button class="btn accent sm" data-rvstart>開始複習</button>` : nCards ? `<span>今天的句子都複習完了，學過 ${nCards} 句。</span>` : '<span>學完一課（做完小測驗）後，那課的重點句子會照遺忘曲線回來考你。</span>'}</div><div class="ls-sum"><b>已經學完 ${doneN}／${all.length} 課</b>${next ? `<button class="btn accent sm" data-ls="${esc(next.id)}">繼續下一課：${esc(next.title)}</button>` : '<span>全部學完了！可以隨時回來複習。</span>'}</div>
     ${dialogShelf()}
+    ${drillShelf()}
     ${DATA.cats.map((c) => `<section class="shelf ls-cat"><h2>${c.icon} ${esc(c.name)}</h2><p class="muted ls-cdesc">${esc(c.desc)}</p>
       <div class="ls-list">${c.lessons.map((l) => { const d = P.done[l.id]; return `<button class="ls-item${d ? ' done' : ''}" data-ls="${esc(l.id)}"><span class="ls-icon">${d ? '✅' : l.icon}</span><span><b>${esc(l.title)}</b><small>${d ? `<span class="done-pill">✓ 已完成</span> 測驗 ${d.score}／${d.total}　` : ''}${esc(l.level)}</small></span></button>`; }).join('')}</div></section>`).join('')}`;
 }
@@ -155,6 +195,28 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('#lessons-body')) return;
   const s = e.target.closest('[data-say]');
   if (s) return speak(s.dataset.say);
+  const dr = e.target.closest('[data-drill]');
+  if (dr) return startDrill(dr.dataset.drill, dr.dataset.drcat || '');
+  if (e.target.closest('[data-drend]')) return (drill = null), renderLessons();
+  const dp2 = e.target.closest('[data-drpick]');
+  if (dp2 && drill && drill.ans == null) {
+    const q = drill.queue[drill.i];
+    drill.ans = dp2.dataset.drpick;
+    if (drill.ans === q.ans) drill.ok++;
+    if (drill.i + 1 >= drill.queue.length) {
+      const k = 'drill:' + drill.type, old = P.done[k];
+      P.done[k] = { score: Math.max(drill.ok, old?.score || 0), total: 10, at: Date.now() };
+      save();
+    }
+    return renderLessons();
+  }
+  if (e.target.closest('[data-drnext]') && drill) {
+    drill.i++;
+    drill.ans = null;
+    renderLessons();
+    if (drill.i < drill.queue.length) setTimeout(() => speak(drill.queue[drill.i].say), 200);
+    return;
+  }
   const dg = e.target.closest('[data-dlg]');
   if (dg) return startDialog(dg.dataset.dlg);
   if (e.target.closest('[data-dend]')) return (dlg = null), renderLessons();
