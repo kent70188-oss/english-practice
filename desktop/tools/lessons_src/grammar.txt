@@ -380,3 +380,24 @@ TIP: 常見錯誤：Me and my friend went…，正式一點要說 My friend and 
 Q: My manager gave ___ a pay rise. || *me || I || my || 動詞後面的受詞用 me。
 Q: This bag isn't ___. It's my sister's. || *mine || my || me || 後面沒有名詞，用 mine。
 Q: ___ car is parked outside. || *Our || Ours || Us || 後面接名詞 car，用所有格 our。
+
+=== countable|可數與不可數：many、much、a few、a little|🧮|初級
+英文名詞分成可數（一個、兩個）和不可數（水、錢、資訊）。可數的用 many、a few，不可數的用 much、a little；a lot of 兩種都能用。
+
+## 可數名詞：many、a few
+> How many bags do you have? || 你有幾個包包？
+> I have a few friends in Perth. || 我在伯斯有幾個朋友。
+
+## 不可數名詞：much、a little
+> How much money do you need? || 你需要多少錢？
+> Can I have a little milk in my coffee? || 我的咖啡可以加一點牛奶嗎？
+
+## 兩種都可以：a lot of、some
+> There are a lot of jobs on farms. || 農場有很多工作。
+> We don't have a lot of time. || 我們沒有很多時間。
+> Would you like some water? || 你要喝點水嗎？
+
+TIP: information、advice、furniture、luggage、money 是不可數，不能加 s，也不能說 an advice；要說 a piece of advice。
+Q: How ___ luggage can I take on the plane? || *much || many || a few || luggage 不可數，用 much。
+Q: There are only ___ people in the café. || *a few || a little || much || people 可數，用 a few。
+Q: Can you give me some ___? || *advice || advices || an advice || advice 不可數，不加 s。
