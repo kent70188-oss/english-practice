@@ -415,3 +415,56 @@ TIP: 寄國際包裹要填 customs form（海關申報單），內容物和價�
 Q: 想要追蹤包裹，要問？ || *Can I get a tracking number? || Can I follow my box? || Where is my number? || tracking number＝追蹤號碼。
 Q: 寄國際包裹常要填什麼？ || *customs form || job form || bank form || 海關申報單是 customs form。
 Q: 去領包裹可以說？ || *I'm here to pick up a parcel. || I'm here to pick a parcel up me. || I come take box. || pick up＝領取。
+
+=== places|澳洲地名怎麼念|🗺️|初級
+很多澳洲地名照字面念會念錯，問路、買車票、跟人聊天時對方會聽不懂。重點是：澳洲人很多字尾都念得又短又輕。括號裡是比較接近的念法。
+
+## 大城市
+> Melbourne || 墨爾本（念 MEL-bn，後面的 bourne 很輕，不是「梅爾彭」）
+> Brisbane || 布里斯本（念 BRIZ-bn，不是「布里斯班」）
+> Canberra || 坎培拉（念 CAN-bra，重音在前面）
+> Sydney || 雪梨（念 SID-nee）
+> Perth || 伯斯（念 PURTH，舌頭放牙齒中間）
+> Adelaide || 阿德雷德（念 AD-uh-layd）
+
+## 常去的地方
+> Cairns || 凱恩斯（念 CANS，r 和 i 都不念出來）
+> Darwin || 達爾文（念 DAH-win）
+> Hobart || 荷巴特（念 HOH-bart）
+> Mildura || 米爾杜拉（農場打工常去，念 mil-DURE-uh）
+> Bundaberg || 班達堡（採果很多人去，念 BUN-duh-burg）
+
+## 問路時這樣說
+> How do I get to Brisbane Central Station? || 布里斯本中央車站怎麼去？
+> Is this the train to Melbourne Airport? || 這是去墨爾本機場的火車嗎？
+
+TIP: 澳洲地名常常前面重音、後面念得很輕。聽不懂地名時可以說 Sorry, could you spell that? 請對方拼出來。AI 語音是美國腔，地名念法以括號裡的說明為準。
+Q: Melbourne 比較接近哪種念法？ || *MEL-bn（後面很輕） || 梅爾彭（後面念清楚） || MEL-born-ee || 澳洲人念 Melbourne 後面很輕。
+Q: Cairns 怎麼念？ || *CANS，r 和 i 不念 || CAIRNS，每個字母都念 || 凱倫斯 || Cairns 念起來像 cans。
+Q: 聽不懂對方說的地名，可以說？ || *Sorry, could you spell that? || What you say place? || I don't know Australia. || 請對方拼出來最快。
+
+=== brands|超市、商店和常見縮寫|🛒|初級
+到澳洲第一個禮拜就會一直聽到這些名字和縮寫。先認得、會念，買東西、辦事情會順很多。
+
+## 超市和商店
+> Woolworths, or Woolies || 澳洲最大的超市之一，大家都叫它 Woolies
+> Coles || 另一家大超市，念 COLES（一個音節）
+> Aldi || 比較便宜的超市，念 AL-dee
+> Bunnings || 五金、園藝大賣場，週末門口常有烤香腸
+> Kmart || 便宜的生活用品店，念 K-mart
+
+## 常見縮寫
+> TFN || 稅號（Tax File Number），工作一定要有
+> ABN || 澳洲商業號碼，有些工作要你用 ABN 自己報稅
+> RSA || 酒類服務證，在餐廳、酒吧工作要有
+> ATM || 提款機，澳洲人也常說 cash machine
+> BYO || Bring Your Own，可以自己帶酒的餐廳
+
+## 生活中這樣說
+> I'm going to Woolies to grab some milk. || 我要去 Woolies 買個牛奶。
+> Do you have your TFN yet? || 你辦好稅號了嗎？
+
+TIP: 澳洲人很愛把字縮短：Woolworths 叫 Woolies、afternoon 叫 arvo、breakfast 叫 brekkie。聽到不懂的字，很可能就是某個字的簡稱。
+Q: 大家說 Woolies 是指？ || *Woolworths 超市 || 羊毛衣店 || 動物園 || Woolies 是 Woolworths 的簡稱。
+Q: 在澳洲合法工作一定要有的號碼是？ || *TFN 稅號 || BYO || RSA || TFN＝Tax File Number。
+Q: BYO 的餐廳是什麼意思？ || *可以自己帶酒 || 要自己煮 || 只能外帶 || BYO＝Bring Your Own。

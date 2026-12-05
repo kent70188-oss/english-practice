@@ -11,7 +11,7 @@ const GAP = [1, 2, 4, 7, 15, 30];
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const dueCards = () => Object.entries(P.cards).filter(([, c]) => c.due <= todayKey()).map(([en, c]) => ({ en, ...c }));
 let rv = null; // 這次複習 { queue, i, ok, bad, ans }
-const NO_CARDS = new Set(['resume', 'cover-letter']); // 範本類的課（履歷、求職信）不放進句子複習
+const NO_CARDS = new Set(['resume', 'cover-letter', 'forms', 'brands']); // 範本類的課（履歷、求職信）不放進句子複習
 function addCards(l) {
   if (NO_CARDS.has(l.id)) return;
   for (const p of l.points) for (const [en, zh] of p.ex) if (!P.cards[en] && /\s/.test(en)) P.cards[en] = { zh, lesson: l.id, stage: 0, due: addDays(1) };

@@ -99,3 +99,30 @@ TIP: 合法工作會要你的 TFN（稅號），薪水匯到銀行並有薪資�
 Q: 想問「時薪是多少」？ || *What's the hourly rate? || How much you give? || Money per hour is? || hourly rate＝時薪。
 Q: fortnightly 是什麼意思？ || *每兩週一次 || 每週一次 || 每個月一次 || fortnight＝兩週。
 Q: 哪一種工作最好避開？ || *只付現金、沒有薪資單的工作 || 要你提供 TFN 的工作 || 薪水匯進銀行的工作 || cash in hand 的工作常常低於基本工資，也沒有保障。
+
+=== forms|打工常見表單中英對照|📝|初級
+到澳洲要辦稅號、開銀行帳戶、填工作資料和租屋申請，表單上的英文欄位看懂了，自己就能填。下面是最常見的欄位。
+
+## 個人資料欄位
+> Given name / First name || 名字（不是姓）
+> Family name / Surname / Last name || 姓
+> Date of birth (DD/MM/YYYY) || 出生日期（澳洲是「日／月／年」的順序）
+> Residential address / Postal address || 居住地址／收信地址
+> Passport number / Country of issue || 護照號碼／發照國家
+
+## 稅號（TFN）和工作資料
+> Tax file number (TFN) || 稅號，到澳洲後在國稅局（ATO）網站申請
+> Are you an Australian resident for tax purposes? || 你是報稅用的澳洲居民嗎？（打工度假通常選 No，照網站說明填）
+> Superannuation fund / Member number || 退休金基金／會員編號（雇主會幫你另外存一筆錢）
+> Bank account: BSB and account number || 銀行帳戶：分行代碼（BSB）和帳號
+
+## 租屋申請表
+> Current employer / Weekly income || 目前雇主／每週收入
+> Previous rental history || 以前的租屋紀錄
+> References (name and phone) || 推薦人（名字和電話）
+> Emergency contact || 緊急聯絡人
+
+TIP: 澳洲日期是「日／月／年」，05/12/2026 是 12 月 5 日，不是 5 月 12 日，很多台灣人在這裡填錯。退休金（super）在你離開澳洲後可以申請領回，記得留好基金資料。表單填不懂的地方，用 App 反白就能看翻譯。
+Q: Given name 是要填？ || *名字（不是姓） || 姓 || 綽號 || Given name／First name 是名字。
+Q: 澳洲寫 05/12/2026 是哪一天？ || *2026 年 12 月 5 日 || 2026 年 5 月 12 日 || 2012 年 5 月 26 日 || 澳洲日期順序是日／月／年。
+Q: BSB 是什麼？ || *銀行分行代碼 || 稅號 || 護照號碼 || 匯款、領薪水都要 BSB 和帳號。
