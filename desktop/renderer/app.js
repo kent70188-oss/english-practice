@@ -2893,3 +2893,6 @@ document.addEventListener('click', async (e) => {
     alert((b.dataset.bk === 'out' ? '匯出' : '匯入') + '失敗：' + (err?.message || err));
   }
 });
+
+// 手機儲存空間滿了、清過快取還是存不進去：告訴使用者（不然進度會像不見了）
+window.addEventListener('ep-save-fail', () => toastError?.('手機的儲存空間滿了，剛剛的進度可能沒存到。請到「設定」備份，或清掉 Safari 的網站資料後再試。'));

@@ -226,7 +226,9 @@ function start() {
   const nw = fresh().slice(0, newLeft); // 照級別、字母順序
   const queue = shuffle([...rev.map((x) => ({ x, isNew: false })), ...nw.map((x) => ({ x, isNew: true }))]);
   if (!queue.length) return;
-  run = { queue, i: 0, ok: 0, bad: 0, total: queue.length, wrongAgain: [] };
+  // 今天已經做過的題數（中途按「結束」再進來時，進度從那裡接著算，不會又從 1 開始）
+  const before = Object.keys(S.hist[today()] || {}).length;
+  run = { queue, i: 0, ok: 0, bad: 0, total: queue.length, wrongAgain: [], before };
   openOverlay();
   next();
 }
@@ -316,7 +318,7 @@ function draw() {
   const lx = (run.scene && q.x.sxBy?.[run.scene]) || (!exs(q.x)[0] && q.x.sx) || null; // 場景單字用生活例句
   const ex = lx ? null : exs(q.x)[0];
   $('#v7-run').innerHTML = `<div class="v7-box">
-    <div class="v7-top"><button class="btn subtle" data-v7="close">結束</button><span class="v7-prog"><i style="width:${(run.i / run.queue.length) * 100}%"></i></span><span class="muted">${n}／${run.queue.length}</span>${done ? '<button class="btn accent" data-v7="next">下一題</button>' : ''}</div>
+    <div class="v7-top"><button class="btn subtle" data-v7="close">結束</button><span class="v7-prog"><i style="width:${(((run.before || 0) + run.i) / ((run.before || 0) + run.queue.length)) * 100}%"></i></span><span class="muted">${(run.before || 0) + n}／${(run.before || 0) + run.queue.length}</span>${done ? '<button class="btn accent" data-v7="next">下一題</button>' : ''}</div>
     <div class="v7-tags"><span class="v7-tag">${run.scene ? esc(SCN.scenes.find((x) => x.id === run.scene)?.name || '') : LV_NAME[q.x.l]}</span>${q.isNew && !q.retry ? '<span class="v7-tag new">新單字</span>' : q.retry ? '<span class="v7-tag again">再考一次</span>' : `<span class="v7-tag">複習第 ${(s?.[0] || 0) + 1} 次</span>`}<span class="v7-tag">${{ en: '看英文選中文', zh: '看中文選英文', listen: '聽音選字', cloze: '例句填空', spell: '拼字' }[q.mode]}</span></div>
     <div class="v7-q">${questionHtml(q)}</div>
     ${q.mode === 'spell'

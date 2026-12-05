@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.9.0（手機版 12/05 07:50 更新）';
+const VERSION = '3.9.0（手機版 12/05 08:03 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -13,11 +13,28 @@ const read = (k, d) => {
     return d;
   }
 };
+// 可以丟掉的快取（之後會重新抓）：手機的儲存空間（約 5 MB）滿了時先清這些，
+// 免得單字測驗進度、錯題本這些重要資料存不進去（以前存不進去也不會說，進度就像不見了）
+const CACHE_KEY = /^(ep-translations|ep-dict-online|ep-zh-|tr-pauses:)/;
+function freeSpace() {
+  const ks = Object.keys(localStorage).filter((k) => CACHE_KEY.test(k));
+  ks.sort((a, b) => (localStorage.getItem(b) || '').length - (localStorage.getItem(a) || '').length);
+  for (const k of ks.slice(0, Math.max(1, Math.ceil(ks.length / 2)))) localStorage.removeItem(k);
+  return ks.length > 0;
+}
 const write = (k, v) => {
   mem[k] = structuredClone(v);
-  try {
-    localStorage.setItem('ep-' + k, JSON.stringify(v));
-  } catch {}
+  const s = JSON.stringify(v);
+  for (let tries = 0; tries < 4; tries++) {
+    try {
+      localStorage.setItem('ep-' + k, s);
+      return v;
+    } catch {
+      if (CACHE_KEY.test('ep-' + k)) return v; // 快取本身存不下就算了
+      if (!freeSpace()) break;
+    }
+  }
+  if (!CACHE_KEY.test('ep-' + k)) window.dispatchEvent(new CustomEvent('ep-save-fail', { detail: k }));
   return v;
 };
 const NO = (what) => Promise.reject(new Error(`手機版沒有「${what}」，請用電腦版。`));
@@ -122,7 +139,9 @@ async function onlineLookup(w) {
   } catch {
     return null; // 沒網路：下次再查
   }
-  write('dict-online', { ...cache, [w]: entry });
+  const all = { ...cache, [w]: entry };
+  const ks = Object.keys(all);
+  write('dict-online', ks.length > 600 ? Object.fromEntries(ks.slice(-400).map((k) => [k, all[k]])) : all);
   return entry;
 }
 const index = () => getJSON('dict/index.json', []); // [字, 簡短中文, kind, 有級數, 中文]
