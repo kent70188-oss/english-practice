@@ -699,6 +699,43 @@ function resumeSeek(au, pos) {
     }, 12000);
   }, { once: true });
 }
+// 手機版：一集一集下載到手機（沒網路也能聽）
+const offKey = (a) => (a || '').replace('/proto/http/', '/proto/https/').replace(/^http:\/\//, 'https://');
+function offBtn(ep, i) {
+  if (!window.EP_OFFLINE || !ep.audio) return '';
+  const k = offKey(ep.audio);
+  if (L.offDl?.audio === k) return `<span class="pod-off muted">下載中 ${Math.round((L.offDl.pct || 0) * 100)}%</span>`;
+  return L.offSet?.has(k) ? `<button class="btn subtle sm pod-off" data-off-ep="${i}" data-off-act="del">✓ 已存手機（按這裡刪除）</button>` : `<button class="btn subtle sm pod-off" data-off-ep="${i}" data-off-act="get">⬇ 下載離線聽</button>`;
+}
+async function offClick(btn) {
+  const f = L.feeds.find((x) => x.id === L.feed) || L.feeds[0];
+  const ep = L.data[f.id].episodes[+btn.dataset.offEp];
+  const k = offKey(ep.audio);
+  if (btn.dataset.offAct === 'del') {
+    if (!confirm('要把這一集從手機刪掉嗎？')) return;
+    await window.EP_OFFLINE.remove(k);
+    L.offSet?.delete(k);
+    return renderPodcasts();
+  }
+  if (L.offDl) return setStatus('一次下載一集，請等上一集下載完');
+  L.offDl = { audio: k, pct: 0 };
+  renderPodcasts();
+  try {
+    // 逐字稿和翻譯也先讀一次，會順便存進手機
+    api.getTranscript(ep.link, false, { link: ep.link, audio: ep.audio, title: ep.title, date: ep.date, pages: ep.pages || [], feed: f.url }).catch(() => {});
+    let last = 0;
+    await window.EP_OFFLINE.save(k, (pct) => {
+      L.offDl.pct = pct;
+      if (pct - last > 0.05) (last = pct), ($$('.pod-off.muted')[0] || {}).textContent = `下載中 ${Math.round(pct * 100)}%`;
+    });
+    (L.offSet ||= new Set()).add(k);
+    setStatus('已經存到手機，沒有網路也能聽');
+  } catch (e) {
+    toastError(e);
+  }
+  L.offDl = null;
+  renderPodcasts();
+}
 // 集數清單上的進度
 function epPosBadge(ep) {
   const p = LPOS.d?.eps?.[ep.audio];
@@ -731,6 +768,7 @@ document.addEventListener('click', (e) => {
 // 英語 Podcast：讀公開的 RSS，直接串流播放
 async function renderPodcasts() {
   const body = $('#listen-body');
+  if (window.EP_OFFLINE && !L.offSet) L.offSet = await window.EP_OFFLINE.list().catch(() => new Set());
   if (!L.feeds) {
     body.innerHTML = '<p class="muted">讀取節目清單…</p>';
     try {
@@ -758,7 +796,7 @@ async function renderPodcasts() {
     ${d?.error ? `<div class="infobar warn"><span class="ic">${icon('info')}</span>${esc(d.error)}</div>` : ''}
     ${d && !d.error ? `${d.desc ? `<p class="muted" style="font-size:13px">${esc(d.desc)}</p>${zhHtmlP(d.desc)}` : ''}<div class="pod-list">${d.episodes
       .map((ep, i) => `<div class="pod-ep ${L.playing?.audio === ep.audio ? 'on' : ''}"><button class="icon-btn" data-ep="${i}" aria-label="播放">${icon('speaker')}</button>
-        <div class="pod-info" data-tr="${i}" role="button" title="點一下打開逐字稿和中文翻譯"><b>${esc(ep.title)}</b>${zhHtmlP(ep.title, 'pod-zh-t')}<span class="muted">${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}${epPosBadge(ep)}</span>${ep.desc ? `<p>${esc(ep.desc)}</p>${zhHtmlP(ep.desc)}` : ''}<span class="pod-open">${L.tr?.audio === ep.audio ? '▲ 收起逐字稿' : '▼ 點標題看逐字稿和中文'}</span></div></div>
+        <div class="pod-info" data-tr="${i}" role="button" title="點一下打開逐字稿和中文翻譯"><b>${esc(ep.title)}</b>${zhHtmlP(ep.title, 'pod-zh-t')}<span class="muted">${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}${epPosBadge(ep)}</span>${ep.desc ? `<p>${esc(ep.desc)}</p>${zhHtmlP(ep.desc)}` : ''}<span class="pod-open">${L.tr?.audio === ep.audio ? '▲ 收起逐字稿' : '▼ 點標題看逐字稿和中文'}</span>${offBtn(ep, i)}</div></div>
         ${L.tr?.audio === ep.audio ? transcriptHtml(L.tr) : ''}`)
       .join('')}</div>` : d ? '' : '<p class="muted">讀取節目中…</p>'}
     <p class="muted" style="font-size:12px;margin-top:14px">Podcast 由各節目官方的公開 RSS 提供，直接從節目網站串流播放，版權屬於原作者。播放時可以反白或按住英文字查意思。</p>`;
@@ -1536,6 +1574,8 @@ $('#view-listen').addEventListener('click', async (e) => {
     }
     return renderTranscript();
   }
+  const ob = e.target.closest('[data-off-ep]');
+  if (ob) return void offClick(ob);
   const trb = e.target.closest('[data-tr]');
   if (trb && trb.classList.contains('pod-info') && getSelection().toString().trim()) return; // 正在反白查字，不要開關逐字稿
   if (trb) {

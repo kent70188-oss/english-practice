@@ -1,5 +1,6 @@
 // 手機版的小調整（不改電腦版程式）
 import { makeCloud } from './cloud.js';
+import './web_offline.js';
 const $ = (s, r = document) => r.querySelector(s);
 const mobile = () => matchMedia('(max-width: 760px)').matches;
 

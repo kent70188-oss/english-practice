@@ -1,0 +1,151 @@
+// 手機版「離線使用」：一次把字典、發音、例句語音、考卷存進手機；Podcast 可以一集一集下載。
+// 存在瀏覽器的 Cache Storage（ep-offline），service worker（sw.js）沒網路時從這裡拿。
+const OFF = 'ep-offline';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const mb = (n) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(n / 1e6))} MB`);
+const dataUrl = (f) => new URL('data/' + f.split('/').map(encodeURIComponent).join('/'), location.href).href;
+
+let manifest = null;
+const job = { pack: null, stop: false, done: 0, total: 0, fail: 0 };
+
+async function loadManifest() {
+  if (manifest) return manifest;
+  const r = await fetch('data/offline.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error('讀不到離線清單');
+  return (manifest = await r.json());
+}
+async function haveSet() {
+  const c = await caches.open(OFF);
+  return new Set((await c.keys()).map((r) => r.url));
+}
+
+// ---------- 整包下載 ----------
+async function downloadPack(p) {
+  const c = await caches.open(OFF);
+  const have = await haveSet();
+  const todo = p.files.filter((f) => !have.has(dataUrl(f)));
+  Object.assign(job, { pack: p.id, stop: false, done: p.files.length - todo.length, total: p.files.length, fail: 0 });
+  navigator.storage?.persist?.().catch(() => {});
+  render();
+  let i = 0;
+  const worker = async () => {
+    while (i < todo.length && !job.stop) {
+      const f = todo[i++];
+      try {
+        const res = await fetch(dataUrl(f), { cache: 'no-cache' });
+        if (!res.ok) throw new Error(res.status);
+        await c.put(dataUrl(f), res);
+      } catch {
+        job.fail++;
+      }
+      job.done++;
+      if (job.done % 20 === 0 || job.done === job.total) progress();
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]); // 同時下載 4 個檔案
+  const stopped = job.stop;
+  job.pack = null;
+  await render();
+  if (!stopped && job.fail) alert(`「${p.name}」有 ${job.fail} 個檔案沒下載成功，可以再按一次「繼續下載」補齊。`);
+}
+async function removePack(p) {
+  if (!confirm(`要刪掉手機裡的「${p.name}」嗎？刪掉後沒網路就不能用，有網路時一樣可以正常使用。`)) return;
+  const c = await caches.open(OFF);
+  await Promise.all(p.files.map((f) => c.delete(dataUrl(f))));
+  render();
+}
+function progress() {
+  const el = $('#off-prog');
+  if (el) el.textContent = `${job.done}／${job.total}${job.fail ? `（${job.fail} 個失敗）` : ''}`;
+  const bar = $('#off-bar i');
+  if (bar) bar.style.width = `${(job.done / Math.max(1, job.total)) * 100}%`;
+}
+
+async function render() {
+  const box = $('#off-box');
+  if (!box) return;
+  let m;
+  try {
+    m = await loadManifest();
+  } catch {
+    box.innerHTML = '<p class="muted">現在沒有網路，連上網路後才能下載離線資料。已經下載的照常可以用。</p>';
+    return;
+  }
+  const have = await haveSet();
+  const est = (await navigator.storage?.estimate?.().catch(() => null)) || null;
+  box.innerHTML = `<p class="muted off-note">App 本身已經存在手機裡，沒有網路也能打開每一頁、做單字測驗、看教學。下面這些資料比較大，想在沒網路的地方（農場、飛機上）用，就先在有 Wi-Fi 時下載。Podcast 的集數在聽力頁每一集的「⬇ 離線」下載。</p>
+    ${m.packs.map((p) => {
+      const got = p.files.filter((f) => have.has(dataUrl(f))).length;
+      const all = got === p.files.length;
+      const running = job.pack === p.id;
+      return `<div class="off-pack" data-pack="${p.id}">
+        <div class="off-info"><b>${esc(p.name)}</b><small>${esc(p.desc)}・${mb(p.bytes)}</small>
+          <span class="off-state">${running ? `下載中 <span id="off-prog">${job.done}／${job.total}</span>` : all ? '<span class="done-pill">✓ 已下載</span>' : got ? `已下載 ${got}／${p.files.length}` : '還沒下載'}</span>
+          ${running ? `<span class="off-bar" id="off-bar"><i style="width:${(job.done / Math.max(1, job.total)) * 100}%"></i></span>` : ''}</div>
+        <div class="off-btns">${running ? '<button class="btn subtle sm" data-off="stop">停止</button>'
+          : `${all ? '' : `<button class="btn ${got ? '' : 'accent'} sm" data-off="get" ${job.pack ? 'disabled' : ''}>${got ? '繼續下載' : '下載'}</button>`}${got ? '<button class="btn subtle sm" data-off="del">刪除</button>' : ''}`}</div>
+      </div>`;
+    }).join('')}
+    ${est ? `<p class="muted off-note">這個 App 目前用了手機 ${mb(est.usage || 0)} 的空間${est.quota ? `（最多可以用約 ${mb(est.quota)}）` : ''}。</p>` : ''}`;
+  if (job.pack) progress();
+}
+
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-off]');
+  if (!b || !b.closest('#off-box')) return;
+  const p = manifest?.packs.find((x) => x.id === b.closest('[data-pack]').dataset.pack);
+  if (!p) return;
+  if (b.dataset.off === 'get') downloadPack(p);
+  if (b.dataset.off === 'stop') (job.stop = true), (b.disabled = true);
+  if (b.dataset.off === 'del') removePack(p);
+});
+
+function mount() {
+  const view = $('#view-settings');
+  if (!view || $('#off-box')) return;
+  const head = $('.page-head', view);
+  head.insertAdjacentHTML('afterend', '<h2 class="group-title">離線使用</h2><div class="setting-list" id="off-box"><p class="muted">讀取中…</p></div>');
+  render();
+}
+// 打開「設定」時更新
+new MutationObserver(() => {
+  const v = $('#view-settings');
+  if (v && !v.classList.contains('hidden')) mount(), render();
+}).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
+mount();
+
+// ---------- Podcast：一集一集下載（音檔 + 逐字稿 + 翻譯） ----------
+// 有些節目的伺服器不允許從別的網站下載音檔（SBS、BBC 等），這種就沒辦法存
+window.EP_OFFLINE = {
+  async has(audio) {
+    const c = await caches.open(OFF);
+    return !!(await c.match(audio));
+  },
+  async list() {
+    const c = await caches.open(OFF);
+    return new Set((await c.keys()).map((r) => r.url));
+  },
+  async save(audio, onProgress) {
+    const res = await fetch(audio, { mode: 'cors' }).catch(() => null);
+    if (!res || !res.ok) throw new Error('這個節目的網站不允許下載音檔，只能連網聽');
+    const total = Number(res.headers.get('Content-Length')) || 0;
+    const reader = res.body.getReader();
+    const parts = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value);
+      got += value.length;
+      onProgress?.(total ? got / total : 0, got);
+    }
+    const type = res.headers.get('Content-Type') || 'audio/mpeg';
+    navigator.storage?.persist?.().catch(() => {});
+    await (await caches.open(OFF)).put(audio, new Response(new Blob(parts, { type }), { headers: { 'Content-Type': type } }));
+    return got;
+  },
+  async remove(audio) {
+    await (await caches.open(OFF)).delete(audio);
+  },
+};

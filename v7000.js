@@ -116,9 +116,11 @@ function streak() {
 // ---------- 首頁卡片 ----------
 export async function homeCard(box) {
   await load();
+  await ensureMine();
   const st = stats();
   const newLeft = Math.max(0, S.perDay - (S.newToday?.[today()] || 0));
-  const nNew = Math.min(newLeft, fresh().length);
+  const nMine = Math.min(Math.max(0, MINE_PER_DAY - (S.mineToday?.[today()] || 0)), mineNew().length);
+  const nNew = Math.min(newLeft, fresh().filter((x) => !x.mine).length) + nMine;
   const byLv = [1, 2, 3, 4, 5, 6].map((l) => {
     const all = LIST.filter((x) => x.l === l);
     const got = all.filter((x) => (S.words[x.w]?.[0] || 0) >= MASTER).length;
@@ -138,6 +140,7 @@ export async function homeCard(box) {
       <div><b>${nNew || (S.newToday?.[today()] ? '✓' : 0)}</b><span>${nNew || !S.newToday?.[today()] ? '今天的新單字' : `新單字 ${S.newToday[today()]} 個完成`}</span></div>
       <div><b>${st.master}</b><span>已經記住</span></div>
     </div>
+    ${mineList().length ? `<p class="muted v7-mine">單字本 ${mineList().length} 個字也會照遺忘曲線出題${nMine ? `，今天有 ${nMine} 個新字` : ''}（一天最多 ${MINE_PER_DAY} 個新字）</p>` : ''}
     ${(() => { const r = loadRun(); return r ? `<button class="btn accent big v7-go" data-v7="start">繼續今天的單字測驗（做到第 ${(r.before || 0) + r.i + 1}／${(r.before || 0) + r.queue.length} 題）</button>` : `<button class="btn accent big v7-go" data-v7="start" ${st.due || nNew ? '' : 'disabled'}>${st.due || nNew ? '開始今天的單字測驗' : '今天的單字都做完了'}</button>`; })()}
     ${Object.keys(S.hist).length ? '<button class="btn v7-go v7-review" data-v7="hist">看我前幾天考過的單字</button>' : ''}
     <details class="v7-more" ${moreOpen ? 'open' : ''}><summary>要考哪幾級、每天幾個新單字</summary>
@@ -214,7 +217,9 @@ function options(item, mode) {
   // 場景單字：錯的選項從同一個場景挑（例如廚房的字跟廚房的字比），比較有鑑別度
   const sc = run?.scene && SCN?.scenes.find((x) => x.id === run.scene);
   const same = sc ? sc.items.filter((x) => x !== item && zhOf(x) !== zhOf(item)) : [];
-  const pool = same.length >= 3 ? same : LIST.filter((x) => x !== item && Math.abs(x.l - item.l) <= 1 && x.z !== item.z && x.p.split('/')[0] === item.p.split('/')[0]);
+  const pool = same.length >= 3 ? same : item.l < 0
+    ? LIST.filter((x) => x !== item && x.l > 0 && x.z !== item.z && (!item.p || x.p.split('/')[0] === item.p.split('/')[0])) // 單字本的字（不在 7000 字表）
+    : LIST.filter((x) => x !== item && Math.abs(x.l - item.l) <= 1 && x.z !== item.z && x.p.split('/')[0] === item.p.split('/')[0]);
   const pick = shuffle(pool.slice()).slice(0, 3);
   while (pick.length < 3) pick.push(LIST[Math.floor(Math.random() * LIST.length)]);
   return shuffle([item, ...pick]).map((x) => ({ x, text: mode === 'en' ? zhOf(x) : x.w }));
@@ -244,7 +249,31 @@ function loadRun() {
 }
 const clearRun = () => { try { localStorage.removeItem(RUN_KEY); } catch {} };
 
-function start() {
+// ---------- 單字本（自己加的字）也照遺忘曲線排進每天的測驗 ----------
+const MINE_PER_DAY = 10; // 單字本的新字一天最多排幾個（不佔 7000 單字的每日新字額度）
+const mineList = () => Object.entries(state.vocab || {}).filter(([, v]) => v.custom).map(([w]) => w);
+async function ensureMine() {
+  const byW = new Map(LIST.map((x) => [x.w.toLowerCase(), x]));
+  for (const w of mineList()) {
+    let x = byW.get(w);
+    if (!x) {
+      // 不在 7000 單字表裡的字或片語：用內建字典查中文、詞性、音標
+      const d = await ctx.api.lookupOffline?.(w).catch(() => null);
+      const zh = d?.zh?.[0];
+      if (!zh?.text) continue; // 字典查不到中文，就沒辦法出選擇題
+      const ZH_POS = { 名詞: 'n', 動詞: 'v', 及物動詞: 'vt', 不及物動詞: 'vi', 形容詞: 'adj', 副詞: 'adv', 介系詞: 'prep', 連接詞: 'conj', 代名詞: 'pron', 感嘆詞: 'int' };
+      const pz = (zh.pos || '').replace(/[.\s]/g, '');
+      x = { w, h: w, p: ZH_POS[pz] || pz.replace(/[^a-z]/gi, '') || '', l: -1, z: zh.text.split(/[;；]/).slice(0, 2).join('、').slice(0, 40), k: d.phon ? `[${d.phon}]` : '' };
+      LIST.push(x);
+      byW.set(w, x);
+    }
+    x.mine = true;
+  }
+}
+const mineNew = () => LIST.filter((x) => x.mine && !S.words[x.w]);
+
+async function start() {
+  await ensureMine();
   const saved = loadRun();
   if (saved) {
     run = saved;
@@ -253,8 +282,10 @@ function start() {
   }
   const rev = due().sort((a, b) => S.words[a.w][1].localeCompare(S.words[b.w][1])).slice(0, 60);
   const newLeft = Math.max(0, S.perDay - (S.newToday?.[today()] || 0));
-  const nw = fresh().slice(0, newLeft); // 照級別、字母順序
-  const queue = shuffle([...rev.map((x) => ({ x, isNew: false })), ...nw.map((x) => ({ x, isNew: true }))]);
+  const nw = fresh().filter((x) => !x.mine).slice(0, newLeft); // 照級別、字母順序
+  const mineLeft = Math.max(0, MINE_PER_DAY - (S.mineToday?.[today()] || 0));
+  const mn = mineNew().slice(0, mineLeft);
+  const queue = shuffle([...rev.map((x) => ({ x, isNew: false })), ...nw.map((x) => ({ x, isNew: true })), ...mn.map((x) => ({ x, isNew: true, mine: true }))]);
   if (!queue.length) return;
   // 今天已經做過的題數（中途按「結束」再進來時，進度從那裡接著算，不會又從 1 開始）
   const before = Object.keys(S.hist[today()] || {}).length;
@@ -356,7 +387,7 @@ function draw() {
   const ex = lx ? null : exs(q.x)[0];
   $('#v7-run').innerHTML = `<div class="v7-box">
     <div class="v7-top"><button class="btn subtle" data-v7="close">結束</button>${run.i > 0 ? '<button class="btn subtle" data-v7="prev" aria-label="回到上一題">← 上一題</button>' : ''}<span class="v7-prog"><i style="width:${(((run.before || 0) + run.i) / ((run.before || 0) + run.queue.length)) * 100}%"></i></span><span class="muted">${(run.before || 0) + n}／${(run.before || 0) + run.queue.length}</span>${done ? '<button class="btn accent" data-v7="next">下一題</button>' : ''}</div>
-    <div class="v7-tags"><span class="v7-tag">${run.scene ? esc(SCN.scenes.find((x) => x.id === run.scene)?.name || '') : LV_NAME[q.x.l]}</span>${q.isNew && !q.retry ? '<span class="v7-tag new">新單字</span>' : q.retry ? '<span class="v7-tag again">再考一次</span>' : `<span class="v7-tag">複習第 ${(s?.[0] || 0) + 1} 次</span>`}<span class="v7-tag">${{ en: '看英文選中文', zh: '看中文選英文', listen: '聽音選字', cloze: '例句填空', spell: '拼字' }[q.mode]}</span></div>
+    <div class="v7-tags"><span class="v7-tag">${run.scene ? esc(SCN.scenes.find((x) => x.id === run.scene)?.name || '') : q.x.l < 0 ? '單字本' : LV_NAME[q.x.l]}</span>${q.x.mine && q.x.l >= 0 && !run.scene ? '<span class="v7-tag">單字本</span>' : ''}${q.isNew && !q.retry ? '<span class="v7-tag new">新單字</span>' : q.retry ? '<span class="v7-tag again">再考一次</span>' : `<span class="v7-tag">複習第 ${(s?.[0] || 0) + 1} 次</span>`}<span class="v7-tag">${{ en: '看英文選中文', zh: '看中文選英文', listen: '聽音選字', cloze: '例句填空', spell: '拼字' }[q.mode]}</span></div>
     <div class="v7-q">${questionHtml(q)}</div>
     ${q.mode === 'spell'
       ? `<form class="v7-spellbox" data-v7form><input id="v7-spell" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="latin" value="${esc(q.typed)}" ${done ? 'disabled' : ''} placeholder="在這裡輸入英文"><button class="btn accent" ${done ? 'disabled' : ''}>確定</button></form>${done && !q.right ? `<p class="v7-yours">你拼的是：<s>${esc(q.typed || '（空白）')}</s></p>` : ''}`
@@ -402,9 +433,11 @@ function answer(i, typed) {
       run.bad++;
       run.wrongAgain.push({ x: q.x, isNew: q.isNew });
     }
-    if (q.isNew && !run.scene) (S.newToday ||= {})[today()] = (S.newToday[today()] || 0) + 1;
+    if (q.isNew && !run.scene && q.x.mine && q.x.l < 0) (S.mineToday ||= {})[today()] = (S.mineToday[today()] || 0) + 1;
+    else if (q.isNew && !run.scene) (S.newToday ||= {})[today()] = (S.newToday[today()] || 0) + 1;
     S.log[today()] = (S.log[today()] || 0) + 1;
     for (const k of Object.keys(S.newToday || {})) if (k < addDays(-7)) delete S.newToday[k];
+    for (const k of Object.keys(S.mineToday || {})) if (k < addDays(-7)) delete S.mineToday[k];
   } else if (!q.right) run.wrongAgain.push({ x: q.x, isNew: q.isNew });
   if (run.practice && !q.retry) q.right ? run.ok++ : (run.bad++, run.wrongAgain.push({ x: q.x, isNew: false }));
   if (!q.retry && !run.practice) {

@@ -32,7 +32,7 @@ h = (out / "index.html").read_text("utf-8")
 h = h.replace('<html lang="zh-Hant">', '<html lang="zh-Hant" class="web">', 1)
 h = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*/>', '''<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://api.github.com https://translate.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; frame-src https://www.youtube-nocookie.com; media-src 'self' data: blob: https: http:" />
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https:  https://api.github.com https://translate.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; frame-src https://www.youtube-nocookie.com; media-src 'self' data: blob: https: http:" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="英文練習" />
   <meta name="theme-color" content="#0f6cbd" />
@@ -85,4 +85,13 @@ except Exception as e:  # 沒有圖示也能用
     print("圖示：", e)
 (out / "sw-reg.js").write_text("if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});\n", "utf-8")
 (out / ".nojekyll").write_text("")
+shutil.copyfile(ROOT / "tools" / "web_offline.js", out / "web_offline.js")
+# 離線：App 本身的所有檔案（data 以外）安裝時就存進手機；檔案內容變了就換新的快取名稱
+import hashlib as _h, json as _j
+_files = sorted(str(p.relative_to(out)).replace("\\", "/") for p in out.rglob("*") if p.is_file() and p.parts[len(out.parts)] not in ("data",) and p.name not in ("sw.js", ".nojekyll") and p.suffix != ".map")
+_files = ["./"] + _files
+_hash = _h.sha1(b"".join((out / f).read_bytes() for f in _files[1:])).hexdigest()[:10]
+_sw = (ROOT / "tools" / "web_sw.js").read_text("utf-8").replace("__BUILD__", _hash).replace("/*APP_FILES*/[]", _j.dumps(_files, ensure_ascii=False))
+(out / "sw.js").write_text(_sw, "utf-8")
+print("離線：App 檔案", len(_files), "個")
 print("ok", out)

@@ -1000,3 +1000,15 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 
 .v7-addbook { margin: 8px 0 4px; width: auto; }
 .v7-booked { margin: 8px 0 4px; font-size: 13px; color: var(--text-2); }
+
+/* 離線使用 */
+.off-note { font-size: 13px; margin: 0 0 10px; }
+.off-pack { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
+.off-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.off-info small { color: var(--text-2); font-size: 12px; }
+.off-state { font-size: 13px; color: var(--text-2); }
+.off-bar { display: block; height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; }
+.off-bar i { display: block; height: 100%; background: var(--accent); }
+.off-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.off-btns .btn { width: auto; margin: 0; }
+.pod-off { display: inline-block; margin-top: 6px; width: auto; font-size: 13px; }
