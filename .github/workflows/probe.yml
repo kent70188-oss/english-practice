@@ -1,0 +1,11 @@
+name: 檢查音檔網址
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://sbs-podcast.streamguys1.com/work-in-progress/20251113110124-english-eaa4fbb2-a773-4f87-b95f-6e2504479675.mp3?awCollectionId=work-in-progress&awGenre=BUSINESS&awEpisodeId=00000199-566f-d552-a5bf-fe6f33190000&dur_cat=3 https://anchor.fm/s/88b806a4/podcast/play/102144662/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-4-4%2F9f684d64-cd04-2ace-2fbf-c760d9fb0530.mp3 https://sphinx.acast.com/p/open/s/62b0ada25c7ea10012f541cb/e/6b0d5a9c00fb56c5832753e8/media.mp3 https://www.buzzsprout.com/2075123/episodes/19306672-they-trusted-the-wrong-people-to-move-to-australia.mp3 https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pqrlyc.mp3 https://tracking.swap.fm/track/YfZO4tERxneauNcW9Fgn/mgln.ai/e/211/traffic.megaphone.fm/ARML4829509853.mp3 https://voa-audio.voanews.eu/vle/2025/03/12/4c924a0f-1ce9-47a8-3315-08dd5c897904_hq.mp3 https://p.podderapp.com/7325297561/dts.podtrac.com/redirect.mp3/media.transistor.fm/d7bc56ae/e68d81f6.mp3 https://dts.podtrac.com/redirect.mp3/op3.dev/e/adbarker.com/stream/K1GF85x83ZWP88Cz18NfA8bx/api.spreaker.com/download/episode/76834801/04_12_2026.mp3 https://voa-video-ns.akamaized.net/pangeavideo/2021/10/b/b1/b1f2c018-b5b3-436e-88bd-fa1eff4bc01f.mp4?cb=ed9052546 https://mediacore-live-production.akamaized.net/audio/02/r4/Z/4j.mp3 https://traffic.libsyn.com/forcedn/eslpod/DE589.mp3 https://traffic.megaphone.fm/ALLE6697669060.mp3; do echo "== $u"; curl -sIL -m 20 -H "Origin: https://kent70188-oss.github.io" -A "Mozilla/5.0" "$u" | grep -iE "^HTTP|^access-control-allow-origin|^location" | tr -d '\r' | tail -4; done
