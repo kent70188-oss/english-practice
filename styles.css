@@ -1047,3 +1047,13 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .dr .dg-fb { text-align: left; }
 .dr-cmp { display: flex; gap: 8px; margin-top: 6px; }
 .dr-cmp .btn { width: auto; margin: 0; }
+
+/* 首頁：你的弱點 */
+.weak { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--card, var(--layer)); border: 1px solid var(--border); }
+.weak-h { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-bottom: 6px; }
+.weak-h b { font-size: 17px; }
+.weak-h .muted { font-size: 12px; }
+.weak-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--border); }
+.weak-row small { display: block; font-size: 12px; color: var(--text-2); }
+.weak-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.weak-btns .btn { width: auto; margin: 0; }

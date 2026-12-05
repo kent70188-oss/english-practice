@@ -20,7 +20,7 @@ import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, s
 import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wordTimes, alignWords, extraLines } from './align.js';
 import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
-import { renderLessons } from './lessons.js';
+import { renderLessons, openLesson, lessonTitles } from './lessons.js';
 import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
 import { homeCard, weekReport } from './v7000.js';
@@ -138,6 +138,40 @@ document.addEventListener('click', (e) => {
 });
 // YouTube 影片在別的網域播放，抓不到播放時間：點開播放就算
 document.addEventListener('click', (e) => { if (e.target.closest('[data-yt]')) setTimeout(() => markDaily('listen'), 60000); });
+// ---------- 你的弱點：錯題裡最常錯的考點，推薦對應的教學課 ----------
+const WEAK_LESSONS = {
+  時態: ['grammar-present', 'grammar-past', 'grammar-progressive', 'grammar-future', 'grammar-present-perfect'],
+  介係詞: ['grammar-prep-time', 'grammar-prep-place'],
+  助動詞: ['grammar-can-could', 'grammar-have-to'],
+  比較級: ['grammar-compare'],
+  代名詞: ['grammar-pronouns'],
+  片語: ['phrasal-daily-pv', 'phrasal-look-pv', 'phrasal-make-do', 'phrasal-take-have', 'phrasal-work-pv'],
+  單字: ['confusing-job-work', 'confusing-bring-take', 'confusing-lose-miss', 'confusing-say-tell', 'confusing-see-look-watch'],
+  '7000 單字': ['confusing-job-work', 'confusing-bring-take', 'confusing-lose-miss', 'confusing-say-tell', 'confusing-see-look-watch'],
+  其他: ['grammar-articles', 'grammar-countable', 'grammar-questions'],
+};
+async function weakCard(box) {
+  if (!box) return;
+  const items = Object.values(state.book || {}).filter((i) => !i.mastered);
+  const score = {};
+  for (const i of items) score[i.category] = (score[i.category] || 0) + (i.wrongCount || 1);
+  const top = Object.entries(score).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  if (!top.length) return (box.innerHTML = '');
+  const T = await lessonTitles().catch(() => ({}));
+  const rows = top.map(([c, n]) => {
+    const ls = (WEAK_LESSONS[c] || []).filter((id) => T[id]);
+    const pick = ls.find((id) => !T[id].done) || ls[0];
+    return `<div class="weak-row"><div><b>${esc(c)}</b><small>還沒背熟的錯題 ${items.filter((i) => i.category === c).length} 題，累計錯 ${n} 次</small></div>
+      <div class="weak-btns"><button class="btn sm" data-weak-cat="${esc(c)}">練這類錯題</button>${pick ? `<button class="btn accent sm" data-weak-ls="${esc(pick)}">${T[pick].done ? '複習' : '看教學'}：${esc(T[pick].title)}</button>` : ''}</div></div>`;
+  });
+  box.innerHTML = `<section class="weak"><div class="weak-h"><b>你的弱點</b><span class="muted">從錯題練習裡最常錯的考點算出來</span></div>${rows.join('')}</section>`;
+}
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-weak-cat]');
+  if (c) return Object.assign(state.wrong, { cat: c.dataset.weakCat, paper: 'all', practice: null }), showTab('wrong');
+  const l = e.target.closest('[data-weak-ls]');
+  if (l) return openLesson(l.dataset.weakLs), showTab('lessons');
+});
 function renderHome() {
   const papers = state.catalog.papers.length;
   const todo = Object.values(state.book || {}).filter((i) => !i.mastered).length;
@@ -154,10 +188,12 @@ function renderHome() {
     <div id="today-box">${todayHtml()}</div>
     ${lresumeHtml()}
     <div id="v7-home"></div>
+    <div id="home-weak"></div>
     <div id="home-week"></div>
     <p class="home-tip">小提示：在錯題、單字頁和交卷後的考卷上，<b>按住一個英文字不放</b>可以看中文意思；<b>用滑鼠反白一句話</b>可以看整句翻譯。</p>`;
   homeCard($('#v7-home'));
   weekReport($('#home-week'));
+  weakCard($('#home-weak'));
   if (!LPOS.d) lposLoad().then(() => LPOS.d.last && curTab === 'home' && renderHome());
 }
 // 官方或公益的免費英文學習網站（在瀏覽器開啟）

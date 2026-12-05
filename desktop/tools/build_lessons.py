@@ -77,6 +77,14 @@ def main():
         print("⚠ 有簡體字：", bad)
         sys.exit(1)
     out = {"cats": [cats[k] for k in ORDER if k in cats] + [c for k, c in cats.items() if k not in ORDER]}
+    # 不能有重複的課（同一個代號，或同樣的主題換個順序，例如 see-look-watch 和 look-see-watch）
+    ids = [l["id"] for c in out["cats"] for l in c["lessons"]]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    topic = {}
+    for i in ids:
+        topic.setdefault("-".join(sorted(i.split("-", 1)[1].split("-"))), []).append(i)
+    dup += [v for v in topic.values() if len(v) > 1 and len(set(v)) > 1]
+    assert not dup, f"有重複的課：{dup}"
     (ROOT / "renderer" / "lessons.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print("教學：", "、".join(f"{c['name']} {len(c['lessons'])} 課" for c in out["cats"]), f"，共 {sum(len(c['lessons']) for c in out['cats'])} 課")
 

@@ -1,0 +1,25 @@
+// 首頁「你的弱點」：從錯題算出最常錯的考點，按鈕可以練錯題、打開對應教學
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8845, r));
+const b = await chromium.launch();
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
+await page.addInitScript(() => { window.__said = []; window.speechSynthesis.speak = (u) => window.__said.push(u.text); HTMLMediaElement.prototype.play = function () { window.__said.push(this.src.includes("/exsay/") ? "AI:" + this.src : this.src); return Promise.resolve(); }; });
+await page.goto('http://localhost:8845/'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-v7="per"]') || document.querySelector('.v7-more summary').click());
+await page.evaluate(async () => { const now = new Date().toISOString(); const mk = (q, cat, n) => ({ correct: false, paperId: 'p1', title: '測試卷', q, section: 'x', stem: 'She ___ to school.', options: { A: 'go', B: 'goes' }, answer: 'B', mine: 'A', category: cat, lastWrong: now, addedAt: now }); await window.api.addWrong([mk('1', '時態'), mk('2', '時態'), mk('3', '介係詞')]); });
+await page.reload(); await page.waitForTimeout(3000);
+const t = await page.evaluate(() => document.querySelector('#home-weak')?.innerText.replace(/\s+/g, ' '));
+console.log(t);
+await page.evaluate(() => document.querySelector('[data-weak-ls]').click()); await page.waitForTimeout(1200);
+const l = await page.evaluate(() => [!document.querySelector('#view-lessons').classList.contains('hidden'), document.querySelector('.ls-lesson h2, .ls-lesson h1')?.textContent]);
+await page.evaluate(() => document.querySelector('.nav [data-tab=home]').click()); await page.waitForTimeout(1500);
+await page.evaluate(() => document.querySelector('[data-weak-cat]').click()); await page.waitForTimeout(1200);
+const w = await page.evaluate(() => [!document.querySelector('#view-wrong').classList.contains('hidden'), document.querySelector('.chip[aria-pressed="true"]')?.textContent]);
+console.log(JSON.stringify({ l, w }));
+console.log(/時態/.test(t) && l[0] && l[1] && w[0] && /時態/.test(w[1]) ? 'OK' : '問題', errs);
+await b.close(); server.close();

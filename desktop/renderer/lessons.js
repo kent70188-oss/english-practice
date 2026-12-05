@@ -150,6 +150,18 @@ const save = () => ctx.api.kvSet?.('lessons', P).catch(() => {});
 const allLessons = () => DATA.cats.flatMap((c) => c.lessons.map((l) => ({ ...l, cat: c })));
 const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+// 從別的頁面（首頁「你的弱點」）直接打開某一課
+export function openLesson(id) {
+  open = id;
+  dlg = null;
+  drill = null;
+  rv = null;
+  for (const k of Object.keys(quiz)) delete quiz[k];
+}
+export async function lessonTitles() {
+  await load();
+  return Object.fromEntries([...allLessons().map((l) => [l.id, { title: l.title, done: !!P.done[l.id] }]), ...DLG.dialogs.map((d) => ['dlg:' + d.id, { title: d.title, done: !!P.done['dlg:' + d.id] }])]);
+}
 export async function renderLessons() {
   const box = $('#lessons-body');
   try { await load(); } catch { box.innerHTML = '<p class="muted">讀不到教學內容，請檢查網路後重新整理。</p>'; return; }
