@@ -15,6 +15,7 @@
 
 ## 下一版（尚未發布）
 
+- 例行檢查：教學新增 3 課（頻率副詞 always／usually／never、too／very／enough、跟室友溝通分擔家事）；情境對話新增「去銀行開戶」；場景單字新增「農場打工」31 字；Podcast 新增 Slow English（慢速介紹澳洲生活）；English With An Aussie 原本的 RSS 已經空了，改用 Apple Podcasts 搜尋。
 - 教學新增 3 課：「澳洲地名怎麼念」「超市、商店和常見縮寫」（日常會話）、「打工常見表單中英對照」（打工求職小幫手：稅號、銀行、退休金、租屋申請表欄位）。
 - 首頁新增「你的弱點」：從錯題練習裡算出最常錯的考點（最多 3 個），可以直接「練這類錯題」或打開對應的教學課。
 - 教學：刪掉例行檢查重複加的 4 課（say／tell、look／see／watch、borrow／lend、可數不可數各重複一次），build_lessons.py 加上重複檢查。

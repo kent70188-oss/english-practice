@@ -199,3 +199,23 @@ TIP: cost 當動詞時過去式還是 cost，例如 It cost me 20 dollars.。問
 Q: 搭公車付的錢叫什麼？ || *fare || fee || price || 交通票價用 fare。
 Q: The ___ of living here is quite high. || *cost || fare || fee || 生活開銷是 cost of living。
 Q: 申請簽證要付的錢比較適合用哪個字？ || *fee || fare || price || 手續、申請的費用用 fee。
+
+=== too-very-enough|too、very、enough（太、很、夠）|📏|初級
+這三個字台灣人很常用錯。very 是「很」，too 是「太……（所以不行）」，enough 是「夠」，而且 enough 放在形容詞後面。
+
+## very：很（單純形容程度）
+> This coffee is very hot. || 這杯咖啡很燙。
+> The rent is very cheap here. || 這裡的房租很便宜。
+
+## too：太……（有問題、不好）
+> This coffee is too hot to drink. || 這杯咖啡太燙了，不能喝。
+> The room is too small for two people. || 這個房間給兩個人住太小了。
+
+## enough：夠（放在形容詞後面、名詞前面）
+> Is the room big enough? || 這個房間夠大嗎？
+> We don't have enough time. || 我們時間不夠。
+
+TIP: 說「很好」用 very good，不要說 too good（太好了，好得不像真的）。enough 修飾形容詞時放後面：big enough、old enough；修飾名詞時放前面：enough money。
+Q: 這個箱子太重了，我搬不動：The box is ___ heavy for me. || *too || very || enough || 「太……所以不行」用 too。
+Q: 你夠大可以開車了：You're old ___ to drive. || *enough || too || very || enough 放在形容詞後面。
+Q: 我們沒有足夠的錢：We don't have ___ money. || *enough || too || very || enough 修飾名詞時放前面。

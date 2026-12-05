@@ -26,5 +26,5 @@ console.log('回答了', n, '題', JSON.stringify(r));
 await page.evaluate(() => document.querySelector('[data-dend]').click()); await page.waitForTimeout(500);
 const after = await page.evaluate(() => ({ item: document.querySelector('[data-dlg]').innerText.replace(/\s+/g, ' '), daily: localStorage.getItem('ep-daily') }));
 console.log(JSON.stringify(after));
-console.log(items.length === 5 && n === 6 && /對話完成/.test(r.done) && r.fb === 6 && /已完成/.test(after.item) && /lesson/.test(after.daily) ? 'OK' : '問題', errs);
+console.log(items.length >= 5 && n === 6 && /對話完成/.test(r.done) && r.fb === 6 && /已完成/.test(after.item) && /lesson/.test(after.daily) ? 'OK' : '問題', errs);
 await b.close(); server.close();

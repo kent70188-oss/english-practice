@@ -380,3 +380,27 @@ TIP: 常見錯誤：Me and my friend went…，正式一點要說 My friend and 
 Q: My manager gave ___ a pay rise. || *me || I || my || 動詞後面的受詞用 me。
 Q: This bag isn't ___. It's my sister's. || *mine || my || me || 後面沒有名詞，用 mine。
 Q: ___ car is parked outside. || *Our || Ours || Us || 後面接名詞 car，用所有格 our。
+
+=== frequency|頻率副詞：always、usually、sometimes、never|📊|初級
+說「多常做某件事」要用頻率副詞。位置很重要：放在一般動詞前面、be 動詞後面。
+
+## 從最常到最少
+> I always drink coffee in the morning. || 我早上總是會喝咖啡。（100%）
+> She usually takes the bus to work. || 她通常搭公車上班。（約 80%）
+> We often eat out on Fridays. || 我們星期五常常在外面吃。（約 60%）
+> I sometimes work on Sundays. || 我有時候星期天要上班。（約 40%）
+> He rarely cooks at home. || 他很少在家煮飯。（約 10%）
+> I never drive in the city. || 我從來不在市區開車。（0%）
+
+## 位置：be 動詞後面、一般動詞前面
+> The bus is often late. || 公車常常誤點。
+> I don't usually work nights. || 我通常不上晚班。
+
+## 問「多常」
+> How often do you go to the gym? || 你多久去一次健身房？
+> Twice a week. || 一週兩次。
+
+TIP: 回答 How often…? 可以用 once a week（一週一次）、twice a month（一個月兩次）、every day（每天）。never 本身就是否定，不要再加 not。
+Q: I ___ late for work. （我從來不遲到） || *am never || never am || am not never || never 放在 be 動詞後面，而且不能再加 not。
+Q: 「你多久打電話回家一次？」 || *How often do you call home? || How many you call home? || When often you call home? || 問頻率用 How often。
+Q: She ___ the bus. （她通常搭公車） || *usually takes || takes usually || usually take || 頻率副詞放一般動詞前面，主詞 she 動詞加 s。

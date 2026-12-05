@@ -463,6 +463,39 @@ SCENES = [
 💳|Medicare|n.|澳洲全民健保（部分國家才能用）
 ☀️|sunburn|n.|曬傷
 """),
+    ("farm", "au", "農場打工", "🚜", "採果、包裝、88 天農場工作會遇到的字", """
+🧑‍🌾|farmer|n.|農夫
+🚜|tractor|n.|拖拉機
+🌾|field|n.|田地
+🍓|strawberry|n.|草莓
+🍌|banana|n.|香蕉
+🥭|mango|n.|芒果
+🍇|grape|n.|葡萄
+🫐|blueberry|n.|藍莓
+🧺|bucket|n.|水桶
+📦|crate|n.|條板箱；裝水果的箱子
+✂️|pick|v.|採摘
+🌱|plant|v./n.|種植；植物
+✂️|prune|v.|修剪（樹枝）
+💧|water|v.|澆水
+🐛|pest|n.|害蟲
+🏭|packing shed|n.|包裝廠
+📏|sort|v.|分類；挑選
+⚖️|weigh|v.|秤重
+🧤|gloves|n.|手套
+🧢|hat|n.|帽子（澳洲太陽很大一定要戴）
+🧴|sunscreen|n.|防曬乳
+💦|hydrated|adj.|水分充足的
+☀️|heat|n.|熱；高溫
+🕔|early start|phr.|一早開工
+💵|piece rate|n.|論件計酬（按採收量算薪水）
+⏱️|hourly rate|n.|時薪
+👷|supervisor|n.|領班；主管
+🏕️|accommodation|n.|住宿
+🚐|transport|n.|交通接送
+📅|season|n.|產季
+🗓️|88 days|phr.|88 天（二簽要完成的農場工作天數）
+"""),
     ("weather", "people", "天氣", "⛅", "聊天氣、看氣象、決定穿什麼", """
 ☀️|sunny|adj.|晴朗的
 ☁️|cloudy|adj.|多雲的

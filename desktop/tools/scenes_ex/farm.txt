@@ -1,0 +1,31 @@
+farmer|The farmer showed us how to pick the fruit. || 農夫教我們怎麼採水果。
+tractor|Stay away from the tractor when it's moving. || 拖拉機在動的時候不要靠近。
+field|We worked in the field all morning. || 我們整個早上都在田裡工作。
+strawberry|Pick only the red strawberries. || 只採紅色的草莓。
+banana|Banana farms in Queensland often need workers. || 昆士蘭的香蕉農場常常缺人。
+mango|Mango season starts in November. || 芒果產季十一月開始。
+grape|We picked grapes in the vineyard. || 我們在葡萄園採葡萄。
+blueberry|Be gentle with the blueberries. || 摘藍莓要輕一點。
+bucket|Fill your bucket and bring it to the truck. || 把水桶裝滿再拿到卡車那邊。
+crate|Each crate holds about ten kilos. || 每個箱子大約裝十公斤。
+pick|How many kilos did you pick today? || 你今天採了幾公斤？
+plant|We planted lettuce in the morning. || 我們早上種了萵苣。
+prune|In winter we prune the trees. || 冬天我們修剪果樹。
+water|Water the plants before it gets hot. || 趁天氣變熱之前澆水。
+pest|Pests can damage the whole crop. || 害蟲會毀了整片作物。
+packing shed|I work in the packing shed when it rains. || 下雨的時候我在包裝廠工作。
+sort|Sort the apples by size. || 把蘋果照大小分類。
+weigh|They weigh your bucket at the end of the row. || 每一排做完他們會幫你的水桶秤重。
+gloves|Wear gloves to protect your hands. || 戴手套保護你的手。
+hat|Always wear a hat in the sun. || 在太陽底下一定要戴帽子。
+sunscreen|Put on sunscreen every two hours. || 每兩小時擦一次防曬乳。
+hydrated|Drink lots of water to stay hydrated. || 多喝水，保持身體水分。
+heat|We stop work when the heat gets too strong. || 太熱的時候我們就停工。
+early start|It's an early start tomorrow, at 5 am. || 明天一早開工，五點開始。
+piece rate|With piece rate, the faster you pick, the more you earn. || 論件計酬的話，採得越快賺越多。
+hourly rate|This farm pays an hourly rate, not piece rate. || 這個農場是給時薪，不是論件計酬。
+supervisor|Ask your supervisor if you're not sure. || 不確定的話就問你的領班。
+accommodation|The farm offers cheap accommodation. || 農場有提供便宜的住宿。
+transport|Transport to the farm is included. || 有包含到農場的交通接送。
+season|The season finishes in March. || 產季在三月結束。
+88 days|I need to finish my 88 days for my second visa. || 我需要做完 88 天才能申請二簽。

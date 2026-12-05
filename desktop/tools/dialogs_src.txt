@@ -81,3 +81,19 @@ O: Is that for here or to go? || 內用還是外帶？
 R: *To go, please. || 外帶，謝謝。 || Go where? || Here go. || to go／takeaway＝外帶，for here＝內用。
 O: That'll be 12.50. || 一共 12.5 元。
 R: *Can I pay by card? || 我可以刷卡嗎？ || 12.50 is expensive. || Money, here. || 在澳洲大部分店都能刷卡或用手機感應付款。
+
+=== bank-open|去銀行開戶|🏦|銀行行員
+剛到澳洲，要開一個銀行帳戶才能領薪水。你帶著護照到銀行櫃台。
+
+O: Hi, how can I help you today? || 你好，今天需要什麼協助？
+R: *Hi, I'd like to open a bank account, please. || 你好，我想開一個銀行帳戶。 || Give me bank. || I want money account now. || I'd like to open a bank account 是開戶最標準的說法。
+O: Sure. Have you got your passport with you? || 好的。你有帶護照嗎？
+R: *Yes, here it is. || 有，在這裡。 || Yes, I got. || Passport is mine. || 遞東西給對方時說 Here it is／Here you go 很自然。
+O: Thanks. What type of account are you after? || 謝謝。你想要開哪一種帳戶？
+R: *Just an everyday account for my wages. || 只要一般日常用的帳戶，用來領薪水。 || A big account. || What is type? || are you after? 是澳洲口語「你想要什麼」。說清楚用途，行員才知道推薦哪種。
+O: No worries. This account has no monthly fees. || 沒問題。這個帳戶沒有月費。
+R: *Great. Can I get a debit card with it? || 太好了。可以附一張簽帳金融卡嗎？ || Fees is no. || I like free, thank. || 開戶時順便問金融卡（debit card），買東西、提款都要用。
+O: Yes, it'll be posted to your address in about a week. || 可以，大約一週後會寄到你的地址。
+R: *Could you send it to my hostel? I don't have a permanent address yet. || 可以寄到我住的背包客棧嗎？我還沒有固定地址。 || My address is no. || Post is slow. || 剛到澳洲常常還沒有固定地址，先問能不能寄到暫住的地方。
+O: Of course. Is there anything else I can help with? || 當然可以。還有其他需要幫忙的嗎？
+R: *Yes, what's my BSB and account number? || 有，我的分行代碼和帳號是多少？ || No thank you bye. || Help me more. || 領薪水要給老闆 BSB 和帳號，開完戶就先問清楚。
