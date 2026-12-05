@@ -241,6 +241,9 @@ def listen_parts(data, key, audio, rec, deadline):
     pf = part_file(data, key)
     p = json.loads(pf.read_text("utf-8")) if pf.exists() else {"next": 0.0, "words": []}
     p["dur"] = round(dur, 2)
+    if not pf.exists():  # 先建好暫存檔，例行檢查就知道這集正在分段聽（不是漏掉）
+        pf.parent.mkdir(parents=True, exist_ok=True)
+        pf.write_text(json.dumps(p, ensure_ascii=False, separators=(",", ":")), "utf-8")
     while p["next"] < dur - 1:
         if time.time() > deadline - 6 * 60:  # 一段大約要 4–5 分鐘，時間不夠就留到下次
             break
