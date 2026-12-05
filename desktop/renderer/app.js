@@ -448,8 +448,45 @@ let VIDEOS = null;
 // ---------- 影片頁（獨立的選單項目）：VOA 影片（AI 雙語字幕）＋各地區官方 YouTube 頻道 ----------
 const VIDEO_FEEDS = ['voa-minute', 'voa-movies', 'voa-grammar-tv', 'voa-pron'];
 const V = { feed: null, data: {}, playing: null, tr: null, n: 12 };
+// 手機版：VOA 影片也可以下載到手機，沒網路也能看
+function vOffBtn(ep, i) {
+  if (!window.EP_OFFLINE || !ep.audio) return '';
+  const k = offKey(ep.audio);
+  if (V.offDl?.audio === k) return `<span class="pod-off vid-off muted">下載中 ${Math.round((V.offDl.pct || 0) * 100)}%</span>`;
+  return L.offSet?.has(k) ? `<span class="btn subtle sm pod-off vid-off" role="button" tabindex="0" data-voff="${i}" data-voff-act="del">✓ 已存手機（按這裡刪除）</span>` : `<span class="btn subtle sm pod-off vid-off" role="button" tabindex="0" data-voff="${i}" data-voff-act="get">⬇ 下載離線看</span>`;
+}
+async function vOffClick(btn) {
+  const ep = V.data[V.feed].episodes[+btn.dataset.voff];
+  const k = offKey(ep.audio);
+  if (btn.dataset.voffAct === 'del') {
+    if (!confirm('要把這支影片從手機刪掉嗎？')) return;
+    await window.EP_OFFLINE.remove(k);
+    L.offSet?.delete(k);
+    return renderVideos();
+  }
+  if (V.offDl) return setStatus('一次下載一支，請等上一支下載完');
+  V.offDl = { audio: k, pct: 0 };
+  renderVideos();
+  try {
+    const f = L.feeds.find((x) => x.id === V.feed);
+    // 字幕也先讀一次，會順便存進手機
+    api.getTranscript(ep.link, false, { link: ep.link, audio: ep.audio, title: ep.title, date: ep.date, pages: ep.pages || [], feed: f?.url }).catch(() => {});
+    let last = 0;
+    await window.EP_OFFLINE.save(k, (pct) => {
+      V.offDl.pct = pct;
+      if (pct - last > 0.05) (last = pct), ($$('.vid-off.muted')[0] || {}).textContent = `下載中 ${Math.round(pct * 100)}%`;
+    });
+    (L.offSet ||= new Set()).add(k);
+    setStatus('已經存到手機，沒有網路也能看');
+  } catch (e) {
+    toastError(e);
+  }
+  V.offDl = null;
+  renderVideos();
+}
 async function renderVideos() {
   const box = $('#video-body');
+  if (window.EP_OFFLINE && !L.offSet) L.offSet = await window.EP_OFFLINE.list().catch(() => new Set());
   if (!VIDEOS) {
     box.innerHTML = '<p class="muted">載入中…</p>';
     try { VIDEOS = await (await fetch('videos.json')).json(); } catch { box.innerHTML = '<p class="muted">讀不到影片清單，請檢查網路後重新整理。</p>'; return; }
@@ -470,7 +507,7 @@ async function renderVideos() {
       <video id="vid-player" class="pod-video" controls playsinline preload="metadata" data-key="${esc(V.playing.audio)}" src="${esc(V.playing.audio)}"></video>
       <div class="vid-ctl"><label class="au-rate">字幕<select class="pick" id="vid-submode">${SUB_MODES.map(([k, n]) => `<option value="${k}" ${k === subMode() ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <span class="muted" id="vid-subnote">${V.tr?.loading ? '載入字幕中…' : V.tr?.lines ? '' : V.tr?.error ? esc(V.tr.error) : ''}</span></div>` : ''}</div>
-    ${!f ? '' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-eps">${d.episodes.slice(0, V.n).map((ep, i) => `<button class="vid-ep${V.playing?.audio === ep.audio ? ' on' : ''}${isSeen('v:' + ep.audio) ? ' seen' : ''}" data-vep="${i}"><span class="vid-play">${isSeen('v:' + ep.audio) ? '✓' : '▶'}</span><span><b>${esc(ep.title.replace(/^[^:]+:\s*/, ''))}</b><small>${isSeen('v:' + ep.audio) ? '<span class="done-pill">✓ 已看完</span> ' : ''}${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</small></span></button>`).join('')}</div>
+    ${!f ? '' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-eps">${d.episodes.slice(0, V.n).map((ep, i) => `<button class="vid-ep${V.playing?.audio === ep.audio ? ' on' : ''}${isSeen('v:' + ep.audio) ? ' seen' : ''}" data-vep="${i}"><span class="vid-play">${isSeen('v:' + ep.audio) ? '✓' : '▶'}</span><span><b>${esc(ep.title.replace(/^[^:]+:\s*/, ''))}</b><small>${isSeen('v:' + ep.audio) ? '<span class="done-pill">✓ 已看完</span> ' : ''}${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</small>${vOffBtn(ep, i)}</span></button>`).join('')}</div>
       ${d.episodes.length > V.n ? '<button class="btn subtle sm" data-vmore>看更多集</button>' : ''}` : '<p class="muted">讀取節目中…</p>'}
   </section>
   ${VIDEOS.groups.filter((g) => g.id !== 'app').map((g) => `<section class="shelf vid-group hidden" data-vg="${esc(g.id)}"><h2>${esc(g.name)}</h2></section>`).join('')}`;
@@ -495,6 +532,8 @@ function vidSubs() {
   if (v && V.tr?.lines && V.tr.audio === v.dataset.key) subsFor(v, V.tr);
 }
 async function vidClick(e) {
+  const vo = e.target.closest('[data-voff]');
+  if (vo) { e.stopPropagation(); vOffClick(vo); return; }
   const chip = e.target.closest('[data-vf]');
   if (chip) return (V.feed = chip.dataset.vf), (V.n = 12), renderVideos();
   if (e.target.closest('[data-vmore]')) return (V.n += 12), renderVideos();

@@ -41,12 +41,15 @@ const nextR = (d, from) => { let k = from; while (k < d.steps.length && d.steps[
 function startDialog(id) {
   const d = DLG.dialogs.find((x) => x.id === id);
   if (!d) return;
-  dlg = { d, i: nextR(d, 0), ans: {}, ord: {}, ok: 0 };
+  dlg = { d, i: nextR(d, 0), ans: {}, ord: {}, rev: {}, ok: 0 };
   renderLessons();
   window.scrollTo(0, 0);
   const first = d.steps.find((s) => s.t === 'o');
   if (first) speak(first.en);
 }
+// 「先自己想」模式：先遮住選項，按「看選項」才出現（預設開啟）
+const THINK_KEY = 'ep-dlg-think';
+function dlgThink() { try { return localStorage.getItem(THINK_KEY) !== '0'; } catch { return true; } }
 function dialogHtml() {
   const { d } = dlg;
   const bub = (s, me) => `<div class="dg-row ${me ? 'me' : ''}"><div class="dg-bub"><small>${me ? '你' : esc(d.who)}</small><p class="dg-en">${esc(s.en)}</p><span class="dg-zh">${esc(s.zh)}</span><button class="btn subtle sm dg-say" data-say="${esc(s.en)}" aria-label="聽這句">🔊</button></div></div>`;
@@ -57,6 +60,10 @@ function dialogHtml() {
     if (dlg.ans[k] == null) {
       const ord = (dlg.ord[k] ||= shuffle([0, 1, 2]));
       const texts = [s.en, ...s.wrong];
+      if (dlgThink() && !dlg.rev[k]) {
+        out.push(`<div class="dg-ask dg-think"><p><b>先想想你會怎麼回答？</b></p><p class="muted">可以先小聲講出來，想好再看選項和建議說法。</p><button class="btn accent" data-dreveal="${k}">看選項</button></div>`);
+        continue;
+      }
       out.push(`<div class="dg-ask"><p class="muted">你要怎麼回答？</p>${ord.map((o) => `<button class="dg-opt" data-dpick="${k}" data-dopt="${o}">${esc(texts[o])}</button>`).join('')}</div>`);
     } else {
       out.push(bub(s, true));
@@ -67,6 +74,7 @@ function dialogHtml() {
   const total = d.steps.filter((s) => s.t === 'r').length;
   const end = dlg.i >= d.steps.length;
   return `<div class="ls-top"><button class="btn subtle sm" data-dend>← 回到課程列表</button><span class="muted">${esc(d.icon)} ${esc(d.title)}</span></div>
+    <label class="dg-mode"><input type="checkbox" data-dthink ${dlgThink() ? 'checked' : ''}> 先自己想再看選項</label>
     <article class="ls-lesson dg"><p class="muted dg-intro">${esc(d.intro)}</p>${out.join('')}
     ${end ? `<div class="dg-done"><h2>對話完成！</h2><p>${total} 個回答，選對 ${dlg.ok} 個。這個對話裡你說的句子，之後會在「句子複習」照遺忘曲線回來考你。</p><div class="row"><button class="btn" data-dlg="${esc(d.id)}">再練一次</button><button class="btn accent" data-dend>回到課程列表</button></div></div>` : ''}</article>`;
 }
@@ -232,6 +240,10 @@ document.addEventListener('click', (e) => {
   const dg = e.target.closest('[data-dlg]');
   if (dg) return startDialog(dg.dataset.dlg);
   if (e.target.closest('[data-dend]')) return (dlg = null), renderLessons();
+  const dRev = e.target.closest('[data-dreveal]');
+  if (dRev && dlg) return (dlg.rev[+dRev.dataset.dreveal] = true), renderLessons();
+  const dt = e.target.closest('[data-dthink]');
+  if (dt && dlg) { try { localStorage.setItem(THINK_KEY, dt.checked ? '1' : '0'); } catch {} return renderLessons(); }
   const dp = e.target.closest('[data-dpick]');
   if (dp && dlg) return pickDialog(+dp.dataset.dpick, +dp.dataset.dopt);
   if (e.target.closest('[data-rvstart]')) return startReview();

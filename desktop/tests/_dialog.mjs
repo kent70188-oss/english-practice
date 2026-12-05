@@ -15,8 +15,11 @@ await page.evaluate(() => document.querySelector('.nav [data-tab=lessons]').clic
 const items = await page.evaluate(() => [...document.querySelectorAll('[data-dlg]')].map((b) => b.innerText.replace(/\s+/g, ' ')));
 console.log('對話：', items);
 await page.evaluate(() => document.querySelector('[data-dlg]').click()); await page.waitForTimeout(600);
+const think = await page.evaluate(() => ({ prompt: !!document.querySelector('.dg-think [data-dreveal]'), opts: document.querySelectorAll('.dg-opt').length, box: document.querySelector('[data-dthink]')?.checked }));
+console.log('先自己想模式：', JSON.stringify(think));
 let n = 0;
 for (let i = 0; i < 20; i++) {
+  await page.evaluate(() => document.querySelector('[data-dreveal]')?.click()); await page.waitForTimeout(150);
   const has = await page.evaluate(() => { const b = [...document.querySelectorAll('.dg-opt')]; if (!b.length) return false; (b.find((x) => x.dataset.dopt !== '0') || b[0]).click(); return true; });
   if (!has) break; n++; await page.waitForTimeout(300);
 }
@@ -26,5 +29,10 @@ console.log('回答了', n, '題', JSON.stringify(r));
 await page.evaluate(() => document.querySelector('[data-dend]').click()); await page.waitForTimeout(500);
 const after = await page.evaluate(() => ({ item: document.querySelector('[data-dlg]').innerText.replace(/\s+/g, ' '), daily: localStorage.getItem('ep-daily') }));
 console.log(JSON.stringify(after));
-console.log(items.length >= 5 && n === 6 && /對話完成/.test(r.done) && r.fb === 6 && /已完成/.test(after.item) && /lesson/.test(after.daily) ? 'OK' : '問題', errs);
+// 關掉模式後直接出現選項
+await page.evaluate(() => document.querySelector('[data-dlg]').click()); await page.waitForTimeout(400);
+await page.evaluate(() => document.querySelector('[data-dthink]').click()); await page.waitForTimeout(300);
+const off = await page.evaluate(() => ({ opts: document.querySelectorAll('.dg-opt').length, prompt: !!document.querySelector('[data-dreveal]'), ls: localStorage.getItem('ep-dlg-think') }));
+console.log('關掉模式：', JSON.stringify(off));
+console.log(think.prompt && think.opts === 0 && think.box && off.opts === 3 && !off.prompt && off.ls === '0' && items.length >= 5 && n === 6 && /對話完成/.test(r.done) && r.fb === 6 && /已完成/.test(after.item) && /lesson/.test(after.daily) ? 'OK' : '問題', errs);
 await b.close(); server.close();

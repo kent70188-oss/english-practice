@@ -1057,3 +1057,7 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .weak-row small { display: block; font-size: 12px; color: var(--text-2); }
 .weak-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .weak-btns .btn { width: auto; margin: 0; }
+.vid-ep .vid-off { display: table; }
+.dg-mode { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); margin: 4px 0 8px; }
+.dg-think { text-align: center; }
+.dg-think p { margin: 4px 0; }
