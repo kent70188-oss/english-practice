@@ -1,0 +1,101 @@
+@cat job|打工求職小幫手|💼|在澳洲找工作用得到的英文：履歷、求職信、打電話問工作、問薪水和排班。範本可以照著改成自己的。
+
+=== resume|英文履歷怎麼寫（附範本）|📄|初級
+澳洲的履歷（resume）通常 1～2 頁，不放照片、不寫年齡和婚姻狀況。最重要的是：聯絡方式、可以上班的時間、簽證、工作經驗和技能。下面是一份範本，把括號裡的內容換成自己的就好。
+
+## 個人資料（最上面）
+> Ming Chen || 陳明（名字放最上面、字大一點）
+> Mobile: 0412 345 678 | Email: ming.chen@email.com || 手機和電子郵件（澳洲手機號碼 04 開頭）
+> Location: Brisbane, QLD | Visa: Working Holiday (417), full work rights || 住在哪裡、簽證種類，寫「可以全職工作」老闆比較放心
+
+## 個人簡介（2～3 句）
+> Hardworking and friendly backpacker from Taiwan with one year of café experience. || 來自台灣、認真友善的背包客，有一年咖啡店經驗。
+> Available to start immediately and happy to work weekends. || 可以馬上上班，週末也可以排班。
+
+## 工作經驗（最近的放最前面）
+> Barista, Sunny Café, Taipei (2023–2024) || 咖啡師，台北 Sunny 咖啡店（2023～2024）
+> - Made up to 200 coffees a day in a busy café. || 在很忙的咖啡店，一天最多做 200 杯咖啡。
+> - Served customers and handled cash and card payments. || 招呼客人、處理現金和刷卡結帳。
+
+## 技能與證照
+> Skills: customer service, coffee making, basic Japanese || 技能：客戶服務、煮咖啡、基礎日文
+> Certificates: RSA (Responsible Service of Alcohol), White Card || 證照：酒類服務證（RSA）、工地安全卡（White Card）
+
+## 可以上班的時間與推薦人
+> Availability: Monday to Saturday, any shift || 可以上班：週一到週六，任何班都可以
+> References available on request. || 需要推薦人資料可以再提供。
+
+TIP: 用動詞開頭描述工作內容（made、served、handled），讀起來比較有力。做餐飲要 RSA、做工地要 White Card，先考好寫在履歷上，找工作快很多。
+Q: 澳洲的履歷通常不需要放什麼？ || *照片和年齡 || 聯絡電話 || 工作經驗 || 澳洲履歷不放照片、年齡、婚姻狀況。
+Q: 想寫「可以馬上上班」，哪一句最自然？ || *Available to start immediately. || I can work now now. || Start me fast. || available to start immediately 是履歷常用說法。
+Q: RSA 證照是做什麼工作需要的？ || *在餐廳、酒吧賣酒 || 開大卡車 || 在工地工作 || RSA＝酒類服務證；工地要的是 White Card。
+
+=== cover-letter|求職信怎麼寫（附範本）|✉️|初級
+寄履歷時通常會附一封短短的求職信（cover letter），或直接寫在 email 內文裡。重點是：應徵哪個工作、為什麼適合、什麼時候可以上班。
+
+## 開頭
+> Subject: Application for Kitchen Hand position || 主旨：應徵廚房助手職位
+> Dear Hiring Manager, || 敬愛的招募負責人：（不知道名字時用這個）
+> I'm writing to apply for the Kitchen Hand position advertised on Seek. || 我寫信應徵你們在 Seek 上刊登的廚房助手職位。
+
+## 為什麼適合
+> I have six months of experience working in a busy restaurant kitchen. || 我有六個月在忙碌餐廳廚房工作的經驗。
+> I'm a fast learner, reliable, and I work well in a team. || 我學得快、可靠，也很能跟團隊合作。
+
+## 可以上班的時間
+> I'm on a working holiday visa and I'm available to start straight away. || 我是打工度假簽證，可以馬上開始上班。
+> I'm happy to work early mornings, nights and weekends. || 早班、晚班和週末我都可以。
+
+## 結尾
+> I've attached my resume for your consideration. || 附上我的履歷供您參考。
+> Thank you for your time. I look forward to hearing from you. || 謝謝您撥冗閱讀，期待您的回覆。
+> Kind regards, Ming Chen || 敬祝 順心，陳明
+
+TIP: 求職信不要太長，5～8 句就夠了。每一份工作都要改職位名稱和你在哪裡看到的徵才廣告，老闆才知道你是認真看過的。
+Q: 不知道對方名字時，信的開頭可以寫？ || *Dear Hiring Manager, || Hey you, || To my friend, || Dear Hiring Manager 是正式又安全的開頭。
+Q: 「我寫信應徵……職位」英文是？ || *I'm writing to apply for the … position. || I write you for job. || Give me the position. || I'm writing to apply for… 是求職信最常見的開頭。
+Q: 求職信結尾「期待您的回覆」是？ || *I look forward to hearing from you. || I wait you answer. || Reply me fast. || look forward to＋動詞 ing。
+
+=== job-phone|打電話、走進店裡問工作|🚶|初級
+很多澳洲的打工機會是直接走進店裡問（walk-in）或打電話問來的。帶著履歷、面帶微笑，說這幾句就可以。
+
+## 走進店裡
+> Hi, are you hiring at the moment? || 你好，你們現在有在徵人嗎？
+> I'd like to leave my resume, if that's OK. || 如果可以的話，我想留一份履歷。
+> Could I speak to the manager, please? || 請問可以跟經理說話嗎？
+
+## 打電話
+> Hi, I saw your ad for a farm hand. Is the job still available? || 你好，我看到你們徵農場工人的廣告，這個工作還有缺嗎？
+> When would be a good time to come in for a chat? || 什麼時候方便讓我過去聊聊？
+
+## 被拒絕也有禮貌
+> No problem. Could you keep my resume in case something comes up? || 沒關係。可以先留著我的履歷，萬一之後有缺嗎？
+> Thanks for your time. Have a good day! || 謝謝你的時間，祝你有美好的一天！
+
+TIP: 去店裡問工作，避開最忙的時段（中午、晚餐時間），早上 10 點或下午 2～4 點比較好。are you hiring? 是問「有沒有在徵人」最常用的說法。
+Q: 走進店裡想問有沒有在徵人，最自然的是？ || *Are you hiring at the moment? || Do you have job me? || I want money work. || are you hiring? 最常用。
+Q: 被拒絕時，想請對方先留著履歷，可以說？ || *Could you keep my resume in case something comes up? || Why no job? || OK bye. || in case something comes up＝萬一之後有缺。
+Q: 去店裡問工作，什麼時間比較好？ || *不忙的時候，例如下午 2～4 點 || 午餐最忙的時候 || 打烊之後 || 避開最忙的時段，經理才有空跟你聊。
+
+=== pay-shifts|問薪水、排班和工作條件|💰|初級
+拿到工作機會前，一定要先問清楚薪水怎麼算、怎麼付、一週幾小時。在澳洲工作有基本工資保障，不要接受太低的時薪或私下給現金的工作。
+
+## 薪水
+> What's the hourly rate? || 時薪是多少？
+> Is it paid weekly or fortnightly? || 是每週還是每兩週發薪？
+> Will I get paid into my bank account? || 薪水會匯到我的銀行帳戶嗎？
+> Do I need to provide my TFN? || 我需要提供稅號（TFN）嗎？
+
+## 排班
+> How many hours a week can I expect? || 一週大概會有幾小時？
+> When will I get my roster? || 我什麼時候會拿到班表？
+> Is it casual or part-time? || 是臨時工還是兼職？
+
+## 工作條件
+> Is there any training before I start? || 開始上班前有訓練嗎？
+> Do I need to bring anything, like boots or a uniform? || 我需要自己準備什麼嗎？例如工作鞋或制服？
+
+TIP: 合法工作會要你的 TFN（稅號），薪水匯到銀行並有薪資單（payslip）。只付現金（cash in hand）、不給薪資單的工作，常常低於基本工資，也沒有保險，最好避開。casual 是臨時工，時薪比較高但沒有有薪假。
+Q: 想問「時薪是多少」？ || *What's the hourly rate? || How much you give? || Money per hour is? || hourly rate＝時薪。
+Q: fortnightly 是什麼意思？ || *每兩週一次 || 每週一次 || 每個月一次 || fortnight＝兩週。
+Q: 哪一種工作最好避開？ || *只付現金、沒有薪資單的工作 || 要你提供 TFN 的工作 || 薪水匯進銀行的工作 || cash in hand 的工作常常低於基本工資，也沒有保障。

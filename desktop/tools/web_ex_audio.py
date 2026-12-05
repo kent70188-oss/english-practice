@@ -33,6 +33,11 @@ def sentences(data):
             out.update(w['x'][0] for w in sc['words'] if w.get('x'))
     except FileNotFoundError:
         pass
+    try:
+        for d in json.loads((ren / 'dialogs.json').read_text('utf-8'))['dialogs']:
+            out.update(st['en'] for st in d['steps'])
+    except FileNotFoundError:
+        pass
     # 先錄短的（教學、場景的生活例句比考古題短很多，很快就能全部錄完）
     return sorted(out, key=lambda t: (len(t) > 80, t))
 

@@ -1,0 +1,20 @@
+// 首頁的「這 7 天的學習報告」：單字、聽的分鐘、教學、沒練習的日子
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8842, r));
+const b = await chromium.launch();
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
+await page.addInitScript(() => { window.__said = []; window.speechSynthesis.speak = (u) => window.__said.push(u.text); HTMLMediaElement.prototype.play = function () { window.__said.push(this.src.includes("/exsay/") ? "AI:" + this.src : this.src); return Promise.resolve(); }; });
+await page.goto('http://localhost:8842/'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-v7="per"]') || document.querySelector('.v7-more summary').click());
+await page.evaluate(() => { const d = (k) => { const x = new Date(); x.setDate(x.getDate() - k); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; }; localStorage.setItem('ep-stats', JSON.stringify({ [d(0)]: { listen: 900, lessons: 2 }, [d(2)]: { listen: 600 } })); localStorage.setItem('ep-daily', JSON.stringify({ [d(0)]: { words: 1, listen: 1, lesson: 1 } })); });
+await page.reload(); await page.waitForTimeout(3000);
+const r = await page.evaluate(() => document.querySelector('#home-week')?.innerText.replace(/\s+/g, ' '));
+console.log(r);
+await page.evaluate(() => document.querySelector('#home-week').scrollIntoView()); await page.screenshot({ path: '/tmp/week.png' });
+console.log(/25\s*聽／看/.test(r) && /2\s*完成的教學課/.test(r) && /沒有練習/.test(r) && /全部完成 1 天/.test(r) ? 'OK' : '問題', errs);
+await b.close(); server.close();

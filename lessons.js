@@ -1,5 +1,5 @@
 // 教學：日常會話句型、基礎文法、片語動詞、易混淆字、學習方法（內容在 lessons.json，原始檔在 tools/lessons_src）
-import { ctx, $, esc, speak, markDaily, todayKey } from './ui.js';
+import { statAdd, ctx, $, esc, speak, markDaily, todayKey } from './ui.js';
 
 let DATA = null;
 let P = null; // 進度 { done: { 課代號: { score, total, at } } }
@@ -11,7 +11,9 @@ const GAP = [1, 2, 4, 7, 15, 30];
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const dueCards = () => Object.entries(P.cards).filter(([, c]) => c.due <= todayKey()).map(([en, c]) => ({ en, ...c }));
 let rv = null; // 這次複習 { queue, i, ok, bad, ans }
+const NO_CARDS = new Set(['resume', 'cover-letter']); // 範本類的課（履歷、求職信）不放進句子複習
 function addCards(l) {
+  if (NO_CARDS.has(l.id)) return;
   for (const p of l.points) for (const [en, zh] of p.ex) if (!P.cards[en] && /\s/.test(en)) P.cards[en] = { zh, lesson: l.id, stage: 0, due: addDays(1) };
 }
 function startReview() {
@@ -32,7 +34,73 @@ function reviewHtml() {
     ${rv.ans == null ? '' : `<p class="ls-why ${rv.ans === c.en ? 'ok' : 'bad'}">${rv.ans === c.en ? '答對了！' : '答錯了，正確的是上面綠色那句。'}<button class="btn subtle sm" data-say="${esc(c.en)}">🔊 再聽一次</button></p><button class="btn accent" data-rvnext>下一句</button>`}</article>`;
 }
 
+// ---------- 情境對話練習（內容在 dialogs.json，原始檔 tools/dialogs_src.txt）----------
+let DLG = null;
+let dlg = null; // 正在練的對話 { d, i（目前要回答的那一句）, ans: { 句: 選的 }, ord: { 句: 選項順序 }, ok }
+const nextR = (d, from) => { let k = from; while (k < d.steps.length && d.steps[k].t !== 'r') k++; return k; };
+function startDialog(id) {
+  const d = DLG.dialogs.find((x) => x.id === id);
+  if (!d) return;
+  dlg = { d, i: nextR(d, 0), ans: {}, ord: {}, ok: 0 };
+  renderLessons();
+  window.scrollTo(0, 0);
+  const first = d.steps.find((s) => s.t === 'o');
+  if (first) speak(first.en);
+}
+function dialogHtml() {
+  const { d } = dlg;
+  const bub = (s, me) => `<div class="dg-row ${me ? 'me' : ''}"><div class="dg-bub"><small>${me ? '你' : esc(d.who)}</small><p class="dg-en">${esc(s.en)}</p><span class="dg-zh">${esc(s.zh)}</span><button class="btn subtle sm dg-say" data-say="${esc(s.en)}" aria-label="聽這句">🔊</button></div></div>`;
+  const out = [];
+  for (let k = 0; k < Math.min(dlg.i + 1, d.steps.length); k++) {
+    const s = d.steps[k];
+    if (s.t === 'o') { out.push(bub(s, false)); continue; }
+    if (dlg.ans[k] == null) {
+      const ord = (dlg.ord[k] ||= shuffle([0, 1, 2]));
+      const texts = [s.en, ...s.wrong];
+      out.push(`<div class="dg-ask"><p class="muted">你要怎麼回答？</p>${ord.map((o) => `<button class="dg-opt" data-dpick="${k}" data-dopt="${o}">${esc(texts[o])}</button>`).join('')}</div>`);
+    } else {
+      out.push(bub(s, true));
+      const right = dlg.ans[k] === 0;
+      out.push(`<div class="dg-fb ${right ? 'ok' : 'bad'}"><b>${right ? '✓ 很好的回答！' : `✗ 你選了「${esc(s.wrong[dlg.ans[k] - 1])}」`}</b><span>${esc(s.why)}</span></div>`);
+    }
+  }
+  const total = d.steps.filter((s) => s.t === 'r').length;
+  const end = dlg.i >= d.steps.length;
+  return `<div class="ls-top"><button class="btn subtle sm" data-dend>← 回到課程列表</button><span class="muted">${esc(d.icon)} ${esc(d.title)}</span></div>
+    <article class="ls-lesson dg"><p class="muted dg-intro">${esc(d.intro)}</p>${out.join('')}
+    ${end ? `<div class="dg-done"><h2>對話完成！</h2><p>${total} 個回答，選對 ${dlg.ok} 個。這個對話裡你說的句子，之後會在「句子複習」照遺忘曲線回來考你。</p><div class="row"><button class="btn" data-dlg="${esc(d.id)}">再練一次</button><button class="btn accent" data-dend>回到課程列表</button></div></div>` : ''}</article>`;
+}
+function pickDialog(k, o) {
+  if (dlg.ans[k] != null) return;
+  dlg.ans[k] = o;
+  if (o === 0) dlg.ok++;
+  const s = dlg.d.steps[k];
+  speak(s.en); // 唸出正確的回答
+  dlg.i = nextR(dlg.d, k + 1);
+  const nextO = dlg.d.steps[k + 1];
+  if (nextO?.t === 'o') setTimeout(() => speak(nextO.en), 2600);
+  if (dlg.i >= dlg.d.steps.length) {
+    const total = dlg.d.steps.filter((x) => x.t === 'r').length;
+    const old = P.done['dlg:' + dlg.d.id];
+    P.done['dlg:' + dlg.d.id] = { score: Math.max(dlg.ok, old?.score || 0), total, at: Date.now() };
+    for (const x of dlg.d.steps) if (x.t === 'r' && !P.cards[x.en]) P.cards[x.en] = { zh: x.zh, lesson: 'dlg:' + dlg.d.id, stage: 0, due: addDays(1) };
+    markDaily('lesson');
+    statAdd('lessons');
+    save();
+  }
+  const y = window.scrollY;
+  renderLessons();
+  window.scrollTo(0, y);
+  setTimeout(() => document.querySelector('.dg-ask, .dg-done')?.scrollIntoView({ behavior: 'smooth', block: 'end' }), 50);
+}
+function dialogShelf() {
+  if (!DLG?.dialogs.length) return '';
+  return `<section class="shelf ls-cat"><h2>💬 情境對話練習</h2><p class="muted ls-cdesc">一句一句聽對方說什麼，選出最合適的回答，選完會解釋為什麼。練習打電話、面試、請假這些真的會遇到的對話。</p>
+    <div class="ls-list">${DLG.dialogs.map((d) => { const r = P.done['dlg:' + d.id]; return `<button class="ls-item${r ? ' done' : ''}" data-dlg="${esc(d.id)}"><span class="ls-icon">${r ? '✅' : d.icon}</span><span><b>${esc(d.title)}</b><small>${r ? `<span class="done-pill">✓ 已完成</span> 選對 ${r.score}／${r.total}　` : ''}對象：${esc(d.who)}</small></span></button>`; }).join('')}</div></section>`;
+}
+
 async function load() {
+  if (!DLG) DLG = await (await fetch('dialogs.json')).json().catch(() => ({ dialogs: [] }));
   if (!DATA) DATA = await (await fetch('lessons.json')).json();
   if (!P) {
     try { P = (await ctx.api.kvGet?.('lessons')) || {}; } catch { P = {}; }
@@ -47,6 +115,7 @@ const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { co
 export async function renderLessons() {
   const box = $('#lessons-body');
   try { await load(); } catch { box.innerHTML = '<p class="muted">讀不到教學內容，請檢查網路後重新整理。</p>'; return; }
+  if (dlg) return (box.innerHTML = dialogHtml());
   if (open) return renderLesson(box);
   const all = allLessons();
   const doneN = all.filter((l) => P.done[l.id]).length;
@@ -55,6 +124,7 @@ export async function renderLessons() {
   const nDue = dueCards().length;
   const nCards = Object.keys(P.cards).length;
   box.innerHTML = `<div class="ls-sum ls-rv"><b>句子複習</b>${nDue ? `<span>今天有 ${nDue} 句要複習</span><button class="btn accent sm" data-rvstart>開始複習</button>` : nCards ? `<span>今天的句子都複習完了，學過 ${nCards} 句。</span>` : '<span>學完一課（做完小測驗）後，那課的重點句子會照遺忘曲線回來考你。</span>'}</div><div class="ls-sum"><b>已經學完 ${doneN}／${all.length} 課</b>${next ? `<button class="btn accent sm" data-ls="${esc(next.id)}">繼續下一課：${esc(next.title)}</button>` : '<span>全部學完了！可以隨時回來複習。</span>'}</div>
+    ${dialogShelf()}
     ${DATA.cats.map((c) => `<section class="shelf ls-cat"><h2>${c.icon} ${esc(c.name)}</h2><p class="muted ls-cdesc">${esc(c.desc)}</p>
       <div class="ls-list">${c.lessons.map((l) => { const d = P.done[l.id]; return `<button class="ls-item${d ? ' done' : ''}" data-ls="${esc(l.id)}"><span class="ls-icon">${d ? '✅' : l.icon}</span><span><b>${esc(l.title)}</b><small>${d ? `<span class="done-pill">✓ 已完成</span> 測驗 ${d.score}／${d.total}　` : ''}${esc(l.level)}</small></span></button>`; }).join('')}</div></section>`).join('')}`;
 }
@@ -85,6 +155,11 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('#lessons-body')) return;
   const s = e.target.closest('[data-say]');
   if (s) return speak(s.dataset.say);
+  const dg = e.target.closest('[data-dlg]');
+  if (dg) return startDialog(dg.dataset.dlg);
+  if (e.target.closest('[data-dend]')) return (dlg = null), renderLessons();
+  const dp = e.target.closest('[data-dpick]');
+  if (dp && dlg) return pickDialog(+dp.dataset.dpick, +dp.dataset.dopt);
   if (e.target.closest('[data-rvstart]')) return startReview();
   if (e.target.closest('[data-rvend]')) return (rv = null), renderLessons();
   const pick = e.target.closest('[data-rv]');
@@ -135,6 +210,7 @@ document.addEventListener('click', (e) => {
       P.done[l.id] = { score: Math.max(score, old?.score || 0), total: l.quiz.length, at: Date.now() };
       addCards(l);
       markDaily('lesson');
+      statAdd('lessons');
       save();
     }
     renderLessons();

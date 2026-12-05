@@ -273,6 +273,22 @@ document.addEventListener('click', (e) => {
 
 // ---------- 今日任務：記錄今天做了哪幾項（words 單字、listen 聽／看、lesson 教學） ----------
 export const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+// 每天的學習量（每週學習報告用）：聽／看幾秒、做完幾課教學
+export function statAdd(k, n = 1) {
+  try {
+    const all = JSON.parse(localStorage.getItem('ep-stats') || '{}');
+    const t = (all[todayKey()] ||= {});
+    t[k] = (t[k] || 0) + n;
+    for (const d of Object.keys(all).sort().slice(0, -60)) delete all[d];
+    localStorage.setItem('ep-stats', JSON.stringify(all));
+  } catch {}
+}
+export function statsGet() {
+  try { return JSON.parse(localStorage.getItem('ep-stats') || '{}'); } catch { return {}; }
+}
+export function dailyAll() {
+  try { return JSON.parse(localStorage.getItem('ep-daily') || '{}'); } catch { return {}; }
+}
 export function dailyGet() {
   try { const all = JSON.parse(localStorage.getItem('ep-daily') || '{}'); return all[todayKey()] || {}; } catch { return {}; }
 }

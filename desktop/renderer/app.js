@@ -16,7 +16,7 @@ import {
   grade,
 } from './parser.js';
 import { GRAMMAR } from './grammar.js';
-import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, setStatus, toastError, fmtTime, pct, icon, fillIcons, applyTheme, applyColor, speak, englishVoices, dailyGet, markDaily, isSeen, markSeen, trackDone } from './ui.js';
+import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, setStatus, toastError, fmtTime, pct, icon, fillIcons, applyTheme, applyColor, speak, englishVoices, dailyGet, markDaily, isSeen, markSeen, trackDone, statAdd } from './ui.js';
 import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wordTimes, alignWords, extraLines } from './align.js';
 import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
@@ -123,9 +123,10 @@ document.addEventListener('timeupdate', (e) => {
   if (!(m instanceof HTMLMediaElement) || m.paused) return;
   const r = heard.get(m) || { last: m.currentTime, sum: 0 };
   const dt = m.currentTime - r.last;
-  if (dt > 0 && dt < 2) r.sum += dt;
+  if (dt > 0 && dt < 2) r.sum += dt, (r.pend = (r.pend || 0) + dt);
   r.last = m.currentTime;
   heard.set(m, r);
+  if (r.pend >= 15) statAdd('listen', Math.round(r.pend)), (r.pend = 0); // 每週學習報告：聽／看了幾分鐘
   if (r.sum >= 60) markDaily('listen');
 }, true);
 document.addEventListener('click', (e) => {
@@ -153,8 +154,10 @@ function renderHome() {
     <div id="today-box">${todayHtml()}</div>
     ${lresumeHtml()}
     <div id="v7-home"></div>
+    <div id="home-week"></div>
     <p class="home-tip">小提示：在錯題、單字頁和交卷後的考卷上，<b>按住一個英文字不放</b>可以看中文意思；<b>用滑鼠反白一句話</b>可以看整句翻譯。</p>`;
   homeCard($('#v7-home'));
+  weekReport($('#home-week'));
   if (!LPOS.d) lposLoad().then(() => LPOS.d.last && curTab === 'home' && renderHome());
 }
 // 官方或公益的免費英文學習網站（在瀏覽器開啟）

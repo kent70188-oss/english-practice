@@ -1,0 +1,83 @@
+# 情境對話練習（自己寫的，不照抄任何網站）
+# === 代號|標題|圖示|對方是誰
+# 下一行：情境說明
+# O: 對方說的話 || 中文
+# R: *正確的回答 || 中文 || 不好的回答1 || 不好的回答2 || 為什麼（解說）
+
+=== rent-call|打電話問房子|📞|房東 Sarah
+你在 Gumtree 上看到一間分租的房間，打電話給房東問問看。
+
+O: Hello, Sarah speaking. || 你好，我是 Sarah。
+R: *Hi Sarah, I'm calling about the room you posted on Gumtree. || 嗨 Sarah，我打來問你在 Gumtree 上刊登的房間。 || Hello, give me the room. || Who are you? || 先說明你為什麼打來，對方才知道你要問什麼；直接要房間太沒禮貌，反問對方是誰也很奇怪。
+O: Oh, great. Yes, it's still available. Are you looking for yourself? || 喔，好的。對，房間還在。是你自己要住嗎？
+R: *Yes, just me. I'm here on a working holiday visa. || 對，只有我。我是拿打工度假簽證來的。 || Yes, I'm looking. || No, my room. || 回答「是自己住」，再主動說明身分，房東會比較放心。
+O: No worries. The rent is 230 a week, bills included. || 沒問題。房租一週 230 元，含水電網路。
+R: *That sounds good. How much is the bond? || 聽起來不錯。押金是多少？ || The rent is expensive, no. || What is bills? || 租房子一定要問押金（bond）；直接嫌貴、或問不完整的句子都不太好。
+O: It's four weeks' rent, so 920 dollars. || 是四週的房租，所以 920 元。
+R: *OK. Could I come and see the room this weekend? || 好的。我這個週末可以去看房間嗎？ || OK, I take it now, no see. || Send me photo only. || 看過房間再決定比較安全，用 Could I… 問也很有禮貌。
+O: Sure. How about Saturday at 11? || 當然。星期六 11 點可以嗎？
+R: *Saturday at 11 works for me. What's the address? || 星期六 11 點可以。地址是哪裡？ || Saturday is a day. || I don't know Saturday. || 確認時間，再問地址，約看房就完整了。works for me＝這時間我可以。
+O: It's 15 Rose Street, Newtown. I'll text you the details. || 在 Newtown 的 Rose 街 15 號。我會傳簡訊把細節給你。
+R: *Great, thanks so much. See you on Saturday! || 太好了，非常感謝。星期六見！ || Bye. || OK OK OK. || 結束電話時道謝、確認見面時間，給人好印象。
+
+=== interview|咖啡店打工面試|☕|咖啡店經理 Tom
+你應徵一家咖啡店的服務生，經理約你當面聊聊。
+
+O: Hi, thanks for coming in. Have a seat. || 嗨，謝謝你過來。請坐。
+R: *Thank you for having me. || 謝謝你給我這個機會。 || Yes, I sit. || OK, where is the money? || 面試開頭先道謝，Thank you for having me 是很自然的說法。
+O: So, tell me a bit about yourself. || 那麼，簡單介紹一下你自己吧。
+R: *I'm from Taiwan, and I've worked in a café for one year. || 我來自台灣，在咖啡店工作過一年。 || I am Taiwan. || I like sleep and food. || 介紹自己時講跟這份工作有關的經驗最有說服力。from Taiwan 才是「來自台灣」。
+O: Great. Can you make coffee? || 很好。你會煮咖啡嗎？
+R: *Yes, I can make flat whites and lattes. || 會，我會做小白咖啡和拿鐵。 || Yes, I drink coffee every day. || Coffee is hot. || 被問會不會做某件事，就具體說你會做什麼，不是說你喜歡喝。
+O: What days are you available to work? || 你哪幾天可以上班？
+R: *I'm available every day except Sunday. || 除了星期天，我每天都可以。 || I am free man. || Every day I work, yes no. || available＝有空、可以上班；except＝除了。清楚說出可以上班的時間，排班比較好安排。
+O: Do you have any questions for me? || 你有什麼問題想問我嗎？
+R: *Yes, what would my hours be each week? || 有，我每週大概會排多少小時？ || No. || How much money you give me now? || 面試最後問一個跟工作有關的問題，顯得有興趣；問排班時數很實際。
+O: Around 25 hours. We'll let you know by Friday. || 大約 25 小時。我們星期五前會通知你。
+R: *Sounds great. Thanks for your time! || 聽起來很好。謝謝你撥時間！ || OK, call me. || Friday is far. || 面試結束時謝謝對方撥出時間，是很好的收尾。
+
+=== sick-leave|打電話跟主管請病假|🤒|主管 Lisa
+早上起床發燒了，沒辦法去上班，打電話跟主管說。
+
+O: Hi, this is Lisa. || 嗨，我是 Lisa。
+R: *Hi Lisa, it's Ming. I'm sorry, but I'm sick today. || 嗨 Lisa，我是阿明。很抱歉，我今天生病了。 || Lisa, I no come. || Hello, I'm sleeping. || 先說你是誰，再說明狀況。I'm sorry, but… 讓語氣比較委婉。
+O: Oh no. What's wrong? || 喔不。怎麼了？
+R: *I've got a high fever and a sore throat. || 我發高燒，喉嚨也痛。 || I am wrong. || My body is not happy. || 說出具體的症狀，主管比較好安排。What's wrong? 是問「怎麼了」，不是問你錯在哪。
+O: That doesn't sound good. Are you able to come in tomorrow? || 聽起來不太好。你明天能來上班嗎？
+R: *I'm not sure yet. I'll let you know tonight. || 我還不確定。我今晚會告訴你。 || Tomorrow yes, maybe, no. || I don't know, bye. || 不確定時，說好什麼時候會回覆，主管才好排班。
+O: OK. Do you have a doctor's certificate? || 好。你有醫生證明嗎？
+R: *Not yet, but I'll see a doctor this morning and get one. || 還沒有，但我今天早上會去看醫生並拿一張。 || What is doctor? || I don't need doctor. || 在澳洲請病假常常需要醫生證明（medical certificate）。說明你會去拿，表示你負責任。
+O: Great. Take care and get some rest. || 好的。保重，好好休息。
+R: *Thanks, Lisa. Sorry again for the short notice. || 謝謝你，Lisa。再次抱歉這麼臨時才說。 || OK bye. || Rest is good. || short notice＝臨時通知。為臨時請假道歉，是很得體的結尾。
+
+=== gp|打電話預約家庭醫生|🩺|診所櫃台
+你咳嗽好幾天了，打電話到附近的診所預約看醫生（GP）。
+
+O: Good morning, Greenway Medical Centre. How can I help? || 早安，這裡是 Greenway 醫療中心。有什麼可以幫你的嗎？
+R: *Hi, I'd like to make an appointment with a doctor, please. || 你好，我想預約看醫生。 || Doctor, now, please. || I am sick person. || I'd like to make an appointment 是預約最標準的說法。
+O: Sure. Have you been here before? || 好的。你以前來過嗎？
+R: *No, this is my first time. || 沒有，這是第一次。 || No, I am new person. || Before, maybe. || 回答清楚，櫃台才知道要不要幫你建新資料。
+O: What's the problem today? || 今天是哪裡不舒服？
+R: *I've had a bad cough for about a week. || 我咳嗽得很厲害，大概一個禮拜了。 || Problem is cough cough. || Today no problem. || 用 I've had… for… 說明症狀持續多久，醫生最需要知道這個。
+O: We have a spot at 3:15 this afternoon. Does that suit you? || 今天下午 3 點 15 分有空檔。這個時間可以嗎？
+R: *Yes, 3:15 is fine. How much does it cost? || 可以，3 點 15 分沒問題。看診要多少錢？ || Suit? I have no suit. || 3:15 is a number. || Does that suit you? 是問「這時間適合你嗎」，不是西裝。沒有 Medicare 的人看診要自費，先問費用比較好。
+O: It's 85 dollars for a standard visit. Can I have your full name? || 一般看診是 85 元。可以告訴我你的全名嗎？
+R: *It's Ming Chen. That's C-H-E-N. || 我叫陳明。拼法是 C-H-E-N。 || My name is long. || Ming, OK? || 報名字時把姓拼出來，對方才不會打錯。
+O: Thanks, Ming. See you at 3:15. || 謝謝你，阿明。3 點 15 分見。
+R: *Thank you. See you then. || 謝謝。到時候見。 || OK. || Goodbye doctor. || See you then＝到時候見，約好時間後很常用。
+
+=== cafe-order|在咖啡店點餐|🥐|咖啡店店員
+早上上班前，你走進一家咖啡店想買早餐。
+
+O: Morning! What can I get for you? || 早安！要點什麼呢？
+R: *Hi, can I get a large flat white, please? || 你好，可以給我一杯大杯的小白咖啡嗎？ || Coffee. || I want you coffee. || 點餐用 Can I get…, please? 最自然，有禮貌又簡單。
+O: Sure. Full cream or skim milk? || 好的。要全脂還是脫脂牛奶？
+R: *Skim milk, please. || 脫脂的，謝謝。 || Milk is white. || Both, no. || 店員給你兩個選項，直接選一個就好。
+O: Anything to eat with that? || 要不要點個吃的？
+R: *Yes, I'll have a ham and cheese croissant. || 好，我要一個火腿起司可頌。 || Eat is good. || I am hungry man. || I'll have… 也是點餐很常用的說法。
+O: Do you want that toasted? || 要幫你加熱嗎？
+R: *Yes, please. || 好，麻煩你。 || Toast is bread. || What is toasted? I no. || 店員問要不要加熱（toasted），回答 Yes, please 或 No, thanks 就可以。
+O: Is that for here or to go? || 內用還是外帶？
+R: *To go, please. || 外帶，謝謝。 || Go where? || Here go. || to go／takeaway＝外帶，for here＝內用。
+O: That'll be 12.50. || 一共 12.5 元。
+R: *Can I pay by card? || 我可以刷卡嗎？ || 12.50 is expensive. || Money, here. || 在澳洲大部分店都能刷卡或用手機感應付款。

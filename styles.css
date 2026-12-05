@@ -778,7 +778,9 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .wr-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .wr-h b { font: 600 18px/26px var(--font-display); }
 .wr-h span { font-size: 13px; }
-.wr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+.wr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+@media (max-width: 760px) { .wr-grid { grid-template-columns: repeat(2, 1fr); } }
+#home-week .wr { margin-top: 14px; }
 .wr-grid div { display: flex; flex-direction: column; padding: 10px; border-radius: 10px; background: var(--layer); }
 .wr-grid b { font: 600 24px/30px var(--font-display); color: var(--accent); }
 .wr-grid span { font-size: 12px; color: var(--text-2); line-height: 17px; }
@@ -1012,3 +1014,23 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .off-btns { display: flex; gap: 6px; flex-shrink: 0; }
 .off-btns .btn { width: auto; margin: 0; }
 .pod-off { display: inline-block; margin-top: 6px; width: auto; font-size: 13px; }
+
+/* 情境對話練習 */
+.dg-intro { margin: 0 0 12px; }
+.dg-row { display: flex; margin: 8px 0; }
+.dg-row.me { justify-content: flex-end; }
+.dg-bub { position: relative; max-width: 86%; padding: 8px 40px 8px 12px; border-radius: 14px; background: var(--layer); border: 1px solid var(--border); }
+.dg-row.me .dg-bub { background: color-mix(in srgb, var(--accent) 16%, var(--layer)); }
+.dg-bub small { display: block; font-size: 11px; color: var(--text-2); }
+.dg-en { margin: 2px 0; font-size: 16px; line-height: 1.45; }
+.dg-zh { display: block; font-size: 13px; color: var(--text-2); }
+.dg-say { position: absolute; top: 6px; right: 4px; width: auto; padding: 2px 6px; margin: 0; }
+.dg-ask { margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+.dg-ask p { margin: 0; }
+.dg-opt { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card, var(--layer)); color: inherit; font: inherit; cursor: pointer; }
+.dg-opt:hover { border-color: var(--accent); }
+.dg-fb { margin: 4px 0 12px; padding: 8px 12px; border-radius: 10px; font-size: 14px; display: flex; flex-direction: column; gap: 2px; }
+.dg-fb.ok { background: color-mix(in srgb, #3c9 15%, transparent); }
+.dg-fb.bad { background: color-mix(in srgb, #e55 15%, transparent); }
+.dg-done { margin-top: 16px; }
+.dg-done .row { display: flex; gap: 8px; }

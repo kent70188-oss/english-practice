@@ -12,7 +12,7 @@ await page.evaluate(() => document.querySelector('[data-tab="lessons"]').click()
 console.log('分類：', await page.evaluate(() => [...document.querySelectorAll('.ls-cat h2')].map((h) => h.textContent + ' ' + h.parentElement.querySelectorAll('.ls-item').length)));
 await page.screenshot({ path: '/tmp/ls_list.png' });
 // 每一課都打開、全部作答，確認沒錯誤、沒超出畫面、undefined
-const ids = await page.evaluate(() => [...document.querySelectorAll('.ls-item')].map((x) => x.dataset.ls));
+const ids = await page.evaluate(() => [...document.querySelectorAll('.ls-item[data-ls]')].map((x) => x.dataset.ls));
 let bad = [];
 for (const id of ids) {
   await page.evaluate((id) => { const b = document.querySelector(`[data-ls="${id}"]`) || null; if (b) b.click(); else { document.querySelector('[data-lsback]')?.click(); } }, id);

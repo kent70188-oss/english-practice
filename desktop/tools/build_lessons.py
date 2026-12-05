@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ORDER = ["learn", "talk", "grammar", "phrasal", "confusing"]
+ORDER = ["learn", "talk", "job", "grammar", "phrasal", "confusing"]
 SIMP = set("这们说过还会来时么样问题对开发东车长门间见现让认识请谢读学习听写语词汇")  # 常見簡體字（有就報錯）
 
 

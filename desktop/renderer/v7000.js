@@ -1,7 +1,7 @@
 // 7000 單字測驗：大考中心《高中英文參考詞彙表》（111 學年度起適用）第 1～6 級，約 6,000 個詞條（第 1、2 級就是國中小常用 2000 字）。
 // KK 音標：由美式發音字典 CMU Pronouncing Dictionary（卡內基美隆大學，BSD 授權）轉換（tools/kk.py）。
 // 用艾賓浩斯遺忘曲線排複習：學會的字在第 1、2、4、7、15、30 天回來考；答錯就從明天重新開始。
-import { ctx, state, $, esc, speak, markDaily } from './ui.js';
+import { ctx, state, $, esc, speak, markDaily, statsGet, dailyAll } from './ui.js';
 
 const GAPS = [1, 2, 4, 7, 15, 30];
 const MASTER = 4; // 撐過 15 天的間隔，算「記住了」
@@ -606,20 +606,31 @@ export async function weekReport(box) {
   const cats = {};
   for (const i of newWrong) cats[i.category] = (cats[i.category] || 0) + 1;
   const top = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  const act = days.map((d) => (S.log[d] || 0) + hist.filter((r) => inWeek(r.date, [d])).length * 20);
+  const st = statsGet(), dl = dailyAll();
+  const listenMin = Math.round(days.reduce((x, d) => x + (st[d]?.listen || 0), 0) / 60);
+  const prevListen = Math.round(prevDays.reduce((x, d) => x + (st[d]?.listen || 0), 0) / 60);
+  const lessonsN = days.reduce((x, d) => x + (st[d]?.lessons || 0), 0);
+  const mineN = days.reduce((x, d) => x + (S.mineToday?.[d] || 0), 0);
+  // 每天的練習量：單字題數＋聽的分鐘數＋教學課數×10＋考卷份數×20
+  const act = days.map((d) => (S.log[d] || 0) + Math.round((st[d]?.listen || 0) / 60) + (st[d]?.lessons || 0) * 10 + hist.filter((r) => inWeek(r.date, [d])).length * 20 + (dl[d] ? Object.keys(dl[d]).length : 0));
   const mx = Math.max(1, ...act);
   const activeDays = act.filter(Boolean).length;
   const a = avg(wk), b = avg(pw);
   const wd = ['日', '一', '二', '三', '四', '五', '六'];
+  const wdOf = (d) => wd[new Date(d + 'T00:00:00').getDay()];
+  const missed = days.slice(0, -1).filter((d, k) => !act[k]).map((d) => '週' + wdOf(d));
+  const full = days.filter((d) => dl[d] && ['words', 'listen', 'lesson'].every((k) => dl[d][k])).length;
   box.innerHTML = `<section class="wr">
-    <div class="wr-h"><b>這週的學習報告</b><span class="muted">${+days[0].slice(5, 7)}/${+days[0].slice(8)}～${+days[6].slice(5, 7)}/${+days[6].slice(8)}・有練習 ${activeDays} 天</span></div>
+    <div class="wr-h"><b>這 7 天的學習報告</b><span class="muted">${+days[0].slice(5, 7)}/${+days[0].slice(8)}～${+days[6].slice(5, 7)}/${+days[6].slice(8)}・有練習 ${activeDays} 天${full ? `・今日任務全部完成 ${full} 天` : ''}</span></div>
     <div class="wr-grid">
+      <div><b>${newW + mineN}</b><span>新學的單字${mineN ? `（含單字本 ${mineN} 個）` : ''}，共記住 ${master} 個</span></div>
+      <div><b>${wordsDone}</b><span>單字測驗題數</span></div>
+      <div><b>${listenMin}</b><span>聽／看了幾分鐘${prevListen ? `（上週 ${prevListen}）` : ''}</span></div>
+      <div><b>${lessonsN}</b><span>完成的教學課</span></div>
       <div><b>${wk.length}</b><span>寫了幾份考卷</span></div>
       <div><b>${a == null ? '－' : a + '%'}</b><span>平均得分${a != null && b != null ? `（上週 ${b}%${a > b ? '，進步了！' : ''}）` : ''}</span></div>
-      <div><b>${wordsDone}</b><span>單字測驗題數</span></div>
-      <div><b>${newW}</b><span>新學的單字（共記住 ${master} 個）</span></div>
     </div>
-    <div class="wr-bars">${act.map((v, k) => `<div><i style="height:${Math.round((v / mx) * 48)}px" class="${v ? '' : 'zero'}"></i><small>${wd[new Date(days[k]).getDay()]}</small></div>`).join('')}</div>
-    <p class="wr-note">${newWrong.length ? `這週多了 ${newWrong.length} 題錯題，最常錯的是：${top.map(([c, n]) => `<b>${esc(c)}</b>（${n} 題）`).join('、')}。到「錯題練習」選這個考點多練幾次。` : '這週沒有新的錯題。'}${mins ? `作答時間共 ${mins} 分鐘。` : ''}</p>
+    <div class="wr-bars">${act.map((v, k) => `<div><i style="height:${Math.round((v / mx) * 48)}px" class="${v ? '' : 'zero'}"></i><small>${wdOf(days[k])}</small></div>`).join('')}</div>
+    <p class="wr-note">${missed.length ? `${missed.join('、')}沒有練習。` : activeDays >= 6 ? '這週每天都有練習，很棒！' : ''}${newWrong.length ? `這週多了 ${newWrong.length} 題錯題，最常錯的是：${top.map(([c, n]) => `<b>${esc(c)}</b>（${n} 題）`).join('、')}。到「錯題練習」選這個考點多練幾次。` : ''}${mins ? `考卷作答時間共 ${mins} 分鐘。` : ''}</p>
   </section>`;
 }
