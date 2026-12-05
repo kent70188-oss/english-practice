@@ -243,3 +243,23 @@ TIP: 看電影、看比賽、看電視用 watch；去電影院看電影也可以
 Q: 我們昨晚 ___ a movie at home. || *watched || looked || saw at || 在家看電影用 watch。
 Q: ___ at that bird! || *Look || See || Watch || 後面有 at，用 look。
 Q: I ___ my friend at the station this morning. || *saw || watched || looked || 剛好看到、遇到用 see。
+
+=== borrow-lend|borrow、lend（借）|🤝|初級
+中文都說「借」，英文要看方向：從別人那裡借來是 borrow，借出去給別人是 lend。
+
+## borrow：向別人借（東西到我這裡）
+> Can I borrow your charger? || 我可以借你的充電器嗎？
+> I borrowed some money from my housemate. || 我跟室友借了一些錢。
+
+## lend：借給別人（東西從我這裡出去）
+> Could you lend me ten dollars? || 你可以借我十塊錢嗎？
+> I lent my bike to a friend. || 我把腳踏車借給朋友了。
+
+## 常見搭配
+> borrow something from someone || 跟某人借某物
+> lend someone something／lend something to someone || 把某物借給某人
+
+TIP: lend 的過去式是 lent。不能說 Can you borrow me…?，要說 Can you lend me…? 或 Can I borrow…?。
+Q: Can I ___ your pen? || *borrow || lend || lent || 我向你借，用 borrow。
+Q: Could you ___ me your umbrella? || *lend || borrow || borrowing || 你借給我，用 lend。
+Q: Yesterday I ___ my car to Tom. || *lent || lend || borrowed || lend 的過去式是 lent。
