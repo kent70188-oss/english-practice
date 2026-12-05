@@ -114,7 +114,7 @@ export function renderWrong() {
   const todo = items.filter((i) => !i.mastered);
   const learned = items.length - todo.length;
   const dueN = todo.filter(isDue).length;
-  $('#wrong-sub').textContent = items.length ? `今天要複習 ${dueN} 題，${todo.length} 題還沒學會${learned ? `，${learned} 題已學會` : ''}。照遺忘曲線，答對後隔 1、2、4、7… 天再練，連續答對 ${MASTER} 次就算學會；答錯明天再練。` : '';
+  $('#wrong-sub').textContent = items.length ? `今天要複習 ${dueN} 題，${todo.length} 題還沒背熟${learned ? `，${learned} 題背熟了（收起來，紀錄還在）` : ''}。照遺忘曲線，答對後隔 1、2、4、7… 天再練，連續答對 ${MASTER} 次就算背熟（會自動收起來，紀錄還在）；答錯明天再練。` : '';
   $('#btn-practice').textContent = dueN ? `開始今天的複習（${Math.min(dueN, 20)} 題）` : todo.length ? '提前練習' : '開始練習';
   $('#btn-practice').disabled = !todo.length;
   if (!items.length) {
@@ -141,6 +141,7 @@ export function renderWrong() {
     <div class="filter-row"><span class="filter-label">考點</span><div class="chips">${[`<button class="chip" data-cat="all" aria-pressed="${w.cat === 'all'}">全部<span class="count">${shown.length}</span></button>`]
       .concat(cats.map((c) => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${w.cat === c}">${esc(c)}<span class="count">${counts[c]}</span></button>`))
       .join('')}</div></div>
+    ${learned ? `<div class="filter-row"><span class="filter-label">背熟的</span><div class="chips"><button class="chip" data-act="toggle-learned" aria-pressed="${!!w.showLearned}">${w.showLearned ? `一起顯示（${learned} 題）` : `已收起 ${learned} 題，點這裡顯示`}</button></div></div>` : ''}
     <div class="hint-line"><span class="ic">${icon('info')}</span>看不懂的英文字，用手指按住不放就會出現中文意思；反白一整句可以看翻譯。</div></div>
     ${g ? `<div class="infobar"><span class="ic">${icon('info')}</span><div><b>${esc(w.cat)}</b>　${esc(g.tip)}</div></div>` : ''}
     <div class="wlist">${list
@@ -148,13 +149,13 @@ export function renderWrong() {
         (it) => `<article class="wcard" data-key="${esc(it.key)}">
         <header><span class="wtag">${esc(it.category)}</span>${it.detail ? `<span>${esc(it.detail)}</span>` : ''}<span class="spacer"></span><span>${esc(source(it))}</span></header>
         ${stemHtml(it)}${optionsHtml(it)}${zhHtml(it)}
-        <footer><span>${it.mastered ? '已學會' : `錯了 ${it.wrongCount || 1} 次`}</span><span class="spacer"></span>
-          <button class="btn subtle sm" data-act="learn">${it.mastered ? '改成還沒學會' : '我會了'}</button>
+        <footer><span>${it.mastered ? `<span class="done-pill">✓ 背熟了</span> 之前錯過 ${it.wrongCount || 1} 次${it.lastWrong ? `（最後一次 ${+it.lastWrong.slice(5, 7)}/${+it.lastWrong.slice(8, 10)}）` : ''}` : `錯了 ${it.wrongCount || 1} 次`}</span><span class="spacer"></span>
+          <button class="btn subtle sm" data-act="learn">${it.mastered ? '改成還沒背熟' : '背熟了'}</button>
           <button class="btn subtle sm" data-act="del">移除</button></footer>
       </article>`
       )
       .join('')}</div>
-    ${learned ? `<p style="margin-top:14px"><button class="btn subtle sm" data-act="toggle-learned">${w.showLearned ? '隱藏已學會的題目' : `顯示已學會的 ${learned} 題`}</button></p>` : ''}`;
+    ${!list.length && learned && !w.showLearned ? `<div class="empty"><b>這裡的題目都背熟了</b>按上面的「已收起 ${learned} 題」可以看之前錯過的題目。</div>` : ''}`;
   bindWrongPaper();
   fillTranslations($('#wrong-body'));
 }
@@ -261,6 +262,7 @@ $('#view-wrong').addEventListener('click', async (e) => {
     await ctx.api.updateWrong(key, patch);
   }
   if (act === 'del') {
+    if (!confirm('移除後，這一題做錯過的紀錄就會刪掉、找不回來。\n只是會了的話，按「背熟了」就好（會收起來，紀錄還在）。\n\n確定要移除嗎？')) return;
     delete state.book[key];
     await ctx.api.deleteWrong(key);
   }
