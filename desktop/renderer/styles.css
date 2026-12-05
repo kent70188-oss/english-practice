@@ -997,3 +997,6 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 /* 看完整解釋後回到剛才的頁面 */
 .ret-fab { position: fixed; z-index: 260; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); padding: 10px 18px; border: 0; border-radius: 22px; background: var(--accent); color: var(--on-accent, #001018); font: inherit; font-size: 15px; font-weight: 600; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); cursor: pointer; }
 @media (min-width: 1101px) { .ret-fab { bottom: 24px; } }
+
+.v7-addbook { margin: 8px 0 4px; width: auto; }
+.v7-booked { margin: 8px 0 4px; font-size: 13px; color: var(--text-2); }

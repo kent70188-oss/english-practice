@@ -330,6 +330,7 @@ function draw() {
       }).join('')}</div>`}
     ${done ? `<div class="v7-fb ${q.right ? 'ok' : 'bad'}"><b>${q.right ? '答對了！' : run.practice ? '答錯了' : '答錯了，明天會再考這個字'}</b>
       <div class="v7-ans"><button class="v7-word sm" data-v7="say">${esc(q.x.w)} 🔊</button>${q.x.k ? `<span class="v7-kk">${esc(q.x.k)}</span>` : ''}</div><div class="v7-pos sm">${esc(posText(q.x.p))}</div><div class="v7-zhans">${esc(q.x.z)}</div>
+      ${q.retry ? '' : inBook(q.x.w) || q.booked ? '<p class="v7-booked">✓ 已在錯題練習裡</p>' : '<button class="btn subtle sm v7-addbook" data-v7="book">＋ 加入錯題練習</button>'}
       ${lx ? lifeEx(lx, q.x.h) : ''}
       ${ex ? `<div class="v7-ex"><small>考古題例句・${esc(ex[0])}</small><p>${markWord(ex[1], q.x.h, false)}</p><div class="v7-exbtns"><button class="btn subtle sm" data-v7say="${esc(ex[1])}" aria-label="聽例句">🔊 聽例句</button><button class="btn subtle sm" data-v7tr="${esc(ex[1])}">看中文翻譯</button></div></div>` : ''}
       <p class="muted">${run.practice ? '練習模式不會改變複習日期' : q.right ? `下次在 ${S.words[q.x.w][1].slice(5).replace('-', '/')} 複習` : '等一下這一輪最後會再考一次'}</p>
@@ -370,12 +371,12 @@ function answer(i, typed) {
   } else if (!q.right) run.wrongAgain.push({ x: q.x, isNew: q.isNew });
   if (run.practice && !q.retry) q.right ? run.ok++ : (run.bad++, run.wrongAgain.push({ x: q.x, isNew: false }));
   if (!q.retry && !run.practice) {
-    markDaily('words');
     const h = (S.hist[today()] ||= {});
     if (!(w in h)) h[w] = q.right;
     for (const k of Object.keys(S.hist)) if (k < addDays(-30)) delete S.hist[k];
   }
-  toWrongbook(q);
+  // 錯題練習不再自動加入（使用者按「加入錯題練習」才加）；已經在錯題練習裡的字，答對答錯照樣更新進度
+  if (inBook(q.x.w)) toWrongbook(q);
   save();
   draw();
   showFeedback();
@@ -383,6 +384,7 @@ function answer(i, typed) {
 
 function finish() {
   const st = stats();
+  if (!run.practice) markDaily('words'); // 今日任務：做完一整輪（今天的單字測驗或一個場景）才打勾
   if (run.scene) {
     const sc = SCN.scenes.find((x) => x.id === run.scene);
     $('#v7-run').innerHTML = `<div class="v7-box v7-done"><h2>${sc.icon} ${esc(sc.name)}：${run.practice ? '練習' : '學習'}完成！</h2>
@@ -420,6 +422,11 @@ function onClick(e) {
   const a = e.target.closest('[data-v7]')?.dataset.v7;
   if (a === 'say') return speak(run?.queue[run.i]?.x.h || '');
   if (a === 'next') return run.i++, next();
+  if (a === 'book') {
+    const q = run?.queue[run.i];
+    if (q) (q.booked = true), toWrongbook({ ...q, right: false }), draw();
+    return;
+  }
   if (a === 'close') return close();
   if (a === 'hist') return (histDay = today()), openHist();
   if (a === 'scenelearn') return startScene(false);
@@ -428,6 +435,7 @@ function onClick(e) {
 }
 
 // ---------- 答錯的字收進「錯題練習」（考點：7000 單字），答對 3 次算學會 ----------
+const inBook = (w) => Object.values(state.book || {}).some((i) => i.paperId === 'v7000' && i.q === w && !i.mastered);
 function toWrongbook(q) {
   if (q.retry) return;
   const L = 'ABCD';
