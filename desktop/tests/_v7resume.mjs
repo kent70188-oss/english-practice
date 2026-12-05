@@ -23,21 +23,23 @@ console.log('再開始：', await tot());
 await page.reload(); await page.waitForTimeout(2500);
 await page.tap('[data-v7="start"]'); await page.waitForTimeout(600);
 console.log('重新整理後再開始：', await tot());
-// 錯題練習：不自動加入，按「加入錯題練習」才加；今日任務做完一整輪才打勾
+// 錯題練習：答錯自動加入；單字本不自動加，按「加入單字本」才加；今日任務做完一整輪才打勾
 const bk = await page.evaluate(async () => {
-  const daily = () => JSON.parse(localStorage.getItem('ep-daily') || '{}');
-  const book0 = Object.keys(JSON.parse(localStorage.getItem('ep-wrongbook') || '{}')).length;
-  document.querySelector('[data-v7opt]')?.click();
-  await new Promise((r) => setTimeout(r, 300));
-  const book00 = Object.keys(JSON.parse(localStorage.getItem('ep-wrongbook') || '{}')).length;
-  if (book00 !== book0) return { auto: true };
-  const btn = document.querySelector('#v7-run .v7-addbook');
-  if (btn) btn.click();
-  await new Promise((r) => setTimeout(r, 600));
-  return { daily: JSON.stringify(daily()), book0, book1: Object.keys(JSON.parse(localStorage.getItem('ep-wrongbook') || '{}')).length, hasBtn: !!btn, after: document.querySelector('#v7-run .v7-booked')?.textContent };
+  const J = (k) => JSON.parse(localStorage.getItem(k) || '{}');
+  const run = document.querySelector('#v7-run');
+  const q = run.querySelector('.v7-q').innerText;
+  const wrongOpt = [...run.querySelectorAll('[data-v7opt]')].find((b) => !q.includes(b.textContent)) || run.querySelector('[data-v7opt]');
+  wrongOpt.click();
+  await new Promise((r) => setTimeout(r, 500));
+  const ok = !!run.querySelector('.v7-fb.ok');
+  const book = Object.keys(J('ep-wrongbook')).length;
+  const vocab0 = Object.values(J('ep-vocab')).filter((v) => v.custom).length;
+  run.querySelector('[data-v7add]')?.click();
+  await new Promise((r) => setTimeout(r, 500));
+  return { ok, book, vocab0, vocab1: Object.values(J('ep-vocab')).filter((v) => v.custom).length, daily: JSON.stringify(J('ep-daily')), booked: run.querySelector('.v7-booked')?.textContent };
 });
-console.log('錯題／今日任務：', JSON.stringify(bk));
-console.log(bk.hasBtn && bk.book1 === bk.book0 + 1 && !/words/.test(bk.daily) ? '錯題 OK' : '錯題 問題');
+console.log('錯題／單字本／今日任務：', JSON.stringify(bk));
+console.log((bk.ok || bk.book >= 1) && bk.vocab0 === 0 && bk.vocab1 === 1 && !/words/.test(bk.daily) ? '錯題 OK' : '錯題 問題');
 // 儲存空間塞滿快取時，答題進度還是要存得進去（會先清快取）
 await page.evaluate(() => document.querySelector('#v7-run [data-v7=next]')?.click()); await page.waitForTimeout(400);
 const filled = await page.evaluate(() => { let n = 0; for (const sz of [500000, 50000, 5000, 500, 50, 5]) { const big = 'x'.repeat(sz); try { for (let i = 0; i < 400; i++) { localStorage.setItem('ep-zh-fill' + n, big); n++; } } catch {} } return n; });

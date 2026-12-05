@@ -24,10 +24,12 @@ function vocabList() {
     if (ans) add(ans, it, mine);
     if (mine) add(mine, it, ans);
   }
+  // 單字本只放自己按「加入單字本」的字和片語；錯題裡的資訊（錯幾次、跟哪個字搞混）有的話一起顯示
+  const out = [];
   for (const [w, st] of Object.entries(state.vocab || {})) {
-    if (st.custom && !map.has(w)) map.set(w, { word: w, wrong: 0, confused: new Set(), seen: [], papers: new Map(), custom: true });
+    if (!st.custom) continue;
+    out.push(Object.assign(map.get(w) || { word: w, wrong: 0, confused: new Set(), seen: [], papers: new Map() }, { custom: true }));
   }
-  const out = [...map.values()];
   for (const v of out) {
     v.occ = occOf(v);
     for (const o of v.occ) if (!v.papers.has(o.paperId)) v.papers.set(o.paperId, o.label);
@@ -51,7 +53,7 @@ export function formsOf(t) {
 }
 // 這個字在所有考卷（題庫索引）裡出現的地方
 const occOf = (v) => occurrences(v.word, formsOf);
-const known = (w) => !!state.vocab?.[key(w)]?.known;
+const known = () => false; // 「已背熟」功能拿掉了（使用者要求），單字本只有自己加的字，不用的直接移除
 const OFF = () => (W().off ||= {});
 const glossOf = (w) => {
   const off = OFF()[key(w)];
@@ -126,8 +128,7 @@ export function renderWords(opts = {}) {
         .map(([id, v]) => `<option value="${esc(id)}" ${w.paper === id ? 'selected' : ''}>${esc(v.label)}（${v.n}）</option>`)
         .join('')}</select></label>`
     : '';
-  const toolsHtml = dict ? '' : `<span>${list.length} 個${label}，${list.filter((v) => known(v.word)).length} 個已背熟</span><span class="spacer"></span>
-        <button class="btn subtle sm" data-act="hide">${w.hideKnown ? '顯示全部' : '隱藏已背熟'}</button>`;
+  const toolsHtml = dict ? '' : `<span>${list.length} 個${label}</span><span class="spacer"></span>`;
   // 打字搜尋時只更新列表，不重畫輸入框（重畫會讓中文輸入法多打出一個字）
   if (opts.listOnly && $('#word-q') && $('#wl-list')) {
     $('#wl-list').innerHTML = listHtml;
@@ -176,10 +177,12 @@ export function renderWords(opts = {}) {
   prefetch(list);
 }
 
+// 這個字出現在哪幾回考卷（不算 7000 單字測驗這種練習）
+const examPapers = (v) => [...(v.papers?.entries() || [])].filter(([id]) => id !== 'v7000').map(([, l]) => l);
 function itemHtml(v) {
   const w = W();
   return `<button class="witem ${known(v.word) ? 'known' : ''}" role="option" data-word="${esc(key(v.word))}" aria-selected="${key(v.word) === w.selected}">
-    <span class="wtext"><span class="w">${esc(v.word)}</span><span class="g">${esc(glossOf(v.word)) || '&nbsp;'}</span></span><span class="n" title="${esc([...(v.papers?.values() || [])].join('、'))}">${v.papers?.size ? `${esc([...v.papers.values()][0])}${v.papers.size > 1 ? `<br>等 ${v.papers.size} 回` : ''}` : v.custom ? '自己加的' : `錯 ${v.wrong} 次`}</span></button>`;
+    <span class="wtext"><span class="w">${esc(v.word)}</span><span class="g">${esc(glossOf(v.word)) || '&nbsp;'}</span></span><span class="n" title="${esc(examPapers(v).join('、'))}">${examPapers(v).length ? `出現在 ${esc(examPapers(v)[0])}${examPapers(v).length > 1 ? `<br>等 ${examPapers(v).length} 回考卷` : ''}` : '考卷沒出現過'}</span></button>`;
 }
 
 // 搜尋內建字典（片語頁查片語；單字頁查單字），不需網路
@@ -287,7 +290,7 @@ function entryHtml(v) {
     <div class="hw"><h2>${esc(v.word)}</h2><button class="icon-btn" data-act="say" title="聽發音" aria-label="聽發音">${icon('speaker')}</button>
       <div class="phon">${Object.entries(phon).map(([k, val]) => `<span>${k ? `<b>${esc(k)}</b>` : ''}${esc(val)}</span>`).join('')}</div></div>
     ${off?.levels?.some((l) => /國中|高中/.test(l)) ? `<div class="levels">${off.levels.filter((l) => /國中|高中/.test(l)).map((l) => `<span class="lv">${esc(l)}</span>`).join('')}</div>` : ''}
-    <div class="entry-actions">${v.adhoc ? `<button class="btn accent" data-act="add">加入${isPhrase(v.word) ? '片語' : '單字'}本</button><span class="muted" style="align-self:center">內建字典查到的${isPhrase(v.word) ? '片語' : '字'}</span>` : `<button class="btn ${known(v.word) ? '' : 'accent'}" data-act="known">${known(v.word) ? '改成還不熟' : '我背熟了'}</button><span class="muted" style="align-self:center">${v.custom ? `你自己加入的${isPhrase(v.word) ? '片語' : '單字'}` : `在錯題中出現 ${v.wrong} 次`}</span>`}</div>
+    <div class="entry-actions">${v.adhoc ? `<button class="btn accent" data-act="add">加入${isPhrase(v.word) ? '片語' : '單字'}本</button><span class="muted" style="align-self:center">內建字典查到的${isPhrase(v.word) ? '片語' : '字'}</span>` : `<button class="btn" data-act="remove">從${isPhrase(v.word) ? '片語' : '單字'}本移除</button><span class="muted" style="align-self:center">你自己加入的${isPhrase(v.word) ? '片語' : '單字'}${v.wrong ? `（在錯題中出現 ${v.wrong} 次）` : ''}</span>`}</div>
     <div class="hint-line"><span class="ic">${icon('info')}</span>按住任何英文字可以查意思，反白一句話可以看翻譯。</div>
     ${body}
     ${occHtml(v)}
@@ -564,8 +567,9 @@ $('#view-words').addEventListener('click', async (e) => {
     w.tab = isPhrase(cur) ? 'phrase' : 'word';
     return renderWords();
   }
-  if (act === 'known') {
-    state.vocab[cur] = await ctx.api.setVocabState(cur, { known: !known(cur) });
+  if (act === 'remove') {
+    state.vocab[cur] = await ctx.api.setVocabState(cur, { custom: false, known: false });
+    w.selected = null;
     return renderWords();
   }
   if (act === 'flash') {
@@ -580,7 +584,6 @@ $('#view-words').addEventListener('click', async (e) => {
   }
   if (act === 'flash-yes' || act === 'flash-no') {
     if (act === 'flash-yes') w.flash.right++;
-    state.vocab[cur] = await ctx.api.setVocabState(cur, { known: act === 'flash-yes' });
     w.flash.i++;
     w.flash.reveal = false;
     return renderWords();

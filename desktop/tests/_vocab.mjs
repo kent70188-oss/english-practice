@@ -1,0 +1,26 @@
+// 單字本：只放自己加的字（錯題不會自動加進來）、沒有「已背熟」、可以移除、標出出現在哪幾回考卷
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8837, r));
+const b = await chromium.launch();
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
+await page.addInitScript(() => { window.__said = []; window.speechSynthesis.speak = (u) => window.__said.push(u.text); HTMLMediaElement.prototype.play = function () { window.__said.push(this.src.includes("/exsay/") ? "AI:" + this.src : this.src); return Promise.resolve(); }; });
+await page.goto('http://localhost:8837/'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-v7="per"]') || document.querySelector('.v7-more summary').click());
+await page.evaluate(async () => { await window.api.addCustomWord('environment'); await window.api.addCustomWord('look forward to'); await window.api.addWrong([{ correct: false, paperId: 'v7000', title: '7000 單字測驗', q: 'among', section: '7000 單字', stem: 'x', options: { A: '在...之上', B: '在...之中' }, answer: 'B', mine: 'A', words: ['among'], lastWrong: new Date().toISOString(), addedAt: new Date().toISOString() }]); });
+await page.reload(); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('.nav [data-tab=words]').click()); await page.waitForTimeout(1500);
+const r = await page.evaluate(() => ({ items: [...document.querySelectorAll('#view-words .witem')].map((b) => b.innerText.replace(/\s+/g, ' ')), text: document.querySelector('#view-words').innerText.includes('背熟'), badge: document.querySelector('#nav-words')?.textContent }));
+console.log(JSON.stringify(r));
+await page.evaluate(() => document.querySelector('#view-words .witem')?.click()); await page.waitForTimeout(1200);
+const hasRemove = await page.evaluate(() => !!document.querySelector('[data-act="remove"]'));
+await page.evaluate(() => document.querySelector('[data-act="remove"]')?.click()); await page.waitForTimeout(800);
+const left = await page.evaluate(() => document.querySelectorAll('#view-words .witem').length);
+console.log('移除按鈕：', hasRemove, '移除後剩', left);
+const ok = r.items.length === 1 && !r.text && r.badge === '2' && /出現在|考卷沒出現過/.test(r.items[0]) && hasRemove && left === 0;
+console.log(ok ? 'OK' : '問題', errs);
+await b.close(); server.close();

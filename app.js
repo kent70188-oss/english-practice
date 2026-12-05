@@ -83,9 +83,7 @@ export function showTab(tab, { fromBack = false } = {}) {
 export function updateBadges() {
   const items = Object.values(state.book || {}).filter((i) => !i.mastered);
   $('#nav-wrong').textContent = items.length || '';
-  const words = new Set();
-  for (const i of Object.values(state.book || {})) if (i.words?.length && i.options) [i.options[i.answer], i.mine && i.options[i.mine]].filter(Boolean).forEach((w) => words.add(w.toLowerCase()));
-  $('#nav-words').textContent = words.size || '';
+  $('#nav-words').textContent = Object.values(state.vocab || {}).filter((v) => v.custom).length || ''; // 單字本：自己加的字
 }
 $$('.nav button[data-tab]').forEach((b) =>
   b.addEventListener('click', () => {
@@ -102,7 +100,6 @@ function confirmLeave() {
 // ---------- 首頁 ----------
 function wordCount() {
   const set = new Set();
-  for (const i of Object.values(state.book || {})) if (i.words?.length && i.options) [i.options[i.answer], i.mine && i.options[i.mine]].filter((w) => w && w.trim().split(/\s+/).length <= 3).forEach((w) => set.add(w.toLowerCase()));
   for (const [w, v] of Object.entries(state.vocab || {})) if (v.custom) set.add(w);
   return set.size;
 }
