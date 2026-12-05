@@ -138,7 +138,7 @@ export async function homeCard(box) {
       <div><b>${nNew || (S.newToday?.[today()] ? '✓' : 0)}</b><span>${nNew || !S.newToday?.[today()] ? '今天的新單字' : `新單字 ${S.newToday[today()]} 個完成`}</span></div>
       <div><b>${st.master}</b><span>已經記住</span></div>
     </div>
-    <button class="btn accent big v7-go" data-v7="start" ${st.due || nNew ? '' : 'disabled'}>${st.due || nNew ? '開始今天的單字測驗' : '今天的單字都做完了'}</button>
+    ${(() => { const r = loadRun(); return r ? `<button class="btn accent big v7-go" data-v7="start">繼續今天的單字測驗（做到第 ${(r.before || 0) + r.i + 1}／${(r.before || 0) + r.queue.length} 題）</button>` : `<button class="btn accent big v7-go" data-v7="start" ${st.due || nNew ? '' : 'disabled'}>${st.due || nNew ? '開始今天的單字測驗' : '今天的單字都做完了'}</button>`; })()}
     ${Object.keys(S.hist).length ? '<button class="btn v7-go v7-review" data-v7="hist">看我前幾天考過的單字</button>' : ''}
     <details class="v7-more" ${moreOpen ? 'open' : ''}><summary>要考哪幾級、每天幾個新單字</summary>
       <div class="v7-lv">${byLv.map((x) => `<label class="v7-lvrow"><input type="checkbox" data-v7lv="${x.l}" ${S.levels.includes(x.l) ? 'checked' : ''}><span class="v7-lvname"><b>${LV_NAME[x.l]}</b><small>${LV_NOTE[x.l]}</small></span><span class="v7-bar"><i style="width:${(x.got / x.all) * 100}%"></i><em style="width:${(x.seen / x.all) * 100}%"></em></span><span class="v7-num">${x.got}／${x.all}</span></label>`).join('')}</div>
@@ -220,7 +220,37 @@ function options(item, mode) {
   return shuffle([item, ...pick]).map((x) => ({ x, text: mode === 'en' ? zhOf(x) : x.w }));
 }
 
+// ---------- 今天的測驗做到哪：關掉 App 再打開，也能從同一題接著做 ----------
+const RUN_KEY = 'ep-v7run';
+function saveRun() {
+  if (!run || run.scene || run.practice) return;
+  try {
+    localStorage.setItem(RUN_KEY, JSON.stringify({ day: today(), i: run.i, ok: run.ok, bad: run.bad, total: run.total, before: run.before || 0,
+      wrongAgain: run.wrongAgain.map((q) => ({ w: q.x.w, isNew: q.isNew })),
+      queue: run.queue.map((q) => ({ w: q.x.w, isNew: q.isNew, retry: q.retry, mode: q.mode, ex: q.ex, answered: q.answered, right: q.right, typed: q.typed, opts: q.opts?.map((o) => [o.x.w, o.text]) })) }));
+  } catch {}
+}
+function loadRun() {
+  try {
+    const d = JSON.parse(localStorage.getItem(RUN_KEY) || 'null');
+    if (!d || d.day !== today()) return null;
+    const by = new Map(LIST.map((x) => [x.w, x]));
+    const queue = d.queue.map((q) => (by.has(q.w) ? { ...q, x: by.get(q.w), opts: q.opts?.filter(([w]) => by.has(w)).map(([w, text]) => ({ x: by.get(w), text })) } : null)).filter(Boolean);
+    if (!queue.length || d.i >= queue.length) return null;
+    return { queue, i: d.i, ok: d.ok, bad: d.bad, total: d.total, before: d.before, wrongAgain: d.wrongAgain.filter((q) => by.has(q.w)).map((q) => ({ x: by.get(q.w), isNew: q.isNew })) };
+  } catch {
+    return null;
+  }
+}
+const clearRun = () => { try { localStorage.removeItem(RUN_KEY); } catch {} };
+
 function start() {
+  const saved = loadRun();
+  if (saved) {
+    run = saved;
+    openOverlay();
+    return next();
+  }
   const rev = due().sort((a, b) => S.words[a.w][1].localeCompare(S.words[b.w][1])).slice(0, 60);
   const newLeft = Math.max(0, S.perDay - (S.newToday?.[today()] || 0));
   const nw = fresh().slice(0, newLeft); // 照級別、字母順序
@@ -287,16 +317,23 @@ function pickMode(q) {
 function next() {
   if (run.i >= run.queue.length) {
     if (run.wrongAgain.length) { // 答錯的字再考一次，直到答對
-      run.queue.push(...run.wrongAgain.map((q) => ({ ...q, retry: true })));
+      run.queue.push(...run.wrongAgain.map((q) => ({ x: q.x, isNew: q.isNew, retry: true })));
       run.wrongAgain = [];
     } else return finish();
   }
   const q = run.queue[run.i];
+  if (q.mode) { // 已經出過的題目（按「上一題」再回來、或關掉 App 重開接著做）：照原樣顯示，不重新出題
+    saveRun();
+    draw();
+    if (q.answered == null && (q.mode === 'en' || q.mode === 'listen')) speak(q.x.h);
+    return;
+  }
   q.mode = pickMode(q);
   q.ex = q.mode === 'cloze' ? exs(q.x).find((e) => markWord(e[1], q.x.h, true)) : null;
   q.opts = q.mode === 'spell' ? [] : options(q.x, q.mode === 'en' ? 'en' : 'zh');
   q.answered = null;
   q.typed = '';
+  saveRun();
   draw();
   if (q.mode === 'en' || q.mode === 'listen') speak(q.x.h);
   if (q.mode === 'spell') setTimeout(() => $('#v7-spell')?.focus(), 50);
@@ -318,7 +355,7 @@ function draw() {
   const lx = (run.scene && q.x.sxBy?.[run.scene]) || (!exs(q.x)[0] && q.x.sx) || null; // 場景單字用生活例句
   const ex = lx ? null : exs(q.x)[0];
   $('#v7-run').innerHTML = `<div class="v7-box">
-    <div class="v7-top"><button class="btn subtle" data-v7="close">結束</button><span class="v7-prog"><i style="width:${(((run.before || 0) + run.i) / ((run.before || 0) + run.queue.length)) * 100}%"></i></span><span class="muted">${(run.before || 0) + n}／${(run.before || 0) + run.queue.length}</span>${done ? '<button class="btn accent" data-v7="next">下一題</button>' : ''}</div>
+    <div class="v7-top"><button class="btn subtle" data-v7="close">結束</button>${run.i > 0 ? '<button class="btn subtle" data-v7="prev" aria-label="回到上一題">← 上一題</button>' : ''}<span class="v7-prog"><i style="width:${(((run.before || 0) + run.i) / ((run.before || 0) + run.queue.length)) * 100}%"></i></span><span class="muted">${(run.before || 0) + n}／${(run.before || 0) + run.queue.length}</span>${done ? '<button class="btn accent" data-v7="next">下一題</button>' : ''}</div>
     <div class="v7-tags"><span class="v7-tag">${run.scene ? esc(SCN.scenes.find((x) => x.id === run.scene)?.name || '') : LV_NAME[q.x.l]}</span>${q.isNew && !q.retry ? '<span class="v7-tag new">新單字</span>' : q.retry ? '<span class="v7-tag again">再考一次</span>' : `<span class="v7-tag">複習第 ${(s?.[0] || 0) + 1} 次</span>`}<span class="v7-tag">${{ en: '看英文選中文', zh: '看中文選英文', listen: '聽音選字', cloze: '例句填空', spell: '拼字' }[q.mode]}</span></div>
     <div class="v7-q">${questionHtml(q)}</div>
     ${q.mode === 'spell'
@@ -375,6 +412,7 @@ function answer(i, typed) {
     if (!(w in h)) h[w] = q.right;
     for (const k of Object.keys(S.hist)) if (k < addDays(-30)) delete S.hist[k];
   }
+  saveRun();
   toWrongbook(q); // 答錯的字自動進「錯題練習」（單字本不會自動加，要自己按「加入單字本」）
   save();
   draw();
@@ -383,6 +421,7 @@ function answer(i, typed) {
 
 function finish() {
   const st = stats();
+  if (!run.scene && !run.practice) clearRun();
   if (!run.practice) markDaily('words'); // 今日任務：做完一整輪（今天的單字測驗或一個場景）才打勾
   if (run.scene) {
     const sc = SCN.scenes.find((x) => x.id === run.scene);
@@ -428,6 +467,7 @@ function onClick(e) {
   const a = e.target.closest('[data-v7]')?.dataset.v7;
   if (a === 'say') return speak(run?.queue[run.i]?.x.h || '');
   if (a === 'next') return run.i++, next();
+  if (a === 'prev') return run.i > 0 && (run.i--, saveRun(), draw());
   if (a === 'close') return close();
   if (a === 'hist') return (histDay = today()), openHist();
   if (a === 'scenelearn') return startScene(false);

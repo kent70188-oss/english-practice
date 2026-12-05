@@ -1,0 +1,32 @@
+// 單字測驗：「← 上一題」可以回去看剛剛的題目；關掉 App 重開，從同一題接著做
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8839, r));
+const b = await chromium.launch();
+const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
+await page.addInitScript(() => { window.__said = []; window.speechSynthesis.speak = (u) => window.__said.push(u.text); HTMLMediaElement.prototype.play = function () { window.__said.push(this.src.includes("/exsay/") ? "AI:" + this.src : this.src); return Promise.resolve(); }; });
+await page.goto('http://localhost:8839/'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-v7="per"]') || document.querySelector('.v7-more summary').click());
+const cur = () => page.evaluate(() => { const r = document.querySelector('#v7-run'); return { n: r.querySelector('.v7-top .muted')?.textContent, q: r.querySelector('.v7-q')?.innerText.replace(/\s+/g, ' ').slice(0, 40), answered: !!r.querySelector('.v7-fb'), prev: !!r.querySelector('[data-v7="prev"]') }; });
+await page.tap('[data-v7="start"]'); await page.waitForTimeout(600);
+const seen = [];
+for (let i = 0; i < 3; i++) { await page.evaluate(() => document.querySelector('[data-v7opt]')?.click()); await page.waitForTimeout(250); seen.push(await cur()); await page.evaluate(() => document.querySelector('#v7-run [data-v7=next]')?.click()); await page.waitForTimeout(300); }
+const q4 = await cur();
+await page.evaluate(() => document.querySelector('[data-v7="prev"]').click()); await page.waitForTimeout(300);
+const back = await cur();
+await page.screenshot({ path: '/tmp/v7prev.png' });
+await page.evaluate(() => document.querySelector('#v7-run [data-v7=next]').click()); await page.waitForTimeout(300);
+const fwd = await cur();
+console.log('第 3 題：', JSON.stringify(seen[2]), '\n按上一題：', JSON.stringify(back), '\n第 4 題：', JSON.stringify(q4), '\n再按下一題：', JSON.stringify(fwd));
+await page.reload(); await page.waitForTimeout(2500);
+const btn = await page.evaluate(() => document.querySelector('[data-v7="start"]')?.textContent);
+await page.tap('[data-v7="start"]'); await page.waitForTimeout(600);
+const res = await cur();
+console.log('重開後首頁按鈕：', btn, '\n接著做：', JSON.stringify(res));
+const ok = back.q === seen[2].q && back.answered && fwd.q === q4.q && !fwd.answered && /繼續/.test(btn) && res.q === q4.q && res.n === q4.n;
+console.log(ok ? 'OK' : '問題', errs);
+await b.close(); server.close();
