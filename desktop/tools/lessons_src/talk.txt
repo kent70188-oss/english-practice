@@ -393,3 +393,25 @@ TIP: rego 是 registration，車輛登記，沒有 rego 不能上路；買二手
 Q: 想試開，要怎麼問？ || *Can I take it for a test drive? || Can I drive test it? || Can I try drive? || take it for a test drive＝試開。
 Q: 在澳洲 rego 是什麼？ || *車輛登記 || 汽車保養 || 駕照 || rego＝registration。
 Q: 想問「價錢可以談嗎？」 || *Is the price negotiable? || Is the price cheap? || Can the price talk? || negotiable＝可以商量的。
+
+=== post|郵局寄包裹、寄信|📮|初級
+在澳洲寄東西回台灣、或收包裹，都要到 Australia Post。櫃台會問你要寄到哪、寄快一點還是便宜一點、裡面裝什麼。
+
+## 寄東西
+> I'd like to send this parcel to Taiwan. || 我想寄這個包裹到台灣。
+> How long will it take to get there? || 寄到那裡要多久？
+> What's the cheapest way to send it? || 最便宜的寄法是哪一種？
+> Can I get a tracking number? || 可以給我追蹤號碼嗎？
+
+## 填單與內容物
+> Do I need to fill out a customs form? || 我需要填海關申報單嗎？
+> It's just clothes and some snacks. || 裡面只是衣服和一些零食。
+
+## 領包裹
+> I got a card saying I missed a delivery. || 我收到一張通知單，說我錯過了送件。
+> I'm here to pick up a parcel. || 我來領包裹。
+
+TIP: 寄國際包裹要填 customs form（海關申報單），內容物和價值要照實寫；有些食物（肉類、新鮮水果）寄不進台灣或澳洲。express 比較快也比較貴。
+Q: 想要追蹤包裹，要問？ || *Can I get a tracking number? || Can I follow my box? || Where is my number? || tracking number＝追蹤號碼。
+Q: 寄國際包裹常要填什麼？ || *customs form || job form || bank form || 海關申報單是 customs form。
+Q: 去領包裹可以說？ || *I'm here to pick up a parcel. || I'm here to pick a parcel up me. || I come take box. || pick up＝領取。
