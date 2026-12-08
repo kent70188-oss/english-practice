@@ -129,3 +129,19 @@ O: I'll check for you. Could you fill in this form while you wait? || 我幫你�
 R: *Sure. Should I write down any medicines I'm taking? || 好。我要寫下我正在吃的藥嗎？ || I no write. || Form later. || 填表時記得寫上正在吃的藥和過敏，醫生才能安全治療。
 O: Yes, please, and any allergies too. The dentist will call you soon. || 好，麻煩你，也寫上過敏。牙醫等一下會叫你。
 R: *Thank you. I'll take a seat over there. || 謝謝，我去那邊坐。 || Fast please. || Where is dentist hiding? || 道謝後安靜等候叫號就好。
+
+=== car-hire|租車|🚗|租車公司櫃檯 Liam
+你要租一台車開去大洋路玩三天，在機場的租車櫃檯取車。
+
+O: Hi there. Do you have a booking with us? || 你好，你有在我們這裡預約嗎？
+R: *Yes, I booked a small car online. It's under Sebastian Cennius. || 有，我在網路上訂了一台小車，名字是 Sebastian Cennius。 || Yes, car please. || I want the biggest car free. || 報上預約的名字，櫃檯才找得到你的訂單。
+O: Great. Can I see your driver's licence and passport? || 好的。可以看一下你的駕照和護照嗎？
+R: *Sure. Here's my Taiwanese licence and my international driving permit. || 當然。這是我的台灣駕照和國際駕照。 || I don't need licence in Australia. || Only phone photo, OK? || 在澳洲開車要帶原本的駕照，加上國際駕照或英文翻譯本。
+O: Thanks. Would you like to add extra insurance to reduce the excess? || 謝謝。你要加保險來降低自付額嗎？
+R: *How much is the excess now, and how much would it cost to reduce it? || 現在的自付額是多少？降低要多少錢？ || Excess is what? I say no. || Insurance is not important. || excess＝出事時自己要付的錢，先問清楚金額再決定。
+O: It's 4,000 dollars. For 25 a day, we can bring it down to 500. || 自付額是 4,000 元。一天加 25 元，可以降到 500 元。
+R: *OK, I'll take that, please. || 好，我要加。 || 4,000 is fine, no problem. || Can I pay later if I crash? || 自付額很高，打工度假族通常會加保險比較安心。
+O: No worries. It comes with a full tank. Please return it full. || 沒問題。車子是滿油的，請加滿油再還車。
+R: *Got it. Is it petrol or diesel? || 了解。是加汽油還是柴油？ || I return it empty. || Who pays the petrol? Not me. || 加錯油會弄壞引擎，一定要先問清楚。petrol＝汽油（澳洲說法）。
+O: It's unleaded petrol. Here are the keys. It's in bay 12. || 加無鉛汽油。這是鑰匙，車停在 12 號車位。
+R: *Thanks. Should I take photos of any scratches before I leave? || 謝謝。我出發前要先把刮痕拍照嗎？ || Bye, I go now. || Keys? I don't need keys. || 取車前把原本就有的刮痕拍下來，還車時才不會被誤會要賠錢。

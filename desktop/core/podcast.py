@@ -28,6 +28,7 @@ FEEDS = [
     {"id": "au-sbs", "group": "au", "name": "SBS Learn English（澳洲公共廣播）", "level": "初中級", "url": "itunes:1598253687|SBS Learn English|learn english"},
     {"id": "au-sbs-repeat", "group": "au", "name": "SBS English on Repeat（跟讀）", "level": "初級", "url": "itunes:1818527169|SBS English on Repeat|repeat"},
     {"id": "au-sbs-news", "group": "au", "name": "SBS News in Easy English", "level": "初中級", "url": "itunes-search:SBS News in Easy English|easy english"},
+    {"id": "au-health", "group": "au", "name": "ABC Health Report（澳洲健康醫療新聞，約 30 分鐘）", "level": "中高級", "url": "itunes:74842478|Health Report|health report"},
     {"id": "au-aussie", "group": "au", "name": "Aussie English（Pete Smissen）", "level": "中高級", "url": "https://feeds.buzzsprout.com/2011718.rss"},
     {"id": "au-slow", "group": "au", "name": "Slow English（慢速介紹澳洲生活，有文字稿）", "level": "初中級", "url": "itunes:636405679|Slow English|slow english"},
     {"id": "au-ate", "group": "au", "name": "Australians Teach English", "level": "中高級", "url": "itunes:1522953548|Australians Teach English|australians teach"},
@@ -55,6 +56,8 @@ FEEDS = [
     {"id": "thinking", "group": "general", "name": "Thinking in English（時事、文化討論）", "level": "中高級", "url": "itunes-search:Thinking in English Thomas Wilkinson|thinking in english"},
     {"id": "harry", "group": "general", "name": "Speak Better English with Harry（英式片語）", "level": "中高級", "url": "itunes-search:Speak Better English with Harry|speak better english"},
     {"id": "eslpod", "group": "general", "name": "ESL Podcast", "level": "初中級", "url": "https://www.eslpod.com/feed.xml"},
+    {"id": "english-actually", "group": "general", "name": "English, Actually（道地用法、片語，約 15 分鐘）", "level": "中級", "url": "https://feeds.transistor.fm/english-actually"},
+    {"id": "real-eng-conv", "group": "general", "name": "Real English Conversations（職場、新移民英語）", "level": "中級", "url": "itunes:977345837|Real English Conversations|real english"},
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
 ]
 GROUPS = {"general": "英語 Podcast", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}

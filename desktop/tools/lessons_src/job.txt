@@ -126,3 +126,24 @@ TIP: 澳洲日期是「日／月／年」，05/12/2026 是 12 月 5 日，不是
 Q: Given name 是要填？ || *名字（不是姓） || 姓 || 綽號 || Given name／First name 是名字。
 Q: 澳洲寫 05/12/2026 是哪一天？ || *2026 年 12 月 5 日 || 2026 年 5 月 12 日 || 2012 年 5 月 26 日 || 澳洲日期順序是日／月／年。
 Q: BSB 是什麼？ || *銀行分行代碼 || 稅號 || 護照號碼 || 匯款、領薪水都要 BSB 和帳號。
+
+=== first-day|上班第一天|🆕|初級
+第一天上班最緊張。主管會帶你認識環境、講規定、介紹同事。先學會自我介紹、問問題、確認工作內容，就能留下好印象。
+
+## 打招呼、自我介紹
+> Hi, I'm Sebastian. It's my first day today. || 嗨，我是 Sebastian，今天第一天上班。
+> Nice to meet you. What's your role here? || 很高興認識你，你在這裡負責什麼？
+
+## 問清楚規定
+> Where should I put my bag? || 我的包包要放哪裡？
+> What time is my break? || 我幾點休息？
+> Who should I ask if I'm not sure about something? || 有不確定的地方要問誰？
+
+## 確認自己懂了
+> Just to check, I should restock the fridge every hour? || 確認一下，我每小時要補一次冰箱的貨嗎？
+> Could you show me one more time? || 可以再示範一次給我看嗎？
+
+TIP: 聽不懂不要裝懂。用 Just to check… 把你理解的再說一次，主管會覺得你很認真。記得問清楚打卡方式（clock in / clock out）。
+Q: 想確認自己理解對不對，開頭可以說？ || *Just to check, … || I know everything. || Again again. || Just to check＝確認一下。
+Q: 「我幾點休息？」 || *What time is my break? || When I rest time? || What time I break? || break＝休息時間；疑問句要用 is。
+Q: 上班要打卡，英文是？ || *clock in || clock on time || card in || clock in／clock out＝上班、下班打卡（澳洲也說 sign in）。

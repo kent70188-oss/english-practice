@@ -534,3 +534,24 @@ TIP: 很多澳洲健身房是直接從帳戶每兩週扣款（direct debit），
 Q: 想問「要綁約嗎？」 || *Is it a contract? || Is it a contact? || Do I contract? || contract＝合約；contact 是聯絡。
 Q: 想用別人旁邊的機器，可以問？ || *Are you using this machine? || This machine is mine? || Give me the machine. || 先問對方是不是在用，比較有禮貌。
 Q: 教練說 three sets of ten 是？ || *做三組，每組十下 || 做十組，每組三下 || 休息三十秒 || set＝組，of ten＝每組十下。
+
+=== barista|咖啡店打工：幫客人點餐|☕|初級
+在澳洲咖啡店打工，最常做的就是站櫃檯點餐（take orders）。澳洲人點咖啡很講究：flat white、long black、杯型、牛奶種類都會說，聽懂、複述一次，就不會做錯。
+
+## 招呼和點餐
+> Hi, what can I get for you? || 嗨，要點什麼？
+> Would you like that for here or to take away? || 內用還是外帶？
+> What size would you like? Small, regular or large? || 要什麼大小？小杯、中杯還是大杯？
+
+## 確認細節
+> Any milk preference? We've got full cream, skim, soy and oat. || 牛奶有偏好嗎？我們有全脂、脫脂、豆漿和燕麥奶。
+> So that's one large oat flat white and a long black. || 所以是一杯大杯燕麥奶 flat white 和一杯 long black。
+
+## 結帳和叫號
+> That'll be 11.50. Tap your card whenever you're ready. || 一共 11.50 元，準備好就感應刷卡。
+> Can I get a name for the order? || 訂單要寫什麼名字？
+
+TIP: 把客人點的東西完整複述一次（So that's…），是避免做錯最簡單的方法。澳洲的 long black 是熱水加兩份濃縮，跟美式咖啡很像。
+Q: 想問客人「內用還是外帶？」 || *For here or to take away? || Eat here or go out? || Inside or outside drink? || 澳洲常說 take away，美式說 to go。
+Q: 跟客人確認點單，開頭可以說？ || *So that's one flat white… || So you want what? || Say again your coffee. || So that's… 把點單複述一次。
+Q: 請客人感應信用卡，說？ || *Tap your card whenever you're ready. || Touch money here. || Give me your card now. || tap＝感應付款，澳洲幾乎都用感應。

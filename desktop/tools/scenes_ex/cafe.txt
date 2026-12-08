@@ -1,0 +1,30 @@
+coffee|Most Australians grab a coffee on the way to work. || 大部分澳洲人上班途中會買一杯咖啡。
+bean|We use beans from a local roaster. || 我們用的是本地烘豆廠的豆子。
+grinder|Clean the grinder at the end of the day. || 下班前要把磨豆機清乾淨。
+espresso|A long black is hot water with two shots of espresso. || long black 是熱水加兩份濃縮咖啡。
+milk|We're running out of milk. Can you get some from the cool room? || 牛奶快用完了，可以去冷藏室拿一些嗎？
+froth|Don't froth the milk too much for a flat white. || 做 flat white 時奶泡不要打太多。
+steam|Steam the milk to about 65 degrees. || 把牛奶用蒸氣加熱到大約 65 度。
+cup|Write the customer's name on the cup. || 把客人的名字寫在杯子上。
+lid|Can I get a lid for this, please? || 可以給我一個杯蓋嗎？
+takeaway|Is that takeaway or are you dining in? || 外帶還是內用？
+tray|Use a tray when you carry more than two cups. || 一次端超過兩杯的時候要用托盤。
+pastry|All the pastries are baked fresh this morning. || 所有的酥皮點心都是今天早上現烤的。
+sandwich|Would you like your sandwich toasted? || 你的三明治要烤一下嗎？
+cake|There's one slice of carrot cake left. || 紅蘿蔔蛋糕只剩一片了。
+muffin|I'll have a blueberry muffin, please. || 我要一個藍莓馬芬。
+register|Count the money in the register before you close. || 打烊前把收銀機裡的錢點清楚。
+receipt|Would you like a receipt? || 你需要收據嗎？
+change|Here's your change, eight dollars fifty. || 這是找你的錢，八塊五毛。
+tip|Tips are shared between all the staff. || 小費由所有員工平分。
+wipe|Please wipe down the tables after customers leave. || 客人離開後請把桌子擦乾淨。
+sweep|Sweep the floor before you mop it. || 拖地之前先掃地。
+bin|Empty the bins before they get too full. || 垃圾桶太滿之前就要倒掉。
+sugar|Sugar and stirrers are on the side bench. || 糖和攪拌棒在旁邊的台子上。
+tea|We have English breakfast, green tea and chai. || 我們有英式早餐茶、綠茶和印度香料茶。
+iced|Can I get an iced latte with almond milk? || 可以給我一杯杏仁奶冰拿鐵嗎？
+hot|Careful, the cup is very hot. || 小心，杯子很燙。
+rush|The morning rush is from seven to nine. || 早上的尖峰時段是七點到九點。
+order|Your order will be ready in about five minutes. || 你的餐點大約五分鐘好。
+customer|Always smile and say hello to every customer. || 每位客人來都要微笑打招呼。
+barista|She's been a barista for three years. || 她當咖啡師三年了。

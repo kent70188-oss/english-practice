@@ -444,3 +444,24 @@ TIP: 中文說「因為……所以……」，英文只能選一個：because �
 Q: 哪一句正確？ || *Because it was late, I took a taxi. || Because it was late, so I took a taxi. || Because late, so taxi. || because 和 so 只能用一個。
 Q: 「我很想去，但我要上班」？ || *I want to go, but I have to work. || I want to go, so I have to work. || I want to go, because I have to work. || 轉折用 but。
 Q: 「我餓了，所以我買了一個三明治」？ || *I was hungry, so I bought a sandwich. || I was hungry, but I bought a sandwich. || I was hungry because I bought a sandwich. || 結果用 so。
+
+=== gerund-inf|動詞後面：to do 還是 doing？|🔀|初級
+有些動詞後面要接 to + 原形（want to go），有些要接 -ing（enjoy going）。初學先記最常用的幾個，講話時就不會卡住。
+
+## 後面接 to + 原形
+> I want to save money for a car. || 我想存錢買車。
+> We decided to move to Melbourne. || 我們決定搬到墨爾本。
+> I need to finish this by five. || 我需要在五點前做完這個。
+
+## 後面接 -ing
+> I enjoy working with people. || 我喜歡跟人一起工作。
+> Do you mind waiting a few minutes? || 你介意等幾分鐘嗎？
+> I finished cleaning the kitchen. || 我把廚房打掃完了。
+
+## 兩種都可以：like、love、start
+> I like cooking. / I like to cook. || 我喜歡煮飯。
+
+TIP: want、need、decide、plan、hope 接 to；enjoy、mind、finish、avoid、keep 接 -ing。Do you mind…? 回答「不介意」要說 No, not at all.
+Q: 「我很喜歡衝浪」？ || *I enjoy surfing. || I enjoy to surf. || I enjoy surf. || enjoy 後面接 -ing。
+Q: 「我打算存錢」？ || *I plan to save money. || I plan saving money. || I plan save money. || plan 後面接 to + 原形。
+Q: 有人問 Do you mind if I sit here? 你不介意，要說？ || *No, not at all. || Yes, sure. || Yes, I mind. || mind＝介意，「不介意」要用 No 回答。

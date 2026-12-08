@@ -654,4 +654,36 @@ SCENES = [
 🧯|fire ban|n.|禁火令
 🏞️|national park|n.|國家公園
 """),
+    ("cafe", "au", "咖啡店打工", "☕", "在咖啡店站櫃檯、做咖啡、收拾會用到的字", """
+☕|coffee|n.|咖啡
+🫘|bean|n.|豆子；咖啡豆
+⚙️|grinder|n.|磨豆機
+☕|espresso|n.|濃縮咖啡
+🥛|milk|n.|牛奶
+🫧|froth|v.|打奶泡
+🌡️|steam|v.|用蒸氣加熱
+🥤|cup|n.|杯子
+🧢|lid|n.|杯蓋
+📦|takeaway|adj.|外帶的
+🍽️|tray|n.|托盤
+🥐|pastry|n.|酥皮點心
+🥪|sandwich|n.|三明治
+🍰|cake|n.|蛋糕
+🧁|muffin|n.|馬芬
+💳|register|n.|收銀機
+🧾|receipt|n.|收據
+💵|change|n.|找的零錢
+🫙|tip|n.|小費
+🧽|wipe|v.|擦拭
+🧹|sweep|v.|掃地
+🗑️|bin|n.|垃圾桶（澳洲說法）
+🍯|sugar|n.|糖
+🍵|tea|n.|茶
+🧊|iced|adj.|加冰的
+🔥|hot|adj.|熱的
+⏰|rush|n.|尖峰時段
+📋|order|n.|點單
+🙋|customer|n.|客人
+👩‍🍳|barista|n.|咖啡師
+"""),
 ]
