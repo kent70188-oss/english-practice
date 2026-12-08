@@ -239,3 +239,22 @@ TIP: yet 通常放句尾，already 和 still 通常放在動詞前面。「還�
 Q: 「你吃過了沒？」 || *Have you eaten yet? || Have you eaten already yet? || Have you still eaten? || 問「了沒」用 yet，放句尾。
 Q: 「我還在等公車」？ || *I'm still waiting for the bus. || I'm yet waiting for the bus. || I'm already waiting for the bus. || 狀態持續用 still。
 Q: 「我已經寄出去了」？ || *I've already sent it. || I've yet sent it. || I've still sent it. || 已經完成用 already。
+
+=== come-go|come 和 go（來、去）|🚶|初級
+go 是「離開說話的人、往別的地方去」，come 是「往說話的人、或聽話的人那邊去」。中文說「我馬上過去」，英文反而常說 I'm coming。
+
+## go：去別的地方
+> I go to work by train. || 我搭火車上班。
+> Let's go to the beach this weekend. || 這週末我們去海邊吧。
+
+## come：往對方那邊
+> Can you come to my place for dinner? || 你可以來我家吃晚餐嗎？
+> Dinner's ready! — Coming! || 晚餐好了！——來了！
+
+## 一起去：come with
+> We're going to the market. Do you want to come? || 我們要去市集，你要一起來嗎？
+
+TIP: 有人叫你、或你要去對方那裡時，說 I'm coming（我過去了），不說 I'm going。 I'm going 聽起來像「我要走了」。
+Q: 室友在樓下叫你吃飯，你要回？ || *Coming! || Going! || Go! || 往叫你的人那邊去用 come。
+Q: 「你要跟我們一起來嗎？」 || *Do you want to come with us? || Do you want to go with us come? || Do you come us? || 邀請對方加入用 come with us。
+Q: 「我每天走路去學校」？ || *I walk to school every day. || I come walking school every day. || I go walk to school every day. || walk to＝走路去，不用再加 go。

@@ -49,7 +49,7 @@
 1. Actions 最近幾次有沒有失敗：`gh run list -w update.yml`，看 log 裡的 `✗`。
 2. 資料：逐字稿缺中文、簡體字、時間軸倒退或對到比例 <60%、片頭有沒有補、單字發音檔是否存在、新節目抓不抓得到（RSS 失效或 itunes-search 找錯節目）。
 3. 手機版（390×844）：每個分頁、每個按鈕點一次，沒有錯誤、不超出畫面、沒有 undefined／NaN。
-4. 自己寫的內容（教學、情境對話、場景單字例句）：使用者叫 Sebastian，例句裡代表「你／我自己」的人名一律用 Sebastian（暱稱 Seb，需要姓氏時用 Sebastian Chen）；考古題原文不改。
+4. 自己寫的內容（教學、情境對話、場景單字例句）：使用者叫 Sebastian，例句裡代表「你／我自己」的人名一律用 Sebastian（暱稱 Seb，需要姓氏時用 Sebastian Cennius，全名 Sebastian Gaius Cennius（Gaius 是中間名））；考古題原文不改。
 5. 考卷清單（data/catalog.json）不能變少：考試網站暫時連不上時 build_web_data.py 會保留舊的。
 6. 上網找：澳洲各方面、澳洲打工度假各方面、一般英語學習的新 Podcast（加到 `desktop/core/podcast.py`，同時寫進 `desktop/README.md`「下一版」，先確認 RSS 能開、是英文、還在更新）；大考中心、心測中心、統測、警專的新英文考卷。
 

@@ -15,9 +15,12 @@ async function loadManifest() {
   if (!r.ok) throw new Error('讀不到離線清單');
   return (manifest = await r.json());
 }
+// 手機裡已經存了哪些檔案：iPhone 上 caches.keys() 幾千個檔案要好幾秒，只讀一次，之後自己記
+let haveCache = null;
 async function haveSet() {
+  if (haveCache) return haveCache;
   const c = await caches.open(OFF);
-  return new Set((await c.keys()).map((r) => r.url));
+  return (haveCache = new Set((await c.keys()).map((r) => r.url)));
 }
 
 // ---------- 整包下載 ----------
@@ -25,6 +28,7 @@ async function downloadPack(p) {
   const c = await caches.open(OFF);
   const have = await haveSet();
   const todo = p.files.filter((f) => !have.has(dataUrl(f)));
+  if (!todo.length) return render();
   Object.assign(job, { pack: p.id, stop: false, done: p.files.length - todo.length, total: p.files.length, fail: 0 });
   navigator.storage?.persist?.().catch(() => {});
   render();
@@ -36,8 +40,10 @@ async function downloadPack(p) {
         const res = await fetch(dataUrl(f), { cache: 'no-cache' });
         if (!res.ok) throw new Error(res.status);
         await c.put(dataUrl(f), res);
-      } catch {
+        have.add(dataUrl(f));
+      } catch (e) {
         job.fail++;
+        if (e?.name === 'QuotaExceededError') (job.stop = true), (job.full = true);
       }
       job.done++;
       if (job.done % 20 === 0 || job.done === job.total) progress();
@@ -47,12 +53,14 @@ async function downloadPack(p) {
   const stopped = job.stop;
   job.pack = null;
   await render();
+  if (job.full) return (job.full = false), alert('手機空間不夠，沒辦法再存了。可以先刪掉其他不用的離線資料。');
   if (!stopped && job.fail) alert(`「${p.name}」有 ${job.fail} 個檔案沒下載成功，可以再按一次「繼續下載」補齊。`);
 }
 async function removePack(p) {
   if (!confirm(`要刪掉手機裡的「${p.name}」嗎？刪掉後沒網路就不能用，有網路時一樣可以正常使用。`)) return;
   const c = await caches.open(OFF);
   await Promise.all(p.files.map((f) => c.delete(dataUrl(f))));
+  haveCache = null;
   render();
 }
 function progress() {
@@ -96,7 +104,12 @@ document.addEventListener('click', async (e) => {
   if (!b || !b.closest('#off-box')) return;
   const p = manifest?.packs.find((x) => x.id === b.closest('[data-pack]').dataset.pack);
   if (!p) return;
-  if (b.dataset.off === 'get') downloadPack(p);
+  if (b.dataset.off === 'get') {
+    // 先讓按鈕馬上有反應，iPhone 讀已存清單要幾秒
+    b.disabled = true;
+    b.textContent = '準備中…';
+    downloadPack(p).catch((err) => ((job.pack = null), render(), alert('下載失敗：' + (err?.message || err))));
+  }
   if (b.dataset.off === 'stop') (job.stop = true), (b.disabled = true);
   if (b.dataset.off === 'del') removePack(p);
 });
@@ -109,9 +122,13 @@ function mount() {
   render();
 }
 // 打開「設定」時更新
+// 只在「設定」從看不到變成看得到的那一次更新（以前任何畫面變化都重畫，按鈕會在按下去的瞬間被換掉，按了沒反應）
+let shown = false;
 new MutationObserver(() => {
   const v = $('#view-settings');
-  if (v && !v.classList.contains('hidden')) mount(), render();
+  const now = !!v && !v.classList.contains('hidden');
+  if (now && !shown) mount(), render();
+  shown = now;
 }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
 mount();
 
@@ -123,8 +140,7 @@ window.EP_OFFLINE = {
     return !!(await c.match(audio));
   },
   async list() {
-    const c = await caches.open(OFF);
-    return new Set((await c.keys()).map((r) => r.url));
+    return new Set(await haveSet());
   },
   async save(audio, onProgress) {
     const res = await fetch(audio, { mode: 'cors' }).catch(() => null);
@@ -143,9 +159,11 @@ window.EP_OFFLINE = {
     const type = res.headers.get('Content-Type') || 'audio/mpeg';
     navigator.storage?.persist?.().catch(() => {});
     await (await caches.open(OFF)).put(audio, new Response(new Blob(parts, { type }), { headers: { 'Content-Type': type } }));
+    haveCache?.add(new Request(audio).url);
     return got;
   },
   async remove(audio) {
     await (await caches.open(OFF)).delete(audio);
+    haveCache?.delete(new Request(audio).url);
   },
 };

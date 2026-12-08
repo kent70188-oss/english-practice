@@ -62,7 +62,7 @@ R: *I've had a bad cough for about a week. || 我咳嗽得很厲害，大概一�
 O: We have a spot at 3:15 this afternoon. Does that suit you? || 今天下午 3 點 15 分有空檔。這個時間可以嗎？
 R: *Yes, 3:15 is fine. How much does it cost? || 可以，3 點 15 分沒問題。看診要多少錢？ || Suit? I have no suit. || 3:15 is a number. || Does that suit you? 是問「這時間適合你嗎」，不是西裝。沒有 Medicare 的人看診要自費，先問費用比較好。
 O: It's 85 dollars for a standard visit. Can I have your full name? || 一般看診是 85 元。可以告訴我你的全名嗎？
-R: *It's Sebastian Chen. That's C-H-E-N. || 我叫 Sebastian Chen。拼法是 C-H-E-N。 || My name is long. || Sebastian, OK? || 報名字時把姓拼出來，對方才不會打錯。
+R: *It's Sebastian Cennius. That's C-E-N-N-I-U-S. || 我叫 Sebastian Cennius，姓的拼法是 C-E-N-N-I-U-S。 || My name is long. || Sebastian, OK? || 報名字時把姓拼出來，對方才不會打錯。
 O: Thanks, Sebastian. See you at 3:15. || 謝謝你，Sebastian。3 點 15 分見。
 R: *Thank you. See you then. || 謝謝。到時候見。 || OK. || Goodbye doctor. || See you then＝到時候見，約好時間後很常用。
 
@@ -113,3 +113,19 @@ O: I'll lodge the claim today. It usually takes a few business days. || 我今�
 R: *Thanks. Should I send you my bank details by email? || 謝謝。我需要把銀行帳戶資料用電子郵件寄給你嗎？ || OK, few days bad. || Why so slow? || 主動確認要提供什麼資料，押金才能快一點退到帳戶。
 O: Yes, please. And leave me your new address too. || 好，麻煩你。也留一下你的新地址給我。
 R: *No problem. Thanks for your help, Mark. || 沒問題。謝謝你的幫忙，Mark。 || Bye bye house. || I have no address. || 最後道謝，留下好印象，以後找房子需要推薦信也比較好開口。
+
+=== dentist|看牙醫|🦷|牙醫診所櫃檯 Jess
+你牙齒很痛，走進一間牙醫診所想看診。
+
+O: Hi there, how can I help you? || 你好，有什麼需要幫忙的嗎？
+R: *Hi, I've got a really bad toothache. Can I see a dentist today? || 嗨，我牙齒很痛，今天可以看牙醫嗎？ || Tooth. Pain. Now. || I want a new tooth. || 說清楚哪裡不舒服、想要什麼時候看，櫃檯才好安排。toothache＝牙痛。
+O: We've got a spot at 2:30. Have you been here before? || 2 點半有空檔。你以前來過嗎？
+R: *No, this is my first visit. || 沒有，這是我第一次來。 || Yes, I have been to dentist. || I go here before tomorrow. || 第一次來的病人要填資料，先說清楚。
+O: No worries. Do you have private health insurance? || 沒問題。你有私人健康保險嗎？
+R: *Yes, I have overseas visitor cover. Here's my card. || 有，我有海外訪客保險，這是我的卡。 || Insurance is what? || No money, no card. || 打工度假的保險通常叫 overseas visitor cover；看牙不一定有給付，先拿卡出來問。
+O: Thanks. A check-up and X-ray will be about 180 dollars. Is that OK? || 謝謝。檢查加 X 光大約 180 元，可以嗎？
+R: *That's fine. Will my insurance cover any of it? || 可以。我的保險能給付一部分嗎？ || 180 is too much, change price. || OK OK whatever. || 澳洲看牙很貴，先問保險能不能給付比較保險。cover＝給付。
+O: I'll check for you. Could you fill in this form while you wait? || 我幫你查一下。你等的時候可以先填這張表嗎？
+R: *Sure. Should I write down any medicines I'm taking? || 好。我要寫下我正在吃的藥嗎？ || I no write. || Form later. || 填表時記得寫上正在吃的藥和過敏，醫生才能安全治療。
+O: Yes, please, and any allergies too. The dentist will call you soon. || 好，麻煩你，也寫上過敏。牙醫等一下會叫你。
+R: *Thank you. I'll take a seat over there. || 謝謝，我去那邊坐。 || Fast please. || Where is dentist hiding? || 道謝後安靜等候叫號就好。

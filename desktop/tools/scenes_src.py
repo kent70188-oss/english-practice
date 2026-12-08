@@ -622,4 +622,36 @@ SCENES = [
 🪣|bucket|n.|水桶
 🚑|sting|v.|螫；叮
 """),
+    ("camping", "au", "露營", "⛺", "露營、自駕、國家公園會用到的字", """
+⛺|tent|n.|帳篷
+🏕️|campsite|n.|營地
+🛏️|sleeping bag|n.|睡袋
+🔦|torch|n.|手電筒（澳洲說法，美式 flashlight）
+🔥|campfire|n.|營火
+🪵|firewood|n.|木柴
+🍳|stove|n.|爐子
+🥫|can|n.|罐頭
+🧊|cooler|n.|保冷箱（澳洲人常叫 esky）
+💧|tap|n.|水龍頭
+🚻|toilet|n.|廁所
+🚿|shower|n.|淋浴
+🦟|mosquito|n.|蚊子
+🧴|repellent|n.|防蚊液
+🐍|snake|n.|蛇
+🕷️|spider|n.|蜘蛛
+🦘|kangaroo|n.|袋鼠
+🌲|bush|n.|叢林（澳洲說法，指野外）
+🥾|hike|v.|健行
+🗺️|track|n.|步道（澳洲說法，trail）
+⛰️|lookout|n.|觀景台
+🌌|stars|n.|星星
+🌙|night|n.|夜晚
+🚙|caravan|n.|露營拖車
+🔌|power|n.|電；電源
+🎒|backpack|n.|背包
+🧭|map|n.|地圖
+📵|signal|n.|訊號
+🧯|fire ban|n.|禁火令
+🏞️|national park|n.|國家公園
+"""),
 ]

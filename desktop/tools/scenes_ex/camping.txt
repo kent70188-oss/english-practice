@@ -1,0 +1,30 @@
+tent|It took us an hour to put up the tent. || 我們花了一個小時才把帳篷搭好。
+campsite|We booked a campsite near the river. || 我們訂了河邊的營地。
+sleeping bag|Bring a warm sleeping bag. It gets cold at night. || 帶一個保暖的睡袋，晚上會變冷。
+torch|Don't forget a torch for the toilet at night. || 別忘了帶手電筒，晚上上廁所要用。
+campfire|We cooked sausages over the campfire. || 我們在營火上烤香腸。
+firewood|You can buy firewood at the front office. || 可以在櫃檯買木柴。
+stove|We made noodles on a small gas stove. || 我們用小瓦斯爐煮麵。
+can|Bring a can opener for the canned food. || 帶個開罐器開罐頭。
+cooler|Keep the milk in the cooler with some ice. || 把牛奶和冰塊一起放在保冷箱裡。
+tap|The water from this tap is not safe to drink. || 這個水龍頭的水不能喝。
+toilet|The toilet block is next to the car park. || 廁所在停車場旁邊。
+shower|The hot shower costs two dollars for five minutes. || 熱水淋浴五分鐘兩塊錢。
+mosquito|The mosquitoes were terrible near the lake. || 湖邊的蚊子很可怕。
+repellent|Put on some repellent before the sun goes down. || 太陽下山前先擦防蚊液。
+snake|If you see a snake, stay still and let it go away. || 看到蛇的話站著別動，讓牠自己離開。
+spider|Check your shoes for spiders in the morning. || 早上穿鞋前先看裡面有沒有蜘蛛。
+kangaroo|A kangaroo came right up to our tent. || 有一隻袋鼠直接走到我們帳篷旁邊。
+bush|We spent three nights camping in the bush. || 我們在野外露營了三個晚上。
+hike|Let's hike to the waterfall tomorrow morning. || 我們明天早上走去瀑布吧。
+track|Stay on the track. It's easy to get lost. || 走在步道上，很容易迷路。
+lookout|The view from the lookout is amazing. || 觀景台的風景超美。
+stars|You can see so many stars out here. || 在這裡可以看到好多星星。
+night|It drops to five degrees at night. || 晚上會降到五度。
+caravan|They're driving around Australia in a caravan. || 他們開著露營拖車環澳。
+power|Does this site have power? I need to charge my phone. || 這個營位有電嗎？我需要幫手機充電。
+backpack|My backpack is too heavy for a long hike. || 我的背包太重，不適合長距離健行。
+map|Take a paper map. There's no internet here. || 帶張紙本地圖，這裡沒有網路。
+signal|I've got no signal. Can you call the ranger? || 我沒有訊號，你可以打給巡山員嗎？
+fire ban|There's a total fire ban today, so no campfires. || 今天全面禁火，不能生營火。
+national park|You need a pass to camp in the national park. || 在國家公園露營需要通行證。

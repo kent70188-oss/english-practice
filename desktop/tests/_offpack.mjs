@@ -1,0 +1,21 @@
+// 離線：App 本身裝好就能離線打開每一頁；設定裡可以下載資料包；Podcast 可以一集一集存到手機、沒網路也能播（含拖動進度條）
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.mp3': 'audio/mpeg' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8861, r));
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+await ctx.route((u) => u.protocol === 'https:' && !/googleapis|mymemory|dictionaryapi|github|youtube|ytimg/.test(u.host), (r) => r.fulfill({ status: 200, headers: { 'content-type': 'audio/mpeg', 'access-control-allow-origin': '*' }, body: fs.readFileSync('/tmp/test70.mp4') }));
+const page = await ctx.newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
+page.on('console', (m) => console.log('CON', m.type(), m.text().slice(0, 200)));
+await page.goto('http://localhost:8861/'); await page.waitForTimeout(3000);
+await page.evaluate(() => document.querySelector('.nav [data-tab=settings]').click()); await page.waitForTimeout(2500);
+const packs = await page.evaluate(() => [...document.querySelectorAll('.off-pack')].map((p) => p.dataset.pack + ':' + p.querySelector('.off-state').innerText));
+console.log(packs);
+await page.click('.off-pack[data-pack="exsay"] [data-off="get"]').catch((e) => console.log('click err', e.message.slice(0, 200)));
+await page.waitForTimeout(4000);
+console.log(await page.evaluate(() => [...document.querySelectorAll('.off-pack')].map((p) => p.dataset.pack + ':' + p.querySelector('.off-state').innerText)));
+await b.close(); server.close();

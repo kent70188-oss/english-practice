@@ -425,3 +425,22 @@ TIP: 祈使句聽起來比較直接，加上 please 或改成 Could you…? 會�
 Q: 「不要碰那台機器」？ || *Don't touch that machine. || No touch that machine. || Not touching that machine. || 否定的祈使句用 Don't + 原形動詞。
 Q: 「請把門關上」？ || *Please close the door. || Please closing the door. || Please to close the door. || 祈使句用動詞原形，please 放前面或後面都可以。
 Q: 「我們走路去吧」？ || *Let's walk. || Let's walking. || Let we walk. || Let's 後面接原形動詞。
+
+=== conjunctions|連接詞：and、but、so、because|🔗|初級
+連接詞可以把兩個短句接成一句長句，講話聽起來更自然。最常用的四個：and（而且）、but（但是）、so（所以）、because（因為）。
+
+## and、but：加上、轉折
+> I work at a café and I study English at night. || 我在咖啡店工作，晚上學英文。
+> The room is small but the rent is cheap. || 房間很小，但房租很便宜。
+
+## so、because：結果、原因
+> It was raining, so I took the bus. || 在下雨，所以我搭公車。
+> I took the bus because it was raining. || 我搭公車，因為在下雨。
+
+## 中文習慣要注意
+> Because I was tired, I went to bed early. || 因為我很累，所以早早就去睡了。
+
+TIP: 中文說「因為……所以……」，英文只能選一個：because 或 so，不能兩個一起用。Because I was tired, so I… 是錯的。
+Q: 哪一句正確？ || *Because it was late, I took a taxi. || Because it was late, so I took a taxi. || Because late, so taxi. || because 和 so 只能用一個。
+Q: 「我很想去，但我要上班」？ || *I want to go, but I have to work. || I want to go, so I have to work. || I want to go, because I have to work. || 轉折用 but。
+Q: 「我餓了，所以我買了一個三明治」？ || *I was hungry, so I bought a sandwich. || I was hungry, but I bought a sandwich. || I was hungry because I bought a sandwich. || 結果用 so。
