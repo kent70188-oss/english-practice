@@ -555,3 +555,24 @@ TIP: 把客人點的東西完整複述一次（So that's…），是避免做錯
 Q: 想問客人「內用還是外帶？」 || *For here or to take away? || Eat here or go out? || Inside or outside drink? || 澳洲常說 take away，美式說 to go。
 Q: 跟客人確認點單，開頭可以說？ || *So that's one flat white… || So you want what? || Say again your coffee. || So that's… 把點單複述一次。
 Q: 請客人感應信用卡，說？ || *Tap your card whenever you're ready. || Touch money here. || Give me your card now. || tap＝感應付款，澳洲幾乎都用感應。
+
+=== pharmacy|藥局買藥、問藥劑師|💊|初級
+在澳洲，感冒、頭痛、過敏這類小毛病，很多人先去藥局（chemist／pharmacy）問藥劑師（pharmacist）。有些藥要先跟藥劑師說明症狀才拿得到，學會描述症狀很重要。
+
+## 描述症狀
+> I've had a sore throat and a runny nose for two days. || 我喉嚨痛、流鼻水兩天了。
+> I've got a headache and I feel a bit dizzy. || 我頭痛，還有點頭暈。
+> I think I'm allergic to something. My eyes are itchy. || 我好像對什麼東西過敏，眼睛很癢。
+
+## 問怎麼吃
+> How often should I take it? || 這要多久吃一次？
+> Can I take it with food? || 可以跟食物一起吃嗎？
+> Will it make me drowsy? || 吃了會想睡嗎？
+
+## 領處方藥
+> I'd like to fill this prescription, please. || 我想領這張處方的藥。
+
+TIP: 澳洲的藥局常叫 chemist。說症狀時用 I've had… for (時間)，藥劑師就知道持續多久了。drowsy＝想睡，開車或上班前要特別問。
+Q: 「我咳嗽三天了」？ || *I've had a cough for three days. || I cough three days ago. || I have cough since three days. || 持續到現在用 I've had… for…。
+Q: 想問「這要多久吃一次？」 || *How often should I take it? || How long I eat it? || When many times? || How often＝多久一次。
+Q: 拿醫生的處方去領藥，要說？ || *I'd like to fill this prescription. || I want to buy this paper. || Please read my doctor. || fill a prescription＝依處方領藥。

@@ -1,0 +1,30 @@
+gym|I go to the gym three times a week after work. || 我每週下班後去健身房三次。
+membership|How much is a monthly membership? || 一個月的會員多少錢？
+contract|Is there a contract, or can I cancel anytime? || 有綁約嗎？還是隨時可以取消？
+treadmill|I run on the treadmill for twenty minutes. || 我在跑步機上跑二十分鐘。
+bike|The spin class uses special bikes. || 飛輪課用的是特別的腳踏車。
+weights|Put the weights back on the rack when you finish. || 用完把重量器材放回架子上。
+muscle|My leg muscles are sore after yesterday's class. || 昨天上完課，我的腿部肌肉很痠。
+rep|Do twelve reps, then rest for a minute. || 做十二下，然後休息一分鐘。
+set|Let's do three sets of this exercise. || 這個動作我們做三組。
+stretch|Always stretch after a long run. || 長跑完一定要伸展。
+warm up|Warm up for five minutes before you lift. || 舉重前先暖身五分鐘。
+cool down|We'll cool down with some slow walking. || 我們慢走一下來收操。
+breathe|Don't hold your breath. Breathe out when you push. || 不要憋氣，推的時候吐氣。
+sweat|Please wipe the machine if you sweat on it. || 如果流汗滴在機器上，請擦乾淨。
+towel|You need to bring a towel to use the machines. || 用機器要自己帶毛巾。
+locker|Lock your phone and wallet in a locker. || 把手機和錢包鎖在置物櫃裡。
+change room|The change room has free showers. || 更衣室有免費的淋浴間。
+water bottle|Fill up your water bottle at the fountain. || 在飲水機把水壺裝滿。
+sneakers|You can't train in sandals. Wear sneakers. || 不能穿拖鞋運動，要穿運動鞋。
+trainer|My trainer helps me with my form. || 我的教練幫我調整動作姿勢。
+class|The yoga class starts at 6 pm. || 瑜伽課晚上六點開始。
+yoga|Yoga is good for my back. || 瑜伽對我的背很好。
+pool|The pool is closed for cleaning today. || 游泳池今天清潔，不開放。
+timer|Set a timer for a one-minute rest. || 設一分鐘的計時器休息。
+injury|Tell the trainer if you have any injuries. || 如果有受傷要跟教練說。
+knee|Keep your knees behind your toes when you squat. || 深蹲時膝蓋不要超過腳尖。
+back|Keep your back straight. || 背要打直。
+protein|He drinks a protein shake after training. || 他練完會喝一杯蛋白質飲。
+weight|I want to lose some weight before summer. || 我想在夏天前減一點體重。
+goal|My goal is to run five kilometres without stopping. || 我的目標是不停地跑完五公里。

@@ -465,3 +465,23 @@ TIP: want、need、decide、plan、hope 接 to；enjoy、mind、finish、avoid�
 Q: 「我很喜歡衝浪」？ || *I enjoy surfing. || I enjoy to surf. || I enjoy surf. || enjoy 後面接 -ing。
 Q: 「我打算存錢」？ || *I plan to save money. || I plan saving money. || I plan save money. || plan 後面接 to + 原形。
 Q: 有人問 Do you mind if I sit here? 你不介意，要說？ || *No, not at all. || Yes, sure. || Yes, I mind. || mind＝介意，「不介意」要用 No 回答。
+
+=== possessive-s|所有格 's：Tom's car、my friend's house|🏷️|初級
+英文說「某人的東西」，最常用的方法是在名字後面加 's。複數名詞已經有 s 的話，只加一撇（the students' books）。
+
+## 名字或人 + 's
+> This is Sebastian's room. || 這是 Sebastian 的房間。
+> My manager's name is Sarah. || 我主管的名字是 Sarah。
+
+## 複數：只加 '
+> The workers' break room is upstairs. || 員工休息室在樓上。
+> My parents' house is in Taichung. || 我爸媽的房子在台中。
+
+## 東西的部分：常用 of
+> the end of the street || 這條街的盡頭
+> the top of the page || 這一頁的上方
+
+TIP: it's 是 it is 的縮寫，its 才是「它的」：Its color is blue.（它的顏色是藍色。）這兩個很常寫錯。
+Q: 「這是我朋友的車」？ || *This is my friend's car. || This is my friend car. || This is car of my friend's. || 人的東西用 's。
+Q: 「我爸媽的房子」？ || *my parents' house || my parent's houses || my parents's house || 複數 parents 已經有 s，只加 '。
+Q: 「這隻狗喜歡它的玩具」？ || *The dog loves its toy. || The dog loves it's toy. || The dog loves it toy. || its＝它的；it's＝it is。

@@ -258,3 +258,23 @@ TIP: 有人叫你、或你要去對方那裡時，說 I'm coming（我過去了�
 Q: 室友在樓下叫你吃飯，你要回？ || *Coming! || Going! || Go! || 往叫你的人那邊去用 come。
 Q: 「你要跟我們一起來嗎？」 || *Do you want to come with us? || Do you want to go with us come? || Do you come us? || 邀請對方加入用 come with us。
 Q: 「我每天走路去學校」？ || *I walk to school every day. || I come walking school every day. || I go walk to school every day. || walk to＝走路去，不用再加 go。
+
+=== speak-talk|speak 和 talk（說、講）|🗣️|初級
+speak 和 talk 都是「說話」，但 speak 比較正式，也用在「會說某種語言」；talk 比較口語，強調「跟人聊天、討論」。
+
+## speak：語言、正式場合
+> Do you speak Mandarin? || 你會說中文嗎？
+> Can I speak to the manager, please? || 我可以跟經理說話嗎？（電話、客訴常用）
+
+## talk：聊天、討論
+> We talked for hours last night. || 我們昨晚聊了好幾個小時。
+> Can we talk about my roster? || 我們可以談一下我的班表嗎？
+
+## 固定說法
+> Speak up, please. I can't hear you. || 請大聲一點，我聽不到。
+> Let's talk later. || 我們晚點再聊。
+
+TIP: 說「會說某種語言」一定用 speak：I speak English，不說 I talk English。talk 後面通常接 to／with（跟誰）或 about（談什麼）。
+Q: 「我會說一點英文」？ || *I speak a little English. || I talk a little English. || I say a little English. || 語言用 speak。
+Q: 「我們可以談一下薪水嗎？」 || *Can we talk about my pay? || Can we speak my pay? || Can we say about my pay? || 討論某件事用 talk about。
+Q: 電話裡想找經理，比較正式的說法？ || *Can I speak to the manager? || Can I talk the manager? || Give me manager. || 正式場合用 speak to。

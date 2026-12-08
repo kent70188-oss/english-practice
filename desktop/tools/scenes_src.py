@@ -686,4 +686,36 @@ SCENES = [
 🙋|customer|n.|客人
 👩‍🍳|barista|n.|咖啡師
 """),
+    ("gym", "au", "健身房", "🏋️", "辦健身房會員、上課、運動會用到的字", """
+🏋️|gym|n.|健身房
+🪪|membership|n.|會員資格
+📝|contract|n.|合約
+🏃|treadmill|n.|跑步機
+🚴|bike|n.|腳踏車；飛輪車
+🏋️|weights|n.|啞鈴、槓片等重量器材
+💪|muscle|n.|肌肉
+🔁|rep|n.|（動作的）一下
+🔢|set|n.|組
+🧘|stretch|v.|伸展
+🔥|warm up|v.|暖身
+❄️|cool down|v.|緩和、收操
+🫁|breathe|v.|呼吸
+💦|sweat|v.|流汗
+🧴|towel|n.|毛巾
+🔒|locker|n.|置物櫃
+🚿|change room|n.|更衣室
+💧|water bottle|n.|水壺
+👟|sneakers|n.|運動鞋
+🧑‍🏫|trainer|n.|教練
+📅|class|n.|團體課
+🧘|yoga|n.|瑜伽
+🏊|pool|n.|游泳池
+⏱️|timer|n.|計時器
+🩹|injury|n.|受傷
+🦵|knee|n.|膝蓋
+🔙|back|n.|背
+🥤|protein|n.|蛋白質
+⚖️|weight|n.|體重
+🎯|goal|n.|目標
+"""),
 ]

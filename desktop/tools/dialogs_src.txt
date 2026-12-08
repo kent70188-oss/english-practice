@@ -145,3 +145,17 @@ O: No worries. It comes with a full tank. Please return it full. || 沒問題。
 R: *Got it. Is it petrol or diesel? || 了解。是加汽油還是柴油？ || I return it empty. || Who pays the petrol? Not me. || 加錯油會弄壞引擎，一定要先問清楚。petrol＝汽油（澳洲說法）。
 O: It's unleaded petrol. Here are the keys. It's in bay 12. || 加無鉛汽油。這是鑰匙，車停在 12 號車位。
 R: *Thanks. Should I take photos of any scratches before I leave? || 謝謝。我出發前要先把刮痕拍照嗎？ || Bye, I go now. || Keys? I don't need keys. || 取車前把原本就有的刮痕拍下來，還車時才不會被誤會要賠錢。
+
+=== supermarket|超市問店員|🛒|超市店員 Chloe
+你在澳洲的大超市找不到要買的東西，去問店員。
+
+O: Hi, are you finding everything OK? || 嗨，東西都找得到嗎？
+R: *Actually, I'm looking for rice noodles. Where can I find them? || 其實我在找米粉，在哪裡可以找到？ || Yes, no, maybe. || Noodles where are? || 店員主動問時，順勢說出你要找的東西，用 Where can I find…? 最自然。
+O: They're in aisle 7, with the Asian foods, on the bottom shelf. || 在第 7 走道的亞洲食品區，最下層。
+R: *Great, thanks. Do you also sell fresh tofu? || 太好了，謝謝。你們也有賣新鮮豆腐嗎？ || Aisle? What is aisle? I go now. || Thanks, give me tofu also. || aisle＝走道。順便問其他東西，用 Do you sell…? 有禮貌。
+O: Yes, it's in the fridge next to the dairy section. || 有，在乳製品區旁邊的冰櫃。
+R: *Perfect. And is this on special this week? || 太好了。這個這週有特價嗎？ || This price is too high, change it. || Special? I am special. || on special＝特價（澳洲說法），看到黃色價格標籤通常就是特價。
+O: Yes, it's half price until Tuesday. || 有，半價到星期二。
+R: *Awesome. I'll grab two then. Where are the self-serve checkouts? || 太棒了，那我拿兩個。自助結帳在哪裡？ || Two half price, so free? || I don't want to pay. || grab＝拿（口語）。自助結帳叫 self-serve checkouts。
+O: Just at the front, on your left. Do you need a bag? They're 25 cents. || 就在前面左手邊。你需要袋子嗎？一個 25 分。
+R: *No thanks, I brought my own bag. || 不用了，謝謝，我有帶自己的袋子。 || Bag is free in Taiwan. || Give me ten bags free. || 澳洲大超市的塑膠袋要錢，記得自備購物袋。
