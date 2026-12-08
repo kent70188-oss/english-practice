@@ -1,6 +1,7 @@
 // 句子／作文批改：打英文句子或短文，用 LanguageTool 免費服務檢查文法、拼字、時態、標點，
 // 錯的地方標出來，給建議改法和中文說明，可以一鍵套用。要有網路；草稿存在手機（localStorage）。
-import { ctx, $, esc, speak } from './ui.js';
+import { ctx, $, esc, speak, todayKey } from './ui.js';
+import { PROMPTS } from './writing_prompts.js';
 
 const KEY = 'ep-writing';
 const MAX = 3000;
@@ -15,12 +16,22 @@ const EXAMPLES = [
   'I have been to Sydney last year. It was a amazing trip.',
 ];
 
-const W = { open: false, text: '', lang: 'en-US', res: null, busy: false, err: '', zh: {}, done: {} };
+const W = { open: false, text: '', lang: 'en-US', res: null, busy: false, err: '', zh: {}, done: {}, skip: 0, ans: false };
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || '{}');
   W.text = s.draft || '';
   W.lang = s.lang || 'en-US';
 } catch {}
+// 每日寫作題目：照日期輪流，「換一題」往下一題
+const dayNo = () => Math.floor(Date.parse(todayKey() + 'T00:00:00Z') / 864e5);
+const prompt = () => PROMPTS[(((dayNo() + W.skip) % PROMPTS.length) + PROMPTS.length) % PROMPTS.length];
+function promptHtml() {
+  const p = prompt();
+  return `<section class="wr-prompt"><p class="wr-ptitle"><b>${W.skip ? '換一題' : '今日題目'}</b>　${esc(p.t)}</p>
+    <p class="wr-words">可以用：${p.w.map((w) => `<span class="wr-w">${esc(w)}</span>`).join('')}</p>
+    <div class="wr-btns"><button class="btn subtle sm" data-wrnext>換一題</button><button class="btn subtle sm" data-wrans>${W.ans ? '收起參考寫法' : '看參考寫法'}</button></div>
+    ${W.ans ? `<div class="wr-ans"><p lang="en">${esc(p.a)}</p><button class="btn subtle sm" data-wrsayans>🔊 聽參考寫法</button><p class="muted">參考寫法只是其中一種寫法，先自己寫寫看再對照。</p></div>` : ''}</section>`;
+}
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ draft: W.text, lang: W.lang })); } catch {} };
 let rerender = () => {};
 export const setWriteRender = (fn) => (rerender = fn);
@@ -52,8 +63,9 @@ export function writeHtml() {
   const left = ms.filter((_, i) => !W.done[i]);
   return `<div class="ls-top"><button class="btn subtle sm" data-wrback>← 回到課程列表</button><span class="muted">✍️ 句子／作文批改</span></div>
   <article class="ls-lesson wr">
-    <p class="muted wr-note">用英文寫你想說的話，按「檢查」。抓得到拼字、主詞動詞不一致、時態、冠詞、標點這類錯誤；用字自不自然、文章結構這些它不會評。檢查時你打的文字會傳到 LanguageTool（免費英文檢查服務）。</p>
-    <textarea id="wr-text" class="wr-text" lang="en" spellcheck="false" autocapitalize="sentences" autocomplete="off" maxlength="${MAX}" rows="7" placeholder="例如：Yesterday I go to the beach with my friends.">${esc(W.text)}</textarea>
+    ${promptHtml()}
+    <p class="muted wr-note">照題目寫，或寫任何你想說的話，按「檢查」。抓得到拼字、主詞動詞不一致、時態、冠詞、標點這類錯誤；用字自不自然、文章結構這些它不會評。檢查時你打的文字會傳到 LanguageTool（免費英文檢查服務）。</p>
+    <textarea id="wr-text" class="wr-text" lang="en" spellcheck="false" autocapitalize="sentences" autocomplete="off" maxlength="${MAX}" rows="7" placeholder="在這裡用英文寫……">${esc(W.text)}</textarea>
     <div class="wr-bar"><small class="muted" id="wr-count">${n}／${MAX} 字元</small>
       <label class="wr-lang">拼字<select id="wr-lang"><option value="en-US"${W.lang === 'en-US' ? ' selected' : ''}>美式（學校教的）</option><option value="en-AU"${W.lang === 'en-AU' ? ' selected' : ''}>澳洲</option></select></label></div>
     <div class="wr-btns"><button class="btn accent" data-wrcheck ${W.busy ? 'disabled' : ''}>${W.busy ? '檢查中…' : '檢查'}</button>
@@ -117,6 +129,9 @@ document.addEventListener('click', (e) => {
     if (!confirm('要清除你寫的內容嗎？')) return;
     return Object.assign(W, { text: '', res: null, err: '', done: {} }), keep(), rerender();
   }
+  if (e.target.closest('[data-wrnext]')) return (W.skip++), (W.ans = false), rerender();
+  if (e.target.closest('[data-wrans]')) return (W.text = $('#wr-text')?.value ?? W.text), (W.ans = !W.ans), rerender();
+  if (e.target.closest('[data-wrsayans]')) return speak(prompt().a);
   if (e.target.closest('[data-wrsay]')) return speak(($('#wr-text')?.value || W.text).trim());
   const f = e.target.closest('[data-wrfix]');
   if (f) return apply(+f.dataset.wrfix, +f.dataset.wrrep), rerender();

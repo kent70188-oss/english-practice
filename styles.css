@@ -1084,3 +1084,9 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .wr-rep { margin: 2px 0; }
 .wr-why { margin: 2px 0; }
 .wr-en { font-size: 13px; margin: 2px 0; }
+.wr-prompt { padding: 12px 14px; border-radius: 12px; background: rgba(88,166,255,.1); margin-bottom: 10px; }
+.wr-ptitle { margin: 0 0 6px; line-height: 1.6; }
+.wr-words { margin: 4px 0; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.wr-w { padding: 1px 8px; border-radius: 99px; background: rgba(127,127,127,.18); }
+.wr-ans { padding: 8px 0 0; }
+.wr-ans p[lang] { line-height: 1.6; }

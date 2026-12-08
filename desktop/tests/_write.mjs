@@ -24,6 +24,13 @@ await page.route('https://api.languagetool.org/**', async (r) => {
 await page.goto('http://localhost:8862/'); await page.waitForTimeout(2500);
 await page.evaluate(() => document.querySelector('.nav [data-tab=lessons]').click()); await page.waitForTimeout(1200);
 await page.evaluate(() => document.querySelector('[data-wropen]').click()); await page.waitForTimeout(300);
+const p1 = await page.evaluate(() => document.querySelector('.wr-ptitle')?.innerText);
+await page.fill('#wr-text', 'draft text');
+await page.evaluate(() => document.querySelector('[data-wrnext]').click()); await page.waitForTimeout(200);
+await page.evaluate(() => document.querySelector('[data-wrans]').click()); await page.waitForTimeout(200);
+const p2 = await page.evaluate(() => ({ t: document.querySelector('.wr-ptitle')?.innerText, ans: document.querySelector('.wr-ans p')?.innerText, draft: document.querySelector('#wr-text').value }));
+console.log('題目：', p1, '→', JSON.stringify(p2));
+const promptOk = !!p1 && p1 !== p2.t && p2.ans?.length > 20 && p2.draft === 'draft text';
 await page.fill('#wr-text', 'Yesterday I go to the beech with my friends.');
 await page.evaluate(() => document.querySelector('[data-wrcheck]').click()); await page.waitForTimeout(1500);
 const r1 = await page.evaluate(() => ({ n: document.querySelectorAll('.wr-item').length, mk: document.querySelectorAll('.wr-mk').length, h: document.querySelector('.wr-res h3')?.innerText, cats: [...document.querySelectorAll('.wr-item .wr-cat')].map((x) => x.innerText) }));
@@ -40,5 +47,5 @@ await page.evaluate(() => document.querySelector('[data-wropen]').click()); awai
 const draft = await page.evaluate(() => document.querySelector('#wr-text').value);
 const over = await page.evaluate(() => [...document.querySelectorAll('#lessons-body *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1).length);
 console.log('草稿：', draft, '超出畫面', over);
-console.log(r1.n === 2 && r1.mk === 2 && r2.text === 'Yesterday I went to the beach with my friends.' && draft === r2.text && !over ? 'OK' : '問題', errs);
+console.log(promptOk && r1.n === 2 && r1.mk === 2 && r2.text === 'Yesterday I went to the beach with my friends.' && draft === r2.text && !over ? 'OK' : '問題', errs);
 await b.close(); server.close();
