@@ -97,3 +97,19 @@ O: Yes, it'll be posted to your address in about a week. || 可以，大約一�
 R: *Could you send it to my hostel? I don't have a permanent address yet. || 可以寄到我住的背包客棧嗎？我還沒有固定地址。 || My address is no. || Post is slow. || 剛到澳洲常常還沒有固定地址，先問能不能寄到暫住的地方。
 O: Of course. Is there anything else I can help with? || 當然可以。還有其他需要幫忙的嗎？
 R: *Yes, what's my BSB and account number? || 有，我的分行代碼和帳號是多少？ || No thank you bye. || Help me more. || 領薪水要給老闆 BSB 和帳號，開完戶就先問清楚。
+
+=== bond-back|退租檢查、拿回押金|🔑|房屋仲介 Mark
+你要搬走了，仲介來做退租檢查（final inspection），你想順利拿回押金。
+
+O: Hi, I'm Mark from the agency. I'm here for the final inspection. || 嗨，我是仲介公司的 Mark，我來做退租檢查。
+R: *Hi Mark, come in. I've cleaned everything and the keys are on the bench. || 嗨 Mark，請進。我全部都打掃好了，鑰匙放在流理台上。 || Hello, check fast please. || Inspection? What for? || 先打招呼，再主動說明已經打掃好、鑰匙在哪，讓檢查順利開始。
+O: Thanks. There's a mark on the wall here. Was that there when you moved in? || 謝謝。這面牆上有一塊痕跡，你搬進來的時候就有了嗎？
+R: *Yes, it was. It's in the entry condition report, and I have a photo of it. || 對，本來就有。入住檢查表上有寫，我也有拍照。 || I don't know, maybe. || Not my problem. || 入住時的檢查表（condition report）和照片是最好的證據，冷靜說明就好。
+O: OK, that's fine then. The oven looks a bit greasy, though. || 好，那就沒問題。不過烤箱看起來有點油。
+R: *Sorry about that. Can I clean it again now? It'll only take twenty minutes. || 抱歉。我可以現在再清一次嗎？只要二十分鐘。 || All ovens are dirty. || You clean it. || 有小問題時主動提出馬上處理，通常就不會被扣錢。
+O: Sure, go ahead. Everything else looks good. || 當然，你清吧。其他地方看起來都很好。
+R: *Great. When will I get my bond back? || 太好了。我什麼時候可以拿回押金？ || Give me money now. || Bond is mine, right? || 押金（bond）在澳洲由政府機關保管，有禮貌地問退還時間就好。
+O: I'll lodge the claim today. It usually takes a few business days. || 我今天會送出申請，通常要幾個工作天。
+R: *Thanks. Should I send you my bank details by email? || 謝謝。我需要把銀行帳戶資料用電子郵件寄給你嗎？ || OK, few days bad. || Why so slow? || 主動確認要提供什麼資料，押金才能快一點退到帳戶。
+O: Yes, please. And leave me your new address too. || 好，麻煩你。也留一下你的新地址給我。
+R: *No problem. Thanks for your help, Mark. || 沒問題。謝謝你的幫忙，Mark。 || Bye bye house. || I have no address. || 最後道謝，留下好印象，以後找房子需要推薦信也比較好開口。

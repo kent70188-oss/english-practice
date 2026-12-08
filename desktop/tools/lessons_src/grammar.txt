@@ -404,3 +404,24 @@ TIP: 回答 How often…? 可以用 once a week（一週一次）、twice a mont
 Q: I ___ late for work. （我從來不遲到） || *am never || never am || am not never || never 放在 be 動詞後面，而且不能再加 not。
 Q: 「你多久打電話回家一次？」 || *How often do you call home? || How many you call home? || When often you call home? || 問頻率用 How often。
 Q: She ___ the bus. （她通常搭公車） || *usually takes || takes usually || usually take || 頻率副詞放一般動詞前面，主詞 she 動詞加 s。
+
+=== imperative|祈使句：Please…、Don't…|📢|初級
+祈使句就是「叫別人做、或不要做某件事」的句子，直接用動詞原形開頭，主詞 you 省略。上班時主管交代工作、路上的標示，幾乎都是祈使句。
+
+## 叫別人做某事：動詞原形開頭
+> Wash your hands before you start. || 開始之前先洗手。
+> Put the boxes on the top shelf. || 把箱子放在最上層。
+> Please close the door behind you. || 請隨手關門。
+
+## 叫別人不要做：Don't + 動詞原形
+> Don't touch the oven. It's hot. || 不要碰烤箱，很燙。
+> Don't be late for your shift. || 上班不要遲到。
+
+## 大家一起：Let's + 動詞原形
+> Let's take a break. || 我們休息一下吧。
+> Let's not wait for the bus. Let's walk. || 我們別等公車了，用走的吧。
+
+TIP: 祈使句聽起來比較直接，加上 please 或改成 Could you…? 會客氣很多。否定一律用 Don't，不說 No touch 或 Not touch。
+Q: 「不要碰那台機器」？ || *Don't touch that machine. || No touch that machine. || Not touching that machine. || 否定的祈使句用 Don't + 原形動詞。
+Q: 「請把門關上」？ || *Please close the door. || Please closing the door. || Please to close the door. || 祈使句用動詞原形，please 放前面或後面都可以。
+Q: 「我們走路去吧」？ || *Let's walk. || Let's walking. || Let we walk. || Let's 後面接原形動詞。

@@ -1,0 +1,30 @@
+beach|Let's go to the beach after work. || 下班後我們去海邊吧。
+wave|The waves are really big today. || 今天的浪真的很大。
+surf|My housemate is learning to surf at Bondi. || 我室友在邦代海灘學衝浪。
+surfboard|You can rent a surfboard for 20 dollars an hour. || 衝浪板一小時租 20 元。
+lifeguard|Ask the lifeguard if it's safe to swim. || 問問救生員能不能游泳。
+flag|Always swim between the red and yellow flags. || 一定要在紅黃旗中間游泳。
+rip|Stay away from that area. There's a rip. || 不要靠近那一區，那裡有離岸流。
+current|The current pulled me away from the shore. || 水流把我往外拉離岸邊。
+swim|Can you swim? The water is quite deep here. || 你會游泳嗎？這裡的水滿深的。
+snorkel|We went to snorkel on the Great Barrier Reef. || 我們去大堡礁浮潛。
+sunscreen|Put on sunscreen every two hours. || 每兩個小時擦一次防曬乳。
+sunburn|I got a bad sunburn on my first day in Australia. || 我來澳洲第一天就嚴重曬傷。
+sunglasses|Don't forget your sunglasses. The sun is strong. || 別忘了帶太陽眼鏡，太陽很大。
+hat|Wear a hat with a wide brim. || 戴一頂寬邊的帽子。
+swimsuit|I changed into my swimsuit in the change room. || 我在更衣室換上泳衣。
+goggles|Wear goggles so the salt water doesn't hurt your eyes. || 戴泳鏡，海水才不會刺痛眼睛。
+sand|The sand is too hot to walk on at noon. || 中午沙子燙到不能走。
+shell|My niece collected shells along the beach. || 我姪女沿著海灘撿貝殼。
+rock|Don't climb on the rocks. They're slippery. || 不要爬到岩石上，很滑。
+shore|Stay close to the shore if you're not a strong swimmer. || 游泳不太好的話，待在靠近岸邊的地方。
+tide|The tide comes in quickly in the afternoon. || 下午漲潮很快。
+umbrella|We sat under a beach umbrella all afternoon. || 我們整個下午都坐在海灘傘下。
+towel|Can I borrow your towel? I forgot mine. || 我可以借你的浴巾嗎？我忘了帶。
+shower|Rinse off at the shower before you get in the car. || 上車前先去沖水處沖一下。
+jellyfish|A sign warned us about jellyfish in the water. || 告示牌提醒我們水裡有水母。
+shark|The beach has nets to keep sharks out. || 這個海灘有防鯊網。
+dolphin|We saw a group of dolphins near the pier. || 我們在碼頭附近看到一群海豚。
+shade|Let's find some shade. It's 38 degrees. || 我們找個陰涼的地方吧，現在 38 度。
+bucket|The kids filled a bucket with sand. || 小孩把水桶裝滿沙子。
+sting|A bluebottle can sting you even on the sand. || 藍瓶水母就算在沙灘上也會螫人。

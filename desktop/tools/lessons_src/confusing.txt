@@ -219,3 +219,23 @@ TIP: 說「很好」用 very good，不要說 too good（太好了，好得不�
 Q: 這個箱子太重了，我搬不動：The box is ___ heavy for me. || *too || very || enough || 「太……所以不行」用 too。
 Q: 你夠大可以開車了：You're old ___ to drive. || *enough || too || very || enough 放在形容詞後面。
 Q: 我們沒有足夠的錢：We don't have ___ money. || *enough || too || very || enough 修飾名詞時放前面。
+
+=== already-yet-still|already、yet、still（已經、還沒、仍然）|⏳|初級
+這三個字都跟「時間到了沒」有關：already＝已經（比預期早），yet＝到現在了沒（多用在問句和否定句），still＝還在、仍然（狀態沒改變）。
+
+## already：已經
+> I've already paid the rent. || 我已經付房租了。
+> Are you leaving already? It's only eight. || 你已經要走了？才八點耶。
+
+## yet：問「了沒」、說「還沒」
+> Have you finished your shift yet? || 你下班了沒？
+> I haven't got my tax file number yet. || 我還沒拿到稅號。
+
+## still：還在、仍然
+> I'm still waiting for my payslip. || 我還在等我的薪資單。
+> It's still raining. || 還在下雨。
+
+TIP: yet 通常放句尾，already 和 still 通常放在動詞前面。「還沒」說 not yet，「還是沒有」說 still haven't（帶點不耐煩：I still haven't heard back.）。
+Q: 「你吃過了沒？」 || *Have you eaten yet? || Have you eaten already yet? || Have you still eaten? || 問「了沒」用 yet，放句尾。
+Q: 「我還在等公車」？ || *I'm still waiting for the bus. || I'm yet waiting for the bus. || I'm already waiting for the bus. || 狀態持續用 still。
+Q: 「我已經寄出去了」？ || *I've already sent it. || I've yet sent it. || I've still sent it. || 已經完成用 already。
