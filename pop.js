@@ -103,7 +103,7 @@ function card(word, w, off, d, loading) {
   const senses = (ox?.senses || []).slice(0, 2);
   const inBook = !!state.vocab?.[w]?.custom;
   const isPh = /\s/.test(w);
-  const from = off?.from && off.word !== w ? `<p class="muted" style="font-size:12px;margin:2px 0 6px">原形：<b>${esc(off.word)}</b>（${esc(off.from.kind === '片語' ? '片語' : off.from.kind)}）</p>` : '';
+  const from = off?.from && off.word !== w ? `<p class="muted" style="font-size:12px;margin:2px 0 6px">${off.from.kind === '片語' ? `裡面的片語：<b>${esc(off.word)}</b>` : off.from.kind === '寫法' ? `字典寫法：<b>${esc(off.word)}</b>` : `原形：<b>${esc(off.word)}</b>（${esc(off.from.kind)}）`}</p>` : '';
   const zh = zhLines(d) || offLines(off);
   return `<div class="pw"><b>${esc(word)}</b><button class="icon-btn" data-say="${esc(word)}" aria-label="聽發音">${icon('speaker')}</button><span class="pph">${phon}</span></div>
     ${from}${zh || (loading ? '' : '<p class="muted">沒有找到中文意思。</p>')}

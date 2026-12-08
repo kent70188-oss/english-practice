@@ -76,6 +76,12 @@ def build_papers(b, out: Path, log):
         dump(d / "meta.json", {"meta": meta, "manualKey": r.get("manualKey"), "hasAnswer": bool(r.get("answer"))})
         papers.append({**p, "web": True})
         log(f"  ✓ {pid}（{(d / 'paper.pdf').stat().st_size // 1024} KB，音檔 {len(audio)} 個）")
+    # 考試網站暫時連不上時，清單會少掉一些考卷：已經下載好的舊考卷要留著，不能因此從網站消失
+    have = {p["id"] for p in papers}
+    lost = [p for pid, p in keep.items() if pid not in have and (out / "papers" / pid / "paper.pdf").exists()]
+    if lost:
+        log(f"  這次清單少了 {len(lost)} 份（考試網站可能暫時連不上），保留之前下載好的")
+        papers += lost
     dump(out / "catalog.json", {"papers": papers, "errors": [], "updatedAt": time.strftime("%Y-%m-%d")})
     log(f"考卷 {len(papers)} 份")
 
@@ -196,6 +202,42 @@ def garbled(zh):
     return len(re.findall(r"([\u4e00-\u9fff])\1\1|（（|、、|第\s*\d+\s*頁|共\s*\d+\s*頁", t)) > 3
 
 
+def ex_zh(b, out: Path, log, minutes=15):
+    """7000 單字考古題例句的中文：事先翻好存在 v7000_zh.json（手機不用再連翻譯網站，沒網路也能看），
+    再寫進 v7000_ex.json 每一句的第 3 欄。"""
+    import re
+
+    from core import translate
+
+    start = time.time()
+    exf, zf = out / "v7000_ex.json", out / "v7000_zh.json"
+    ex, zh = load(exf, {}), load(zf, {})
+    todo = sorted({e[1] for v in ex.values() for e in v if len(e) > 1 and e[1] not in zh})
+    got = 0
+    for i in range(0, len(todo), 20):
+        if time.time() - start > minutes * 60:
+            break
+        part = todo[i:i + 20]
+        try:
+            res = translate.translate_lines(b.http, part, raise_error=True)
+        except Exception as e:
+            log(f"  例句翻譯被擋，下次再接著翻：{e}")
+            break
+        for en, z in zip(part, res):
+            if z and re.search(r"[\u4e00-\u9fff]", z):
+                zh[en] = z.strip()
+                got += 1
+        time.sleep(2)
+    if got:
+        dump(zf, zh)
+    for v in ex.values():
+        for e in v:
+            if len(e) > 1 and e[1] in zh:
+                e[2:] = [zh[e[1]]]
+    dump(exf, ex)
+    log(f"例句翻譯：這次 {got} 句，還剩 {len(todo) - got} 句")
+
+
 def build_zh(b, out: Path, log, minutes=40):
     """整份考卷的中文翻譯（用題庫索引裡的文章和題目），還有逐字稿缺的中文。
     翻譯網站有次數限制：每次最多跑 minutes 分鐘，被擋就先停，下次接著翻。"""
@@ -204,6 +246,7 @@ def build_zh(b, out: Path, log, minutes=40):
     from core import translate
 
     start = time.time()
+    ex_zh(b, out, log, min(15, minutes / 2))
     corpus = load(out / "corpus.json", {})
     done = 0
     for pid, c in corpus.items():

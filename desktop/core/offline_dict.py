@@ -126,7 +126,7 @@ def lookup(word):
     c = _conn()
     if c is None:
         return None
-    w = re.sub(r"\s+", " ", (word or "").strip().lower())
+    w = re.sub(r"\s+", " ", re.sub(r"[\u2010-\u2015\u2212]", "-", word or "").strip().lower())  # landing–gear 的長破折號
     w = re.sub(r"^[^a-z]+|[^a-z]+$", "", w)
     if not w:
         return None
@@ -148,6 +148,12 @@ def lookup(word):
             if base:
                 base["from"] = {"word": w, "kind": "變化形"}
                 return base
+    if "-" in w:  # landing-gear、well-known：字典裡常常寫成分開或連在一起
+        for v in (w.replace("-", " "), w.replace("-", "")):
+            h = lookup(v)
+            if h:
+                h.setdefault("from", {"word": w, "kind": "寫法"})
+                return h
     return None
 
 

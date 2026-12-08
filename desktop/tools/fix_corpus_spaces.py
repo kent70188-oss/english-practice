@@ -70,8 +70,19 @@ def fix_word(w):
     return " ".join(w[a:b] for a, b in parts)
 
 
+# 反過來的情況：一個字被拆開（fruit i ness、mill i liters、harmonic ally）
+JOIN = {"harmonic ally": "harmonically", "i Phones": "iPhones", "i Phone": "iPhone", "He i an": "Heian"}
+
+
+def join_split(t):
+    for a, b in JOIN.items():
+        t = re.sub(r"\b" + re.escape(a) + r"\b", b, t)
+    # 小寫的 i 單獨夾在兩個字中間，接起來是查得到的字 → 接回去
+    return re.sub(r"\b([a-z]{2,}) i ([a-z]{2,})\b", lambda m: m.group(1) + "i" + m.group(2) if known(m.group(1) + "i" + m.group(2)) else m.group(0), t)
+
+
 def fix_text(t):
-    return re.sub(r"[A-Za-z][A-Za-z’']{4,}", lambda m: fix_word(m.group(0)), t)
+    return join_split(re.sub(r"[A-Za-z][A-Za-z’']{4,}", lambda m: fix_word(m.group(0)), t))
 
 
 p = data / "corpus.json"

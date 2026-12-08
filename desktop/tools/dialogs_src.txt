@@ -40,7 +40,7 @@ R: *Sounds great. Thanks for your time! || 聽起來很好。謝謝你撥時間�
 早上起床發燒了，沒辦法去上班，打電話跟主管說。
 
 O: Hi, this is Lisa. || 嗨，我是 Lisa。
-R: *Hi Lisa, it's Ming. I'm sorry, but I'm sick today. || 嗨 Lisa，我是阿明。很抱歉，我今天生病了。 || Lisa, I no come. || Hello, I'm sleeping. || 先說你是誰，再說明狀況。I'm sorry, but… 讓語氣比較委婉。
+R: *Hi Lisa, it's Sebastian. I'm sorry, but I'm sick today. || 嗨 Lisa，我是 Sebastian。很抱歉，我今天生病了。 || Lisa, I no come. || Hello, I'm sleeping. || 先說你是誰，再說明狀況。I'm sorry, but… 讓語氣比較委婉。
 O: Oh no. What's wrong? || 喔不。怎麼了？
 R: *I've got a high fever and a sore throat. || 我發高燒，喉嚨也痛。 || I am wrong. || My body is not happy. || 說出具體的症狀，主管比較好安排。What's wrong? 是問「怎麼了」，不是問你錯在哪。
 O: That doesn't sound good. Are you able to come in tomorrow? || 聽起來不太好。你明天能來上班嗎？
@@ -62,8 +62,8 @@ R: *I've had a bad cough for about a week. || 我咳嗽得很厲害，大概一�
 O: We have a spot at 3:15 this afternoon. Does that suit you? || 今天下午 3 點 15 分有空檔。這個時間可以嗎？
 R: *Yes, 3:15 is fine. How much does it cost? || 可以，3 點 15 分沒問題。看診要多少錢？ || Suit? I have no suit. || 3:15 is a number. || Does that suit you? 是問「這時間適合你嗎」，不是西裝。沒有 Medicare 的人看診要自費，先問費用比較好。
 O: It's 85 dollars for a standard visit. Can I have your full name? || 一般看診是 85 元。可以告訴我你的全名嗎？
-R: *It's Ming Chen. That's C-H-E-N. || 我叫陳明。拼法是 C-H-E-N。 || My name is long. || Ming, OK? || 報名字時把姓拼出來，對方才不會打錯。
-O: Thanks, Ming. See you at 3:15. || 謝謝你，阿明。3 點 15 分見。
+R: *It's Sebastian Chen. That's C-H-E-N. || 我叫 Sebastian Chen。拼法是 C-H-E-N。 || My name is long. || Sebastian, OK? || 報名字時把姓拼出來，對方才不會打錯。
+O: Thanks, Sebastian. See you at 3:15. || 謝謝你，Sebastian。3 點 15 分見。
 R: *Thank you. See you then. || 謝謝。到時候見。 || OK. || Goodbye doctor. || See you then＝到時候見，約好時間後很常用。
 
 === cafe-order|在咖啡店點餐|🥐|咖啡店店員

@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.9.0（手機版 12/05 20:05 更新）';
+const VERSION = '3.9.0（手機版 12/08 12:19 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -81,7 +81,8 @@ async function baseOf(tok) {
   return (await shard('f', tok))[tok]?.[0] || tok;
 }
 async function lookup(word) {
-  let w = (word || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/^[^a-z]+|[^a-z]+$/g, '');
+  // 考卷 PDF 的連字號常常是長破折號（landing–gear）：一律換成一般的 -
+  let w = dashFix(word).trim().toLowerCase().replace(/\s+/g, ' ').replace(/^[^a-z]+|[^a-z]+$/g, '');
   if (!w) return null;
   const hit = await row(w);
   if (hit) return hit;
@@ -112,8 +113,21 @@ async function lookup(word) {
       if (b) return { ...b, from: { word: w, kind: '變化形' } };
     }
   }
+  // 有連字號的字（landing-gear、well-known）：字典裡常常寫成分開或連在一起
+  if (w.includes('-')) {
+    for (const v of [w.replace(/-/g, ' '), w.replace(/-/g, '')]) {
+      const h = await lookup(v);
+      if (h) return h.from ? h : { ...h, from: { word: w, kind: '寫法' } };
+    }
+  }
   return null;
 }
+// 線上字典：landing-gear 查不到就用 landing gear 再查一次
+async function onlineAny(w0) {
+  const w = dashFix(w0).trim().toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, '');
+  return (await onlineLookup(w)) || (w.includes('-') ? await onlineLookup(w.replace(/-/g, ' ')) : null);
+}
+const dashFix = (t) => (t || '').replace(/[\u2010-\u2015\u2212]/g, '-');
 // 內建字典查不到（新的詞彙）：上網查英英字典（Free Dictionary API，資料來自維基詞典），再翻成中文，查過的存在手機裡
 async function onlineLookup(w) {
   const cache = read('dict-online', {});
@@ -400,11 +414,11 @@ const api = {
   saveV7k: async (d) => (write('v7000', d), true),
   setVocabState: async (word, patch) => setVocab(word, patch),
   lookupWord: async (w) => {
-    const d = (await lookup(w)) || (await onlineLookup((w || '').trim().toLowerCase()));
+    const d = (await lookup(w)) || (await onlineAny(w));
     if (!d) throw new Error('內建字典查不到這個字');
     return { ...d, offline: true };
   },
-  lookupOffline: async (w) => (await lookup(w)) || (await onlineLookup((w || '').trim().toLowerCase())),
+  lookupOffline: async (w) => (await lookup(w)) || (await onlineAny(w)),
   offlineGloss: async (ws) => {
     const out = {};
     for (const w of (ws || []).slice(0, 500)) out[w] = glossText((await lookup(w))?.zh);

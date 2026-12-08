@@ -12,7 +12,7 @@
 
 ## 自我介紹
 先說名字，再說來自哪裡、在做什麼。
-> My name is Kent. You can call me Ken. || 我叫 Kent，你可以叫我 Ken。
+> My name is Sebastian. You can call me Seb. || 我叫 Sebastian，你可以叫我 Seb。
 > I'm from Taiwan. || 我來自台灣。
 > I'm here on a working holiday visa. || 我是來打工度假的。
 > I've been in Australia for two weeks. || 我來澳洲兩個星期了。
@@ -187,7 +187,7 @@ Q: hourly rate 是指？ || *時薪 || 上班時數 || 每小時的人數 || hou
 > Can I take Friday off? || 我週五可以請假嗎？
 
 ## 打電話
-> Hi, this is Kent speaking. || 你好，我是 Kent。
+> Hi, this is Sebastian speaking. || 你好，我是 Sebastian。
 > Could I speak to the manager, please? || 可以請經理聽電話嗎？
 > Could you speak a bit slower, please? || 可以講慢一點嗎？
 > I'll call you back later. || 我晚點再回電給你。
@@ -198,7 +198,7 @@ Q: hourly rate 是指？ || *時薪 || 上班時數 || 每小時的人數 || hou
 
 TIP: 聽不清楚指示時，用 Just to check, ...? 重複一次你理解的內容，比猜錯好很多。
 Q: 「我會晚到」最自然的說法是？ || *I'm running late. || I'm running fast. || I'm late running. || be running late 是「快遲到了、會晚到」。
-Q: 打電話自我介紹「我是 Kent」？ || *This is Kent speaking. || I am Kent speaking. || Here is Kent talking. || 電話裡說 This is ...，不說 I am ...。
+Q: 打電話自我介紹「我是 Sebastian」？ || *This is Sebastian speaking. || I am Sebastian speaking. || Here is Sebastian talking. || 電話裡說 This is ...，不說 I am ...。
 Q: 想請假，可以說？ || *Can I take Friday off? || Can I off Friday? || Can I holiday Friday? || take ... off 是「請…天假」。
 
 === bank|銀行開戶與稅號|🏦|初中級

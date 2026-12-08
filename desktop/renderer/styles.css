@@ -1061,3 +1061,5 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .dg-mode { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); margin: 4px 0 8px; }
 .dg-think { text-align: center; }
 .dg-think p { margin: 4px 0; }
+.ls-nav { flex-wrap: wrap; }
+.ls-nav .btn, .ls-sum .btn { white-space: normal; max-width: 100%; text-align: left; height: auto; }
