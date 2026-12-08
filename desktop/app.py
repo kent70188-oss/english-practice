@@ -250,6 +250,9 @@ class Api:
     def translate_text(self, text):
         return self._b.translate_text(text)
 
+    def grammar_check(self, text, lang="en-US"):
+        return self._b.grammar_check(text, lang)
+
     def translate_many(self, texts):
         return self._b.translate_many(texts)
 

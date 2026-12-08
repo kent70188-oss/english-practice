@@ -831,6 +831,16 @@ class Backend:
         except Exception:
             pass
 
+    def grammar_check(self, text, lang="en-US"):
+        """句子／作文批改：送到 LanguageTool 免費服務檢查文法、拼字、時態（要有網路）"""
+        text = (text or "")[:3000]
+        if not text.strip():
+            return {"matches": []}
+        r = self.http("https://api.languagetool.org/v2/check", method="POST",
+                      data={"text": text, "language": lang if lang in ("en-US", "en-AU", "en-GB") else "en-US", "motherTongue": "zh-TW"})
+        r.raise_for_status()
+        return r.json()
+
     def translate_text(self, text):
         """整段翻譯（反白句子時使用），結果會存起來"""
         text = re.sub(r"\s+", " ", text or "").strip()[:2000]

@@ -1,5 +1,6 @@
 // 教學：日常會話句型、基礎文法、片語動詞、易混淆字、學習方法（內容在 lessons.json，原始檔在 tools/lessons_src）
 import { statAdd, ctx, $, esc, speak, markDaily, todayKey } from './ui.js';
+import { writeShelf, writeHtml, writeOpen, setWriteRender } from './writing.js';
 
 let DATA = null;
 let P = null; // 進度 { done: { 課代號: { score, total, at } } }
@@ -170,9 +171,11 @@ export async function lessonTitles() {
   await load();
   return Object.fromEntries([...allLessons().map((l) => [l.id, { title: l.title, done: !!P.done[l.id] }]), ...DLG.dialogs.map((d) => ['dlg:' + d.id, { title: d.title, done: !!P.done['dlg:' + d.id] }])]);
 }
+setWriteRender(() => renderLessons());
 export async function renderLessons() {
   const box = $('#lessons-body');
   try { await load(); } catch { box.innerHTML = '<p class="muted">讀不到教學內容，請檢查網路後重新整理。</p>'; return; }
+  if (writeOpen()) return (box.innerHTML = writeHtml());
   if (dlg) return (box.innerHTML = dialogHtml());
   if (drill) return (box.innerHTML = drillHtml());
   if (open) return renderLesson(box);
@@ -183,6 +186,7 @@ export async function renderLessons() {
   const nDue = dueCards().length;
   const nCards = Object.keys(P.cards).length;
   box.innerHTML = `<div class="ls-sum ls-rv"><b>句子複習</b>${nDue ? `<span>今天有 ${nDue} 句要複習</span><button class="btn accent sm" data-rvstart>開始複習</button>` : nCards ? `<span>今天的句子都複習完了，學過 ${nCards} 句。</span>` : '<span>學完一課（做完小測驗）後，那課的重點句子會照遺忘曲線回來考你。</span>'}</div><div class="ls-sum"><b>已經學完 ${doneN}／${all.length} 課</b>${next ? `<button class="btn accent sm" data-ls="${esc(next.id)}">繼續下一課：${esc(next.title)}</button>` : '<span>全部學完了！可以隨時回來複習。</span>'}</div>
+    ${writeShelf()}
     ${dialogShelf()}
     ${drillShelf()}
     ${DATA.cats.map((c) => `<section class="shelf ls-cat"><h2>${c.icon} ${esc(c.name)}</h2><p class="muted ls-cdesc">${esc(c.desc)}</p>

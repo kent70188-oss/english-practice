@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.9.0（手機版 12/08 19:43 更新）';
+const VERSION = '3.9.0（手機版 12/08 19:49 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -426,6 +426,13 @@ const api = {
   },
   searchWords: (q) => searchWords(q),
   searchPhrases: (q) => searchPhrases(q),
+  // 句子／作文批改：LanguageTool 免費服務（一分鐘最多 20 次）
+  grammarCheck: async (text, lang) => {
+    const r = await fetch('https://api.languagetool.org/v2/check', { method: 'POST', body: new URLSearchParams({ text: (text || '').slice(0, 3000), language: ['en-US', 'en-AU', 'en-GB'].includes(lang) ? lang : 'en-US', motherTongue: 'zh-TW' }) });
+    if (r.status === 429) throw new Error('檢查太頻繁了，等一分鐘再按');
+    if (!r.ok) throw new Error('檢查服務暫時連不上（' + r.status + '）');
+    return r.json();
+  },
   translateText: async (t) => {
     t = (t || '').replace(/\s+/g, ' ').trim().slice(0, 2000);
     if (!t) return '';

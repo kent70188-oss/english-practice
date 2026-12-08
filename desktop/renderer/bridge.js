@@ -37,6 +37,7 @@ function makeApi(py) {
     lookupWord: (word, refresh = false) => py.lookup_word(word, refresh),
     getAllProgress: () => py.get_all_progress(),
     translateText: (t) => py.translate_text(t),
+    grammarCheck: (t, lang) => py.grammar_check(t, lang || 'en-US'),
     translateMany: (ts) => py.translate_many(ts),
     lookupOffline: (w) => py.lookup_offline(w),
     offlineGloss: (ws) => py.offline_gloss(ws),
