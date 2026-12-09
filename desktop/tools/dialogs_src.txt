@@ -159,3 +159,17 @@ O: Yes, it's half price until Tuesday. || 有，半價到星期二。
 R: *Awesome. I'll grab two then. Where are the self-serve checkouts? || 太棒了，那我拿兩個。自助結帳在哪裡？ || Two half price, so free? || I don't want to pay. || grab＝拿（口語）。自助結帳叫 self-serve checkouts。
 O: Just at the front, on your left. Do you need a bag? They're 25 cents. || 就在前面左手邊。你需要袋子嗎？一個 25 分。
 R: *No thanks, I brought my own bag. || 不用了，謝謝，我有帶自己的袋子。 || Bag is free in Taiwan. || Give me ten bags free. || 澳洲大超市的塑膠袋要錢，記得自備購物袋。
+
+=== housemate-noise|跟室友溝通：太吵了|🏠|室友 Jake
+你明天一大早要上班，但室友晚上在客廳開派對，音樂很大聲。你去跟他溝通。
+
+O: Hey mate! Come join us, we're just having a few drinks. || 嘿！一起來啊，我們只是喝幾杯。
+R: *Thanks, Jake, but I can't tonight. I've got an early shift tomorrow. || 謝謝你 Jake，但今晚不行，我明天要上早班。 || No. Too loud. Stop. || Why you always party? || 先謝謝對方邀請，再說明自己的狀況，比較不會讓氣氛變僵。
+O: Oh, right. What time do you start? || 喔，對耶。你幾點上班？
+R: *At five, so I need to sleep by ten. Would you mind turning the music down a bit? || 五點，所以我十點前要睡。你介意把音樂關小聲一點嗎？ || Five. You must be quiet now. || Very early, so party finish now. || Would you mind…? 是很客氣的請求方式，說出具體時間對方比較好配合。
+O: Sure, no worries. Is this better? || 當然，沒問題。這樣好一點嗎？
+R: *Yeah, that's much better. Thanks for understanding. || 對，好很多了。謝謝你的體諒。 || Still loud, I hate it. || Not enough, turn off. || 對方配合了就道謝，Thanks for understanding 很好用。
+O: Sorry about that. We'll keep it down after ten. || 抱歉啦。十點以後我們會小聲一點。
+R: *I appreciate it. Maybe we could all agree on quiet hours on weeknights? || 謝謝你。也許我們大家可以約定平日晚上的安靜時間？ || OK, but next time I call police. || Never party again. || 用提議的方式建立規則（quiet hours），比抱怨更能解決問題。
+O: Good idea. Let's talk about it at the house meeting on Sunday. || 好主意。星期天開室友會議的時候來討論。
+R: *Sounds good. Have fun tonight, and good night! || 好啊。今晚玩得開心，晚安！ || Meeting is boring. || I don't come Sunday. || 最後用輕鬆的語氣結束，維持好的室友關係。

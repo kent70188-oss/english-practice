@@ -1,0 +1,30 @@
+site|We need to be on site by 6:30 every morning. || 我們每天早上 6:30 前要到工地。
+worker|The site needs ten more workers next week. || 工地下週還需要十個工人。
+hard hat|You must wear a hard hat at all times on site. || 在工地一定要一直戴著安全帽。
+vest|Put on your high-vis vest so drivers can see you. || 穿上反光背心，司機才看得到你。
+boots|Steel-cap boots are required for this job. || 這份工作規定要穿鋼頭鞋。
+gloves|Wear gloves when you carry the bricks. || 搬磚塊的時候要戴手套。
+goggles|Put your goggles on before you cut the tiles. || 切磁磚前先戴上護目鏡。
+hammer|Can you pass me the hammer? || 可以把鐵鎚遞給我嗎？
+saw|Be careful with that saw. It's very sharp. || 那把鋸子小心一點，很利。
+screw|We ran out of screws. Can you get some more? || 螺絲用完了，你可以再去拿一些嗎？
+drill|Charge the drill battery before you leave. || 下班前把電鑽電池充好電。
+ladder|Hold the ladder while I climb up. || 我爬上去的時候幫我扶著梯子。
+brick|Stack the bricks next to the fence. || 把磚塊堆在圍籬旁邊。
+timber|Unload the timber from the truck. || 把木材從卡車上卸下來。
+crane|Stay clear when the crane is lifting. || 起重機吊東西的時候要離遠一點。
+barrier|Don't walk past the barrier. || 不要越過那個圍欄。
+hazard|Report any hazard to the supervisor straight away. || 看到任何危險要馬上跟主管報告。
+safety|Safety is the most important thing on site. || 在工地安全最重要。
+wheelbarrow|Use the wheelbarrow to move the sand. || 用手推車搬沙子。
+concrete|The concrete needs a day to dry. || 混凝土需要一天才會乾。
+measure|Measure it twice before you cut. || 切之前先量兩次。
+cut|Cut the pipe to two metres long. || 把管子切成兩公尺長。
+lift|Bend your knees when you lift something heavy. || 抬重的東西時要彎膝蓋。
+clean up|We clean up the site before we go home. || 我們回家前會把工地清乾淨。
+sunscreen|Put on sunscreen. You'll be outside all day. || 擦防曬，你整天都會在外面。
+hydrated|Drink water often and stay hydrated. || 常喝水，保持水分充足。
+break|We have a fifteen-minute break at ten. || 我們十點有十五分鐘的休息時間。
+white card|You need a white card before you can work on a site. || 要先有白卡才能在工地工作。
+supervisor|Ask the supervisor if you're not sure what to do. || 不確定要做什麼就問主管。
+first aid|The first aid kit is in the site office. || 急救箱在工地辦公室裡。

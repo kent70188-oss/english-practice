@@ -718,4 +718,36 @@ SCENES = [
 ⚖️|weight|n.|體重
 🎯|goal|n.|目標
 """),
+    ("construction", "au", "工地", "🏗️", "在工地打工、做粗工（labourer）會用到的字", """
+🏗️|site|n.|工地
+👷|worker|n.|工人（工地粗工叫 labourer）
+⛑️|hard hat|n.|安全帽
+🦺|vest|n.|背心（工地的反光背心）
+👢|boots|n.|靴子（工地的鋼頭鞋）
+🧤|gloves|n.|手套
+🥽|goggles|n.|護目鏡
+🔨|hammer|n.|鐵鎚
+🪚|saw|n.|鋸子
+🔩|screw|n.|螺絲
+🪛|drill|n.|電鑽
+🪜|ladder|n.|梯子
+🧱|brick|n.|磚塊
+🪵|timber|n.|木材（澳洲說法）
+🏗️|crane|n.|起重機
+🚧|barrier|n.|圍欄；路障
+⚠️|hazard|n.|危險；危險因素
+🦺|safety|n.|安全
+🛒|wheelbarrow|n.|手推車
+🪣|concrete|n.|混凝土
+📐|measure|v.|測量
+✂️|cut|v.|切；割
+🏋️|lift|v.|抬；舉起
+🧹|clean up|v.|清理
+☀️|sunscreen|n.|防曬乳
+💧|hydrated|adj.|水分充足的
+⏰|break|n.|休息時間（工地的小休息澳洲人叫 smoko）
+🪪|white card|n.|白卡（澳洲工地安全證照）
+👨‍💼|supervisor|n.|主管；工頭
+🩹|first aid|n.|急救
+"""),
 ]

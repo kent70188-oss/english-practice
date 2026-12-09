@@ -28,6 +28,7 @@ FEEDS = [
     {"id": "au-sbs", "group": "au", "name": "SBS Learn English（澳洲公共廣播）", "level": "初中級", "url": "itunes:1598253687|SBS Learn English|learn english"},
     {"id": "au-sbs-repeat", "group": "au", "name": "SBS English on Repeat（跟讀）", "level": "初級", "url": "itunes:1818527169|SBS English on Repeat|repeat"},
     {"id": "au-sbs-news", "group": "au", "name": "SBS News in Easy English", "level": "初中級", "url": "itunes-search:SBS News in Easy English|easy english"},
+    {"id": "au-life", "group": "au", "name": "ABC Life Matters（澳洲生活：工作、金錢、人際，單篇約 15 分鐘）", "level": "中高級", "url": "itunes:319622948|Life Matters|life matters"},
     {"id": "au-health", "group": "au", "name": "ABC Health Report（澳洲健康醫療新聞，約 30 分鐘）", "level": "中高級", "url": "itunes:74842478|Health Report|health report"},
     {"id": "au-aussie", "group": "au", "name": "Aussie English（Pete Smissen）", "level": "中高級", "url": "https://feeds.buzzsprout.com/2011718.rss"},
     {"id": "au-slow", "group": "au", "name": "Slow English（慢速介紹澳洲生活，有文字稿）", "level": "初中級", "url": "itunes:636405679|Slow English|slow english"},

@@ -576,3 +576,24 @@ TIP: 澳洲的藥局常叫 chemist。說症狀時用 I've had… for (時間)，
 Q: 「我咳嗽三天了」？ || *I've had a cough for three days. || I cough three days ago. || I have cough since three days. || 持續到現在用 I've had… for…。
 Q: 想問「這要多久吃一次？」 || *How often should I take it? || How long I eat it? || When many times? || How often＝多久一次。
 Q: 拿醫生的處方去領藥，要說？ || *I'd like to fill this prescription. || I want to buy this paper. || Please read my doctor. || fill a prescription＝依處方領藥。
+
+=== transport|搭公車、火車：問路線、刷卡|🚆|初級
+澳洲各城市的大眾運輸都用卡片或手機感應（雪梨 Opal、墨爾本 myki、布里斯本 go card），上車、下車都要感應。學會問車次、確認方向、聽懂廣播，通勤就不怕坐錯車。
+
+## 問車次、方向
+> Does this bus go to the city? || 這班公車有到市中心嗎？
+> Which platform does the train to Parramatta leave from? || 往 Parramatta 的火車在哪個月台？
+> How often do the trains run on weekends? || 週末火車多久一班？
+
+## 在車上
+> Could you tell me when we get to Central? || 到中央車站的時候可以告訴我嗎？
+> Is this seat taken? || 這個位子有人坐嗎？
+
+## 聽懂廣播
+> This train will run express to Strathfield. || 這班火車會直達 Strathfield（中間不停）。
+> Buses replace trains this weekend due to trackwork. || 這個週末因為鐵路施工，改用公車接駁。
+
+TIP: 下車忘記感應（tap off）會被扣最高票價。週末施工很常見，出門前看一下 trackwork 公告；express 是快車，小站不停。
+Q: 想問「這班公車有到海邊嗎？」 || *Does this bus go to the beach? || This bus go beach? || Is the bus going beach? || Does this bus go to…? 最常用。
+Q: express train 是什麼意思？ || *不是每站都停的快車 || 很貴的火車 || 最後一班車 || express＝快車，只停大站。
+Q: 下車時要記得？ || *tap off || tap up || touch out || 下車感應叫 tap off，上車叫 tap on。

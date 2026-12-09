@@ -485,3 +485,22 @@ TIP: it's 是 it is 的縮寫，its 才是「它的」：Its color is blue.（�
 Q: 「這是我朋友的車」？ || *This is my friend's car. || This is my friend car. || This is car of my friend's. || 人的東西用 's。
 Q: 「我爸媽的房子」？ || *my parents' house || my parent's houses || my parents's house || 複數 parents 已經有 s，只加 '。
 Q: 「這隻狗喜歡它的玩具」？ || *The dog loves its toy. || The dog loves it's toy. || The dog loves it toy. || its＝它的；it's＝it is。
+
+=== past-continuous|過去進行式：I was working when…|⏪|初級
+過去進行式（was／were + V-ing）用來說「過去某個時間點正在做的事」，常跟過去式一起用：一件事正在進行，另一件事突然發生。
+
+## 過去某個時間正在做什麼
+> At eight last night, I was cooking dinner. || 昨晚八點，我正在煮晚餐。
+> They were working on the farm all morning. || 他們整個早上都在農場工作。
+
+## 正在做 A 的時候，B 發生了
+> I was taking a shower when my phone rang. || 我在洗澡的時候電話響了。
+> While we were driving to Perth, we saw a kangaroo. || 我們開車去伯斯的路上看到一隻袋鼠。
+
+## 問別人
+> What were you doing when the power went out? || 停電的時候你在做什麼？
+
+TIP: 長的、正在進行的動作用 was／were + V-ing，短的、突然發生的用過去式。主詞 I／he／she／it 用 was，you／we／they 用 were。
+Q: 「我在睡覺的時候，有人敲門」？ || *I was sleeping when someone knocked. || I sleeping when someone knocked. || I was sleep when someone was knock. || 長的動作 was sleeping，突然的動作 knocked。
+Q: 「他們那時候在看電視」？ || *They were watching TV. || They was watching TV. || They were watch TV. || they 用 were + V-ing。
+Q: 「停電的時候你在做什麼？」 || *What were you doing when the power went out? || What did you doing when the power went out? || What you were do when the power out? || 問過去正在做什麼用 What were you doing。

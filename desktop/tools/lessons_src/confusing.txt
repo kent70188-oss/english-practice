@@ -278,3 +278,22 @@ TIP: 說「會說某種語言」一定用 speak：I speak English，不說 I tal
 Q: 「我會說一點英文」？ || *I speak a little English. || I talk a little English. || I say a little English. || 語言用 speak。
 Q: 「我們可以談一下薪水嗎？」 || *Can we talk about my pay? || Can we speak my pay? || Can we say about my pay? || 討論某件事用 talk about。
 Q: 電話裡想找經理，比較正式的說法？ || *Can I speak to the manager? || Can I talk the manager? || Give me manager. || 正式場合用 speak to。
+
+=== remember-remind|remember 和 remind（記得、提醒）|🔔|初級
+remember 是「自己記得、想起來」；remind 是「讓別人想起來、提醒別人」。中文都可能說「記得」，但英文要看是誰在記。
+
+## remember：自己記得
+> I remember your name. || 我記得你的名字。
+> Remember to lock the door. || 記得鎖門。
+
+## remind：提醒別人
+> Can you remind me to call the landlord? || 你可以提醒我打給房東嗎？
+> This song reminds me of Taiwan. || 這首歌讓我想起台灣。
+
+## 常見說法
+> Just a friendly reminder: rent is due on Friday. || 溫馨提醒：房租星期五要繳。
+
+TIP: remind 後面一定先接「人」：remind me／remind him。remind me of…＝讓我想起……；remember 後面不能直接接人再接事情（不說 Remember me to…）。
+Q: 「可以提醒我明天要帶護照嗎？」 || *Can you remind me to bring my passport tomorrow? || Can you remember me to bring my passport tomorrow? || Can you remind to me bring my passport? || 提醒別人用 remind + 人 + to。
+Q: 「這裡讓我想起我的家鄉」？ || *This place reminds me of my hometown. || This place remembers me my hometown. || This place reminds my hometown to me. || remind me of＝讓我想起。
+Q: 「我不記得他的電話」？ || *I don't remember his number. || I don't remind his number. || I'm not remind his number. || 自己記不記得用 remember。
