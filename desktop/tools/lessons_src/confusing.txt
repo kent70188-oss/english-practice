@@ -297,3 +297,22 @@ TIP: remind 後面一定先接「人」：remind me／remind him。remind me of�
 Q: 「可以提醒我明天要帶護照嗎？」 || *Can you remind me to bring my passport tomorrow? || Can you remember me to bring my passport tomorrow? || Can you remind to me bring my passport? || 提醒別人用 remind + 人 + to。
 Q: 「這裡讓我想起我的家鄉」？ || *This place reminds me of my hometown. || This place remembers me my hometown. || This place reminds my hometown to me. || remind me of＝讓我想起。
 Q: 「我不記得他的電話」？ || *I don't remember his number. || I don't remind his number. || I'm not remind his number. || 自己記不記得用 remember。
+
+=== during-while|during 和 while（在……期間）|⏱️|初級
+during 和 while 都是「在……的時候」，差別在後面接什麼：during 後面接名詞（during the meeting），while 後面接一整句（while I was working）。
+
+## during + 名詞
+> I fell asleep during the movie. || 我看電影看到睡著。
+> Phones must be off during the exam. || 考試期間手機必須關機。
+
+## while + 句子
+> I listen to podcasts while I cook. || 我煮飯的時候會聽 Podcast。
+> Someone called while you were out. || 你出去的時候有人打電話來。
+
+## 換個說法
+> during my shift = while I was working || 在我上班的時候
+
+TIP: 看後面有沒有主詞和動詞：有（I was working）就用 while，只有名詞（my shift）就用 during。不說 during I was working。
+Q: 「我上班的時候手機響了」？ || *My phone rang while I was working. || My phone rang during I was working. || My phone rang while my work. || 後面是一整句，用 while。
+Q: 「在假期期間」？ || *during the holidays || while the holidays || during I holiday || 後面只有名詞，用 during。
+Q: 「她在通勤時讀書」？ || *She reads while she commutes. || She reads during she commutes. || She reads while commute. || she commutes 是一整句，用 while。

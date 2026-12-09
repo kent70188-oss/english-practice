@@ -504,3 +504,23 @@ TIP: 長的、正在進行的動作用 was／were + V-ing，短的、突然發�
 Q: 「我在睡覺的時候，有人敲門」？ || *I was sleeping when someone knocked. || I sleeping when someone knocked. || I was sleep when someone was knock. || 長的動作 was sleeping，突然的動作 knocked。
 Q: 「他們那時候在看電視」？ || *They were watching TV. || They was watching TV. || They were watch TV. || they 用 were + V-ing。
 Q: 「停電的時候你在做什麼？」 || *What were you doing when the power went out? || What did you doing when the power went out? || What you were do when the power out? || 問過去正在做什麼用 What were you doing。
+
+=== if-clause|if 條件句：If it rains, …|☔|初級
+if 句用來說「如果……就……」。生活裡最常用的是「真的可能發生的事」：if 後面用現在式，另一半用 will 或祈使句。
+
+## 可能發生的事：If + 現在式, will + 原形
+> If it rains tomorrow, we'll stay home. || 如果明天下雨，我們就待在家。
+> If you work on Sunday, you'll get penalty rates. || 如果你星期天上班，會領到加成工資。
+
+## 一定會這樣：If + 現在式, 現在式
+> If you heat ice, it melts. || 冰加熱就會融化。
+> If I drink coffee at night, I can't sleep. || 我晚上喝咖啡就會睡不著。
+
+## 給建議或指令
+> If you feel sick, go home. || 如果你不舒服就回家。
+> If you're not sure, ask your manager. || 不確定的話就問主管。
+
+TIP: if 那半句不要用 will：If it will rain 是錯的，要說 If it rains。中文的「如果……的話」英文不用另外加字。
+Q: 「如果明天天氣好，我們就去海邊」？ || *If it's sunny tomorrow, we'll go to the beach. || If it will be sunny tomorrow, we go to the beach. || If sunny tomorrow, we will going beach. || if 那半句用現在式，另一半用 will。
+Q: 「你如果累了就休息」？ || *If you're tired, take a break. || If you will tired, take a break. || If you tired, you take break. || 給建議時，另一半用祈使句。
+Q: 哪一句是錯的？ || *If I will see him, I'll tell him. || If I see him, I'll tell him. || I'll tell him if I see him. || if 後面不用 will。

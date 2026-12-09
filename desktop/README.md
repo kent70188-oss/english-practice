@@ -15,6 +15,8 @@
 
 ## 下一版（尚未發布）
 
+- 新增教學 3 課：if 條件句、during 和 while、辭職與最後一天上班。新增情境對話「辦手機門號」、場景單字「銀行與金錢」（30 字）。新增 Podcast：Culips Everyday English。
+
 - 新增教學 3 課：put 的片語、別人怎麼練寫作、剪頭髮。新增情境對話「農場第一天上班」、場景單字「倉庫與工廠」（30 字）。新增 Podcast：Speak English Now（小故事練口說，有文字稿）。
 
 - 新增教學 3 課：搭公車火車（問路線、刷卡）、過去進行式、remember 和 remind。新增情境對話「跟室友溝通：太吵了」、場景單字「工地」（30 字）。新增 Podcast：ABC Life Matters（澳洲生活）。

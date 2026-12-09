@@ -782,4 +782,36 @@ SCENES = [
 🦺|safety|n.|安全
 👨‍💼|team leader|n.|組長
 """),
+    ("bank", "au", "銀行與金錢", "🏦", "開戶、轉帳、領錢、繳帳單會用到的字", """
+🏦|bank|n.|銀行
+🧾|account|n.|帳戶
+💳|card|n.|卡片
+💳|debit card|n.|金融卡（簽帳卡）
+💳|credit card|n.|信用卡
+🏧|ATM|n.|提款機
+🔢|PIN|n.|密碼（卡片的）
+💵|cash|n.|現金
+🪙|coin|n.|硬幣
+💸|fee|n.|手續費
+🔁|transfer|v.|轉帳
+📥|deposit|v.|存款
+📤|withdraw|v.|領錢
+📈|interest|n.|利息
+💰|savings|n.|存款；儲蓄
+🧮|balance|n.|餘額
+📄|statement|n.|對帳單
+🏢|branch|n.|分行（澳洲的分行代碼叫 BSB）
+#️⃣|number|n.|號碼
+🧾|bill|n.|帳單
+📆|due|adj.|到期的
+💲|pay|v.|付款
+💼|salary|n.|薪水
+🗓️|weekly|adj.|每週的
+🔐|password|n.|密碼（帳號的）
+📲|app|n.|應用程式
+⚠️|scam|n.|詐騙
+🛡️|secure|adj.|安全的
+🧑‍💼|teller|n.|櫃員
+🪪|ID|n.|身分證明
+"""),
 ]

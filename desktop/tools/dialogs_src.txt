@@ -189,3 +189,17 @@ O: Just drop them on the ground. And make sure you drink plenty of water. It get
 R: *Will do. Where can I refill my water bottle? || 好的。我可以在哪裡裝水？ || I don't drink water at work. || Hot is OK for me. || 戶外工作很容易中暑，先問清楚哪裡可以補水。
 O: There's a tank next to the shed. Smoko's at ten. || 工具間旁邊有水箱。十點休息。
 R: *Thanks, Dave. I'll get started. || 謝謝 Dave，我開始工作了。 || What is smoko? I don't care. || Ten? I want break now. || smoko＝澳洲口語的小休息。道謝後就開工。
+
+=== phone-plan|辦手機門號|📱|電信門市店員 Priya
+你剛到澳洲，到電信門市辦預付卡門號。
+
+O: Hi, welcome! What can I do for you today? || 嗨，歡迎！今天需要什麼服務？
+R: *Hi, I just arrived in Australia and I need a prepaid SIM. || 嗨，我剛到澳洲，需要一張預付卡。 || Give me phone number. || I want cheap phone. || 說清楚你的狀況和需求，店員才能推薦適合的方案。prepaid＝預付。
+O: Sure. How much data do you usually use a month? || 好的。你一個月大概用多少網路流量？
+R: *Around 30 gigs. I use maps and video calls a lot. || 大約 30 GB，我很常用地圖和視訊通話。 || Many many data. || I don't know what is data. || 說出大概數字和用途，比較好選方案。gigs 是 GB 的口語說法。
+O: Then this 35-dollar plan is good. It's 40 gigs for 28 days, with unlimited calls in Australia. || 那這個 35 元的方案不錯，28 天 40 GB，澳洲國內通話吃到飽。
+R: *Does it include calls to Taiwan? || 有包含打回台灣的電話嗎？ || 28 days? Month is 30 days. || OK, but make it free. || 要打國際電話的話先問清楚，不然很容易多付錢。
+O: It includes 100 international minutes, and Taiwan is on the list. || 有包含 100 分鐘國際通話，台灣也在裡面。
+R: *Great, I'll take it. Do you need to see my passport? || 太好了，我要這個。需要看我的護照嗎？ || Good, now give me. || I have no ID, it's OK? || 在澳洲辦門號要驗證身分，帶護照最方便。
+O: Yes, please. And it'll auto-recharge every 28 days. Is that OK? || 要，麻煩你。還有它每 28 天會自動儲值，可以嗎？
+R: *Can I turn that off and recharge myself? || 可以關掉、改成我自己儲值嗎？ || Yes, take my money forever. || Recharge is what? || 自動扣款（auto-recharge）如果要離開澳洲很容易忘記取消，問清楚怎麼關比較保險。

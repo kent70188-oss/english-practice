@@ -1,0 +1,30 @@
+bank|I need to go to the bank to open an account. || 我要去銀行開戶。
+account|You can open an account online before you arrive. || 你可以在抵達前先上網開戶。
+card|My card will arrive in the mail in a week. || 我的卡片一週內會寄到。
+debit card|I use my debit card for everyday shopping. || 我平常買東西都用金融卡。
+credit card|I don't have an Australian credit card yet. || 我還沒有澳洲的信用卡。
+ATM|This ATM charges a fee if it's not your bank. || 如果不是你的銀行，這台提款機會收手續費。
+PIN|Never tell anyone your PIN. || 絕對不要把密碼告訴別人。
+cash|Some markets only take cash. || 有些市集只收現金。
+coin|Can I swap these coins for a note? || 我可以把這些硬幣換成紙鈔嗎？
+fee|There's no monthly fee for this account. || 這個帳戶沒有月費。
+transfer|I'll transfer the rent to you tonight. || 我今晚把房租轉給你。
+deposit|You can deposit cash at the ATM. || 你可以在提款機存現金。
+withdraw|I need to withdraw 50 dollars. || 我需要領 50 塊。
+interest|This savings account pays four percent interest. || 這個儲蓄帳戶有 4% 的利息。
+savings|I put half my pay into savings. || 我把一半的薪水存起來。
+balance|Let me check my balance first. || 我先查一下餘額。
+statement|Download your bank statement from the app. || 從 App 下載你的對帳單。
+branch|The nearest branch is in the shopping centre. || 最近的分行在購物中心裡。
+number|Please double-check the account number. || 請再確認一次帳號。
+bill|The electricity bill is due next week. || 電費帳單下週到期。
+due|When is the rent due? || 房租什麼時候要繳？
+pay|You can pay with your phone here. || 這裡可以用手機付款。
+salary|Most casual jobs pay an hourly rate, not a salary. || 大部分臨時工是時薪，不是月薪。
+weekly|My pay goes into my account weekly. || 我的薪水每週匯進帳戶。
+password|Change your password if you think it's been stolen. || 如果你覺得密碼被盜了就要改。
+app|I check everything on the banking app. || 我都用銀行 App 查所有東西。
+scam|The bank will never ask for your PIN by text. That's a scam. || 銀行絕對不會用簡訊跟你要密碼，那是詐騙。
+secure|Only use secure Wi-Fi for online banking. || 網路銀行只用安全的 Wi-Fi。
+teller|The teller helped me set up the app. || 櫃員幫我設定 App。
+ID|Bring your passport as ID. || 帶護照當身分證明。
