@@ -524,3 +524,23 @@ TIP: if 那半句不要用 will：If it will rain 是錯的，要說 If it rains
 Q: 「如果明天天氣好，我們就去海邊」？ || *If it's sunny tomorrow, we'll go to the beach. || If it will be sunny tomorrow, we go to the beach. || If sunny tomorrow, we will going beach. || if 那半句用現在式，另一半用 will。
 Q: 「你如果累了就休息」？ || *If you're tired, take a break. || If you will tired, take a break. || If you tired, you take break. || 給建議時，另一半用祈使句。
 Q: 哪一句是錯的？ || *If I will see him, I'll tell him. || If I see him, I'll tell him. || I'll tell him if I see him. || if 後面不用 will。
+
+=== used-to|used to：以前常常……（現在不會了）|🕰️|初級
+used to + 原形動詞表示「以前常常做、但現在已經不做了」的習慣或狀態。談自己的過去、比較在台灣和在澳洲的生活時很好用。
+
+## 以前的習慣
+> I used to take the MRT to work in Taipei. || 我以前在台北都搭捷運上班。
+> She used to work in a hotel. || 她以前在飯店工作。
+
+## 以前的狀態
+> There used to be a café on this corner. || 這個轉角以前有一間咖啡店。
+> I used to be really shy. || 我以前很害羞。
+
+## 否定和問句
+> I didn't use to like coffee. || 我以前不喜歡咖啡。
+> Did you use to live here? || 你以前住這裡嗎？
+
+TIP: 否定和問句因為有 did，要寫 use to（沒有 d）。別跟 be used to（習慣於）搞混：I'm used to the cold.＝我已經習慣冷了。
+Q: 「我以前住在台中」？ || *I used to live in Taichung. || I use to lived in Taichung. || I was used to live in Taichung. || used to + 原形動詞。
+Q: 「你以前會打籃球嗎？」 || *Did you use to play basketball? || Did you used to play basketball? || Used you play basketball? || 問句有 did，寫 use to。
+Q: 「我已經習慣早起了」？ || *I'm used to getting up early. || I used to get up early. || I use to getting up early. || be used to + V-ing＝習慣於。

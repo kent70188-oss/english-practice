@@ -1,0 +1,30 @@
+car|We bought a cheap car to drive around Australia. || 我們買了一台便宜的車來環澳。
+licence|You can drive with your overseas licence for a while. || 你可以用外國駕照開一段時間的車。
+petrol|Petrol is cheaper on Tuesdays here. || 這裡星期二的汽油比較便宜。
+servo|Let's stop at the next servo for petrol and snacks. || 我們在下一個加油站停一下，加油順便買點心。
+tyre|I think we have a flat tyre. || 我覺得我們爆胎了。
+key|I locked my key in the car. || 我把鑰匙鎖在車裡了。
+seatbelt|Everyone must wear a seatbelt, even in the back. || 每個人都要繫安全帶，後座也一樣。
+GPS|The GPS lost signal in the mountains. || 導航在山裡收不到訊號。
+highway|Take the highway north for two hours. || 走公路往北開兩個小時。
+freeway|The freeway is much faster than the city roads. || 高速公路比市區道路快很多。
+U-turn|You can't do a U-turn here. || 這裡不能迴轉。
+roundabout|Give way to cars already on the roundabout. || 要禮讓已經在圓環裡的車。
+lights|Turn left at the next set of lights. || 在下一個紅綠燈左轉。
+stop|You must stop completely at a stop sign. || 看到停車標誌一定要完全停下來。
+parking|Is there free parking near the beach? || 海邊附近有免費停車的地方嗎？
+ticket|I got a parking ticket for staying too long. || 我停太久被開了停車罰單。
+fine|The fine for speeding can be very high. || 超速的罰款可能很高。
+camera|There's a speed camera on this road. || 這條路有測速照相。
+speed|Slow down. You're over the speed limit. || 開慢一點，你超速了。
+limit|The speed limit in town is 50. || 市區的速限是 50。
+kangaroo|Watch out for kangaroos at dusk. || 黃昏的時候要小心袋鼠。
+night|Try not to drive in the country at night. || 晚上盡量不要在鄉下開車。
+detour|The road is closed, so follow the detour signs. || 道路封閉，跟著繞道指標走。
+mechanic|Take the car to a mechanic before the long trip. || 長途旅行前先把車送去給修車師傅看。
+battery|The battery is dead. Can you give me a jump start? || 電瓶沒電了，可以幫我接電發動嗎？
+ute|The farmer drives an old ute. || 那個農場主開一台舊的皮卡貨車。
+caravan|Drive slowly when you're towing a caravan. || 拖著露營拖車時要開慢一點。
+rego|Check the rego is paid before you buy a used car. || 買二手車前先確認車輛註冊費有繳。
+insurance|Get third-party insurance in case you hit another car. || 保個第三責任險，以防撞到別人的車。
+accident|If you have an accident, swap details with the other driver. || 如果發生事故，要跟對方駕駛交換資料。

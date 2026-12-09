@@ -203,3 +203,17 @@ O: It includes 100 international minutes, and Taiwan is on the list. || 有包�
 R: *Great, I'll take it. Do you need to see my passport? || 太好了，我要這個。需要看我的護照嗎？ || Good, now give me. || I have no ID, it's OK? || 在澳洲辦門號要驗證身分，帶護照最方便。
 O: Yes, please. And it'll auto-recharge every 28 days. Is that OK? || 要，麻煩你。還有它每 28 天會自動儲值，可以嗎？
 R: *Can I turn that off and recharge myself? || 可以關掉、改成我自己儲值嗎？ || Yes, take my money forever. || Recharge is what? || 自動扣款（auto-recharge）如果要離開澳洲很容易忘記取消，問清楚怎麼關比較保險。
+
+=== wrong-order|餐點送錯了|🍝|餐廳服務生 Ella
+你在餐廳點了素食義大利麵，送來的卻有培根。你要有禮貌地跟服務生說。
+
+O: Here's your carbonara. Enjoy! || 這是你的培根蛋麵，請慢用！
+R: *Sorry, I think there's a mistake. I ordered the vegetarian pasta. || 不好意思，好像弄錯了，我點的是素食義大利麵。 || This is wrong. Take it. || I don't eat this rubbish. || 先說 Sorry 緩和語氣，再清楚說出你點的是什麼。
+O: Oh, I'm so sorry about that. Let me check the order. || 喔，真的很抱歉，我確認一下點單。
+R: *No worries. It's the mushroom one without bacon. || 沒關係，是不含培根的蘑菇口味。 || Hurry, I'm hungry. || You always make mistake. || No worries 讓對方放鬆；再補充細節，避免又送錯。
+O: You're right. I'll get the kitchen to make a new one. It'll be about ten minutes. || 你說得對。我請廚房重新做一份，大約十分鐘。
+R: *That's fine, thank you. Could I get some water while I wait? || 沒問題，謝謝。等的時候可以給我一點水嗎？ || Ten minutes is too long. Free food now. || OK, I eat this one also. || 接受處理方式，順便提出小需求，氣氛會比較好。
+O: Of course. And the drinks are on us today, to say sorry. || 當然。今天的飲料我們請客，跟你說聲抱歉。
+R: *That's very kind of you. Thanks! || 你們人真好，謝謝！ || Only drinks? Not enough. || Drinks on you? I don't understand. || on us＝我們請客。對方釋出善意時好好道謝。
+O: Here's your vegetarian pasta. Sorry again for the wait. || 這是你的素食義大利麵，再次抱歉讓你久等。
+R: *It looks great. Thanks for fixing it so quickly. || 看起來很棒，謝謝你這麼快處理好。 || Finally. || Next time be careful, OK? || 最後道謝結束，大家都愉快。

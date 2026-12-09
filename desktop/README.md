@@ -15,6 +15,8 @@
 
 ## 下一版（尚未發布）
 
+- 新增教學 3 課：澳洲烤肉聚會（BYO、bring a plate）、used to、turn 的片語。新增情境對話「餐點送錯了」、場景單字「開車與道路」（30 字）。新增 Podcast：Level Up English。
+
 - 新增教學 3 課：if 條件句、during 和 while、辭職與最後一天上班。新增情境對話「辦手機門號」、場景單字「銀行與金錢」（30 字）。新增 Podcast：Culips Everyday English。
 
 - 新增教學 3 課：put 的片語、別人怎麼練寫作、剪頭髮。新增情境對話「農場第一天上班」、場景單字「倉庫與工廠」（30 字）。新增 Podcast：Speak English Now（小故事練口說，有文字稿）。

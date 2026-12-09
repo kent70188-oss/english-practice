@@ -814,4 +814,36 @@ SCENES = [
 🧑‍💼|teller|n.|櫃員
 🪪|ID|n.|身分證明
 """),
+    ("driving", "au", "開車與道路", "🚗", "在澳洲開車、加油、停車會用到的字", """
+🚗|car|n.|汽車
+🪪|licence|n.|駕照（澳洲拼法）
+⛽|petrol|n.|汽油（澳洲說法）
+⛽|servo|n.|加油站（澳洲口語）
+🛞|tyre|n.|輪胎（澳洲拼法）
+🔑|key|n.|鑰匙
+🪑|seatbelt|n.|安全帶
+🧭|GPS|n.|導航
+🛣️|highway|n.|公路
+🛣️|freeway|n.|高速公路
+↩️|U-turn|n.|迴轉
+🔄|roundabout|n.|圓環
+🚦|lights|n.|紅綠燈
+🛑|stop|v.|停下
+🅿️|parking|n.|停車
+🎫|ticket|n.|罰單；停車票
+💸|fine|n.|罰款
+📷|camera|n.|測速照相
+⚡|speed|n.|速度
+📏|limit|n.|限制；速限
+🦘|kangaroo|n.|袋鼠
+🌙|night|n.|夜晚
+🚧|detour|n.|繞道（道路施工叫 roadworks）
+🔧|mechanic|n.|修車師傅
+🔋|battery|n.|電瓶
+🛻|ute|n.|皮卡貨車（澳洲說法）
+🚙|caravan|n.|露營拖車
+🧾|rego|n.|車輛註冊（澳洲口語）
+🛡️|insurance|n.|保險
+🚨|accident|n.|事故
+"""),
 ]
