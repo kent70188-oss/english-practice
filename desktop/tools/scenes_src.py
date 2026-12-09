@@ -750,4 +750,36 @@ SCENES = [
 👨‍💼|supervisor|n.|主管；工頭
 🩹|first aid|n.|急救
 """),
+    ("warehouse", "au", "倉庫與工廠", "📦", "在倉庫、物流中心、工廠打工會用到的字", """
+📦|warehouse|n.|倉庫
+🏭|factory|n.|工廠
+📦|box|n.|箱子
+📦|package|n.|包裹
+🏷️|label|n.|標籤
+🔢|code|n.|代碼；條碼（barcode）
+📱|scanner|n.|掃描器
+🧾|order|n.|訂單
+🛒|trolley|n.|推車（澳洲說法）
+🚜|forklift|n.|堆高機
+🪵|pallet|n.|棧板
+📏|shelf|n.|架子
+🗂️|stock|n.|庫存
+📋|list|n.|清單
+✅|check|v.|檢查
+📤|ship|v.|出貨
+📥|receive|v.|收貨
+🔄|sort|v.|分類
+📦|pack|v.|打包
+🎞️|tape|n.|膠帶
+✂️|cutter|n.|美工刀
+⚖️|scale|n.|秤
+🚚|truck|n.|卡車
+🚪|dock|n.|裝卸貨平台
+🧊|freezer|n.|冷凍庫
+🔁|shift|n.|班
+🌙|night shift|n.|夜班
+⏱️|target|n.|目標量
+🦺|safety|n.|安全
+👨‍💼|team leader|n.|組長
+"""),
 ]

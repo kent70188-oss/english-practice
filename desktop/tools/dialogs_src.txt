@@ -173,3 +173,19 @@ O: Sorry about that. We'll keep it down after ten. || 抱歉啦。十點以後�
 R: *I appreciate it. Maybe we could all agree on quiet hours on weeknights? || 謝謝你。也許我們大家可以約定平日晚上的安靜時間？ || OK, but next time I call police. || Never party again. || 用提議的方式建立規則（quiet hours），比抱怨更能解決問題。
 O: Good idea. Let's talk about it at the house meeting on Sunday. || 好主意。星期天開室友會議的時候來討論。
 R: *Sounds good. Have fun tonight, and good night! || 好啊。今晚玩得開心，晚安！ || Meeting is boring. || I don't come Sunday. || 最後用輕鬆的語氣結束，維持好的室友關係。
+
+=== farm-day1|農場第一天上班|🍓|農場主管 Dave
+你為了二簽到昆士蘭的草莓農場工作，今天是第一天，主管跟你說明工作內容。
+
+O: Morning! You must be the new picker. I'm Dave, the supervisor. || 早！你應該是新來的採果工吧。我是 Dave，主管。
+R: *Morning, Dave. Yes, I'm Sebastian. Nice to meet you. || 早安 Dave，是的，我是 Sebastian，很高興認識你。 || Yes. Where is money? || I'm picker, OK. || 第一天先好好打招呼、報上名字，留下好印象。
+O: Have you done any farm work before? || 你以前做過農場工作嗎？
+R: *Not really, but I'm a fast learner and happy to work hard. || 沒有，不過我學得很快，也願意努力工作。 || No, never, I don't know anything. || Farm is easy, no problem. || 沒經驗也沒關係，強調你願意學、願意做。
+O: Good. You'll be paid by the bucket, so the more you pick, the more you earn. || 好。這裡是按桶計酬的，採越多賺越多。
+R: *Got it. How do you count the buckets? || 了解。你們怎麼計算桶數？ || Bucket money is bad. || I want hourly pay only. || 按件計酬叫 piece rate；先問清楚怎麼記錄，之後才不會有爭議。
+O: Each bucket gets scanned at the end of the row. Only pick the fully red ones, OK? || 每一桶在走道盡頭掃描。只採全紅的，好嗎？
+R: *OK, only fully red ones. What should I do with the damaged ones? || 好，只採全紅的。壞掉的要怎麼處理？ || Red, green, all same. || I pick everything fast. || 把指示複述一次確認，再問特殊情況怎麼處理。
+O: Just drop them on the ground. And make sure you drink plenty of water. It gets hot. || 丟在地上就好。還有記得多喝水，這裡會很熱。
+R: *Will do. Where can I refill my water bottle? || 好的。我可以在哪裡裝水？ || I don't drink water at work. || Hot is OK for me. || 戶外工作很容易中暑，先問清楚哪裡可以補水。
+O: There's a tank next to the shed. Smoko's at ten. || 工具間旁邊有水箱。十點休息。
+R: *Thanks, Dave. I'll get started. || 謝謝 Dave，我開始工作了。 || What is smoko? I don't care. || Ten? I want break now. || smoko＝澳洲口語的小休息。道謝後就開工。

@@ -111,3 +111,22 @@ TIP: 每個月挑一集一個月前聽過的 Podcast 重聽一次，最能感受
 Q: 覺得自己卡關、沒進步時，比較好的做法是？ || *照常每天練習，必要時換材料 || 先停下來休息一個月 || 換一套全新的學習方法從頭開始 || 停滯通常是在累積，保持習慣、換材料就好。
 Q: 答錯的題目對學習的意義是？ || *告訴你下一步要學什麼 || 代表你不適合學英文 || 應該跳過不要再看 || 錯誤是最好的學習線索。
 Q: 哪一個最能看出自己的進步？ || *重聽一個月前聽過的內容 || 每天算自己背了幾個字 || 跟別人比分數 || 用同樣的材料比較，最能看出聽懂的比例變高。
+
+=== how-write|別人怎麼練寫作|✏️|初級
+很多人覺得寫作最難，其實從每天寫三句開始就好。寫自己生活裡真的會用到的東西，再讓工具或別人幫你改，進步最快。
+
+## 從短的開始
+> I write three sentences about my day every night. || 我每天晚上寫三句話記錄今天。
+> I start with simple sentences, then add because or but. || 我先寫簡單句，再加上 because 或 but。
+
+## 寫真的用得到的東西
+> I practise writing messages to my boss and landlord. || 我練習寫給主管和房東的訊息。
+
+## 讓別人幫你改，再重寫一次
+> I check my writing, then rewrite it without looking. || 我先檢查寫好的句子，再不看原文重寫一次。
+> I keep a list of mistakes I make again and again. || 我把常犯的錯整理成一張清單。
+
+TIP: 用 App 裡的「✍️ 句子／作文批改」：照今日題目寫三到五句，按檢查，把錯的地方改好後，再自己大聲唸一遍。同一個錯誤出現兩次以上，就寫進你的「常錯清單」。
+Q: 剛開始練寫作，比較好的方式是？ || *每天寫幾句跟自己生活有關的話 || 一開始就寫長篇文章 || 只背範文不動手寫 || 從短的、跟生活有關的開始最容易持續。
+Q: 寫完被改正後，最有效的下一步是？ || *不看原文再重寫一次 || 直接丟掉 || 只看分數就好 || 重寫一次能把正確寫法記住。
+Q: 「我練習寫訊息給主管」？ || *I practise writing messages to my boss. || I practise to write messages to my boss. || I practise write messages to my boss. || practise 後面接 -ing（澳洲拼法 practise）。

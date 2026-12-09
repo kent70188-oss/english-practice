@@ -1,0 +1,30 @@
+warehouse|I got a job at a warehouse near the airport. || 我在機場附近的倉庫找到工作。
+factory|The factory runs 24 hours a day. || 這間工廠 24 小時運作。
+box|Put the heavy boxes on the bottom. || 重的箱子放在下面。
+package|We send out over 2,000 packages a day. || 我們一天寄出超過 2,000 個包裹。
+label|Stick the label on the top of the box. || 把標籤貼在箱子上面。
+code|Scan the code before you put it on the shelf. || 上架前先掃條碼。
+scanner|My scanner isn't working. Can I get a new one? || 我的掃描器壞了，可以換一台嗎？
+order|Pick all the items for this order first. || 先把這張訂單的東西都撿齊。
+trolley|Push the trolley to aisle 12. || 把推車推到第 12 走道。
+forklift|You need a licence to drive a forklift. || 開堆高機要有執照。
+pallet|Wrap the pallet before it goes on the truck. || 棧板上卡車前要先包好。
+shelf|The top shelf is for light items only. || 最上面的架子只放輕的東西。
+stock|We're out of stock on this item. || 這個商品沒庫存了。
+list|Tick each item off the list. || 清單上每一項都要打勾。
+check|Check the quantity before you seal the box. || 封箱前先檢查數量。
+ship|These orders need to ship today. || 這些訂單今天要出貨。
+receive|We receive deliveries every morning. || 我們每天早上收貨。
+sort|Sort the parcels by postcode. || 把包裹依郵遞區號分類。
+pack|Pack the glasses carefully so they don't break. || 玻璃杯要小心包，才不會破。
+tape|We need more tape at this station. || 這個工作站需要更多膠帶。
+cutter|Always cut away from your body with the cutter. || 用美工刀時刀口一定要朝外。
+scale|Weigh each box on the scale. || 每個箱子都要放到秤上秤重。
+truck|The truck leaves at 3 pm sharp. || 卡車下午三點準時出發。
+dock|Take the pallets to dock 4. || 把棧板送到 4 號裝卸平台。
+freezer|Wear a jacket when you work in the freezer. || 在冷凍庫工作要穿外套。
+shift|My shift starts at 6 am. || 我的班早上六點開始。
+night shift|Night shift pays more per hour. || 夜班的時薪比較高。
+target|Our target is 150 orders an hour. || 我們的目標是每小時 150 張訂單。
+safety|Safety boots are a must in the warehouse. || 在倉庫一定要穿安全鞋。
+team leader|Tell your team leader if you need a break. || 需要休息的話跟組長說。

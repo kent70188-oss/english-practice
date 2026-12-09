@@ -60,6 +60,7 @@ FEEDS = [
     {"id": "english-actually", "group": "general", "name": "English, Actually（道地用法、片語，約 15 分鐘）", "level": "中級", "url": "https://feeds.transistor.fm/english-actually"},
     {"id": "real-eng-conv", "group": "general", "name": "Real English Conversations（職場、新移民英語）", "level": "中級", "url": "itunes:977345837|Real English Conversations|real english"},
     {"id": "plain-english", "group": "general", "name": "Plain English（慢速時事＋一個片語，每週一、四）", "level": "初中級", "url": "itunes:1327149893|Plain English|plain english"},
+    {"id": "speak-now", "group": "general", "name": "Speak English Now（小故事＋問答練口說，約 15 分鐘）", "level": "初中級", "url": "itunes:1216879060|Speak English Now|speak english now"},
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
 ]
 GROUPS = {"general": "英語 Podcast", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}
