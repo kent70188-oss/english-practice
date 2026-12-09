@@ -92,3 +92,7 @@ git -c user.name="kent70188-oss" -c user.email="kent70188-oss@users.noreply.gith
 git pull --rebase && git push origin main
 ```
 Actions 也會推資料上來，推之前先 `pull --rebase`。
+
+## 使用者已經說不要的功能建議（例行檢查回報時不要再提）
+
+盲聽模式、跟讀錄音模式、聽寫模式、電影字幕匯入、Netflix／Language Reactor 相關、只放連結的影片平台、澳洲俚語小字典、錯題和單字本印成 PDF、緊急狀況英文卡、拍照翻譯（先不用）、首頁「今日任務」加「寫一段英文」、教學課做完提示去作文批改、單字頁「今天大概要做幾題」預估。
