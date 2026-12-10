@@ -245,3 +245,17 @@ O: Sorry, we're out of size 10 in this colour. We have it in black. || 抱歉，
 R: *Hmm, I'd prefer this colour. Could I get a refund instead? || 嗯，我比較喜歡這個顏色。那可以改成退款嗎？ || Black is ugly, your fault. || OK, give me two pairs. || 沒有想要的就改要 refund（退款），用 Could I…instead? 很自然。
 O: No problem. It'll go back onto the card you paid with. || 沒問題。錢會退回你付款的那張卡。
 R: *Perfect. How long will it take to show up? || 太好了。大概多久會入帳？ || I want cash now. || Card? I don't have card. || 退款到卡片常常要幾個工作天，問清楚比較安心。
+
+=== repair-call|打電話請房仲修東西|🔧|房屋仲介 Rachel
+冬天到了，你租的房子暖氣壞了，打電話給房屋仲介請他們派人修。
+
+O: Good morning, Harbour Real Estate, Rachel speaking. || 早安，Harbour 房屋仲介，我是 Rachel。
+R: *Hi Rachel, this is Sebastian from 12 Park Street. I'm calling about a repair. || 嗨 Rachel，我是住在 Park 街 12 號的 Sebastian，打來是想報修。 || Hello, heater broken. || You must fix now. || 電話一開始先報名字和地址，對方才查得到你的租約。
+O: Sure. What seems to be the problem? || 好的，是什麼問題呢？
+R: *The heater stopped working on Monday. It turns on, but there's no hot air. || 暖氣星期一開始壞了，可以開機，但沒有熱風。 || Everything is bad in this house. || It's cold. That's all. || 說清楚什麼東西、從什麼時候、怎麼壞，維修人員才好判斷。
+O: Thanks. I'll send a technician. Are you home on weekdays? || 謝謝。我會派技師過去。你平日在家嗎？
+R: *I work during the day, but I'm home after four. Is it OK if they come then? || 我白天要上班，四點以後在家，他們那時候來可以嗎？ || Never home. Find a way. || Anytime, I sleep all day. || 主動說出你方便的時間，比較快約好。
+O: I'll check with them. If you're not home, can they use the office key? || 我跟他們確認。如果你不在，他們可以用公司的鑰匙進去嗎？
+R: *Yes, that's fine. Could you text me before they come? || 可以，沒問題。他們來之前可以傳簡訊通知我嗎？ || No! Nobody can come in! || Key? What key? || 同意讓維修人員進入，但請對方先通知，比較安心。
+O: Of course. They should be there by Thursday. || 當然。他們應該星期四前會到。
+R: *Great, thanks for your help. I'll email you a photo of the heater too. || 太好了，謝謝你的幫忙。我也會把暖氣的照片寄給你。 || Thursday is too late. || OK whatever. || 用書面（email、照片）留紀錄，之後有爭議時才有證據。

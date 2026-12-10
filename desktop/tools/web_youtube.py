@@ -23,6 +23,8 @@ CHANNELS = [
      "德國之聲的英語紀錄片：歷史、科學、旅遊、社會議題。"),
     ("yt-ted", "world", "TED", "UCAuUUnT6oDeKwE6v1NGQxug", "中級～高級",
      "各國講者的演講，大多有英文字幕，也常有中文字幕。"),
+    ("yt-teded", "world", "TED-Ed", "@TEDEd", "中級",
+     "TED 的教育動畫：每支約五分鐘，用動畫講科學、歷史、語言的小知識，英文清楚、有字幕。"),
 ]
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
 UA = {"User-Agent": "Mozilla/5.0 (english-practice; +https://github.com/kent70188-oss/english-practice)", "Accept-Language": "en"}

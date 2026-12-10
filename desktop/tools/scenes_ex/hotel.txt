@@ -1,0 +1,30 @@
+hotel|I got a job cleaning rooms at a hotel in the city. || 我在市區的飯店找到打掃房間的工作。
+housekeeping|Housekeeping starts at 8 am every day. || 房務每天早上八點開始。
+bed|Make the bed with the corners nice and tight. || 鋪床時床角要拉緊拉平。
+pillow|Put two pillows on each side of the bed. || 床的兩邊各放兩個枕頭。
+blanket|Fold an extra blanket and put it in the wardrobe. || 把多的毯子摺好放進衣櫃。
+linen|Take the dirty linen down to the laundry. || 把髒的布品拿到樓下洗衣房。
+bathtub|Scrub the bathtub and rinse it well. || 把浴缸刷乾淨、沖乾淨。
+toilet|Clean the toilet with the blue cloth only. || 清馬桶只能用藍色的抹布。
+shampoo|Refill the shampoo if the bottle is less than half full. || 洗髮精少於一半就要補。
+soap|Leave a new soap by the sink. || 在洗手台旁放一塊新肥皂。
+toilet paper|Fold the end of the toilet paper into a triangle. || 把衛生紙的開頭摺成三角形。
+vacuum|Vacuum under the bed and behind the door. || 床底下和門後面都要吸。
+mirror|Wipe the mirror until there are no marks. || 把鏡子擦到沒有痕跡。
+rubbish|Empty the rubbish in every room. || 每間房的垃圾都要倒。
+guest|Knock and say "Housekeeping" before you enter a guest's room. || 進房客房間前要敲門說「房務」。
+key card|My key card isn't working. Can you reset it? || 我的房卡不能用，可以幫我重設嗎？
+do not disturb|Skip rooms with a "do not disturb" sign. || 有「請勿打擾」牌子的房間先跳過。
+cart|Keep your cart outside the room, not in the hallway. || 推車停在房門外，不要擋在走廊中間。
+checklist|Tick each item on the checklist when you finish a room. || 每打掃完一間房就在檢查表上打勾。
+reception|Call reception if a guest leaves something behind. || 房客如果有東西忘了帶走，就打給櫃檯。
+luggage|You can leave your luggage at reception. || 你可以把行李寄放在櫃檯。
+lift|Use the staff lift, not the guest lift. || 用員工電梯，不要用客人的電梯。
+breakfast|Breakfast is served from 6:30 to 10. || 早餐供應時間是 6:30 到 10 點。
+room service|Room service is available 24 hours. || 客房服務 24 小時都有。
+fridge|Check the fridge and write down what's missing. || 檢查小冰箱，記下少了什麼。
+maintenance|The shower is leaking. I'll call maintenance. || 淋浴間漏水，我來叫維修。
+late checkout|Room 305 has a late checkout at 1 pm. || 305 號房延後到下午一點退房。
+towel|Hang the clean towels neatly on the rail. || 把乾淨的毛巾整齊地掛在架子上。
+bucket|Fill the bucket with warm water and cleaner. || 在水桶裡裝溫水和清潔劑。
+gloves|Always wear gloves when you clean the bathroom. || 打掃浴室一定要戴手套。

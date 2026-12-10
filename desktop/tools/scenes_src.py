@@ -910,4 +910,36 @@ SCENES = [
 🏡|yard|n.|院子
 🧑‍🌾|gardener|n.|園丁
 """),
+    ("hotel", "au", "飯店房務", "🏨", "在飯店做房務（housekeeping）、櫃檯會用到的字", """
+🏨|hotel|n.|飯店
+🧹|housekeeping|n.|房務
+🛏️|bed|n.|床
+🛌|pillow|n.|枕頭
+🛌|blanket|n.|毯子
+🧺|linen|n.|床單、毛巾等布品
+🛁|bathtub|n.|浴缸
+🚽|toilet|n.|馬桶
+🧴|shampoo|n.|洗髮精
+🧼|soap|n.|肥皂
+🧻|toilet paper|n.|衛生紙
+🧽|vacuum|v.|用吸塵器吸
+🪟|mirror|n.|鏡子
+🗑️|rubbish|n.|垃圾（澳洲說法）
+🚪|guest|n.|房客
+🔑|key card|n.|房卡
+🚫|do not disturb|phr.|請勿打擾
+🛒|cart|n.|推車
+🧾|checklist|n.|檢查表
+🛎️|reception|n.|櫃檯
+🧳|luggage|n.|行李
+⬆️|lift|n.|電梯（澳洲說法）
+🍳|breakfast|n.|早餐
+🛎️|room service|n.|客房服務
+🧊|fridge|n.|冰箱（房間的小冰箱叫 minibar）
+🔧|maintenance|n.|維修
+⏰|late checkout|n.|延後退房
+🧴|towel|n.|毛巾
+🪣|bucket|n.|水桶
+🧤|gloves|n.|手套
+"""),
 ]
