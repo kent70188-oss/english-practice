@@ -316,3 +316,23 @@ TIP: 看後面有沒有主詞和動詞：有（I was working）就用 while，�
 Q: 「我上班的時候手機響了」？ || *My phone rang while I was working. || My phone rang during I was working. || My phone rang while my work. || 後面是一整句，用 while。
 Q: 「在假期期間」？ || *during the holidays || while the holidays || during I holiday || 後面只有名詞，用 during。
 Q: 「她在通勤時讀書」？ || *She reads while she commutes. || She reads during she commutes. || She reads while commute. || she commutes 是一整句，用 while。
+
+=== rent-hire|rent、hire、lease（租）|🔑|初級
+中文都說「租」，但英文看租什麼、租多久：rent 用在租房子、或付錢使用東西；hire 是澳洲、英國常用的「短期租用」（租車、租工具）；lease 是簽長期合約的租約。
+
+## rent：租房子、付租金
+> I rent a room in a share house. || 我在合租房子裡租一個房間。
+> How much is the rent per week? || 房租一週多少？
+
+## hire：短期租用（澳洲常用）
+> We hired a car for the weekend. || 我們週末租了一台車。
+> You can hire bikes near the beach. || 海邊附近可以租腳踏車。
+
+## lease：租約
+> The lease is for six months. || 租約是六個月。
+> Who's on the lease? || 租約上是誰的名字？
+
+TIP: 美式英文租車說 rent a car，澳洲比較常說 hire a car（car hire 公司）。hire 也有「雇用」的意思：They hired me last week.（他們上週雇用了我。）
+Q: 在澳洲說「我們租了一台露營車」，最自然？ || *We hired a campervan. || We leased a campervan for a day. || We borrowed a campervan with money. || 短期租車澳洲常用 hire。
+Q: 「房租一週 250 元」？ || *The rent is 250 dollars a week. || The hire is 250 dollars a week. || The lease money week 250. || 房租叫 rent。
+Q: 「我簽了一年的租約」？ || *I signed a one-year lease. || I signed a one-year hire. || I signed a one-year rent. || 長期租約叫 lease。

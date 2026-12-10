@@ -217,3 +217,17 @@ O: Of course. And the drinks are on us today, to say sorry. || 當然。今天�
 R: *That's very kind of you. Thanks! || 你們人真好，謝謝！ || Only drinks? Not enough. || Drinks on you? I don't understand. || on us＝我們請客。對方釋出善意時好好道謝。
 O: Here's your vegetarian pasta. Sorry again for the wait. || 這是你的素食義大利麵，再次抱歉讓你久等。
 R: *It looks great. Thanks for fixing it so quickly. || 看起來很棒，謝謝你這麼快處理好。 || Finally. || Next time be careful, OK? || 最後道謝結束，大家都愉快。
+
+=== lost-wallet|錢包掉了，去警察局報案|👛|警察局櫃檯 Officer Brown
+你的錢包在火車上掉了，到警察局報遺失。
+
+O: Good afternoon. How can I help you? || 午安，有什麼需要幫忙的嗎？
+R: *Hi, I lost my wallet on the train this morning and I'd like to report it. || 你好，我今天早上在火車上掉了錢包，想要報案。 || Wallet gone. Find it. || Someone stole, catch him. || 說清楚掉了什麼、在哪裡、什麼時候，再說你要 report it。
+O: I'm sorry to hear that. Which train line were you on, and around what time? || 很遺憾。你搭的是哪條線？大概幾點？
+R: *The T1 line, around 8:30, from Central to Strathfield. || T1 線，大約 8:30，從中央車站到 Strathfield。 || I don't remember anything. || Train, morning, that's all. || 提供越具體的線路、時間、站名，越有機會找回來。
+O: Can you describe the wallet and what was inside? || 可以描述一下錢包的樣子和裡面有什麼嗎？
+R: *It's a small brown leather wallet with my bank card, my driver's licence and about 60 dollars. || 是一個咖啡色的小皮夾，裡面有金融卡、駕照和大約 60 元。 || Normal wallet, normal things. || Very expensive wallet, 1,000 dollars. || 描述顏色、材質和內容物，方便比對失物。
+O: Thanks. I'd suggest you cancel your bank card straight away. || 謝謝。建議你馬上把金融卡停掉。
+R: *I already froze it in the banking app. Should I also check the train lost property office? || 我已經在銀行 App 凍結了。我也應該去問火車的失物招領處嗎？ || Card is not important. || Why I need to cancel? || 先保護好帳戶，再問其他可以找的地方。lost property＝失物招領。
+O: Yes, definitely. Here's your report number. Keep it for your records. || 對，一定要。這是你的報案號碼，請留著。
+R: *Thank you. Will you contact me if someone hands it in? || 謝謝。如果有人交回來，你們會聯絡我嗎？ || OK bye. || Number is useless. || 確認後續聯絡方式，再道謝離開。hand in＝交出、繳回。

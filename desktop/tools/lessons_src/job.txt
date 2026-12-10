@@ -168,3 +168,23 @@ TIP: 澳洲通常要提前一到兩週告知（依合約）。最後一筆薪水
 Q: 想正式提出辭職，可以說？ || *I need to give my notice. || I go away now. || I don't want work. || give notice＝提出離職通知。
 Q: 請主管當推薦人，比較客氣的說法？ || *Would you be happy to be a reference for me? || You must be my reference. || Reference me, OK? || Would you be happy to…? 很客氣。
 Q: 「我最後一天上班是星期五」？ || *My last day will be Friday. || My final work is Friday day. || Friday is my last working. || last day＝最後一天。
+
+=== work-safety|職場安全：受傷、回報危險|⛑️|初級
+在澳洲上班，雇主一定要提供安全的環境。看到危險要回報，受傷了要馬上說、填事故單（incident report），之後才能申請工傷補償（workers' compensation）。
+
+## 回報危險
+> The floor is wet near the freezer. Someone could slip. || 冷凍庫旁邊地板濕的，有人可能會滑倒。
+> This ladder is broken. We shouldn't use it. || 這個梯子壞了，我們不應該用。
+
+## 受傷了
+> I cut my finger on the slicer. Where's the first aid kit? || 我被切片機割到手指，急救箱在哪裡？
+> I hurt my back lifting a box. || 我搬箱子傷到背了。
+> Do I need to fill out an incident report? || 我需要填事故報告嗎？
+
+## 不確定時
+> I haven't been trained on this machine yet. || 我還沒受過這台機器的訓練。
+
+TIP: 沒受過訓練的機器不要硬用，直接說 I haven't been trained on this yet。受傷不管大小都要當天回報並記錄，不然之後很難申請補償。
+Q: 搬東西傷到背，要怎麼說？ || *I hurt my back lifting a box. || My back is hurting me a box. || I broke back with box. || hurt my back＝傷到背。
+Q: 還沒學過怎麼操作機器，最好說？ || *I haven't been trained on this machine yet. || I know everything, no problem. || Machine is easy. || 安全第一，先說還沒受過訓練。
+Q: 受傷後通常要填什麼？ || *an incident report || a resume || a payslip || incident report＝事故報告。

@@ -130,3 +130,22 @@ TIP: 用 App 裡的「✍️ 句子／作文批改」：照今日題目寫三到
 Q: 剛開始練寫作，比較好的方式是？ || *每天寫幾句跟自己生活有關的話 || 一開始就寫長篇文章 || 只背範文不動手寫 || 從短的、跟生活有關的開始最容易持續。
 Q: 寫完被改正後，最有效的下一步是？ || *不看原文再重寫一次 || 直接丟掉 || 只看分數就好 || 重寫一次能把正確寫法記住。
 Q: 「我練習寫訊息給主管」？ || *I practise writing messages to my boss. || I practise to write messages to my boss. || I practise write messages to my boss. || practise 後面接 -ing（澳洲拼法 practise）。
+
+=== how-review|別人怎麼安排複習（遺忘曲線）|🔁|初級
+學過的東西如果不複習，幾天後就會忘掉大半。很多人用「間隔複習」：在快要忘記的時候再看一次，每次間隔越拉越長，記得最牢也最省時間。
+
+## 間隔越拉越長
+> I review new words after one day, then two days, then a week. || 我學新單字後，隔一天、兩天、一週再複習。
+> The words I know well come back less often. || 已經很熟的字，比較久才會再出現。
+
+## 每天固定做一點
+> I do my reviews first, then learn new words. || 我先做完複習，再學新單字。
+> If I miss a day, I learn fewer new words the next day. || 如果漏了一天，隔天我就少學一點新字。
+
+## 答錯不要怕
+> Getting it wrong helps me remember it next time. || 答錯反而讓我下次記得更牢。
+
+TIP: App 裡的每日單字測驗、句子複習都是照這個方法排的。複習比學新字重要：題目太多時，先把「每天新單字」調少，不要跳過複習。
+Q: 間隔複習的重點是？ || *在快忘記的時候複習，間隔越來越長 || 一天內把同一個字看一百次 || 只學新的不複習 || 越熟的字間隔越長。
+Q: 複習太多做不完時，比較好的做法？ || *先少學一點新字，把複習做完 || 跳過所有複習 || 一次學更多新字 || 複習比新字重要。
+Q: 「答錯幫我記得更牢」？ || *Getting it wrong helps me remember it. || Wrong getting help me remember. || To get wrong is help remember me. || 動名詞 Getting… 當主詞。

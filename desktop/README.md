@@ -15,6 +15,8 @@
 
 ## 下一版（尚未發布）
 
+- 新增教學 3 課：職場安全（受傷、回報危險）、rent／hire／lease、別人怎麼安排複習。新增情境對話「錢包掉了，去警察局報案」、場景單字「背包客棧」（30 字）。新增 Podcast：ABC A Word in Your Ear。
+
 - 新增教學 3 課：澳洲烤肉聚會（BYO、bring a plate）、used to、turn 的片語。新增情境對話「餐點送錯了」、場景單字「開車與道路」（30 字）。新增 Podcast：Level Up English。
 
 - 新增教學 3 課：if 條件句、during 和 while、辭職與最後一天上班。新增情境對話「辦手機門號」、場景單字「銀行與金錢」（30 字）。新增 Podcast：Culips Everyday English。

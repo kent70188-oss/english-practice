@@ -846,4 +846,36 @@ SCENES = [
 🛡️|insurance|n.|保險
 🚨|accident|n.|事故
 """),
+    ("hostel", "au", "背包客棧", "🛏️", "住背包客棧（hostel）會用到的字", """
+🛏️|hostel|n.|背包客棧
+🧳|backpacker|n.|背包客
+🛏️|dorm|n.|多人房
+🛏️|bunk|n.|上下鋪
+🔼|top|adj.|上面的
+🔽|bottom|adj.|下面的
+🛌|sheet|n.|床單
+🧺|laundry|n.|洗衣房；要洗的衣服
+🔒|locker|n.|置物櫃
+🔑|padlock|n.|掛鎖
+🧾|reception|n.|櫃檯
+📅|check-in|n.|入住
+📤|checkout|n.|退房
+🍳|kitchen|n.|廚房
+🥫|shelf|n.|架子（廚房放食物的）
+🏷️|name|n.|名字（貼在食物上）
+🧊|fridge|n.|冰箱
+🚿|shower|n.|淋浴間
+🛋️|common room|n.|交誼廳
+📶|internet|n.|網路（無線網路叫 Wi-Fi）
+🔇|quiet|adj.|安靜的
+🌙|curfew|n.|門禁
+🎉|party|n.|派對
+🗺️|tour|n.|旅遊行程
+🚌|shuttle|n.|接駁車
+💼|job board|n.|工作公告欄
+🧹|clean|v.|打掃
+🔁|work for accommodation|n.|打工換宿
+💵|deposit|n.|押金
+⭐|review|n.|評價
+"""),
 ]

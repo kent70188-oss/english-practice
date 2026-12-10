@@ -1,0 +1,30 @@
+hostel|We stayed in a hostel near the beach for a week. || 我們在海邊附近的背包客棧住了一週。
+backpacker|Most of the guests are backpackers from Europe. || 大部分的房客是從歐洲來的背包客。
+dorm|An eight-bed dorm is the cheapest option. || 八人房是最便宜的選擇。
+bunk|Do you mind taking the top bunk? || 你介意睡上鋪嗎？
+top|The top bunk gets hot in summer. || 夏天上鋪很熱。
+bottom|I asked for a bottom bed because of my bad knee. || 我膝蓋不好，所以要求睡下鋪。
+sheet|Please put your sheets in the basket when you check out. || 退房時請把床單放進籃子裡。
+laundry|The laundry is on the ground floor. || 洗衣房在一樓。
+locker|Each bed has a locker, but bring your own lock. || 每張床都有置物櫃，但要自己帶鎖。
+padlock|You can buy a padlock at reception for five dollars. || 可以在櫃檯用五塊錢買一個掛鎖。
+reception|Reception is open from 7 am to 10 pm. || 櫃檯早上七點到晚上十點有人。
+check-in|Check-in is after 2 pm. || 下午兩點後可以入住。
+checkout|Checkout is at 10 am, but you can leave your bags here. || 早上十點退房，但行李可以寄放在這裡。
+kitchen|The kitchen closes at 11 pm. || 廚房晚上十一點關閉。
+shelf|Each room has its own shelf in the kitchen. || 每間房在廚房都有自己的架子。
+name|Write your name and date on your food bag. || 在食物袋上寫你的名字和日期。
+fridge|Food left in the fridge without a name will be thrown out. || 冰箱裡沒寫名字的食物會被丟掉。
+shower|There's usually a queue for the shower in the morning. || 早上淋浴間通常要排隊。
+common room|Let's meet in the common room at seven. || 我們七點在交誼廳見。
+internet|The internet is free but slow at night. || 網路免費，但晚上很慢。
+quiet|Quiet hours start at 10 pm. || 晚上十點開始是安靜時間。
+curfew|There's no curfew, but please be quiet when you come back. || 沒有門禁，但回來時請保持安靜。
+party|The hostel has a party every Friday night. || 這間背包客棧每週五晚上都有派對。
+tour|You can book a day tour at the front desk. || 你可以在櫃檯預訂一日遊。
+shuttle|The airport shuttle leaves at 6 am. || 機場接駁車早上六點出發。
+job board|Check the job board for farm work. || 去工作公告欄看看有沒有農場工作。
+clean|Please clean your dishes straight after you use them. || 碗盤用完請馬上洗乾淨。
+work for accommodation|I'm doing work for accommodation: four hours a day for a free bed. || 我在打工換宿：一天工作四小時換免費床位。
+deposit|There's a 20-dollar key deposit. || 鑰匙押金是 20 元。
+review|I left a good review because the staff were so friendly. || 員工很友善，所以我留了好評。
