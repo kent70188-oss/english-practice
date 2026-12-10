@@ -259,3 +259,17 @@ O: I'll check with them. If you're not home, can they use the office key? || 我
 R: *Yes, that's fine. Could you text me before they come? || 可以，沒問題。他們來之前可以傳簡訊通知我嗎？ || No! Nobody can come in! || Key? What key? || 同意讓維修人員進入，但請對方先通知，比較安心。
 O: Of course. They should be there by Thursday. || 當然。他們應該星期四前會到。
 R: *Great, thanks for your help. I'll email you a photo of the heater too. || 太好了，謝謝你的幫忙。我也會把暖氣的照片寄給你。 || Thursday is too late. || OK whatever. || 用書面（email、照片）留紀錄，之後有爭議時才有證據。
+
+=== english-course|報名英文課|🏫|語言學校櫃檯 Hannah
+你想在澳洲報名英文課，到語言學校櫃檯詢問。
+
+O: Hi, welcome to City English College. How can I help? || 嗨，歡迎來到 City English College，有什麼可以幫忙的嗎？
+R: *Hi, I'm interested in your general English classes. Could you tell me more about them? || 嗨，我對你們的一般英文課有興趣，可以多介紹一點嗎？ || I want English. Cheap. || Teach me now. || 先說你對哪種課有興趣，再請對方介紹。interested in＝對……有興趣。
+O: Sure. We have morning and evening classes. Are you working at the moment? || 當然。我們有早上和晚上的班。你現在有在工作嗎？
+R: *Yes, I work during the day, so evening classes would be better for me. || 有，我白天上班，所以晚上的課比較適合我。 || Yes. Morning. No, evening. I don't know. || Work is none of your business. || 說明自己的時間，對方才能推薦適合的班。
+O: No problem. First, you'll need to do a placement test to check your level. || 沒問題。首先你需要做一個分級測驗，確認你的程度。
+R: *Sure. How long does the test take, and can I do it today? || 好的。測驗要多久？今天可以考嗎？ || Test? I hate tests. || My level is very high, no test. || placement test＝分級測驗，問清楚時間比較好安排。
+O: About 40 minutes. You can do it now if you like. || 大約 40 分鐘。你想的話現在就可以考。
+R: *Great. Before I start, how much does a ten-week course cost? || 太好了。開始之前想問一下，十週的課程多少錢？ || Money later. || Is it free? It should be free. || 報名前先問清楚費用。
+O: It's 2,400 dollars, but there's a ten percent discount if you pay upfront. || 2,400 元，但如果一次付清可以打九折。
+R: *Thanks. Can I think about it and let you know after the test? || 謝謝。我可以考試後再想一下、再回覆你嗎？ || Too expensive, bye. || OK, take all my money. || 大筆花費不用當場決定，說 Can I think about it? 很正常。upfront＝預先一次付清。

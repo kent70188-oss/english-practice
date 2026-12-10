@@ -356,3 +356,23 @@ TIP: 祝福別人未來的事用 hope：I hope you have a great trip.（不說 I
 Q: 「希望你旅途愉快」？ || *I hope you have a great trip. || I wish you have a great trip. || I hope you had a great trip tomorrow. || 未來可能發生的事用 hope。
 Q: 「真希望我會開車」（現在不會）？ || *I wish I could drive. || I hope I can drive. || I wish I can drive. || 跟現實相反用 wish，動詞退一格 could。
 Q: 「祝你一切順利」？ || *I wish you all the best. || I hope you all the best. || I wish all best to you. || wish + 人 + 祝福內容。
+
+=== learn-study|learn 和 study（學）|📖|初級
+study 是「讀書、念書」的過程（花時間在書本、課程上）；learn 是「學會」了某個知識或技能，重點在結果。
+
+## study：念書、修課
+> I study English every night. || 我每天晚上念英文。
+> She's studying nursing at uni. || 她在大學讀護理。
+
+## learn：學會、得知
+> I learned to drive in Australia. || 我在澳洲學會開車。
+> I learned a lot from my manager. || 我從主管那裡學到很多。
+> I just learned that the shop is closing. || 我剛得知那間店要收了。
+
+## 一起用
+> I studied hard, but I didn't learn much. || 我很認真念書，但沒學到什麼。
+
+TIP: 學一項技能（游泳、開車、衝浪）用 learn to + 動詞：learn to surf。在學校修什麼科目用 study：study business。
+Q: 「我想學衝浪」？ || *I want to learn to surf. || I want to study surf. || I want to study to surfing. || 技能用 learn to。
+Q: 「她在讀會計」？ || *She's studying accounting. || She's learning accounting at uni subject. || She studies to accounting. || 修科目用 study。
+Q: 「我今天學到一個新字」？ || *I learned a new word today. || I studied a new word today and knew. || I learn a new word yesterday. || 學會、學到用 learn。

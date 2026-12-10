@@ -23,7 +23,7 @@ CHANNELS = [
      "德國之聲的英語紀錄片：歷史、科學、旅遊、社會議題。"),
     ("yt-ted", "world", "TED", "UCAuUUnT6oDeKwE6v1NGQxug", "中級～高級",
      "各國講者的演講，大多有英文字幕，也常有中文字幕。"),
-    ("yt-teded", "world", "TED-Ed", "@TEDEd", "中級",
+    ("yt-teded", "world", "TED-Ed", "UCsooa4yRKGN_zEE8iknghZA", "中級",
      "TED 的教育動畫：每支約五分鐘，用動畫講科學、歷史、語言的小知識，英文清楚、有字幕。"),
 ]
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
@@ -46,7 +46,10 @@ def channel_id(spec):
             raise ValueError(f"找不到 {spec} 的頻道 ID")
         return m.group(1)
     html = get(f"https://www.youtube.com/{spec}")
-    m = re.search(r'"(?:channelId|externalId)":"(UC[\w-]{22})"', html) or re.search(r'channel/(UC[\w-]{22})', html)
+    # 先看頁面本身的頻道（canonical、externalId），頁面上推薦的其他頻道 ID 不能拿來用（之前 @TEDEd 誤抓成 TED）
+    m = (re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', html)
+         or re.search(r'"externalId":"(UC[\w-]{22})"', html)
+         or re.search(r'"channelId":"(UC[\w-]{22})"', html))
     if not m:
         raise ValueError(f"找不到 {spec} 的頻道 ID")
     return m.group(1)
@@ -71,9 +74,13 @@ def main(data):
     old = json.loads(f.read_text("utf-8")) if f.exists() else {}
     old_ch = {c["id"]: c for c in old.get("channels", [])}
     chans = []
+    used = {}
     for cid_, group, name, spec, level, desc in CHANNELS:
         try:
             ytid, vids = fetch(spec)
+            if ytid in used:  # 兩個項目對到同一個頻道，代表頻道 ID 找錯了
+                raise ValueError(f"頻道 ID 跟「{used[ytid]}」重複，可能找錯頻道")
+            used[ytid] = name
             if not vids:
                 raise ValueError("頻道沒有影片")
             # 留住以前抓過的影片（RSS 只有最新 15 支），最多 40 支

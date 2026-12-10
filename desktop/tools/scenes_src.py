@@ -942,4 +942,36 @@ SCENES = [
 🪣|bucket|n.|水桶
 🧤|gloves|n.|手套
 """),
+    ("postoffice", "au", "郵局與寄包裹", "📮", "寄信、寄包裹回台灣、領包裹會用到的字", """
+📮|post office|n.|郵局
+✉️|letter|n.|信
+📦|parcel|n.|包裹（澳洲說法）
+🏷️|address|n.|地址
+🔢|code|n.|代碼（郵遞區號澳洲叫 postcode）
+💌|envelope|n.|信封
+📮|stamp|n.|郵票
+✈️|airmail|n.|航空郵件
+🚢|sea mail|n.|海運郵件
+⚡|express|adj.|快遞的
+📋|form|n.|表格
+🛃|customs|n.|海關
+📃|declaration|n.|申報單
+⚖️|weigh|v.|秤重
+💰|postage|n.|郵資
+🔍|tracking|n.|追蹤（包裹）
+#️⃣|number|n.|號碼
+📬|mailbox|n.|信箱
+📭|PO box|n.|郵政信箱
+🚚|deliver|v.|寄送
+🏠|delivery|n.|投遞；送貨
+📝|signature|n.|簽名
+🪪|ID|n.|身分證明
+📦|box|n.|箱子
+🎞️|tape|n.|膠帶
+🫧|bubble wrap|n.|氣泡紙
+💔|fragile|adj.|易碎的
+⏳|delay|n.|延誤
+↩️|return|v.|退回
+📩|collect|v.|領取
+"""),
 ]

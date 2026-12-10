@@ -1,0 +1,30 @@
+post office|The post office closes at 5 on weekdays. || 郵局平日五點關門。
+letter|I'd like to send this letter to Taiwan. || 我想把這封信寄到台灣。
+parcel|How much is it to send this parcel to Taipei? || 這個包裹寄到台北要多少錢？
+address|Write the address in English and Chinese. || 地址用英文和中文都寫上。
+code|Check the code on the label before you post it. || 寄出前檢查標籤上的代碼。
+envelope|Can I buy an envelope here? || 這裡可以買信封嗎？
+stamp|I need three stamps for these postcards. || 這些明信片需要三張郵票。
+airmail|Airmail takes about a week. || 航空郵件大概要一週。
+sea mail|Sea mail is cheaper but can take two months. || 海運比較便宜，但可能要兩個月。
+express|Express post will get there in two days. || 快遞兩天就會到。
+form|Fill in this form for international parcels. || 國際包裹要填這張表。
+customs|Customs might open the parcel to check it. || 海關可能會打開包裹檢查。
+declaration|List everything inside on the customs declaration. || 在海關申報單上列出裡面所有的東西。
+weigh|Put it on the scale and I'll weigh it. || 放到秤上，我來秤一下。
+postage|The postage is 45 dollars. || 郵資是 45 元。
+tracking|Here's your tracking number. || 這是你的追蹤號碼。
+number|Keep the receipt with the number on it. || 把有號碼的收據留好。
+mailbox|My mailbox was full of ads. || 我的信箱塞滿了廣告。
+PO box|I rent a PO box because I move around a lot. || 我常常搬家，所以租了一個郵政信箱。
+deliver|They'll deliver it to your door. || 他們會送到你家門口。
+delivery|The delivery was left at the front desk. || 包裹被放在前台。
+signature|This parcel needs a signature. || 這個包裹需要簽收。
+ID|Bring your ID to collect the parcel. || 領包裹要帶身分證明。
+box|Do you sell boxes in different sizes? || 你們有賣不同大小的箱子嗎？
+tape|Use strong tape on all the edges. || 所有的邊都要貼上堅固的膠帶。
+bubble wrap|Wrap the glasses in bubble wrap. || 用氣泡紙把玻璃杯包起來。
+fragile|Please mark it as fragile. || 請標示易碎品。
+delay|There may be delays around Christmas. || 聖誕節前後可能會延誤。
+return|The parcel was returned because the address was wrong. || 地址寫錯，包裹被退回來了。
+collect|You can collect your parcel after 2 pm. || 下午兩點後可以來領包裹。

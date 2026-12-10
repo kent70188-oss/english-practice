@@ -564,3 +564,24 @@ TIP: 被動語態一定要有 be 動詞：說 My phone was stolen，不說 My ph
 Q: 「我的錢包被偷了」？ || *My wallet was stolen. || My wallet stolen. || My wallet was steal. || was + 過去分詞 stolen。
 Q: 「價格有含小費」？ || *The tip is included. || The tip includes. || The tip is include. || is + 過去分詞 included。
 Q: 「這張照片是我朋友拍的」？ || *This photo was taken by my friend. || This photo took by my friend. || This photo was take my friend. || be + p.p. + by 人。
+
+=== adverbs|形容詞和副詞：quick 還是 quickly？|🏃|初級
+形容詞（quick、careful）用來形容「人或東西」；副詞（quickly、carefully）用來形容「動作怎麼做」。多數副詞是形容詞加 -ly。
+
+## 形容詞：形容名詞
+> She's a careful driver. || 她是個小心的駕駛。
+> The test was easy. || 考試很簡單。
+
+## 副詞：形容動作
+> She drives carefully. || 她開車很小心。
+> Please speak slowly. || 請說慢一點。
+> I passed the test easily. || 我輕鬆通過了考試。
+
+## 特別的：good → well、fast → fast、hard → hard
+> He's a good cook. He cooks well. || 他廚藝很好，他煮得很好。
+> I work hard and drive fast. || 我工作很努力，開車很快。
+
+TIP: 要聽懂別人請你放慢就說 Could you speak more slowly, please?（不說 speak slow）。hardly 不是「很努力」，而是「幾乎不」：I hardly sleep.（我幾乎沒睡。）
+Q: 「請說慢一點」？ || *Please speak slowly. || Please speak slow. || Please slowly speak more. || 形容動作 speak 用副詞 slowly。
+Q: 「他英文說得很好」？ || *He speaks English well. || He speaks English good. || He speaks good English well. || 形容動作用 well。
+Q: 「她工作很努力」？ || *She works hard. || She works hardly. || She hard works. || hard 當副詞不加 -ly；hardly＝幾乎不。
