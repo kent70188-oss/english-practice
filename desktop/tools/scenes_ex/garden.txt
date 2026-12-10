@@ -1,0 +1,30 @@
+garden|I do garden work for a few houses on weekends. || 我週末幫幾戶人家整理花園。
+plant|We're going to plant some tomatoes in spring. || 我們春天要種一些番茄。
+tree|That tree needs to be cut back. || 那棵樹需要修剪。
+bush|Trim the bushes along the front fence. || 把前面圍籬旁的灌木修一修。
+leaf|There are leaves everywhere after the storm. || 暴風雨過後到處都是葉子。
+grass|The grass grows really fast in summer. || 夏天草長得很快。
+mower|Check the petrol before you start the mower. || 發動割草機前先檢查汽油。
+trim|Can you trim the hedge to about a metre high? || 你可以把樹籬修到大約一公尺高嗎？
+cut|Don't cut the roses. The owner loves them. || 不要剪玫瑰，屋主很喜歡。
+gloves|Wear gloves. Some plants have thorns. || 戴手套，有些植物有刺。
+hose|Roll up the hose when you're done. || 用完把水管捲起來。
+water|Water the pots early in the morning. || 一大早幫盆栽澆水。
+pot|Move the pots into the shade. || 把花盆搬到陰涼處。
+soil|The soil is very dry. || 土壤很乾。
+fertilizer|Add some fertilizer around the lemon tree. || 在檸檬樹周圍加一點肥料。
+flower|The flowers look great this year. || 今年的花開得很漂亮。
+weed|Pull out all the weeds in the vegetable garden. || 把菜園的雜草都拔掉。
+rake|Rake the leaves into a pile. || 把葉子耙成一堆。
+green waste|Put the branches in the green waste bin. || 把樹枝放進園藝垃圾桶。
+wheelbarrow|Fill the wheelbarrow with soil. || 把手推車裝滿土。
+ladder|Hold the ladder while I cut the branch. || 我剪樹枝的時候幫我扶梯子。
+ant|There's an ants' nest under this rock. || 這塊石頭底下有螞蟻窩。
+spider|Shake out your gloves in case there's a spider inside. || 把手套抖一抖，以防裡面有蜘蛛。
+snake|If you see a snake, back away slowly. || 看到蛇就慢慢往後退。
+shade|Take a break in the shade. It's 35 degrees. || 到陰涼處休息一下，現在 35 度。
+sprinkler|Turn the sprinkler off at nine. || 九點把灑水器關掉。
+mulch|Spread the mulch around the plants. || 把覆蓋物鋪在植物周圍。
+path|Sweep the path before you go. || 走之前把步道掃乾淨。
+yard|The back yard is full of long grass. || 後院長滿了高高的草。
+gardener|The gardener comes every second Tuesday. || 園丁每兩週的星期二來一次。

@@ -544,3 +544,23 @@ TIP: 否定和問句因為有 did，要寫 use to（沒有 d）。別跟 be used
 Q: 「我以前住在台中」？ || *I used to live in Taichung. || I use to lived in Taichung. || I was used to live in Taichung. || used to + 原形動詞。
 Q: 「你以前會打籃球嗎？」 || *Did you use to play basketball? || Did you used to play basketball? || Used you play basketball? || 問句有 did，寫 use to。
 Q: 「我已經習慣早起了」？ || *I'm used to getting up early. || I used to get up early. || I use to getting up early. || be used to + V-ing＝習慣於。
+
+=== passive|被動語態：It was made in…|🏭|初級
+被動語態（be + 過去分詞）用來強調「東西被怎麼了」，不在乎是誰做的。看標示、說明書、新聞、上班的指示時很常見。
+
+## 現在式被動：is／are + p.p.
+> English is spoken in Australia. || 澳洲說英文。
+> Breakfast is included in the price. || 價格有含早餐。
+> These boxes are packed by hand. || 這些箱子是手工包裝的。
+
+## 過去式被動：was／were + p.p.
+> This bridge was built in 1932. || 這座橋建於 1932 年。
+> My bike was stolen last night. || 我的腳踏車昨晚被偷了。
+
+## 想說是誰做的：by…
+> The cake was made by my housemate. || 蛋糕是我室友做的。
+
+TIP: 被動語態一定要有 be 動詞：說 My phone was stolen，不說 My phone stolen。過去分詞記不起來時，先查字典的動詞變化。
+Q: 「我的錢包被偷了」？ || *My wallet was stolen. || My wallet stolen. || My wallet was steal. || was + 過去分詞 stolen。
+Q: 「價格有含小費」？ || *The tip is included. || The tip includes. || The tip is include. || is + 過去分詞 included。
+Q: 「這張照片是我朋友拍的」？ || *This photo was taken by my friend. || This photo took by my friend. || This photo was take my friend. || be + p.p. + by 人。

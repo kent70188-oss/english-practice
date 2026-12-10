@@ -231,3 +231,17 @@ O: Thanks. I'd suggest you cancel your bank card straight away. || 謝謝。建�
 R: *I already froze it in the banking app. Should I also check the train lost property office? || 我已經在銀行 App 凍結了。我也應該去問火車的失物招領處嗎？ || Card is not important. || Why I need to cancel? || 先保護好帳戶，再問其他可以找的地方。lost property＝失物招領。
 O: Yes, definitely. Here's your report number. Keep it for your records. || 對，一定要。這是你的報案號碼，請留著。
 R: *Thank you. Will you contact me if someone hands it in? || 謝謝。如果有人交回來，你們會聯絡我嗎？ || OK bye. || Number is useless. || 確認後續聯絡方式，再道謝離開。hand in＝交出、繳回。
+
+=== refund|退貨、換貨|🧾|服飾店店員 Zoe
+你上週買的鞋子穿起來太小，拿回店裡想換大一號或退錢。
+
+O: Hi there, how can I help? || 嗨，需要什麼幫忙嗎？
+R: *Hi, I bought these shoes last week, but they're too small. Could I exchange them? || 嗨，我上週買了這雙鞋，可是太小了，可以換嗎？ || Shoes bad. Money back. || I want new shoes free. || 說清楚什麼時候買的、有什麼問題、想怎麼處理。exchange＝換貨。
+O: Sure. Do you have the receipt? || 當然。你有收據嗎？
+R: *Yes, here it is. I only tried them on at home. || 有，在這裡。我只在家裡試穿過。 || No receipt, but trust me. || Receipt? I threw it away, sorry not sorry. || 帶收據最順利；說明沒穿出門，比較容易換。
+O: Great. What size do you need? || 好。你需要幾號？
+R: *A size 10, please. Could I try them on first? || 麻煩給我 10 號。可以先試穿嗎？ || Bigger. || Any size is OK. || 說清楚尺寸，順便要求試穿，免得又換錯。
+O: Sorry, we're out of size 10 in this colour. We have it in black. || 抱歉，這個顏色的 10 號賣完了，黑色的有。
+R: *Hmm, I'd prefer this colour. Could I get a refund instead? || 嗯，我比較喜歡這個顏色。那可以改成退款嗎？ || Black is ugly, your fault. || OK, give me two pairs. || 沒有想要的就改要 refund（退款），用 Could I…instead? 很自然。
+O: No problem. It'll go back onto the card you paid with. || 沒問題。錢會退回你付款的那張卡。
+R: *Perfect. How long will it take to show up? || 太好了。大概多久會入帳？ || I want cash now. || Card? I don't have card. || 退款到卡片常常要幾個工作天，問清楚比較安心。

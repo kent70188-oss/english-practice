@@ -878,4 +878,36 @@ SCENES = [
 💵|deposit|n.|押金
 ⭐|review|n.|評價
 """),
+    ("garden", "au", "園藝與除草", "🌿", "做園藝、除草、整理院子的工作會用到的字", """
+🌿|garden|n.|花園；院子
+🌱|plant|v.|種植
+🌳|tree|n.|樹
+🌿|bush|n.|灌木
+🍃|leaf|n.|葉子
+🌾|grass|n.|草
+🚜|mower|n.|割草機
+✂️|trim|v.|修剪
+🪓|cut|v.|砍；剪
+🧤|gloves|n.|手套
+💧|hose|n.|水管
+🚿|water|v.|澆水
+🪴|pot|n.|花盆
+🟤|soil|n.|土壤
+🧪|fertilizer|n.|肥料（澳洲拼成 fertiliser）
+🌸|flower|n.|花
+🌼|weed|n.|雜草
+🍂|rake|v.|耙
+🗑️|green waste|n.|園藝垃圾
+🛒|wheelbarrow|n.|手推車
+🪜|ladder|n.|梯子
+🐜|ant|n.|螞蟻
+🕷️|spider|n.|蜘蛛
+🐍|snake|n.|蛇
+☀️|shade|n.|陰涼處
+💦|sprinkler|n.|灑水器
+🪵|mulch|n.|覆蓋物（木屑等）
+🧱|path|n.|小路；步道
+🏡|yard|n.|院子
+🧑‍🌾|gardener|n.|園丁
+"""),
 ]
