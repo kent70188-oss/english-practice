@@ -9,6 +9,7 @@ const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 await ctx.route((u) => u.protocol === 'https:' && !/googleapis|mymemory|dictionaryapi|github|youtube|ytimg/.test(u.host), (r) => r.fulfill({ status: 200, headers: { 'content-type': 'audio/mpeg', 'access-control-allow-origin': '*' }, body: fs.readFileSync('/tmp/test70.mp4') }));
 const page = await ctx.newPage();
+await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('t')) localStorage.setItem('ep-off-auto', '0'); } catch {} }); // 這個測試測手動下載，先關掉自動下載
 const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
 await page.goto('http://localhost:8841/'); await page.waitForTimeout(3000);
 await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await page.waitForTimeout(3000);

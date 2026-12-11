@@ -1090,3 +1090,5 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .wr-w { padding: 1px 8px; border-radius: 99px; background: rgba(127,127,127,.18); }
 .wr-ans { padding: 8px 0 0; }
 .wr-ans p[lang] { line-height: 1.6; }
+.off-auto { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0 6px; font-weight: 600; }
+.off-auto small { flex-basis: 100%; font-weight: 400; line-height: 1.5; }

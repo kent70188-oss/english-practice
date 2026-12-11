@@ -24,10 +24,11 @@ async function haveSet() {
 }
 
 // ---------- 整包下載 ----------
-async function downloadPack(p) {
+async function downloadPack(p, { quiet = false, refresh = false } = {}) {
   const c = await caches.open(OFF);
   const have = await haveSet();
-  const todo = p.files.filter((f) => !have.has(dataUrl(f)));
+  // refresh：連已經有的也重抓一次（基本資料每天會更新，例如例句翻譯、節目清單）
+  const todo = refresh ? p.files.slice() : p.files.filter((f) => !have.has(dataUrl(f)));
   if (!todo.length) return render();
   Object.assign(job, { pack: p.id, stop: false, done: p.files.length - todo.length, total: p.files.length, fail: 0 });
   navigator.storage?.persist?.().catch(() => {});
@@ -53,7 +54,8 @@ async function downloadPack(p) {
   const stopped = job.stop;
   job.pack = null;
   await render();
-  if (job.full) return (job.full = false), alert('手機空間不夠，沒辦法再存了。可以先刪掉其他不用的離線資料。');
+  if (job.full) return (job.full = false), (auto.off = true), alert('手機空間不夠，沒辦法再存了。可以先刪掉其他不用的離線資料。');
+  if (quiet) return !stopped;
   if (!stopped && job.fail) alert(`「${p.name}」有 ${job.fail} 個檔案沒下載成功，可以再按一次「繼續下載」補齊。`);
 }
 async function removePack(p) {
@@ -95,6 +97,7 @@ async function render() {
           : `${all ? '' : `<button class="btn ${got ? '' : 'accent'} sm" data-off="get" ${job.pack ? 'disabled' : ''}>${got ? '繼續下載' : '下載'}</button>`}${got ? '<button class="btn subtle sm" data-off="del">刪除</button>' : ''}`}</div>
       </div>`;
     }).join('')}
+    <label class="off-auto"><input type="checkbox" id="off-auto" ${autoOn() ? 'checked' : ''}> 打開 App 時自動下載、更新上面所有資料<small class="muted">有網路就會在背景慢慢下載，下次打開會接著下載；會用到行動數據（全部約 ${mb(m.packs.reduce((a, p) => a + p.bytes, 0))}），用流量計費的話可以先關掉、在有 Wi-Fi 時再打開。</small></label>
     ${est ? `<p class="muted off-note">這個 App 目前用了手機 ${mb(est.usage || 0)} 的空間${est.quota ? `（最多可以用約 ${mb(est.quota)}）` : ''}。</p>` : ''}`;
   if (job.pack) progress();
 }
@@ -113,6 +116,42 @@ document.addEventListener('click', async (e) => {
   if (b.dataset.off === 'stop') (job.stop = true), (b.disabled = true);
   if (b.dataset.off === 'del') removePack(p);
 });
+
+// ---------- 打開 App 自動下載（預設開啟，設定頁可以關） ----------
+const AUTO_KEY = 'ep-off-auto';
+const auto = { running: false, off: false };
+function autoOn() {
+  try { return localStorage.getItem(AUTO_KEY) !== '0'; } catch { return true; }
+}
+async function autoSync() {
+  if (auto.running || auto.off || !autoOn() || navigator.onLine === false) return;
+  auto.running = true;
+  try {
+    manifest = null; // 每次打開都拿最新的清單
+    const m = await loadManifest();
+    let last = 0;
+    try { last = Number(localStorage.getItem('ep-off-core-at')) || 0; } catch {}
+    // 小的先下載：基本資料 → 字典 → 單字發音 → 例句語音 → 考卷
+    for (const p of [...m.packs].sort((a, b) => a.bytes - b.bytes)) {
+      if (!autoOn() || auto.off || navigator.onLine === false) break;
+      while (job.pack) await new Promise((r) => setTimeout(r, 2000)); // 使用者自己按的下載先跑完
+      const refresh = p.id === 'core' && Date.now() - last > 12 * 3600e3;
+      const ok = await downloadPack(p, { quiet: true, refresh });
+      if (ok === false) break; // 被按了「停止」
+      if (refresh) try { localStorage.setItem('ep-off-core-at', String(Date.now())); } catch {}
+    }
+  } catch {}
+  auto.running = false;
+}
+document.addEventListener('change', (e) => {
+  if (e.target.id !== 'off-auto') return;
+  try { localStorage.setItem(AUTO_KEY, e.target.checked ? '1' : '0'); } catch {}
+  if (e.target.checked) (auto.off = false), autoSync();
+  else job.stop = true;
+});
+window.addEventListener('online', () => setTimeout(autoSync, 3000));
+// 打開 App 後等幾秒再開始，不影響一開始的畫面
+setTimeout(autoSync, 4000);
 
 function mount() {
   const view = $('#view-settings');
