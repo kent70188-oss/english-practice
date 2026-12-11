@@ -31,6 +31,7 @@ const t0 = await page.evaluate(() => document.querySelector('#pod-audio').curren
 console.log('快聽完那集從', Math.round(t0), '秒開始');
 if (badges[0] !== '已聽完' || t0 > 10) errs.push('快聽完的集數沒有從頭播');
 for (const fid of feeds) {
+  await page.evaluate(() => document.querySelector('[data-epback]')?.click()); await page.waitForTimeout(500);
   await page.evaluate((v) => { const s = document.querySelector('#pod-feed'); s.value = v; s.onchange(); }, fid); await page.waitForTimeout(2500);
   await page.evaluate(() => document.querySelector('[data-ep="0"]').click()); await page.waitForTimeout(2500);
   const st = await page.evaluate(() => { const a = document.querySelector('#pod-audio'); if (!a) return { audio: false }; a.scrollIntoView({ block: 'center' }); const r = a.getBoundingClientRect(); const top = document.elementFromPoint(r.left + 20, r.top + r.height / 2); return { audio: true, h: Math.round(r.height), hit: top === a ? 'audio' : (top?.className || top?.tagName), paused: a.paused, t: Math.round(a.currentTime), src: a.src.slice(0, 60), err: a.error?.code || 0 }; });

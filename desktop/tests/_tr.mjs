@@ -11,7 +11,7 @@ await page.goto('http://localhost:8818/'); await page.waitForTimeout(2500);
 await page.tap('.nav [data-tab="listen"]'); await page.waitForTimeout(2500);
 await page.evaluate(() => document.querySelector('.pod-ep [data-ep]').click()); await page.waitForTimeout(1500);
 await page.evaluate(() => { const a = document.querySelector('#pod-audio'); a.muted = true; a.play(); }); await page.waitForTimeout(2500);
-await page.evaluate(() => document.querySelector('.pod-ep [data-tr]').click()); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('#tr-box') || document.querySelector('.pod-ep [data-tr]').click()); await page.waitForTimeout(2500); // 按播放就會整頁打開這一集
 await page.evaluate(() => document.querySelectorAll('[data-tlrep]')[2]?.click()); await page.waitForTimeout(3000);
 const loop = await page.evaluate(() => ({ on: !!document.querySelector('[data-tlrep].on'), t: document.querySelector('#pod-audio').currentTime }));
 

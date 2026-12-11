@@ -424,6 +424,7 @@ $('#to-top').addEventListener('click', () => {
 // ---------- 聽力練習 ----------
 const L = { tab: 'exam', feeds: null, feed: null, data: {}, playing: null, rate: 1 };
 function renderListen() {
+  if (L.tab !== 'pod') $('#view-listen').classList.remove('ep-mode');
   const g = L.tab === 'pod' ? L.group || 'general' : 'exam';
   $('#listen-title').textContent = LISTEN_TITLE[g];
   $('#listen-sub-desc').textContent = LISTEN_DESC[g];
@@ -866,7 +867,20 @@ async function renderPodcasts() {
   const d = L.data[f.id];
   const oldAu = $('#pod-audio');
   if (oldAu && oldAu.readyState > 0 && isFinite(oldAu.currentTime)) L.playPos = oldAu.currentTime; // 還沒載入的播放器時間是 0，不要蓋掉要接著聽的位置
-  body.innerHTML = `${lresumeHtml()}<div class="pod-top"><label>節目<select class="pick" id="pod-feed">${feeds.map((x) => `<option value="${esc(x.id)}" ${x.id === f.id ? 'selected' : ''}>${esc(x.name)}（${esc(x.level)}）</option>`).join('')}</select></label>
+  // 打開某一集：整頁顯示這一集（返回、標題、逐字稿、底下固定的播放器），跟日文練習一樣
+  const epi = L.tr && d && !d.error ? d.episodes.findIndex((x) => x.audio === L.tr.audio) : -1;
+  $('#view-listen').classList.toggle('ep-mode', epi >= 0);
+  if (epi >= 0) {
+    const ep = d.episodes[epi];
+    const on = L.playing?.audio === ep.audio;
+    body.innerHTML = `<button class="ep-back" data-epback>← ${esc(f.name)}</button>
+      <h2 class="ep-title">${esc(ep.title)}</h2>${zhHtmlP(ep.title, 'pod-zh-t ep-title-zh')}
+      <p class="muted ep-meta">${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}${epPosBadge(ep)}</p>
+      ${ep.desc ? `<details class="ep-desc"><summary>節目介紹</summary><p>${esc(ep.desc)}</p>${zhHtmlP(ep.desc)}</details>` : ''}
+      <div class="ep-actions">${on ? '' : `<button class="btn accent sm" data-ep="${epi}">${icon('speaker')}播放這一集</button>`}${offBtn(ep, epi)}</div>
+      ${transcriptHtml(L.tr)}
+      <div class="pod-player ep-sticky ${L.playing ? '' : 'hidden'}" id="pod-player">${L.playing ? playerHtml() : ''}</div>`;
+  } else body.innerHTML = `${lresumeHtml()}<div class="pod-top"><label>節目<select class="pick" id="pod-feed">${feeds.map((x) => `<option value="${esc(x.id)}" ${x.id === f.id ? 'selected' : ''}>${esc(x.name)}（${esc(x.level)}）</option>`).join('')}</select></label>
       <button class="btn subtle sm" data-pod="refresh">重新整理</button><span class="spacer"></span><button class="btn subtle sm" data-pod="add">加入其他 Podcast（RSS 網址）</button></div>
     <div class="pod-dl">${L.dl ? `<span class="spin"></span><span id="pod-dl-msg">${L.dl.done}/${L.dl.total}　${esc(L.dl.msg)}</span><button class="btn subtle sm" data-pod="dlstop">停止</button>`
       : `<button class="btn sm" data-pod="dlall">全部下載這個節目</button><label class="muted"><input type="checkbox" id="pod-dl-asr" ${L.dlAsr === false ? '' : 'checked'}> 同時用語音辨識對時；沒有逐字稿的集數用語音辨識產生（每集要幾分鐘）</label>`}</div>
@@ -884,7 +898,7 @@ async function renderPodcasts() {
   if (oldAu && nu && oldAu.dataset.key === nu.dataset.key) nu.replaceWith(oldAu);
   else if (nu && L.playPos) resumeSeek(nu, L.playPos); // 回到上次聽到的地方，但不自動播放
   const sel = $('#pod-feed');
-  sel.onchange = () => ((L.feed = sel.value), renderPodcasts());
+  if (sel) sel.onchange = () => ((L.feed = sel.value), renderPodcasts());
   if (d && !d.error) fillPodZh(d);
   bindPlayer();
   syncTranscript(true);
@@ -1654,6 +1668,14 @@ $('#view-listen').addEventListener('click', async (e) => {
   }
   const ob = e.target.closest('[data-off-ep]');
   if (ob) return void offClick(ob);
+  if (e.target.closest('[data-epback]')) {
+    const a = L.tr?.audio;
+    L.tr = null;
+    await renderPodcasts();
+    const i = L.data[L.feed]?.episodes.findIndex((x) => x.audio === a);
+    $(`.pod-info[data-tr="${i}"]`)?.scrollIntoView({ block: 'center' });
+    return;
+  }
   const trb = e.target.closest('[data-tr]');
   if (trb && trb.classList.contains('pod-info') && getSelection().toString().trim()) return; // 正在反白查字，不要開關逐字稿
   if (trb) {
@@ -1663,6 +1685,8 @@ $('#view-listen').addEventListener('click', async (e) => {
     const epInfo = { link: it.link, audio: it.audio, title: it.title, date: it.date, pages: it.pages || [], feed: f.url };
     L.tr = { audio: it.audio, link: it.link, loading: true };
     renderPodcasts();
+    ($('.main') || document.scrollingElement)?.scrollTo?.({ top: 0 });
+    window.scrollTo?.(0, 0);
     try {
       const res = await api.getTranscript(it.link, false, epInfo);
       if (L.tr?.audio === it.audio) L.tr = { audio: it.audio, link: res.url || it.link, lines: res.lines, ep: epInfo, source: res.source, engine: res.engine, timing: res.timing };

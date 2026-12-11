@@ -16,15 +16,16 @@ await page.evaluate(() => document.querySelector('[data-mlg="bbc"]').click()); a
 const tr = () => page.evaluate(() => { const b = document.querySelector('#tr-box'); return b ? `打開（${b.querySelectorAll('.tr-line').length} 句，中文 ${b.querySelectorAll('.tr-line .zh, .tr-zh').length}）` : '沒打開'; });
 console.log('側邊「逐字稿」按鈕還在嗎：', await page.evaluate(() => [...document.querySelectorAll('button')].some((x) => /逐字稿＋中文/.test(x.textContent))));
 await page.tap('.pod-info[data-tr="1"] b'); await page.waitForTimeout(3500);
-console.log('1. 點第 2 集標題：', await tr(), await page.evaluate(() => document.querySelector('#tr-box')?.closest('.pod-list') && document.querySelector('#tr-box').previousElementSibling?.querySelector('.pod-info')?.dataset.tr));
-await page.tap('.pod-info[data-tr="1"] b'); await page.waitForTimeout(800);
-console.log('2. 再點一次：', await tr());
+console.log('1. 點第 2 集標題：', await tr(), await page.evaluate(() => document.querySelector('#view-listen').classList.contains('ep-mode') ? '整頁打開 ✓' : '沒有整頁 ✗'));
+await page.tap('.ep-back'); await page.waitForTimeout(800);
+console.log('2. 按返回：', await tr(), await page.evaluate(() => document.querySelectorAll('.pod-ep').length + ' 集'));
 await page.evaluate(() => document.querySelector('[data-ep="0"]').click()); await page.waitForTimeout(3500);
 console.log('3. 按第 1 集播放：', await tr());
+await page.tap('.ep-back'); await page.waitForTimeout(800);
 // 反白標題文字時不要開關
 await page.evaluate(() => { const b = document.querySelector('.pod-info[data-tr="2"] b'); const r = document.createRange(); r.selectNodeContents(b); getSelection().removeAllRanges(); getSelection().addRange(r); b.click(); });
 await page.waitForTimeout(800);
-console.log('4. 反白第 3 集標題時：', await page.evaluate(() => document.querySelector('#tr-box')?.previousElementSibling?.querySelector('.pod-info')?.dataset.tr === '0' ? '逐字稿沒被切換 ✓' : '被切換了 ✗'));
+console.log('4. 反白第 3 集標題時：', await page.evaluate(() => !document.querySelector('#view-listen').classList.contains('ep-mode') ? '沒有打開 ✓' : '被打開了 ✗'));
 await page.evaluate(() => getSelection().removeAllRanges());
 await page.evaluate(() => document.querySelector('.pod-ep').scrollIntoView()); await page.screenshot({ path: '/tmp/tropen.png' });
 console.log('錯誤：', errs);

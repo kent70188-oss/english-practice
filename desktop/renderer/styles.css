@@ -1092,3 +1092,14 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .wr-ans p[lang] { line-height: 1.6; }
 .off-auto { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0 6px; font-weight: 600; }
 .off-auto small { flex-basis: 100%; font-weight: 400; line-height: 1.5; }
+/* 聽力：打開一集時整頁顯示 */
+#view-listen.ep-mode > .page-head, #view-listen.ep-mode > .page-sub { display: none; }
+.ep-back { background: none; border: 0; padding: 4px 0; color: var(--accent); font: inherit; font-size: 17px; cursor: pointer; text-align: left; }
+.ep-title { font-size: 26px; line-height: 1.3; margin: 10px 0 6px; overflow-wrap: anywhere; }
+.ep-title-zh { margin: 0 0 6px; }
+.ep-meta { margin: 4px 0 8px; }
+.ep-desc summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+.ep-desc p { font-size: 14px; }
+.ep-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 12px; }
+.pod-player.ep-sticky { position: sticky; bottom: 8px; z-index: 20; margin-top: 12px; box-shadow: 0 -2px 12px rgba(0,0,0,.25); }
+#view-listen.ep-mode .m-lgroups, #view-listen.ep-mode #pod-updated, body:has(#view-listen.ep-mode:not(.hidden)) #listen-sub { display: none !important; }
