@@ -15,6 +15,8 @@
 
 ## 下一版（尚未發布）
 
+- 新增教學 3 課：稱讚別人與回應稱讚、關係代名詞 who／which／that、me too 和 me neither。新增情境對話「小擦撞，跟對方交換資料」、場景單字「澳洲動物與大自然」（30 字）。新增 Podcast：American English Podcast、Espresso English Podcast。
+
 - 新增教學 3 課：give 的片語、上班時應對客人抱怨、別人怎麼用閱讀學英文。新增情境對話「買二手車」、場景單字「市集與農夫市集」（30 字）。新增 Podcast：Easy English、Easy English Podcast（Oliver）、BBC Learning English for Work。
 
 - 新增教學 3 課：聽不懂時怎麼請對方再說一次、附加問句（…, isn't it?）、maybe 和 may be。新增情境對話「回診看檢查結果」、場景單字「辦公室與行政工作」（30 字）。拿掉重複加入的 Keen On Australia（原本就有）。

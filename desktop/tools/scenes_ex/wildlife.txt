@@ -1,0 +1,30 @@
+kangaroo|We saw a kangaroo with a baby in its pouch. || 我們看到一隻育兒袋裡有寶寶的袋鼠。
+koala|Koalas sleep about twenty hours a day. || 無尾熊一天大約睡二十個小時。
+wallaby|A wallaby is smaller than a kangaroo. || 小袋鼠比袋鼠小。
+echidna|We spotted an echidna on the walking track. || 我們在步道上看到一隻針鼴。
+platypus|You need to be very quiet to see a platypus. || 想看到鴨嘴獸要非常安靜。
+cockatoo|The cockatoos are so loud in the morning. || 鳳頭鸚鵡早上好吵。
+parrot|A colourful parrot landed on the balcony. || 一隻色彩鮮豔的鸚鵡停在陽台上。
+eagle|An eagle was flying high above the hills. || 一隻老鷹在山丘上空高高地飛。
+snake|Most snakes will leave you alone if you stay calm. || 只要你保持冷靜，大多數的蛇都不會理你。
+lizard|There's a big lizard sunbathing on the rock. || 有一隻大蜥蜴在石頭上曬太陽。
+spider|Huntsman spiders look scary but are harmless. || 白額高腳蛛看起來可怕，但其實無害。
+crocodile|Don't swim here. There are crocodiles in this river. || 不要在這裡游泳，這條河有鱷魚。
+shark|The beach was closed after a shark was seen. || 有人看到鯊魚後，海灘就關閉了。
+whale|You can see whales from the cliffs in winter. || 冬天可以從懸崖上看到鯨魚。
+dolphin|Dolphins swam next to our boat. || 海豚在我們的船旁邊游。
+turtle|We swam with a sea turtle on the reef. || 我們在珊瑚礁跟海龜一起游泳。
+reef|The Great Barrier Reef is the largest reef in the world. || 大堡礁是世界上最大的珊瑚礁。
+gum tree|Koalas eat the leaves of gum trees. || 無尾熊吃尤加利樹的葉子。
+forest|The forest is cool and shady even in summer. || 這片森林就算夏天也很涼、很多樹蔭。
+desert|It gets very cold in the desert at night. || 沙漠晚上會變得非常冷。
+cliff|Stay behind the fence near the cliff edge. || 在懸崖邊要待在圍欄後面。
+waterfall|We had a swim at the bottom of the waterfall. || 我們在瀑布底下游了泳。
+bushfire|The park is closed because of a bushfire. || 公園因為叢林大火關閉了。
+feed|Please don't feed the wild animals. || 請不要餵食野生動物。
+photo|Can you take a photo of me with the koala? || 你可以幫我跟無尾熊拍張照嗎？
+wildlife|Drive slowly. There's a lot of wildlife at night. || 開慢一點，晚上有很多野生動物。
+ranger|The ranger told us where to see the kangaroos. || 巡山員告訴我們哪裡可以看到袋鼠。
+sign|Read the warning signs before you swim. || 游泳前先看警告告示牌。
+venomous|Some Australian spiders are venomous. || 澳洲有些蜘蛛是有毒的。
+bite|If you get a snake bite, call 000 and keep still. || 如果被蛇咬，打 000 並保持不動。

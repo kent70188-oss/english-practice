@@ -1070,4 +1070,36 @@ SCENES = [
 🌸|flowers|n.|花
 🫙|jar|n.|罐子
 """),
+    ("wildlife", "au", "澳洲動物與大自然", "🦘", "在澳洲看動物、去國家公園、注意安全會用到的字", """
+🦘|kangaroo|n.|袋鼠
+🐨|koala|n.|無尾熊
+🦘|wallaby|n.|小袋鼠
+🦔|echidna|n.|針鼴
+🦆|platypus|n.|鴨嘴獸
+🐦|cockatoo|n.|鳳頭鸚鵡
+🦜|parrot|n.|鸚鵡
+🦅|eagle|n.|老鷹
+🐍|snake|n.|蛇
+🦎|lizard|n.|蜥蜴
+🕷️|spider|n.|蜘蛛
+🐊|crocodile|n.|鱷魚
+🦈|shark|n.|鯊魚
+🐋|whale|n.|鯨魚
+🐬|dolphin|n.|海豚
+🐢|turtle|n.|海龜
+🪸|reef|n.|珊瑚礁
+🌳|gum tree|n.|尤加利樹（澳洲說法）
+🌲|forest|n.|森林
+🏜️|desert|n.|沙漠
+⛰️|cliff|n.|懸崖
+🌊|waterfall|n.|瀑布
+🔥|bushfire|n.|叢林大火
+🚫|feed|v.|餵食
+📷|photo|n.|照片
+🔭|wildlife|n.|野生動物
+🦺|ranger|n.|巡山員
+🪧|sign|n.|告示牌
+☠️|venomous|adj.|有毒的（咬人會中毒）
+🏥|bite|n.|咬傷
+"""),
 ]

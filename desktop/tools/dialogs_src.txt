@@ -315,3 +315,17 @@ O: Sure, no worries. ... So, what do you reckon? || 當然，沒問題。……�
 R: *It drives well, but the tyres look pretty worn. Would you take 4,000 instead of 4,500? || 開起來不錯，但輪胎看起來磨損得滿嚴重。4,500 可以算 4,000 嗎？ || It's bad, 1,000 dollars. || OK, 6,000, I pay more. || 指出具體的問題再殺價，比較有說服力。reckon＝覺得（澳洲口語）。
 O: How about 4,200, and I'll throw in the roof racks? || 4,200 怎麼樣？我再附送車頂架。
 R: *Deal. Can we do the transfer paperwork together today? || 成交。今天可以一起辦過戶文件嗎？ || OK, I pay cash, no paper. || Roof racks? I don't want. || 買二手車要記得辦過戶（transfer），不然之後罰單會寄到別人那裡。
+
+=== car-accident|小擦撞，跟對方交換資料|🚗|另一位駕駛 Karen
+你在停車場倒車時，輕輕擦到後面的車。對方下車來看。
+
+O: Hey! You just backed into my car! || 喂！你剛剛倒車撞到我的車！
+R: *I'm so sorry. Are you OK? Is anyone hurt? || 真的很抱歉。你還好嗎？有人受傷嗎？ || Not my fault! || Your car was in the way. || 先關心有沒有人受傷，是事故後最重要的第一句。
+O: I'm fine, but look at my bumper. There's a big scratch. || 我沒事，但你看我的保險桿，有一道很大的刮痕。
+R: *You're right, I can see it. Let's swap details so the insurance can sort it out. || 你說得對，我看到了。我們交換資料，讓保險公司處理吧。 || Small scratch, no problem. || I'll give you 20 dollars, bye. || 在澳洲發生事故要跟對方交換姓名、電話、地址、車牌和保險資料（swap details）。
+O: OK. Can I see your licence? || 好。可以看一下你的駕照嗎？
+R: *Sure, here it is. My name is Sebastian Cennius, and my number is 0412 345 678. || 當然，這是我的駕照。我叫 Sebastian Cennius，電話是 0412 345 678。 || No, it's private. || Licence? I don't have one. || 主動提供資料，對方會比較冷靜，也比較好處理。
+O: Thanks. Who's your insurance with? || 謝謝。你的保險是哪一家？
+R: *It's a rental car, so it's covered by the rental company. I'll call them now. || 這是租來的車，由租車公司的保險負責，我現在打給他們。 || I don't know, maybe no insurance. || Why do you ask? || 租車出事要馬上通知租車公司，照他們的指示處理。
+O: OK. Let me take a photo of your number plate too. || 好。我也拍一下你的車牌。
+R: *No problem. I'll take some photos of both cars as well. || 沒問題，我也會把兩台車都拍下來。 || Don't take photos! || Photos are not allowed. || 拍照留下證據，之後跟保險公司說明比較清楚。number plate＝車牌（澳洲說法）。

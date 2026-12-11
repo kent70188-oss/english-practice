@@ -625,3 +625,22 @@ TIP: 回答時看事實，不看問法：你不是本地人，就說 No, I'm not
 Q: 「這部電影很好看，對吧？」 || *The movie was great, wasn't it? || The movie was great, isn't it? || The movie was great, didn't it? || was 對 wasn't。
 Q: 「你會說中文，對吧？」 || *You speak Chinese, don't you? || You speak Chinese, aren't you? || You speak Chinese, isn't it? || 一般動詞用 do／don't。
 Q: 別人問 You're not Australian, are you?（你不是澳洲人，對吧？），你不是，要說？ || *No, I'm not. || Yes, I'm not. || Yes, I am not Australian. || 看事實：不是就說 No。
+
+=== relative-who|關係代名詞 who、which、that|🔗|初級
+想多描述一個人或東西時，用 who（人）、which（東西）、that（人或東西都可以）把兩句接成一句，就不用一直重複說主詞。
+
+## who：描述人
+> I have a housemate who works at a hospital. || 我有一個在醫院工作的室友。
+> The man who called you is my boss. || 打給你的那個男人是我老闆。
+
+## which／that：描述東西
+> I bought a car which is only five years old. || 我買了一台才五年的車。
+> This is the café that sells the best coffee. || 這就是那間咖啡最好喝的咖啡店。
+
+## 換個說法
+> I met a girl. She speaks Japanese. → I met a girl who speaks Japanese. || 我遇到一個會說日文的女生。
+
+TIP: 中文「……的人／東西」放在前面，英文要放後面：「在醫院工作的室友」＝a housemate who works at a hospital。口語裡 that 可以代替 who 和 which，最省事。
+Q: 「我認識一個會開堆高機的人」？ || *I know someone who can drive a forklift. || I know someone which can drive a forklift. || I know who someone can drive a forklift. || 描述人用 who。
+Q: 「這是我上週買的鞋子」？ || *These are the shoes that I bought last week. || These are the shoes who I bought last week. || These are I bought last week shoes. || 描述東西用 that／which，放在名詞後面。
+Q: 「住在樓上的那個女生很友善」？ || *The girl who lives upstairs is friendly. || The lives upstairs girl is friendly. || The girl lives upstairs who is friendly. || 修飾的內容放在名詞後面。

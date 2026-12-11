@@ -68,6 +68,8 @@ FEEDS = [
     {"id": "levelup", "group": "general", "name": "Level Up English（英式英文、片語動詞，每週更新）", "level": "中級", "url": "itunes:1459642847|Level Up English|level up english"},
     {"id": "easy-fm", "group": "general", "name": "Easy English（兩位主持人的日常英文對話，約 20 分鐘）", "level": "初中級", "url": "itunes-search:Easy English Learn English with everyday conversations|everyday conversations"},
     {"id": "easy-oliver", "group": "general", "name": "Easy English Podcast（Oliver 慢慢說、說清楚）", "level": "初中級", "url": "itunes-search:Easy English Podcast Learn English Through Listening|through listening"},
+    {"id": "amepod", "group": "general", "name": "American English Podcast（美式說法、發音與文化）", "level": "中級", "url": "itunes:1456966267|American English Podcast|american english"},
+    {"id": "espresso", "group": "general", "name": "Espresso English Podcast（文法、片語、生活用語短課）", "level": "初中級", "url": "itunes:957223102|Espresso English|espresso english"},
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
 ]
 GROUPS = {"general": "英語 Podcast", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}

@@ -395,3 +395,22 @@ TIP: 分辨方法：把 may be 換成 might be 或 could be 意思通順，就�
 Q: 「她可能在上班」？ || *She may be at work. || She maybe at work. || She maybe is be at work. || 主詞後面用 may be（兩個字）。
 Q: 「也許我們應該早點出發」？ || *Maybe we should leave early. || May be we should leave early. || We maybe be should leave early. || 句首的「也許」用 maybe。
 Q: 哪一句正確？ || *The answer may be wrong. || The answer maybe wrong. || The answer maybe is wrong be. || 動詞部分要用 may be。
+
+=== too-either|me too、me neither、so do I（我也是）|👯|初級
+中文都說「我也是」，但英文要看前一句是肯定還是否定：肯定用 too，否定用 either 或 neither。
+
+## 對方說肯定句：me too／so do I
+> "I love Melbourne." — "Me too!" || 「我好愛墨爾本。」「我也是！」
+> "I'm tired." — "So am I." || 「我好累。」「我也是。」
+
+## 對方說否定句：me neither／I don't either
+> "I don't like spicy food." — "Me neither." || 「我不喜歡辣的。」「我也不喜歡。」
+> "I can't swim." — "I can't either." || 「我不會游泳。」「我也不會。」
+
+## so／neither 後面的動詞跟著前一句
+> "She works on Sundays." — "So does he." || 「她星期天上班。」「他也是。」
+
+TIP: 口語最常用、最不容易錯的就是 Me too 和 Me neither。對方說 I don't…，回 Me too 會變成意思相反，要記得改成 Me neither。
+Q: 朋友說 "I don't eat meat."，你也不吃，要說？ || *Me neither. || Me too. || So do I. || 否定句用 me neither。
+Q: 同事說 "I'm so hungry."，你也是？ || *So am I. || So do I. || Neither am I. || 前一句用 am，所以 So am I。
+Q: "I can't drive." 你也不會，要說？ || *I can't either. || I can't too. || I can either. || 否定句用 either。
