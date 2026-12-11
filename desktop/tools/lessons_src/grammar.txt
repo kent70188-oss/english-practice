@@ -585,3 +585,23 @@ TIP: 要聽懂別人請你放慢就說 Could you speak more slowly, please?（�
 Q: 「請說慢一點」？ || *Please speak slowly. || Please speak slow. || Please slowly speak more. || 形容動作 speak 用副詞 slowly。
 Q: 「他英文說得很好」？ || *He speaks English well. || He speaks English good. || He speaks good English well. || 形容動作用 well。
 Q: 「她工作很努力」？ || *She works hard. || She works hardly. || She hard works. || hard 當副詞不加 -ly；hardly＝幾乎不。
+
+=== some-any|some 和 any（一些）|🧺|初級
+some 和 any 都是「一些」。一般規則：肯定句用 some，否定句和問句用 any。但請別人拿東西、或邀請別人時，問句也用 some，聽起來比較客氣。
+
+## 肯定句：some
+> I bought some bread and some eggs. || 我買了一些麵包和蛋。
+> There are some messages for you. || 有幾則給你的留言。
+
+## 否定句、一般問句：any
+> We don't have any milk left. || 我們沒有牛奶了。
+> Do you have any questions? || 你有任何問題嗎？
+
+## 請求、邀請：問句也用 some
+> Would you like some coffee? || 你要喝點咖啡嗎？
+> Could I have some water, please? || 可以給我一點水嗎？
+
+TIP: some 和 any 可以接可數複數（some apples）也可以接不可數（some water）。Any time!＝隨時都可以（別人道謝時的口語回答）。
+Q: 「冰箱裡沒有任何雞蛋了」？ || *There aren't any eggs in the fridge. || There aren't some eggs in the fridge. || There are any eggs not in the fridge. || 否定句用 any。
+Q: 請客人喝東西，比較客氣的說法？ || *Would you like some tea? || Would you like any tea? || You want tea any? || 邀請別人時問句用 some。
+Q: 「你有任何問題嗎？」 || *Do you have any questions? || Do you have some question? || Have you any question? || 一般問句用 any。

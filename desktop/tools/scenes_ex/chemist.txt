@@ -1,0 +1,30 @@
+tablet|Take two tablets every six hours. || 每六小時吃兩錠。
+capsule|Swallow the capsule with water. || 膠囊配水吞下。
+cream|Put this cream on the rash twice a day. || 這個藥膏一天塗兩次在疹子上。
+bandage|Wrap a bandage around your ankle. || 用繃帶把腳踝包起來。
+plaster|Do you have any plasters? I cut my finger. || 你有 OK 繃嗎？我割到手指了。
+thermometer|I need a thermometer to check my temperature. || 我需要一支溫度計量體溫。
+cold|What's good for a cold? || 感冒吃什麼比較好？
+fever|If your fever lasts more than three days, see a doctor. || 如果發燒超過三天就要看醫生。
+cough|This syrup helps with a dry cough. || 這個糖漿對乾咳有幫助。
+headache|I've had a headache since this morning. || 我從今天早上就開始頭痛。
+nausea|These tablets can stop nausea on the boat. || 這種藥錠可以防止坐船噁心。
+allergy|I have an allergy to penicillin. || 我對盤尼西林過敏。
+drowsy|This medicine may make you drowsy, so don't drive. || 這個藥可能會讓你想睡，所以不要開車。
+vaccine|You can get a flu vaccine at the chemist. || 你可以在藥局打流感疫苗。
+prescription|You need a prescription for this medicine. || 這個藥需要處方箋。
+pharmacist|Ask the pharmacist if it's safe with your other medicine. || 問藥劑師這跟你吃的其他藥一起吃安不安全。
+dose|Don't take more than the dose on the box. || 不要吃超過盒子上寫的劑量。
+meal|Take it after a meal. || 飯後服用。
+sunscreen|SPF 50 sunscreen is on sale this week. || SPF 50 的防曬乳這週特價。
+repellent|Bring insect repellent if you're going camping. || 去露營的話要帶防蚊液。
+lotion|My skin is so dry. I need some lotion. || 我皮膚好乾，需要擦點乳液。
+toothpaste|Where can I find toothpaste? || 牙膏在哪裡？
+tissue|Grab some tissues for your runny nose. || 拿一些面紙擦鼻涕。
+eye drops|These eye drops help with hay fever. || 這種眼藥水對花粉症有幫助。
+blood pressure|You can check your blood pressure for free here. || 這裡可以免費量血壓。
+lozenge|Suck a lozenge for your sore throat. || 喉嚨痛就含一顆喉糖。
+painkiller|Can I take a painkiller on an empty stomach? || 空腹可以吃止痛藥嗎？
+burn|Run cold water over the burn for twenty minutes. || 燙傷的地方用冷水沖二十分鐘。
+sting|This cream is good for bee stings. || 這個藥膏對蜜蜂叮咬很有效。
+pack|A pack of 24 is cheaper. || 24 顆裝的比較便宜。

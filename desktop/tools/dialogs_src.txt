@@ -273,3 +273,17 @@ O: About 40 minutes. You can do it now if you like. || 大約 40 分鐘。你想
 R: *Great. Before I start, how much does a ten-week course cost? || 太好了。開始之前想問一下，十週的課程多少錢？ || Money later. || Is it free? It should be free. || 報名前先問清楚費用。
 O: It's 2,400 dollars, but there's a ten percent discount if you pay upfront. || 2,400 元，但如果一次付清可以打九折。
 R: *Thanks. Can I think about it and let you know after the test? || 謝謝。我可以考試後再想一下、再回覆你嗎？ || Too expensive, bye. || OK, take all my money. || 大筆花費不用當場決定，說 Can I think about it? 很正常。upfront＝預先一次付清。
+
+=== airport-checkin|機場報到劃位|✈️|航空公司櫃檯 Tom
+你要從雪梨搭飛機回台灣，到機場櫃檯辦理報到。
+
+O: Good morning. Where are you flying to today? || 早安，今天要飛哪裡？
+R: *Good morning. I'm flying to Taipei. Here's my passport. || 早安，我要飛台北，這是我的護照。 || Taiwan. Quick, please. || Where is my plane? || 回答目的地時順便遞上護照，流程最快。
+O: Thanks. Are you checking in any bags today? || 謝謝。今天有要託運行李嗎？
+R: *Yes, just this one. And I have a backpack as carry-on. || 有，只有這一件。另外有一個後背包當隨身行李。 || All my bags, five bags. || Bag? I don't know. || check in a bag＝託運行李；carry-on＝隨身行李。
+O: Your bag is 26 kilos. The limit is 23, so there's an excess baggage fee. || 你的行李 26 公斤，上限是 23 公斤，所以要付超重費。
+R: *Oh, could I move a few things into my backpack instead? || 喔，那我可以把一些東西移到後背包裡嗎？ || 26 is OK, don't worry. || Why so strict? || 超重時先問能不能自己調整，通常可以省下一筆錢。
+O: Sure, go ahead. ... OK, that's 22 kilos now. Would you like a window or an aisle seat? || 可以，請便。……好，現在 22 公斤。你要靠窗還是靠走道的位子？
+R: *An aisle seat, please. Is the flight on time? || 麻煩給我靠走道。班機有準時嗎？ || Any seat, I sleep. || The best seat, first class. || aisle＝走道（s 不發音）。順便確認班機是否準時。
+O: Yes, it's on time. Boarding starts at 10:15 from Gate 32. || 有，準時。10:15 在 32 號登機門開始登機。
+R: *Great, thank you. Have a good day! || 太好了，謝謝你，祝你有美好的一天！ || Gate where? Bye. || OK. || 道謝後就可以去過安檢了。記下登機時間和登機門。

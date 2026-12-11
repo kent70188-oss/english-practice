@@ -974,4 +974,36 @@ SCENES = [
 ↩️|return|v.|退回
 📩|collect|v.|領取
 """),
+    ("chemist", "au", "藥局與藥妝", "💊", "去藥局（chemist）買藥、買生活用品會用到的字", """
+💊|tablet|n.|藥錠
+💊|capsule|n.|膠囊
+🧴|cream|n.|乳霜；藥膏
+🩹|bandage|n.|繃帶
+🩹|plaster|n.|OK 繃（澳洲、英國說法）
+🌡️|thermometer|n.|溫度計
+🤧|cold|n.|感冒
+🤒|fever|n.|發燒
+😷|cough|n.|咳嗽
+🤕|headache|n.|頭痛
+🤢|nausea|n.|噁心
+🌼|allergy|n.|過敏
+😴|drowsy|adj.|想睡的
+💉|vaccine|n.|疫苗
+🧾|prescription|n.|處方
+🧑‍⚕️|pharmacist|n.|藥劑師
+⏱️|dose|n.|劑量
+🍽️|meal|n.|一餐
+🧴|sunscreen|n.|防曬乳
+🦟|repellent|n.|防蚊液
+🧴|lotion|n.|乳液
+🪥|toothpaste|n.|牙膏
+🧻|tissue|n.|面紙
+💧|eye drops|n.|眼藥水
+🩸|blood pressure|n.|血壓
+🍬|lozenge|n.|喉糖
+🌡️|painkiller|n.|止痛藥
+🔥|burn|n.|燒燙傷
+🐝|sting|n.|叮咬
+📦|pack|n.|一盒；一包
+"""),
 ]
