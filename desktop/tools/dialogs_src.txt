@@ -301,3 +301,17 @@ O: You can buy them at any chemist. Take one a day with food. || 任何藥局都
 R: *Got it, one a day with food. Should I come back for another test? || 了解，一天一顆、跟餐一起吃。我需要回來再檢查嗎？ || Whatever, I forget. || Food? Which food? || 把醫囑複述一次確認，再問要不要回診追蹤。
 O: Yes, let's check again in three months. You can book at reception. || 要，三個月後再檢查一次，你可以在櫃檯預約。
 R: *Great. Thanks, Dr Patel. I'll book on my way out. || 好的，謝謝 Patel 醫生，我出去時順便預約。 || No time in three months. || Booking is your job. || 道謝並說你會預約，讓追蹤不要漏掉。
+
+=== used-car|買二手車|🚙|賣車的人 Steve
+你在網路上看到一台二手車，跟賣家約了看車。
+
+O: G'day! You must be Sebastian. Here she is. || 你好！你應該就是 Sebastian 吧，車就在這裡。
+R: *Hi Steve, thanks for meeting me. How many kilometres has it done? || 嗨 Steve，謝謝你跟我約。這台車跑了幾公里？ || Car old? Cheap? || I buy it now. || 先打招呼，再問里程數，是買二手車最基本的問題。
+O: About 180,000. It's a bit old, but it runs really well. || 大約 18 萬公里。有點老，但跑得很好。
+R: *Has it been serviced regularly? Do you have the logbook? || 有定期保養嗎？你有保養紀錄本嗎？ || 180,000 is nothing. || Running well, OK I trust you. || logbook＝保養紀錄，可以看出車子有沒有好好保養。
+O: Yep, all in the logbook. And there's six months of rego left. || 有，都記在保養紀錄裡。車輛註冊還有六個月。
+R: *Great. Would you mind if I took it for a test drive? || 太好了。你介意讓我試開一下嗎？ || Rego? I don't need. || Give me keys. || test drive＝試駕；用 Would you mind if I… 很客氣。
+O: Sure, no worries. ... So, what do you reckon? || 當然，沒問題。……怎麼樣？你覺得呢？
+R: *It drives well, but the tyres look pretty worn. Would you take 4,000 instead of 4,500? || 開起來不錯，但輪胎看起來磨損得滿嚴重。4,500 可以算 4,000 嗎？ || It's bad, 1,000 dollars. || OK, 6,000, I pay more. || 指出具體的問題再殺價，比較有說服力。reckon＝覺得（澳洲口語）。
+O: How about 4,200, and I'll throw in the roof racks? || 4,200 怎麼樣？我再附送車頂架。
+R: *Deal. Can we do the transfer paperwork together today? || 成交。今天可以一起辦過戶文件嗎？ || OK, I pay cash, no paper. || Roof racks? I don't want. || 買二手車要記得辦過戶（transfer），不然之後罰單會寄到別人那裡。

@@ -1038,4 +1038,36 @@ SCENES = [
 ✅|approve|v.|核准
 🕘|roster|n.|班表（澳洲說法）
 """),
+    ("market", "au", "市集與農夫市集", "🧺", "逛週末市集、農夫市集會用到的字", """
+🧺|market|n.|市集
+🌽|farmers market|n.|農夫市集
+⛺|stall|n.|攤位
+🍓|fresh|adj.|新鮮的
+🍎|fruit|n.|水果
+🥬|vegetables|n.|蔬菜
+🍯|honey|n.|蜂蜜
+🍞|bread|n.|麵包
+🧀|cheese|n.|起司
+🌱|organic|adj.|有機的
+🏡|local|adj.|本地的
+🏷️|price|n.|價格
+💲|bargain|n.|划算的東西
+⚖️|kilo|n.|公斤
+🧾|per|prep.|每（per kilo＝每公斤）
+👜|bag|n.|袋子
+💵|cash|n.|現金
+💳|card|n.|卡片
+🍳|sample|n.|試吃品
+🎨|handmade|adj.|手工的
+🕯️|candle|n.|蠟燭
+💍|jewelry|n.|首飾（澳洲拼成 jewellery）
+👕|second-hand|adj.|二手的
+🎶|busker|n.|街頭藝人
+☕|food truck|n.|餐車
+🌞|Saturday|n.|星期六
+⏰|early|adj.|早的
+🌧️|cancelled|adj.|取消的
+🌸|flowers|n.|花
+🫙|jar|n.|罐子
+"""),
 ]

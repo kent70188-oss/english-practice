@@ -149,3 +149,22 @@ TIP: App 裡的每日單字測驗、句子複習都是照這個方法排的。�
 Q: 間隔複習的重點是？ || *在快忘記的時候複習，間隔越來越長 || 一天內把同一個字看一百次 || 只學新的不複習 || 越熟的字間隔越長。
 Q: 複習太多做不完時，比較好的做法？ || *先少學一點新字，把複習做完 || 跳過所有複習 || 一次學更多新字 || 複習比新字重要。
 Q: 「答錯幫我記得更牢」？ || *Getting it wrong helps me remember it. || Wrong getting help me remember. || To get wrong is help remember me. || 動名詞 Getting… 當主詞。
+
+=== how-read|別人怎麼用閱讀學英文|📰|初級
+閱讀可以自己控制速度，是累積單字最輕鬆的方法。重點是選「看得懂大部分」的文章，邊讀邊查少數生字，而不是硬啃太難的東西。
+
+## 選對難度
+> I read articles where I know most of the words. || 我讀大部分字都認識的文章。
+> If I need to look up every word, it's too hard for me. || 如果每個字都要查，就是太難了。
+
+## 讀的時候
+> I read once for the main idea, then again for new words. || 我先讀一遍抓大意，再讀一遍學生字。
+> I guess the meaning from the sentence before I look it up. || 我先從句子猜意思，再查字典。
+
+## 讀完之後
+> I save useful sentences, not just single words. || 我存下有用的整句，不只存單字。
+
+TIP: App 的「閱讀」有中文翻譯和朗讀，反白可以查字、加入單字本。一天讀一篇短文，比一週讀一次長文更有效。
+Q: 適合自己的閱讀難度是？ || *大部分字都看得懂，只有少數生字 || 每個字都要查字典 || 全部都看得懂、沒有生字 || 少數生字最適合學習。
+Q: 遇到生字，比較好的做法是？ || *先從上下文猜，再查字典確認 || 一看到就立刻放棄 || 跳過所有生字永遠不查 || 先猜再查，記得更牢。
+Q: 「我先讀一遍抓大意」？ || *I read once for the main idea. || I read one time main idea first. || I once read for main idea. || read once for…＝讀一遍為了……。

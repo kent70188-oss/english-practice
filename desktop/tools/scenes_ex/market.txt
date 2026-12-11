@@ -1,0 +1,30 @@
+market|There's a market by the river every Sunday. || 每個星期天河邊都有市集。
+farmers market|The farmers market has the best strawberries. || 農夫市集的草莓最好吃。
+stall|My friend runs a coffee stall at the market. || 我朋友在市集擺咖啡攤。
+fresh|The fish here is really fresh. || 這裡的魚非常新鮮。
+fruit|Fruit is much cheaper at the end of the day. || 收攤前水果便宜很多。
+vegetables|I buy all my vegetables here on Saturday. || 我星期六都在這裡買菜。
+honey|This honey comes from a farm nearby. || 這罐蜂蜜來自附近的農場。
+bread|The sourdough bread sells out by ten. || 酸種麵包十點前就賣光了。
+cheese|Can I try a bit of this cheese? || 我可以試吃一點這個起司嗎？
+organic|All their vegetables are organic. || 他們所有的蔬菜都是有機的。
+local|I like to support local farmers. || 我喜歡支持本地農民。
+price|What's the price for a box of mangoes? || 一箱芒果多少錢？
+bargain|Three avocados for five dollars is a bargain. || 五塊錢三顆酪梨很划算。
+kilo|Can I get half a kilo of cherries? || 可以給我半公斤櫻桃嗎？
+per|Tomatoes are four dollars per kilo. || 番茄每公斤四塊。
+bag|Bring your own bag. They don't give plastic ones. || 自己帶袋子，他們不給塑膠袋。
+cash|Some stalls only take cash. || 有些攤位只收現金。
+card|Do you take card? || 你們收卡嗎？
+sample|They're giving out free samples of jam. || 他們在發免費試吃的果醬。
+handmade|These soaps are all handmade. || 這些肥皂都是手工的。
+candle|I bought a candle for my housemate's birthday. || 我買了一個蠟燭給室友當生日禮物。
+jewelry|She sells silver jewelry she makes herself. || 她賣自己做的銀飾。
+second-hand|I found a second-hand jacket for ten dollars. || 我找到一件十塊錢的二手外套。
+busker|A busker was playing guitar near the entrance. || 入口附近有個街頭藝人在彈吉他。
+food truck|Let's get lunch from the food truck. || 我們去餐車買午餐吧。
+Saturday|The market is only open on Saturday mornings. || 市集只在星期六早上開。
+early|Get there early for the best fruit. || 早點去才買得到最好的水果。
+cancelled|The market was cancelled because of the storm. || 因為暴風雨，市集取消了。
+flowers|I bought some flowers for the kitchen table. || 我買了一些花放在餐桌上。
+jar|Can I bring the jar back for a discount? || 把罐子拿回來可以打折嗎？

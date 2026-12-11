@@ -188,3 +188,23 @@ TIP: 沒受過訓練的機器不要硬用，直接說 I haven't been trained on 
 Q: 搬東西傷到背，要怎麼說？ || *I hurt my back lifting a box. || My back is hurting me a box. || I broke back with box. || hurt my back＝傷到背。
 Q: 還沒學過怎麼操作機器，最好說？ || *I haven't been trained on this machine yet. || I know everything, no problem. || Machine is easy. || 安全第一，先說還沒受過訓練。
 Q: 受傷後通常要填什麼？ || *an incident report || a resume || a payslip || incident report＝事故報告。
+
+=== complaints|上班時應對客人抱怨|😤|初級
+在餐廳、商店打工，難免遇到客人不滿意。先道歉、聽清楚問題、提出解決方法，處理不了就請主管來，通常都能化解。
+
+## 先道歉、表示理解
+> I'm really sorry about that. || 真的很抱歉。
+> I understand. That must be frustrating. || 我了解，那一定很讓人生氣。
+
+## 提出解決方法
+> Let me get you a new one straight away. || 我馬上幫您換一份新的。
+> Would you like a refund or an exchange? || 您要退款還是換貨？
+
+## 處理不了時
+> Let me get my manager for you. || 我幫您請主管過來。
+> I'll check that for you. Could you wait a moment? || 我幫您確認一下，可以稍等一下嗎？
+
+TIP: 客人生氣時不要爭辯是誰的錯，先說 I'm sorry 和 I understand，讓對方冷靜。自己不能決定的事（打折、退錢）就說 Let me get my manager，不要亂答應。
+Q: 客人說咖啡是冷的，第一句最好說？ || *I'm really sorry. Let me make you a new one. || It's not my fault. || Coffee is always like this. || 道歉＋馬上提出解決方法。
+Q: 客人要求打折，你沒有權限，可以說？ || *Let me get my manager for you. || No discount, go away. || OK, half price! || 自己不能決定的事交給主管。
+Q: 「您要退款還是換貨？」 || *Would you like a refund or an exchange? || You want money or change thing? || Refund exchange which? || refund＝退款，exchange＝換貨。

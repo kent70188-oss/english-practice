@@ -50,6 +50,7 @@ FEEDS = [
     {"id": "au-whv-brit", "group": "whv", "name": "BRITstralian（背包客、移居經驗）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/1649290.rss"},
     {"id": "au-whv-johnston", "group": "whv", "name": "That Johnston Life（移居澳洲訪談）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/2075123.rss"},
     {"id": "au-whv-oz", "group": "whv", "name": "Journey to Oz（移民故事）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/1845612.rss"},
+    {"id": "bbc-work", "group": "bbc", "name": "BBC Learning English for Work（職場英文）", "level": "中級", "url": "itunes-search:Learning English For Work BBC|for work"},
     {"id": "bbc-conv", "group": "bbc", "name": "BBC Learning English Conversations（日常會話）", "level": "中級", "url": "itunes-search:Learning English Conversations BBC|conversations"},
     {"id": "bbc-easy", "group": "bbc", "name": "BBC Learning Easy English（短、簡單）", "level": "初級", "url": "itunes-search:Learning Easy English BBC|easy english"},
     {"id": "ted-daily", "group": "general", "name": "TED Talks Daily（TED 演講，每個平日一則）", "level": "中高級", "url": "itunes:160904630|TED Talks Daily|ted talks daily"},
@@ -65,6 +66,8 @@ FEEDS = [
     {"id": "speak-now", "group": "general", "name": "Speak English Now（小故事＋問答練口說，約 15 分鐘）", "level": "初中級", "url": "itunes:1216879060|Speak English Now|speak english now"},
     {"id": "culips", "group": "general", "name": "Culips Everyday English（日常對話、慢速版 Simplified Speech，每週更新）", "level": "中級", "url": "itunes:279999557|Culips|culips"},
     {"id": "levelup", "group": "general", "name": "Level Up English（英式英文、片語動詞，每週更新）", "level": "中級", "url": "itunes:1459642847|Level Up English|level up english"},
+    {"id": "easy-fm", "group": "general", "name": "Easy English（兩位主持人的日常英文對話，約 20 分鐘）", "level": "初中級", "url": "itunes-search:Easy English Learn English with everyday conversations|everyday conversations"},
+    {"id": "easy-oliver", "group": "general", "name": "Easy English Podcast（Oliver 慢慢說、說清楚）", "level": "初中級", "url": "itunes-search:Easy English Podcast Learn English Through Listening|through listening"},
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
 ]
 GROUPS = {"general": "英語 Podcast", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}
