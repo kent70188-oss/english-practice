@@ -605,3 +605,23 @@ TIP: some 和 any 可以接可數複數（some apples）也可以接不可數（
 Q: 「冰箱裡沒有任何雞蛋了」？ || *There aren't any eggs in the fridge. || There aren't some eggs in the fridge. || There are any eggs not in the fridge. || 否定句用 any。
 Q: 請客人喝東西，比較客氣的說法？ || *Would you like some tea? || Would you like any tea? || You want tea any? || 邀請別人時問句用 some。
 Q: 「你有任何問題嗎？」 || *Do you have any questions? || Do you have some question? || Have you any question? || 一般問句用 any。
+
+=== question-tags|附加問句：…, isn't it?|❓|初級
+附加問句是在句子後面加一個小問句（isn't it?、don't you?），用來確認或找話聊。澳洲人聊天很常用，學會怎麼回答就不會卡住。
+
+## 肯定句 + 否定的小問句
+> It's hot today, isn't it? || 今天很熱，對吧？
+> You work at the café, don't you? || 你在那間咖啡店工作，對吧？
+
+## 否定句 + 肯定的小問句
+> You're not from here, are you? || 你不是本地人，對吧？
+> It didn't rain yesterday, did it? || 昨天沒下雨，對吧？
+
+## 怎麼回答
+> Yeah, it is. / Yeah, it's so hot. || 對啊，真的很熱。
+> No, I'm from Taiwan. || 對，我是從台灣來的。（回答 You're not from here, are you?）
+
+TIP: 回答時看事實，不看問法：你不是本地人，就說 No, I'm not.（中文會說「對」，英文要說 No）。小問句的動詞跟著前面走：is → isn't、work → don't、worked → didn't。
+Q: 「這部電影很好看，對吧？」 || *The movie was great, wasn't it? || The movie was great, isn't it? || The movie was great, didn't it? || was 對 wasn't。
+Q: 「你會說中文，對吧？」 || *You speak Chinese, don't you? || You speak Chinese, aren't you? || You speak Chinese, isn't it? || 一般動詞用 do／don't。
+Q: 別人問 You're not Australian, are you?（你不是澳洲人，對吧？），你不是，要說？ || *No, I'm not. || Yes, I'm not. || Yes, I am not Australian. || 看事實：不是就說 No。

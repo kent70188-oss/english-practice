@@ -43,7 +43,6 @@ FEEDS = [
     {"id": "au-history", "group": "au", "name": "ABC Rewind（澳洲歷史故事，原 The History Listen）", "level": "中高級", "url": "itunes:1337405260"},
     {"id": "au-word-up", "group": "au", "name": "ABC Word Up（澳洲原住民語言與文化）", "level": "中級", "url": "itunes-search:Word Up ABC|word up"},
     {"id": "au-keen", "group": "au", "name": "Keen on Australia（新移民的澳洲生活、俚語）", "level": "中級", "url": "https://feeds.buzzsprout.com/2398667.rss"},
-    {"id": "au-whv-keen", "group": "whv", "name": "Keen On Australia（搬來澳洲、安頓生活的真實故事）", "level": "中級", "url": "itunes-search:Keen On Australia|keen on australia"},
     {"id": "au-whv-wip", "group": "whv", "name": "Work in Progress（SBS：新移民在澳洲找工作、轉職、熱門行業）", "level": "打工度假", "url": "itunes:1843754931|Work in Progress Australia Explained|work in progress"},
     {"id": "au-whv-duc", "group": "whv", "name": "The DUC Migrating to Australia（移居澳洲：簽證、工作、生活）", "level": "打工度假", "url": "itunes:1749450998|Down Under Centre Migrating to Australia|migrating to australia"},
     {"id": "au-whv-expat", "group": "whv", "name": "The Expat Reality（打工度假、88 天農場、二簽）", "level": "打工度假", "url": "itunes:1642473786|Expat Reality Podcast|expat reality"},

@@ -741,3 +741,23 @@ TIP: 句尾音調上揚的 Sorry? 等於「可以再說一次嗎？」。正式�
 Q: 沒聽清楚對方說什麼，可以說？ || *Sorry? || Sorry! I'm wrong. || Apologise. || 上揚的 Sorry? 是請對方再說一次。
 Q: 別人跟你道歉，澳洲最常見的回答？ || *No worries. || No sorry. || It's your fault. || No worries＝沒關係。
 Q: 上班出錯，最好的道歉方式？ || *I'm sorry about the mistake. I'll fix it now. || Sorry sorry sorry. || It's not my problem. || 道歉＋說出補救方式。
+
+=== ask-repeat|聽不懂時怎麼請對方再說一次|👂|初級
+剛到澳洲，最常遇到的就是聽不懂。不要裝懂，學會幾句「請再說一次、說慢一點、拼給我聽」，對方都很樂意幫你。
+
+## 請對方再說一次
+> Sorry, could you say that again? || 不好意思，可以再說一次嗎？
+> Sorry, I didn't catch that. || 抱歉，我剛剛沒聽清楚。
+
+## 請對方說慢一點、說簡單一點
+> Could you speak a bit more slowly, please? || 可以說慢一點嗎？
+> What does "arvo" mean? || 「arvo」是什麼意思？
+
+## 確認自己聽懂了
+> So you mean I should come back tomorrow? || 所以你的意思是我明天再來？
+> Could you spell that for me? || 可以拼給我聽嗎？
+
+TIP: 直接說 What? 聽起來有點沒禮貌，用 Sorry? 或 Pardon? 比較好。不懂的字直接問 What does … mean?，澳洲人通常會很熱心解釋他們的俚語。
+Q: 沒聽清楚對方說什麼，比較有禮貌的說法？ || *Sorry, I didn't catch that. || What? Again. || You speak bad. || didn't catch＝沒聽清楚。
+Q: 想問某個字的意思？ || *What does "smoko" mean? || What is mean "smoko"? || "Smoko" means what is? || What does … mean? 是固定句型。
+Q: 想確認對方的意思，開頭可以說？ || *So you mean… || So you say what… || You meaning… || So you mean…＝所以你的意思是……。

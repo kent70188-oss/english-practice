@@ -1,0 +1,30 @@
+office|The office opens at 8:30. || 辦公室八點半開門。
+computer|Your computer is set up at the desk by the window. || 你的電腦設在靠窗的那張桌子。
+printer|The printer on this floor is out of paper. || 這層樓的印表機沒紙了。
+scan|Can you scan this form and email it to me? || 你可以把這張表掃描後寄給我嗎？
+email|I'll send you an email with the details. || 我會寄一封電子郵件給你，裡面有詳細資料。
+attachment|I forgot to add the attachment. || 我忘了加附件。
+meeting|We have a team meeting every Monday at ten. || 我們每週一十點開團隊會議。
+calendar|Put the meeting in your calendar. || 把會議加進你的行事曆。
+call|I have a call with a client at two. || 我兩點要跟客戶通電話。
+note|I'll leave a note on your desk. || 我會在你桌上留一張便條。
+file|Save the file in the shared drive. || 把檔案存在共用雲端硬碟。
+folder|All the invoices are in this folder. || 所有的發票都在這個資料夾裡。
+login|IT will give you a login on your first day. || IT 部門第一天會給你登入帳號。
+access|I don't have access to that system yet. || 我還沒有那個系統的權限。
+report|Can you finish the report by Friday? || 你可以在星期五前完成報告嗎？
+task|My first task is to answer the phones. || 我的第一個任務是接電話。
+deadline|The deadline is 5 pm today. || 截止時間是今天下午五點。
+team|Our team is small, so everyone helps out. || 我們的團隊很小，所以大家都會互相幫忙。
+manager|Ask your manager before you take a day off. || 請假前要先問主管。
+client|The client is waiting in the meeting room. || 客戶在會議室等。
+reception|Please sign in at reception. || 請在接待櫃檯登記。
+supplies|The office supplies are in the cupboard. || 辦公用品在櫃子裡。
+pen|Can I borrow a pen? || 我可以借一支筆嗎？
+paper|Recycle the paper in the blue bin. || 紙張要丟進藍色回收桶。
+kitchen|There's free tea and coffee in the kitchen. || 茶水間有免費的茶和咖啡。
+badge|Wear your badge at all times. || 隨時都要戴著識別證。
+floor|Our office is on the fifth floor. || 我們的辦公室在五樓。
+update|Any updates on the new project? || 新專案有什麼最新進度嗎？
+approve|My leave was approved. || 我的假被核准了。
+roster|The new roster is out on Friday. || 新的班表星期五會出來。

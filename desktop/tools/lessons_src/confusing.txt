@@ -376,3 +376,22 @@ TIP: 學一項技能（游泳、開車、衝浪）用 learn to + 動詞：learn 
 Q: 「我想學衝浪」？ || *I want to learn to surf. || I want to study surf. || I want to study to surfing. || 技能用 learn to。
 Q: 「她在讀會計」？ || *She's studying accounting. || She's learning accounting at uni subject. || She studies to accounting. || 修科目用 study。
 Q: 「我今天學到一個新字」？ || *I learned a new word today. || I studied a new word today and knew. || I learn a new word yesterday. || 學會、學到用 learn。
+
+=== maybe-may-be|maybe 和 may be（也許、可能是）|🤔|初級
+maybe（一個字）是副詞，意思是「也許」，通常放在句子最前面。may be（兩個字）是「可能是」，may 是助動詞，be 是動詞，放在主詞後面。
+
+## maybe：也許（放句首）
+> Maybe it will rain later. || 也許等一下會下雨。
+> Maybe we can meet on Sunday. || 也許我們可以星期天見面。
+
+## may be：可能是（主詞後面）
+> The shop may be closed today. || 那間店今天可能沒開。
+> He may be late because of the traffic. || 他可能會因為塞車遲到。
+
+## 換句話說
+> Maybe he's sick. = He may be sick. || 也許他生病了。＝他可能生病了。
+
+TIP: 分辨方法：把 may be 換成 might be 或 could be 意思通順，就寫成兩個字；能換成 perhaps 的，寫成一個字 maybe。
+Q: 「她可能在上班」？ || *She may be at work. || She maybe at work. || She maybe is be at work. || 主詞後面用 may be（兩個字）。
+Q: 「也許我們應該早點出發」？ || *Maybe we should leave early. || May be we should leave early. || We maybe be should leave early. || 句首的「也許」用 maybe。
+Q: 哪一句正確？ || *The answer may be wrong. || The answer maybe wrong. || The answer maybe is wrong be. || 動詞部分要用 may be。

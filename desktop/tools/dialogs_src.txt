@@ -287,3 +287,17 @@ O: Sure, go ahead. ... OK, that's 22 kilos now. Would you like a window or an ai
 R: *An aisle seat, please. Is the flight on time? || 麻煩給我靠走道。班機有準時嗎？ || Any seat, I sleep. || The best seat, first class. || aisle＝走道（s 不發音）。順便確認班機是否準時。
 O: Yes, it's on time. Boarding starts at 10:15 from Gate 32. || 有，準時。10:15 在 32 號登機門開始登機。
 R: *Great, thank you. Have a good day! || 太好了，謝謝你，祝你有美好的一天！ || Gate where? Bye. || OK. || 道謝後就可以去過安檢了。記下登機時間和登機門。
+
+=== gp-results|回診看檢查結果|🩺|家醫 Dr Patel
+你上週去看家醫、抽了血，今天回診看報告。
+
+O: Hi Sebastian, come in. How have you been feeling? || 嗨 Sebastian，請進。最近覺得怎麼樣？
+R: *A bit better, thanks, but I'm still really tired in the afternoons. || 好一點了，謝謝，但下午還是很累。 || Fine. Give me results. || I don't know, you tell me. || 先回答身體狀況，再補充還有什麼不舒服，醫生比較好判斷。
+O: Your blood test shows your iron is a little low. That can make you tired. || 你的血液檢查顯示鐵質有點低，這會讓人容易累。
+R: *I see. Is it serious, and what should I do about it? || 原來如此。嚴重嗎？我應該怎麼做？ || Iron? Like metal? || OK, bye. || 聽到結果後，問嚴不嚴重、該怎麼處理，是看報告最重要的兩個問題。
+O: It's not serious. I'd suggest iron tablets for three months, and more red meat or leafy greens. || 不嚴重。建議你吃三個月的鐵劑，多吃紅肉或深綠色蔬菜。
+R: *OK. Do I need a prescription for the tablets, or can I buy them at the chemist? || 好。鐵劑需要處方嗎？還是可以在藥局買？ || I don't like tablets, no. || Three months is too long. || 問清楚藥要去哪裡拿、需不需要處方。chemist＝藥局。
+O: You can buy them at any chemist. Take one a day with food. || 任何藥局都買得到，一天一顆，跟著餐一起吃。
+R: *Got it, one a day with food. Should I come back for another test? || 了解，一天一顆、跟餐一起吃。我需要回來再檢查嗎？ || Whatever, I forget. || Food? Which food? || 把醫囑複述一次確認，再問要不要回診追蹤。
+O: Yes, let's check again in three months. You can book at reception. || 要，三個月後再檢查一次，你可以在櫃檯預約。
+R: *Great. Thanks, Dr Patel. I'll book on my way out. || 好的，謝謝 Patel 醫生，我出去時順便預約。 || No time in three months. || Booking is your job. || 道謝並說你會預約，讓追蹤不要漏掉。
