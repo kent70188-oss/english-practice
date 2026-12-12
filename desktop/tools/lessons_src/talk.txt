@@ -799,3 +799,28 @@ TIP: 辦派對前先跟鄰居說一聲，是澳洲很常見的禮貌。keep an e
 Q: 剛搬來想跟鄰居打招呼？ || *Hi, I've just moved in next door. || Hello, I am new neighbour come. || Hi, I live you near. || move in＝搬進來。
 Q: 請鄰居出遠門時幫你留意家裡？ || *Could you keep an eye on my place? || Could you eye my house? || Could you look my place? || keep an eye on＝留意。
 Q: 辦派對前先說一聲，可以說？ || *Sorry if it gets a bit noisy on Saturday. || Saturday party, you come or no complain. || I will be loud, OK? || 先道歉、先告知很有禮貌。
+
+=== booking|預約、改時間、取消|📅|初級
+看醫生、剪頭髮、修車、看房子都要先預約。只要會「約、改、取消」三種說法，打電話或傳訊息就不怕了。
+
+## 預約
+> Hi, I'd like to make an appointment, please. || 你好，我想預約。
+> Do you have anything available on Thursday afternoon? || 星期四下午有空的時段嗎？
+> Can I book a table for four at seven? || 我可以訂七點四個人的位子嗎？
+
+## 改時間
+> Something's come up. Could I move my appointment to Friday? || 我臨時有事，可以把預約改到星期五嗎？
+> Is it possible to come in a bit later, say 3:30? || 可以晚一點過去嗎，例如三點半？
+
+## 取消
+> I'm sorry, but I need to cancel my booking for tomorrow. || 不好意思，我要取消明天的預約。
+> Is there a cancellation fee? || 取消要收費嗎？
+
+## 確認
+> Just to confirm, that's Tuesday at ten, right? || 確認一下，是星期二十點，對嗎？
+
+TIP: appointment 多用在醫生、牙醫、銀行等「見人」的預約；booking 用在餐廳、飯店、旅遊行程。澳洲很多診所取消太晚會收費，要改時間最好提前 24 小時說。
+Q: 「我想預約看醫生」？ || *I'd like to make an appointment with a doctor. || I'd like to do a booking doctor. || I want doctor time. || 看醫生用 make an appointment。
+Q: 「可以把預約改到星期五嗎？」 || *Could I move my appointment to Friday? || Could I change Friday my appointment? || Can my appointment Friday? || move／change … to＋時間。
+Q: 「取消要收費嗎？」 || *Is there a cancellation fee? || Is cancel money? || Do I pay for cancel? || cancellation fee＝取消費。
+Q: 訂餐廳位子比較自然的說法？ || *Can I book a table for two? || Can I make an appointment for a table? || Can I reserve two people chairs? || 餐廳用 book a table。

@@ -1134,4 +1134,36 @@ SCENES = [
 🚫|bleach|n.|漂白劑
 ⏰|finished|adj.|完成的
 """),
+    ("dentist", "au", "牙醫診所", "🦷", "看牙醫、洗牙、補牙時會聽到和用到的字", """
+🦷|dentist|n.|牙醫
+😖|toothache|n.|牙痛
+🦷|tooth|n.|牙齒
+🦷|teeth|n.|牙齒（複數）
+🩸|gum|n.|牙齦
+🕳️|cavity|n.|蛀牙的洞
+🔧|filling|n.|補牙；填補物
+🧼|clean|n.|洗牙（口語）
+🪥|toothbrush|n.|牙刷
+🧴|toothpaste|n.|牙膏
+🧵|floss|v.|用牙線清潔
+📸|x-ray|n.|X 光片
+💉|injection|n.|注射；打針
+😶|numb|adj.|麻麻的、沒感覺
+🦷|wisdom tooth|n.|智齒
+🔨|crown|n.|牙套（假牙冠）
+🦷|root canal|n.|根管治療
+🗑️|extraction|n.|拔牙
+🫦|rinse|v.|漱口
+👄|mouth|n.|嘴巴
+😬|bite|v.|咬
+❄️|sensitive|adj.|敏感的（冰的會痠）
+🩹|bleed|v.|流血
+💊|painkiller|n.|止痛藥
+🔍|check-up|n.|檢查
+📅|appointment|n.|預約
+💰|quote|n.|報價
+🧾|insurance|n.|保險
+🧑‍⚕️|receptionist|n.|櫃檯人員
+🪑|chair|n.|椅子（診療椅）
+"""),
 ]

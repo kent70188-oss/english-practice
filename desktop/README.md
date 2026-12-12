@@ -15,6 +15,9 @@
 
 ## 下一版（尚未發布）
 
+- 新增教學 4 課：介系詞 by bus／on the train／in a car、for 和 since、預約／改時間／取消、run 的片語。新增情境對話「跟同事換班」、場景單字「牙醫診所」（30 字）。新增 Podcast：English and Beyond、English, please、Adept English（一般英語學習）。
+- AI 聽寫的集數多認得幾種廣告說法（Shop in the app／online、Shop now at …com 等），舊的集數已重新標記；翻譯修正「繫統」→「系統」。
+
 - 新增教學 4 課：跟鄰居打交道、名詞複數（不規則）、trip／travel／journey、pick 的片語。新增情境對話「半夜去急診」、場景單字「洗衣與自助洗衣店」（30 字）。新增 Podcast：Chinwag Tuesdays、Comprehensible Australian Podcast（澳洲）。
 
 - 新增教學 3 課：稱讚別人與回應稱讚、關係代名詞 who／which／that、me too 和 me neither。新增情境對話「小擦撞，跟對方交換資料」、場景單字「澳洲動物與大自然」（30 字）。新增 Podcast：American English Podcast、Espresso English Podcast。

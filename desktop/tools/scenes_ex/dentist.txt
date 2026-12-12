@@ -1,0 +1,30 @@
+dentist|I haven't been to the dentist for two years. || 我已經兩年沒去看牙醫了。
+toothache|I woke up with a terrible toothache. || 我醒來時牙齒痛得要命。
+tooth|This tooth hurts when I eat something cold. || 我吃冰的東西時這顆牙會痛。
+teeth|Brush your teeth twice a day. || 一天刷兩次牙。
+gum|My gum bleeds a little when I brush. || 我刷牙時牙齦會有點流血。
+cavity|The dentist found a small cavity at the back. || 牙醫在後面發現一個小蛀洞。
+filling|One of my fillings fell out last night. || 我昨晚有一顆補過的牙掉了。
+clean|I'd like to book a check-up and clean. || 我想預約檢查加洗牙。
+toothbrush|Use a soft toothbrush if your gums are sore. || 牙齦痛的話用軟毛牙刷。
+toothpaste|Can you grab some toothpaste from the chemist? || 你可以去藥局幫我買條牙膏嗎？
+floss|Try to floss every night before bed. || 盡量每天睡前用牙線。
+x-ray|We'll take an x-ray to check the root. || 我們會照 X 光看一下牙根。
+injection|You'll feel a small pinch from the injection. || 打針的時候會有一點刺痛。
+numb|My lip will be numb for a couple of hours. || 我的嘴唇會麻一兩個小時。
+wisdom tooth|My wisdom tooth is coming through and it hurts. || 我的智齒正在長出來，很痛。
+crown|The broken tooth needs a crown. || 這顆斷掉的牙需要做牙套。
+root canal|A root canal can take two visits. || 根管治療可能要看兩次。
+extraction|The extraction only took ten minutes. || 拔牙只花了十分鐘。
+rinse|Please rinse your mouth with water. || 請用水漱口。
+mouth|Open your mouth a little wider, please. || 請把嘴巴再張大一點。
+bite|Gently bite down on this for me. || 輕輕咬下去。
+sensitive|My teeth are really sensitive to cold drinks. || 我的牙齒對冰飲料很敏感。
+bleed|It's normal for it to bleed a bit after the extraction. || 拔牙後流一點血是正常的。
+painkiller|Take a painkiller if it still hurts tonight. || 如果今晚還痛就吃顆止痛藥。
+check-up|You should come in for a check-up every six months. || 你應該每六個月來做一次檢查。
+appointment|Sebastian made an appointment for Monday morning. || Sebastian 預約了星期一早上。
+quote|Can I get a quote before you start? || 開始之前可以先給我報價嗎？
+insurance|Does my insurance cover dental work? || 我的保險有包含看牙嗎？
+receptionist|The receptionist asked me to fill in a form. || 櫃檯人員請我填一張表。
+chair|Please lie back in the chair and relax. || 請躺在椅子上放輕鬆。

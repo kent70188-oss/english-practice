@@ -334,3 +334,27 @@ TIP: pick up 後面接人或東西時，可以放中間也可以放後面：pick
 Q: 「你可以來機場接我嗎？」 || *Can you pick me up from the airport? || Can you pick up me from the airport? || Can you pick on me from the airport? || 代名詞放中間：pick me up。
 Q: 「我打給他，他沒接」？ || *He didn't pick up. || He didn't pick out. || He didn't pick on. || 接電話用 pick up。
 Q: 「幫我挑一件衣服」？ || *Help me pick out a shirt. || Help me pick on a shirt. || Help me pick up a shirt from choose. || 挑選用 pick out。
+
+=== run-phrasal|run 的片語：run out of、run into、run late|🏃|初級
+run 本身是「跑」，但片語裡常跟「用完、碰到、拖延」有關，日常生活和上班都很常聽到。
+
+## run out of：用完
+> We've run out of milk. Can you grab some on the way home? || 我們的牛奶喝完了，你回家路上可以順便買嗎？
+> My phone is running out of battery. || 我手機快沒電了。
+
+## run into：巧遇、遇到問題
+> I ran into my old housemate at the market. || 我在市集巧遇以前的室友。
+> We ran into some problems with the visa forms. || 我們填簽證表格時遇到一些問題。
+
+## run late：遲到、進度落後
+> Sorry, I'm running late. I'll be there in fifteen minutes. || 抱歉，我會晚到，十五分鐘後到。
+> The doctor is running about half an hour late. || 醫生的看診進度大約慢了半小時。
+
+## run out：用完（後面不接東西）
+> The tickets ran out in an hour. || 票一個小時就賣完了。
+
+TIP: run out of 後面一定要接「用完的東西」；如果主詞就是那個東西，就只說 run out：We ran out of time.／Time ran out.
+Q: 「我們的咖啡用完了」？ || *We've run out of coffee. || We've run into coffee. || We've run off coffee. || 用完：run out of＋東西。
+Q: 「我在超市巧遇老闆」？ || *I ran into my boss at the supermarket. || I ran out of my boss at the supermarket. || I ran late my boss at the supermarket. || 巧遇：run into＋人。
+Q: 上班要遲到，傳訊息給主管？ || *Sorry, I'm running a bit late. || Sorry, I'm running out late. || Sorry, I run into late. || 遲到、晚到：running late。
+Q: 「時間用完了」比較自然的說法？ || *Time ran out. || Time ran out of. || Time ran into. || 主詞是那個東西時只說 run out。

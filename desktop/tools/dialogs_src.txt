@@ -345,3 +345,17 @@ O: OK, take a seat. A doctor will see you as soon as possible. || 好，請先�
 R: *Thank you. Could I have some water while I wait? || 謝謝。等的時候我可以喝點水嗎？ || How long? I can't wait. || OK. || 急診可能要等很久；問能不能喝水很重要，因為有些情況（可能要手術）不能進食喝水。
 O: Please don't eat or drink anything until the doctor has seen you. || 在醫生看過之前，請不要吃喝任何東西。
 R: *OK, I understand. I'll wait here. || 好，我了解，我在這裡等。 || That's crazy, I'm thirsty. || I'll go get a snack. || 照醫護人員的指示做，不要自己吃東西。
+
+=== swap-shift|跟同事換班|🔄|同事 Liam
+你下週六要去參加朋友的婚禮，但排到上班，想問同事能不能跟你換班。
+
+O: Hey, what's up? || 嘿，怎麼了？
+R: *Hey Liam, can I ask you a favour? I'm rostered on this Saturday, but I've got a wedding. || 嘿 Liam，可以請你幫個忙嗎？我這週六有排班，但要去參加婚禮。 || Work Saturday for me. || I don't want to work Saturday. || 先問能不能請對方幫忙，再說明原因，聽起來比較客氣。rostered on＝有排班。
+O: Oh, nice. What shift is it? || 喔，不錯耶。是哪一班？
+R: *It's the morning shift, 7 to 3. || 是早班，七點到三點。 || A long one. || Morning, I think. || 講清楚時段，對方才能確認自己有沒有空。
+O: Hmm, I'm free on Saturday. But could you take my Tuesday night shift instead? || 嗯，我星期六有空。但你可以換成幫我上星期二晚班嗎？
+R: *Sure, Tuesday night works for me. Thanks heaps! || 當然，星期二晚上我可以。超感謝！ || No, I only want to swap Saturday. || Tuesday? Maybe, I'll see. || 換班通常是互相交換，對方提出條件時爽快答應，比較好維持關係。thanks heaps＝非常感謝（澳洲口語）。
+O: No worries. Do we need to tell the manager? || 不客氣。我們要跟主管說嗎？
+R: *Yes, I'll message Karen now and copy you in. || 要，我現在傳訊息給 Karen，也會把你加進去。 || No, she doesn't need to know. || You tell her, I'm busy. || 很多店規定換班要經過主管同意，主動處理、讓雙方都看到訊息最清楚。
+O: Great. Let me know if she says yes. || 好。她同意的話跟我說一聲。
+R: *Will do. I'll update the roster once she's OK with it. || 好的。她同意之後我會更新班表。 || OK bye. || She'll say yes, don't worry about it. || Will do＝會的、好的；最後確認後續步驟，避免兩個人都沒去上班。

@@ -72,6 +72,9 @@ FEEDS = [
     {"id": "easy-oliver", "group": "general", "name": "Easy English Podcast（Oliver 慢慢說、說清楚）", "level": "初中級", "url": "itunes-search:Easy English Podcast Learn English Through Listening|through listening"},
     {"id": "amepod", "group": "general", "name": "American English Podcast（美式說法、發音與文化）", "level": "中級", "url": "itunes:1456966267|American English Podcast|american english"},
     {"id": "espresso", "group": "general", "name": "Espresso English Podcast（文法、片語、生活用語短課）", "level": "初中級", "url": "itunes:957223102|Espresso English|espresso english"},
+    {"id": "eng-beyond", "group": "general", "name": "English and Beyond（中級、英式發音、附文字稿）", "level": "中級", "url": "itunes:1797739162|English and Beyond|beyond"},
+    {"id": "eng-please", "group": "general", "name": "English, please（中級、語速適中的各類主題）", "level": "中級", "url": "itunes:1717271007|English, please|please"},
+    {"id": "adept", "group": "general", "name": "Adept English（Learn English Through Listening，附文字稿）", "level": "中級", "url": "itunes-search:Learn English Through Listening|adept"},
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
 ]
 GROUPS = {"general": "英語 Podcast", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}

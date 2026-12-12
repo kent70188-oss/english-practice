@@ -665,3 +665,27 @@ TIP: people 本身就是複數，所以說 People are friendly here（不說 peo
 Q: 「我們有三個孩子」？ || *We have three children. || We have three childs. || We have three childrens. || child 的複數是 children。
 Q: 「這裡的人很友善」？ || *People here are friendly. || People here is friendly. || Peoples here are friendly. || people 是複數，用 are。
 Q: 「農場有兩百隻羊」？ || *The farm has 200 sheep. || The farm has 200 sheeps. || The farm has 200 sheepes. || sheep 單複數同形。
+
+=== prep-transport|介系詞：by bus、on the train、in a car|🚌|初級
+說「怎麼去」的時候，英文用 by＋交通工具（不加 a、the）。如果是說「在某台車上」，大的交通工具用 on，小的用 in。
+
+## by＋交通工具：說用什麼方式去
+> I go to work by bus. || 我搭公車上班。
+> Sebastian came to Melbourne by plane. || Sebastian 是搭飛機來墨爾本的。
+> It's faster by train. || 搭火車比較快。
+
+## 走路是 on foot
+> The farm is too far to go on foot. || 農場太遠了，走路去不了。
+> I usually go to the shop on foot. || 我通常走路去商店。
+
+## 在車上：on 還是 in？
+> I'm on the bus now. I'll be there in ten minutes. || 我現在在公車上，十分鐘後到。
+> I left my phone on the train. || 我把手機忘在火車上了。
+> We sat in the car and waited. || 我們坐在車裡等。
+> Get in the taxi. || 上計程車吧。
+
+TIP: 可以站著走動的大型交通工具（bus、train、plane、ship）用 on；只能坐著、要彎腰進去的小車（car、taxi、ute）用 in。上下車：get on／off the bus，get in／out of the car。
+Q: 「我搭火車上班」？ || *I go to work by train. || I go to work by the train. || I go to work on train. || 說方式用 by＋交通工具，中間不加 the。
+Q: 「我現在在公車上」？ || *I'm on the bus. || I'm in the bus by. || I'm at bus. || 公車是大型交通工具，用 on the bus。
+Q: 「她下了計程車」？ || *She got out of the taxi. || She got off the taxi. || She got down the taxi. || 小車用 get in／get out of。
+Q: 「我走路去」？ || *I'll go on foot. || I'll go by foot. || I'll go in foot. || 走路固定說 on foot。

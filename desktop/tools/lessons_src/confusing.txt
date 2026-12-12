@@ -433,3 +433,22 @@ TIP: 問別人「旅行好玩嗎？」說 How was your trip?（不說 How was yo
 Q: 朋友剛旅行回來，你想問好不好玩？ || *How was your trip? || How was your travel? || How was your journey trip? || 一趟旅程用 trip。
 Q: 「我喜歡旅行」？ || *I love to travel. || I love to trip. || I love journey. || 當動詞用 travel。
 Q: 「從機場到市區的路程大約一小時」？ || *The journey from the airport takes about an hour. || The travel from the airport takes about an hour. || The trip of the airport is an hour long way. || 強調路途用 journey。
+
+=== for-since|for 和 since（多久、從什麼時候）|⏳|初級
+兩個都常跟現在完成式一起用，說「到現在已經多久了」。差別很簡單：for 後面接「一段時間」，since 後面接「起點」。
+
+## for＋一段時間
+> I've lived in Brisbane for six months. || 我在布里斯本住了六個月。
+> Sebastian has worked at the café for two weeks. || Sebastian 在咖啡店工作兩週了。
+> We waited for an hour. || 我們等了一個小時。
+
+## since＋起點（某個時間點）
+> I've lived here since March. || 我從三月就住在這裡了。
+> She hasn't called me since Monday. || 她從星期一之後就沒打給我。
+> I've wanted to visit Uluru since I was a kid. || 我從小就想去烏魯魯。
+
+TIP: 問自己「這是多長的時間，還是一個時間點？」six months、two years、a long time → for；2024、Monday、last week、I arrived → since。
+Q: 「我在這裡工作三年了」？ || *I've worked here for three years. || I've worked here since three years. || I work here from three years. || three years 是一段時間，用 for。
+Q: 「我從去年就認識他了」？ || *I've known him since last year. || I've known him for last year. || I know him since last year. || last year 是起點，用 since，動詞用現在完成式。
+Q: 「我從到澳洲之後就沒生病過」？ || *I haven't been sick since I arrived in Australia. || I haven't been sick for I arrived in Australia. || I'm not sick since I arrive Australia. || since 後面也可以接一個句子當起點。
+Q: How long have you had this phone? 自然的回答？ || *For about a year. || Since about a year. || About a year ago since. || a year 是一段時間，用 for。

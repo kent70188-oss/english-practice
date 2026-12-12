@@ -28,7 +28,7 @@ FAST_MODEL = "base.en"  # 已經有官方逐字稿、只要對時間時用（快
 VER = 3  # 規則改了就加一，之前做過的集數會重做（2：記錄音檔長度、對到 <60% 改用 AI 聽寫、片頭不收廣告；3：標出節目中間的廣告）
 VER_AI = 2  # AI 聽寫的集數不用重聽：廣告用文字判斷（mark_ads）就好
 # 廣告用語（AI 聽寫的集數沒有官方逐字稿可以比對，用這些字判斷）
-AD_RE = re.compile(r"\b(sponsored by|brought to you by|supported by ads|promo code|use (the )?code|terms and conditions apply|terms apply|visit [a-z0-9-]+\.(com|com\.au|org)|learn more at|download (the )?app|free trial|% off|per cent off|percent off)\b", re.I)
+AD_RE = re.compile(r"\b(sponsored by|brought to you by|supported by ads|promo code|use (the )?code(?!s)|terms and conditions apply|terms apply|visit [a-z0-9-]+\.(com|com\.au|org)|learn more at|download (the )?app|free trial|% off|per cent off|percent off|shop (now|today|in[- ]store|in the app)|shop online,? (and|or|in)|shop (now )?(on|at) [a-z0-9-]+ ?\.com|order (now|today) at|this episode is sponsored)", re.I)
 
 
 def secs(d):
@@ -67,16 +67,19 @@ def to_lines(words):
     return lines
 
 
+ADS_VER = 2  # 改了廣告判斷就加 1，舊的集數會重新標
+
+
 def mark_ads(tr):
-    """AI 聽寫的集數：有廣告用語的句子標成廣告，連同緊接著的「網址、優惠」句子；回傳標了幾句"""
+    """AI 聽寫的集數：有廣告用語的句子標成廣告；回傳標了幾句"""
     ls = tr.get("lines", [])
-    n = 0
-    for i, l in enumerate(ls):
-        if AD_RE.search(l.get("en", "")):
-            l["ad"] = True
-            n += 1
-    tr["adsVer"] = 1
-    return n
+    hit = [i for i, l in enumerate(ls) if AD_RE.search(l.get("en", ""))]
+    for l in ls:
+        l.pop("ad", None)
+    for i in hit:
+        ls[i]["ad"] = True
+    tr["adsVer"] = ADS_VER
+    return sum(1 for l in ls if l.get("ad"))
 
 
 def mark_all_ads(data):
@@ -84,7 +87,7 @@ def mark_all_ads(data):
     n = 0
     for f in (data / "podcast" / "tr").glob("*.json"):
         t = json.loads(f.read_text("utf-8"))
-        if t.get("engine") != "whisper" or t.get("adsVer"):
+        if t.get("engine") != "whisper" or (t.get("adsVer") or 0) >= ADS_VER:
             continue
         if mark_ads(t):
             n += 1
