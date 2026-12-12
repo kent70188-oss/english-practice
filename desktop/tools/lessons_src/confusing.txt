@@ -414,3 +414,22 @@ TIP: 口語最常用、最不容易錯的就是 Me too 和 Me neither。對方�
 Q: 朋友說 "I don't eat meat."，你也不吃，要說？ || *Me neither. || Me too. || So do I. || 否定句用 me neither。
 Q: 同事說 "I'm so hungry."，你也是？ || *So am I. || So do I. || Neither am I. || 前一句用 am，所以 So am I。
 Q: "I can't drive." 你也不會，要說？ || *I can't either. || I can't too. || I can either. || 否定句用 either。
+
+=== trip-travel|trip、travel、journey（旅行）|🧳|初級
+trip 是「一趟旅程」（有去有回，可數）；travel 多當動詞「旅行」，或指旅行這件事（不可數）；journey 強調「路途、過程」，常用在比較長或辛苦的移動。
+
+## trip：一趟
+> We're going on a road trip to Perth. || 我們要開車去伯斯旅行。
+> How was your trip? || 你這趟旅行怎麼樣？
+
+## travel：去旅行（動詞）
+> I want to travel around Australia. || 我想環澳旅行。
+> Travel is expensive in summer. || 夏天旅行很貴。
+
+## journey：路途
+> The journey from Sydney to Melbourne takes nine hours by car. || 從雪梨開車到墨爾本要九個小時。
+
+TIP: 問別人「旅行好玩嗎？」說 How was your trip?（不說 How was your travel?）。出差叫 a business trip，一日遊叫 a day trip。
+Q: 朋友剛旅行回來，你想問好不好玩？ || *How was your trip? || How was your travel? || How was your journey trip? || 一趟旅程用 trip。
+Q: 「我喜歡旅行」？ || *I love to travel. || I love to trip. || I love journey. || 當動詞用 travel。
+Q: 「從機場到市區的路程大約一小時」？ || *The journey from the airport takes about an hour. || The travel from the airport takes about an hour. || The trip of the airport is an hour long way. || 強調路途用 journey。

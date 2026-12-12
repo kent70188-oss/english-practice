@@ -644,3 +644,24 @@ TIP: 中文「……的人／東西」放在前面，英文要放後面：「在
 Q: 「我認識一個會開堆高機的人」？ || *I know someone who can drive a forklift. || I know someone which can drive a forklift. || I know who someone can drive a forklift. || 描述人用 who。
 Q: 「這是我上週買的鞋子」？ || *These are the shoes that I bought last week. || These are the shoes who I bought last week. || These are I bought last week shoes. || 描述東西用 that／which，放在名詞後面。
 Q: 「住在樓上的那個女生很友善」？ || *The girl who lives upstairs is friendly. || The lives upstairs girl is friendly. || The girl lives upstairs who is friendly. || 修飾的內容放在名詞後面。
+
+=== plurals|名詞複數：加 s、es，還有不規則的|🔢|初級
+大部分名詞複數加 s，但有些要加 es、改 ies，還有一些完全不規則（child → children）。常用的不規則複數要直接記起來。
+
+## 一般規則
+> one car → two cars || 一台車 → 兩台車
+> one box → two boxes（s、x、sh、ch 結尾加 es） || 一個箱子 → 兩個箱子
+> one city → two cities（子音 + y 改 ies） || 一個城市 → 兩個城市
+
+## 常見不規則
+> one person → two people || 一個人 → 兩個人
+> one child → three children || 一個小孩 → 三個小孩
+> one tooth → two teeth / one foot → two feet || 一顆牙 → 兩顆牙／一隻腳 → 兩隻腳
+
+## 單複數一樣
+> one sheep → ten sheep / one fish → five fish || 一隻羊 → 十隻羊／一條魚 → 五條魚
+
+TIP: people 本身就是複數，所以說 People are friendly here（不說 peoples are）。在農場、看牙醫很常用到 sheep、teeth、feet，可以優先記。
+Q: 「我們有三個孩子」？ || *We have three children. || We have three childs. || We have three childrens. || child 的複數是 children。
+Q: 「這裡的人很友善」？ || *People here are friendly. || People here is friendly. || Peoples here are friendly. || people 是複數，用 are。
+Q: 「農場有兩百隻羊」？ || *The farm has 200 sheep. || The farm has 200 sheeps. || The farm has 200 sheepes. || sheep 單複數同形。

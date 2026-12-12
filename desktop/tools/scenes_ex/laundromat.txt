@@ -1,0 +1,30 @@
+laundromat|The hostel washer is broken, so I'm going to the laundromat. || 背包客棧的洗衣機壞了，所以我要去自助洗衣店。
+washing machine|This washing machine takes about forty minutes. || 這台洗衣機大約要四十分鐘。
+dryer|Put your towels in the dryer for half an hour. || 把毛巾放進烘衣機烘半小時。
+detergent|You can buy detergent from the machine on the wall. || 牆上的機器可以買洗衣精。
+fabric softener|I don't use fabric softener on my towels. || 我洗毛巾不用柔軟精。
+coin|The machines only take two-dollar coins. || 機器只收兩塊錢硬幣。
+basket|Put your dirty clothes in the basket. || 把髒衣服放進洗衣籃。
+load|I usually do two loads of washing a week. || 我通常一週洗兩次衣服。
+cold wash|A cold wash is fine for most clothes. || 大部分衣服用冷水洗就可以了。
+hot wash|Use a hot wash for sheets and towels. || 床單和毛巾用熱水洗。
+cycle|The quick cycle only takes twenty minutes. || 快洗程序只要二十分鐘。
+sock|I lost another sock in the dryer! || 我又在烘衣機弄丟一隻襪子了！
+jeans|Wash your jeans inside out. || 牛仔褲要翻面洗。
+sheets|I change my sheets every week. || 我每週換床單。
+delicate|Wash delicate clothes by hand. || 易損的衣服要手洗。
+colour|Wash dark colours separately. || 深色衣服要分開洗。
+whites|Don't wash your whites with your red shirt. || 白衣服不要跟你的紅襯衫一起洗。
+stain|How do I get this coffee stain out? || 這個咖啡漬要怎麼洗掉？
+spin|Choose a fast spin so the clothes dry quicker. || 選快速脫水，衣服才會乾得比較快。
+iron|I need to iron my shirt for the interview. || 我要燙面試穿的襯衫。
+clothesline|It's sunny, so hang your clothes on the clothesline. || 今天出太陽，把衣服晾在曬衣繩上吧。
+peg|Use two pegs so the wind doesn't blow it away. || 用兩個曬衣夾，才不會被風吹走。
+dry|Jeans take a long time to dry. || 牛仔褲要晾很久才會乾。
+wet|My clothes are still wet. || 我的衣服還是濕的。
+shrink|My wool jumper shrank in the dryer. || 我的羊毛衣在烘衣機裡縮水了。
+lint|Clean the lint filter after you use the dryer. || 用完烘衣機要清棉絮濾網。
+fold|I'll fold the clothes while we watch TV. || 我邊看電視邊摺衣服。
+bubbles|Too much detergent makes too many bubbles. || 洗衣精放太多會有太多泡泡。
+bleach|Don't use bleach on coloured clothes. || 有顏色的衣服不要用漂白劑。
+finished|My washing is finished. I'll go hang it up. || 我的衣服洗好了，我去晾起來。

@@ -31,6 +31,8 @@ FEEDS = [
     {"id": "au-life", "group": "au", "name": "ABC Life Matters（澳洲生活：工作、金錢、人際，單篇約 15 分鐘）", "level": "中高級", "url": "itunes:319622948|Life Matters|life matters"},
     {"id": "au-word-ear", "group": "au", "name": "ABC A Word in Your Ear（英文用字的有趣小知識，澳洲教授主講）", "level": "中高級", "url": "itunes:336052520|A Word in Your Ear|word in your ear"},
     {"id": "au-biglap", "group": "au", "name": "Big Lap Chats（開車環澳旅行的經驗分享）", "level": "中級", "url": "itunes:1790592907|Big Lap Chats|big lap"},
+    {"id": "au-chinwag", "group": "au", "name": "Chinwag Tuesdays（澳洲口音、新移民的生活聊天）", "level": "中高級", "url": "itunes:1729337047|Chinwag Tuesdays|chinwag"},
+    {"id": "au-comprehensible", "group": "au", "name": "Comprehensible Australian Podcast（給英文學習者的澳洲英文）", "level": "初中級", "url": "itunes:1709771336|Comprehensible Australian|comprehensible"},
     {"id": "au-health", "group": "au", "name": "ABC Health Report（澳洲健康醫療新聞，約 30 分鐘）", "level": "中高級", "url": "itunes:74842478|Health Report|health report"},
     {"id": "au-aussie", "group": "au", "name": "Aussie English（Pete Smissen）", "level": "中高級", "url": "https://feeds.buzzsprout.com/2011718.rss"},
     {"id": "au-slow", "group": "au", "name": "Slow English（慢速介紹澳洲生活，有文字稿）", "level": "初中級", "url": "itunes:636405679|Slow English|slow english"},

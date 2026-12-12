@@ -1102,4 +1102,36 @@ SCENES = [
 ☠️|venomous|adj.|有毒的（咬人會中毒）
 🏥|bite|n.|咬傷
 """),
+    ("laundromat", "au", "洗衣與自助洗衣店", "🧺", "在家洗衣服、去自助洗衣店（laundromat）會用到的字", """
+🧺|laundromat|n.|自助洗衣店
+🌀|washing machine|n.|洗衣機
+🔥|dryer|n.|烘衣機
+🧴|detergent|n.|洗衣精
+🌸|fabric softener|n.|衣物柔軟精
+🪙|coin|n.|硬幣
+🧺|basket|n.|洗衣籃
+👕|load|n.|一次洗的量
+🌡️|cold wash|n.|冷水洗
+♨️|hot wash|n.|熱水洗
+⏱️|cycle|n.|洗衣程序
+🧦|sock|n.|襪子
+👖|jeans|n.|牛仔褲
+🛏️|sheets|n.|床單
+👚|delicate|adj.|易損的；精緻的
+🎨|colour|n.|顏色（澳洲拼法）
+⚪|whites|n.|白色衣物
+🧼|stain|n.|污漬
+🔁|spin|v.|脫水
+👔|iron|v.|燙衣服
+🪢|clothesline|n.|曬衣繩
+📎|peg|n.|曬衣夾（澳洲說法）
+🌞|dry|v.|晾乾；弄乾
+💧|wet|adj.|濕的
+👕|shrink|v.|縮水
+🧹|lint|n.|棉絮
+📏|fold|v.|摺
+🫧|bubbles|n.|泡泡
+🚫|bleach|n.|漂白劑
+⏰|finished|adj.|完成的
+"""),
 ]

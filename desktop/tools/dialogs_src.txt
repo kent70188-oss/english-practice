@@ -329,3 +329,19 @@ O: Thanks. Who's your insurance with? || 謝謝。你的保險是哪一家？
 R: *It's a rental car, so it's covered by the rental company. I'll call them now. || 這是租來的車，由租車公司的保險負責，我現在打給他們。 || I don't know, maybe no insurance. || Why do you ask? || 租車出事要馬上通知租車公司，照他們的指示處理。
 O: OK. Let me take a photo of your number plate too. || 好。我也拍一下你的車牌。
 R: *No problem. I'll take some photos of both cars as well. || 沒問題，我也會把兩台車都拍下來。 || Don't take photos! || Photos are not allowed. || 拍照留下證據，之後跟保險公司說明比較清楚。number plate＝車牌（澳洲說法）。
+
+=== emergency-dept|半夜去急診|🏥|急診檢傷護理師 Amy
+你半夜肚子劇痛，去醫院急診（Emergency Department）掛號。
+
+O: Hi, what brings you in tonight? || 你好，今晚是哪裡不舒服？
+R: *I have a really bad pain in my stomach. It started about three hours ago. || 我肚子非常痛，大約三小時前開始的。 || Pain. Very pain. || Doctor now please, quick. || 說清楚哪裡痛、什麼時候開始，護理師才能判斷嚴重程度（triage）。
+O: On a scale of one to ten, how bad is the pain? || 從一到十分，痛的程度是幾分？
+R: *About eight. It's mostly on the lower right side. || 大約八分，主要在右下腹。 || Ten, no, a hundred. || I don't know numbers. || 醫護人員常用 1–10 分問痛的程度，照實回答並說出位置。
+O: OK. Have you had any vomiting or fever? || 好。你有嘔吐或發燒嗎？
+R: *I threw up once, and I feel a bit hot. || 我吐了一次，而且覺得有點發燙。 || Maybe, maybe not. || Why so many questions? || threw up＝吐了（口語），vomit 比較正式。
+O: Thanks. Do you have a Medicare card or travel insurance? || 謝謝。你有 Medicare 卡或旅遊保險嗎？
+R: *I'm on a working holiday visa, so I have overseas visitor insurance. Here's the card. || 我是打工度假簽證，有海外訪客保險，這是卡片。 || No card, but I'm sick! || Insurance later, help me first. || 打工度假通常不能用 Medicare，要出示私人的海外訪客保險。
+O: OK, take a seat. A doctor will see you as soon as possible. || 好，請先坐。醫生會盡快幫你看。
+R: *Thank you. Could I have some water while I wait? || 謝謝。等的時候我可以喝點水嗎？ || How long? I can't wait. || OK. || 急診可能要等很久；問能不能喝水很重要，因為有些情況（可能要手術）不能進食喝水。
+O: Please don't eat or drink anything until the doctor has seen you. || 在醫生看過之前，請不要吃喝任何東西。
+R: *OK, I understand. I'll wait here. || 好，我了解，我在這裡等。 || That's crazy, I'm thirsty. || I'll go get a snack. || 照醫護人員的指示做，不要自己吃東西。

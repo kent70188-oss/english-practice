@@ -15,6 +15,8 @@
 
 ## 下一版（尚未發布）
 
+- 新增教學 4 課：跟鄰居打交道、名詞複數（不規則）、trip／travel／journey、pick 的片語。新增情境對話「半夜去急診」、場景單字「洗衣與自助洗衣店」（30 字）。新增 Podcast：Chinwag Tuesdays、Comprehensible Australian Podcast（澳洲）。
+
 - 新增教學 3 課：稱讚別人與回應稱讚、關係代名詞 who／which／that、me too 和 me neither。新增情境對話「小擦撞，跟對方交換資料」、場景單字「澳洲動物與大自然」（30 字）。新增 Podcast：American English Podcast、Espresso English Podcast。
 
 - 新增教學 3 課：give 的片語、上班時應對客人抱怨、別人怎麼用閱讀學英文。新增情境對話「買二手車」、場景單字「市集與農夫市集」（30 字）。新增 Podcast：Easy English、Easy English Podcast（Oliver）、BBC Learning English for Work。
