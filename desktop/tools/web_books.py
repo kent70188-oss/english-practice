@@ -151,8 +151,36 @@ def fix_titles(root, b):
             f.write_text(json.dumps(ch, ensure_ascii=False, separators=(",", ":")), "utf-8")
 
 
+_S2T = {}
+
+
+def to_trad(t, data_dir):
+    """翻譯服務偶爾會回簡體：用網站的 data/s2t.json（簡轉繁對照表）轉成繁體；看起來已經是繁體就不動"""
+    if not _S2T:
+        try:
+            d = json.loads((data_dir / "s2t.json").read_text("utf-8"))
+            _S2T.update(m=d["m"], p=d["p"], n=max(len(k) for k in d["p"]))
+        except Exception:  # noqa: BLE001
+            _S2T.update(m={}, p={}, n=1)
+    m, ph, n = _S2T["m"], _S2T["p"], _S2T["n"]
+    from core.s2t import AMBIGUOUS
+    if not any(c in m and m[c] != c and c not in AMBIGUOUS for c in t):
+        return t
+    out, i = [], 0
+    while i < len(t):
+        for L in range(min(n, len(t) - i), 1, -1):
+            if t[i:i + L] in ph:
+                out.append(ph[t[i:i + L]])
+                i += L
+                break
+        else:
+            out.append(m.get(t[i], t[i]))
+            i += 1
+    return "".join(out)
+
+
 def tidy_zh(root, b):
-    """翻譯換成台灣用語；Stave（小氣財神的「節」）不是五線譜"""
+    """翻譯換成繁體、台灣用語；Stave（小氣財神的「節」）不是五線譜"""
     from core import s2t
     for c in b["chapters"]:
         f = root / b["id"] / f"{c['n']}.json"
@@ -162,12 +190,12 @@ def tidy_zh(root, b):
         before = json.dumps(ch, ensure_ascii=False)
         for l in ch["lines"]:
             if l.get("zh"):
-                l["zh"] = s2t.tw_terms(l["zh"])
+                l["zh"] = s2t.tw_terms(to_trad(l["zh"], root.parent))
         z = ch.get("zh_title") or ""
         if re.match(r"stave", ch["title"], re.I):
             z = re.sub(r"^[^：:]*?[IVXLC一二三四五0-9]+\s*[:：]\s*", f"第 {c['n']} 節：", z)
         if z:
-            ch["zh_title"] = c["zh_title"] = s2t.tw_terms(z)
+            ch["zh_title"] = c["zh_title"] = s2t.tw_terms(to_trad(z, root.parent))
         if json.dumps(ch, ensure_ascii=False) != before:
             f.write_text(json.dumps(ch, ensure_ascii=False, separators=(",", ":")), "utf-8")
 
