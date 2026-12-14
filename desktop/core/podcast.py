@@ -33,6 +33,7 @@ FEEDS = [
     {"id": "au-biglap", "group": "au", "name": "Big Lap Chats（開車環澳旅行的經驗分享）", "level": "中級", "url": "itunes:1790592907|Big Lap Chats|big lap"},
     {"id": "au-chinwag", "group": "au", "name": "Chinwag Tuesdays（澳洲口音、新移民的生活聊天）", "level": "中高級", "url": "itunes:1729337047|Chinwag Tuesdays|chinwag"},
     {"id": "au-comprehensible", "group": "au", "name": "Comprehensible Australian Podcast（給英文學習者的澳洲英文）", "level": "初中級", "url": "itunes:1709771336|Comprehensible Australian|comprehensible"},
+    {"id": "au-daily-eng", "group": "au", "name": "Daily English（澳洲主持人、每天 5 分鐘簡單英文介紹節日）", "level": "初級", "url": "itunes:1788140180|Daily English|daily english"},
     {"id": "au-health", "group": "au", "name": "ABC Health Report（澳洲健康醫療新聞，約 30 分鐘）", "level": "中高級", "url": "itunes:74842478|Health Report|health report"},
     {"id": "au-aussie", "group": "au", "name": "Aussie English（Pete Smissen）", "level": "中高級", "url": "https://feeds.buzzsprout.com/2011718.rss"},
     {"id": "au-slow", "group": "au", "name": "Slow English（慢速介紹澳洲生活，有文字稿）", "level": "初中級", "url": "itunes:636405679|Slow English|slow english"},
@@ -53,6 +54,7 @@ FEEDS = [
     {"id": "au-whv-johnston", "group": "whv", "name": "That Johnston Life（移居澳洲訪談）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/2075123.rss"},
     {"id": "au-whv-oz", "group": "whv", "name": "Journey to Oz（移民故事）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/1845612.rss"},
     {"id": "bbc-work", "group": "bbc", "name": "BBC Learning English for Work（職場英文）", "level": "中級", "url": "itunes-search:Learning English For Work BBC|for work"},
+    {"id": "bbc-vocab", "group": "bbc", "name": "BBC Learning English Vocabulary（單字片語短課）", "level": "初中級", "url": "itunes-search:Learning English Vocabulary BBC|vocabulary"},
     {"id": "bbc-conv", "group": "bbc", "name": "BBC Learning English Conversations（日常會話）", "level": "中級", "url": "itunes-search:Learning English Conversations BBC|conversations"},
     {"id": "bbc-easy", "group": "bbc", "name": "BBC Learning Easy English（短、簡單）", "level": "初級", "url": "itunes-search:Learning Easy English BBC|easy english"},
     {"id": "ted-daily", "group": "general", "name": "TED Talks Daily（TED 演講，每個平日一則）", "level": "中高級", "url": "itunes:160904630|TED Talks Daily|ted talks daily"},
@@ -75,6 +77,7 @@ FEEDS = [
     {"id": "eng-beyond", "group": "general", "name": "English and Beyond（中級、英式發音、附文字稿）", "level": "中級", "url": "itunes:1797739162|English and Beyond|beyond"},
     {"id": "eng-please", "group": "general", "name": "English, please（中級、語速適中的各類主題）", "level": "中級", "url": "itunes:1717271007|English, please|please"},
     {"id": "adept", "group": "general", "name": "Adept English（Learn English Through Listening，附文字稿）", "level": "中級", "url": "itunes:1134891957|Learn English Through Listening|listening"},
+    {"id": "coffee-break", "group": "general", "name": "Coffee Break English（每集約 15 分鐘的英文課）", "level": "初中級", "url": "itunes:1500388439|Coffee Break English|coffee break"},
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
 ]
 GROUPS = {"general": "英語 Podcast", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}

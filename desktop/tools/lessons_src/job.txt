@@ -208,3 +208,25 @@ TIP: 客人生氣時不要爭辯是誰的錯，先說 I'm sorry 和 I understand
 Q: 客人說咖啡是冷的，第一句最好說？ || *I'm really sorry. Let me make you a new one. || It's not my fault. || Coffee is always like this. || 道歉＋馬上提出解決方法。
 Q: 客人要求打折，你沒有權限，可以說？ || *Let me get my manager for you. || No discount, go away. || OK, half price! || 自己不能決定的事交給主管。
 Q: 「您要退款還是換貨？」 || *Would you like a refund or an exchange? || You want money or change thing? || Refund exchange which? || refund＝退款，exchange＝換貨。
+
+=== payslip|看懂薪資單：gross、net、tax、super|🧾|初級
+在澳洲合法工作，每次發薪水都會拿到一張薪資單（payslip）。看懂上面幾個字，就知道錢有沒有算對。
+
+## 總額和實拿
+> My gross pay this week was $950. || 我這週的稅前薪水是 950 澳幣。
+> After tax, my net pay was about $790. || 扣稅之後，我實拿大約 790 澳幣。
+
+## 扣掉什麼、多給什麼
+> The tax withheld is the money your boss sends to the ATO for you. || 預扣稅是老闆幫你繳給澳洲稅務局的錢。
+> Super is paid on top of your wage into your super fund. || 退休金是薪水以外另外存進你的退休金帳戶。
+> You get penalty rates for working on Sundays. || 星期天上班有加給。
+
+## 發現不對時
+> Hi, I think my payslip is missing four hours from Saturday. || 你好，我覺得我的薪資單少算了星期六的四個小時。
+> Could you check my pay rate? It should be $28 an hour. || 可以幫我確認時薪嗎？應該是一小時 28 澳幣。
+
+TIP: gross＝稅前總額，net＝實際匯進你帳戶的錢。super（superannuation）是老闆另外存的退休金，不會從你的薪水扣，打工度假離開澳洲後可以申請領回一部分。每張薪資單都留著，報稅和查有沒有少算都用得到。
+Q: 「實拿」的薪水英文是？ || *net pay || gross pay || super pay || net＝扣完稅實際拿到的。
+Q: super 是什麼？ || *老闆另外存進退休金帳戶的錢 || 從薪水扣掉的稅 || 加班費 || super 是 superannuation，退休金。
+Q: 薪資單少算了時數，怎麼說比較好？ || *I think my payslip is missing a few hours. || You stole my money. || My payslip is bad. || 先客氣說明哪裡不對，請對方幫忙確認。
+Q: 星期天上班的加給叫？ || *penalty rates || tax withheld || gross rates || 週末、國定假日、晚班的加給叫 penalty rates。

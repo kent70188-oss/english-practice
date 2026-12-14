@@ -27,6 +27,9 @@ BOOKS = [
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
 ABBR = r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bMs\.)(?<!\bMt\.)(?<!\bNo\.)"
+# 有些書的章節標題格式比較特別：(額外的標題規則, 版本)；改了規則就把版本加 1，那本書會重新下載切章節
+SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2)}
+
 SENT_RE = re.compile(ABBR + r"(?:(?<=[.!?])|(?<=[.!?][\"'”’)]))\s+(?=[\"'“‘(]*[A-Z])")
 
 
@@ -58,10 +61,17 @@ def paragraphs(block):
     return out
 
 
-def split_chapters(text):
+def is_subtitle(t):
+    """章節標題下一行的章名：短、像標題（全大寫或結尾不是句號逗號）"""
+    t = t.strip()
+    return 0 < len(t) < 70 and (t.isupper() or not re.search(r"[.,;:]\s*$", t))
+
+
+def split_chapters(text, extra=None):
     """找章節標題（Chapter I、STAVE ONE、I. A SCANDAL IN BOHEMIA…）；目錄裡的標題後面沒什麼內容，會被丟掉"""
     lines = text.split("\n")
-    heads = [i for i, l in enumerate(lines) if len(l.strip()) < 80 and HEAD_RE.match(l.strip()) and (i == 0 or not lines[i - 1].strip())]
+    xre = re.compile(extra) if extra else None
+    heads = [i for i, l in enumerate(lines) if len(l.strip()) < 80 and (HEAD_RE.match(l.strip()) or (xre and xre.match(l.strip()))) and (i == 0 or not lines[i - 1].strip())]
     chaps = []
     for k, i in enumerate(heads):
         j = heads[k + 1] if k + 1 < len(heads) else len(lines)
@@ -69,7 +79,7 @@ def split_chapters(text):
         title = lines[i].strip()
         body_start = i + 1
         nxt = [x for x in range(i + 1, min(j, i + 4)) if lines[x].strip()]
-        if nxt and len(lines[nxt[0]].strip()) < 70 and not re.search(r"[.!?,;]\s*$", lines[nxt[0]].strip()) and (nxt[0] + 1 >= j or not lines[nxt[0] + 1].strip()):
+        if nxt and is_subtitle(lines[nxt[0]]) and (nxt[0] + 1 >= j or not lines[nxt[0] + 1].strip()):
             title += " — " + lines[nxt[0]].strip()
             body_start = nxt[0] + 1
         paras = paragraphs("\n".join(lines[body_start:j]))
@@ -104,7 +114,10 @@ def sentences(p):
 
 def build_book(root, bid, n):
     text = strip_gutenberg(fetch_text(n))
-    chaps = split_chapters(text)
+    chaps = split_chapters(text, SPECIAL.get(bid, (None, 1))[0])
+    if (root / bid).exists():
+        for f in (root / bid).glob("*.json"):
+            f.unlink()
     d = root / bid
     d.mkdir(parents=True, exist_ok=True)
     out = []
@@ -117,6 +130,46 @@ def build_book(root, bid, n):
         (d / f"{k}.json").write_text(json.dumps({"title": c["title"], "lines": lines}, ensure_ascii=False, separators=(",", ":")), "utf-8")
         out.append({"n": k, "title": c["title"], "words": c["words"], "lines": len(lines)})
     return out
+
+
+def fix_titles(root, b):
+    """舊版切章節時，章名在下一行而且結尾是 ! 或 ? 的（COME AWAY, COME AWAY!、Who Stole the Tarts?）沒有接到標題：補上，並從內文拿掉"""
+    for c in b["chapters"]:
+        if " — " in c["title"] or not re.fullmatch(r"(chapter|stave)\s+[0-9ivxlc]+\.?", c["title"].strip(), re.I):
+            continue
+        f = root / b["id"] / f"{c['n']}.json"
+        ch = load(f, None)
+        if not ch or not ch["lines"]:
+            continue
+        first = ch["lines"][0]
+        if first.get("para") and is_subtitle(first["en"]) and len(first["en"].split()) <= 10:
+            ch["title"] = c["title"] = f"{c['title']} — {first['en']}"
+            ch["lines"] = ch["lines"][1:]
+            if first.get("zh"):
+                ch["zh_title"] = c["zh_title"] = ch.get("zh_title") or first["zh"]
+            c["lines"] = len(ch["lines"])
+            f.write_text(json.dumps(ch, ensure_ascii=False, separators=(",", ":")), "utf-8")
+
+
+def tidy_zh(root, b):
+    """翻譯換成台灣用語；Stave（小氣財神的「節」）不是五線譜"""
+    from core import s2t
+    for c in b["chapters"]:
+        f = root / b["id"] / f"{c['n']}.json"
+        ch = load(f, None)
+        if not ch:
+            continue
+        before = json.dumps(ch, ensure_ascii=False)
+        for l in ch["lines"]:
+            if l.get("zh"):
+                l["zh"] = s2t.tw_terms(l["zh"])
+        z = ch.get("zh_title") or ""
+        if re.match(r"stave", ch["title"], re.I):
+            z = re.sub(r"^[^：:]*?[IVXLC一二三四五0-9]+\s*[:：]\s*", f"第 {c['n']} 節：", z)
+        if z:
+            ch["zh_title"] = c["zh_title"] = s2t.tw_terms(z)
+        if json.dumps(ch, ensure_ascii=False) != before:
+            f.write_text(json.dumps(ch, ensure_ascii=False, separators=(",", ":")), "utf-8")
 
 
 def load(p, d):
@@ -136,14 +189,17 @@ def main():
     books = []
     for bid, n, title, zh, author, level, desc in BOOKS:
         b = have.get(bid)
-        if not b or not b.get("chapters"):
+        ver = SPECIAL.get(bid, (None, 1))[1]
+        if b and b.get("chapters"):
+            fix_titles(root, b)
+        if not b or not b.get("chapters") or b.get("ver", 1) < ver:
             try:
                 ch = build_book(root, bid, n)
                 print(f"{zh}：{len(ch)} 章", flush=True)
             except Exception as e:  # noqa: BLE001
                 print(f"{zh}：{e}", flush=True)
                 ch = []
-            b = {"chapters": ch}
+            b = {"chapters": ch, "ver": ver}
         b.update({"id": bid, "gutenberg": n, "title": title, "zh": zh, "author": author, "level": level, "desc": desc})
         if b["chapters"]:
             books.append(b)
@@ -187,6 +243,7 @@ def main():
         c["zh_title"] = ch.get("zh_title", "")
         c["done"] = round(sum(1 for l in ch["lines"] if l.get("zh")) / max(1, len(ch["lines"])), 2)
     for bk in books:
+        tidy_zh(root, bk)
         for c in bk["chapters"]:
             if "done" not in c:
                 ch = load(root / bk["id"] / f"{c['n']}.json", {"lines": []})

@@ -359,3 +359,17 @@ O: No worries. Do we need to tell the manager? || 不客氣。我們要跟主管
 R: *Yes, I'll message Karen now and copy you in. || 要，我現在傳訊息給 Karen，也會把你加進去。 || No, she doesn't need to know. || You tell her, I'm busy. || 很多店規定換班要經過主管同意，主動處理、讓雙方都看到訊息最清楚。
 O: Great. Let me know if she says yes. || 好。她同意的話跟我說一聲。
 R: *Will do. I'll update the roster once she's OK with it. || 好的。她同意之後我會更新班表。 || OK bye. || She'll say yes, don't worry about it. || Will do＝會的、好的；最後確認後續步驟，避免兩個人都沒去上班。
+
+=== customs|入境澳洲：海關申報食物|🛃|海關人員
+你剛下飛機，行李裡有家人塞給你的泡麵和肉乾。澳洲對帶進來的食物管得很嚴，沒申報被查到會被罰款。
+
+O: Good morning. Can I see your passport and incoming passenger card, please? || 早安。可以看一下你的護照和入境卡嗎？
+R: *Sure, here you are. || 好的，在這裡。 || What card? I don't have anything. || No, why? || 先配合遞上證件。入境卡在飛機上會發，下飛機前要填好。
+O: You ticked "yes" for food. What food are you bringing in? || 你在食物那欄勾了「有」。你帶了什麼食物？
+R: *I have some instant noodles and a packet of beef jerky. || 我帶了一些泡麵和一包牛肉乾。 || Just some normal food. || Nothing special, don't worry. || 誠實具體說出是什麼東西，海關才好判斷。不確定能不能帶就勾「有」申報，申報了就不會被罰。
+O: Do the noodles have any meat in them? || 泡麵裡面有肉嗎？
+R: *I'm not sure. Could you check the packet for me? || 我不確定，可以請你幫我看一下包裝嗎？ || No meat, I think, maybe. || I don't know, it's fine. || 不確定就老實說不確定，請對方確認，不要亂猜。
+O: The jerky isn't allowed, I'm afraid. I'll need to take it. || 恐怕肉乾不能帶進來，我要沒收。
+R: *That's fine, no problem. Will I get a fine? || 沒關係，沒問題。我會被罰款嗎？ || But it's a present from my mum! || Can I eat it here quickly? || 有申報的東西被沒收是正常的，配合就好；可以順便確認會不會被罰。
+O: No, you declared it, so there's no fine. The noodles are OK. || 不會，你有申報，所以不會罰款。泡麵可以帶。
+R: *Great, thanks for checking. Have a good day! || 太好了，謝謝你幫我確認。祝你有美好的一天！ || OK. Bye. || Next time I won't tick yes. || 有禮貌地道謝結束。記得：有申報就不會罰，沒申報被查到才會罰。

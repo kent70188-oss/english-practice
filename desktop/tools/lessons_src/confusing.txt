@@ -452,3 +452,25 @@ Q: 「我在這裡工作三年了」？ || *I've worked here for three years. ||
 Q: 「我從去年就認識他了」？ || *I've known him since last year. || I've known him for last year. || I know him since last year. || last year 是起點，用 since，動詞用現在完成式。
 Q: 「我從到澳洲之後就沒生病過」？ || *I haven't been sick since I arrived in Australia. || I haven't been sick for I arrived in Australia. || I'm not sick since I arrive Australia. || since 後面也可以接一個句子當起點。
 Q: How long have you had this phone? 自然的回答？ || *For about a year. || Since about a year. || About a year ago since. || a year 是一段時間，用 for。
+
+=== late-lately|late、lately、later|🕰️|初級
+三個字長得很像，意思卻不一樣：late 是「晚、遲到」，later 是「待會、之後」，lately 是「最近」。
+
+## late：晚、遲
+> Sorry I'm late. The bus didn't come. || 抱歉我遲到了，公車沒來。
+> I worked late last night. || 我昨晚工作到很晚。
+
+## later：待會、之後
+> I'm busy now. Can I call you back later? || 我現在在忙，可以待會回你電話嗎？
+> See you later! || 待會見！／再見！
+> Two days later, he got the job. || 兩天後，他得到了那份工作。
+
+## lately：最近（常跟現在完成式一起用）
+> I've been really tired lately. || 我最近很累。
+> Have you seen Liam lately? || 你最近有看到 Liam 嗎？
+
+TIP: lately 不是 late 的副詞「很晚地」！「我很晚才回家」要說 I got home late，不是 lately。lately＝recently（最近）。
+Q: 「我最近很忙」？ || *I've been busy lately. || I've been busy late. || I've been busy later. || 最近＝lately。
+Q: 「我昨天很晚才睡」？ || *I went to bed late yesterday. || I went to bed lately yesterday. || I went to bed later yesterday. || 很晚＝late；lately 是最近。
+Q: 「我待會再打給你」？ || *I'll call you later. || I'll call you lately. || I'll call you late. || 待會、之後＝later。
+Q: 「三年後，她搬到雪梨」？ || *Three years later, she moved to Sydney. || Three years lately, she moved to Sydney. || Three years late, she moved to Sydney. || 一段時間之後＝… later。

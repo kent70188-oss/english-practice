@@ -689,3 +689,24 @@ Q: 「我搭火車上班」？ || *I go to work by train. || I go to work by the
 Q: 「我現在在公車上」？ || *I'm on the bus. || I'm in the bus by. || I'm at bus. || 公車是大型交通工具，用 on the bus。
 Q: 「她下了計程車」？ || *She got out of the taxi. || She got off the taxi. || She got down the taxi. || 小車用 get in／get out of。
 Q: 「我走路去」？ || *I'll go on foot. || I'll go by foot. || I'll go in foot. || 走路固定說 on foot。
+
+=== to-purpose|用 to＋動詞說「為了」|🎯|初級
+說「為了做某件事」，英文最簡單的方法是 to＋原形動詞，放在句子後面。中文母語者常會寫成 for＋動詞，這是常見錯誤。
+
+## 為了……
+> I came to Australia to improve my English. || 我來澳洲是為了把英文變好。
+> Sebastian works two jobs to save money for a car. || Sebastian 兼兩份工作，為了存錢買車。
+> I went to the chemist to buy some sunscreen. || 我去藥局買防曬乳。
+
+## 回答 Why…? 也可以只說 To…
+> Why are you learning English? — To find a better job. || 你為什麼學英文？——為了找更好的工作。
+
+## 正式一點：in order to／so that
+> We left early in order to avoid the traffic. || 我們早點出門，為了避開塞車。
+> I'll write it down so that I don't forget. || 我會寫下來，這樣才不會忘記。
+
+TIP: for 後面接名詞（I went there for a coffee.），to 後面接動詞（I went there to have a coffee.）。不要說 for buy、for learn。
+Q: 「我去超市買牛奶」？ || *I went to the supermarket to buy milk. || I went to the supermarket for buy milk. || I went to the supermarket for buying milk. || 為了做某事用 to＋原形動詞。
+Q: Why did you call him? 自然的回答？ || *To ask about the job. || For ask about the job. || Because ask the job. || 回答 why 可以只說 To＋動詞。
+Q: 「為了喝杯咖啡」接名詞時用？ || *I stopped there for a coffee. || I stopped there to a coffee. || I stopped there for to coffee. || 接名詞用 for。
+Q: 「我設了鬧鐘，這樣才不會遲到」？ || *I set an alarm so that I won't be late. || I set an alarm for not late. || I set an alarm to not be lately. || so that＋句子＝這樣才會／才不會。

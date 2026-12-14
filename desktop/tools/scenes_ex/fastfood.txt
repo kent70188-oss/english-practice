@@ -1,0 +1,30 @@
+burger|Can I get a cheese burger with no pickles? || 我可以點一個不要酸黃瓜的起司漢堡嗎？
+chips|Would you like large chips with that? || 要加點大薯嗎？
+nuggets|The kids ordered ten nuggets to share. || 孩子們點了十塊雞塊一起吃。
+drink|What drink would you like with your meal? || 你的套餐要配什麼飲料？
+ice|Could I have my drink with no ice, please? || 我的飲料可以去冰嗎？
+sauce|Which sauce would you like, barbecue or sweet and sour? || 你要哪種醬，烤肉醬還是糖醋醬？
+salt|Don't put too much salt on the chips. || 薯條不要灑太多鹽。
+grill|Be careful, the grill is still very hot. || 小心，烤盤還很燙。
+fryer|Sebastian cleaned the fryer at the end of his shift. || Sebastian 下班前把炸鍋清乾淨。
+drive-through|The drive-through is always busy at lunchtime. || 得來速在午餐時間總是很忙。
+order|Your order number is forty-two. || 你的點餐號碼是四十二號。
+counter|Please wait at the counter for your food. || 請在櫃檯等你的餐點。
+till|I worked on the till for the first two hours. || 我前兩個小時在收銀台。
+takeaway|Is that for here or takeaway? || 內用還是外帶？
+dine-in|Dine-in customers get a free refill. || 內用的客人可以免費續杯。
+tray|Put the food on a tray for dine-in orders. || 內用的餐點放在托盤上。
+gloves|Always wear gloves when you handle food. || 碰食物的時候一定要戴手套。
+cap|You have to wear your cap in the kitchen. || 在廚房一定要戴帽子。
+uniform|Your uniform should be clean every shift. || 每次上班制服都要是乾淨的。
+mop|Can you mop the floor near the drinks machine? || 你可以拖一下飲料機旁邊的地板嗎？
+bin|The bins need to be emptied before closing. || 打烊前要把垃圾桶倒乾淨。
+sponge|Use the blue sponge for the tables, not the dishes. || 擦桌子用藍色的海綿，不要用洗碗的那塊。
+rush|We had a big rush after the football game. || 足球比賽結束後我們湧進一大波客人。
+crew|The crew meets for five minutes before each shift. || 員工每次上班前會開五分鐘的會。
+supervisor|Ask your supervisor if you want to swap shifts. || 想換班的話要問領班。
+close|I'm closing tonight, so I'll finish at midnight. || 我今晚做關店，所以會做到半夜。
+roster|The new roster comes out every Thursday. || 新的班表每星期四出來。
+hot|Careful, the coffee is very hot. || 小心，咖啡很燙。
+freezer|Put the boxes of chips back in the freezer. || 把那幾箱薯條放回冷凍庫。
+sundae|One chocolate sundae, coming right up. || 一個巧克力聖代，馬上來。

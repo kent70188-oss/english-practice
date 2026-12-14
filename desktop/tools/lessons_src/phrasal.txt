@@ -358,3 +358,29 @@ Q: 「我們的咖啡用完了」？ || *We've run out of coffee. || We've run i
 Q: 「我在超市巧遇老闆」？ || *I ran into my boss at the supermarket. || I ran out of my boss at the supermarket. || I ran late my boss at the supermarket. || 巧遇：run into＋人。
 Q: 上班要遲到，傳訊息給主管？ || *Sorry, I'm running a bit late. || Sorry, I'm running out late. || Sorry, I run into late. || 遲到、晚到：running late。
 Q: 「時間用完了」比較自然的說法？ || *Time ran out. || Time ran out of. || Time ran into. || 主詞是那個東西時只說 run out。
+
+=== break-phrasal|break 的片語：break up、break into、break out|💔|初級
+break 是「打破」，加上不同的介系詞，就變成分手、闖入、爆發這些生活裡很常聽到的意思。
+
+## break up：分手、（會議等）結束
+> Mia and Jack broke up last month. || Mia 和 Jack 上個月分手了。
+> She broke up with her boyfriend. || 她跟男朋友分手了。
+
+## break into：闖入（偷東西）
+> Someone broke into my car and took my bag. || 有人闖進我的車，把我的包包偷走了。
+
+## break out：（火災、戰爭、疾病）爆發
+> A fire broke out in the kitchen. || 廚房發生火災。
+
+## break down：機器壞掉、情緒崩潰
+> Our car broke down on the highway. || 我們的車在高速公路上拋錨了。
+> She broke down and cried when she heard the news. || 她聽到消息時忍不住哭了。
+
+## break in：把新鞋穿軟
+> I need to break in my new work boots. || 我要把新的工作靴穿到合腳。
+
+TIP: break up with＋人＝跟某人分手；break into＋地方＝闖進某處。車子、機器壞掉用 break down，不是 break up。
+Q: 「他們分手了」？ || *They broke up. || They broke down. || They broke into. || 分手：break up。
+Q: 「有人闖進我們家」？ || *Someone broke into our house. || Someone broke up our house. || Someone broke out our house. || 闖入：break into＋地方。
+Q: 「我的車拋錨了」？ || *My car broke down. || My car broke up. || My car broke out. || 機器、車子故障：break down。
+Q: 「倉庫發生火災」？ || *A fire broke out in the warehouse. || A fire broke into the warehouse. || A fire broke down in the warehouse. || 火災、疾病爆發：break out。
