@@ -63,6 +63,8 @@ jobs:
           for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 5; done || true
       - name: 翻譯考卷和逐字稿
         run: timeout 35m python desktop/tools/build_web_data.py data --zh --minutes=30 || true
+      - name: 閱讀的經典小說（公共領域，古騰堡計畫）：下載、切章節、慢慢翻中文
+        run: timeout 15m python desktop/tools/web_books.py data 10 || true
       - name: 7000 單字真人發音（維基共享資源，慢慢下載）
         run: python desktop/tools/web_words_audio.py data v7000.json 25 || true
       - name: 手機版「離線使用」的檔案清單
@@ -71,7 +73,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/podcast data/papers data/catalog.json data/media data/words data/corpus.json data/v7000_ex.json data/v7000_zh.json data/videos-yt.json data/offline.json
+          git add data/podcast data/papers data/catalog.json data/media data/words data/corpus.json data/v7000_ex.json data/v7000_zh.json data/videos-yt.json data/offline.json data/books
           git diff --cached --quiet && exit 0
           git commit -q -m "自動更新（$(date +%F)）"
           for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done

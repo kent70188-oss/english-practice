@@ -171,7 +171,22 @@ export async function showSentence(text, x, y) {
     p.innerHTML = `<div class="orig">${esc(t)}</div><div class="tr">${esc(zh) || '沒有翻譯結果'}</div>
       <div class="pact"><button class="btn sm" data-say="${esc(t)}"><span class="ic">${icon('speaker')}</span>聽英文</button></div><div class="phint">機器翻譯，僅供參考</div>`;
   } catch (e) {
-    p.querySelector('.tr').textContent = errMsg(e);
+    if (seq !== sentSeq || p.classList.contains('hidden')) return;
+    // 沒網路：先找 App 裡翻好的同一句，再不然列出每個字的意思（字典已下載就查得到）
+    let html = '';
+    try {
+      const k = await ctx.api.offlineSentence?.(t);
+      if (k) html = k.exact ? `<div class="tr">${esc(k.zh)}</div>` : `<div class="tr">${esc(k.zh)}</div><div class="phint">這是整句的翻譯：${esc(k.en)}</div>`;
+    } catch {}
+    if (!html) {
+      const ws = [...new Set((t.match(/[A-Za-z][A-Za-z'-]*/g) || []).map((w) => w.replace(/'s$/i, '')))].slice(0, 25);
+      let g = {};
+      try { g = (await ctx.api.offlineGloss?.(ws)) || {}; } catch {}
+      const rows = ws.filter((w) => g[w]).map((w) => `<div class="gl-row"><b>${esc(w)}</b> ${esc(g[w])}</div>`).join('');
+      html = `<div class="tr muted">${esc(errMsg(e))}</div>${rows ? `<div class="phint">沒網路沒辦法整句翻譯，先看每個字的意思：</div><div class="gl-list">${rows}</div>` : ''}`;
+    }
+    if (seq !== sentSeq || p.classList.contains('hidden')) return;
+    p.innerHTML = `<div class="orig">${esc(t)}</div>${html}<div class="pact"><button class="btn sm" data-say="${esc(t)}"><span class="ic">${icon('speaker')}</span>聽英文</button></div>`;
   }
   place(x, y);
 }

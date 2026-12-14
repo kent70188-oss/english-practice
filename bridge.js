@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.9.0（手機版 12/12 19:42 更新）';
+const VERSION = '3.9.0（手機版 12/15 04:32 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -228,6 +228,57 @@ const twDeep = (o) => (typeof o === 'string' ? tw(o) : Array.isArray(o) ? o.map(
 // ---------- 翻譯：先找事先翻好的，沒有就在手機上直接連翻譯服務 ----------
 const tcache = () => read('translations', {});
 const inflight = new Map();
+// ---------- 沒網路時的翻譯：用 App 裡已經翻好的句子（例句、教學、對話、場景、看過或下載的逐字稿）----------
+const KNOWN = new Map();
+const knorm = (t) => (t || '').toLowerCase().replace(/[“”"‘’]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const KCJK = /[一-鿿]/;
+function addKnown(en, zh) {
+  if (typeof en !== 'string' || typeof zh !== 'string' || !zh || !KCJK.test(zh) || !/[A-Za-z]/.test(en)) return;
+  const k = knorm(en);
+  if (k && k.includes(' ') && !KNOWN.has(k)) KNOWN.set(k, { en: en.trim(), zh: tw(zh) });
+}
+function walkKnown(o, depth = 0) {
+  if (!o || typeof o !== 'object' || depth > 8) return;
+  if (Array.isArray(o)) {
+    for (let i = 0; i + 1 < o.length; i++) if (typeof o[i] === 'string' && typeof o[i + 1] === 'string' && !KCJK.test(o[i])) addKnown(o[i], o[i + 1]);
+    for (const x of o) if (x && typeof x === 'object') walkKnown(x, depth + 1);
+    return;
+  }
+  if (typeof o.en === 'string' && typeof o.zh === 'string') addKnown(o.en, o.zh);
+  for (const v of Object.values(o)) if (v && typeof v === 'object') walkKnown(v, depth + 1);
+}
+let knownBase = null;
+function loadKnownBase() {
+  if (!knownBase) {
+    knownBase = (async () => {
+      await s2tReady;
+      const app = ['lessons.json', 'dialogs.json', 'scenes.json'];
+      for (const f of app) walkKnown(await fetch(f).then((r) => r.json()).catch(() => null));
+      walkKnown(await getJSON('v7000_ex.json', {}).catch(() => ({})));
+      // 下載到手機（或看過）的逐字稿
+      try {
+        for (const name of await caches.keys()) {
+          const c = await caches.open(name);
+          for (const req of await c.keys()) if (/\/podcast\/tr\/[0-9a-f]+\.json/.test(req.url)) walkKnown(await (await c.match(req)).json().catch(() => null));
+        }
+      } catch {}
+    })();
+  }
+  return knownBase;
+}
+async function offlineSentence(t) {
+  await loadKnownBase();
+  const k = knorm(t);
+  if (!k) return null;
+  const hit = KNOWN.get(k);
+  if (hit) return { ...hit, exact: true };
+  // 反白的是一句話的一部分（至少 3 個字）→ 給整句的翻譯
+  if (k.split(' ').length >= 3) {
+    for (const v of KNOWN.values()) if (knorm(v.en).includes(k)) return { ...v, exact: false };
+  }
+  return null;
+}
+
 async function liveTranslate(lines) {
   const q = lines.join('\n');
   try {
@@ -445,6 +496,7 @@ const api = {
     return inflight.get(t);
   },
   translateMany: (ts) => translateMany(ts),
+  offlineSentence: (t) => offlineSentence(t),
   getCorpus: async () => {
     // 網站上已經整理好的考卷用網站的（文字有修正過）；手機自己掃描的只補網站上沒有的考卷（例如自己匯入的）
     const site = await getJSON('corpus.json', {});
@@ -519,6 +571,7 @@ const api = {
     if (!r.ok) throw new Error('這一集還沒有逐字稿。每個節目最新的集數會自動準備好：有官方逐字稿的直接用，沒有的用 AI 語音辨識自動寫出英文、再翻成中文（每 2 小時更新一次，新的一集大約半天內會有）。');
     await s2tReady;
     const tr = twDeep(await r.json());
+    walkKnown(tr);
     const miss = (tr.lines || []).filter((l) => l.en && !l.zh);
     if (miss.length) {
       try {

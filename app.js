@@ -577,7 +577,9 @@ async function renderRead() {
   const f = feeds.find((x) => x.id === R.feed);
   if (R.ep) return renderArticle(box, f);
   const d = R.data[R.feed];
-  box.innerHTML = `<div class="vid-chips">${feeds.map((x) => `<button class="vid-chip" data-rf="${esc(x.id)}" aria-pressed="${x.id === R.feed}"><b>${esc(x.name.replace(/^VOA /, '').replace(/（.*）/, ''))}</b><small>${esc(x.level)}</small></button>`).join('')}</div>
+  const chips = `<div class="vid-chips"><button class="vid-chip" data-rf="books" aria-pressed="${R.feed === 'books'}"><b>經典小說</b><small>原文＋中文</small></button>${feeds.map((x) => `<button class="vid-chip" data-rf="${esc(x.id)}" aria-pressed="${x.id === R.feed}"><b>${esc(x.name.replace(/^VOA /, '').replace(/（.*）/, ''))}</b><small>${esc(x.level)}</small></button>`).join('')}</div>`;
+  if (R.feed === 'books') return renderBooks(box, chips);
+  box.innerHTML = `${chips}
     ${!f ? '<p class="muted">讀不到節目清單。</p>' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-eps">${d.episodes.slice(0, R.n).map((ep, i) => `<button class="vid-ep${isSeen('r:' + ep.audio) ? ' seen' : ''}" data-rep="${i}"><span class="vid-play">${isSeen('r:' + ep.audio) ? '✓' : '📖'}</span><span><b>${esc(ep.title)}</b><small>${isSeen('r:' + ep.audio) ? '<span class="done-pill">✓ 已讀完</span> ' : ''}${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</small></span></button>`).join('')}</div>${d.episodes.length > R.n ? '<button class="btn subtle sm" data-rmore>看更多篇</button>' : ''}` : '<p class="muted">讀取文章中…</p>'}`;
   box.onclick = readClick;
   if (f && !d) {
@@ -625,7 +627,8 @@ function readSync() {
 }
 async function readClick(e) {
   const chip = e.target.closest('[data-rf]');
-  if (chip) return (R.feed = chip.dataset.rf), (R.n = 15), renderRead();
+  if (chip) return bookStop(), (R.feed = chip.dataset.rf), (R.n = 15), renderRead();
+  if (R.feed === 'books') return bookClick(e);
   if (e.target.closest('[data-rmore]')) return (R.n += 15), renderRead();
   if (e.target.closest('[data-rback]')) { R.pos = 0; R.ep = null; R.tr = null; R.open = {}; R.cur = null; return renderRead(); }
   if (e.target.closest('[data-rzh]')) {
@@ -664,6 +667,126 @@ async function readClick(e) {
       }
     } catch (err) { R.tr = { error: `這篇還沒有文字稿（${errMsg(err)}）` }; }
     if (R.ep === ep) { R.pos = $('#rd-audio')?.currentTime || 0; renderRead(); }
+  }
+}
+// ---------- 經典小說：公共領域的英文小說（古騰堡計畫），原文＋中文，點句子看中文、可以朗讀；自動更新每次翻一部分 ----------
+const BOOK_BASE = window.EP_WEB ? 'data/books/' : 'https://kent70188-oss.github.io/english-practice/data/books/';
+const BK = { idx: null, err: '', book: null, ch: null, data: null, open: {}, allZh: false, reading: false };
+const bookPos = () => { try { return JSON.parse(localStorage.getItem('ep-books') || '{}'); } catch { return {}; } };
+const bookSave = (id, v) => { try { const a = bookPos(); a[id] = { ...(a[id] || {}), ...v }; localStorage.setItem('ep-books', JSON.stringify(a)); } catch {} };
+const bookJSON = async (p) => { const r = await fetch(BOOK_BASE + p, { cache: 'no-cache' }); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
+async function renderBooks(box, chips) {
+  if (!BK.idx && !BK.err) {
+    box.innerHTML = `${chips}<p class="muted">讀取書單中…</p>`;
+    box.onclick = readClick;
+    try { BK.idx = await bookJSON('index.json'); } catch { BK.err = '小說還在準備中：自動更新會從古騰堡計畫下載原文、慢慢翻成中文，第一次大約半天內會出現。'; }
+    if (R.feed === 'books' && !$('#view-read').classList.contains('hidden')) renderRead();
+    return;
+  }
+  const books = BK.idx?.books || [];
+  const pos = bookPos();
+  let html;
+  if (!BK.book) {
+    html = BK.err ? `<p class="muted">${esc(BK.err)}</p>` : `<p class="muted bk-note">這些都是版權已經過期（公共領域）的經典小說，可以合法免費閱讀；哈利波特這類還有版權的書不能放進來。點句子看中文，反白單字查字典。</p>
+      <div class="bk-list">${books.map((b) => {
+        const done = b.chapters.filter((c) => isSeen(`bk:${b.id}:${c.n}`)).length;
+        const zh = Math.round(100 * b.chapters.reduce((a, c) => a + (c.done || 0) * c.lines, 0) / Math.max(1, b.chapters.reduce((a, c) => a + c.lines, 0)));
+        return `<button class="bk-card" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><small>${esc(b.level)}　${b.chapters.length} 章　中文翻好 ${zh}%${done ? `　讀完 ${done} 章` : ''}${pos[b.id]?.ch ? `　上次讀到第 ${pos[b.id].ch} 章` : ''}</small><span class="bk-desc">${esc(b.desc)}</span></button>`;
+      }).join('')}</div>`;
+  } else if (!BK.ch) {
+    const b = BK.book;
+    html = `<div class="ls-top"><button class="btn subtle sm" data-bkback>← 回到書單</button></div>
+      <h2 class="bk-h">${esc(b.zh)}<small>${esc(b.title)}｜${esc(b.author)}</small></h2><p class="muted">${esc(b.desc)}</p>
+      ${pos[b.id]?.ch ? `<button class="btn primary" data-bkch="${pos[b.id].ch}">繼續讀第 ${pos[b.id].ch} 章</button>` : ''}
+      <div class="vid-eps">${b.chapters.map((c) => `<button class="vid-ep${isSeen(`bk:${b.id}:${c.n}`) ? ' seen' : ''}" data-bkch="${c.n}"><span class="vid-play">${isSeen(`bk:${b.id}:${c.n}`) ? '✓' : c.n}</span><span><b>${esc(c.title)}</b>${c.zh_title ? `<small>${esc(c.zh_title)}</small>` : ''}<small>約 ${c.words} 字　${c.done >= 0.99 ? '中文翻好了' : c.done > 0 ? `中文翻好 ${Math.round(c.done * 100)}%` : '中文翻譯中'}</small></span></button>`).join('')}</div>`;
+  } else {
+    const b = BK.book, c = BK.ch, d = BK.data;
+    const body = !d ? '<p class="muted">載入章節中…</p>' : d.error ? `<p class="muted">${esc(d.error)}</p>`
+      : d.lines.map((l, i) => `<span class="rd-s" data-bs="${i}">${esc(l.en)} </span>${BK.open[i] ? `<span class="rd-zh">${esc(l.zh || '（這句還沒翻譯）')}</span>` : ''}${l.para ? '<br><br>' : ''}`).join('');
+    const prev = b.chapters.find((x) => x.n === c.n - 1), next = b.chapters.find((x) => x.n === c.n + 1);
+    html = `<div class="ls-top"><button class="btn subtle sm" data-bkback>← ${esc(b.zh)}的章節</button></div>
+      <article class="rd-art"><h2>${esc(c.title)}</h2>${c.zh_title ? `<p class="muted">${esc(c.zh_title)}</p>` : ''}
+      <div class="rd-bar"><div class="vid-ctl"><button class="btn subtle sm" data-bkzh>${BK.allZh ? '收起全部中文' : '顯示全部中文'}</button><button class="btn subtle sm" data-bkread>${BK.reading ? '■ 停止朗讀' : '🔊 從這裡朗讀'}</button></div></div>
+      <div class="rd-text">${body}</div>
+      <div class="bk-nav">${prev ? `<button class="btn subtle" data-bkch="${prev.n}">← 上一章</button>` : '<span></span>'}<button class="btn primary" data-bkdone>${next ? '讀完了，下一章 →' : '讀完了 ✓'}</button></div></article>`;
+  }
+  box.innerHTML = chips + html;
+  box.onclick = readClick;
+  if (BK.ch && BK.data?.lines && !BK.reading) {
+    const at = bookPos()[BK.book.id];
+    if (at?.ch === BK.ch.n && at.line > 3) $(`#read-body [data-bs="${at.line}"]`)?.classList.add('bk-mark');
+  }
+}
+function bookStop() {
+  BK.reading = false;
+  try { speechSynthesis.cancel(); } catch {}
+  document.querySelectorAll('audio').forEach((a) => { if (!a.closest('#read-body') && a.dataset.bk) a.pause(); });
+}
+async function bookOpen(n) {
+  bookStop();
+  const b = BK.book;
+  BK.ch = b.chapters.find((x) => x.n === n);
+  BK.data = null; BK.open = {}; BK.allZh = false;
+  bookSave(b.id, { ch: n });
+  renderRead();
+  window.scrollTo(0, 0);
+  try { BK.data = await bookJSON(`${b.id}/${n}.json`); } catch (e) { BK.data = { error: `讀不到這一章（${errMsg(e)}），請確認有網路，或先在「設定 → 離線使用」下載經典小說。` }; }
+  if (BK.ch?.n === n) renderRead();
+  const at = bookPos()[b.id];
+  if (at?.ch === n && at.line > 3) $(`#read-body [data-bs="${at.line}"]`)?.scrollIntoView({ block: 'center' });
+}
+async function bookReadFrom(i) {
+  const lines = BK.data?.lines || [];
+  BK.reading = true;
+  renderRead();
+  const ch = BK.ch;
+  for (let k = i; k < lines.length && BK.reading && BK.ch === ch; k++) {
+    $$('#read-body .rd-s.on').forEach((x) => x.classList.remove('on'));
+    const el = $(`#read-body [data-bs="${k}"]`);
+    el?.classList.add('on');
+    const r = el?.getBoundingClientRect();
+    if (r && (r.top < 120 || r.bottom > innerHeight - 80)) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    bookSave(BK.book.id, { ch: ch.n, line: k });
+    speak(lines[k].en);
+    await new Promise((res) => setTimeout(res, 400));
+    for (let w = 0; w < 600 && BK.reading && (speechSynthesis.speaking || document.querySelector('audio[data-ex-playing]')); w++) await new Promise((res) => setTimeout(res, 200));
+  }
+  if (BK.ch === ch) { BK.reading = false; const b = $('[data-bkread]'); if (b) b.textContent = '🔊 從這裡朗讀'; }
+}
+function bookClick(e) {
+  const card = e.target.closest('[data-bk]');
+  if (card) { BK.book = (BK.idx?.books || []).find((b) => b.id === card.dataset.bk); BK.ch = null; renderRead(); return window.scrollTo(0, 0); }
+  if (e.target.closest('[data-bkback]')) { bookStop(); if (BK.ch) BK.ch = null; else BK.book = null; renderRead(); return window.scrollTo(0, 0); }
+  const chb = e.target.closest('[data-bkch]');
+  if (chb) return bookOpen(+chb.dataset.bkch);
+  if (e.target.closest('[data-bkdone]')) {
+    markSeen(`bk:${BK.book.id}:${BK.ch.n}`);
+    const next = BK.book.chapters.find((x) => x.n === BK.ch.n + 1);
+    if (next) return bookOpen(next.n);
+    bookStop(); BK.ch = null; renderRead(); return window.scrollTo(0, 0);
+  }
+  if (e.target.closest('[data-bkzh]')) {
+    BK.allZh = !BK.allZh;
+    BK.open = {};
+    if (BK.allZh) BK.data?.lines?.forEach((_, i) => (BK.open[i] = true));
+    const y = scrollY; renderRead(); window.scrollTo(0, y);
+    return;
+  }
+  if (e.target.closest('[data-bkread]')) {
+    if (BK.reading) { bookStop(); const b = $('[data-bkread]'); if (b) b.textContent = '🔊 從這裡朗讀'; return; }
+    // 從畫面上看得到的第一句開始唸
+    const first = [...$$('#read-body [data-bs]')].find((x) => x.getBoundingClientRect().bottom > 100);
+    return bookReadFrom(first ? +first.dataset.bs : 0);
+  }
+  const s = e.target.closest('[data-bs]');
+  if (s) {
+    if (getSelection().toString().trim()) return;
+    const i = +s.dataset.bs;
+    bookSave(BK.book.id, { ch: BK.ch.n, line: i });
+    BK.open[i] = !BK.open[i];
+    const zh = s.nextElementSibling?.classList.contains('rd-zh') ? s.nextElementSibling : null;
+    if (zh) zh.remove();
+    else s.insertAdjacentHTML('afterend', `<span class="rd-zh">${esc(BK.data.lines[i].zh || '（這句還沒翻譯）')}</span>`);
   }
 }
 // YouTube 官方頻道：用 YouTube 官方嵌入播放器在 App 裡播放（清單由自動更新從頻道的官方 RSS 抓）
