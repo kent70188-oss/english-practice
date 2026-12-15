@@ -523,3 +523,27 @@ Q: 「我媽讓我晚回家」（允許）？ || *My mum let me come home late. 
 Q: 「我昨天去剪頭髮」（別人幫我剪）？ || *I had my hair cut yesterday. || I cut my hair yesterday by hairdresser. || I made my hair cut yesterday. || 請別人做用 have＋東西＋過去分詞。
 Q: 「有消息請告訴我」？ || *Please let me know. || Please make me know. || Please let me to know. || let me know＝告訴我。
 Q: 「那首歌讓我很開心」？ || *That song makes me happy. || That song lets me happy. || That song has me happy. || 某事造成某種感覺用 make。
+
+=== affect-effect|affect 和 effect（影響）|🌊|中級
+兩個字發音很像，連母語人士都常寫錯。最簡單的記法：affect 是動詞（去影響），effect 是名詞（產生的影響、效果）。
+
+## affect：動詞「影響」
+> The rain affected our plans. || 下雨影響了我們的計畫。
+> Does the night shift affect your sleep? || 上夜班會影響你的睡眠嗎？
+
+## effect：名詞「影響、效果」
+常用 have an effect on…（對……有影響）。
+> The new medicine had a good effect. || 新藥效果很好。
+> Living abroad had a big effect on me. || 在國外生活對我影響很大。
+- side effect：副作用。The side effects include feeling sleepy.（副作用包括想睡覺。）
+
+## 少見的用法（知道就好）
+- effect 當動詞是「促成、實現」，很正式：effect change（促成改變）。
+- affect 當名詞是心理學用語「情感表現」，日常幾乎不會用到。
+
+TIP: 記 A for Action（動作＝動詞 affect），E for End result（結果＝名詞 effect）。名詞前面常有 an、the、a big，看到冠詞通常就是 effect。
+Q: 「熱浪影響了很多農場」 || *The heatwave affected many farms. || The heatwave effected many farms. || The heatwave effect many farms. || 動詞用 affect。
+Q: 「這個工作對我影響很大」 || *This job had a big effect on me. || This job had a big affect on me. || This job effected a big on me. || 名詞用 effect。
+Q: 「這個藥有什麼副作用？」 || *What are the side effects of this medicine? || What are the side affects of this medicine? || What affects the side medicine? || side effect＝副作用。
+Q: 「噪音會影響你讀書嗎？」 || *Does the noise affect your study? || Does the noise effect your study? || Does the noise effects your study? || 動詞 affect。
+Q: 哪一句的用字正確？ || *Stress can affect your health. || Stress can effect your health badly. || Stress has a bad affect on health. || affect 是動詞，effect 是名詞。

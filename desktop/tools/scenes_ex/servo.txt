@@ -1,0 +1,30 @@
+petrol|Petrol is cheaper on Tuesdays in some cities. || 有些城市星期二的汽油比較便宜。
+diesel|Don't put diesel in a petrol car! || 不要把柴油加進汽油車裡！
+tank|I filled the tank before the long drive. || 長途開車前我把油箱加滿了。
+pump|I'm at pump number four. || 我在四號加油機。
+fuel|The fuel light is on, so we need to stop soon. || 油表燈亮了，我們得趕快停下來加油。
+receipt|Can I get a receipt for work, please? || 可以給我收據嗎？我要報公帳。
+card|Can I pay by card at the pump? || 可以在加油機直接刷卡嗎？
+counter|Pay at the counter inside the shop. || 請到店裡的櫃檯付錢。
+window|There's a bucket to clean your car window. || 那邊有水桶可以清洗車窗。
+bucket|The bucket is next to the pump. || 水桶在加油機旁邊。
+air|Where can I put air in my tyres? || 哪裡可以幫輪胎打氣？
+tyre|One tyre looks a bit flat. || 有一個輪胎看起來有點沒氣。
+pressure|Check the tyre pressure before a road trip. || 自駕旅行前要檢查胎壓。
+oil|You should check the oil every month. || 你應該每個月檢查一次機油。
+water|Take extra water if you drive in the outback. || 開車去內陸要多帶點水。
+ice|We bought a bag of ice for the esky. || 我們買了一包冰塊放保冷箱。
+drink|I grabbed a cold drink from the fridge. || 我從冰箱拿了一瓶冰飲料。
+snack|Let's get a snack for the road. || 買點零食路上吃吧。
+pie|Servos sell hot meat pies all day. || 加油站整天都有賣熱的肉派。
+coffee|The coffee at this servo is surprisingly good. || 這間加油站的咖啡意外地好喝。
+map|The old car has no GPS, so I use a map on my phone. || 這台舊車沒有導航，所以我用手機地圖。
+toilet|Is there a toilet I can use? || 有廁所可以借用嗎？
+key|Ask the staff for the toilet key. || 跟店員拿廁所鑰匙。
+parking|There's free parking for customers. || 客人可以免費停車。
+car|My car uses about eight litres per hundred kilometres. || 我的車每一百公里大約耗油八公升。
+location|This servo has a great location on the highway. || 這間加油站就在公路旁，位置很好。
+price|The price changes almost every day. || 油價幾乎每天都在變。
+discount|Use your supermarket docket for a fuel discount. || 用超市收據可以享加油折扣。
+open|This servo is open twenty-four hours. || 這間加油站二十四小時營業。
+overnight|Truck drivers often stop here overnight. || 卡車司機常在這裡過夜休息。

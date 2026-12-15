@@ -877,3 +877,33 @@ Q: 不同意朋友但想客氣一點，最好的說法？ || *I see what you mea
 Q: 上課討論時說「依我看」，比較正式的是？ || *In my opinion… || I reckon… || Fair enough… || In my opinion 比較正式。
 Q: 「你覺得呢？」（澳洲口語） || *What do you reckon? || What do you reckon it? || How do you reckon? || What do you reckon?＝你覺得呢？
 Q: 朋友說 Let's take the bus, it's cheaper.，你同意，可以說？ || *Fair enough. || I'm not so sure about that. || You're wrong. || Fair enough＝有道理、好啊。
+
+=== money-numbers|說價錢、數字和日期|💵|初級
+在澳洲買東西、打電話預約、填表格，常常要說價錢、電話號碼和日期。這些說法跟課本念法不太一樣，聽不懂很容易出錯。
+
+## 價錢
+口語通常省略 dollars 和 cents，直接把數字分成兩段念。
+> That's $4.50. → That's four fifty. || 四塊五。
+> It's $12.95. → twelve ninety-five || 十二塊九毛五。
+> $1,200 → twelve hundred dollars／one thousand two hundred || 一千兩百元。
+
+## 電話號碼
+一個一個數字念，0 念 zero 或 oh；兩個一樣的數字可以說 double。
+> 0412 557 890 → oh-four-one-two, double five seven, eight-nine-oh || 0412 557 890
+- 澳洲手機號碼通常念成 4-3-3 三段：0412／557／890。
+
+## 日期
+澳洲和英國先說日，再說月：the third of May 或 3 May；寫成 3/5 是 5 月 3 日。
+> My appointment is on the twenty-first of June. || 我的預約在 6 月 21 日。
+!: 美國是月在前：3/5 是 3 月 5 日。填澳洲表格要寫日／月／年，跟美國朋友約時間最好直接寫月份名稱，例如 5 March，就不會搞錯。
+
+## 13 和 30 容易聽錯
+thirteen 重音在後面（thir-TEEN），thirty 重音在前面（THIR-ty）。聽不清楚可以問：Was that one-three or three-zero?
+> Sorry, was that fifteen or fifty? || 不好意思，是十五還是五十？
+
+TIP: 結帳時聽不清楚價錢，可以說 Sorry, how much was that? 或直接看收銀機螢幕。電話號碼念完可以請對方覆誦：Can you read that back to me?
+Q: 店員說 That's six eighty.，價錢是？ || *$6.80 || $680 || $68 || 口語把元和分分開念。
+Q: 澳洲表格上寫 04/07/2026，是哪一天？ || *2026 年 7 月 4 日 || 2026 年 4 月 7 日 || 2026 年 4 月 27 日 || 澳洲是日／月／年。
+Q: 0433 668 120 的「66」最常念成？ || *double six || sixty-six || six six six || 兩個一樣的數字念 double。
+Q: 聽不出是 15 還是 50，可以問？ || *Sorry, was that fifteen or fifty? || What? Number? || Say again louder. || 直接把兩個可能說出來確認。
+Q: thirty 的重音在哪裡？ || *前面（THIR-ty） || 後面（thir-TY） || 沒有重音 || -ty 結尾的重音在前面，-teen 在後面。

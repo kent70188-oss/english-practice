@@ -92,7 +92,7 @@ COLLECTIONS = {
     "speeches-world": [
         ("Speech to the Troops at Tilbury (1588) — Elizabeth I", "🇬🇧 伊莉莎白一世：提爾伯里演說（1588）", "ws:Speech to the Troops at Tilbury"),
         ("No Man Is an Island (1624) — John Donne", "🇬🇧 約翰・鄧恩：沒有人是一座孤島（1624）", "text:" + DONNE),
-        ("Declaration of the Rights of Man and of Citizens (1789, tr. Thomas Paine)", "🇫🇷 法國人權宣言（1789，潘恩英譯）", "pg:3742|The Representatives of the people of France|previous just indemnity"),
+        ("Declaration of the Rights of Man and of Citizens (1789, tr. Thomas Paine)", "🇫🇷 法國人權宣言（1789，潘恩英譯）", "pg:3742|Representatives of the people of France formed into a National Assembly|just indemnity"),
         ("Preamble to the Australian Constitution (1900)", "🇦🇺 澳洲憲法前言（1900）", "text:" + AU_PREAMBLE),
         ("On Saving Time (c. 65) — Seneca, Letter 1 to Lucilius", "🏛️ 塞內卡：給盧基里烏斯的第一封信〈論珍惜時間〉（約 65 年）", "ws:Moral letters to Lucilius/Letter 1"),
     ],
@@ -104,7 +104,7 @@ COLLECTIONS = {
         ("First Inaugural Address (1933) — Franklin D. Roosevelt", "小羅斯福第一次就職演說（1933）", "ws:Franklin Roosevelt's First Inaugural Address"),
         ("Second Inaugural Address (1865) — Abraham Lincoln", "林肯第二次就職演說（1865）", "ws:Abraham Lincoln's Second Inaugural Address"),
         ("House Divided Speech (1858) — Abraham Lincoln", "林肯：分裂之家演說（1858）", "ws:Life and Works of Abraham Lincoln/Volume 4/A House Divided Against Itself Cannot Stand"),
-        ("The Emancipation Proclamation (1863)", "解放奴隸宣言（1863）", "pg:22082|Whereas, on the twenty-second day of September|Secretary of State"),
+        ("The Emancipation Proclamation (1863)", "解放奴隸宣言（1863）", "pg:22082|twenty-second day of September|Secretary of State"),
         ("Give Me Liberty, or Give Me Death! (1775) — Patrick Henry", "派翠克・亨利：不自由，毋寧死（1775）", "pg:6"),
         ("Farewell Address (1796) — George Washington", "華盛頓告別演說（1796）", "ws:Washington's Farewell Address"),
     ],
@@ -224,22 +224,31 @@ def split_big(chaps, limit=12000, size=5000):
 
 
 def html_chapters(blocks):
-    """選一層標題（h2、h3 或 h4）當章節"""
+    """選一層標題（h1～h4）當章節"""
     levels = []
-    for lv in ("h2", "h3", "h4"):
-        chaps, cur, upper = [], None, ""
+    LABEL = re.compile(r"^chapter\s+([ivxlc]+|\d+|[a-z]+)\.?$", re.I)
+    for lv in ("h1", "h2", "h3", "h4"):
+        chaps, cur, named, label = [], None, "", ""
         for i, (k, t) in enumerate(blocks):
+            t = t.strip()
+            if k.startswith("h") and k != lv and LABEL.match(t) and k[1] > lv[1] and (i + 1 < len(blocks) and blocks[i + 1][0] == lv):
+                label = t  # 「Chapter I」標籤在章名的前一行、層級比章名低（中國神話這種排法）
+                continue
             if k == lv:
-                # 只有編號的標題（I、II、Chapter 3）前面加上它所屬的故事名，例如 WHAT MEN LIVE BY — I
-                title = f"{upper} — {t}" if NUMERAL.match(t.strip()) and upper else t
+                if NUMERAL.match(t) and named:
+                    title = f"{named} — {t}"  # 只有編號的標題（I、II）前面加上它所屬的故事名
+                else:
+                    title = f"{label} — {t}" if label else t
+                    named = t
+                label = ""
                 cur = {"title": title, "paras": [], "words": 0}
                 chaps.append(cur)
             elif k.startswith("h") and k < lv:
-                cur = None  # PART 標題之類的上層標題，不算內文
-                upper = t.strip()
+                cur = None  # PART 標題、書名之類的上層標題，不算內文
+                named = t
             elif cur is None:
                 continue
-            elif k.startswith("h") and k > lv and not cur["paras"] and len(t) < 90 and " — " not in cur["title"]:
+            elif k.startswith("h") and k > lv and not cur["paras"] and len(t) < 90 and " — " not in cur["title"] and not NUMERAL.match(t):
                 cur["title"] += " — " + t  # 下一行的章名
             else:
                 cur["paras"].append(t)
@@ -282,14 +291,14 @@ def gutenberg_html_chapters(n):
 def _slice(ps, start, end, src):
     """只留 start 那段到 end 那段（找不到就報錯，不要把整頁雜項當成內文）"""
     ps = [re.sub(r"\s+", " ", t).strip() for t in ps]
+    key = lambda t: " ".join(re.sub(r"[^a-z0-9]+", " ", t.lower()).split())  # 只比字，不管大小寫和標點
     if start:
-        i = next((i for i, t in enumerate(ps) if start in t), None)
+        i = next((i for i, t in enumerate(ps) if key(start) in key(t)), None)
         if i is None:
             raise ValueError(f"找不到開頭「{start}」：{src}")
         ps = ps[i:]
-        ps[0] = ps[0][ps[0].find(start):]  # 同一段前面的標題、編號拿掉
     if end:
-        j = next((i for i, t in enumerate(ps) if end in t), None)
+        j = next((i for i, t in enumerate(ps) if key(end) in key(t)), None)
         if j is None:
             raise ValueError(f"找不到結尾「{end}」：{src}")
         ps = ps[:j + 1]
@@ -354,11 +363,13 @@ SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-mil
            "happy-prince": (None, 2), "jungle-book": (None, 2), "meditations": (None, 2), "tolstoy": (None, 2), "chekhov": (None, 2),
            "bushido": (None, 2), "analects": (None, 2), "aesop": (None, 2), "franklin": (None, 2), "paterson": (None, 2),
            "douglass": (None, 2), "dot-kangaroo": (None, 2), "gitanjali": ("PARTS", 2),
-           "speeches": (None, 3), "speeches-world": (None, 4),
+           "speeches": (None, 4), "speeches-world": (None, 5),
            # 2026-12-15：改了選章節那層的規則（神話集切太細、富蘭克林／黑神駒／伊索切太粗），重抓（翻好的句子會保留）
            "norse": (None, 3), "china-myths": (None, 3), "black-beauty": (None, 2), "aesop": (None, 3), "franklin": ("PARTS", 3),
            # 2026-12-15 晚上：去掉目錄／索引章、只有編號的章名加故事名、太長的章切開、名篇來源修正
-           "little-women": (None, 2), "tolstoy": (None, 3), "chekhov": (None, 3), "meditations": (None, 3)}
+           "little-women": (None, 2), "tolstoy": (None, 4), "chekhov": (None, 4), "meditations": (None, 3),
+           # 2026-12-16：中國神話章名在 h1、托爾斯泰小節前面加故事名、契訶夫小節不當副標題
+           "china-myths": (None, 4)}
 
 SENT_RE = re.compile(ABBR + r"(?:(?<=[.!?])|(?<=[.!?][\"'”’)]))\s+(?=[\"'“‘(]*[A-Z])")
 
@@ -583,6 +594,9 @@ def tidy_title(en, zh, n):
             return f"{head}{body}" if body else head.rstrip("、")
         return f"{head}　{body}" if body else head
     z = (zh or "").strip()
+    mt = re.search(r"\s[—-]\s*([IVXLC]+)$", en)
+    if mt and roman(mt.group(1)):
+        z = re.sub(r"\s*[—\-－–]+\s*(我|[IVXLC]+|[一二三四五六七八九十]+)$", "", z) + f"（{zh_num(roman(mt.group(1)))}）"
     if z in ("介紹", "介紹。", "簡介"):
         return "導言"
     if re.fullmatch(r"THE (FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH) BOOK", en, re.I):

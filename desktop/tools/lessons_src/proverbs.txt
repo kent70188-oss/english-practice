@@ -258,3 +258,37 @@ Q: Fall down seven times, stand up eight. 的意思是？ || *失敗了就再站
 Q: Trust, but verify. 最適合用在哪個情境？ || *簽約前再確認一次條件 || 稱讚朋友很誠實 || 跟別人道歉 || 可以信任，但還是要查證。
 Q: 不確定一句話出自哪個國家，比較好的說法？ || *There's a saying… || There's an African proverb… || As the Chinese saying goes… || 查不到出處時不要亂套國家。
 Q: Trust in God, but tie your camel. 意思最接近？ || *盡人事，聽天命 || 駱駝比人可靠 || 不要相信別人 || 要做好該做的準備，再交給老天。
+
+=== animal-idioms|動物相關的慣用語|🐘|中級
+英文很多慣用語都跟動物有關，聽起來很生動。學這些片語時，也要注意有些動物名稱拿來形容「人」是很重的罵人話。
+
+## a fish out of water：格格不入、很不自在
+像離開水的魚，到了陌生環境渾身不對勁。很早就有這個比喻：英國詩人喬叟在 14 世紀末的《坎特伯雷故事集》裡，就把不守院規的修士比作「離了水的魚」。中文可以對照「如坐針氈」。
+> On my first day at the farm, I felt like a fish out of water. || 在農場的第一天，我覺得很格格不入。
+
+## the elephant in the room：大家都知道、卻沒人敢提的問題
+房間裡有一頭大象，大家卻假裝沒看見。這個說法在 20 世紀中期以後才流行，最早的出處說法不一。
+> Nobody mentioned the rent increase. It was the elephant in the room. || 沒有人提房租漲價的事，那是大家都心知肚明卻不講的問題。
+
+## let the cat out of the bag：不小心說溜嘴
+由來說法不一：最常見的說法是古時候在市場把貓裝在袋子裡假裝成小豬賣，袋子一打開就穿幫了，但沒有可靠的紀錄能證明。意思跟 spill the beans 很像。
+> I wanted to surprise her, but my housemate let the cat out of the bag. || 我本來想給她驚喜，結果室友說溜嘴了。
+
+## when pigs fly：不可能、等太陽打西邊出來
+豬會飛的時候＝永遠不會。17 世紀初的英國字典裡，就有「豬尾巴朝前飛上天」這種表示不可能的說法。中文可以對照「太陽打西邊出來」。
+> He'll clean the kitchen when pigs fly. || 要他打掃廚房，等太陽打西邊出來吧。
+
+## hold your horses：等一下、別急
+原本是對駕馬車的人說「拉住你的馬」，19 世紀的美國開始當成「別急」的意思。
+> Hold your horses! Let me finish reading the contract first. || 等一下！讓我先把合約看完。
+
+## 動物名稱罵人要小心
+!: 把動物名稱用在「人」身上常常是罵人：叫人 pig 是說對方很髒或貪吃；chicken 是「膽小鬼」；在澳洲和英國，罵女生 cow、dog 是說她很討人厭或很醜，非常冒犯，千萬不要用。說片語沒關係（work like a dog＝做得很辛苦），但不要直接說 You're a dog。
+> I worked like a dog this week. || 我這禮拜做得要死。
+
+TIP: 慣用語最好整句記，不要拆開來亂改：可以說 let the cat out of the bag，但說 let the dog out of the bag 就沒人懂了。
+Q: 「第一次去澳洲朋友家過聖誕節，我覺得很不自在」 || *I felt like a fish out of water. || I felt like an elephant in the room. || I felt like pigs fly. || a fish out of water＝格格不入。
+Q: 「大家都知道公司要裁員，但開會時沒人提」，這件事是？ || *the elephant in the room || a fish out of water || hold your horses || 心知肚明卻不講的問題。
+Q: My little brother let the cat out of the bag. 的意思是？ || *我弟弟說溜嘴了 || 我弟弟把貓放出去了 || 我弟弟很怕貓 || 不小心洩漏祕密。
+Q: 朋友說 I'll stop drinking coffee when pigs fly.，意思是？ || *他永遠不會戒咖啡 || 他明天就要戒咖啡 || 他喜歡豬 || when pigs fly＝不可能。
+Q: 想跟同事說「工作好累」，哪一句不會冒犯人？ || *I worked like a dog today. || You're a dog. || She's a cow. || 片語沒問題，直接用動物罵人很冒犯。

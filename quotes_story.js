@@ -291,6 +291,36 @@ export const STORIES = {
     ['Its motto is written in Latin on the open book in the university crest: Veritas lux mea, "The truth is my light".', '校訓用拉丁文寫在校徽上那本打開的書上：Veritas lux mea，「真理是我的光」。'],
     ['The pen and the torch on the crest show the hope that students will use knowledge to light the way for their country.', '校徽上的筆和火炬，代表希望學生用知識為國家照亮道路。'],
   ] },
+  'The Moving Finger writes': { s: [
+    ['Omar Khayyám lived in Persia, now Iran, about nine hundred years ago. He was famous for mathematics and for making a very exact calendar.', '奧瑪・開儼大約九百年前住在波斯，也就是現在的伊朗。他以數學和編出非常精準的曆法聞名。'],
+    ['He also wrote short poems of four lines, called rubáiyát, about life, time and how little we really know.', '他也寫四行的短詩，叫做「魯拜」，內容談人生、時間，以及人懂得的其實很少。'],
+    ['In 1859, the English writer Edward FitzGerald published a free English version. At first almost nobody bought it, but later it became one of the most loved poems in English.', '1859 年，英國作家費茲傑羅出版了很自由的英文譯本。一開始幾乎沒人買，後來卻成了英語世界最受喜愛的詩之一。'],
+    ['The moving finger is like time writing our life. Once something is written, we cannot go back and change it.', '那根移動的手指就像時間在書寫我們的人生。寫下去了，就不能回頭修改。'],
+  ] },
+  'Heaven does not create one person above another': { s: [
+    ['Fukuzawa Yukichi was a Japanese thinker and teacher. He travelled to America and Europe in the 1860s and wrote books about Western ideas.', '福澤諭吉是日本的思想家和教育家。1860 年代他去過美國和歐洲，寫書介紹西方的想法。'],
+    ['In 1872 he began a small book for young students called An Encouragement of Learning. It became a best-seller, and hundreds of thousands of copies were sold.', '1872 年，他開始寫一本給年輕學生看的小書《勸學篇》，結果大賣，賣了幾十萬本。'],
+    ['The first line says all people are born equal. The words "it is said" show that he was repeating an idea, which many believe came from the American Declaration of Independence.', '第一句說人生來平等。句尾的「據說是這樣」表示他是在引用一個想法，很多人認為來自美國的獨立宣言。'],
+    ['He then explains that the real difference between people comes from learning. That is why he tells everyone to study.', '接著他說，人跟人之間真正的差別來自有沒有學習，所以他勸大家要讀書。'],
+  ] },
+  'Ser culto es el único modo de ser libre': { s: [
+    ['José Martí was a Cuban poet and journalist. At that time Cuba was still a Spanish colony, and he spent many years living in New York.', '馬蒂是古巴的詩人和記者。當時古巴還是西班牙的殖民地，他在紐約住了很多年。'],
+    ['In May 1884 he wrote an article about "travelling teachers" for a magazine in New York.', '1884 年 5 月，他在紐約一本雜誌上寫了一篇談「巡迴教師」的文章。'],
+    ['He wanted teachers to go out to the countryside and teach farmers useful knowledge, not only from books.', '他希望老師到鄉下去，教農民實用的知識，而不只是書本上的東西。'],
+    ['Today his words are painted on school walls all over Cuba, and he is remembered as a national hero.', '現在古巴各地學校的牆上都畫著這句話，他也被當成國家英雄紀念。'],
+  ] },
+  'He aha te mea nui o te ao': { s: [
+    ['Whakataukī are traditional Māori sayings from New Zealand. People often use them to open speeches.', 'Whakataukī 是紐西蘭毛利族的傳統諺語，大家常用它們當演講的開場。'],
+    ['This one is usually linked to Meri Ngāroto, a woman chief of the Te Aupōuri tribe in the far north.', '這句一般認為出自北部 Te Aupōuri 族的女酋長 Meri Ngāroto。'],
+    ['In the longer version, she asks: if you pull out the young centre of the flax plant, where will the bellbird sing? The plant and the bird need each other, just like a family.', '在比較長的版本裡，她問：如果把亞麻中間的嫩芽拔掉，鈴鳥要去哪裡唱歌？植物和鳥互相需要，就像一家人。'],
+    ['The answer, "it is people", reminds everyone that people matter more than money or things.', '答案「是人」提醒大家，人比金錢和東西更重要。'],
+  ] },
+  'Integri procedamus': { s: [
+    ['The University of Ghana is the oldest public university in Ghana, in West Africa.', '迦納大學是西非國家迦納最古老的公立大學。'],
+    ['It started in 1948 as the University College of the Gold Coast, when Ghana was still a British colony called the Gold Coast.', '它在 1948 年以「黃金海岸大學學院」成立，那時迦納還是叫做黃金海岸的英國殖民地。'],
+    ['After independence in 1957 it was renamed, and in 1961 it became the University of Ghana.', '1957 年獨立後改名，1961 年成為迦納大學。'],
+    ['Its Latin motto asks students and teachers to move forward with honesty, a message the university still repeats at graduation today.', '拉丁文校訓要學生和老師誠實正直地向前走，到今天畢業典禮上還會一再提起。'],
+  ] },
 };
 
 export const storyOf = (q) => {

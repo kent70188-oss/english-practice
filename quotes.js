@@ -62,6 +62,11 @@ export const QUOTES = [
   { q: 'Among individuals, as among nations, respect for the rights of others is peace.', who: 'Benito Juárez', src: '〈告全國人民書〉，墨西哥城，1867 年 7 月 15 日（原文西班牙文）', zh: '人與人之間，就像國與國之間一樣，尊重別人的權利，就是和平。', bg: '墨西哥第一位原住民總統胡亞雷斯擊退法國扶植的帝國、回到首都時發表的宣言；原文 Entre los individuos, como entre las naciones, el respeto al derecho ajeno es la paz。', w: [['individual', '個人'], ['nation', '國家'], ['respect', '尊重'], ['rights', '權利']] },
   { q: 'Spes Bona — Good Hope.', who: '南非開普敦大學校訓', src: '開普敦大學校徽（拉丁文校訓）', zh: '美好的希望。', bg: '開普敦大學是南非最古老的大學，前身是 1829 年創立的南非學院。校訓來自開普敦附近的好望角（Cape of Good Hope）。', w: [['hope', '希望'], ['cape', '岬角']] },
   { q: 'Veritas lux mea — The truth is my light.', who: '韓國首爾大學校訓', src: '首爾大學校徽（拉丁文校訓），1946 年創校', zh: '真理是我的光。', bg: '首爾大學 1946 年成立，是韓國最有名的國立大學。校徽打開的書頁上寫著這句拉丁文，韓文是「진리는 나의 빛」。', w: [['truth', '真理'], ['light', '光']] },
+  { q: 'The Moving Finger writes; and, having writ, Moves on: nor all thy Piety nor Wit Shall lure it back to cancel half a Line.', who: 'Omar Khayyám', src: '《魯拜集》第 51 首（Edward FitzGerald 1859 年英譯初版）', zh: '那根移動的手指寫著，寫完了就繼續往前；你再虔誠、再聰明，也不能叫它回頭塗掉半行字。', bg: '11 世紀波斯（今伊朗）的數學家、天文學家兼詩人奧瑪・開儼寫的四行詩，意思是發生過的事無法改變，要珍惜當下。', w: [['writ', 'write 的古老過去分詞'], ['piety', '虔誠'], ['wit', '聰明才智'], ['cancel', '取消、刪掉']] },
+  { q: 'Heaven does not create one person above another, nor one person below another, it is said.', who: '福澤諭吉', src: '《勸學篇》（学問のすゝめ）初編開頭，1872（原文日文：天は人の上に人を造らず人の下に人を造らずと云へり）', zh: '天不在人之上造人，也不在人之下造人。——據說是這樣的。', bg: '明治時代的思想家福澤諭吉寫給年輕人的書，開頭這句講人生來平等；接著他說，人和人之間的差別來自有沒有學習。', w: [['heaven', '上天'], ['create', '創造'], ['above', '在……之上'], ['below', '在……之下']] },
+  { q: 'Ser culto es el único modo de ser libre. — To be educated is the only way to be free.', who: 'José Martí', src: '〈巡迴教師〉（Maestros ambulantes），《La América》雜誌，紐約，1884 年 5 月（原文西班牙文）', zh: '有學問、有教養，是得到自由唯一的方法。', bg: '古巴詩人、獨立運動領袖馬蒂在紐約寫的教育文章，主張派老師到鄉下去教農民，因為人民有知識才能真正自由。', w: [['educated', '受過教育的'], ['the only way', '唯一的方法'], ['free', '自由的']] },
+  { q: 'He aha te mea nui o te ao? He tangata, he tangata, he tangata. — What is the most important thing in the world? It is people, it is people, it is people.', who: '毛利諺語（Meri Ngāroto）', src: '紐西蘭毛利族的諺語（whakataukī），一般認為出自 Te Aupōuri 族的女酋長 Meri Ngāroto', zh: '世界上最重要的是什麼？是人，是人，是人。', bg: '這句在紐西蘭非常有名，演講、典禮上常會聽到；完整版本前面還有一段用亞麻和鈴鳥做的比喻。', w: [['important', '重要的'], ['the world', '世界'], ['people', '人們']] },
+  { q: 'Integri procedamus — Let us proceed with integrity.', who: '迦納大學校訓', src: '迦納大學校徽（拉丁文校訓），1948 年創校', zh: '讓我們正直地向前走。', bg: '迦納大學是迦納最古老的公立大學，1948 年以「黃金海岸大學學院」成立，1961 年改成現在的名字。', w: [['integrity', '正直、誠信'], ['proceed', '前進、繼續進行']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -87,6 +92,7 @@ const COUNTRY = {
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',
   'Swami Vivekananda': '印度', 'Rabindranath Tagore': '印度', 'Kahlil Gibran': '黎巴嫩',
   '南非開普敦大學校訓': '南非', 'Benito Juárez': '墨西哥',
+  'Omar Khayyám': '伊朗（波斯）', '福澤諭吉': '日本', 'José Martí': '古巴', '毛利諺語（Meri Ngāroto）': '紐西蘭', '迦納大學校訓': '迦納',
 };
 export const countryOf = (x) => x.c || COUNTRY[x.who] || '';
 

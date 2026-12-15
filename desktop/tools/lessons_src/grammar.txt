@@ -761,3 +761,31 @@ Q: Would you like some cake? 最自然的回答？ || *Yes, please. || Yes, I li
 Q: 「我想預約星期一」？ || *I'd like to make a booking for Monday. || I'd like make a booking for Monday. || I like to booking Monday. || I'd like 後面接動詞要加 to。
 Q: 問朋友「你喜歡看足球嗎？」（平常的喜好） || *Do you like watching football? || Would you like watching football? || Would you like football now? || 問平常喜不喜歡用 Do you like。
 Q: 邀請同事週五一起吃午餐？ || *Would you like to have lunch with us on Friday? || Do you like lunch Friday? || You want lunch? || 邀請用 Would you like to…?
+
+=== deduction|must be、might be、can't be（推測有多確定）|🔍|中級
+看到線索想猜原因時，英文用 must、might／may／could、can't 加原形動詞，表示你有多確定。這比說 I think 更自然，也更精確。
+
+## must be：很確定是
+有很強的證據，幾乎確定。
+> The lights are off. They must be asleep. || 燈都關了，他們一定在睡覺。
+> You've worked all day. You must be tired. || 你工作一整天了，一定很累。
+
+## might be／may be／could be：有可能
+不太確定，只是其中一種可能。
+> She's not answering. She might be at work. || 她沒接電話，可能在上班。
+> The bus could be late because of the rain. || 公車可能因為下雨會遲到。
+
+## can't be：不可能是
+幾乎確定「不是」。注意否定要用 can't，不用 mustn't。
+> That can't be Tom. He's in Melbourne this week. || 那不可能是 Tom，他這禮拜在墨爾本。
+
+## 猜過去的事：must have／might have／can't have＋過去分詞
+> I can't find my keys. I must have left them at work. || 我找不到鑰匙，一定是忘在公司了。
+> He might have missed the train. || 他可能錯過火車了。
+
+TIP: 確定程度由高到低：must（九成以上）＞ might／may／could（一半左右）＞ can't（幾乎不可能）。mustn't 是「不准」，不是「不可能」：You mustn't smoke here.（這裡不准抽菸）。
+Q: 「他整天沒吃東西，一定很餓」 || *He must be hungry. || He can't be hungry. || He mustn't be hungry. || 很確定用 must be。
+Q: 「我不確定，她可能在超市」 || *She might be at the supermarket. || She must be at the supermarket. || She can't be at the supermarket. || 不確定用 might／may／could。
+Q: 「那不可能是真的！」 || *That can't be true! || That mustn't be true! || That might be true! || 不可能用 can't，不用 mustn't。
+Q: 「我的手機不見了，一定是掉在公車上了」 || *I must have left my phone on the bus. || I must leave my phone on the bus. || I must had left my phone on the bus. || 猜過去用 must have＋過去分詞。
+Q: You mustn't park here. 的意思是？ || *這裡不准停車 || 這裡不可能停車 || 你一定停在這裡 || mustn't＝禁止。

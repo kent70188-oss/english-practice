@@ -403,3 +403,19 @@ O: No pets, sorry. There's one car space underneath. How would you like to apply
 R: *Can I apply online? And what documents do you need? || 可以線上申請嗎？需要準備哪些文件？ || I'll think about it forever. || Just give me the key. || 澳洲多數房仲用網站或 App 申請，通常要證件、收入證明（薪資單、存款證明）和之前的租屋紀錄，先問清楚可以準備好。
 O: Yes, the link's in the listing. Proof of income and ID, and references if you have them. || 可以，連結在刊登頁面上。要收入證明和證件，有推薦人的話也附上。
 R: *Great, I'll send it through tonight. Thanks for your help, Michelle. || 好，我今晚就送出申請。謝謝你的幫忙，Michelle。 || OK. || Maybe I'll apply, maybe not. || 好房子很多人搶，表現出積極、有禮貌，房仲對你印象會比較好。
+
+=== bottle-shop|在酒類專賣店（bottle-o）被查證件|🍷|店員 Jake
+你去酒類專賣店（澳洲人叫 bottle-o）買酒準備朋友的烤肉派對。澳洲法定買酒年齡是 18 歲，很多店的規定是看起來未滿 25 歲就要查證件。
+
+O: G'day. Can I see some ID, please? || 你好。可以看一下證件嗎？
+R: *Sure, here's my passport. || 好的，這是我的護照。 || Why? I'm old enough. || I don't have to show you. || 被要求出示證件很正常，不給就不能買。外國人可以用護照，有些州也接受當地駕照或 Proof of Age card。
+O: Thanks. Are you buying for anyone else today? || 謝謝。你今天是幫別人買嗎？
+R: *It's for a barbecue with some friends. They're all over eighteen. || 是要帶去跟朋友烤肉，他們都滿十八歲了。 || Yes, for my 16-year-old cousin. || Why do you ask so many questions? || 幫未成年人買酒是違法的，店員有義務問；誠實回答就好。
+O: No worries. Anything else? We've got a special on that cider. || 沒問題。還需要別的嗎？那款蘋果酒有特價。
+R: *How much is it for a six-pack? || 六瓶一組多少錢？ || Cider is bad. || I want special. || 想了解特價就直接問價錢，six-pack 是六瓶一組。
+O: It's twenty-two dollars, or two for forty. || 二十二塊，兩組四十塊。
+R: *I'll just get one, thanks. Can I pay by card? || 我買一組就好，謝謝。可以刷卡嗎？ || Two for forty is expensive. || Give me free one. || 不想多買就說 I'll just get one；刷卡前先問清楚很有禮貌。
+O: Sure, tap when you're ready. Do you need a bag? || 可以，準備好就感應。需要袋子嗎？
+R: *No thanks, I've got one. || 不用，謝謝，我有帶。 || Bag is free? || Yes, ten bags. || 澳洲超市和很多商店的袋子要付費，自己帶袋子很普遍。
+O: Have a good one. Don't drink and drive! || 祝你玩得開心。別酒駕喔！
+R: *Thanks, I won't. We're getting an Uber. || 謝謝，不會的，我們會叫 Uber。 || Maybe a little is OK. || I drive better after beer. || 澳洲酒駕查得很嚴（路邊隨機酒測），開車就別喝。
