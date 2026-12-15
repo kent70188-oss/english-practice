@@ -72,6 +72,24 @@ const todayIdx = (skip = 0) => {
 let skip = 0, sheetIdx = -1, sheetZh = true, listOpen = false;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// 名言的國家或地區（由來頁「同一個國家的其他名言」用）
+const COUNTRY = {
+  'Benjamin Franklin': '美國', 'Abraham Lincoln': '美國', 'Mark Twain': '美國', 'Thomas Jefferson 等': '美國', 'Thomas Edison': '美國',
+  'Ralph Waldo Emerson': '美國', 'John F. Kennedy': '美國', 'Horace Mann': '美國', 'Henry David Thoreau': '美國', 'George Washington': '美國',
+  'Frederick Douglass': '美國', 'Franklin D. Roosevelt': '美國', 'Charles W. Eliot': '美國', 'Booker T. Washington': '美國', '美國制憲會議': '美國',
+  '麻省理工學院（MIT）校訓': '美國', '菲利普斯中學（Phillips Academy Andover）校訓': '美國', '耶魯大學校訓': '美國',
+  '美國菲利普斯中學（Phillips Academy、Phillips Exeter Academy）校訓': '美國', '哈佛大學校訓': '美國',
+  'William Shakespeare': '英國', 'John Donne': '英國', 'Jane Austen': '英國', 'Isaac Newton': '英國', 'Emmeline Pankhurst 與婦女社會政治聯盟': '英國',
+  'Elizabeth I': '英國', 'Charles Dickens': '英國', 'Oscar Wilde': '愛爾蘭',
+  'Marcus Aurelius': '古羅馬', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
+  'Leo Tolstoy': '俄國', 'Fyodor Dostoevsky': '俄國', 'Anton Chekhov': '俄國',
+  '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
+  '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',
+  'Swami Vivekananda': '印度', 'Rabindranath Tagore': '印度', 'Kahlil Gibran': '黎巴嫩',
+  '南非開普敦大學校訓': '南非', 'Benito Juárez': '墨西哥',
+};
+export const countryOf = (x) => x.c || COUNTRY[x.who] || '';
+
 export function quoteHtml() {
   const i = todayIdx(skip), x = QUOTES[i];
   return `<section class="quote-card"><div class="today-head"><b>今日名言</b><span>${esc(x.who)}</span></div>
@@ -97,6 +115,10 @@ function sheetHtml() {
     ${st ? `<div class="qs-story">${st.s.map(([en, zh]) => `<p><span class="qs-en" data-qsent="${esc(en)}">${esc(en)}</span>${sheetZh ? `<span class="qs-zh">${esc(zh)}</span>` : ''}</p>`).join('')}</div>` : ''}
     <h3 class="qs-h">小知識</h3><p class="qs-bg">${esc(x.bg)}</p>
     <h3 class="qs-h">重點字</h3><div class="qt-words">${x.w.map(([a, b]) => `<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('')}</div>
+    ${(() => {
+      const c = countryOf(x), same = c ? QUOTES.map((y, i) => [y, i]).filter(([y, i]) => i !== sheetIdx && countryOf(y) === c) : [];
+      return same.length ? `<h3 class="qs-h">同一個國家的其他名言（${esc(c)}）</h3><div class="qs-list qs-same">${same.map(([y, i]) => `<button class="qs-item" data-qopen="${i}"><span>${esc(y.q.length > 70 ? y.q.slice(0, 68) + '…' : y.q)}</span><small>${esc(y.who)}｜${esc(y.zh.length > 30 ? y.zh.slice(0, 29) + '…' : y.zh)}</small></button>`).join('')}</div>` : '';
+    })()}
     <div class="qs-nav">${sheetIdx > 0 ? `<button class="btn subtle sm" data-qopen="${sheetIdx - 1}">← 上一句</button>` : '<span></span>'}${sheetIdx < QUOTES.length - 1 ? `<button class="btn subtle sm" data-qopen="${sheetIdx + 1}">下一句 →</button>` : ''}</div>`;
 }
 function sheet(speak) {

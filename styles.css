@@ -1153,3 +1153,6 @@ body.qs-lock{overflow:hidden}
 .qs-item{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line, rgba(127,127,127,.25));background:var(--card, transparent);color:inherit;font:inherit;cursor:pointer}
 .qs-item span{font-family:Georgia,serif;font-size:15px}
 .qs-item small{font-size:12px;opacity:.7}
+.bk-sort { margin: 4px 0 8px; }
+.bk-sort .btn.on { font-weight: 600; }
+.qs-same { margin-bottom: 8px; }
