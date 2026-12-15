@@ -97,3 +97,9 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 ## 使用者已經說不要的功能建議（例行檢查回報時不要再提）
 
 盲聽模式、跟讀錄音模式、聽寫模式、電影字幕匯入、Netflix／Language Reactor 相關、只放連結的影片平台、澳洲俚語小字典、錯題和單字本印成 PDF、緊急狀況英文卡、拍照翻譯（先不用）、首頁「今日任務」加「寫一段英文」、教學課做完提示去作文批改、單字頁「今天大概要做幾題」預估。
+
+## 推薦過的書（例行檢查推薦好書時不要重複）
+
+- 已在 App（經典小說）：見 `desktop/tools/web_books.py` 的 BOOKS。
+- 有版權、只推薦過書名：Wonder（奇蹟男孩）、Holes（洞）、The Rosie Project（擁抱羅西計畫）、Oxford Bookworms／Penguin Readers 分級讀本。
+- 文章網站：News in Levels、Breaking News English、SBS News in Easy English。
