@@ -107,3 +107,9 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - 已在 App（經典小說）：見 `desktop/tools/web_books.py` 的 BOOKS。
 - 有版權、只推薦過書名：Wonder（奇蹟男孩）、Holes（洞）、The Rosie Project（擁抱羅西計畫）、Oxford Bookworms／Penguin Readers 分級讀本。
 - 文章網站：News in Levels、Breaking News English、SBS News in Easy English。
+
+## 小心歧義（粗話、歧視字、各國意思不同）
+
+- 單字：renderer/slang_warn.js 的 SLANG，每個字寫 kind（粗話／歧視／容易誤會）、ok（平常意思）、bad（要小心的意思並說明）、use（建議說法）。查單字小卡和單字頁會自動顯示。
+- 教學課：在 ## 小標題下面寫 `!: 說明`，會顯示紅色「⚠️ 小心歧義」框。新增諺語、慣用語、片語時，如果有雙關、粗俗、冒犯或各國不同的意思，一定要加上並說明意思。
+- 只寫查證過的意思（字典、Macquarie、Wiktionary 等）；不確定就寫「少見」或不寫。說明要點到為止，不寫露骨細節。

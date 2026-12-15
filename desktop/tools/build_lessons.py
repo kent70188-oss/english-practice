@@ -7,6 +7,7 @@
   說明文字（可多行）
   - 清單項目
   > 英文例句 || 中文
+  !: 小心歧義（有別的意思、容易誤會或冒犯人的用法；寫在小標題下）
   TIP: 小提醒
   Q: 題目 || *正確答案 || 錯的選項 || 錯的選項 || 解說
 """
@@ -36,7 +37,7 @@ def parse(text, fname):
             cat["lessons"].append(lesson)
             point = None
         elif line.startswith("## "):
-            point = {"h": line[3:].strip(), "text": [], "list": [], "ex": []}
+            point = {"h": line[3:].strip(), "text": [], "list": [], "ex": [], "warn": []}
             lesson["points"].append(point)
         elif line.startswith("> "):
             en, zh = [x.strip() for x in line[2:].split("||", 1)]
@@ -44,6 +45,9 @@ def parse(text, fname):
         elif line.startswith("- "):
             assert point, where
             point["list"].append(line[2:].strip())
+        elif line.startswith("!:"):
+            assert point, f"{where} !: 要寫在某個 ## 小標題下面"
+            point["warn"].append(line[2:].strip())
         elif line.startswith("TIP:"):
             lesson["tip"] = line[4:].strip()
         elif line.startswith("Q:"):

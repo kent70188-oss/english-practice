@@ -946,6 +946,12 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .ls-en { font-size: 17px; font-weight: 600; }
 .ls-zh { grid-column: 1; color: var(--muted); font-size: 14px; }
 .ls-spk { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+.slang-warn { margin: 8px 0; padding: 8px 12px; border-radius: 10px; border-left: 4px solid #d9534f; background: color-mix(in srgb, #d9534f 10%, transparent); font-size: 13px; line-height: 1.5; }
+.slang-warn b { display: block; color: #c0392b; margin-bottom: 2px; }
+.slang-warn p { margin: 2px 0; }
+.slang-warn span { font-weight: 600; }
+.ls-warn { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; border-left: 4px solid #d9534f; background: color-mix(in srgb, #d9534f 10%, transparent); }
+.ls-warn b { display: block; margin-bottom: 2px; color: #c0392b; }
 .ls-tip { padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, #f5b400 14%, transparent); }
 .ls-quiz { margin-top: 18px; border-top: 1px solid var(--stroke); padding-top: 6px; }
 .ls-q { margin: 12px 0; }

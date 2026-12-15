@@ -1,6 +1,7 @@
 // 單字／片語：左邊列表（分單字、片語兩頁），右邊像字典一樣的詞條（內建離線字典立即顯示＋牛津用法）
 import { ctx, state, EXAMS, $, esc, icon, speak, errMsg, paperLabel, navPush, navBack, nav } from './ui.js';
 import { occurrences, scan, missing, scannable, scanAll } from './corpus.js';
+import { slangHtml } from './slang_warn.js';
 
 const key = (w) => w.toLowerCase().trim();
 const W = () => state.words;
@@ -290,6 +291,7 @@ function entryHtml(v) {
     <div class="hw"><h2>${esc(v.word)}</h2><button class="icon-btn" data-act="say" title="聽發音" aria-label="聽發音">${icon('speaker')}</button>
       <div class="phon">${Object.entries(phon).map(([k, val]) => `<span>${k ? `<b>${esc(k)}</b>` : ''}${esc(val)}</span>`).join('')}</div></div>
     ${off?.levels?.some((l) => /國中|高中/.test(l)) ? `<div class="levels">${off.levels.filter((l) => /國中|高中/.test(l)).map((l) => `<span class="lv">${esc(l)}</span>`).join('')}</div>` : ''}
+    ${slangHtml(esc, key(v.word), off?.word)}
     <div class="entry-actions">${v.adhoc ? `<button class="btn accent" data-act="add">加入${isPhrase(v.word) ? '片語' : '單字'}本</button><span class="muted" style="align-self:center">內建字典查到的${isPhrase(v.word) ? '片語' : '字'}</span>` : `<button class="btn" data-act="remove">從${isPhrase(v.word) ? '片語' : '單字'}本移除</button><span class="muted" style="align-self:center">你自己加入的${isPhrase(v.word) ? '片語' : '單字'}${v.wrong ? `（在錯題中出現 ${v.wrong} 次）` : ''}</span>`}</div>
     <div class="hint-line"><span class="ic">${icon('info')}</span>按住任何英文字可以查意思，反白一句話可以看翻譯。</div>
     ${body}

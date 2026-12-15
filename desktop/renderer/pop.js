@@ -1,5 +1,6 @@
 // 按住英文字不放 → 單字卡（中文、用法、例句）；用滑鼠反白一段話 → 整段翻譯
 import { ctx, state, $, esc, icon, speak, errMsg, navPush, navBack } from './ui.js';
+import { slangHtml } from './slang_warn.js';
 
 const AREAS = '#view-wrong, #view-words .entry, #result-pane, #wrong-body, #pdf-pages .textLayer, #view-listen .tr-lines, #view-listen .pod-info, #flyout .zh-pass, #flyout .zh-q, #flyout .essay-card';
 // 反白翻譯：整個內容區都可以（輸入框除外）
@@ -107,6 +108,7 @@ function card(word, w, off, d, loading) {
   const zh = zhLines(d) || offLines(off);
   return `<div class="pw"><b>${esc(word)}</b><button class="icon-btn" data-say="${esc(word)}" aria-label="聽發音">${icon('speaker')}</button><span class="pph">${phon}</span></div>
     ${from}${zh || (loading ? '' : '<p class="muted">沒有找到中文意思。</p>')}
+    ${slangHtml(esc, w, off?.word)}
     ${senses
       .map(
         (s) => `<div class="pdef">${s.patterns?.[0] ? `<b>${esc(s.patterns[0])}</b><br>` : ''}<span class="en">${esc(s.def)}</span>${s.def_zh ? `<br>${esc(s.def_zh)}` : ''}

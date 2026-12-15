@@ -205,7 +205,7 @@ function renderLesson(box) {
   box.innerHTML = `<div class="ls-top"><button class="btn subtle sm" data-lsback>← 回到課程列表</button><span class="muted">${l.cat.icon} ${esc(l.cat.name)}</span></div>
     <article class="ls-lesson"><h2>${l.icon} ${esc(l.title)}</h2><p class="ls-intro">${esc(l.intro)}</p>
     ${(l.intro_ex || []).map(ex).join('')}
-    ${l.points.map((p) => `<section class="ls-point"><h3>${esc(p.h)}</h3>${p.text.map((t) => `<p>${esc(t)}</p>`).join('')}${p.list.length ? `<ul>${p.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${p.ex.map(ex).join('')}</section>`).join('')}
+    ${l.points.map((p) => `<section class="ls-point"><h3>${esc(p.h)}</h3>${p.text.map((t) => `<p>${esc(t)}</p>`).join('')}${p.list.length ? `<ul>${p.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${p.ex.map(ex).join('')}${(p.warn || []).map((t) => `<p class="ls-warn"><b>⚠️ 小心歧義</b>${esc(t)}</p>`).join('')}</section>`).join('')}
     ${l.tip ? `<p class="ls-tip">💡 ${esc(l.tip)}</p>` : ''}
     <section class="ls-quiz"><h3>小測驗</h3>${l.quiz.map((q, i) => {
       const a = quiz[i];
