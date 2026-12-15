@@ -67,6 +67,7 @@ export function showTab(tab, { fromBack = false } = {}) {
   $('#to-top').classList.add('hidden');
   // 作答時隱藏左邊選單，整個版面只留考卷
   document.body.classList.toggle('exam-focus', tab === 'exam');
+  if (tab !== 'read') rdFull(false);  // 離開閱讀就結束閱讀全螢幕
   if (tab !== 'exam') setFull(false);
   if (tab === 'home') renderHome();
   if (tab === 'library') renderLibrary();
@@ -575,6 +576,7 @@ const READ_FEEDS = ['voa-asitis', 'voa-science', 'voa-words', 'voa-teacher'];
 const R = { feed: null, data: {}, ep: null, tr: null, n: 15, open: {} };
 async function renderRead() {
   await renderRead0();
+  rdFull(rdFullPref() && (R.ep || BK.ch) && !$('#view-read').classList.contains('hidden'));
   const on = $('#read-body .rd-strip [aria-pressed="true"]');
   if (on) { const st = on.parentElement; st.scrollLeft = Math.max(0, on.offsetLeft - 12); }
 }
@@ -600,14 +602,14 @@ function renderArticle(box, f) {
   const ep = R.ep;
   const t = R.tr;
   const body = !t ? '<p class="muted">載入文章中…</p>' : t.error ? `<p class="muted">${esc(t.error)}</p>`
-    : t.lines.map((l, i) => l.ad ? '' : `<span class="rd-s" data-rs="${i}">${esc(l.en)} </span>${R.open[i] ? `<span class="rd-zh">${esc(l.zh || '（還沒有翻譯）')}</span>` : ''}${l.para || (i + 1) % 4 === 0 ? '<br><br>' : ''}`).join('');
+    : t.lines.map((l, i) => l.ad ? '' : `<span class="rd-s" data-rs="${i}">${esc(l.en)} </span>${R.open[i] ? `<span class="rd-zh">${esc(l.zh || '（還沒有翻譯）')}</span>` : ''}${l.para || (i + 1) % 4 === 0 ? '<span class="rd-pb"></span>' : ''}`).join('');
   const eps = R.data[R.feed]?.episodes || [];
   const cur = eps.findIndex((x) => x.audio === ep.audio);
   box.innerHTML = `<div class="ls-top"><button class="btn subtle bk-back" data-rback>← 回到文章列表</button></div>
     ${eps.length > 1 ? `<label class="rd-pick">${esc(f?.name || '文章')}<select class="pick" id="rd-pick" aria-label="換一篇文章">${eps.slice(0, Math.max(R.n || 15, cur + 1)).map((x, i) => `<option value="${i}" ${i === cur ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</select></label>` : ''}
     <article class="rd-art"><h2>${esc(ep.title)}</h2>
     <div class="rd-bar"><audio id="rd-audio" controls preload="auto" data-key="${esc(ep.audio)}" src="${esc(ep.audio)}"></audio>
-    <div class="vid-ctl"><button class="btn subtle sm" data-rzh>${R.allZh ? '收起全部中文' : '顯示全部中文'}</button><label class="au-rate">速度<select class="pick" id="rd-rate">${[0.75, 0.9, 1].map((r) => `<option value="${r}" ${r === (R.rate || 1) ? 'selected' : ''}>${r}×</option>`).join('')}</select></label></div></div>
+    <div class="vid-ctl">${rdFullBtns('data-rback')}<button class="btn subtle sm" data-rzh>${R.allZh ? '收起全部中文' : '顯示全部中文'}</button><label class="au-rate">速度<select class="pick" id="rd-rate">${[0.75, 0.9, 1].map((r) => `<option value="${r}" ${r === (R.rate || 1) ? 'selected' : ''}>${r}×</option>`).join('')}</select></label></div></div>
     <div class="rd-text">${body}</div></article>`;
   const au = $('#rd-audio');
   if (R.pos) { const p = R.pos; au.addEventListener('loadedmetadata', () => (au.currentTime = p), { once: true }); }
@@ -732,6 +734,12 @@ function bkChapterPick(b, n) {
   const at = bookPos()[b.id];
   return `<label class="rd-pick">跳到章節<select class="pick" id="bk-chpick" aria-label="跳到章節">${n ? '' : '<option value="">選一章…</option>'}${b.chapters.map((c) => `<option value="${c.n}" ${c.n === n ? 'selected' : ''}>${c.n}. ${esc(c.zh_title || c.title)}${isSeen(`bk:${b.id}:${c.n}`) ? '　✓' : at?.ch === c.n && at.pct ? `　讀到 ${at.pct}%` : ''}</option>`).join('')}</select></label>`;
 }
+// 閱讀全螢幕：打開文章或章節時預設放大到整個頁面（藏起選單、上面的選項），可以縮小
+function rdFullPref() { try { return localStorage.getItem('ep-rd-full') !== '0'; } catch { return true; } }
+function rdFull(on) { document.body.classList.toggle('rd-full', !!on); }
+function rdFullBtns(back) {
+  return `<button class="btn subtle sm rd-fullonly" ${back}>← 返回</button><button class="btn subtle sm" data-rdfull aria-pressed="${rdFullPref()}">${rdFullPref() ? '⤡ 縮小' : '⤢ 全螢幕'}</button>`;
+}
 function bkSortZh() { try { return localStorage.getItem('ep-bk-sort') === 'zh'; } catch { return false; } }
 
 async function renderBooks(box, chips) {
@@ -770,12 +778,12 @@ async function renderBooks(box, chips) {
   } else {
     const b = BK.book, c = BK.ch, d = BK.data;
     const body = !d ? '<p class="muted">載入章節中…</p>' : d.error ? `<p class="muted">${esc(d.error)}</p>`
-      : d.lines.map((l, i) => `<span class="rd-s" data-bs="${i}">${esc(l.en)} </span>${BK.open[i] ? `<span class="rd-zh">${esc(l.zh || '（這句還沒翻譯）')}</span>` : ''}${l.para ? '<br><br>' : ''}`).join('');
+      : d.lines.map((l, i) => `<span class="rd-s" data-bs="${i}">${esc(l.en)} </span>${BK.open[i] ? `<span class="rd-zh">${esc(l.zh || '（這句還沒翻譯）')}</span>` : ''}${l.para ? '<span class="rd-pb"></span>' : ''}`).join('');
     const prev = b.chapters.find((x) => x.n === c.n - 1), next = b.chapters.find((x) => x.n === c.n + 1);
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← ${esc(b.zh)}的章節</button></div>
       ${bkChapterPick(b, c.n)}
       <article class="rd-art"><h2>${esc(c.title)}</h2>${c.zh_title ? `<p class="muted">${esc(c.zh_title)}</p>` : ''}
-      <div class="rd-bar"><div class="vid-ctl"><button class="btn subtle sm" data-bkzh>${BK.allZh ? '收起全部中文' : '顯示全部中文'}</button><button class="btn subtle sm" data-bkread>${BK.reading ? '■ 停止朗讀' : '🔊 從這裡朗讀'}</button></div></div>
+      <div class="rd-bar"><div class="vid-ctl">${rdFullBtns('data-bkback')}<button class="btn subtle sm" data-bkzh>${BK.allZh ? '收起全部中文' : '顯示全部中文'}</button><button class="btn subtle sm" data-bkread>${BK.reading ? '■ 停止朗讀' : '🔊 從這裡朗讀'}</button></div></div>
       <div class="rd-text">${body}</div>
       <div class="bk-nav">${prev ? `<button class="btn subtle" data-bkch="${prev.n}">← 上一章</button>` : '<span></span>'}<button class="btn primary" data-bkdone>${next ? '讀完了，下一章 →' : '讀完了 ✓'}</button></div></article>`;
   }
@@ -846,6 +854,7 @@ async function bookReadFrom(i) {
 function bookClick(e) {
   const card = e.target.closest('[data-bk]');
   if (card) { BK.book = (BK.idx?.books || []).find((b) => b.id === card.dataset.bk); BK.ch = null; renderRead(); return bkTop(); }
+  if (e.target.closest('[data-rdfull]')) { try { localStorage.setItem('ep-rd-full', rdFullPref() ? '0' : '1'); } catch {} renderRead(); return; }
   if (e.target.closest('[data-bksort]')) { try { localStorage.setItem('ep-bk-sort', bkSortZh() ? '' : 'zh'); } catch {} renderRead(); return; }
   if (e.target.closest('[data-bkback]')) { bookStop(); if (BK.ch) BK.ch = null; else BK.book = null; renderRead(); return bkTop(); }
   const jb = e.target.closest('[data-bkjump]');

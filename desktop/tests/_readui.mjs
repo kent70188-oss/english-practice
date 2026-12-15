@@ -30,18 +30,25 @@ for (const w of [390, 320]) {
   const back = await page.evaluate(() => { const r = document.querySelector('.bk-back').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
   await page.selectOption('#bk-chpick', '2'); await page.waitForTimeout(800);
   const ch = await page.evaluate(() => document.querySelector('.rd-art h2')?.textContent);
+  // 打開章節 → 全螢幕：選單、上面的選項都藏起來，返回和縮小按鈕在文章上方
+  const full = await page.evaluate(() => ({ on: document.body.classList.contains('rd-full'), nav: getComputedStyle(document.querySelector('.nav')).display, strip: getComputedStyle(document.querySelector('.rd-strip')).display, back: !!document.querySelector('.rd-bar .rd-fullonly[data-bkback]')?.offsetParent, gap: (() => { const pb = document.querySelector('.rd-pb'); return pb ? Math.round(pb.getBoundingClientRect().height) : -1; })(), lh: getComputedStyle(document.querySelector('.rd-text')).lineHeight }));
+  await page.screenshot({ path: `/tmp/readfull-${w}.png` });
+  await page.evaluate(() => document.querySelector('[data-rdfull]').click()); await page.waitForTimeout(300);
+  const small = await page.evaluate(() => ({ on: document.body.classList.contains('rd-full'), strip: getComputedStyle(document.querySelector('.rd-strip')).display }));
+  await page.evaluate(() => document.querySelector('[data-rdfull]').click()); await page.waitForTimeout(300);
   // 捲到一半 → 書單顯示百分比
   await page.evaluate(() => { const el = document.querySelector('[data-bs="20"]'); el.scrollIntoView({ block: 'start' }); document.querySelector('#view-read').dispatchEvent(new Event('scroll')); }); await page.waitForTimeout(1500);
-  await page.evaluate(() => document.querySelector('[data-bkback]').click()); await page.waitForTimeout(400);
+  await page.evaluate(() => document.querySelector('.rd-bar [data-bkback]').click()); await page.waitForTimeout(400);
+  const notFull = await page.evaluate(() => !document.body.classList.contains('rd-full'));
   const resume = await page.evaluate(() => document.querySelector('.bk-resume')?.innerText.replace(/\s+/g, ' '));
   await page.evaluate(() => document.querySelector('[data-bkback]').click()); await page.waitForTimeout(400);
   const card = await page.evaluate(() => [...document.querySelectorAll('.bk-card')].find((c) => c.dataset.bk === 'zz-test')?.querySelector('small').textContent);
   const over = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
-  out[w] = { strip, kindOnly, inBook, back, ch, resume, card, over, errs };
+  out[w] = { strip, kindOnly, inBook, back, ch, full, small, notFull, resume, card, over, errs };
   await page.screenshot({ path: `/tmp/readui-${w}.png` });
 }
 console.log(JSON.stringify(out, null, 1));
-const ok = Object.values(out).every((o) => o.strip.oneRow && o.kindOnly.join() === '神話' && o.inBook === '綠野仙蹤' && o.back[1] >= 44 && o.ch === 'Chapter 2' && /全書讀了約 \d+%/.test(o.resume || '') && /我讀了 \d+%/.test(o.card || '') && !o.over && !o.errs.length);
+const ok = Object.values(out).every((o) => o.strip.oneRow && o.kindOnly.join() === '神話' && o.inBook === '綠野仙蹤' && o.back[1] >= 44 && o.ch === 'Chapter 2' && o.full.on && o.full.nav === 'none' && o.full.strip === 'none' && o.full.back && o.full.gap > 0 && o.full.gap < 14 && !o.small.on && o.small.strip !== 'none' && o.notFull && /全書讀了約 \d+%/.test(o.resume || '') && /我讀了 \d+%/.test(o.card || '') && !o.over && !o.errs.length);
 console.log(ok ? 'OK' : '問題');
 if (bak) fs.writeFileSync(path.join(bd, 'index.json'), bak); else fs.unlinkSync(path.join(bd, 'index.json'));
 fs.rmSync(path.join(bd, 'zz-test'), { recursive: true, force: true });
