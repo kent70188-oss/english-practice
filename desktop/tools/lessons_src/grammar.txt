@@ -710,3 +710,28 @@ Q: 「我去超市買牛奶」？ || *I went to the supermarket to buy milk. || 
 Q: Why did you call him? 自然的回答？ || *To ask about the job. || For ask about the job. || Because ask the job. || 回答 why 可以只說 To＋動詞。
 Q: 「為了喝杯咖啡」接名詞時用？ || *I stopped there for a coffee. || I stopped there to a coffee. || I stopped there for to coffee. || 接名詞用 for。
 Q: 「我設了鬧鐘，這樣才不會遲到」？ || *I set an alarm so that I won't be late. || I set an alarm for not late. || I set an alarm to not be lately. || so that＋句子＝這樣才會／才不會。
+
+=== both-either-neither|both、either、neither（兩個都、其中一個、兩個都不）|⚖️|初級
+講「兩個東西」的時候很常用：both 是兩個都，either 是兩個其中任何一個，neither 是兩個都不。
+
+## both：兩個都
+> Both jobs pay well. || 兩份工作薪水都不錯。
+> Sebastian speaks both Chinese and English. || Sebastian 中文和英文都會說。
+
+## either：兩個中任一個（or 搭配）
+> You can pay by either cash or card. || 你可以付現金或刷卡，都可以。
+> "Tea or coffee?" "Either is fine." || 「茶還是咖啡？」「都可以。」
+
+## neither：兩個都不（nor 搭配）
+> Neither of my housemates drives. || 我的兩個室友都不開車。
+> It's neither cheap nor close to the city. || 它既不便宜，也不靠近市區。
+
+## 附和別人：me too／me neither
+> "I'm tired." "Me too." || 「我好累。」「我也是。」
+> "I don't like Vegemite." "Me neither." || 「我不喜歡維吉麥。」「我也不喜歡。」
+
+TIP: neither 本身就是否定，後面的動詞不要再加 not：Neither of them is coming（不是 isn't coming）。別人說否定句時附和用 me neither，不是 me too。
+Q: 「兩間房子都很貴」？ || *Both houses are expensive. || Either houses are expensive. || Neither houses are expensive. || 兩個都：both＋複數名詞。
+Q: 「星期六或星期天都可以」？ || *Either Saturday or Sunday is fine. || Both Saturday or Sunday is fine. || Neither Saturday or Sunday is fine. || 兩個選一個都行：either A or B。
+Q: 「我不會游泳。」朋友附和：「我也不會。」 || *Me neither. || Me too. || Me either not. || 附和否定句用 me neither。
+Q: 「我的兩個朋友都沒來」？ || *Neither of my friends came. || Neither of my friends didn't come. || Both of my friends didn't came. || neither 已經是否定，動詞不用再加 not。

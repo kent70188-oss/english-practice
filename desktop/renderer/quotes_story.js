@@ -239,6 +239,32 @@ export const STORIES = {
     ['Later he became president of Antioch College in Ohio, which accepted both women and men.', '後來他擔任俄亥俄州安提阿學院的院長，這所學院男女學生都收。'],
     ['In his 1859 graduation speech there, a few weeks before he died, he told students to use their lives to make the world better.', '1859 年他在那裡的畢業典禮致詞，幾個星期後就過世了；他要學生用一生讓世界變得更好。'],
   ] },
+  'Where the mind is without fear': { book: 'speeches-asia', s: [
+    ['Rabindranath Tagore was a poet, musician and teacher from Bengal, in India, which was then ruled by Britain.', '泰戈爾是來自孟加拉的詩人、音樂家和教育家；當時的印度由英國統治。'],
+    ['In 1912 he translated his own Bengali poems into English and published them as Gitanjali, meaning "song offerings."', '1912 年他把自己的孟加拉文詩翻成英文，出版成《吉檀迦利》，意思是「獻上的歌」。'],
+    ['The next year he became the first Asian to win the Nobel Prize in Literature.', '隔年他成為第一位得到諾貝爾文學獎的亞洲人。'],
+    ['In this poem he prays for an India where people can think freely and are not divided by narrow walls.', '他在這首詩裡祈願：讓印度成為人人能自由思考、不被狹隘的牆分隔的地方。'],
+  ] },
+  'Arise, awake': { book: 'speeches-asia', s: [
+    ['Swami Vivekananda was an Indian monk who became famous in the West after speaking at the World\'s Parliament of Religions in Chicago in 1893.', '辨喜是印度僧人，1893 年在芝加哥的世界宗教大會演講後，在西方聲名大噪。'],
+    ['When he returned to India in 1897, he gave a series of talks across the country to wake up young Indians.', '1897 年他回到印度，在全國各地巡迴演講，想喚醒印度的年輕人。'],
+    ['He often used this line from an ancient Hindu text, the Katha Upanishad, to tell them never to give up.', '他常引用古印度經典《羯陀奧義書》裡的這句話，告訴他們永遠不要放棄。'],
+  ] },
+  'If you know the enemy': { book: 'art-of-war', s: [
+    ['The Art of War is a Chinese book about military strategy, written about 2,500 years ago and traditionally credited to a general named Sun Tzu.', '《孫子兵法》是約 2500 年前的中國兵書，傳統上認為作者是將軍孫武。'],
+    ['In 1910, Lionel Giles, a British expert on Chinese at the British Museum, published a careful English translation.', '1910 年，大英博物館的中文專家翟林奈出版了一本嚴謹的英譯本。'],
+    ['This line comes from the chapter about attacking by plan instead of by force: understanding both sides matters more than having more soldiers.', '這句話出自〈謀攻篇〉，講的是用計謀而不是硬拚：了解雙方，比兵多更重要。'],
+  ] },
+  'Teaism is a cult': { book: 'book-of-tea', s: [
+    ['Okakura Kakuzo was a Japanese art expert who worked at the Museum of Fine Arts in Boston.', '岡倉天心是日本的美術專家，曾在波士頓美術館工作。'],
+    ['At a time when many Westerners saw Asia as backward, he wrote The Book of Tea in English in 1906 to explain Eastern ideas about beauty and simplicity.', '當時很多西方人認為亞洲落後，他在 1906 年用英文寫了《茶之書》，向他們解釋東方對美與簡樸的看法。'],
+    ['He used the tea ceremony as a way to talk about art, nature and how to live.', '他用茶道當作窗口，談藝術、自然和生活的方式。'],
+  ] },
+  'Your children are not your children': { s: [
+    ['Kahlil Gibran was born in Lebanon in 1883 and moved to the United States with his mother as a child.', '紀伯倫 1883 年生於黎巴嫩，小時候跟著母親搬到美國。'],
+    ['He wrote The Prophet in English in 1923. In the book, a wise man answers people\'s questions about love, work, marriage and children before he sails away.', '他在 1923 年用英文寫了《先知》：一位智者在搭船離開前，回答人們關於愛、工作、婚姻和孩子的問題。'],
+    ['In this part, he reminds parents that children belong to life itself, so parents should love them but not try to own them.', '在這一段，他提醒父母：孩子屬於生命本身，父母要愛他們，但不要想佔有他們。'],
+  ] },
 };
 
 export const storyOf = (q) => {

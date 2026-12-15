@@ -1198,4 +1198,36 @@ SCENES = [
 🥶|freezer|n.|冷凍庫
 🍦|sundae|n.|聖代
 """),
+    ("pub", "au", "酒吧與小酒館", "🍺", "在澳洲 pub 點酒、看球、聚會時會用到的字", """
+🍺|beer|n.|啤酒
+🍷|wine|n.|葡萄酒
+🍏|cider|n.|蘋果酒
+🥤|soft drink|n.|汽水（無酒精飲料）
+🚰|tap|n.|（啤酒）生啤酒頭；水龍頭
+🍾|bottle|n.|瓶子
+🥫|can|n.|罐子
+🧑‍🍳|bartender|n.|酒保
+🪪|ID|n.|身分證件
+🚪|bouncer|n.|酒吧門口的保全
+🔁|round|n.|（請大家喝的）一輪
+🙋|shout|n.|請客（澳洲口語）
+🪑|stool|n.|高腳凳
+🍽️|bistro|n.|（pub 裡的）餐廳區
+🧾|tab|n.|記帳（最後一起付）
+🧊|ice|n.|冰塊
+🍋|lemon|n.|檸檬
+🥜|peanuts|n.|花生
+📺|screen|n.|螢幕
+🏉|match|n.|比賽
+🎤|trivia|n.|益智問答（trivia night）
+🎶|band|n.|樂團
+💃|dance|v.|跳舞
+🚕|taxi|n.|計程車
+🥴|drunk|adj.|喝醉的
+💧|water|n.|水
+🕐|closing time|n.|打烊時間
+🚫|underage|adj.|未成年的
+🧥|cloakroom|n.|衣帽間
+🍟|wedges|n.|楔形馬鈴薯塊
+"""),
 ]

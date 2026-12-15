@@ -824,3 +824,25 @@ Q: 「我想預約看醫生」？ || *I'd like to make an appointment with a doc
 Q: 「可以把預約改到星期五嗎？」 || *Could I move my appointment to Friday? || Could I change Friday my appointment? || Can my appointment Friday? || move／change … to＋時間。
 Q: 「取消要收費嗎？」 || *Is there a cancellation fee? || Is cancel money? || Do I pay for cancel? || cancellation fee＝取消費。
 Q: 訂餐廳位子比較自然的說法？ || *Can I book a table for two? || Can I make an appointment for a table? || Can I reserve two people chairs? || 餐廳用 book a table。
+
+=== split-bill|跟朋友吃飯、喝酒怎麼分帳|🧾|初級
+跟同事或室友出去吃飯，結帳時要不要平分、誰請客，有幾句很常用的說法。澳洲人還有一個特別的用法：shout（請客）。
+
+## 平分
+> Shall we split the bill? || 我們要不要平分？
+> Let's go halves. || 我們一人一半吧。
+> Can we pay separately, please? || 請問可以分開結帳嗎？
+
+## 請客
+> It's on me tonight. || 今晚我請。
+> My shout! || 這輪我請！（澳洲說法）
+> Thanks, I'll get the next one. || 謝謝，下一次換我請。
+
+## 澳洲酒吧的 round
+> We're doing rounds. It's your shout next. || 我們輪流買酒，下一輪換你請。
+
+TIP: 在澳洲酒吧跟朋友一起喝，常常是「一人請一輪（a round）」。如果你加入了，就要記得輪到你時說 My shout。不想參加可以說 I'll just get my own, thanks.
+Q: 「我們平分吧」？ || *Let's split the bill. || Let's break the bill. || Let's cut the money. || split the bill＝平分帳單。
+Q: 澳洲朋友說 It's your shout. 意思是？ || *輪到你請客了 || 你太大聲了 || 你要唱歌了 || shout 在澳洲口語是「請客」。
+Q: 「今天我請」？ || *It's on me. || It's in me. || It's for me pay. || It's on me＝我請客。
+Q: 在店裡請店員分開結帳？ || *Can we pay separately, please? || Can we pay alone? || Can we separate pay? || pay separately＝分開付。

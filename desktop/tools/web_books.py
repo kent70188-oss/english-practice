@@ -36,7 +36,8 @@ BOOKS = [
     ("seven-aussies", 4731, "Seven Little Australians", "七個澳洲小孩", "Ethel Turner", "中級", "1894 年的澳洲經典：雪梨一個大家庭裡七個調皮小孩的故事，可以看到以前澳洲的生活。"),
     ("call-wild", 215, "The Call of the Wild", "野性的呼喚", "Jack London", "中級", "家犬巴克被賣到阿拉斯加拉雪橇，慢慢找回野性。一百多頁，節奏很快。"),
     ("lawson", 7144, "While the Billy Boils", "亨利・勞森短篇集", "Henry Lawson", "中高級", "澳洲最有名的短篇作家，寫內陸叢林、剪羊毛工人、牧場的生活。用字比較老，有不少澳洲方言。"),
-    ("speeches-world", 0, "Speeches and Documents from Britain, Europe and Australia", "名言與名篇：英國、歐洲與澳洲", "伊莉莎白一世、約翰・鄧恩、潘克斯特等", "中高級", "伊莉莎白一世面對西班牙無敵艦隊的演說、〈沒有人是一座孤島〉、英國女性爭取投票權的演說、法國人權宣言、澳洲憲法前言。"),
+    ("speeches-world", 0, "Speeches and Documents from Britain, Europe and Australia", "名言與名篇：英國、歐洲與澳洲", "伊莉莎白一世、約翰・鄧恩等", "中高級", "伊莉莎白一世面對西班牙無敵艦隊的演說、〈沒有人是一座孤島〉、法國人權宣言、澳洲憲法前言。"),
+    ("speeches-asia", 0, "Speeches and Writings from Asia", "名言與名篇：亞洲", "辨喜、泰戈爾等", "中高級", "印度思想家辨喜在 1893 年芝加哥世界宗教大會上那句「美國的姊妹們、兄弟們」讓全場起立鼓掌；泰戈爾寫給印度的〈心無所懼的地方〉。"),
     ("speeches", 0, "Famous American Speeches and Documents", "名言與名篇：美國", "林肯、甘迺迪、小羅斯福、華盛頓等", "中高級", "蓋茲堡演說、美國獨立宣言、憲法前言、甘迺迪和小羅斯福的就職演說……英文裡最常被引用的句子大多出自這裡。短的一兩分鐘就能讀完。"),
     ("franklin", 148, "The Autobiography of Benjamin Franklin", "富蘭克林自傳", "Benjamin Franklin", "中級", "從印刷工學徒變成科學家、外交官和美國開國元勳，裡面有他有名的「13 項美德」自我修練法。"),
     ("up-from-slavery", 2376, "Up from Slavery", "從奴隸到教育家", "Booker T. Washington", "中級", "生下來就是奴隸的作者，一路半工半讀、最後創辦大學的親身經歷。句子平實，很勵志。"),
@@ -51,14 +52,15 @@ BOOKS = [
     ("bushido", 12096, "Bushido: The Soul of Japan", "武士道", "新渡戶稻造（原文就是英文，1900）", "中高級", "日本教育家新渡戶稻造用英文向西方人介紹武士道精神，他也是舊版五千日圓鈔票上的人。"),
     ("book-of-tea", 769, "The Book of Tea", "茶之書", "岡倉天心（原文就是英文，1906）", "中高級", "用英文寫給西方人看的東方美學經典，從一杯茶談到藝術和人生，篇幅短。"),
     ("gitanjali", 7164, "Gitanjali (Song Offerings)", "吉檀迦利：泰戈爾詩集", "Rabindranath Tagore（作者自己英譯）", "中級", "印度詩人泰戈爾靠這本詩集成為第一個拿到諾貝爾文學獎的亞洲人，一首一首短短的散文詩。"),
+    ("pankhurst", 34856, "My Own Story", "潘克斯特自傳：我的故事", "Emmeline Pankhurst（1914）", "中高級", "英國女性參政權運動領袖寫自己怎麼帶領女性爭取投票權：請願、遊行、坐牢、絕食。"),
     ("treasure-island", 120, "Treasure Island", "金銀島", "Robert Louis Stevenson", "中高級", "少年吉姆拿到藏寶圖，跟一群海盜出海找寶藏。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
 ABBR = r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bMs\.)(?<!\bMt\.)(?<!\bNo\.)"
 # 分類：沒寫的都是「經典小說」
-KIND = {"franklin": "傳記、自傳與思想", "up-from-slavery": "傳記、自傳與思想", "douglass": "傳記、自傳與思想", "meditations": "傳記、自傳與思想", "apology": "傳記、自傳與思想", "art-of-war": "傳記、自傳與思想", "analects": "傳記、自傳與思想", "bushido": "傳記、自傳與思想", "book-of-tea": "傳記、自傳與思想", "gitanjali": "經典詩歌",
-        "speeches": "名言與名篇", "speeches-world": "名言與名篇", "paterson": "經典詩歌"}
+KIND = {"franklin": "傳記、自傳與思想", "up-from-slavery": "傳記、自傳與思想", "douglass": "傳記、自傳與思想", "meditations": "傳記、自傳與思想", "apology": "傳記、自傳與思想", "art-of-war": "傳記、自傳與思想", "analects": "傳記、自傳與思想", "bushido": "傳記、自傳與思想", "book-of-tea": "傳記、自傳與思想", "gitanjali": "經典詩歌", "pankhurst": "傳記、自傳與思想",
+        "speeches": "名言與名篇", "speeches-world": "名言與名篇", "speeches-asia": "名言與名篇", "paterson": "經典詩歌"}
 
 # 名言與名篇：一篇一章。來源 pg:<古騰堡編號>、ws:<英文維基文庫標題>、text:<原文>（短的直接寫在這裡）
 GETTYSBURG = """Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.
@@ -69,11 +71,15 @@ But, in a larger sense, we can not dedicate—we can not consecrate—we can not
 PREAMBLE = """We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America."""
 DONNE = """No man is an island, entire of itself; every man is a piece of the continent, a part of the main. If a clod be washed away by the sea, Europe is the less, as well as if a promontory were, as well as if a manor of thy friend's or of thine own were. Any man's death diminishes me, because I am involved in mankind; and therefore never send to know for whom the bell tolls; it tolls for thee."""
 AU_PREAMBLE = """Whereas the people of New South Wales, Victoria, South Australia, Queensland, and Tasmania, humbly relying on the blessing of Almighty God, have agreed to unite in one indissoluble Federal Commonwealth under the Crown of the United Kingdom of Great Britain and Ireland, and under the Constitution hereby established."""
+TAGORE35 = """Where the mind is without fear and the head is held high; Where knowledge is free; Where the world has not been broken up into fragments by narrow domestic walls; Where words come out from the depth of truth; Where tireless striving stretches its arms towards perfection; Where the clear stream of reason has not lost its way into the dreary desert sand of dead habit; Where the mind is led forward by thee into ever-widening thought and action— Into that heaven of freedom, my Father, let my country awake."""
 COLLECTIONS = {
+    "speeches-asia": [
+        ("Response to Welcome, World's Parliament of Religions (1893) — Swami Vivekananda", "🇮🇳 辨喜：芝加哥世界宗教大會致詞（1893）", "ws:The Complete Works of Swami Vivekananda/Volume 1/Addresses at The Parliament of Religions/Response to Welcome"),
+        ("Where the Mind Is Without Fear (1912) — Rabindranath Tagore", "🇮🇳 泰戈爾：心無所懼的地方（1912）", "text:" + TAGORE35),
+    ],
     "speeches-world": [
         ("Speech to the Troops at Tilbury (1588) — Elizabeth I", "🇬🇧 伊莉莎白一世：提爾伯里演說（1588）", "ws:Speech to the Troops at Tilbury"),
         ("No Man Is an Island (1624) — John Donne", "🇬🇧 約翰・鄧恩：沒有人是一座孤島（1624）", "text:" + DONNE),
-        ("Freedom or Death (1913) — Emmeline Pankhurst", "🇬🇧 潘克斯特：不自由，毋寧死（女性參政權，1913）", "ws:Freedom or Death"),
         ("Declaration of the Rights of Man and of the Citizen (1789)", "🇫🇷 法國人權宣言（1789）", "ws:Declaration of the Rights of Man and of the Citizen"),
         ("Preamble to the Australian Constitution (1900)", "🇦🇺 澳洲憲法前言（1900）", "text:" + AU_PREAMBLE),
     ],
@@ -84,8 +90,8 @@ COLLECTIONS = {
         ("Inaugural Address (1961) — John F. Kennedy", "甘迺迪就職演說（1961）", "pg:3"),
         ("First Inaugural Address (1933) — Franklin D. Roosevelt", "小羅斯福第一次就職演說（1933）", "ws:Franklin Roosevelt's First Inaugural Address"),
         ("Second Inaugural Address (1865) — Abraham Lincoln", "林肯第二次就職演說（1865）", "ws:Abraham Lincoln's Second Inaugural Address"),
-        ("House Divided Speech (1858) — Abraham Lincoln", "林肯：分裂之家演說（1858）", "ws:House Divided Speech"),
-        ("The Emancipation Proclamation (1863)", "解放奴隸宣言（1863）", "ws:Emancipation Proclamation"),
+        ("House Divided Speech (1858) — Abraham Lincoln", "林肯：分裂之家演說（1858）", "ws:Life and Works of Abraham Lincoln/Volume 4/A House Divided Against Itself Cannot Stand"),
+        ("The Emancipation Proclamation (1863)", "解放奴隸宣言（1863）", "url:https://www.archives.gov/exhibits/featured-documents/emancipation-proclamation/transcript.html|By the President of the United States|Secretary of State"),
         ("Give Me Liberty, or Give Me Death! (1775) — Patrick Henry", "派翠克・亨利：不自由，毋寧死（1775）", "pg:6"),
         ("Farewell Address (1796) — George Washington", "華盛頓告別演說（1796）", "ws:Washington's Farewell Address"),
     ],
@@ -110,6 +116,120 @@ def wiki_clean(t):
     return t
 
 
+# ---------- 用 HTML 版切章節（古騰堡的 HTML 有 h2／h3 標題，比純文字可靠）----------
+from html.parser import HTMLParser
+
+BLOCK = {"p", "h1", "h2", "h3", "h4", "h5", "dd", "li", "blockquote"}
+SKIP = {"table", "pre", "script", "style", "head", "title", "nav"}
+
+
+class Blocks(HTMLParser):
+    """HTML → [(種類, 文字)]；種類是 h1～h5 或 p。表格（多半是目錄）、pre、頁首頁尾、維基文庫的導覽框都跳過"""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.buf, self.kind, self.skip, self.stack = [], [], None, 0, []
+
+    def flush(self):
+        t = re.sub(r"\s+", " ", "".join(self.buf)).strip()
+        if t and self.kind:
+            self.out.append((self.kind, t))
+        self.buf, self.kind = [], None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        cls = (a.get("class") or "") + " " + (a.get("id") or "")
+        bad = tag in SKIP or re.search(r"pg-header|pg-footer|pgheader|toc|wst-header|ws-header|headertemplate|ws-noexport|mw-editsection|reference|noprint|footnote|pagenum|catlinks", cls)
+        if tag in ("br", "img", "hr", "meta", "link", "input"):
+            if tag == "br":
+                self.buf.append(" ")
+            return
+        self.stack.append(bool(bad))
+        if bad:
+            self.skip += 1
+            return
+        if self.skip:
+            return
+        if tag in BLOCK or (tag == "div" and "stanza" in cls):
+            self.flush()
+            self.kind = tag if tag.startswith("h") else "p"
+
+    def handle_endtag(self, tag):
+        if tag in ("br", "img", "hr", "meta", "link", "input"):
+            return
+        if not self.stack:
+            return
+        bad = self.stack.pop()
+        if bad:
+            self.skip -= 1
+            return
+        if not self.skip and (tag in BLOCK or tag == "div"):
+            self.flush()
+
+    def handle_data(self, d):
+        if not self.skip and self.kind:
+            self.buf.append(d)
+
+
+def html_blocks(html):
+    a = re.search(r"\*\*\*\s*START OF (THE|THIS) PROJECT GUTENBERG[^*]*\*\*\*", html, re.I)
+    b = re.search(r"\*\*\*\s*END OF (THE|THIS) PROJECT GUTENBERG", html, re.I)
+    if a:
+        html = html[a.end():b.start() if b else len(html)]
+    p = Blocks()
+    p.feed(html)
+    p.flush()
+    return [(k, t) for k, t in p.out if not re.fullmatch(r"[\W\d_]*", t) and not re.match(r"^\[?(illustration|picture|footnote)", t, re.I)]
+
+
+def html_chapters(blocks):
+    """選一層標題（h2、h3 或 h4）當章節：選切出最多「300 字以上的章」的那層"""
+    best = []
+    for lv in ("h2", "h3", "h4"):
+        chaps, cur = [], None
+        for i, (k, t) in enumerate(blocks):
+            if k == lv:
+                cur = {"title": t, "paras": [], "words": 0}
+                chaps.append(cur)
+            elif cur is None:
+                continue
+            elif k.startswith("h") and k > lv and not cur["paras"] and len(t) < 90 and " — " not in cur["title"]:
+                cur["title"] += " — " + t  # 下一行的章名
+            elif k.startswith("h") and k < lv:
+                cur = None  # PART 標題之類的上層標題，不算內文
+            else:
+                cur["paras"].append(t)
+                cur["words"] += len(t.split())
+        merged = []
+        for c in chaps:
+            if c["words"] < 300:
+                if merged:
+                    merged[-1]["paras"] += [c["title"]] + c["paras"]
+                    merged[-1]["words"] += c["words"]
+                continue
+            merged.append(c)
+        if len(merged) > len(best):
+            best = merged
+    return best
+
+
+def fetch_html(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "english-practice-app (learning; contact via GitHub)"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def gutenberg_html_chapters(n):
+    for url in (f"https://www.gutenberg.org/cache/epub/{n}/pg{n}-images.html", f"https://www.gutenberg.org/files/{n}/{n}-h/{n}-h.htm"):
+        try:
+            ch = html_chapters(html_blocks(fetch_html(url)))
+            if ch:
+                return ch
+        except Exception:  # noqa: BLE001
+            continue
+    return []
+
+
 def fetch_part(src):
     kind, _, v = src.partition(":")
     if kind == "text":
@@ -117,14 +237,20 @@ def fetch_part(src):
     if kind == "pg":
         return strip_gutenberg(fetch_text(int(v)))
     if kind == "ws":
-        url = "https://en.wikisource.org/w/index.php?" + urllib.parse.urlencode({"title": v, "action": "raw"})
-        req = urllib.request.Request(url, headers={"User-Agent": "english-practice-app (learning; contact via GitHub)"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            raw = r.read().decode("utf-8", errors="replace")
-        m = re.match(r"#REDIRECT\s*\[\[([^\]]+)\]\]", raw, re.I)
-        if m:
-            return fetch_part("ws:" + m.group(1))
-        return wiki_clean(raw)
+        url = "https://en.wikisource.org/w/index.php?" + urllib.parse.urlencode({"title": v, "action": "render"})
+        return "\n\n".join(t for k, t in html_blocks(fetch_html(url)) if k == "p" or (k.startswith("h") and False))
+    if kind == "url":
+        # url:<網址>|<從這句開始>|<到這句結束>（美國政府網站等公共領域文件）
+        u, _, rest = v.partition("|")
+        start, _, end = rest.partition("|")
+        ps = [t for k, t in html_blocks(fetch_html(u)) if k == "p"]
+        if start:
+            ps = ps[next((i for i, t in enumerate(ps) if t.startswith(start)), 0):]
+        if end:
+            j = next((i for i, t in enumerate(ps) if end in t), None)
+            if j is not None:
+                ps = ps[:j + 1]
+        return "\n\n".join(ps)
     raise ValueError(src)
 
 
@@ -156,7 +282,12 @@ def build_collection(root, bid):
 
 # 有些書的章節標題格式比較特別：(額外的標題規則, 版本)；改了規則就把版本加 1，那本書會重新下載切章節
 CAPS = r"^[A-Z][A-Z'’\"“” ,.!?&-]{3,60}$"  # 全大寫的篇名（短篇集：THE HAPPY PRINCE、MOWGLI'S BROTHERS）
-SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "happy-prince": (CAPS, 1), "four-million": (CAPS, 1), "jungle-book": (CAPS, 1), "meditations": (r"^THE (FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH) BOOK\.?$", 1), "speeches": (None, 1), "apology": (CAPS, 1), "tolstoy": (CAPS, 1), "chekhov": (CAPS, 1)}
+SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-million": (CAPS, 1), "apology": (CAPS, 1),
+           # 第一次用純文字切錯的，改用 HTML 版重抓（版本 2）
+           "happy-prince": (None, 2), "jungle-book": (None, 2), "meditations": (None, 2), "tolstoy": (None, 2), "chekhov": (None, 2),
+           "bushido": (None, 2), "analects": (None, 2), "aesop": (None, 2), "franklin": (None, 2), "paterson": (None, 2),
+           "douglass": (None, 2), "dot-kangaroo": (None, 2), "gitanjali": ("PARTS", 2),
+           "speeches": (None, 2), "speeches-world": (None, 2)}
 
 SENT_RE = re.compile(ABBR + r"(?:(?<=[.!?])|(?<=[.!?][\"'”’)]))\s+(?=[\"'“‘(]*[A-Z])")
 
@@ -198,8 +329,10 @@ def is_subtitle(t):
 def split_chapters(text, extra=None):
     """找章節標題（Chapter I、STAVE ONE、I. A SCANDAL IN BOHEMIA…）；目錄裡的標題後面沒什麼內容，會被丟掉"""
     lines = text.split("\n")
+    if extra == "PARTS":  # 不找標題，直接每段約 2500 字切開（詩集、沒有章節的書）
+        extra, lines = None, []
     xre = re.compile(extra) if extra else None
-    heads = [i for i, l in enumerate(lines) if len(l.strip()) < 80 and (HEAD_RE.match(l.strip()) or (xre and xre.match(l.strip()))) and (i == 0 or not lines[i - 1].strip())]
+    heads = [] if not lines else [i for i, l in enumerate(lines) if len(l.strip()) < 80 and (HEAD_RE.match(l.strip()) or (xre and xre.match(l.strip()))) and (i == 0 or not lines[i - 1].strip())]
     chaps = []
     for k, i in enumerate(heads):
         j = heads[k + 1] if k + 1 < len(heads) else len(lines)
@@ -245,8 +378,10 @@ def sentences(p):
 
 
 def build_book(root, bid, n):
-    text = strip_gutenberg(fetch_text(n))
-    chaps = split_chapters(text, SPECIAL.get(bid, (None, 1))[0])
+    rx = SPECIAL.get(bid, (None, 1))[0]
+    chaps = [] if rx else gutenberg_html_chapters(n)
+    if len(chaps) < 2:  # HTML 版切不出來，或這本書有指定純文字的標題規則
+        chaps = split_chapters(strip_gutenberg(fetch_text(n)), rx) or chaps
     if (root / bid).exists():
         for f in (root / bid).glob("*.json"):
             f.unlink()

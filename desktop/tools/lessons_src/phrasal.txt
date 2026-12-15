@@ -384,3 +384,27 @@ Q: 「他們分手了」？ || *They broke up. || They broke down. || They broke
 Q: 「有人闖進我們家」？ || *Someone broke into our house. || Someone broke up our house. || Someone broke out our house. || 闖入：break into＋地方。
 Q: 「我的車拋錨了」？ || *My car broke down. || My car broke up. || My car broke out. || 機器、車子故障：break down。
 Q: 「倉庫發生火災」？ || *A fire broke out in the warehouse. || A fire broke into the warehouse. || A fire broke down in the warehouse. || 火災、疾病爆發：break out。
+
+=== set-phrasal|set 的片語：set up、set off、set out|🧭|初級
+set 是「放置、設定」，加上介系詞後常用在「設立、出發、引起」這些意思，旅行和工作都會用到。
+
+## set up：設立、安裝、安排
+> I need to set up a bank account. || 我需要開一個銀行帳戶。
+> Can you help me set up the new printer? || 你可以幫我安裝新的印表機嗎？
+> Let's set up a meeting for Monday. || 我們安排星期一開會吧。
+
+## set off：出發；觸發（警報）
+> We set off for Uluru at 5 a.m. || 我們早上五點出發去烏魯魯。
+> The smoke from the toast set off the fire alarm. || 烤吐司的煙觸發了火災警報。
+
+## set out：出發；開始著手
+> They set out to drive around Australia. || 他們出發要開車環澳洲。
+
+## set back：延誤、讓……退步
+> The rain set us back two days. || 下雨讓我們延誤了兩天。
+
+TIP: set off 和 set out 都可以說「出發」；set off 比較常用在「一段旅程開始」，set out 常接 to＋動詞，強調「出發去做某件事」。
+Q: 「我要開一個帳戶」？ || *I need to set up an account. || I need to set off an account. || I need to set out an account. || 設立、開設：set up。
+Q: 「我們七點出發」？ || *We set off at seven. || We set up at seven. || We set back at seven. || 出發：set off。
+Q: 「煙觸發了警報」？ || *The smoke set off the alarm. || The smoke set up the alarm. || The smoke set out the alarm. || 觸發警報：set off。
+Q: 「暴風雨讓工程延誤一週」？ || *The storm set the project back a week. || The storm set the project off a week. || The storm set up the project a week. || 延誤：set back。

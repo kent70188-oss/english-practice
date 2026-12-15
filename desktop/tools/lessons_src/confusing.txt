@@ -474,3 +474,24 @@ Q: 「我最近很忙」？ || *I've been busy lately. || I've been busy late. |
 Q: 「我昨天很晚才睡」？ || *I went to bed late yesterday. || I went to bed lately yesterday. || I went to bed later yesterday. || 很晚＝late；lately 是最近。
 Q: 「我待會再打給你」？ || *I'll call you later. || I'll call you lately. || I'll call you late. || 待會、之後＝later。
 Q: 「三年後，她搬到雪梨」？ || *Three years later, she moved to Sydney. || Three years lately, she moved to Sydney. || Three years late, she moved to Sydney. || 一段時間之後＝… later。
+
+=== rob-steal|rob 和 steal（搶、偷）|🦹|初級
+中文都可以說「被偷、被搶」，但英文 rob 和 steal 後面接的東西不一樣：steal 接「東西」，rob 接「人或地方」。
+
+## steal＋東西
+> Someone stole my bike from outside the hostel. || 有人把我放在青年旅館外面的腳踏車偷走了。
+> My wallet was stolen on the train. || 我的錢包在火車上被偷了。
+
+## rob＋人／地方（of＋東西）
+> Two men robbed a bank in the city. || 兩個男人搶了市區的一間銀行。
+> They robbed him of his phone. || 他們搶走他的手機。
+
+## 被偷了怎麼說最自然
+> I had my bag stolen. || 我的包包被偷了。
+> I got robbed last night. || 我昨晚被搶了。
+
+TIP: 被偷了說 My phone was stolen 或 I had my phone stolen；不要說 I was stolen（意思會變成「我被偷走了」）。去報案可以說 I'd like to report a theft.
+Q: 「我的手機被偷了」？ || *My phone was stolen. || I was stolen my phone. || My phone was robbed. || steal 接東西：東西 was stolen。
+Q: 「他們搶了那間加油站」？ || *They robbed the petrol station. || They stole the petrol station. || They robbed from the petrol station money. || rob 接地方或人。
+Q: 「我昨晚被搶了」？ || *I got robbed last night. || I got stolen last night. || I stole last night. || 人被搶：get robbed／be robbed。
+Q: 去警察局報案說？ || *I'd like to report a theft. || I want to say steal. || I am stolen, please help. || report a theft＝報竊案。

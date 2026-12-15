@@ -51,6 +51,12 @@ export const QUOTES = [
   { q: 'Not for oneself.', who: '美國菲利普斯中學（Phillips Academy、Phillips Exeter Academy）校訓', src: '拉丁文 Non Sibi，1778 起', zh: '不為自己。', bg: '美國歷史最悠久的兩所寄宿高中共用的校訓，意思是學到的東西要拿來幫助別人。', w: [['oneself', '自己']] },
   { q: 'The end depends upon the beginning.', who: '菲利普斯中學（Phillips Academy Andover）校訓', src: '拉丁文 Finis Origine Pendet', zh: '結果取決於開始。', bg: '高中時打下的基礎，決定以後能走多遠。depend upon 跟 depend on 一樣，upon 比較正式。', w: [['depend upon', '取決於'], ['origin', '起源']] },
   { q: 'Be ashamed to die until you have won some victory for humanity.', who: 'Horace Mann', src: '安提阿學院畢業典禮致詞，1859', zh: '在你為人類贏得某種勝利之前，死去是可恥的。', bg: '賀拉斯・曼是「美國公立教育之父」，推動讓每個孩子都能免費上學。這是他過世前幾個星期對畢業生說的話。', w: [['ashamed', '羞愧的'], ['victory', '勝利'], ['humanity', '人類']] },
+  // ---- 亞洲、中東 ----
+  { q: 'Where the mind is without fear and the head is held high; where knowledge is free.', who: 'Rabindranath Tagore', src: '《吉檀迦利》第 35 首，1912（作者自己英譯）', zh: '在那心中無所畏懼、頭抬得高高的地方；在那知識自由的地方。', bg: '泰戈爾是第一位得到諾貝爾文學獎的亞洲人。這首詩是他對印度未來的祈願，常在印度學校朗讀。', w: [['held high', '高高抬起'], ['knowledge', '知識']] },
+  { q: 'Arise, awake, and stop not till the goal is reached.', who: 'Swami Vivekananda', src: '印度巡迴演講，1897（取自古印度經典《羯陀奧義書》）', zh: '起來，醒來，不達目標絕不停止。', bg: '辨喜把古老經典裡的一句話變成鼓勵年輕人的口號。stop not 是古典的否定說法，現在說 don\'t stop。', w: [['arise', '起來'], ['awake', '醒來'], ['goal', '目標']] },
+  { q: 'If you know the enemy and know yourself, you need not fear the result of a hundred battles.', who: '孫子', src: '《孫子兵法・謀攻篇》，Lionel Giles 英譯，1910', zh: '知己知彼，百戰不殆。', bg: '兩千五百年前的兵法，現在常被用在商業、運動和考試準備上：先了解對手，也了解自己。need not＝不必。', w: [['enemy', '敵人'], ['need not', '不必'], ['battle', '戰役']] },
+  { q: 'Teaism is a cult founded on the adoration of the beautiful among the sordid facts of everyday existence.', who: '岡倉天心', src: '《茶之書》第一章，1906（原文就是英文）', zh: '茶道是一種信仰，建立在對平凡瑣碎日常裡「美」的崇敬之上。', bg: '日本美術家岡倉天心在美國波士頓用英文寫下這本書，向西方介紹東方的美學。cult 在這裡是「崇拜、信仰」，不是邪教。', w: [['adoration', '崇敬'], ['sordid', '骯髒的、不堪的'], ['existence', '存在、生活']] },
+  { q: 'Your children are not your children. They are the sons and daughters of Life\'s longing for itself.', who: 'Kahlil Gibran', src: '《先知》〈論孩子〉，1923', zh: '你的孩子不是你的孩子，他們是「生命」對自身渴望所生的兒女。', bg: '黎巴嫩出生、在美國生活的紀伯倫用英文寫成《先知》，是二十世紀最暢銷的詩集之一。', w: [['longing', '渴望'], ['itself', '它自己']] },
 ];
 
 const todayIdx = (skip = 0) => {

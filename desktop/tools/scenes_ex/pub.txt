@@ -1,0 +1,30 @@
+beer|Can I get a beer on tap, please? || 可以給我一杯生啤酒嗎？
+wine|Would you like red or white wine? || 你要紅酒還是白酒？
+cider|I'll have an apple cider, thanks. || 我要一杯蘋果酒，謝謝。
+soft drink|I'm driving, so I'll just have a soft drink. || 我要開車，所以喝汽水就好。
+tap|Which beers do you have on tap? || 你們有哪些生啤酒？
+bottle|We'll share a bottle of wine. || 我們要一起喝一瓶酒。
+can|They only sell cans at the bottle shop near the beach. || 海邊那間酒類專賣店只賣罐裝的。
+bartender|The bartender asked if I wanted a straw. || 酒保問我要不要吸管。
+ID|You'll need to show your ID to get in. || 你要出示證件才能進去。
+bouncer|The bouncer checked everyone's ID at the door. || 門口的保全檢查每個人的證件。
+round|Let's get another round before we go. || 走之前我們再來一輪吧。
+shout|Put your money away, this one's my shout. || 把錢收起來，這輪我請。
+stool|There are two free stools at the bar. || 吧台有兩張空的高腳凳。
+bistro|The bistro serves a cheap steak on Tuesdays. || 那間酒吧的餐廳每週二有便宜牛排。
+tab|Can I start a tab? || 我可以先記帳嗎？
+ice|No ice in mine, please. || 我的不要加冰。
+lemon|Would you like a slice of lemon in your water? || 你的水要加一片檸檬嗎？
+peanuts|They put a bowl of peanuts on the table. || 他們在桌上放了一碗花生。
+screen|The footy is on the big screen tonight. || 今晚大螢幕會播足球。
+match|We watched the match at the local pub. || 我們在附近的酒吧看比賽。
+trivia|Do you want to join our team for trivia night? || 你要加入我們這隊參加益智問答之夜嗎？
+band|A local band plays every Friday. || 每週五有本地樂團表演。
+dance|Nobody wanted to dance until the band started. || 樂團開始表演之前沒人想跳舞。
+taxi|Let's share a taxi home. || 我們一起搭計程車回家吧。
+drunk|He was too drunk to be served another beer. || 他喝太醉了，酒吧不再賣酒給他。
+water|Can I have a jug of water for the table? || 可以給我們這桌一壺水嗎？
+closing time|It's almost closing time, so last drinks. || 快打烊了，最後一輪點酒。
+underage|They won't serve you if you look underage. || 你看起來未成年的話，他們不會賣酒給你。
+cloakroom|You can leave your jacket in the cloakroom. || 你可以把外套放在衣帽間。
+wedges|We ordered a bowl of wedges with sour cream. || 我們點了一份附酸奶油的馬鈴薯塊。

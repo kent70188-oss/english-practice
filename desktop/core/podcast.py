@@ -78,6 +78,9 @@ FEEDS = [
     {"id": "eng-please", "group": "general", "name": "English, please（中級、語速適中的各類主題）", "level": "中級", "url": "itunes:1717271007|English, please|please"},
     {"id": "adept", "group": "general", "name": "Adept English（Learn English Through Listening，附文字稿）", "level": "中級", "url": "itunes:1134891957|Learn English Through Listening|listening"},
     {"id": "coffee-break", "group": "general", "name": "Coffee Break English（每集約 15 分鐘的英文課）", "level": "初中級", "url": "itunes:1500388439|Coffee Break English|coffee break"},
+    {"id": "miss-honey", "group": "general", "name": "Miss Honey: Slow English Podcast（慢速日常對話）", "level": "初中級", "url": "itunes-search:Miss Honey Slow English Podcast|miss honey"},
+    {"id": "easy-stories", "group": "general", "name": "Easy English Stories（Oliver 慢慢唸故事、解釋單字）", "level": "初中級", "url": "itunes:1796817461|Easy English Stories|stories"},
+    {"id": "listening-time", "group": "general", "name": "Listening Time: English Practice（各種主題的聽力練習）", "level": "中級", "url": "itunes-search:Listening Time English Practice Sonoro|listening time"},
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
 ]
 GROUPS = {"general": "英語 Podcast", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}

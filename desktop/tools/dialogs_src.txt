@@ -373,3 +373,17 @@ O: The jerky isn't allowed, I'm afraid. I'll need to take it. || 恐怕肉乾不
 R: *That's fine, no problem. Will I get a fine? || 沒關係，沒問題。我會被罰款嗎？ || But it's a present from my mum! || Can I eat it here quickly? || 有申報的東西被沒收是正常的，配合就好；可以順便確認會不會被罰。
 O: No, you declared it, so there's no fine. The noodles are OK. || 不會，你有申報，所以不會罰款。泡麵可以帶。
 R: *Great, thanks for checking. Have a good day! || 太好了，謝謝你幫我確認。祝你有美好的一天！ || OK. Bye. || Next time I won't tick yes. || 有禮貌地道謝結束。記得：有申報就不會罰，沒申報被查到才會罰。
+
+=== rbt|開車遇到酒測臨檢|🚓|警察
+你晚上開車回家，路邊有警察在做隨機酒測（Random Breath Test，RBT），示意你停車。澳洲到處都有這種臨檢，很常見。
+
+O: Good evening. This is a random breath test. Have you had anything to drink tonight? || 晚安，這是隨機酒測。你今晚有喝酒嗎？
+R: *No, officer, nothing at all. || 沒有，警官，完全沒喝。 || Why? Did I do something wrong? || I don't know. || 直接、清楚回答問題就好。RBT 是隨機的，不代表你做錯事。
+O: OK. Can I see your licence, please? || 好。請給我看你的駕照。
+R: *Sure. Here's my licence and my international driving permit. || 好的，這是我的駕照和國際駕照。 || I left it at home, sorry. || Is my passport OK instead? || 用外國駕照開車時要隨身帶著原本的駕照，通常也要帶國際駕照或英文翻譯。
+O: Thanks. I need you to blow into this until I say stop. || 謝謝。請你對著這個吹氣，直到我說停。
+R: *No problem. Like this? || 沒問題，這樣嗎？ || Do I have to? || Can I just tell you I'm OK? || RBT 不能拒絕，拒絕吹氣是違法的，乖乖配合最好。
+O: That's fine, you're under the limit. Are you on a working holiday? || 沒問題，你沒有超標。你是來打工度假的嗎？
+R: *Yes, I'm working on a farm near here. || 對，我在這附近的農場工作。 || Yes, but I don't pay tax. || Maybe. || 簡單誠實地回答。
+O: Great. Drive safely, and watch out for kangaroos on this road at night. || 很好。開車小心，這條路晚上要注意袋鼠。
+R: *Will do. Thanks, officer. Have a good night. || 會的，謝謝警官，晚安。 || Kangaroos? Are you joking? || OK bye. || 客氣道謝結束。澳洲鄉下晚上真的很常有袋鼠衝出來。
