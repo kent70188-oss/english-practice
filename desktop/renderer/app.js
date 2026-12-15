@@ -717,7 +717,7 @@ async function renderBooks(box, chips) {
   let html;
   if (!BK.book) {
     html = BK.err ? `<p class="muted">${esc(BK.err)}</p>` : `<p class="muted bk-note">這些都是版權已經過期（公共領域）的經典小說、自傳和有名的演說文件，可以合法免費閱讀；哈利波特這類還有版權的書不能放進來。點句子看中文，反白單字查字典。</p>
-      ${['名言與名篇', '傳記與自傳', '經典小說'].map((k) => [k, books.filter((b) => (b.kind || '經典小說') === k)]).filter(([, bs]) => bs.length).map(([k, bs]) => `<h3 class="bk-kind">${k}</h3><div class="bk-list">${bs.map((b) => {
+      ${['名言與名篇', '傳記、自傳與思想', '經典詩歌', '經典小說'].map((k) => [k, books.filter((b) => (b.kind || '經典小說') === k)]).filter(([, bs]) => bs.length).map(([k, bs]) => `<h3 class="bk-kind">${k}</h3><div class="bk-list">${bs.map((b) => {
         const done = b.chapters.filter((c) => isSeen(`bk:${b.id}:${c.n}`)).length;
         const zh = Math.round(100 * b.chapters.reduce((a, c) => a + (c.done || 0) * c.lines, 0) / Math.max(1, b.chapters.reduce((a, c) => a + c.lines, 0)));
         return `<button class="bk-card" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><small>${esc(b.level)}　${b.chapters.length} 章　中文翻好 ${zh}%${done ? `　讀完 ${done} 章` : ''}</small><span class="bk-desc">${esc(b.desc)}</span></button>`;

@@ -36,18 +36,29 @@ BOOKS = [
     ("seven-aussies", 4731, "Seven Little Australians", "七個澳洲小孩", "Ethel Turner", "中級", "1894 年的澳洲經典：雪梨一個大家庭裡七個調皮小孩的故事，可以看到以前澳洲的生活。"),
     ("call-wild", 215, "The Call of the Wild", "野性的呼喚", "Jack London", "中級", "家犬巴克被賣到阿拉斯加拉雪橇，慢慢找回野性。一百多頁，節奏很快。"),
     ("lawson", 7144, "While the Billy Boils", "亨利・勞森短篇集", "Henry Lawson", "中高級", "澳洲最有名的短篇作家，寫內陸叢林、剪羊毛工人、牧場的生活。用字比較老，有不少澳洲方言。"),
-    ("speeches", 0, "Famous Speeches and Documents", "名言與名篇：改變歷史的演說和文件", "林肯、甘迺迪、小羅斯福、華盛頓等", "中高級", "蓋茲堡演說、美國獨立宣言、憲法前言、甘迺迪和小羅斯福的就職演說……英文裡最常被引用的句子大多出自這裡。短的一兩分鐘就能讀完。"),
+    ("speeches-world", 0, "Speeches and Documents from Britain, Europe and Australia", "名言與名篇：英國、歐洲與澳洲", "伊莉莎白一世、約翰・鄧恩、潘克斯特等", "中高級", "伊莉莎白一世面對西班牙無敵艦隊的演說、〈沒有人是一座孤島〉、英國女性爭取投票權的演說、法國人權宣言、澳洲憲法前言。"),
+    ("speeches", 0, "Famous American Speeches and Documents", "名言與名篇：美國", "林肯、甘迺迪、小羅斯福、華盛頓等", "中高級", "蓋茲堡演說、美國獨立宣言、憲法前言、甘迺迪和小羅斯福的就職演說……英文裡最常被引用的句子大多出自這裡。短的一兩分鐘就能讀完。"),
     ("franklin", 148, "The Autobiography of Benjamin Franklin", "富蘭克林自傳", "Benjamin Franklin", "中級", "從印刷工學徒變成科學家、外交官和美國開國元勳，裡面有他有名的「13 項美德」自我修練法。"),
     ("up-from-slavery", 2376, "Up from Slavery", "從奴隸到教育家", "Booker T. Washington", "中級", "生下來就是奴隸的作者，一路半工半讀、最後創辦大學的親身經歷。句子平實，很勵志。"),
     ("douglass", 23, "Narrative of the Life of Frederick Douglass", "道格拉斯自述", "Frederick Douglass", "中高級", "一個奴隸偷偷學會讀寫、最後逃到自由的真實故事，篇幅短。"),
     ("meditations", 2680, "Meditations", "沉思錄", "Marcus Aurelius（George Long 英譯，1862）", "中高級", "羅馬皇帝寫給自己的筆記，一則一則很短，很多句子本身就是名言。"),
+    ("apology", 1656, "Apology (Socrates' Defence)", "蘇格拉底的申辯", "Plato（Benjamin Jowett 英譯）", "中高級", "西元前 399 年，蘇格拉底在雅典法庭上替自己辯護，「未經檢視的人生不值得活」就出自這裡。前面是譯者的導讀，後面是申辯本文。"),
+    ("tolstoy", 6157, "What Men Live By, and Other Tales", "托爾斯泰短篇集：人靠什麼活", "Leo Tolstoy（Louise 和 Aylmer Maude 英譯）", "中級", "俄國文豪托爾斯泰寫給一般人看的寓言式短篇，句子簡單、意思很深。"),
+    ("chekhov", 13415, "The Lady with the Dog and Other Stories", "契訶夫短篇集：帶小狗的女士", "Anton Chekhov（Constance Garnett 英譯）", "中高級", "俄國短篇小說大師契訶夫的代表作，寫平凡人的心情，結尾常常留白。"),
+    ("paterson", 213, "The Man from Snowy River and Other Verses", "雪河來的人：班卓・派特森詩集", "A. B. 'Banjo' Paterson", "中級", "澳洲最有名的詩人，寫叢林、牧場、騎馬的人。〈Waltzing Matilda〉也是他寫的（在另一本詩集）。押韻、節奏感強，很適合朗讀。"),
+    ("analects", 3330, "The Analects of Confucius", "論語（英譯）", "Confucius（James Legge 英譯）", "中高級", "中英對照讀論語：看十九世紀的英國漢學家怎麼把「學而時習之」翻成英文，最能學到用英文講抽象概念。"),
+    ("art-of-war", 132, "The Art of War", "孫子兵法（英譯）", "Sun Tzu（Lionel Giles 英譯，1910）", "中高級", "全世界商學院、軍校都在讀的兵書，英文版很多句子被拿來講商業和人生策略。"),
+    ("bushido", 12096, "Bushido: The Soul of Japan", "武士道", "新渡戶稻造（原文就是英文，1900）", "中高級", "日本教育家新渡戶稻造用英文向西方人介紹武士道精神，他也是舊版五千日圓鈔票上的人。"),
+    ("book-of-tea", 769, "The Book of Tea", "茶之書", "岡倉天心（原文就是英文，1906）", "中高級", "用英文寫給西方人看的東方美學經典，從一杯茶談到藝術和人生，篇幅短。"),
+    ("gitanjali", 7164, "Gitanjali (Song Offerings)", "吉檀迦利：泰戈爾詩集", "Rabindranath Tagore（作者自己英譯）", "中級", "印度詩人泰戈爾靠這本詩集成為第一個拿到諾貝爾文學獎的亞洲人，一首一首短短的散文詩。"),
     ("treasure-island", 120, "Treasure Island", "金銀島", "Robert Louis Stevenson", "中高級", "少年吉姆拿到藏寶圖，跟一群海盜出海找寶藏。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
 ABBR = r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bMs\.)(?<!\bMt\.)(?<!\bNo\.)"
 # 分類：沒寫的都是「經典小說」
-KIND = {"franklin": "傳記與自傳", "up-from-slavery": "傳記與自傳", "douglass": "傳記與自傳", "meditations": "傳記與自傳", "speeches": "名言與名篇"}
+KIND = {"franklin": "傳記、自傳與思想", "up-from-slavery": "傳記、自傳與思想", "douglass": "傳記、自傳與思想", "meditations": "傳記、自傳與思想", "apology": "傳記、自傳與思想", "art-of-war": "傳記、自傳與思想", "analects": "傳記、自傳與思想", "bushido": "傳記、自傳與思想", "book-of-tea": "傳記、自傳與思想", "gitanjali": "經典詩歌",
+        "speeches": "名言與名篇", "speeches-world": "名言與名篇", "paterson": "經典詩歌"}
 
 # 名言與名篇：一篇一章。來源 pg:<古騰堡編號>、ws:<英文維基文庫標題>、text:<原文>（短的直接寫在這裡）
 GETTYSBURG = """Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.
@@ -56,7 +67,16 @@ Now we are engaged in a great civil war, testing whether that nation, or any nat
 
 But, in a larger sense, we can not dedicate—we can not consecrate—we can not hallow—this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. The world will little note, nor long remember what we say here, but it can never forget what they did here. It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. It is rather for us to be here dedicated to the great task remaining before us—that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion—that we here highly resolve that these dead shall not have died in vain—that this nation, under God, shall have a new birth of freedom—and that government of the people, by the people, for the people, shall not perish from the earth."""
 PREAMBLE = """We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America."""
+DONNE = """No man is an island, entire of itself; every man is a piece of the continent, a part of the main. If a clod be washed away by the sea, Europe is the less, as well as if a promontory were, as well as if a manor of thy friend's or of thine own were. Any man's death diminishes me, because I am involved in mankind; and therefore never send to know for whom the bell tolls; it tolls for thee."""
+AU_PREAMBLE = """Whereas the people of New South Wales, Victoria, South Australia, Queensland, and Tasmania, humbly relying on the blessing of Almighty God, have agreed to unite in one indissoluble Federal Commonwealth under the Crown of the United Kingdom of Great Britain and Ireland, and under the Constitution hereby established."""
 COLLECTIONS = {
+    "speeches-world": [
+        ("Speech to the Troops at Tilbury (1588) — Elizabeth I", "🇬🇧 伊莉莎白一世：提爾伯里演說（1588）", "ws:Speech to the Troops at Tilbury"),
+        ("No Man Is an Island (1624) — John Donne", "🇬🇧 約翰・鄧恩：沒有人是一座孤島（1624）", "text:" + DONNE),
+        ("Freedom or Death (1913) — Emmeline Pankhurst", "🇬🇧 潘克斯特：不自由，毋寧死（女性參政權，1913）", "ws:Freedom or Death"),
+        ("Declaration of the Rights of Man and of the Citizen (1789)", "🇫🇷 法國人權宣言（1789）", "ws:Declaration of the Rights of Man and of the Citizen"),
+        ("Preamble to the Australian Constitution (1900)", "🇦🇺 澳洲憲法前言（1900）", "text:" + AU_PREAMBLE),
+    ],
     "speeches": [
         ("The Gettysburg Address (1863) — Abraham Lincoln", "林肯：蓋茲堡演說（1863）", "text:" + GETTYSBURG),
         ("Preamble to the Constitution (1787)", "美國憲法前言（1787）", "text:" + PREAMBLE),
@@ -136,7 +156,7 @@ def build_collection(root, bid):
 
 # 有些書的章節標題格式比較特別：(額外的標題規則, 版本)；改了規則就把版本加 1，那本書會重新下載切章節
 CAPS = r"^[A-Z][A-Z'’\"“” ,.!?&-]{3,60}$"  # 全大寫的篇名（短篇集：THE HAPPY PRINCE、MOWGLI'S BROTHERS）
-SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "happy-prince": (CAPS, 1), "four-million": (CAPS, 1), "jungle-book": (CAPS, 1), "meditations": (r"^THE (FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH) BOOK\.?$", 1), "speeches": (None, 1)}
+SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "happy-prince": (CAPS, 1), "four-million": (CAPS, 1), "jungle-book": (CAPS, 1), "meditations": (r"^THE (FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH) BOOK\.?$", 1), "speeches": (None, 1), "apology": (CAPS, 1), "tolstoy": (CAPS, 1), "chekhov": (CAPS, 1)}
 
 SENT_RE = re.compile(ABBR + r"(?:(?<=[.!?])|(?<=[.!?][\"'”’)]))\s+(?=[\"'“‘(]*[A-Z])")
 
