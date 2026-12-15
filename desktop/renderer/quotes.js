@@ -1,3 +1,4 @@
+import { storyOf } from './quotes_story.js';
 // 首頁「今日名言」：每天一句有出處的英文名言（作者都過世很久、出處查得到；網路上常見但出處不明的不放）
 // q 原文、who 作者、src 出處、zh 中文、bg 背景（自己寫的）、w 重點字 [英文, 中文]
 export const QUOTES = [
@@ -57,22 +58,66 @@ const todayIdx = (skip = 0) => {
   const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   return (((n + skip) % QUOTES.length) + QUOTES.length) % QUOTES.length;
 };
-let skip = 0, open = false;
+let skip = 0, sheetIdx = -1, sheetZh = true, listOpen = false;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function quoteHtml() {
-  const x = QUOTES[todayIdx(skip)];
+  const i = todayIdx(skip), x = QUOTES[i];
   return `<section class="quote-card"><div class="today-head"><b>今日名言</b><span>${esc(x.who)}</span></div>
-    <blockquote class="qt-en">${esc(x.q)}</blockquote>
+    <blockquote class="qt-en" data-qopen="${i}">${esc(x.q)}</blockquote>
     <p class="qt-zh">${esc(x.zh)}</p>
     <p class="qt-src">— ${esc(x.who)}，${esc(x.src)}</p>
-    ${open ? `<div class="qt-more"><p>${esc(x.bg)}</p><div class="qt-words">${x.w.map(([a, b]) => `<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('')}</div></div>` : ''}
-    <div class="qt-act"><button class="btn subtle sm" data-qsay>🔊 聽這句</button><button class="btn subtle sm" data-qmore>${open ? '收起' : '背景和單字'}</button><button class="btn subtle sm" data-qnext>換一句</button></div></section>`;
+    <div class="qt-act"><button class="btn primary sm" data-qopen="${i}">看由來（中英對照）</button><button class="btn subtle sm" data-qsay>🔊 聽這句</button><button class="btn subtle sm" data-qnext>換一句</button></div></section>`;
+}
+
+// 點進去的頁面：原文、翻譯、出處、由來（英文一句、中文一句）、重點字、讀全文
+function sheetHtml() {
+  if (listOpen) {
+    return `<div class="qs-top"><button class="btn subtle sm" data-qclose>✕ 關閉</button><b>所有名言（${QUOTES.length}）</b></div>
+      <div class="qs-list">${QUOTES.map((x, i) => `<button class="qs-item" data-qopen="${i}"><span>${esc(x.q.length > 70 ? x.q.slice(0, 68) + '…' : x.q)}</span><small>${esc(x.who)}｜${esc(x.zh.length > 30 ? x.zh.slice(0, 29) + '…' : x.zh)}</small></button>`).join('')}</div>`;
+  }
+  const x = QUOTES[sheetIdx], st = storyOf(x.q);
+  return `<div class="qs-top"><button class="btn subtle sm" data-qclose>✕ 關閉</button><button class="btn subtle sm" data-qlist>所有名言</button></div>
+    <blockquote class="qt-en qs-q">${esc(x.q)}</blockquote>
+    <p class="qt-zh">${esc(x.zh)}</p>
+    <p class="qt-src">— ${esc(x.who)}，${esc(x.src)}</p>
+    <div class="qt-act"><button class="btn subtle sm" data-qsay>🔊 聽這句</button>${st?.book ? `<button class="btn subtle sm" data-qbook="${esc(st.book)}">📖 讀全文</button>` : ''}</div>
+    <h3 class="qs-h">由來 The Story<button class="btn subtle sm" data-qzh>${sheetZh ? '只看英文' : '顯示中文'}</button></h3>
+    ${st ? `<div class="qs-story">${st.s.map(([en, zh]) => `<p><span class="qs-en" data-qsent="${esc(en)}">${esc(en)}</span>${sheetZh ? `<span class="qs-zh">${esc(zh)}</span>` : ''}</p>`).join('')}</div>` : ''}
+    <h3 class="qs-h">小知識</h3><p class="qs-bg">${esc(x.bg)}</p>
+    <h3 class="qs-h">重點字</h3><div class="qt-words">${x.w.map(([a, b]) => `<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('')}</div>
+    <div class="qs-nav">${sheetIdx > 0 ? `<button class="btn subtle sm" data-qopen="${sheetIdx - 1}">← 上一句</button>` : '<span></span>'}${sheetIdx < QUOTES.length - 1 ? `<button class="btn subtle sm" data-qopen="${sheetIdx + 1}">下一句 →</button>` : ''}</div>`;
+}
+function sheet(speak) {
+  let el = document.getElementById('quote-sheet');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'quote-sheet';
+    el.className = 'quote-sheet';
+    el.setAttribute('role', 'dialog');
+    document.body.append(el);
+    el.addEventListener('click', (e) => {
+      const o = e.target.closest('[data-qopen]');
+      if (o) { sheetIdx = +o.dataset.qopen; listOpen = false; el.innerHTML = sheetHtml(); el.scrollTop = 0; return; }
+      if (e.target.closest('[data-qclose]')) { el.remove(); document.body.classList.remove('qs-lock'); return; }
+      if (e.target.closest('[data-qlist]')) { listOpen = true; el.innerHTML = sheetHtml(); el.scrollTop = 0; return; }
+      if (e.target.closest('[data-qzh]')) { sheetZh = !sheetZh; el.innerHTML = sheetHtml(); return; }
+      if (e.target.closest('[data-qsay]')) return speak(QUOTES[sheetIdx].q);
+      const sn = e.target.closest('[data-qsent]');
+      if (sn && !getSelection().toString().trim()) return speak(sn.dataset.qsent);
+      const bk = e.target.closest('[data-qbook]');
+      if (bk) { el.remove(); document.body.classList.remove('qs-lock'); window.dispatchEvent(new CustomEvent('ep-open-book', { detail: bk.dataset.qbook })); }
+    });
+  }
+  document.body.classList.add('qs-lock');
+  el.innerHTML = sheetHtml();
+  el.scrollTop = 0;
 }
 
 export function quoteClick(e, box, speak) {
+  const o = e.target.closest('[data-qopen]');
+  if (o) return (sheetIdx = +o.dataset.qopen), (listOpen = false), sheet(speak), true;
   if (e.target.closest('[data-qsay]')) return speak(QUOTES[todayIdx(skip)].q), true;
-  if (e.target.closest('[data-qmore]')) return (open = !open), (box.innerHTML = quoteHtml()), true;
-  if (e.target.closest('[data-qnext]')) return skip++, (open = false), (box.innerHTML = quoteHtml()), true;
+  if (e.target.closest('[data-qnext]')) return skip++, (box.innerHTML = quoteHtml()), true;
   return false;
 }

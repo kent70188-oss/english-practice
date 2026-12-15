@@ -1132,3 +1132,18 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .qt-words span{font-size:13px}
 .qt-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .bk-kind{margin:18px 0 8px;font-size:16px}
+.quote-card .qt-en{cursor:pointer}
+.quote-sheet{position:fixed;inset:0;z-index:1000;overflow-y:auto;background:var(--bg, #111);color:inherit;padding:16px 18px calc(24px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+body.qs-lock{overflow:hidden}
+.qs-top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:-16px;padding:8px 0;background:var(--bg, #111);z-index:1}
+.qs-q{font-size:20px}
+.qs-h{display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px;font-size:16px}
+.qs-story p{margin:0 0 12px;line-height:1.6}
+.qs-en{display:block;font-family:Georgia,"Times New Roman",serif;font-size:16px;cursor:pointer}
+.qs-zh{display:block;font-size:14px;opacity:.8;margin-top:2px}
+.qs-bg{line-height:1.6;font-size:14px}
+.qs-nav{display:flex;justify-content:space-between;margin:20px 0 8px}
+.qs-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.qs-item{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line, rgba(127,127,127,.25));background:var(--card, transparent);color:inherit;font:inherit;cursor:pointer}
+.qs-item span{font-family:Georgia,serif;font-size:15px}
+.qs-item small{font-size:12px;opacity:.7}

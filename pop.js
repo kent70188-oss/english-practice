@@ -3,7 +3,7 @@ import { ctx, state, $, esc, icon, speak, errMsg, navPush, navBack } from './ui.
 
 const AREAS = '#view-wrong, #view-words .entry, #result-pane, #wrong-body, #pdf-pages .textLayer, #view-listen .tr-lines, #view-listen .pod-info, #flyout .zh-pass, #flyout .zh-q, #flyout .essay-card';
 // 反白翻譯：整個內容區都可以（輸入框除外）
-const SELECT_AREAS = 'main, .main, #pdf-pages, #result-pane, .page, .entry, #v7-run';
+const SELECT_AREAS = '.quote-sheet, main, .main, #pdf-pages, #result-pane, .page, .entry, #v7-run';
 const pop = () => $('#pop');
 let timer = null;
 let start = null;

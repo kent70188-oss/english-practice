@@ -751,6 +751,16 @@ async function renderBooks(box, chips) {
     if (at?.ch === BK.ch.n && at.line > 0) $(`#read-body [data-bs="${at.line}"]`)?.classList.add('bk-mark');
   }
 }
+// 今日名言「讀全文」：打開經典好書裡的那本書
+window.addEventListener('ep-open-book', async (e) => {
+  showTab('read');
+  R.feed = 'books';
+  BK.ch = null;
+  if (!BK.idx) { try { BK.idx = await bookJSON('index.json'); } catch { BK.err = '讀不到書單，請確認有網路。'; } }
+  BK.book = (BK.idx?.books || []).find((b) => b.id === e.detail) || null;
+  renderRead();
+  bkTop();
+});
 function bookStop() {
   BK.reading = false;
   try { speechSynthesis.cancel(); } catch {}

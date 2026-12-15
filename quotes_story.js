@@ -1,0 +1,247 @@
+// 今日名言的「由來」：為什麼說這句話（英文＋中文，自己寫的；用名言開頭的字對應 quotes.js）
+// book：經典好書裡有全文的話，點「讀全文」會打開那本書
+export const STORIES = {
+  'We hold these truths': { book: 'speeches', s: [
+    ['In 1776, thirteen British colonies in America decided to break away from Britain.', '1776 年，北美洲的十三個英國殖民地決定脫離英國獨立。'],
+    ['Thomas Jefferson, a 33-year-old lawyer from Virginia, wrote most of the Declaration of Independence in about two weeks.', '來自維吉尼亞、33 歲的律師湯瑪斯・傑佛遜，花了大約兩個星期寫出獨立宣言的大部分內容。'],
+    ['This sentence explains why the colonies had the right to form their own government: people are born equal and have rights that no king can take away.', '這句話說明殖民地為什麼有權成立自己的政府：人生來平等，擁有任何國王都不能奪走的權利。'],
+    ['At the time, many of the men who signed it, including Jefferson himself, owned slaves, so later generations used these words to demand that the promise be kept for everyone.', '當時很多簽署的人，包括傑佛遜自己，都擁有奴隸；所以後來的人一再拿這句話，要求這個承諾必須對每個人都兌現。'],
+  ] },
+  'Government of the people': { book: 'speeches', s: [
+    ['In July 1863, during the American Civil War, the Battle of Gettysburg left more than 50,000 soldiers killed, wounded or missing.', '1863 年 7 月，美國南北戰爭的蓋茲堡戰役造成五萬多名士兵死傷或失蹤。'],
+    ['Four months later, a cemetery for the dead soldiers was opened on the battlefield.', '四個月後，戰場上的陣亡將士墓園落成。'],
+    ['The main speaker that day talked for two hours. President Lincoln spoke for only about two minutes.', '那天的主講人講了兩個小時，林肯總統只講了大約兩分鐘。'],
+    ['In his last sentence, he said the soldiers had died so that democracy, a government run by ordinary people, would not disappear.', '他在最後一句說：這些士兵犧牲，是為了讓由一般人民作主的民主政府不會消失。'],
+  ] },
+  'Ask not what your country': { book: 'speeches', s: [
+    ['John F. Kennedy became president on 20 January 1961. At 43, he was the youngest person ever elected to the job.', '甘迺迪在 1961 年 1 月 20 日就任總統，43 歲，是史上最年輕當選的美國總統。'],
+    ['It was the middle of the Cold War, and he wanted Americans to feel that serving their country and helping others was everyone\'s job.', '當時是冷戰時期，他希望美國人覺得：為國家服務、幫助別人，是每個人的責任。'],
+    ['Soon after the speech, he created the Peace Corps, which sends young Americans to work as volunteers in other countries.', '演說後不久，他成立了「和平工作團」，派美國年輕人到其他國家當志工。'],
+  ] },
+  'The only thing we have to fear': { book: 'speeches', s: [
+    ['When Franklin D. Roosevelt became president in March 1933, about a quarter of American workers had no job.', '1933 年 3 月小羅斯福就任總統時，美國大約四分之一的勞工沒有工作。'],
+    ['People were rushing to banks to take out their savings, and this panic made even more banks fail.', '大家搶著到銀行領出存款，這股恐慌讓更多銀行倒閉。'],
+    ['In his first speech as president, he said that fear itself was the biggest danger.', '他在就職演說裡說，最大的危險其實是恐懼本身。'],
+    ['A few days later he closed all the banks for several days to stop the panic, and he began talking to people directly on the radio.', '幾天後，他讓全國銀行暫停營業幾天來止住恐慌，並開始透過廣播直接跟民眾說話。'],
+  ] },
+  'A house divided against itself': { book: 'speeches', s: [
+    ['In 1858, Abraham Lincoln was trying to become a senator for the state of Illinois.', '1858 年，林肯在伊利諾州競選聯邦參議員。'],
+    ['At that time, Americans were arguing about whether slavery should spread to the new states in the West.', '當時美國人正在爭論：奴隸制度該不該擴張到西部的新州。'],
+    ['In a speech, he borrowed a line from the Bible to say that the country could not stay half slave and half free forever.', '他在演說裡借用聖經的句子，說這個國家不可能永遠一半蓄奴、一半自由。'],
+    ['He lost that election, but the speech made him famous, and two years later he was elected president.', '那次選舉他輸了，但這場演說讓他出名，兩年後他當選總統。'],
+  ] },
+  'With malice toward none': { book: 'speeches', s: [
+    ['Lincoln gave this speech on 4 March 1865, when the Civil War was nearly over and the North was winning.', '林肯在 1865 年 3 月 4 日發表這篇演說，當時南北戰爭快結束了，北方就要打贏。'],
+    ['Instead of celebrating, he asked people to treat the defeated South without hatred and to heal the nation\'s wounds.', '他沒有慶祝勝利，而是請大家不要帶著仇恨對待戰敗的南方，一起修補國家的傷口。'],
+    ['Six weeks later, he was shot and killed at a theatre in Washington.', '六個星期後，他在華盛頓的一間劇院遭到槍殺。'],
+  ] },
+  'Early to bed and early': { s: [
+    ['From 1732 to 1758, Benjamin Franklin published a yearly book called Poor Richard\'s Almanack, with weather forecasts, calendars and short sayings.', '從 1732 到 1758 年，富蘭克林每年出版一本《窮理查年鑑》，裡面有天氣預測、日曆和簡短的格言。'],
+    ['He wrote it under a made-up name, Richard Saunders, a poor man with plenty of advice.', '他用了一個假名「理查・桑德斯」，扮成一個窮但很愛給建議的人。'],
+    ['Many of the sayings were older proverbs that Franklin rewrote to make them shorter, funnier and easier to remember.', '很多格言其實是以前就有的諺語，富蘭克林把它們改寫得更短、更好笑、更好記。'],
+    ['The almanac sold about 10,000 copies a year, a huge number at that time.', '這本年鑑一年大約賣一萬本，在當時是很驚人的數字。'],
+  ] },
+  'Well done is better': { s: [
+    ['Franklin believed that people should be judged by what they actually do, not by what they promise.', '富蘭克林認為，評價一個人要看他實際做了什麼，而不是他答應了什麼。'],
+    ['In his own life, he helped start a public library, a fire company and a university in Philadelphia.', '他自己就在費城參與創辦了公共圖書館、消防隊和一所大學。'],
+    ['This short saying from his 1737 almanac sums up that attitude.', '1737 年年鑑裡的這句短短格言，就是他這種態度的總結。'],
+  ] },
+  'Lost time is never found': { s: [
+    ['Franklin was famous for planning every hour of his day.', '富蘭克林以把一天每個小時都安排好而出名。'],
+    ['In his autobiography, he shows a daily schedule that starts at five in the morning with the question, "What good shall I do this day?"', '他在自傳裡列出自己的作息表，早上五點起床，第一件事是問自己：「今天我要做什麼好事？」'],
+    ['This saying from the 1748 almanac reminded readers that time, unlike money, can never be earned back.', '1748 年年鑑裡的這句話提醒讀者：時間跟錢不一樣，失去了就賺不回來。'],
+  ] },
+  'Little strokes fell': { s: [
+    ['Franklin often used pictures from farming and everyday work that his readers knew well.', '富蘭克林常用讀者熟悉的農事和日常工作來比喻。'],
+    ['Cutting down a big oak tree with an axe takes thousands of small hits, and no single hit seems to do much.', '用斧頭砍倒一棵大橡樹要砍上千下，而每一下看起來都沒什麼用。'],
+    ['The saying encouraged readers to keep making small efforts toward a big goal.', '這句話鼓勵讀者：朝著大目標，持續做一點一點的努力。'],
+  ] },
+  'It is better to offer no excuse': { s: [
+    ['In 1791, while he was the first president of the United States, George Washington wrote a letter of advice to his teenage niece, Harriot.', '1791 年，擔任美國第一任總統的華盛頓寫了一封信給十幾歲的姪女哈麗特，給她一些建議。'],
+    ['He told her that a weak excuse makes people trust you less than simply saying nothing.', '他告訴她：找一個爛藉口，比什麼都不說更讓人不信任你。'],
+  ] },
+  'Books are the quietest': { s: [
+    ['Charles W. Eliot became president of Harvard in 1869, when he was only 35, and led the university for 40 years.', '查爾斯・艾略特在 1869 年當上哈佛校長，當時才 35 歲，之後帶領哈佛 40 年。'],
+    ['He believed that everyone, not only university students, could get a good education by reading.', '他相信不只大學生，每個人都能靠讀書得到好的教育。'],
+    ['In 1896 he gave a talk called "The Happy Life," in which he described books as our quietest and most patient friends.', '1896 年他發表一場名為〈快樂的人生〉的演講，把書形容成最安靜、最有耐心的朋友。'],
+    ['Later he chose a famous set of great books, the "Harvard Classics," and said that reading them for fifteen minutes a day could give anyone a broad education.', '後來他編選了一套有名的經典叢書「哈佛經典」，說每天讀十五分鐘，任何人都能得到廣博的教育。'],
+  ] },
+  'Genius is one per cent': { s: [
+    ['Thomas Edison held more than a thousand patents, including ones for the light bulb and the phonograph.', '愛迪生擁有一千多項專利，包括電燈泡和留聲機。'],
+    ['To make a light bulb that lasted, his team tested thousands of materials before they found one that worked.', '為了做出能用很久的燈泡，他的團隊試了上千種材料，才找到一種可行的。'],
+    ['When people called him a genius, he answered that most of his success came from hard, repeated work, not from sudden ideas.', '有人說他是天才，他回答：他的成功大多來自辛苦、一再重複的工作，而不是突然冒出來的點子。'],
+  ] },
+  'Nothing great was ever achieved': { s: [
+    ['Ralph Waldo Emerson was an American writer and speaker in the 1800s who encouraged people to trust themselves and think freely.', '愛默生是十九世紀美國的作家和演說家，鼓勵人相信自己、自由地思考。'],
+    ['In his essay "Circles" (1841), he argued that life keeps growing and changing, and that great things are done by people who care deeply about them.', '他在 1841 年的散文〈圓〉裡說：人生一直在成長和改變，偉大的事都是由真心投入的人完成的。'],
+  ] },
+  'If one advances confidently': { s: [
+    ['In 1845, Henry David Thoreau built a small wooden cabin by Walden Pond in Massachusetts and lived there alone for two years and two months.', '1845 年，梭羅在麻州的瓦爾登湖邊蓋了一間小木屋，一個人住了兩年又兩個月。'],
+    ['He wanted to find out how simply a person could live and what really matters in life.', '他想知道一個人可以活得多簡單，以及人生真正重要的是什麼。'],
+    ['In the last chapter of his book Walden (1854), he wrote that people who follow their dreams with confidence will find success they did not expect.', '他在 1854 年出版的《湖濱散記》最後一章寫道：自信地追隨夢想的人，會遇到意想不到的成功。'],
+  ] },
+  'Courage is resistance to fear': { s: [
+    ['Mark Twain published the novel Pudd\'nhead Wilson in 1894.', '馬克・吐溫在 1894 年出版小說《傻瓜威爾遜》。'],
+    ['Each chapter begins with a funny or wise saying from "Pudd\'nhead Wilson\'s Calendar," a notebook kept by the main character, a clever lawyer whom the whole town thinks is a fool.', '每一章開頭都有一句出自「傻瓜威爾遜的日曆」的幽默或智慧小語；這本筆記屬於主角，一個聰明、卻被全鎮當成傻瓜的律師。'],
+    ['This saying about courage is one of them.', '這句關於勇氣的話就是其中一句。'],
+  ] },
+  'Always do right': { s: [
+    ['In 1901, a group of young people at a church in Brooklyn, New York, asked Mark Twain to send them a message.', '1901 年，紐約布魯克林一間教會的青年團體請馬克・吐溫寫幾句話給他們。'],
+    ['He wrote this short note: serious advice in the first sentence, and a joke in the second.', '他寫了這張短箋：第一句是正經的建議，第二句是笑話。'],
+  ] },
+  'We are all in the gutter': { s: [
+    ['Lady Windermere\'s Fan was Oscar Wilde\'s first big hit play, first performed in London in 1892.', '《溫夫人的扇子》是王爾德第一部大受歡迎的劇本，1892 年在倫敦首演。'],
+    ['In the third act, a charming character called Lord Darlington says this line.', '在第三幕，一個迷人的角色達林頓勳爵說了這句台詞。'],
+    ['It means that even people in a bad situation can still have high hopes and dreams.', '意思是：就算處境很糟，人還是可以懷抱遠大的希望和夢想。'],
+  ] },
+  'Experience is the name': { s: [
+    ['In the same play, a group of men sit at a club late at night, making clever jokes about love and life.', '在同一部劇裡，一群男人深夜坐在俱樂部裡，用機智的玩笑談論愛情和人生。'],
+    ['One of them, Mr Dumby, says this line.', '其中一位鄧比先生說了這句話。'],
+    ['Wilde\'s plays were full of short, surprising sayings like this, which audiences repeated after the show.', '王爾德的劇裡滿是這種簡短又出人意料的妙語，觀眾看完都會一直轉述。'],
+  ] },
+  'This above all': { s: [
+    ['In Shakespeare\'s Hamlet, an old adviser named Polonius gives his son Laertes a list of advice before Laertes leaves Denmark to live in France.', '在莎士比亞的《哈姆雷特》裡，老臣波隆尼爾在兒子雷爾提斯要離開丹麥去法國之前，給了他一長串叮嚀。'],
+    ['Don\'t borrow or lend money, listen more than you speak, and above all, be true to yourself.', '不要跟人借錢或借錢給人、多聽少說，最重要的是忠於自己。'],
+    ['The funny part is that Polonius himself spies on people and tells lies, so the audience may smile at his advice.', '有趣的是，波隆尼爾自己就是個愛偷聽、會說謊的人，所以觀眾聽到這些話可能會偷笑。'],
+  ] },
+  "All the world's a stage": { s: [
+    ['In the comedy As You Like It, a gloomy character named Jaques gives this speech in the Forest of Arden.', '在喜劇《皆大歡喜》裡，憂鬱的賈克在亞登森林裡說了這段話。'],
+    ['He describes seven "ages" of a person\'s life: a crying baby, a schoolboy, a lover, a soldier, a judge, an old man, and finally a second childhood.', '他把人的一生分成七個階段：哭鬧的嬰兒、學童、戀人、軍人、法官、老人，最後又回到像孩子一樣的晚年。'],
+  ] },
+  'The fault, dear Brutus': { s: [
+    ['In the play Julius Caesar, Cassius is trying to persuade his friend Brutus to join a plan against Caesar, who is becoming too powerful.', '在《凱撒大帝》裡，卡西烏斯想說服朋友布魯特斯加入對付凱撒的計畫，因為凱撒的權力越來越大。'],
+    ['He tells Brutus that they are not controlled by fate, or "the stars"; they can choose to act.', '他告訴布魯特斯：他們不是被命運（星辰）控制的，他們可以自己選擇行動。'],
+  ] },
+  'Learning without thought': { book: 'analects', s: [
+    ['Confucius lived in China about 2,500 years ago. After his death, his students collected his words in a book called the Analects.', '孔子生活在大約 2500 年前的中國，他過世後，學生把他說過的話編成《論語》。'],
+    ['In the 1800s, James Legge, a Scottish missionary, spent many years in Hong Kong translating the Chinese classics into English.', '十九世紀，蘇格蘭傳教士理雅各在香港花了很多年，把中國經典翻成英文。'],
+    ['His translations were read in the West for more than a hundred years.', '他的譯本在西方被讀了一百多年。'],
+  ] },
+  'Such as are thy habitual': { book: 'meditations', s: [
+    ['Marcus Aurelius was the emperor of Rome from 161 to 180 AD.', '奧理略在西元 161 到 180 年擔任羅馬皇帝。'],
+    ['While leading wars on the empire\'s northern border, he wrote private notes to himself in Greek about how to stay calm, fair and good.', '他在帝國北方邊境帶兵打仗的時候，用希臘文寫下給自己看的筆記，提醒自己保持冷靜、公正和善良。'],
+    ['He never meant them to be published. Today we call them the Meditations.', '他從來沒打算出版這些筆記，今天我們稱它為《沉思錄》。'],
+  ] },
+  'No longer talk at all': { book: 'meditations', s: [
+    ['In his notes, Marcus Aurelius often told himself to stop thinking about being a good person and simply start acting like one.', '奧理略在筆記裡常常提醒自己：別再想怎樣才算好人，直接去做一個好人。'],
+    ['As emperor, he had to make hard decisions every day, so he knew how easy it is to talk and how hard it is to act.', '身為皇帝，他每天都要做艱難的決定，所以他很清楚：說很容易，做很難。'],
+  ] },
+  'Success is to be measured': { book: 'up-from-slavery', s: [
+    ['Booker T. Washington was born into slavery in Virginia around 1856.', '布克・華盛頓大約在 1856 年出生於維吉尼亞州，生下來就是奴隸。'],
+    ['After slavery ended, he worked in salt furnaces and coal mines as a boy, then travelled hundreds of miles, much of it on foot, to attend Hampton Institute.', '奴隸制度廢除後，他小時候在製鹽場和煤礦工作，後來走了幾百英里的路（大多靠步行）去漢普頓學院讀書。'],
+    ['He paid for his studies by working as a janitor, and in 1881 he became the first leader of the Tuskegee Institute.', '他靠當校工付學費，1881 年成為塔斯基吉學院的第一任校長。'],
+    ['In his autobiography Up from Slavery, he said success should be measured by the difficulties a person has overcome.', '他在自傳《從奴隸到教育家》裡說：成功應該用一個人克服了多少困難來衡量。'],
+  ] },
+  'From that moment, I understood': { book: 'douglass', s: [
+    ['Frederick Douglass was born into slavery in Maryland around 1818.', '道格拉斯大約在 1818 年出生於馬里蘭州，生下來就是奴隸。'],
+    ['As a boy in Baltimore, his master\'s wife began teaching him the alphabet, but her husband stopped her, saying that reading would make a slave unfit to be a slave.', '他小時候在巴爾的摩，女主人開始教他認字母，但男主人阻止了她，說學會讀書的奴隸就不會甘心當奴隸了。'],
+    ['Douglass understood then that learning was the path to freedom, and he secretly taught himself to read.', '道格拉斯那時就明白：學習是通往自由的路，於是他偷偷自學讀書。'],
+    ['In 1838 he escaped to the North and became one of the most famous speakers against slavery.', '1838 年他逃到北方，成為最有名的反奴隸制演說家之一。'],
+  ] },
+  'We the People of the United States': { book: 'speeches', s: [
+    ['In the summer of 1787, people from twelve states met in Philadelphia to write a new plan of government, because the old one was too weak.', '1787 年夏天，十二個州的代表在費城開會，寫一份新的政府架構，因為舊的太弱了。'],
+    ['Gouverneur Morris wrote the final version of this opening sentence, which lists six goals of the new government.', '古弗尼爾・莫里斯寫下這句開場白的最後版本，列出新政府的六個目標。'],
+    ['The US Constitution is now the oldest written national constitution still in use.', '美國憲法是現在仍在使用的成文國家憲法中最古老的一部。'],
+  ] },
+  'I know I have the body': { book: 'speeches-world', s: [
+    ['In 1588, Spain sent a huge fleet of warships, the Armada, to invade England.', '1588 年，西班牙派出龐大的「無敵艦隊」要入侵英格蘭。'],
+    ['Queen Elizabeth I rode to her army\'s camp at Tilbury, near London, and spoke to the soldiers.', '伊莉莎白一世騎馬到倫敦附近提爾伯里的軍營，對士兵演說。'],
+    ['She knew some people thought a woman could not lead a country at war, so she answered that worry directly.', '她知道有些人認為女人無法在戰時領導國家，所以她直接回應了這個疑慮。'],
+    ['By then the Armada had already been driven away, and storms later destroyed many of its ships.', '其實那時無敵艦隊已經被擊退，後來還有很多船被暴風雨摧毀。'],
+  ] },
+  'No man is an island': { book: 'speeches-world', s: [
+    ['In 1623, the English poet and priest John Donne became very ill and thought he might die.', '1623 年，英國詩人兼牧師約翰・鄧恩生了重病，以為自己快死了。'],
+    ['Lying in bed, he heard church bells ringing for funerals and wrote a series of short meditations.', '他躺在床上，聽到教堂為喪禮敲的鐘聲，寫下一系列短短的沉思。'],
+    ['In this one, he says that every person is connected to all others, so the death of anyone is a loss for us too.', '在這一篇裡他說：每個人都跟其他人相連，所以任何人的死，也都是我們的損失。'],
+  ] },
+  'The life which is unexamined': { book: 'apology', s: [
+    ['In 399 BC, the Greek philosopher Socrates was put on trial in Athens.', '西元前 399 年，希臘哲學家蘇格拉底在雅典受審。'],
+    ['He was accused of not respecting the city\'s gods and of misleading young people with his questions.', '他被控不敬城邦的神，還用他的提問帶壞年輕人。'],
+    ['His student Plato later wrote down his defence speech, known as the Apology.', '他的學生柏拉圖後來寫下他的辯護詞，就是《申辯篇》。'],
+    ['Socrates said he could not stop asking questions, because a life without thinking about how to live is not worth living. He was sentenced to death.', '蘇格拉底說他不能停止提問，因為不去思考該怎麼活的人生不值得活。最後他被判處死刑。'],
+  ] },
+  'If I have seen further': { s: [
+    ['In 1676, Isaac Newton wrote a letter to another scientist, Robert Hooke, during a polite but tense argument about who had discovered what about light.', '1676 年，牛頓寫信給另一位科學家虎克，當時兩人正為了「誰先發現光的哪些性質」而客氣但緊張地爭論。'],
+    ['Newton said that if he had seen further, it was because he stood on the shoulders of giants, meaning the scientists who came before him.', '牛頓說，如果他看得比較遠，那是因為他站在巨人的肩膀上，也就是之前的科學家們。'],
+    ['The image was not new: writers had used it since the 1100s.', '這個比喻不是他發明的，從十二世紀就有人用過。'],
+  ] },
+  'It is a truth universally': { s: [
+    ['Jane Austen published Pride and Prejudice in 1813 without her name on it; the book only said "by the author of Sense and Sensibility."', '珍・奧斯汀在 1813 年出版《傲慢與偏見》時沒有署名，書上只寫「《理性與感性》作者著」。'],
+    ['In England at that time, women usually could not inherit their family\'s land, so marrying a rich man was very important for a family\'s future.', '當時的英國，女性通常不能繼承家裡的土地，所以嫁給有錢人對整個家庭的未來非常重要。'],
+    ['The first sentence is a joke: it is really the families with daughters who "want" a rich single man.', '第一句其實是個玩笑：真正「需要」有錢單身漢的，是那些有女兒的家庭。'],
+  ] },
+  'It was the best of times': { s: [
+    ['A Tale of Two Cities (1859) is set in London and Paris before and during the French Revolution.', '《雙城記》（1859）的背景是法國大革命前後的倫敦和巴黎。'],
+    ['The famous opening compares the extremes of that period: hope and despair, wisdom and foolishness.', '有名的開頭把那個時代的兩極拿來對比：希望與絕望、智慧與愚蠢。'],
+    ['Dickens first published the story in weekly parts in his own magazine.', '狄更斯最早是在自己辦的雜誌上每週連載這個故事。'],
+  ] },
+  'Happy families are all alike': { s: [
+    ['Leo Tolstoy published Anna Karenina in parts from 1875 to 1877.', '托爾斯泰在 1875 到 1877 年間分批發表《安娜・卡列尼娜》。'],
+    ['The novel follows two stories: Anna, whose marriage and love affair end in tragedy, and Levin, who slowly finds meaning in family life and work on his farm.', '小說有兩條故事線：安娜的婚姻和戀情以悲劇收場；列文則在家庭生活和農場工作中慢慢找到人生的意義。'],
+    ['The first sentence sets up this contrast, and Constance Garnett\'s 1901 translation made the novel popular with English readers.', '第一句就點出這個對比；康絲坦斯・賈尼特 1901 年的英譯本讓這部小說在英語世界流行起來。'],
+  ] },
+  'Brevity is the sister': { book: 'chekhov', s: [
+    ['Anton Chekhov was a doctor who wrote stories to support his family, often for comic magazines that wanted very short pieces.', '契訶夫是醫生，為了養家而寫小說，常常投稿給只要很短篇幅的幽默雜誌。'],
+    ['In an 1889 letter to his older brother Alexander, who was also a writer, he gave him this advice.', '1889 年他寫信給也在寫作的哥哥亞歷山大，給了他這個建議。'],
+    ['Say what you need to say with as few words as possible.', '用最少的字，把要說的話說清楚。'],
+  ] },
+  'I think, hence I am': { s: [
+    ['In 1637, the French thinker René Descartes published Discourse on the Method in French instead of Latin, so ordinary readers could understand it.', '1637 年，法國思想家笛卡兒出版《談談方法》，刻意用法文而不是拉丁文寫，讓一般人也看得懂。'],
+    ['He decided to doubt everything he could, even his own senses, to find one thing that was completely certain.', '他決定懷疑一切能懷疑的東西，連自己的感官也不相信，想找出一件百分之百確定的事。'],
+    ['He realised that while he was doubting, he had to exist in order to doubt.', '他發現：當他在懷疑的時候，他一定存在，才能懷疑。'],
+  ] },
+  'Deeds, not words': { s: [
+    ['In 1903, Emmeline Pankhurst started the Women\'s Social and Political Union in Manchester to win women the right to vote.', '1903 年，潘克斯特在曼徹斯特成立「婦女社會政治聯盟」，爭取女性的投票權。'],
+    ['After years of polite requests failed, members broke windows, chained themselves to railings and went on hunger strikes in prison.', '多年客氣的請願都沒用之後，成員開始砸窗戶、把自己鎖在欄杆上，在監獄裡絕食抗議。'],
+    ['In 1918, some women over 30 got the vote, and in 1928 women gained the same voting rights as men, shortly after Pankhurst died.', '1918 年，部分 30 歲以上的女性有了投票權；1928 年女性取得跟男性一樣的投票權，那時潘克斯特剛過世不久。'],
+  ] },
+  'The crimson thread of kinship': { s: [
+    ['Before 1901, Australia was six separate British colonies, each with its own government, taxes and even different railway track sizes.', '1901 年以前，澳洲是六個分開的英國殖民地，各有自己的政府、關稅，連鐵軌寬度都不一樣。'],
+    ['Henry Parkes, the Premier of New South Wales, spent years pushing them to unite.', '新南威爾斯總理亨利・帕克斯花了好多年推動各殖民地合併。'],
+    ['At a dinner during the 1890 Federation Conference in Melbourne, he said the people of all the colonies were tied together by a "crimson thread of kinship."', '1890 年在墨爾本召開聯邦會議時，他在晚宴上說：各殖民地的人民被一條「血緣的紅線」連在一起。'],
+    ['He died in 1896, five years before the Commonwealth of Australia was formed.', '他在 1896 年過世，五年後澳洲聯邦才成立。'],
+  ] },
+  'Truth.': { s: [
+    ['Harvard was founded in 1636 as a college to train church ministers.', '哈佛在 1636 年創立，最初是培養牧師的學院。'],
+    ['The Latin motto Veritas was chosen in 1643, but it was forgotten for almost two hundred years until it was rediscovered in the 1800s.', '拉丁文校訓 Veritas 在 1643 年選定，但被遺忘了將近兩百年，直到十九世紀才重新被找出來使用。'],
+    ['Today the word appears on the Harvard shield, written across three open books.', '現在這個字就寫在哈佛校徽的三本打開的書上。'],
+  ] },
+  'Light and truth.': { s: [
+    ['Yale was founded in Connecticut in 1701.', '耶魯在 1701 年創立於康乃狄克州。'],
+    ['Its shield shows an open book with words in Hebrew, and the Latin motto Lux et veritas below it.', '校徽上有一本打開的書，寫著希伯來文，下面是拉丁文校訓 Lux et veritas。'],
+    ['Light and truth stand for knowledge that shows people the way.', '「光明與真理」代表能替人指引方向的知識。'],
+  ] },
+  'Mind and hand.': { s: [
+    ['MIT was founded in Boston in 1861 by William Barton Rogers, who believed students should learn by doing, not only by reading.', 'MIT 在 1861 年由威廉・巴頓・羅傑斯在波士頓創立，他認為學生要動手做，不能只讀書。'],
+    ['The school seal shows a scholar holding a book and a worker holding a hammer, standing side by side.', '校徽上是一個拿著書的學者和一個拿著鐵鎚的工人並肩站著。'],
+  ] },
+  'The stars change, but the mind': { s: [
+    ['The University of Sydney, founded in 1850, was the first university in Australia.', '1850 年創立的雪梨大學是澳洲第一所大學。'],
+    ['Its Latin motto says that although the stars above have changed, because the night sky in the Southern Hemisphere looks different from Britain\'s, the mind and its love of learning stay the same.', '它的拉丁文校訓說：雖然頭頂的星空變了（南半球的夜空跟英國不一樣），但心智和對學問的熱愛不變。'],
+  ] },
+  'I shall grow in the esteem': { s: [
+    ['The University of Melbourne was founded in 1853, during the Victorian gold rush, when the colony was suddenly growing rich.', '墨爾本大學在 1853 年創立，正值維多利亞淘金熱，殖民地一夕之間富裕起來。'],
+    ['Its motto comes from a poem by the Roman poet Horace, who believed his poetry would keep him famous long after his death.', '校訓出自羅馬詩人賀拉斯的詩，他相信自己的詩會讓他在死後仍然被人記得。'],
+    ['The university hoped that, like Horace, it would be respected more and more by future generations.', '這所大學希望自己也能像賀拉斯一樣，越來越受後代敬重。'],
+  ] },
+  'Not for oneself.': { s: [
+    ['Phillips Academy in Andover, Massachusetts, was founded in 1778, during the American Revolution, by Samuel Phillips Jr.', '麻州安多佛的菲利普斯中學在 1778 年美國獨立戰爭期間，由小塞繆爾・菲利普斯創立。'],
+    ['His uncle John Phillips founded Phillips Exeter Academy in New Hampshire in 1781.', '他的叔叔約翰・菲利普斯在 1781 年於新罕布夏州創辦了菲利普斯艾克塞特中學。'],
+    ['Both high schools use the motto Non Sibi, meaning that education should help others, not only yourself.', '這兩所高中都用 Non Sibi 當校訓，意思是教育應該用來幫助別人，不只是為了自己。'],
+  ] },
+  'The end depends upon': { s: [
+    ['Phillips Academy also uses a second Latin motto, taken from the Roman poet Manilius.', '菲利普斯中學還有第二句拉丁文校訓，出自羅馬詩人馬尼利烏斯。'],
+    ['For a high school, it means that the habits and knowledge you build as a teenager shape the rest of your life.', '對一所高中來說，意思是：青少年時期養成的習慣和學到的東西，會決定你之後的人生。'],
+  ] },
+  'Be ashamed to die': { s: [
+    ['Horace Mann was a lawyer and politician in Massachusetts who believed that every child, rich or poor, should get a free education.', '賀拉斯・曼是麻州的律師和政治人物，他相信每個孩子不分貧富都應該免費受教育。'],
+    ['In 1837 he became the head of the state\'s new Board of Education and helped build public schools and colleges to train teachers.', '1837 年他成為麻州新成立的教育委員會負責人，推動建立公立學校和師範學校。'],
+    ['Later he became president of Antioch College in Ohio, which accepted both women and men.', '後來他擔任俄亥俄州安提阿學院的院長，這所學院男女學生都收。'],
+    ['In his 1859 graduation speech there, a few weeks before he died, he told students to use their lives to make the world better.', '1859 年他在那裡的畢業典禮致詞，幾個星期後就過世了；他要學生用一生讓世界變得更好。'],
+  ] },
+};
+
+export const storyOf = (q) => {
+  for (const k of Object.keys(STORIES)) if (q.startsWith(k)) return STORIES[k];
+  return null;
+};
