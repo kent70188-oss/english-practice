@@ -214,7 +214,7 @@ function playClip(src, rate) {
   return wordPlayer.play();
 }
 function playEx(t, rate) {
-  if (!exAudio || t.length < 12) return false;
+  if (!exAudio || !t) return false;
   const id = exId(t);
   if (!exAudio.has(id)) return false;
   try {

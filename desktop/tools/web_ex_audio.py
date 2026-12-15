@@ -1,4 +1,4 @@
-"""例句的 AI 語音（考古題、教學、場景單字）（美國腔女聲 af_heart，開源 Kokoro，Apache-2.0）。
+"""例句的 AI 語音（考古題、教學、場景單字、情境對話、今日名言和由來）（美國腔女聲 af_heart，開源 Kokoro，Apache-2.0）。
 把 data/v7000_ex.json 的每一句錄成 data/exsay/<編號>.mp3，index.json 記錄已經錄好的編號。
 編號 = 句子 UTF-8 的 FNV-1a 64 位元雜湊（App 的 ui.js exId() 算法一樣）。
 有時間限制：錄到時間就先存檔離開，下次從沒錄過的句子繼續。
@@ -42,6 +42,14 @@ def sentences(data):
         out.update(x['say'] for x in json.loads((ren / 'drills.json').read_text('utf-8'))['num']['items'])
     except FileNotFoundError:
         pass
+    # 今日名言和它的由來（quotes.js、quotes_story.js 是 JS 模組，用 node 讀出句子）
+    try:
+        import subprocess as sp
+        js = "Promise.all([import('./quotes.js'), import('./quotes_story.js')]).then(([q, s]) => console.log(JSON.stringify([...q.QUOTES.map((x) => x.q), ...Object.values(s.STORIES).flatMap((x) => x.s.map((y) => y[0]))])))"
+        r = sp.run(['node', '--input-type=module', '-e', js], cwd=ren, capture_output=True, text=True, timeout=60)
+        out.update(t for t in json.loads(r.stdout) if t.strip())
+    except Exception as e:  # noqa: BLE001
+        print('讀不到名言：', e)
     # 先錄短的（教學、場景的生活例句比考古題短很多，很快就能全部錄完）
     return sorted(out, key=lambda t: (len(t) > 80, t))
 
