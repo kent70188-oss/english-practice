@@ -21,6 +21,7 @@ import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wo
 import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
 import { renderLessons, openLesson, lessonTitles } from './lessons.js';
+import { quoteHtml, quoteClick } from './quotes.js';
 import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
 import { homeCard, weekReport } from './v7000.js';
@@ -186,6 +187,7 @@ function renderHome() {
     ${!papers ? `<div class="first-step"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('refresh')}</span><div><b>第一步：下載試題</b><span class="muted">按右邊的按鈕，程式會自動到官方網站下載歷屆英文考題，大約 1～3 分鐘。</span></div><span class="spacer"></span><button class="btn accent big" data-home="download">下載試題</button></div>` : ''}
     ${prog ? `<div class="first-step"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('clock')}</span><div><b>繼續寫：${esc(state.catalog.papers.find((x) => x.id === prog[0]).title)}</b><span class="muted">上次寫到一半，已經填了 ${Object.values(prog[1].answers).filter(Boolean).length} 題。</span></div><span class="spacer"></span><button class="btn accent big" data-resume="${esc(prog[0])}">繼續寫</button></div>` : ''}
     <div id="today-box">${todayHtml()}</div>
+    <div id="home-quote">${quoteHtml()}</div>
     ${lresumeHtml()}
     <div id="v7-home"></div>
     <div id="home-weak"></div>
@@ -209,6 +211,8 @@ const FREE_LINKS = [
   { name: 'Duolingo 英檢練習', desc: 'Duolingo English Test 官方練習題，題庫很大，可以一直重做。', url: 'https://englishtest.duolingo.com/' },
 ];
 $('#view-home').addEventListener('click', (e) => {
+  const qb = e.target.closest('#home-quote');
+  if (qb && quoteClick(e, qb, speak)) return;
   const go = e.target.closest('[data-go]');
   if (go) return showTab(go.dataset.go);
   const res = e.target.closest('[data-resume]');
@@ -577,7 +581,7 @@ async function renderRead() {
   const f = feeds.find((x) => x.id === R.feed);
   if (R.ep) return renderArticle(box, f);
   const d = R.data[R.feed];
-  const chips = `<div class="vid-chips"><button class="vid-chip" data-rf="books" aria-pressed="${R.feed === 'books'}"><b>經典小說</b><small>原文＋中文</small></button>${feeds.map((x) => `<button class="vid-chip" data-rf="${esc(x.id)}" aria-pressed="${x.id === R.feed}"><b>${esc(x.name.replace(/^VOA /, '').replace(/（.*）/, ''))}</b><small>${esc(x.level)}</small></button>`).join('')}</div>`;
+  const chips = `<div class="vid-chips"><button class="vid-chip" data-rf="books" aria-pressed="${R.feed === 'books'}"><b>經典好書</b><small>小說、傳記、名篇</small></button>${feeds.map((x) => `<button class="vid-chip" data-rf="${esc(x.id)}" aria-pressed="${x.id === R.feed}"><b>${esc(x.name.replace(/^VOA /, '').replace(/（.*）/, ''))}</b><small>${esc(x.level)}</small></button>`).join('')}</div>`;
   if (R.feed === 'books') return renderBooks(box, chips);
   box.innerHTML = `${chips}
     ${!f ? '<p class="muted">讀不到節目清單。</p>' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-eps">${d.episodes.slice(0, R.n).map((ep, i) => `<button class="vid-ep${isSeen('r:' + ep.audio) ? ' seen' : ''}" data-rep="${i}"><span class="vid-play">${isSeen('r:' + ep.audio) ? '✓' : '📖'}</span><span><b>${esc(ep.title)}</b><small>${isSeen('r:' + ep.audio) ? '<span class="done-pill">✓ 已讀完</span> ' : ''}${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</small></span></button>`).join('')}</div>${d.episodes.length > R.n ? '<button class="btn subtle sm" data-rmore>看更多篇</button>' : ''}` : '<p class="muted">讀取文章中…</p>'}`;
@@ -712,12 +716,12 @@ async function renderBooks(box, chips) {
   const pos = bookPos();
   let html;
   if (!BK.book) {
-    html = BK.err ? `<p class="muted">${esc(BK.err)}</p>` : `<p class="muted bk-note">這些都是版權已經過期（公共領域）的經典小說，可以合法免費閱讀；哈利波特這類還有版權的書不能放進來。點句子看中文，反白單字查字典。</p>
-      <div class="bk-list">${books.map((b) => {
+    html = BK.err ? `<p class="muted">${esc(BK.err)}</p>` : `<p class="muted bk-note">這些都是版權已經過期（公共領域）的經典小說、自傳和有名的演說文件，可以合法免費閱讀；哈利波特這類還有版權的書不能放進來。點句子看中文，反白單字查字典。</p>
+      ${['名言與名篇', '傳記與自傳', '經典小說'].map((k) => [k, books.filter((b) => (b.kind || '經典小說') === k)]).filter(([, bs]) => bs.length).map(([k, bs]) => `<h3 class="bk-kind">${k}</h3><div class="bk-list">${bs.map((b) => {
         const done = b.chapters.filter((c) => isSeen(`bk:${b.id}:${c.n}`)).length;
         const zh = Math.round(100 * b.chapters.reduce((a, c) => a + (c.done || 0) * c.lines, 0) / Math.max(1, b.chapters.reduce((a, c) => a + c.lines, 0)));
         return `<button class="bk-card" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><small>${esc(b.level)}　${b.chapters.length} 章　中文翻好 ${zh}%${done ? `　讀完 ${done} 章` : ''}</small><span class="bk-desc">${esc(b.desc)}</span></button>`;
-      }).join('')}</div>`;
+      }).join('')}</div>`).join('')}`;
   } else if (!BK.ch) {
     const b = BK.book;
     html = `<div class="ls-top"><button class="btn subtle sm" data-bkback>← 回到書單</button></div>

@@ -1122,3 +1122,13 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .bk-resume small{font-size:12px;opacity:.75}
 .bk-resume .bk-snip{font-size:13px;opacity:.85;font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bk-resume .btn{flex-shrink:0}
+/* 今日名言 */
+.quote-card{margin:14px 0;padding:14px 16px;border-radius:14px;border:1px solid var(--line, rgba(127,127,127,.25));background:var(--card, transparent)}
+.qt-en{margin:8px 0 6px;font-size:18px;line-height:1.5;font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.qt-zh{margin:0 0 4px;line-height:1.6}
+.qt-src{margin:0;font-size:13px;opacity:.7}
+.qt-more{margin-top:10px;font-size:14px;line-height:1.6}
+.qt-words{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px}
+.qt-words span{font-size:13px}
+.qt-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bk-kind{margin:18px 0 8px;font-size:16px}

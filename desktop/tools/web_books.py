@@ -8,6 +8,7 @@ import json
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -35,14 +36,107 @@ BOOKS = [
     ("seven-aussies", 4731, "Seven Little Australians", "七個澳洲小孩", "Ethel Turner", "中級", "1894 年的澳洲經典：雪梨一個大家庭裡七個調皮小孩的故事，可以看到以前澳洲的生活。"),
     ("call-wild", 215, "The Call of the Wild", "野性的呼喚", "Jack London", "中級", "家犬巴克被賣到阿拉斯加拉雪橇，慢慢找回野性。一百多頁，節奏很快。"),
     ("lawson", 7144, "While the Billy Boils", "亨利・勞森短篇集", "Henry Lawson", "中高級", "澳洲最有名的短篇作家，寫內陸叢林、剪羊毛工人、牧場的生活。用字比較老，有不少澳洲方言。"),
+    ("speeches", 0, "Famous Speeches and Documents", "名言與名篇：改變歷史的演說和文件", "林肯、甘迺迪、小羅斯福、華盛頓等", "中高級", "蓋茲堡演說、美國獨立宣言、憲法前言、甘迺迪和小羅斯福的就職演說……英文裡最常被引用的句子大多出自這裡。短的一兩分鐘就能讀完。"),
+    ("franklin", 148, "The Autobiography of Benjamin Franklin", "富蘭克林自傳", "Benjamin Franklin", "中級", "從印刷工學徒變成科學家、外交官和美國開國元勳，裡面有他有名的「13 項美德」自我修練法。"),
+    ("up-from-slavery", 2376, "Up from Slavery", "從奴隸到教育家", "Booker T. Washington", "中級", "生下來就是奴隸的作者，一路半工半讀、最後創辦大學的親身經歷。句子平實，很勵志。"),
+    ("douglass", 23, "Narrative of the Life of Frederick Douglass", "道格拉斯自述", "Frederick Douglass", "中高級", "一個奴隸偷偷學會讀寫、最後逃到自由的真實故事，篇幅短。"),
+    ("meditations", 2680, "Meditations", "沉思錄", "Marcus Aurelius（George Long 英譯，1862）", "中高級", "羅馬皇帝寫給自己的筆記，一則一則很短，很多句子本身就是名言。"),
     ("treasure-island", 120, "Treasure Island", "金銀島", "Robert Louis Stevenson", "中高級", "少年吉姆拿到藏寶圖，跟一群海盜出海找寶藏。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
 ABBR = r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bMs\.)(?<!\bMt\.)(?<!\bNo\.)"
+# 分類：沒寫的都是「經典小說」
+KIND = {"franklin": "傳記與自傳", "up-from-slavery": "傳記與自傳", "douglass": "傳記與自傳", "meditations": "傳記與自傳", "speeches": "名言與名篇"}
+
+# 名言與名篇：一篇一章。來源 pg:<古騰堡編號>、ws:<英文維基文庫標題>、text:<原文>（短的直接寫在這裡）
+GETTYSBURG = """Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.
+
+Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure. We are met on a great battle-field of that war. We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live. It is altogether fitting and proper that we should do this.
+
+But, in a larger sense, we can not dedicate—we can not consecrate—we can not hallow—this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. The world will little note, nor long remember what we say here, but it can never forget what they did here. It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. It is rather for us to be here dedicated to the great task remaining before us—that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion—that we here highly resolve that these dead shall not have died in vain—that this nation, under God, shall have a new birth of freedom—and that government of the people, by the people, for the people, shall not perish from the earth."""
+PREAMBLE = """We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America."""
+COLLECTIONS = {
+    "speeches": [
+        ("The Gettysburg Address (1863) — Abraham Lincoln", "林肯：蓋茲堡演說（1863）", "text:" + GETTYSBURG),
+        ("Preamble to the Constitution (1787)", "美國憲法前言（1787）", "text:" + PREAMBLE),
+        ("The Declaration of Independence (1776)", "美國獨立宣言（1776）", "pg:1"),
+        ("Inaugural Address (1961) — John F. Kennedy", "甘迺迪就職演說（1961）", "pg:3"),
+        ("First Inaugural Address (1933) — Franklin D. Roosevelt", "小羅斯福第一次就職演說（1933）", "ws:Franklin Roosevelt's First Inaugural Address"),
+        ("Second Inaugural Address (1865) — Abraham Lincoln", "林肯第二次就職演說（1865）", "ws:Abraham Lincoln's Second Inaugural Address"),
+        ("House Divided Speech (1858) — Abraham Lincoln", "林肯：分裂之家演說（1858）", "ws:House Divided Speech"),
+        ("The Emancipation Proclamation (1863)", "解放奴隸宣言（1863）", "ws:Emancipation Proclamation"),
+        ("Give Me Liberty, or Give Me Death! (1775) — Patrick Henry", "派翠克・亨利：不自由，毋寧死（1775）", "pg:6"),
+        ("Farewell Address (1796) — George Washington", "華盛頓告別演說（1796）", "ws:Washington's Farewell Address"),
+    ],
+}
+
+
+def wiki_clean(t):
+    """維基文庫的原始碼 → 純文字"""
+    for _ in range(5):
+        t = re.sub(r"\{\{[^{}]*\}\}", "", t)
+    t = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", t, flags=re.S)
+    t = re.sub(r"<br\s*/?>", "\n", t)
+    t = re.sub(r"<[^>]+>", "", t)
+    t = re.sub(r"\[\[(File|Image|Category):[^\]]*\]\]", "", t)
+    t = re.sub(r"\[\[[^\]|]*\|([^\]]*)\]\]", r"\1", t)
+    t = re.sub(r"\[\[([^\]]*)\]\]", r"\1", t)
+    t = re.sub(r"\[https?://\S+ ([^\]]*)\]", r"\1", t)
+    t = t.replace("'''", "").replace("''", "")
+    t = re.sub(r"^\s*[=:;*#].*$", "", t, flags=re.M)
+    t = re.sub(r"__[A-Z]+__", "", t)
+    t = re.sub(r"\{\||\|\}|^\|.*$", "", t, flags=re.M)
+    return t
+
+
+def fetch_part(src):
+    kind, _, v = src.partition(":")
+    if kind == "text":
+        return v
+    if kind == "pg":
+        return strip_gutenberg(fetch_text(int(v)))
+    if kind == "ws":
+        url = "https://en.wikisource.org/w/index.php?" + urllib.parse.urlencode({"title": v, "action": "raw"})
+        req = urllib.request.Request(url, headers={"User-Agent": "english-practice-app (learning; contact via GitHub)"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            raw = r.read().decode("utf-8", errors="replace")
+        m = re.match(r"#REDIRECT\s*\[\[([^\]]+)\]\]", raw, re.I)
+        if m:
+            return fetch_part("ws:" + m.group(1))
+        return wiki_clean(raw)
+    raise ValueError(src)
+
+
+def build_collection(root, bid):
+    d = root / bid
+    d.mkdir(parents=True, exist_ok=True)
+    out = []
+    for title, zh, src in COLLECTIONS[bid]:
+        try:
+            paras = paragraphs(fetch_part(src))
+        except Exception as e:  # noqa: BLE001
+            print(f"  {zh}：抓不到（{e}）", flush=True)
+            continue
+        # 古騰堡的篇名、作者行（全大寫或很短的開頭行）拿掉
+        while paras and (len(paras[0].split()) <= 12 and not re.search(r"[.!?]$", paras[0])):
+            paras = paras[1:]
+        if not paras:
+            continue
+        k = len(out) + 1
+        lines = []
+        for p in paras:
+            ss = sentences(p)
+            for q, x in enumerate(ss):
+                lines.append({"en": x, "zh": "", **({"para": True} if q == len(ss) - 1 else {})})
+        (d / f"{k}.json").write_text(json.dumps({"title": title, "zh_title": zh, "lines": lines}, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        out.append({"n": k, "title": title, "zh_title": zh, "words": sum(len(p.split()) for p in paras), "lines": len(lines)})
+    return out
+
+
 # 有些書的章節標題格式比較特別：(額外的標題規則, 版本)；改了規則就把版本加 1，那本書會重新下載切章節
 CAPS = r"^[A-Z][A-Z'’\"“” ,.!?&-]{3,60}$"  # 全大寫的篇名（短篇集：THE HAPPY PRINCE、MOWGLI'S BROTHERS）
-SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "happy-prince": (CAPS, 1), "four-million": (CAPS, 1), "jungle-book": (CAPS, 1)}
+SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "happy-prince": (CAPS, 1), "four-million": (CAPS, 1), "jungle-book": (CAPS, 1), "meditations": (r"^THE (FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH) BOOK\.?$", 1), "speeches": (None, 1)}
 
 SENT_RE = re.compile(ABBR + r"(?:(?<=[.!?])|(?<=[.!?][\"'”’)]))\s+(?=[\"'“‘(]*[A-Z])")
 
@@ -240,13 +334,13 @@ def main():
             fix_titles(root, b)
         if not b or not b.get("chapters") or b.get("ver", 1) < ver:
             try:
-                ch = build_book(root, bid, n)
+                ch = build_collection(root, bid) if bid in COLLECTIONS else build_book(root, bid, n)
                 print(f"{zh}：{len(ch)} 章", flush=True)
             except Exception as e:  # noqa: BLE001
                 print(f"{zh}：{e}", flush=True)
                 ch = []
             b = {"chapters": ch, "ver": ver}
-        b.update({"id": bid, "gutenberg": n, "title": title, "zh": zh, "author": author, "level": level, "desc": desc})
+        b.update({"id": bid, "gutenberg": n, "title": title, "zh": zh, "author": author, "level": level, "desc": desc, "kind": KIND.get(bid, "經典小說")})
         if b["chapters"]:
             books.append(b)
     # 翻譯：每本書從第 1 章開始，大家輪流翻（每本都能先看前面幾章）

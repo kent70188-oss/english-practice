@@ -1,0 +1,57 @@
+// 首頁「今日名言」：每天一句有出處的英文名言（作者都過世很久、出處查得到；網路上常見但出處不明的不放）
+// q 原文、who 作者、src 出處、zh 中文、bg 背景（自己寫的）、w 重點字 [英文, 中文]
+export const QUOTES = [
+  { q: 'We hold these truths to be self-evident, that all men are created equal.', who: 'Thomas Jefferson 等', src: '美國獨立宣言，1776', zh: '我們認為這些真理不證自明：人人生而平等。', bg: '獨立宣言第二段的開頭，是英文裡最常被引用的一句話。self-evident 是「不用證明就很明顯的」；後來美國廢奴運動、民權運動都拿這句話來要求真正的平等。', w: [['self-evident', '不證自明的'], ['truth', '真理'], ['be created equal', '生而平等']] },
+  { q: 'Government of the people, by the people, for the people, shall not perish from the earth.', who: 'Abraham Lincoln', src: '蓋茲堡演說，1863', zh: '民有、民治、民享的政府，必不會從地球上消失。', bg: '林肯在南北戰爭最慘烈的戰役之後，在陣亡將士墓園的演說只講了兩分鐘，最後這句成了民主的定義。孫中山的「民有、民治、民享」就是從這裡翻譯來的。', w: [['perish', '滅亡、消失'], ['of / by / for the people', '屬於／由／為了人民']] },
+  { q: 'Ask not what your country can do for you—ask what you can do for your country.', who: 'John F. Kennedy', src: '就職演說，1961', zh: '不要問國家能為你做什麼，要問你能為國家做什麼。', bg: '甘迺迪 43 歲就任總統時說的話。Ask not 是比較正式、古典的說法（一般說 Don\'t ask）。前後兩句把同樣的字倒過來排，這種修辭叫「交錯配列」，讓句子好記又有力。', w: [['ask not', '不要問（正式說法）'], ['do for', '為……做']] },
+  { q: 'The only thing we have to fear is fear itself.', who: 'Franklin D. Roosevelt', src: '第一次就職演說，1933', zh: '我們唯一需要恐懼的，就是恐懼本身。', bg: '小羅斯福在經濟大蕭條最嚴重的時候就任，銀行一家家倒閉。他想告訴大家：真正讓局面更糟的是恐慌。', w: [['fear', '恐懼；害怕'], ['itself', '本身']] },
+  { q: 'A house divided against itself cannot stand.', who: 'Abraham Lincoln', src: '演說，1858', zh: '一個自相紛爭的家是站不住的。', bg: '林肯借用聖經的句子，說美國不能一半蓄奴、一半自由，遲早要統一成一種。現在常用來形容團隊或家庭內鬨。', w: [['divided', '分裂的'], ['stand', '站得住、維持下去']] },
+  { q: 'With malice toward none, with charity for all.', who: 'Abraham Lincoln', src: '第二次就職演說，1865', zh: '不對任何人懷著惡意，對所有人抱持寬厚。', bg: '南北戰爭快結束時，林肯沒有要報復南方，而是呼籲療傷、和解。一個多月後他就遇刺了。', w: [['malice', '惡意'], ['charity', '寬厚、仁愛（不只是慈善）']] },
+  { q: 'Early to bed and early to rise, makes a man healthy, wealthy, and wise.', who: 'Benjamin Franklin', src: '窮理查年鑑，1735', zh: '早睡早起，使人健康、富有又聰明。', bg: '富蘭克林每年出版的年鑑裡放了很多押韻的小格言，這句 rise／wise 押韻，healthy／wealthy 也押韻，所以三百年來大家都記得。', w: [['rise', '起床'], ['wealthy', '富有的'], ['wise', '有智慧的']] },
+  { q: 'Well done is better than well said.', who: 'Benjamin Franklin', src: '窮理查年鑑，1737', zh: '做得好，勝過說得好。', bg: '只用六個字就把「行動比口號重要」說完。well done 也是稱讚別人「做得好！」的常用語。', w: [['well done', '做得好'], ['well said', '說得好']] },
+  { q: 'Lost time is never found again.', who: 'Benjamin Franklin', src: '窮理查年鑑，1748', zh: '失去的時間永遠找不回來。', bg: 'lost 和 found 是一對反義字（失物招領就叫 lost and found），用在時間上特別有感覺。', w: [['lost', '失去的'], ['found', 'find（找到）的過去分詞']] },
+  { q: 'Little strokes fell great oaks.', who: 'Benjamin Franklin', src: '窮理查年鑑，1750', zh: '小斧頭一下一下，也能砍倒大橡樹。', bg: '這裡的 fell 不是 fall 的過去式，而是另一個動詞「砍倒（樹）」。意思跟「滴水穿石」一樣：每天一點點，累積起來很可怕。', w: [['stroke', '（斧頭）一擊'], ['fell', '砍倒（動詞）'], ['oak', '橡樹']] },
+  { q: 'It is better to offer no excuse than a bad one.', who: 'George Washington', src: '寫給姪女的信，1791', zh: '寧可不找藉口，也不要找個爛藉口。', bg: '美國第一任總統寫給家人的信。offer an excuse 是「提出藉口」，one 代替前面的 excuse。', w: [['offer', '提出'], ['excuse', '藉口']] },
+  { q: 'Books are the quietest and most constant of friends; they are the most accessible and wisest of counsellors, and the most patient of teachers.', who: 'Charles W. Eliot', src: '哈佛大學校長，《The Happy Life》，1896', zh: '書是最安靜、最忠實的朋友；是最容易找到、最有智慧的顧問，也是最有耐心的老師。', bg: 'Eliot 當了 40 年哈佛校長（1869–1909），把哈佛從小學院變成現代大學。這是真的出自哈佛校長的話，不是網路上流傳的「哈佛圖書館訓言」（那些是編的）。', w: [['constant', '始終如一的'], ['accessible', '容易取得的'], ['counsellor', '顧問']] },
+  { q: 'Genius is one per cent inspiration, ninety-nine per cent perspiration.', who: 'Thomas Edison', src: '約 1903 年的談話（後來在雜誌上被引用）', zh: '天才是百分之一的靈感，加上百分之九十九的汗水。', bg: 'inspiration（靈感）和 perspiration（流汗）只差幾個字母，讀起來有押韻的效果。', w: [['genius', '天才'], ['inspiration', '靈感'], ['perspiration', '汗水']] },
+  { q: 'Nothing great was ever achieved without enthusiasm.', who: 'Ralph Waldo Emerson', src: '散文〈Circles〉，1841', zh: '沒有熱情，就不曾成就任何偉大的事。', bg: '愛默生是美國最重要的思想家之一。Nothing … ever … without 是用雙重否定來強調。', w: [['achieve', '達成'], ['enthusiasm', '熱情']] },
+  { q: 'If one advances confidently in the direction of his dreams, he will meet with a success unexpected in common hours.', who: 'Henry David Thoreau', src: '《湖濱散記》（Walden），1854', zh: '只要朝著夢想的方向自信前進，就會遇到平常想不到的成功。', bg: '梭羅在湖邊小木屋獨居兩年後寫的書。網路上常見的「Go confidently in the direction of your dreams」是改寫過的版本，這句才是原文（中間省略了一段）。', w: [['advance', '前進'], ['confidently', '有自信地'], ['meet with', '遇到']] },
+  { q: 'Courage is resistance to fear, mastery of fear—not absence of fear.', who: 'Mark Twain', src: '《傻瓜威爾遜》，1894', zh: '勇氣是抵抗恐懼、駕馭恐懼，而不是沒有恐懼。', bg: '馬克・吐溫的小說每章開頭都有一句他編的「格言」，這是其中一句。網路上很多「馬克吐溫名言」其實不是他說的，這句有出處。', w: [['resistance', '抵抗'], ['mastery', '掌控、精通'], ['absence', '沒有、不在']] },
+  { q: 'Always do right. This will gratify some people and astonish the rest.', who: 'Mark Twain', src: '寫給青年團體的短箋，1901', zh: '永遠做對的事。這會讓一些人高興，也讓其他人大吃一驚。', bg: '典型的馬克・吐溫式幽默：前半句很正經，後半句偷偷酸了一下「做對的事的人很少」。', w: [['gratify', '使滿意'], ['astonish', '使驚訝'], ['the rest', '其餘的人']] },
+  { q: 'We are all in the gutter, but some of us are looking at the stars.', who: 'Oscar Wilde', src: '劇本《溫夫人的扇子》，1892', zh: '我們都在陰溝裡，但有些人仰望著星星。', bg: '王爾德最有名的一句台詞。網路上的「Be yourself; everyone else is already taken.」找不到他寫過的出處，這句才是他的。', w: [['gutter', '水溝、陰溝']] },
+  { q: 'Experience is the name everyone gives to their mistakes.', who: 'Oscar Wilde', src: '劇本《溫夫人的扇子》，1892', zh: '經驗，是每個人替自己的錯誤取的名字。', bg: '王爾德很會用一句話把事情翻過來看：我們嘴上說「累積經驗」，其實就是犯過的錯。', w: [['experience', '經驗'], ['mistake', '錯誤']] },
+  { q: 'This above all: to thine own self be true.', who: 'William Shakespeare', src: '《哈姆雷特》，約 1600', zh: '最重要的是：要忠於你自己。', bg: '父親送兒子出遠門前的叮嚀。thine 是古英文的 your，be true to 是「忠於」，這句把順序倒過來放，聽起來更莊重。', w: [['thine', '你的（古英文）'], ['be true to', '忠於']] },
+  { q: "All the world's a stage, and all the men and women merely players.", who: 'William Shakespeare', src: '《皆大歡喜》，約 1599', zh: '整個世界是一座舞台，所有男男女女都只是演員。', bg: '接下來的台詞把人的一生分成七個階段，從嬰兒演到老年。英文裡很多說法都來自莎士比亞。', w: [['stage', '舞台'], ['merely', '只是'], ['player', '演員（古義）']] },
+  { q: 'The fault, dear Brutus, is not in our stars, but in ourselves.', who: 'William Shakespeare', src: '《凱撒大帝》，1599', zh: '親愛的布魯特斯，錯不在我們的命運，而在我們自己。', bg: 'stars 在這裡指「星象、命運」。意思是：別怪運氣，要看自己怎麼做。', w: [['fault', '過錯'], ['stars', '命運（古義）']] },
+  { q: 'Learning without thought is labour lost; thought without learning is perilous.', who: '孔子', src: '《論語》，James Legge 英譯，1861', zh: '學而不思則罔，思而不學則殆。', bg: '這是十九世紀英國漢學家理雅各（James Legge）的譯法。對照中文原文看英文，可以學到怎麼用英文表達抽象的想法。', w: [['labour lost', '白費力氣'], ['perilous', '危險的']] },
+  { q: 'Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.', who: 'Marcus Aurelius', src: '《沉思錄》第五卷，George Long 英譯，1862', zh: '你平常怎麼想，你的心就會變成什麼樣子；因為靈魂是被思想染色的。', bg: '羅馬皇帝寫給自己看的筆記。dyed 是「染色」，把思想比喻成染料，天天想的事會慢慢染進你這個人。', w: [['habitual', '習慣性的'], ['character', '性格'], ['dye', '染色']] },
+  { q: 'No longer talk at all about the kind of man that a good man ought to be, but be such.', who: 'Marcus Aurelius', src: '《沉思錄》第十卷，George Long 英譯，1862', zh: '別再談論一個好人應該是什麼樣子了，直接成為那樣的人。', bg: '網路上流行的「Waste no more time arguing what a good man should be. Be one.」是現代的譯本（還有版權）；這是 1862 年的舊譯本，意思一樣。', w: [['ought to', '應該'], ['such', '那樣的（人）']] },
+  { q: 'Success is to be measured not so much by the position that one has reached in life as by the obstacles which he has overcome.', who: 'Booker T. Washington', src: '《從奴隸到教育家》（Up from Slavery），1901', zh: '衡量成功，與其看一個人爬到多高的位置，不如看他克服了多少障礙。', bg: '作者生下來就是奴隸，後來自學、創辦黑人大學。not so much A as B 是「與其說 A，不如說 B」，很好用的句型。', w: [['measure', '衡量'], ['obstacle', '障礙'], ['overcome', '克服']] },
+  { q: 'From that moment, I understood the pathway from slavery to freedom.', who: 'Frederick Douglass', src: '《道格拉斯自述》，1845', zh: '從那一刻起，我明白了從奴役通往自由的路。', bg: '道格拉斯小時候聽到主人說「不能讓奴隸學認字，學了就管不住了」，他就明白：讀書識字就是通往自由的路。', w: [['pathway', '道路'], ['slavery', '奴隸制度'], ['freedom', '自由']] },
+  { q: 'We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America.', who: '美國制憲會議', src: '美國憲法前言，1787', zh: '我們美國人民，為了建立更完善的聯邦、樹立正義、確保國內安寧、提供共同防衛、增進全民福利，並使我們自己和後代得享自由的恩賜，特制定並確立這部美利堅合眾國憲法。', bg: '整段只有一個句子，主詞是 We the People，動詞是最後的 do ordain and establish，中間用 in order to 帶出六個目的。很多美國學生會背這段。', w: [['tranquility', '安寧'], ['posterity', '後代子孫'], ['ordain', '制定']] },
+];
+
+const todayIdx = (skip = 0) => {
+  const d = new Date();
+  const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  return (((n + skip) % QUOTES.length) + QUOTES.length) % QUOTES.length;
+};
+let skip = 0, open = false;
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export function quoteHtml() {
+  const x = QUOTES[todayIdx(skip)];
+  return `<section class="quote-card"><div class="today-head"><b>今日名言</b><span>${esc(x.who)}</span></div>
+    <blockquote class="qt-en">${esc(x.q)}</blockquote>
+    <p class="qt-zh">${esc(x.zh)}</p>
+    <p class="qt-src">— ${esc(x.who)}，${esc(x.src)}</p>
+    ${open ? `<div class="qt-more"><p>${esc(x.bg)}</p><div class="qt-words">${x.w.map(([a, b]) => `<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('')}</div></div>` : ''}
+    <div class="qt-act"><button class="btn subtle sm" data-qsay>🔊 聽這句</button><button class="btn subtle sm" data-qmore>${open ? '收起' : '背景和單字'}</button><button class="btn subtle sm" data-qnext>換一句</button></div></section>`;
+}
+
+export function quoteClick(e, box, speak) {
+  if (e.target.closest('[data-qsay]')) return speak(QUOTES[todayIdx(skip)].q), true;
+  if (e.target.closest('[data-qmore]')) return (open = !open), (box.innerHTML = quoteHtml()), true;
+  if (e.target.closest('[data-qnext]')) return skip++, (open = false), (box.innerHTML = quoteHtml()), true;
+  return false;
+}
