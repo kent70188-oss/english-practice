@@ -581,7 +581,7 @@ async function renderRead() {
   const f = feeds.find((x) => x.id === R.feed);
   if (R.ep) return renderArticle(box, f);
   const d = R.data[R.feed];
-  const chips = `<div class="vid-chips"><button class="vid-chip" data-rf="books" aria-pressed="${R.feed === 'books'}"><b>經典好書</b><small>小說、傳記、名篇</small></button>${feeds.map((x) => `<button class="vid-chip" data-rf="${esc(x.id)}" aria-pressed="${x.id === R.feed}"><b>${esc(x.name.replace(/^VOA /, '').replace(/（.*）/, ''))}</b><small>${esc(x.level)}</small></button>`).join('')}</div>`;
+  const chips = `<div class="vid-chips"><button class="vid-chip" data-rf="books" aria-pressed="${R.feed === 'books'}"><b>經典好書</b><small>小說、神話、傳記、名篇</small></button>${feeds.map((x) => `<button class="vid-chip" data-rf="${esc(x.id)}" aria-pressed="${x.id === R.feed}"><b>${esc(x.name.replace(/^VOA /, '').replace(/（.*）/, ''))}</b><small>${esc(x.level)}</small></button>`).join('')}</div>`;
   if (R.feed === 'books') return renderBooks(box, chips);
   box.innerHTML = `${chips}
     ${!f ? '<p class="muted">讀不到節目清單。</p>' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-eps">${d.episodes.slice(0, R.n).map((ep, i) => `<button class="vid-ep${isSeen('r:' + ep.audio) ? ' seen' : ''}" data-rep="${i}"><span class="vid-play">${isSeen('r:' + ep.audio) ? '✓' : '📖'}</span><span><b>${esc(ep.title)}</b><small>${isSeen('r:' + ep.audio) ? '<span class="done-pill">✓ 已讀完</span> ' : ''}${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</small></span></button>`).join('')}</div>${d.episodes.length > R.n ? '<button class="btn subtle sm" data-rmore>看更多篇</button>' : ''}` : '<p class="muted">讀取文章中…</p>'}`;
@@ -717,7 +717,7 @@ async function renderBooks(box, chips) {
   let html;
   if (!BK.book) {
     html = BK.err ? `<p class="muted">${esc(BK.err)}</p>` : `<p class="muted bk-note">這些都是版權已經過期（公共領域）的經典小說、自傳和有名的演說文件，可以合法免費閱讀；哈利波特這類還有版權的書不能放進來。點句子看中文，反白單字查字典。</p>
-      ${['名言與名篇', '傳記、自傳與思想', '經典詩歌', '經典小說'].map((k) => [k, books.filter((b) => (b.kind || '經典小說') === k)]).filter(([, bs]) => bs.length).map(([k, bs]) => `<h3 class="bk-kind">${k}</h3><div class="bk-list">${bs.map((b) => {
+      ${['名言與名篇', '神話與傳說', '傳記、自傳與思想', '經典詩歌', '經典小說'].map((k) => [k, books.filter((b) => (b.kind || '經典小說') === k)]).filter(([, bs]) => bs.length).map(([k, bs]) => `<h3 class="bk-kind">${k}</h3><div class="bk-list">${bs.map((b) => {
         const done = b.chapters.filter((c) => isSeen(`bk:${b.id}:${c.n}`)).length;
         const zh = Math.round(100 * b.chapters.reduce((a, c) => a + (c.done || 0) * c.lines, 0) / Math.max(1, b.chapters.reduce((a, c) => a + c.lines, 0)));
         return `<button class="bk-card" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><small>${esc(b.level)}　${b.chapters.length} 章　中文翻好 ${zh}%${done ? `　讀完 ${done} 章` : ''}</small><span class="bk-desc">${esc(b.desc)}</span></button>`;

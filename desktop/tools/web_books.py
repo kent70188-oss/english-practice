@@ -53,13 +53,25 @@ BOOKS = [
     ("book-of-tea", 769, "The Book of Tea", "茶之書", "岡倉天心（原文就是英文，1906）", "中高級", "用英文寫給西方人看的東方美學經典，從一杯茶談到藝術和人生，篇幅短。"),
     ("gitanjali", 7164, "Gitanjali (Song Offerings)", "吉檀迦利：泰戈爾詩集", "Rabindranath Tagore（作者自己英譯）", "中級", "印度詩人泰戈爾靠這本詩集成為第一個拿到諾貝爾文學獎的亞洲人，一首一首短短的散文詩。"),
     ("pankhurst", 34856, "My Own Story", "潘克斯特自傳：我的故事", "Emmeline Pankhurst（1914）", "中高級", "英國女性參政權運動領袖寫自己怎麼帶領女性爭取投票權：請願、遊行、坐牢、絕食。"),
+    # ---- 神話與傳說（各國）----
+    ("heroes", 677, "The Heroes, or Greek Fairy Tales", "希臘英雄傳：柏修斯、傑森、忒修斯", "Charles Kingsley（1856）", "初中級", "🇬🇷 希臘神話三大英雄：砍下梅杜莎頭顱的柏修斯、坐阿爾戈號找金羊毛的傑森、走出迷宮殺死牛頭人的忒修斯。寫給孩子看的版本，很好讀。"),
+    ("norse", 28497, "Myths of the Norsemen", "北歐神話", "H. A. Guerber（1908）", "中高級", "🇳🇴 奧丁、索爾、洛基、世界樹和諸神黃昏。漫威的雷神索爾就是從這裡來的。"),
+    ("robin-hood", 10148, "The Merry Adventures of Robin Hood", "羅賓漢", "Howard Pyle（1883）", "中級", "🇬🇧 劫富濟貧的俠盜羅賓漢和他的夥伴，在雪伍德森林跟諾丁漢郡長鬥智。"),
+    ("king-arthur", 60184, "The Story of King Arthur and His Knights", "亞瑟王與圓桌武士", "Howard Pyle（1903）", "中高級", "🇬🇧 拔出石中劍的少年亞瑟、魔法師梅林、湖中仙女和王者之劍，以及圓桌武士的故事。"),
+    ("arabian", 128, "The Arabian Nights Entertainments", "一千零一夜（天方夜譚）", "Andrew Lang 編（1898）", "中級", "🇸🇦 雪赫拉莎德每晚說一個故事來保住性命：阿拉丁神燈、阿里巴巴與四十大盜、辛巴達航海記。"),
+    ("india-tales", 7128, "Indian Fairy Tales", "印度童話", "Joseph Jacobs 編（1892）", "初中級", "🇮🇳 來自佛陀本生故事和古印度寓言的 29 個短篇，很多是世界上最古老的童話。"),
+    ("china-myths", 15250, "Myths and Legends of China", "中國神話與傳說", "E. T. C. Werner（1922）", "中高級", "🇨🇳 盤古開天、八仙、龍王、雷公、孫悟空……英國外交官寫給西方人看的中國神話大全，可以學到怎麼用英文介紹自己的文化。"),
+    ("japan-tales", 4018, "Japanese Fairy Tales", "日本民間故事", "Yei Theodora Ozaki（1908）", "初級", "🇯🇵 桃太郎、浦島太郎、輝夜姬、舌切雀……句子簡單，最適合先讀。"),
+    ("au-legends", 3833, "Australian Legendary Tales", "澳洲原住民傳說", "K. Langloh Parker 收集（1896）", "初中級", "🇦🇺 新南威爾斯原住民講給孩子聽的動物故事：鴯鶓、笑翠鳥、袋鼠怎麼變成今天的樣子。由十九世紀的白人移民記錄，用字和觀點帶有當時的時代色彩。"),
+    ("west-africa", 66923, "West African Folk-Tales", "西非民間故事", "W. H. Barker、Cecilia Sinclair（1917）", "初級", "🇬🇭 聰明又愛耍詐的蜘蛛阿南西的故事，來自今天的迦納一帶，簡單好讀。"),
+    ("sioux", 338, "Old Indian Legends", "美洲原住民傳說", "Zitkala-Sa（1901）", "初級", "🇺🇸 蘇族原住民作家紀錄的傳說，主角多是愛搗蛋的蜘蛛精伊克托米，很短、很簡單。"),
     ("treasure-island", 120, "Treasure Island", "金銀島", "Robert Louis Stevenson", "中高級", "少年吉姆拿到藏寶圖，跟一群海盜出海找寶藏。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
 ABBR = r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bMs\.)(?<!\bMt\.)(?<!\bNo\.)"
 # 分類：沒寫的都是「經典小說」
-KIND = {"franklin": "傳記、自傳與思想", "up-from-slavery": "傳記、自傳與思想", "douglass": "傳記、自傳與思想", "meditations": "傳記、自傳與思想", "apology": "傳記、自傳與思想", "art-of-war": "傳記、自傳與思想", "analects": "傳記、自傳與思想", "bushido": "傳記、自傳與思想", "book-of-tea": "傳記、自傳與思想", "gitanjali": "經典詩歌", "pankhurst": "傳記、自傳與思想",
+KIND = {"franklin": "傳記、自傳與思想", "up-from-slavery": "傳記、自傳與思想", "douglass": "傳記、自傳與思想", "meditations": "傳記、自傳與思想", "apology": "傳記、自傳與思想", "art-of-war": "傳記、自傳與思想", "analects": "傳記、自傳與思想", "bushido": "傳記、自傳與思想", "book-of-tea": "傳記、自傳與思想", "gitanjali": "經典詩歌", **{k: "神話與傳說" for k in ("heroes", "norse", "robin-hood", "king-arthur", "arabian", "india-tales", "china-myths", "japan-tales", "au-legends", "west-africa", "sioux")}, "pankhurst": "傳記、自傳與思想",
         "speeches": "名言與名篇", "speeches-world": "名言與名篇", "speeches-asia": "名言與名篇", "paterson": "經典詩歌"}
 
 # 名言與名篇：一篇一章。來源 pg:<古騰堡編號>、ws:<英文維基文庫標題>、text:<原文>（短的直接寫在這裡）

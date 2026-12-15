@@ -64,7 +64,7 @@ jobs:
       - name: 翻譯考卷和逐字稿
         run: timeout 35m python desktop/tools/build_web_data.py data --zh --minutes=30 || true
       - name: 閱讀的經典小說（公共領域，古騰堡計畫）：下載、切章節、慢慢翻中文
-        run: timeout 15m python desktop/tools/web_books.py data 10 || true
+        run: timeout 22m python desktop/tools/web_books.py data 15 || true
       - name: 7000 單字真人發音（維基共享資源，慢慢下載）
         run: python desktop/tools/web_words_audio.py data v7000.json 25 || true
       - name: 手機版「離線使用」的檔案清單
