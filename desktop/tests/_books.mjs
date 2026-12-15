@@ -31,6 +31,20 @@ for (const w of [390, 320]) {
   await page.evaluate(() => document.querySelector('[data-bkzh]').click()); await page.waitForTimeout(300);
   const allzh = await page.evaluate(() => document.querySelectorAll('.rd-zh').length);
   const over = await page.evaluate(() => [...document.querySelectorAll('#read-body *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1).map((e) => e.className || e.tagName).slice(0, 5));
+  await page.evaluate(() => document.querySelector('[data-bs="2"]').click()); await page.waitForTimeout(300);
+  await page.evaluate(() => document.querySelector('[data-bkback]').click()); await page.waitForTimeout(500);
+  const resume = await page.evaluate(() => document.querySelector('.bk-resume')?.innerText.replace(/\s+/g, ' '));
+  const listHasPos = await page.evaluate(() => 0);
+  await page.evaluate(() => document.querySelector('[data-bkjump]').click()); await page.waitForTimeout(1500);
+  const mark = await page.evaluate(() => document.querySelector('.bk-mark')?.dataset.bs);
+  // 捲到一半 → 回章節列表 → 跳回去，畫面要回到差不多的地方
+  await page.evaluate(() => { const v = document.getElementById('view-read'); v.scrollTop = v.scrollHeight / 2; }); await page.waitForTimeout(1200);
+  const y1 = await page.evaluate(() => document.getElementById('view-read').scrollTop);
+  await page.evaluate(() => document.querySelector('[data-bkback]').click()); await page.waitForTimeout(500);
+  const resume2 = await page.evaluate(() => document.querySelector('.bk-resume small:nth-of-type(2)')?.innerText);
+  await page.evaluate(() => document.querySelector('[data-bkjump]').click()); await page.waitForTimeout(1800);
+  const y2 = await page.evaluate(() => document.getElementById('view-read').scrollTop);
+  out['scroll' + w] = { y1, y2, resume2 };
   await page.evaluate(() => document.querySelector('[data-bkdone]').click()); await page.waitForTimeout(1200);
   const ch2 = await page.evaluate(() => document.querySelector('.rd-art h2')?.innerText);
   await page.reload(); await page.waitForTimeout(2000);
@@ -38,7 +52,7 @@ for (const w of [390, 320]) {
   await page.evaluate(() => document.querySelector('[data-rf=books]').click()); await page.waitForTimeout(1200);
   const remember = await page.evaluate(() => document.querySelector('.bk-card')?.innerText.replace(/\s+/g, ' '));
   if (w === 390) { await page.evaluate(() => document.querySelector('[data-bk=oz]')?.click()); await page.waitForTimeout(300); await page.screenshot({ path: '/tmp/bk-ch.png' }); await page.evaluate(() => document.querySelector('[data-bkback]')?.click()); await page.waitForTimeout(300); await page.screenshot({ path: '/tmp/bk-list.png' }); }
-  out[w] = { list, chs, text, zh1, allzh, over, ch2, remember, errs };
+  out[w] = { resume, mark, list, chs, text, zh1, allzh, over, ch2, remember, errs };
 }
 console.log(JSON.stringify(out, null, 1));
 if (made) fs.rmSync(bd, { recursive: true });

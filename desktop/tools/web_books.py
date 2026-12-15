@@ -15,6 +15,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 # (代號, 古騰堡編號, 英文書名, 中文書名, 作者, 程度, 介紹)；簡單、短的放前面
 BOOKS = [
+    ("peter-rabbit", 14838, "The Tale of Peter Rabbit", "彼得兔的故事", "Beatrix Potter", "初級", "調皮的小兔子彼得偷跑進麥奎格先生的菜園。很短、很簡單，十分鐘就能讀完，適合當第一本。"),
+    ("velveteen", 11757, "The Velveteen Rabbit", "絨毛兔", "Margery Williams", "初級", "一隻絨布玩具兔子想知道怎樣才能變成「真的」。短篇，句子簡單、很溫暖。"),
+    ("aesop", 11339, "Aesop's Fables", "伊索寓言", "Aesop（V. S. Vernon Jones 英譯）", "初級", "狐狸與葡萄、龜兔賽跑……一則一兩分鐘就能讀完，每則最後有一句寓意。"),
     ("oz", 55, "The Wonderful Wizard of Oz", "綠野仙蹤", "L. Frank Baum", "初中級", "桃樂絲被龍捲風吹到奧茲國，跟稻草人、錫樵夫和膽小獅一起去找魔法師。句子短、用字簡單，最適合第一本。"),
     ("alice", 11, "Alice's Adventures in Wonderland", "愛麗絲夢遊仙境", "Lewis Carroll", "中級", "愛麗絲追著兔子掉進洞裡，遇到各種奇怪的角色。有很多文字遊戲，對話多。"),
     ("peter-pan", 16, "Peter Pan", "小飛俠彼得潘", "J. M. Barrie", "中級", "不會長大的男孩帶溫蒂和弟弟們飛到夢幻島，跟虎克船長對抗。"),
@@ -22,6 +25,10 @@ BOOKS = [
     ("christmas-carol", 46, "A Christmas Carol", "小氣財神", "Charles Dickens", "中高級", "吝嗇的老闆史古基在聖誕夜被三個鬼魂帶去看過去、現在和未來。篇幅短。"),
     ("sherlock", 1661, "The Adventures of Sherlock Holmes", "福爾摩斯探案", "Arthur Conan Doyle", "中高級", "名偵探福爾摩斯和華生的 12 個短篇推理故事，一章就是一個案子。"),
     ("anne", 45, "Anne of Green Gables", "清秀佳人", "L. M. Montgomery", "中高級", "話很多、想像力豐富的孤兒安妮被加拿大愛德華王子島上的一對兄妹收養。"),
+    ("black-beauty", 271, "Black Beauty", "黑神駒", "Anna Sewell", "中級", "一匹黑馬用自己的口吻說牠一生遇到的主人，有好有壞。句子平順，很適合練閱讀。"),
+    ("jungle-book", 236, "The Jungle Book", "叢林奇譚", "Rudyard Kipling", "中級", "在叢林裡被狼養大的男孩毛克利，跟熊巴魯、黑豹巴希拉一起對抗老虎謝利汗。"),
+    ("railway-children", 1874, "The Railway Children", "鐵路邊的孩子們", "E. Nesbit", "中級", "三個孩子搬到鄉下的鐵路旁邊，每天跟火車揮手，慢慢解開爸爸失蹤的祕密。"),
+    ("little-women", 514, "Little Women", "小婦人", "Louisa May Alcott", "中高級", "馬區家四姊妹在美國南北戰爭時期一起長大的故事。篇幅比較長。"),
     ("treasure-island", 120, "Treasure Island", "金銀島", "Robert Louis Stevenson", "中高級", "少年吉姆拿到藏寶圖，跟一群海盜出海找寶藏。"),
 ]
 

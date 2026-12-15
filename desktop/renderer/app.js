@@ -671,9 +671,34 @@ async function readClick(e) {
 }
 // ---------- 經典小說：公共領域的英文小說（古騰堡計畫），原文＋中文，點句子看中文、可以朗讀；自動更新每次翻一部分 ----------
 const BOOK_BASE = window.EP_WEB ? 'data/books/' : 'https://kent70188-oss.github.io/english-practice/data/books/';
+const bkTop = () => { const v = $('#view-read'); if (v) v.scrollTop = 0; window.scrollTo(0, 0); };
 const BK = { idx: null, err: '', book: null, ch: null, data: null, open: {}, allZh: false, reading: false };
 const bookPos = () => { try { return JSON.parse(localStorage.getItem('ep-books') || '{}'); } catch { return {}; } };
-const bookSave = (id, v) => { try { const a = bookPos(); a[id] = { ...(a[id] || {}), ...v }; localStorage.setItem('ep-books', JSON.stringify(a)); } catch {} };
+const bookSave = (id, v) => {
+  try {
+    if (v.line != null && BK.data?.lines && BK.ch?.n === v.ch) {
+      const ls = BK.data.lines;
+      let para = 0;
+      for (let k = 0; k < v.line && k < ls.length; k++) if (ls[k].para) para++;
+      Object.assign(v, { para, pct: Math.round((100 * v.line) / Math.max(1, ls.length - 1)), text: (ls[v.line]?.en || '').slice(0, 70) });
+    }
+    const a = bookPos();
+    a[id] = { ...(a[id] || {}), ...v, t: Date.now() };
+    localStorage.setItem('ep-books', JSON.stringify(a));
+  } catch {}
+};
+// 捲動時自動記住畫面最上面那一句（每本書分開記）
+let bkScrollT = 0;
+document.addEventListener('scroll', (ev) => {
+  if (ev.target !== $('#view-read') && ev.target !== document) return;
+  if (R.feed !== 'books' || !BK.ch || !BK.data?.lines || BK.restoring) return;
+  if ($('#view-read')?.classList.contains('hidden')) return;
+  clearTimeout(bkScrollT);
+  bkScrollT = setTimeout(() => {
+    const first = [...$$('#read-body [data-bs]')].find((x) => x.getBoundingClientRect().top > 70);
+    if (first) bookSave(BK.book.id, { ch: BK.ch.n, line: +first.dataset.bs });
+  }, 600);
+}, { passive: true, capture: true });
 const bookJSON = async (p) => { const r = await fetch(BOOK_BASE + p, { cache: 'no-cache' }); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
 async function renderBooks(box, chips) {
   if (!BK.idx && !BK.err) {
@@ -691,13 +716,18 @@ async function renderBooks(box, chips) {
       <div class="bk-list">${books.map((b) => {
         const done = b.chapters.filter((c) => isSeen(`bk:${b.id}:${c.n}`)).length;
         const zh = Math.round(100 * b.chapters.reduce((a, c) => a + (c.done || 0) * c.lines, 0) / Math.max(1, b.chapters.reduce((a, c) => a + c.lines, 0)));
-        return `<button class="bk-card" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><small>${esc(b.level)}　${b.chapters.length} 章　中文翻好 ${zh}%${done ? `　讀完 ${done} 章` : ''}${pos[b.id]?.ch ? `　上次讀到第 ${pos[b.id].ch} 章` : ''}</small><span class="bk-desc">${esc(b.desc)}</span></button>`;
+        return `<button class="bk-card" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><small>${esc(b.level)}　${b.chapters.length} 章　中文翻好 ${zh}%${done ? `　讀完 ${done} 章` : ''}</small><span class="bk-desc">${esc(b.desc)}</span></button>`;
       }).join('')}</div>`;
   } else if (!BK.ch) {
     const b = BK.book;
     html = `<div class="ls-top"><button class="btn subtle sm" data-bkback>← 回到書單</button></div>
       <h2 class="bk-h">${esc(b.zh)}<small>${esc(b.title)}｜${esc(b.author)}</small></h2><p class="muted">${esc(b.desc)}</p>
-      ${pos[b.id]?.ch ? `<button class="btn primary" data-bkch="${pos[b.id].ch}">繼續讀第 ${pos[b.id].ch} 章</button>` : ''}
+      ${(() => {
+        const at = pos[b.id], c = at?.ch && b.chapters.find((x) => x.n === at.ch);
+        if (!c) return '';
+        const when = at.t ? new Date(at.t).toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' }) : '';
+        return `<div class="bk-resume"><div><b>上次讀到這裡</b><small>${esc(c.title)}${c.zh_title ? `（${esc(c.zh_title)}）` : ''}</small><small>第 ${(at.para || 0) + 1} 段${at.pct != null ? `，這一章讀了約 ${at.pct}%` : ''}${when ? `　${when}` : ''}</small>${at.text ? `<span class="bk-snip">${esc(at.text)}</span>` : ''}</div><button class="btn primary" data-bkjump="${c.n}">跳到這裡</button></div>`;
+      })()}
       <div class="vid-eps">${b.chapters.map((c) => `<button class="vid-ep${isSeen(`bk:${b.id}:${c.n}`) ? ' seen' : ''}" data-bkch="${c.n}"><span class="vid-play">${isSeen(`bk:${b.id}:${c.n}`) ? '✓' : c.n}</span><span><b>${esc(c.title)}</b>${c.zh_title ? `<small>${esc(c.zh_title)}</small>` : ''}<small>約 ${c.words} 字　${c.done >= 0.99 ? '中文翻好了' : c.done > 0 ? `中文翻好 ${Math.round(c.done * 100)}%` : '中文翻譯中'}</small></span></button>`).join('')}</div>`;
   } else {
     const b = BK.book, c = BK.ch, d = BK.data;
@@ -714,7 +744,7 @@ async function renderBooks(box, chips) {
   box.onclick = readClick;
   if (BK.ch && BK.data?.lines && !BK.reading) {
     const at = bookPos()[BK.book.id];
-    if (at?.ch === BK.ch.n && at.line > 3) $(`#read-body [data-bs="${at.line}"]`)?.classList.add('bk-mark');
+    if (at?.ch === BK.ch.n && at.line > 0) $(`#read-body [data-bs="${at.line}"]`)?.classList.add('bk-mark');
   }
 }
 function bookStop() {
@@ -727,13 +757,21 @@ async function bookOpen(n) {
   const b = BK.book;
   BK.ch = b.chapters.find((x) => x.n === n);
   BK.data = null; BK.open = {}; BK.allZh = false;
-  bookSave(b.id, { ch: n });
+  const prevAt = bookPos()[b.id];
+  if (prevAt?.ch !== n) bookSave(b.id, { ch: n, line: 0, para: 0, pct: 0, text: '' });
   renderRead();
-  window.scrollTo(0, 0);
+  bkTop();
   try { BK.data = await bookJSON(`${b.id}/${n}.json`); } catch (e) { BK.data = { error: `讀不到這一章（${errMsg(e)}），請確認有網路，或先在「設定 → 離線使用」下載經典小說。` }; }
   if (BK.ch?.n === n) renderRead();
   const at = bookPos()[b.id];
-  if (at?.ch === n && at.line > 3) $(`#read-body [data-bs="${at.line}"]`)?.scrollIntoView({ block: 'center' });
+  if (at?.ch === n && at.line > 0) {
+    BK.restoring = true;
+    const el = $(`#read-body [data-bs="${at.line}"]`);
+    el?.classList.add('bk-mark');
+    el?.scrollIntoView({ block: 'start' });
+    $('#view-read').scrollTop -= 90;
+    setTimeout(() => (BK.restoring = false), 1200);
+  }
 }
 async function bookReadFrom(i) {
   const lines = BK.data?.lines || [];
@@ -755,21 +793,23 @@ async function bookReadFrom(i) {
 }
 function bookClick(e) {
   const card = e.target.closest('[data-bk]');
-  if (card) { BK.book = (BK.idx?.books || []).find((b) => b.id === card.dataset.bk); BK.ch = null; renderRead(); return window.scrollTo(0, 0); }
-  if (e.target.closest('[data-bkback]')) { bookStop(); if (BK.ch) BK.ch = null; else BK.book = null; renderRead(); return window.scrollTo(0, 0); }
+  if (card) { BK.book = (BK.idx?.books || []).find((b) => b.id === card.dataset.bk); BK.ch = null; renderRead(); return bkTop(); }
+  if (e.target.closest('[data-bkback]')) { bookStop(); if (BK.ch) BK.ch = null; else BK.book = null; renderRead(); return bkTop(); }
+  const jb = e.target.closest('[data-bkjump]');
+  if (jb) return bookOpen(+jb.dataset.bkjump);
   const chb = e.target.closest('[data-bkch]');
   if (chb) return bookOpen(+chb.dataset.bkch);
   if (e.target.closest('[data-bkdone]')) {
     markSeen(`bk:${BK.book.id}:${BK.ch.n}`);
     const next = BK.book.chapters.find((x) => x.n === BK.ch.n + 1);
     if (next) return bookOpen(next.n);
-    bookStop(); BK.ch = null; renderRead(); return window.scrollTo(0, 0);
+    bookStop(); BK.ch = null; renderRead(); return bkTop();
   }
   if (e.target.closest('[data-bkzh]')) {
     BK.allZh = !BK.allZh;
     BK.open = {};
     if (BK.allZh) BK.data?.lines?.forEach((_, i) => (BK.open[i] = true));
-    const y = scrollY; renderRead(); window.scrollTo(0, y);
+    const v = $('#view-read'), y = v.scrollTop; renderRead(); v.scrollTop = y;
     return;
   }
   if (e.target.closest('[data-bkread]')) {

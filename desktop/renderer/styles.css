@@ -1117,3 +1117,8 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .bk-h small{display:block;font-size:13px;font-weight:400;opacity:.7}
 .bk-nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0 8px;flex-wrap:wrap}
 .rd-s.bk-mark{border-left:3px solid var(--accent, #5ac8fa);padding-left:4px}
+.bk-resume{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;margin:10px 0;border-radius:12px;border:1px solid var(--accent, #5ac8fa)}
+.bk-resume>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bk-resume small{font-size:12px;opacity:.75}
+.bk-resume .bk-snip{font-size:13px;opacity:.85;font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-resume .btn{flex-shrink:0}
