@@ -105,7 +105,7 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 ## 推薦過的書（例行檢查推薦好書時不要重複）
 
 - 已在 App（經典小說）：見 `desktop/tools/web_books.py` 的 BOOKS。
-- 有版權、只推薦過書名：Wonder（奇蹟男孩）、Holes（洞）、The Rosie Project（擁抱羅西計畫）、Oxford Bookworms／Penguin Readers 分級讀本。
+- 有版權、只推薦過書名：Wonder（奇蹟男孩）、Holes（洞）、The Rosie Project（擁抱羅西計畫）、Oxford Bookworms／Penguin Readers 分級讀本、The Little Prince（小王子，英譯本）、Tuesdays with Morrie（最後14堂星期二的課）、Educated（垂死的肉身／教育的力量）、Man's Search for Meaning（活出意義來）。
 - 文章網站：News in Levels、Breaking News English、SBS News in Easy English。
 
 ## 小心歧義（粗話、歧視字、各國意思不同）
