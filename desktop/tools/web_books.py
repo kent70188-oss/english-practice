@@ -29,13 +29,20 @@ BOOKS = [
     ("jungle-book", 236, "The Jungle Book", "叢林奇譚", "Rudyard Kipling", "中級", "在叢林裡被狼養大的男孩毛克利，跟熊巴魯、黑豹巴希拉一起對抗老虎謝利汗。"),
     ("railway-children", 1874, "The Railway Children", "鐵路邊的孩子們", "E. Nesbit", "中級", "三個孩子搬到鄉下的鐵路旁邊，每天跟火車揮手，慢慢解開爸爸失蹤的祕密。"),
     ("little-women", 514, "Little Women", "小婦人", "Louisa May Alcott", "中高級", "馬區家四姊妹在美國南北戰爭時期一起長大的故事。篇幅比較長。"),
+    ("dot-kangaroo", 3703, "Dot and the Kangaroo", "小桃與袋鼠", "Ethel C. Pedley", "初級", "五歲的小桃在澳洲叢林迷路，袋鼠給她吃了能聽懂動物說話的果子，帶她認識鴨嘴獸、笑翠鳥等澳洲動物。"),
+    ("happy-prince", 902, "The Happy Prince and Other Tales", "快樂王子", "Oscar Wilde", "初中級", "王爾德的童話集：快樂王子雕像和小燕子、夜鶯與玫瑰、自私的巨人……一篇十幾分鐘。"),
+    ("four-million", 2776, "The Four Million", "歐亨利短篇集（含〈聖誕禮物〉）", "O. Henry", "中級", "紐約小人物的短篇故事，篇篇很短、結局常有反轉，最有名的是〈聖誕禮物〉（The Gift of the Magi）。"),
+    ("seven-aussies", 4731, "Seven Little Australians", "七個澳洲小孩", "Ethel Turner", "中級", "1894 年的澳洲經典：雪梨一個大家庭裡七個調皮小孩的故事，可以看到以前澳洲的生活。"),
+    ("call-wild", 215, "The Call of the Wild", "野性的呼喚", "Jack London", "中級", "家犬巴克被賣到阿拉斯加拉雪橇，慢慢找回野性。一百多頁，節奏很快。"),
+    ("lawson", 7144, "While the Billy Boils", "亨利・勞森短篇集", "Henry Lawson", "中高級", "澳洲最有名的短篇作家，寫內陸叢林、剪羊毛工人、牧場的生活。用字比較老，有不少澳洲方言。"),
     ("treasure-island", 120, "Treasure Island", "金銀島", "Robert Louis Stevenson", "中高級", "少年吉姆拿到藏寶圖，跟一群海盜出海找寶藏。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
 ABBR = r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bMs\.)(?<!\bMt\.)(?<!\bNo\.)"
 # 有些書的章節標題格式比較特別：(額外的標題規則, 版本)；改了規則就把版本加 1，那本書會重新下載切章節
-SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2)}
+CAPS = r"^[A-Z][A-Z'’\"“” ,.!?&-]{3,60}$"  # 全大寫的篇名（短篇集：THE HAPPY PRINCE、MOWGLI'S BROTHERS）
+SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "happy-prince": (CAPS, 1), "four-million": (CAPS, 1), "jungle-book": (CAPS, 1)}
 
 SENT_RE = re.compile(ABBR + r"(?:(?<=[.!?])|(?<=[.!?][\"'”’)]))\s+(?=[\"'“‘(]*[A-Z])")
 
@@ -91,7 +98,11 @@ def split_chapters(text, extra=None):
             body_start = nxt[0] + 1
         paras = paragraphs("\n".join(lines[body_start:j]))
         words = sum(len(p.split()) for p in paras)
-        if words < 300:  # 目錄、插圖清單
+        if words < 300:
+            # 第一章之前的（目錄、插圖清單）丟掉；之後的短段落（詩、小標題）併到前一章，內容不會不見
+            if chaps:
+                chaps[-1]["paras"] += [re.sub(r"\s+", " ", title)] + paras
+                chaps[-1]["words"] += words
             continue
         chaps.append({"title": re.sub(r"\s+", " ", title), "paras": paras, "words": words})
     if not chaps:  # 找不到章節：整本切成每段約 2500 字
