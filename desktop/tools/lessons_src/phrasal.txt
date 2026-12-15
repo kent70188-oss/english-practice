@@ -408,3 +408,29 @@ Q: 「我要開一個帳戶」？ || *I need to set up an account. || I need to 
 Q: 「我們七點出發」？ || *We set off at seven. || We set up at seven. || We set back at seven. || 出發：set off。
 Q: 「煙觸發了警報」？ || *The smoke set off the alarm. || The smoke set up the alarm. || The smoke set out the alarm. || 觸發警報：set off。
 Q: 「暴風雨讓工程延誤一週」？ || *The storm set the project back a week. || The storm set the project off a week. || The storm set up the project a week. || 延誤：set back。
+
+=== check-phrasal|check 的片語動詞（check in、check out…）|✅|初級
+check 原本是「檢查」，加上不同的介系詞後意思會變：飯店入住退房、去看看、關心某人、確認事情，打工度假時天天用得到。
+
+## check in／check out：辦理入住、退房
+> We can check in after 2 pm. || 我們下午兩點以後可以辦入住。
+> What time do we have to check out? || 我們幾點要退房？
+- check in 也可以是「報到」：Please check in at reception.（請到櫃檯報到）。
+
+## check out：去看看、瞧瞧
+> You should check out the markets on Sunday. || 你應該去逛逛星期天的市集。
+> Check this out! || 你看這個！
+
+## check on／check up on：去看看（某人或某事）的狀況
+> Can you check on the bread in the oven? || 你可以看一下烤箱裡的麵包嗎？
+> I'll check up on Grandma this weekend. || 我這個週末會去看看奶奶好不好。
+
+## check with：跟……確認
+> I need to check with my manager first. || 我要先跟主管確認一下。
+
+TIP: 被問到不確定的事情時，Let me check with my manager.（我跟主管確認一下）是打工時最好用的一句，比直接說 I don't know 專業很多。
+Q: 「我們幾點要退房？」 || *What time do we check out? || What time do we check on? || What time do we check with? || 退房＝check out。
+Q: 朋友說 You have to check out that new café.，意思是？ || *你一定要去那間新咖啡店看看 || 你要去那間咖啡店結帳 || 你要檢查那間咖啡店 || check out＝去看看。
+Q: 客人問你可不可以換班，你不確定，可以說？ || *Let me check with my manager. || Let me check out my manager. || Let me check in my manager. || check with＝跟某人確認。
+Q: 「你可以去看一下嬰兒睡了沒嗎？」 || *Can you check on the baby? || Can you check out the baby? || Can you check in the baby? || check on＝去看看狀況。
+Q: 到青年旅館要「辦入住」 || *check in || check up || check over || 入住＝check in。

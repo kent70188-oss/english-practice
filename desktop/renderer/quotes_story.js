@@ -321,6 +321,24 @@ export const STORIES = {
     ['After independence in 1957 it was renamed, and in 1961 it became the University of Ghana.', '1957 年獨立後改名，1961 年成為迦納大學。'],
     ['Its Latin motto asks students and teachers to move forward with honesty, a message the university still repeats at graduation today.', '拉丁文校訓要學生和老師誠實正直地向前走，到今天畢業典禮上還會一再提起。'],
   ] },
+  'Just as iron rusts unless it is used': { s: [
+    ['Leonardo da Vinci lived in Italy about five hundred years ago. Most people know him as the painter of the Mona Lisa.', '達文西大約五百年前住在義大利，大部分的人知道他是《蒙娜麗莎》的畫家。'],
+    ['He also filled thousands of notebook pages with ideas about machines, the human body, water and flying.', '他也在幾千頁的筆記本裡寫滿想法，從機器、人體、水流到飛行都有。'],
+    ['He wrote from right to left like a mirror, so his notes were hard to read. They were collected and translated into English in the 1880s.', '他寫字是從右往左、像鏡子裡的字，所以筆記很難讀。這些筆記在 1880 年代才被整理並翻成英文。'],
+    ['In this note he compares the mind to iron and water: if you stop using your brain, it becomes weak, so keep learning every day.', '在這則筆記裡，他把頭腦比作鐵和水：不用頭腦，它就會變弱，所以每天都要繼續學習。'],
+  ] },
+  'Un pueblo ignorante es un instrumento ciego': { s: [
+    ['Simón Bolívar was born in Caracas, Venezuela, in 1783. He led the wars that freed much of South America from Spanish rule.', '玻利瓦爾 1783 年生於委內瑞拉的卡拉卡斯，他領導戰爭，讓南美洲很多地方脫離西班牙統治。'],
+    ['On 15 February 1819, he spoke at the opening of a new congress in the town of Angostura, by the Orinoco River.', '1819 年 2 月 15 日，他在奧利諾科河邊的安戈斯圖拉鎮，為新的國會開幕發表演說。'],
+    ['He warned that a free country needs educated citizens. If people cannot read or think for themselves, others can easily fool them.', '他提醒大家，自由的國家需要受過教育的人民；人民如果不識字、不會自己思考，就很容易被別人騙。'],
+    ['The country Bolivia is named after him, and he is still called "The Liberator".', '玻利維亞這個國家就是以他命名，人們到現在還叫他「解放者」。'],
+  ] },
+  '自強不息，厚德載物': { s: [
+    ['Tsinghua began in Beijing in 1911 as a school that prepared students to study in America.', '清華在 1911 年於北京創立，原本是一所培養學生去美國留學的學校。'],
+    ['In November 1914, the famous scholar Liang Qichao gave a talk there called "The Gentleman".', '1914 年 11 月，著名學者梁啟超到那裡發表一場題為〈君子〉的演講。'],
+    ['He used two lines from the ancient Book of Changes: be strong and never stop, like heaven; be kind and broad-minded, like the earth that carries everything.', '他引用古書《周易》的兩句話：要像天一樣剛強、永不停止；也要像承載萬物的大地一樣寬厚包容。'],
+    ['The students loved the words, and they became the school motto. Today Tsinghua University in Beijing and National Tsing Hua University in Hsinchu share the same motto.', '學生很喜歡這兩句話，後來就成了校訓。現在北京的清華大學和新竹的國立清華大學，用的都是這句校訓。'],
+  ] },
 };
 
 export const storyOf = (q) => {

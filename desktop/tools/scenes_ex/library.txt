@@ -1,0 +1,30 @@
+book|I borrowed a book about Australian history. || 我借了一本講澳洲歷史的書。
+membership|Library membership is free for local residents. || 當地居民辦圖書館會員是免費的。
+card|You need your library card to borrow books. || 借書要用借書證。
+return|Please return the books by next Friday. || 請在下星期五前還書。
+due|This book is due in three weeks. || 這本書三週後到期。
+fine|Many libraries don't charge a fine for late books anymore. || 很多圖書館已經不收逾期罰款了。
+loan|The loan period is three weeks. || 借閱期限是三週。
+renew|You can renew your books online. || 你可以在網路上續借。
+reserve|I reserved a copy of that novel. || 我預約了那本小說。
+shelf|The travel books are on the top shelf. || 旅遊書在最上面那層書架。
+title|Do you know the title of the book? || 你知道那本書的書名嗎？
+author|Can I search by author? || 可以用作者名字搜尋嗎？
+newspaper|You can read the newspaper for free here. || 你可以在這裡免費看報紙。
+magazine|The cooking magazine is very popular. || 那本料理雜誌很受歡迎。
+computer|I booked a computer for one hour. || 我預約了一小時的電腦。
+printer|The printer costs twenty cents a page. || 印表機一張兩毛錢。
+scanner|You can use the scanner to copy your passport. || 你可以用掃描器掃護照。
+wifi|The library wifi is fast and free. || 圖書館的網路又快又免費。
+quiet|This is a quiet area, so please don't talk. || 這裡是安靜區，請不要講話。
+librarian|The librarian helped me find a job website. || 圖書館員幫我找到一個找工作的網站。
+children|There's a story time for children on Tuesdays. || 星期二有給小孩的說故事時間。
+headphones|Please use headphones when you watch videos. || 看影片時請戴耳機。
+conversation|The library runs a free English conversation group. || 圖書館有免費的英文會話小組。
+volunteer|A volunteer leads the conversation group. || 會話小組是由一位志工帶的。
+event|Check the website for upcoming events. || 看一下網站上之後的活動。
+form|Please fill out this form to join. || 請填這張表格加入。
+identification|Bring some identification and proof of address. || 請帶身分證明和地址證明。
+address|I used a bank letter to show my address. || 我用銀行寄來的信證明我的地址。
+locker|You can leave your bag in a locker. || 你可以把包包放在置物櫃。
+desk|I found a quiet desk to study at. || 我找到一張安靜的書桌讀書。

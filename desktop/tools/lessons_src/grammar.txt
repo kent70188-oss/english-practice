@@ -789,3 +789,32 @@ Q: 「我不確定，她可能在超市」 || *She might be at the supermarket. 
 Q: 「那不可能是真的！」 || *That can't be true! || That mustn't be true! || That might be true! || 不可能用 can't，不用 mustn't。
 Q: 「我的手機不見了，一定是掉在公車上了」 || *I must have left my phone on the bus. || I must leave my phone on the bus. || I must had left my phone on the bus. || 猜過去用 must have＋過去分詞。
 Q: You mustn't park here. 的意思是？ || *這裡不准停車 || 這裡不可能停車 || 你一定停在這裡 || mustn't＝禁止。
+
+=== reported-speech|轉述別人的話（He said that…）|🗨️|中級
+跟別人說「他說……」「她問……」的時候，英文常把時態往過去退一格，代名詞和時間詞也要跟著改。打工時轉告主管、同事的話很常用到。
+
+## said（that）＋時態往前退
+> "I'm tired." → She said (that) she was tired. || 「我很累。」→ 她說她很累。
+> "I'll call you." → He said he would call me. || 「我會打給你。」→ 他說他會打給我。
+> "We've finished." → They said they had finished. || 「我們做完了。」→ 他們說他們做完了。
+
+## told＋人＋that
+tell 後面要接「人」，say 不用。
+> My boss told me (that) I could leave early. || 老闆跟我說我可以早點走。
+- 錯誤：He said me… → 正確：He told me… 或 He said to me…
+
+## 轉述問題：asked＋if／疑問詞
+問句變成一般句子的語順，不再用問號。
+> "Are you free tomorrow?" → She asked if I was free the next day. || 她問我隔天有沒有空。
+> "Where do you live?" → He asked where I lived. || 他問我住哪裡。
+
+## 什麼時候可以不退時態
+說的事情現在還是真的，或剛剛才說，可以不退：
+> She said she's from Perth. || 她說她是伯斯人。（到現在還是）
+
+TIP: 轉述時間詞也要改：today → that day、tomorrow → the next day、yesterday → the day before。口語裡如果是剛剛說的話，常常就直接用原本的時態。
+Q: "I'm hungry." 轉述成？ || *He said he was hungry. || He said me he was hungry. || He told he is hungry. || said 後面不接人，時態往前退。
+Q: 「主管跟我說我明天放假」 || *My manager told me I had the next day off. || My manager said me I have tomorrow off. || My manager told I have tomorrow off. || tell 後面要接人。
+Q: "Do you like Sydney?" 轉述成？ || *She asked if I liked Sydney. || She asked do I like Sydney? || She asked if did I like Sydney. || 問句轉述用 if＋一般語順。
+Q: "Where is the station?" 轉述成？ || *He asked where the station was. || He asked where was the station. || He asked where is the station? || 疑問詞後面用一般語順。
+Q: 哪一句可以不退時態？ || *She said she's from Japan.（她現在還是日本人） || She said she's tired yesterday. || He said he's at the party last week. || 說的事到現在還是真的才可以不退。

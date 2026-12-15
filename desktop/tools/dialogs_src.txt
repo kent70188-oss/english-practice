@@ -419,3 +419,19 @@ O: Sure, tap when you're ready. Do you need a bag? || 可以，準備好就感�
 R: *No thanks, I've got one. || 不用，謝謝，我有帶。 || Bag is free? || Yes, ten bags. || 澳洲超市和很多商店的袋子要付費，自己帶袋子很普遍。
 O: Have a good one. Don't drink and drive! || 祝你玩得開心。別酒駕喔！
 R: *Thanks, I won't. We're getting an Uber. || 謝謝，不會的，我們會叫 Uber。 || Maybe a little is OK. || I drive better after beer. || 澳洲酒駕查得很嚴（路邊隨機酒測），開車就別喝。
+
+=== chemist|在藥局（chemist）拿處方藥|💊|藥師 Priya
+你看完家庭醫生，拿著處方（script）到藥局領藥。澳洲人常把藥局叫 chemist 或 pharmacy，處方叫 script。
+
+O: Hi, how can I help? || 你好，有什麼需要嗎？
+R: *Hi, I'd like to fill this script, please. || 你好，我想領這張處方的藥。 || Give me medicine. || I'm sick, help. || 領處方藥說 fill a script／fill a prescription。
+O: Sure. Do you have a Medicare card? || 好的。你有 Medicare 卡嗎？
+R: *No, I'm on a working holiday visa, so I'll pay the full price. || 沒有，我是打工度假簽證，我付全額就好。 || What is Medicare? I don't care. || Yes, my Taiwan card. || 沒有 Medicare 的打工度假者要自費，事先說清楚，藥師才知道要怎麼算錢。
+O: No problem. It'll be about twenty minutes. Have you taken this medicine before? || 沒問題，大約要二十分鐘。你以前吃過這種藥嗎？
+R: *No, this is the first time. How often should I take it? || 沒有，這是第一次。要多久吃一次？ || Yes, every day, all of it. || No idea, just give it. || 第一次吃的藥一定要問清楚怎麼吃。
+O: Twice a day with food, for seven days. It might make you a bit drowsy. || 一天兩次，飯後吃，吃七天。可能會讓你有點想睡。
+R: *Should I avoid driving or drinking alcohol? || 那我要避免開車或喝酒嗎？ || OK, I'll take four today to finish faster. || Drowsy is good, I like sleeping. || drowsy＝想睡；吃了會想睡的藥要問能不能開車、喝酒，也不要自己加量。
+O: Yes, best not to drive, and avoid alcohol. Any allergies? || 對，最好不要開車，也不要喝酒。你有沒有過敏？
+R: *I'm allergic to penicillin. || 我對盤尼西林過敏。 || Allergy? Maybe. Whatever. || I'm allergy. || 有過敏一定要說；文法要說 I'm allergic to…，不是 I'm allergy。
+O: Good to know. This one's fine for you. Anything else today? || 知道了。這個藥你可以吃。今天還需要別的嗎？
+R: *No, that's all. Thanks for explaining everything. || 不用了，就這樣。謝謝你解釋得這麼清楚。 || Hurry up please. || Cheap one only. || 結束時道謝，有問題之後也比較好回來問。

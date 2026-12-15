@@ -67,6 +67,9 @@ export const QUOTES = [
   { q: 'Ser culto es el único modo de ser libre. — To be educated is the only way to be free.', who: 'José Martí', src: '〈巡迴教師〉（Maestros ambulantes），《La América》雜誌，紐約，1884 年 5 月（原文西班牙文）', zh: '有學問、有教養，是得到自由唯一的方法。', bg: '古巴詩人、獨立運動領袖馬蒂在紐約寫的教育文章，主張派老師到鄉下去教農民，因為人民有知識才能真正自由。', w: [['educated', '受過教育的'], ['the only way', '唯一的方法'], ['free', '自由的']] },
   { q: 'He aha te mea nui o te ao? He tangata, he tangata, he tangata. — What is the most important thing in the world? It is people, it is people, it is people.', who: '毛利諺語（Meri Ngāroto）', src: '紐西蘭毛利族的諺語（whakataukī），一般認為出自 Te Aupōuri 族的女酋長 Meri Ngāroto', zh: '世界上最重要的是什麼？是人，是人，是人。', bg: '這句在紐西蘭非常有名，演講、典禮上常會聽到；完整版本前面還有一段用亞麻和鈴鳥做的比喻。', w: [['important', '重要的'], ['the world', '世界'], ['people', '人們']] },
   { q: 'Integri procedamus — Let us proceed with integrity.', who: '迦納大學校訓', src: '迦納大學校徽（拉丁文校訓），1948 年創校', zh: '讓我們正直地向前走。', bg: '迦納大學是迦納最古老的公立大學，1948 年以「黃金海岸大學學院」成立，1961 年改成現在的名字。', w: [['integrity', '正直、誠信'], ['proceed', '前進、繼續進行']] },
+  { q: 'Just as iron rusts unless it is used, and water putrifies or, in cold, turns to ice, so our intellect spoils unless it is kept in use.', who: 'Leonardo da Vinci', src: '達文西手稿（Jean Paul Richter 1888 年英譯《達文西筆記》第 1177 則）', zh: '就像鐵不用就會生鏽，水不流動就會發臭、天冷就結冰，我們的頭腦不常用也會變壞。', bg: '義大利文藝復興時代的達文西留下幾千頁手稿，裡面除了發明和畫畫，也有很多他寫給自己的人生道理。', w: [['rust', '生鏽'], ['putrify（現在多拼 putrefy）', '腐爛、發臭'], ['intellect', '智力、頭腦'], ['spoil', '變壞']] },
+  { q: 'Un pueblo ignorante es un instrumento ciego de su propia destrucción. — An ignorant people is a blind instrument of its own destruction.', who: 'Simón Bolívar', src: '〈安戈斯圖拉演說〉，委內瑞拉安戈斯圖拉國會開幕，1819 年 2 月 15 日（原文西班牙文）', zh: '無知的人民，就是一件看不見的工具，會親手毀了自己。', bg: '南美洲的「解放者」玻利瓦爾帶領多國脫離西班牙統治，他在國會開幕時強調：國家要自由，人民一定要受教育。', w: [['ignorant', '無知的'], ['blind', '瞎的、盲目的'], ['instrument', '工具'], ['destruction', '毀滅']] },
+  { q: '自強不息，厚德載物 — Strive constantly to improve yourself, and carry all things with great virtue.', who: '清華大學校訓', src: '梁啟超在清華學校的演講〈君子〉，1914 年 11 月；原句出自《周易》乾、坤兩卦的象辭', zh: '像天一樣不停地奮發向上，像大地一樣用寬厚的品德包容萬物。', bg: '北京清華大學和新竹的國立清華大學用的是同一句校訓，都來自梁啟超 1914 年的一場演講。', w: [['strive', '努力奮鬥'], ['constantly', '不停地'], ['virtue', '美德']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -92,6 +95,7 @@ const COUNTRY = {
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',
   'Swami Vivekananda': '印度', 'Rabindranath Tagore': '印度', 'Kahlil Gibran': '黎巴嫩',
   '南非開普敦大學校訓': '南非', 'Benito Juárez': '墨西哥',
+  'Leonardo da Vinci': '義大利', 'Simón Bolívar': '委內瑞拉', '清華大學校訓': '中國、台灣',
   'Omar Khayyám': '伊朗（波斯）', '福澤諭吉': '日本', 'José Martí': '古巴', '毛利諺語（Meri Ngāroto）': '紐西蘭', '迦納大學校訓': '迦納',
 };
 export const countryOf = (x) => x.c || COUNTRY[x.who] || '';

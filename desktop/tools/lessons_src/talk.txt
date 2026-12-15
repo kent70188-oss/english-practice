@@ -907,3 +907,33 @@ Q: 澳洲表格上寫 04/07/2026，是哪一天？ || *2026 年 7 月 4 日 || 2
 Q: 0433 668 120 的「66」最常念成？ || *double six || sixty-six || six six six || 兩個一樣的數字念 double。
 Q: 聽不出是 15 還是 50，可以問？ || *Sorry, was that fifteen or fifty? || What? Number? || Say again louder. || 直接把兩個可能說出來確認。
 Q: thirty 的重音在哪裡？ || *前面（THIR-ty） || 後面（thir-TY） || 沒有重音 || -ty 結尾的重音在前面，-teen 在後面。
+
+=== rideshare|叫車、搭計程車|🚕|初級
+在澳洲很多人用 Uber、DiDi 這類叫車 App，也可以在計程車招呼站（taxi rank）排隊搭車。上車前確認身分、跟司機說目的地、付錢和給評分，都有固定的說法。
+
+## 上車前確認
+> Hi, are you here for Sebastian? || 你好，你是來載 Sebastian 的嗎？
+> Is this the Uber for Sebastian? || 這是 Sebastian 叫的 Uber 嗎？
+- 上車前先對車牌號碼（number plate）和司機名字，確認是你叫的車再上。
+
+## 跟司機說要去哪裡
+> Could you take me to Central Station, please? || 麻煩載我到中央車站。
+> Can you drop me off at the corner? || 可以讓我在轉角下車嗎？
+> Could you take the quickest way? I'm running late. || 可以走最快的路嗎？我快遲到了。
+
+## 搭計程車付錢
+> How much will it be, roughly? || 大概要多少錢？
+> Can I pay by card? || 可以刷卡嗎？
+> Keep the change. || 不用找了。
+- 澳洲計程車刷卡常常會多收一點手續費（surcharge），晚上和假日也可能比較貴。
+
+## 跟司機聊天
+> Busy night? || 今晚很忙嗎？
+> Have you been driving long? || 你開車很久了嗎？
+
+TIP: 澳洲不太流行給小費，搭計程車通常不用額外給；想表示謝意可以說 Keep the change，或在 App 給司機好評。坐 Uber 時很多澳洲人習慣坐前座，坐後座也完全沒問題。
+Q: 上車前想確認是不是你叫的車，可以說？ || *Are you here for Sebastian? || Are you Sebastian? || You are my car? || 問對方是不是來載你的。
+Q: 「可以讓我在超市前面下車嗎？」 || *Can you drop me off in front of the supermarket? || Can you drop me in front supermarket? || Can you put off me at the supermarket? || 讓某人下車＝drop someone off。
+Q: 想跟計程車司機說「不用找了」 || *Keep the change. || Keep the money back. || No change please give. || Keep the change＝不用找了。
+Q: 在澳洲搭計程車，下列哪個說法正確？ || *刷卡可能會多收一點手續費 || 一定要給 20% 小費 || 不能刷卡 || 澳洲計程車刷卡常有 surcharge。
+Q: 「大概要多少錢？」 || *How much will it be, roughly? || How many money? || Roughly cost me? || roughly＝大約。

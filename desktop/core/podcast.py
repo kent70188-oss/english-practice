@@ -37,6 +37,7 @@ FEEDS = [
     {"id": "au-conversations", "group": "au", "name": "ABC Conversations（澳洲人物長訪談，約 50 分鐘）", "level": "高級", "url": "itunes:94688506|Conversations|conversations"},
     {"id": "au-with-aussie", "group": "au", "name": "English With An Aussie（澳洲英文老師慢速介紹澳洲生活）", "level": "中級", "url": "https://feeds.buzzsprout.com/2359657.rss"},
     {"id": "au-rear-vision", "group": "au", "name": "ABC Rear Vision（用歷史看懂新聞，約 30 分鐘）", "level": "高級", "url": "itunes:135114451|Rear Vision|rear vision"},
+    {"id": "au-background", "group": "au", "name": "ABC Background Briefing（澳洲調查報導）", "level": "高級", "url": "itunes:73330306|Background Briefing|background briefing"},
     {"id": "au-health", "group": "au", "name": "ABC Health Report（澳洲健康醫療新聞，約 30 分鐘）", "level": "中高級", "url": "itunes:74842478|Health Report|health report"},
     {"id": "au-aussie", "group": "au", "name": "Aussie English（Pete Smissen）", "level": "中高級", "url": "https://feeds.buzzsprout.com/2011718.rss"},
     {"id": "au-slow", "group": "au", "name": "Slow English（慢速介紹澳洲生活，有文字稿）", "level": "初中級", "url": "itunes:636405679|Slow English|slow english"},
