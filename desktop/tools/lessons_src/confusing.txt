@@ -495,3 +495,31 @@ Q: 「我的手機被偷了」？ || *My phone was stolen. || I was stolen my ph
 Q: 「他們搶了那間加油站」？ || *They robbed the petrol station. || They stole the petrol station. || They robbed from the petrol station money. || rob 接地方或人。
 Q: 「我昨晚被搶了」？ || *I got robbed last night. || I got stolen last night. || I stole last night. || 人被搶：get robbed／be robbed。
 Q: 去警察局報案說？ || *I'd like to report a theft. || I want to say steal. || I am stolen, please help. || report a theft＝報竊案。
+
+=== make-let-have|make、let、have（讓、叫、請人做）|🎛️|中級
+中文說「讓他去」「讓我想想」「叫他做」，英文要看是強迫、允許還是安排，分別用 make、let、have。三個字後面都直接接原形動詞，不加 to。
+
+## make：逼、讓（對方不一定願意）
+> My boss made me stay late. || 老闆逼我留下來加班。
+> That movie made me cry. || 那部電影讓我哭了。
+
+## let：允許、讓（對方想做，你同意）
+> My housemate let me use her car. || 我的室友讓我用她的車。
+> Let me think about it. || 讓我想一想。
+- Let's＝Let us，「我們一起……吧」：Let's go!
+
+## have：請人、安排人去做（通常是工作或服務）
+> I'll have the mechanic check the brakes. || 我會請技師檢查煞車。
+> I had my hair cut yesterday. || 我昨天去剪了頭髮。（有人幫我剪）
+- have＋東西＋過去分詞（have my hair cut）表示「請別人幫我做」。
+
+## 中文「讓」要看意思選字
+> Please let me know. || 請讓我知道（請告訴我）。
+> Don't make me wait. || 別讓我等。（別逼我等）
+
+TIP: 記法：make 是「硬要」，let 是「放行」，have 是「安排」。三個字後面都不要加 to：made me stay（不是 made me to stay）。被動時才加 to：I was made to stay late.
+Q: 「主管叫我們週末上班」（我們不太願意）？ || *The manager made us work on the weekend. || The manager let us work on the weekend. || The manager made us to work on the weekend. || 強迫用 make，後面不加 to。
+Q: 「我媽讓我晚回家」（允許）？ || *My mum let me come home late. || My mum made me come home late. || My mum let me to come home late. || 允許用 let。
+Q: 「我昨天去剪頭髮」（別人幫我剪）？ || *I had my hair cut yesterday. || I cut my hair yesterday by hairdresser. || I made my hair cut yesterday. || 請別人做用 have＋東西＋過去分詞。
+Q: 「有消息請告訴我」？ || *Please let me know. || Please make me know. || Please let me to know. || let me know＝告訴我。
+Q: 「那首歌讓我很開心」？ || *That song makes me happy. || That song lets me happy. || That song has me happy. || 某事造成某種感覺用 make。

@@ -52,6 +52,10 @@ export const SLANG = {
   pissed: { kind: '粗話', ok: '（沒有完全正常的意思，本身就是口語）', bad: '澳洲、英國是「喝醉了」，美國是「很生氣」（= pissed off）。兩邊都算粗話。', use: '喝醉說 drunk，生氣說 annoyed、upset。' },
   bum: { kind: '容易誤會', ok: '澳洲、英國口語的「屁股」，不算粗（bum bag 腰包）。', bad: '美國的 bum 是「流浪漢、遊手好閒的人」。', use: '' },
   piece: { kind: '容易誤會', ok: '一片、一塊、一件（a piece of cake 很簡單）。', bad: '拿來形容人（She\'s a nice piece）是把女生當東西看的粗俗說法；美國俚語 piece 也指槍。', use: '只用在東西上。' },
+  pants: { kind: '容易誤會', ok: '美國的 pants 是長褲。', bad: '澳洲、英國的 pants 常指內褲；說 I spilled coffee on my pants 在澳洲聽起來是弄髒內褲。', use: '在澳洲說長褲用 trousers 或 jeans。' },
+  bloody: { kind: '粗話', ok: '流血的、血淋淋的。', bad: '澳洲、英國口語當加強語氣（bloody hot 熱死了），算輕微的粗話，朋友間常聽到，但正式場合、跟客人說話時不要用。', use: '加強語氣用 really、so。' },
+  shout: { kind: '容易誤會', ok: '大叫、大喊。', bad: '澳洲口語的 shout 是「請客」：It\'s my shout.＝這次我請。不是要大叫。', use: '' },
+  jumper: { kind: '容易誤會', ok: '澳洲、英國的 jumper 是毛衣、針織上衣。', bad: '美國的 jumper 是無袖連身裙（背心裙）；也可以指「跳樓的人」。', use: '跟美國人說毛衣用 sweater。' },
   hook: { kind: '容易誤會', ok: '鉤子；hook up the printer（接好印表機）。', bad: '兩個人 hooked up 現在大多是「發生關係、親熱」。', use: '見面說 meet up、catch up。' },
 };
 

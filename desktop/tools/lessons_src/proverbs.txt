@@ -226,3 +226,35 @@ Q: 澳洲朋友說 Grab your thongs, we're going to the beach.，他要你拿什
 Q: 想約朋友「見個面喝咖啡」，哪一句最不會被誤會？ || *Let's catch up for coffee. || Let's hook up for coffee. || Let's root for coffee. || hook up 現在常指親熱，見面用 catch up 或 meet up。
 Q: 在澳洲同事說 He was pissed last night.，最可能的意思是？ || *他昨晚喝醉了 || 他昨晚很生氣 || 他昨晚很累 || 澳洲、英國的 pissed 多半是喝醉；美國才是生氣。
 Q: 想誇同事好相處，哪一句比較安全？ || *She's easy to work with. || She's easy. || She's a piece of cake. || 單說 She's easy 是「她很隨便」，要說 easy to work with。
+
+=== world-proverbs|各國諺語的英文說法|🌏|中級
+英文裡有不少諺語其實來自其他語言和文化。認識這幾句，和不同國家的朋友聊天時很好用；也要學會分辨哪些是真的有出處、哪些只是網路上流傳的「據說」。
+
+## 中國：A journey of a thousand miles begins with a single step.
+「千里之行，始於足下」，出自老子《道德經》第六十四章。英文版很常用來鼓勵別人：再大的目標也要從第一步開始。
+> Learning English feels hard, but a journey of a thousand miles begins with a single step. || 學英文感覺很難，但千里之行始於足下。
+
+## 日本：Fall down seven times, stand up eight.
+日文「七転び八起き」（ななころびやおき），意思是失敗幾次就再站起來幾次。常跟日本的不倒翁（達摩）連在一起講。中文可以對照「百折不撓」。
+> I failed my driving test twice. Fall down seven times, stand up eight! || 我駕照考了兩次都沒過。七轉八起，再接再厲！
+
+## 俄國：Trust, but verify.
+俄文 Доверяй, но проверяй，是一句俄國諺語。1980 年代美國總統雷根和蘇聯談核武條約時常引用，英文世界因此人人都知道。意思是「可以信任，但還是要確認」。
+> The landlord said the room has Wi-Fi. Trust, but verify — ask to test it. || 房東說房間有網路。可以相信，但還是要確認，請他讓你試試看。
+!: 這句常用在工作、合約、談判上。如果對朋友說，對方可能覺得你在懷疑他，語氣要輕鬆一點。
+
+## 阿拉伯：Trust in God, but tie your camel.
+一般認為出自伊斯蘭的聖訓（先知穆罕默德言行紀錄，《提爾密濟聖訓集》）：有人問先知要把駱駝綁好再信靠真主，還是放著直接信靠，先知回答先綁好再信靠。意思是盡人事，聽天命。
+> I'm sure my bike will be fine, but trust in God and tie your camel — I'll lock it. || 我相信腳踏車不會怎樣，但還是盡人事聽天命，把它鎖好。
+
+## 「非洲諺語」：If you want to go fast, go alone. If you want to go far, go together.
+這句常被說成「非洲諺語」，但查不到是哪個國家、哪種語言的說法，學者也找不到早期出處，所以出處說法不一。意思很好：一個人比較快，一群人走得比較遠。
+> We should study for the IELTS as a group. If you want to go far, go together. || 我們應該一起準備雅思。想走得遠，就一起走。
+!: 被說成「非洲諺語」的句子很多，但非洲有五十多個國家、上千種語言，籠統說 an African proverb 有些人會覺得不尊重。查不到出處時說 a well-known saying（一句有名的話）比較好。
+
+TIP: 引用別國的諺語時，可以說 There's a Japanese saying…（日本有句話說……）或 As the Chinese saying goes…（就像中國俗話說的……）。出處不確定時，就說 There's a saying…，不要亂套國家。
+Q: A journey of a thousand miles begins with a single step. 對應的中文？ || *千里之行，始於足下 || 羅馬不是一天造成的 || 一步登天 || 出自老子《道德經》。
+Q: Fall down seven times, stand up eight. 的意思是？ || *失敗了就再站起來，不要放棄 || 跌倒七次要休息八天 || 做事要小心才不會跌倒 || 日本諺語「七転び八起き」。
+Q: Trust, but verify. 最適合用在哪個情境？ || *簽約前再確認一次條件 || 稱讚朋友很誠實 || 跟別人道歉 || 可以信任，但還是要查證。
+Q: 不確定一句話出自哪個國家，比較好的說法？ || *There's a saying… || There's an African proverb… || As the Chinese saying goes… || 查不到出處時不要亂套國家。
+Q: Trust in God, but tie your camel. 意思最接近？ || *盡人事，聽天命 || 駱駝比人可靠 || 不要相信別人 || 要做好該做的準備，再交給老天。

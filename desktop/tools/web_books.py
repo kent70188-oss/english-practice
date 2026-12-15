@@ -36,7 +36,7 @@ BOOKS = [
     ("seven-aussies", 4731, "Seven Little Australians", "七個澳洲小孩", "Ethel Turner", "中級", "1894 年的澳洲經典：雪梨一個大家庭裡七個調皮小孩的故事，可以看到以前澳洲的生活。"),
     ("call-wild", 215, "The Call of the Wild", "野性的呼喚", "Jack London", "中級", "家犬巴克被賣到阿拉斯加拉雪橇，慢慢找回野性。一百多頁，節奏很快。"),
     ("lawson", 7144, "While the Billy Boils", "亨利・勞森短篇集", "Henry Lawson", "中高級", "澳洲最有名的短篇作家，寫內陸叢林、剪羊毛工人、牧場的生活。用字比較老，有不少澳洲方言。"),
-    ("speeches-world", 0, "Speeches and Documents from Britain, Europe and Australia", "名言與名篇：英國、歐洲與澳洲", "伊莉莎白一世、約翰・鄧恩等", "中高級", "伊莉莎白一世面對西班牙無敵艦隊的演說、〈沒有人是一座孤島〉、法國人權宣言、澳洲憲法前言。"),
+    ("speeches-world", 0, "Speeches and Documents from Britain, Europe and Australia", "名言與名篇：英國、歐洲與澳洲", "伊莉莎白一世、約翰・鄧恩等", "中高級", "伊莉莎白一世面對西班牙無敵艦隊的演說、〈沒有人是一座孤島〉、法國人權宣言、澳洲憲法前言、古羅馬塞內卡談珍惜時間的信。"),
     ("speeches-asia", 0, "Speeches and Writings from Asia", "名言與名篇：亞洲", "辨喜、泰戈爾等", "中高級", "印度思想家辨喜在 1893 年芝加哥世界宗教大會上那句「美國的姊妹們、兄弟們」讓全場起立鼓掌；泰戈爾寫給印度的〈心無所懼的地方〉。"),
     ("speeches", 0, "Famous American Speeches and Documents", "名言與名篇：美國", "林肯、甘迺迪、小羅斯福、華盛頓等", "中高級", "蓋茲堡演說、美國獨立宣言、憲法前言、甘迺迪和小羅斯福的就職演說……英文裡最常被引用的句子大多出自這裡。短的一兩分鐘就能讀完。"),
     ("franklin", 148, "The Autobiography of Benjamin Franklin", "富蘭克林自傳", "Benjamin Franklin", "中級", "從印刷工學徒變成科學家、外交官和美國開國元勳，裡面有他有名的「13 項美德」自我修練法。"),
@@ -94,6 +94,7 @@ COLLECTIONS = {
         ("No Man Is an Island (1624) — John Donne", "🇬🇧 約翰・鄧恩：沒有人是一座孤島（1624）", "text:" + DONNE),
         ("Declaration of the Rights of Man and of the Citizen (1789)", "🇫🇷 法國人權宣言（1789）", "ws:Declaration of the Rights of Man and of the Citizen"),
         ("Preamble to the Australian Constitution (1900)", "🇦🇺 澳洲憲法前言（1900）", "text:" + AU_PREAMBLE),
+        ("On Saving Time (c. 65) — Seneca, Letter 1 to Lucilius", "🏛️ 塞內卡：給盧基里烏斯的第一封信〈論珍惜時間〉（約 65 年）", "ws:Moral letters to Lucilius/Letter 1"),
     ],
     "speeches": [
         ("The Gettysburg Address (1863) — Abraham Lincoln", "林肯：蓋茲堡演說（1863）", "text:" + GETTYSBURG),
@@ -195,8 +196,8 @@ def html_blocks(html):
 
 
 def html_chapters(blocks):
-    """選一層標題（h2、h3 或 h4）當章節：選切出最多「300 字以上的章」的那層"""
-    best = []
+    """選一層標題（h2、h3 或 h4）當章節"""
+    levels = []
     for lv in ("h2", "h3", "h4"):
         chaps, cur = [], None
         for i, (k, t) in enumerate(blocks):
@@ -214,15 +215,19 @@ def html_chapters(blocks):
                 cur["words"] += len(t.split())
         merged = []
         for c in chaps:
-            if c["words"] < 300:
-                if merged:
-                    merged[-1]["paras"] += [c["title"]] + c["paras"]
-                    merged[-1]["words"] += c["words"]
+            # 太短的段落（寓言、小節）併進前一章，但前一章已經很長就另開一章，避免整本書變成一大章
+            if c["words"] < 300 and merged and merged[-1]["words"] < 2500:
+                merged[-1]["paras"] += [c["title"]] + c["paras"]
+                merged[-1]["words"] += c["words"]
                 continue
             merged.append(c)
-        if len(merged) > len(best):
-            best = merged
-    return best
+        levels.append([c for c in merged if c["words"] >= 300])  # 併完還是很短的（目錄、前言標題）不算一章
+    # 先選最上層、切得出 8 章以上又沒有超大章的那層（真正的「章」）；
+    # 以前選「章數最多」那層，會把神話集每章裡的小標題當成章，切成一百多章
+    for merged in levels:
+        if len(merged) >= 8 and max(c["words"] for c in merged) <= 15000:
+            return merged
+    return max(levels, key=len) if levels else []
 
 
 def fetch_html(url):
@@ -269,6 +274,12 @@ def fetch_part(src):
 def build_collection(root, bid):
     d = root / bid
     d.mkdir(parents=True, exist_ok=True)
+    # 重抓時保留已經翻好的句子（同一句英文 → 原本的中文）
+    old = {}
+    for f in d.glob("*.json"):
+        for l in (load(f, {}) or {}).get("lines", []):
+            if l.get("zh"):
+                old[l["en"]] = l["zh"]
     out = []
     for title, zh, src in COLLECTIONS[bid]:
         try:
@@ -286,7 +297,7 @@ def build_collection(root, bid):
         for p in paras:
             ss = sentences(p)
             for q, x in enumerate(ss):
-                lines.append({"en": x, "zh": "", **({"para": True} if q == len(ss) - 1 else {})})
+                lines.append({"en": x, "zh": old.get(x, ""), **({"para": True} if q == len(ss) - 1 else {})})
         (d / f"{k}.json").write_text(json.dumps({"title": title, "zh_title": zh, "lines": lines}, ensure_ascii=False, separators=(",", ":")), "utf-8")
         out.append({"n": k, "title": title, "zh_title": zh, "words": sum(len(p.split()) for p in paras), "lines": len(lines)})
     return out
@@ -299,7 +310,9 @@ SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-mil
            "happy-prince": (None, 2), "jungle-book": (None, 2), "meditations": (None, 2), "tolstoy": (None, 2), "chekhov": (None, 2),
            "bushido": (None, 2), "analects": (None, 2), "aesop": (None, 2), "franklin": (None, 2), "paterson": (None, 2),
            "douglass": (None, 2), "dot-kangaroo": (None, 2), "gitanjali": ("PARTS", 2),
-           "speeches": (None, 2), "speeches-world": (None, 2)}
+           "speeches": (None, 2), "speeches-world": (None, 3),
+           # 2026-12-15：改了選章節那層的規則（神話集切太細、富蘭克林／黑神駒／伊索切太粗），重抓（翻好的句子會保留）
+           "norse": (None, 2), "china-myths": (None, 2), "black-beauty": (None, 2), "aesop": (None, 3), "franklin": ("PARTS", 3)}
 
 SENT_RE = re.compile(ABBR + r"(?:(?<=[.!?])|(?<=[.!?][\"'”’)]))\s+(?=[\"'“‘(]*[A-Z])")
 
@@ -394,8 +407,13 @@ def build_book(root, bid, n):
     chaps = [] if rx else gutenberg_html_chapters(n)
     if len(chaps) < 2:  # HTML 版切不出來，或這本書有指定純文字的標題規則
         chaps = split_chapters(strip_gutenberg(fetch_text(n)), rx) or chaps
+    # 重切章節時保留已經翻好的句子（同一句英文 → 原本的中文）
+    old = {}
     if (root / bid).exists():
         for f in (root / bid).glob("*.json"):
+            for l in (load(f, {}) or {}).get("lines", []):
+                if l.get("zh"):
+                    old[l["en"]] = l["zh"]
             f.unlink()
     d = root / bid
     d.mkdir(parents=True, exist_ok=True)
@@ -405,7 +423,7 @@ def build_book(root, bid, n):
         for p in c["paras"]:
             ss = sentences(p)
             for q, s in enumerate(ss):
-                lines.append({"en": s, "zh": "", **({"para": True} if q == len(ss) - 1 else {})})
+                lines.append({"en": s, "zh": old.get(s, ""), **({"para": True} if q == len(ss) - 1 else {})})
         (d / f"{k}.json").write_text(json.dumps({"title": c["title"], "lines": lines}, ensure_ascii=False, separators=(",", ":")), "utf-8")
         out.append({"n": k, "title": c["title"], "words": c["words"], "lines": len(lines)})
     return out

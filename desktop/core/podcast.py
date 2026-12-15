@@ -34,6 +34,7 @@ FEEDS = [
     {"id": "au-chinwag", "group": "au", "name": "Chinwag Tuesdays（澳洲口音、新移民的生活聊天）", "level": "中高級", "url": "itunes:1729337047|Chinwag Tuesdays|chinwag"},
     {"id": "au-comprehensible", "group": "au", "name": "Comprehensible Australian Podcast（給英文學習者的澳洲英文）", "level": "初中級", "url": "itunes:1709771336|Comprehensible Australian|comprehensible"},
     {"id": "au-daily-eng", "group": "au", "name": "Daily English（澳洲主持人、每天 5 分鐘簡單英文介紹節日）", "level": "初級", "url": "itunes:1788140180|Daily English|daily english"},
+    {"id": "au-conversations", "group": "au", "name": "ABC Conversations（澳洲人物長訪談，約 50 分鐘）", "level": "高級", "url": "itunes:94688506|Conversations|conversations"},
     {"id": "au-health", "group": "au", "name": "ABC Health Report（澳洲健康醫療新聞，約 30 分鐘）", "level": "中高級", "url": "itunes:74842478|Health Report|health report"},
     {"id": "au-aussie", "group": "au", "name": "Aussie English（Pete Smissen）", "level": "中高級", "url": "https://feeds.buzzsprout.com/2011718.rss"},
     {"id": "au-slow", "group": "au", "name": "Slow English（慢速介紹澳洲生活，有文字稿）", "level": "初中級", "url": "itunes:636405679|Slow English|slow english"},
@@ -81,6 +82,7 @@ FEEDS = [
     {"id": "miss-honey", "group": "general", "name": "Miss Honey: Slow English Podcast（慢速日常對話）", "level": "初中級", "url": "itunes-search:Miss Honey Slow English Podcast|miss honey"},
     {"id": "easy-stories", "group": "general", "name": "Easy English Stories（Oliver 慢慢唸故事、解釋單字）", "level": "初中級", "url": "itunes:1796817461|Easy English Stories|stories"},
     {"id": "listening-time", "group": "general", "name": "Listening Time: English Practice（各種主題的聽力練習）", "level": "中級", "url": "itunes-search:Listening Time English Practice Sonoro|listening time"},
+    {"id": "tofluency", "group": "general", "name": "To Fluency Podcast: English with Jack", "level": "中級", "url": "itunes:1561068311|To Fluency|fluency"},
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
 ]
 GROUPS = {"general": "英語 Podcast", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}

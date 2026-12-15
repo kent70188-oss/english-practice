@@ -265,6 +265,32 @@ export const STORIES = {
     ['He wrote The Prophet in English in 1923. In the book, a wise man answers people\'s questions about love, work, marriage and children before he sails away.', '他在 1923 年用英文寫了《先知》：一位智者在搭船離開前，回答人們關於愛、工作、婚姻和孩子的問題。'],
     ['In this part, he reminds parents that children belong to life itself, so parents should love them but not try to own them.', '在這一段，他提醒父母：孩子屬於生命本身，父母要愛他們，但不要想佔有他們。'],
   ] },
+  'While we are postponing, life speeds by': { book: 'speeches-world', s: [
+    ['Seneca was a Roman thinker who lived about two thousand years ago. He was also a teacher and adviser to the young emperor Nero.', '塞內卡是大約兩千年前的羅馬思想家，也當過年輕皇帝尼祿的老師和顧問。'],
+    ['Near the end of his life, he left politics and wrote more than a hundred letters to his friend Lucilius about how to live well.', '晚年他離開政壇，寫了一百多封信給朋友盧基里烏斯，談怎麼好好生活。'],
+    ['The very first letter is about time. Seneca says people guard their money carefully but waste their time, even though time is the one thing they can never get back.', '第一封信就談時間。塞內卡說，人們會小心看緊自己的錢，卻浪費時間；然而時間是唯一拿不回來的東西。'],
+  ] },
+  "For the secret of man's being": { s: [
+    ['Fyodor Dostoevsky was a Russian writer. The Brothers Karamazov, published in 1880, was his last novel.', '杜斯妥也夫斯基是俄國作家，1880 年出版的《卡拉馬助夫兄弟們》是他最後一部小說。'],
+    ['In one famous chapter, the brother Ivan tells a story about an old church leader called the Grand Inquisitor, who argues with Jesus about what people really need.', '在一個有名的章節裡，哥哥伊凡講了一個故事：一位叫「宗教大法官」的老教會領袖，和耶穌爭論人們真正需要的是什麼。'],
+    ['The Inquisitor says that bread alone is not enough. People also need a reason to live, or they will not want to go on.', '大法官說，光有麵包是不夠的。人還需要一個活下去的理由，不然就不想繼續活了。'],
+  ] },
+  'Among individuals, as among nations': { s: [
+    ['Benito Juárez was born in a poor Zapotec village in southern Mexico in 1806. He became the first Indigenous president of Mexico.', '胡亞雷斯 1806 年出生在墨西哥南部一個貧窮的薩波特克族村莊，後來成為墨西哥第一位原住民總統。'],
+    ['In the 1860s, France invaded Mexico and put a European prince, Maximilian, on the throne as emperor.', '1860 年代，法國入侵墨西哥，讓歐洲的馬克西米連親王當上皇帝。'],
+    ['After years of war, Juárez won and returned to Mexico City. On 15 July 1867, he spoke to the nation and said that peace comes from respecting the rights of others.', '經過多年戰爭，胡亞雷斯打贏了並回到墨西哥城。1867 年 7 月 15 日，他向全國發表宣言，說和平來自尊重別人的權利。'],
+    ['Today the sentence is written on walls, coins and school books all over Mexico.', '現在墨西哥各地的牆上、錢幣上和課本裡都看得到這句話。'],
+  ] },
+  'Spes Bona': { s: [
+    ['Spes Bona is Latin for "good hope". It is the motto of the University of Cape Town, the oldest university in South Africa.', 'Spes Bona 是拉丁文「美好的希望」，是南非最古老的大學——開普敦大學的校訓。'],
+    ['The school began in 1829 as the South African College, a small school for boys, and became a full university in 1918.', '這所學校 1829 年以「南非學院」創立，原本是一間小小的男子學校，1918 年成為正式大學。'],
+    ['The motto comes from the Cape of Good Hope near the city. Sailors were happy to see the cape because it meant safe harbours after a hard journey.', '校訓來自城市附近的好望角。水手看到好望角很開心，因為那代表辛苦航行後終於有安全的港口。'],
+  ] },
+  'Veritas lux mea': { s: [
+    ['Seoul National University was founded in 1946, soon after Korea became free from Japanese rule.', '首爾大學在 1946 年成立，就在韓國脫離日本統治後不久。'],
+    ['Its motto is written in Latin on the open book in the university crest: Veritas lux mea, "The truth is my light".', '校訓用拉丁文寫在校徽上那本打開的書上：Veritas lux mea，「真理是我的光」。'],
+    ['The pen and the torch on the crest show the hope that students will use knowledge to light the way for their country.', '校徽上的筆和火炬，代表希望學生用知識為國家照亮道路。'],
+  ] },
 };
 
 export const storyOf = (q) => {

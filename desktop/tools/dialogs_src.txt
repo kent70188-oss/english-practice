@@ -387,3 +387,19 @@ O: That's fine, you're under the limit. Are you on a working holiday? || 沒問�
 R: *Yes, I'm working on a farm near here. || 對，我在這附近的農場工作。 || Yes, but I don't pay tax. || Maybe. || 簡單誠實地回答。
 O: Great. Drive safely, and watch out for kangaroos on this road at night. || 很好。開車小心，這條路晚上要注意袋鼠。
 R: *Will do. Thanks, officer. Have a good night. || 會的，謝謝警官，晚安。 || Kangaroos? Are you joking? || OK bye. || 客氣道謝結束。澳洲鄉下晚上真的很常有袋鼠衝出來。
+
+=== inspection|去看房（open inspection）|🏠|房仲 Michelle
+你週六去參加一間公寓的開放看房（open inspection），房仲 Michelle 站在門口登記看房的人。
+
+O: Hi there, welcome. Can I get your name and number for the register? || 你好，歡迎。可以留一下名字和電話登記嗎？
+R: *Sure. It's Sebastian, and my number is 0412 345 678. || 好的。我叫 Sebastian，電話是 0412 345 678。 || Why do you need my number? || No, I'm just looking. || 澳洲看房一定要登記，房仲之後會用這支電話聯絡你；拒絕登記就沒辦法申請。
+O: Thanks. Have a look around. Let me know if you have any questions. || 謝謝。你隨意參觀，有問題再跟我說。
+R: *Thanks. Is the rent 520 a week, like it says online? || 謝謝。房租是網路上寫的一週 520 元嗎？ || How much money? || Is it cheap? || 直接確認網路上的價格，問題清楚具體，對方好回答。
+O: That's right. It's available from the first of next month, on a twelve-month lease. || 沒錯。下個月一號就可以入住，租約是十二個月。
+R: *Is there any flexibility on the lease? I might only need six months. || 租約有彈性嗎？我可能只需要六個月。 || Twelve months is too long, forget it. || I want six months only, OK? || 想談條件時先問有沒有彈性，比直接拒絕或硬要求更容易談成。
+O: I'll check with the owner, but they usually prefer twelve months. || 我會問屋主，不過他們通常比較希望租十二個月。
+R: *No worries. Are pets allowed, and is there a parking space? || 沒關係。可以養寵物嗎？有沒有停車位？ || OK, so no. || The owner is not nice. || 一次問清楚生活上重要的條件，例如寵物、停車位、水電費怎麼算。
+O: No pets, sorry. There's one car space underneath. How would you like to apply? || 不能養寵物，抱歉。樓下有一個車位。你想怎麼申請？
+R: *Can I apply online? And what documents do you need? || 可以線上申請嗎？需要準備哪些文件？ || I'll think about it forever. || Just give me the key. || 澳洲多數房仲用網站或 App 申請，通常要證件、收入證明（薪資單、存款證明）和之前的租屋紀錄，先問清楚可以準備好。
+O: Yes, the link's in the listing. Proof of income and ID, and references if you have them. || 可以，連結在刊登頁面上。要收入證明和證件，有推薦人的話也附上。
+R: *Great, I'll send it through tonight. Thanks for your help, Michelle. || 好，我今晚就送出申請。謝謝你的幫忙，Michelle。 || OK. || Maybe I'll apply, maybe not. || 好房子很多人搶，表現出積極、有禮貌，房仲對你印象會比較好。

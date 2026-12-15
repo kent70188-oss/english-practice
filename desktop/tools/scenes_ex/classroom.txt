@@ -1,0 +1,30 @@
+textbook|Please open your textbook to page twenty. || 請把課本翻到第二十頁。
+notebook|I write new words in my notebook every class. || 我每堂課都把新單字寫在筆記本上。
+pencil|Can I borrow a pencil for the test? || 考試可以借我一支鉛筆嗎？
+pen|My pen ran out of ink, so I used a pencil. || 我的原子筆沒水了，所以改用鉛筆。
+teacher|Our teacher is from Brisbane and speaks very clearly. || 我們的老師是布里斯本人，講話很清楚。
+classmate|My classmate from Brazil helped me with my homework. || 我那位巴西同學幫我寫作業。
+homework|The homework is due on Monday. || 作業星期一要交。
+timetable|Check the timetable to see which room we're in. || 看一下課表，確認我們在哪間教室。
+break|We have a fifteen-minute break at eleven. || 我們十一點有十五分鐘的休息時間。
+attendance|You need eighty percent attendance to pass the course. || 出席率要達到八成才能通過這門課。
+exam|The speaking exam is next Thursday. || 口說考試在下星期四。
+answer|Check your answer with your partner first. || 先跟你的搭檔對一下答案。
+question|Can I ask a question about the grammar? || 我可以問一個文法問題嗎？
+discussion|We had a discussion about life in Australia. || 我們討論了在澳洲的生活。
+group|Please get into a group of four. || 請四個人一組。
+partner|Work with a partner and practise the dialogue. || 跟搭檔一起練習這段對話。
+dictionary|You can use a dictionary in the writing class. || 寫作課可以用字典。
+board|The teacher wrote the new words on the board. || 老師把新單字寫在白板上。
+marker|The marker is dry. Is there another one? || 這支白板筆沒水了，還有別支嗎？
+handout|Please take a handout and pass the rest along. || 請拿一張講義，剩下的往後傳。
+level|I moved up to the intermediate level this week. || 我這週升到中級班了。
+progress|Your teacher will talk about your progress on Friday. || 老師星期五會跟你談你的學習進度。
+certificate|You'll get a certificate at the end of the course. || 課程結束時你會拿到證書。
+course|This English course runs for ten weeks. || 這門英文課程上十週。
+presentation|I'm nervous about my presentation tomorrow. || 我很緊張明天的上台報告。
+meaning|What's the meaning of this word? || 這個字是什麼意思？
+spelling|Can you check my spelling, please? || 可以幫我看一下拼字嗎？
+vocabulary|I learn ten new vocabulary words a day. || 我一天學十個新單字。
+listening|Listening is the hardest part for me. || 聽力對我來說是最難的部分。
+repeat|Could you repeat that, please? || 可以請你再說一次嗎？

@@ -735,3 +735,29 @@ Q: 「兩間房子都很貴」？ || *Both houses are expensive. || Either house
 Q: 「星期六或星期天都可以」？ || *Either Saturday or Sunday is fine. || Both Saturday or Sunday is fine. || Neither Saturday or Sunday is fine. || 兩個選一個都行：either A or B。
 Q: 「我不會游泳。」朋友附和：「我也不會。」 || *Me neither. || Me too. || Me either not. || 附和否定句用 me neither。
 Q: 「我的兩個朋友都沒來」？ || *Neither of my friends came. || Neither of my friends didn't come. || Both of my friends didn't came. || neither 已經是否定，動詞不用再加 not。
+
+=== would-like|I'd like、Would you like…?（想要、要不要）|☕|初級
+I want 意思是「我想要」，但聽起來很直接，像小孩在討東西。點餐、提出請求時，用 I'd like（＝I would like）比較禮貌；問別人要不要，用 Would you like…?
+
+## I'd like＋名詞／to＋動詞
+I'd like 後面可以接東西，也可以接 to＋原形動詞。
+> I'd like a flat white, please. || 我想要一杯白咖啡，謝謝。
+> I'd like to book a table for Friday. || 我想訂星期五的位子。
+
+## Would you like…? 問對方要不要
+> Would you like some water? || 你要喝點水嗎？
+> Would you like to come to the barbie on Saturday? || 你星期六要不要來烤肉？
+- 回答：Yes, please.（好，麻煩了）／No, thanks.（不用了，謝謝）／I'd love to!（我很樂意！）
+
+## 不要搞混 like 和 would like
+- Do you like coffee? 是問「你喜不喜歡咖啡」（平常的喜好）。
+- Would you like a coffee? 是問「你現在要不要來杯咖啡」（邀請、提供）。
+> Do you like coffee? — Yes, I love it. || 你喜歡咖啡嗎？——喜歡，超愛。
+> Would you like a coffee? — Yes, please. || 你要來杯咖啡嗎？——好，麻煩了。
+
+TIP: 口語常把 I would 縮成 I'd，聽起來像「愛德」。點餐時也很常聽到 Can I get…? 或 Could I have…?，都比 I want 自然。
+Q: 在咖啡店點餐，最禮貌的說法？ || *I'd like a latte, please. || I want latte. || Give latte. || I'd like 比 I want 客氣。
+Q: Would you like some cake? 最自然的回答？ || *Yes, please. || Yes, I like. || Yes, I would like it cake. || 接受用 Yes, please；不要用 No, thanks。
+Q: 「我想預約星期一」？ || *I'd like to make a booking for Monday. || I'd like make a booking for Monday. || I like to booking Monday. || I'd like 後面接動詞要加 to。
+Q: 問朋友「你喜歡看足球嗎？」（平常的喜好） || *Do you like watching football? || Would you like watching football? || Would you like football now? || 問平常喜不喜歡用 Do you like。
+Q: 邀請同事週五一起吃午餐？ || *Would you like to have lunch with us on Friday? || Do you like lunch Friday? || You want lunch? || 邀請用 Would you like to…?
