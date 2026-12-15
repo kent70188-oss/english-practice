@@ -574,6 +574,11 @@ async function vidClick(e) {
 const READ_FEEDS = ['voa-asitis', 'voa-science', 'voa-words', 'voa-teacher'];
 const R = { feed: null, data: {}, ep: null, tr: null, n: 15, open: {} };
 async function renderRead() {
+  await renderRead0();
+  const on = $('#read-body .rd-strip [aria-pressed="true"]');
+  if (on) { const st = on.parentElement; st.scrollLeft = Math.max(0, on.offsetLeft - 12); }
+}
+async function renderRead0() {
   const box = $('#read-body');
   if (!L.feeds) { try { L.feeds = await api.podcastFeeds(); } catch { L.feeds = []; } }
   const feeds = READ_FEEDS.map((id) => L.feeds.find((f) => f.id === id)).filter(Boolean);
@@ -581,7 +586,7 @@ async function renderRead() {
   const f = feeds.find((x) => x.id === R.feed);
   if (R.ep) return renderArticle(box, f);
   const d = R.data[R.feed];
-  const chips = `<div class="vid-chips"><button class="vid-chip" data-rf="books" aria-pressed="${R.feed === 'books'}"><b>經典好書</b><small>小說、神話、傳記、名篇</small></button>${feeds.map((x) => `<button class="vid-chip" data-rf="${esc(x.id)}" aria-pressed="${x.id === R.feed}"><b>${esc(x.name.replace(/^VOA /, '').replace(/（.*）/, ''))}</b><small>${esc(x.level)}</small></button>`).join('')}</div>`;
+  const chips = `<div class="vid-chips rd-strip"><button class="vid-chip" data-rf="books" aria-pressed="${R.feed === 'books'}"><b>經典好書</b><small>小說、神話、傳記、名篇</small></button>${feeds.map((x) => `<button class="vid-chip" data-rf="${esc(x.id)}" aria-pressed="${x.id === R.feed}"><b>${esc(x.name.replace(/^VOA /, '').replace(/（.*）/, ''))}</b><small>${esc(x.level)}</small></button>`).join('')}</div>`;
   if (R.feed === 'books') return renderBooks(box, chips);
   box.innerHTML = `${chips}
     ${!f ? '<p class="muted">讀不到節目清單。</p>' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-eps">${d.episodes.slice(0, R.n).map((ep, i) => `<button class="vid-ep${isSeen('r:' + ep.audio) ? ' seen' : ''}" data-rep="${i}"><span class="vid-play">${isSeen('r:' + ep.audio) ? '✓' : '📖'}</span><span><b>${esc(ep.title)}</b><small>${isSeen('r:' + ep.audio) ? '<span class="done-pill">✓ 已讀完</span> ' : ''}${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</small></span></button>`).join('')}</div>${d.episodes.length > R.n ? '<button class="btn subtle sm" data-rmore>看更多篇</button>' : ''}` : '<p class="muted">讀取文章中…</p>'}`;
@@ -596,7 +601,10 @@ function renderArticle(box, f) {
   const t = R.tr;
   const body = !t ? '<p class="muted">載入文章中…</p>' : t.error ? `<p class="muted">${esc(t.error)}</p>`
     : t.lines.map((l, i) => l.ad ? '' : `<span class="rd-s" data-rs="${i}">${esc(l.en)} </span>${R.open[i] ? `<span class="rd-zh">${esc(l.zh || '（還沒有翻譯）')}</span>` : ''}${l.para || (i + 1) % 4 === 0 ? '<br><br>' : ''}`).join('');
-  box.innerHTML = `<div class="ls-top"><button class="btn subtle sm" data-rback>← 回到文章列表</button><span class="muted">${esc(f?.name || '')}</span></div>
+  const eps = R.data[R.feed]?.episodes || [];
+  const cur = eps.findIndex((x) => x.audio === ep.audio);
+  box.innerHTML = `<div class="ls-top"><button class="btn subtle bk-back" data-rback>← 回到文章列表</button></div>
+    ${eps.length > 1 ? `<label class="rd-pick">${esc(f?.name || '文章')}<select class="pick" id="rd-pick" aria-label="換一篇文章">${eps.slice(0, Math.max(R.n || 15, cur + 1)).map((x, i) => `<option value="${i}" ${i === cur ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</select></label>` : ''}
     <article class="rd-art"><h2>${esc(ep.title)}</h2>
     <div class="rd-bar"><audio id="rd-audio" controls preload="auto" data-key="${esc(ep.audio)}" src="${esc(ep.audio)}"></audio>
     <div class="vid-ctl"><button class="btn subtle sm" data-rzh>${R.allZh ? '收起全部中文' : '顯示全部中文'}</button><label class="au-rate">速度<select class="pick" id="rd-rate">${[0.75, 0.9, 1].map((r) => `<option value="${r}" ${r === (R.rate || 1) ? 'selected' : ''}>${r}×</option>`).join('')}</select></label></div></div>
@@ -607,6 +615,7 @@ function renderArticle(box, f) {
   au.addEventListener('ratechange', () => {});
   $('#rd-rate').onchange = (e) => ((R.rate = +e.target.value), (au.playbackRate = R.rate));
   au.ontimeupdate = () => readSync();
+  $('#rd-pick') && ($('#rd-pick').onchange = (e) => { const b = document.createElement('button'); b.dataset.rep = e.target.value; box.appendChild(b); b.click(); b.remove(); });
   trackDone(au, 'r:' + ep.audio);
   box.onclick = readClick;
 }
@@ -708,6 +717,21 @@ const bookJSON = async (p) => { const r = await fetch(BOOK_BASE + p, { cache: 'n
 function bookZh(b) {
   return Math.round(100 * b.chapters.reduce((a, c) => a + (c.done || 0) * c.lines, 0) / Math.max(1, b.chapters.reduce((a, c) => a + c.lines, 0)));
 }
+// 全書讀了幾 %：讀完的章＋目前這一章讀到的位置（照字數算）
+function bookRead(b, at = bookPos()[b.id]) {
+  const total = b.chapters.reduce((a, c) => a + (c.words || 0), 0) || 1;
+  let got = 0;
+  for (const c of b.chapters) {
+    if (isSeen(`bk:${b.id}:${c.n}`)) got += c.words || 0;
+    else if (at?.ch === c.n) got += ((c.words || 0) * (at.pct || 0)) / 100;
+  }
+  return Math.min(100, Math.round((100 * got) / total));
+}
+const BK_KINDS = ['名言與名篇', '神話與傳說', '傳記、自傳與思想', '經典詩歌', '經典小說'];
+function bkChapterPick(b, n) {
+  const at = bookPos()[b.id];
+  return `<label class="rd-pick">跳到章節<select class="pick" id="bk-chpick" aria-label="跳到章節">${n ? '' : '<option value="">選一章…</option>'}${b.chapters.map((c) => `<option value="${c.n}" ${c.n === n ? 'selected' : ''}>${c.n}. ${esc(c.zh_title || c.title)}${isSeen(`bk:${b.id}:${c.n}`) ? '　✓' : at?.ch === c.n && at.pct ? `　讀到 ${at.pct}%` : ''}</option>`).join('')}</select></label>`;
+}
 function bkSortZh() { try { return localStorage.getItem('ep-bk-sort') === 'zh'; } catch { return false; } }
 
 async function renderBooks(box, chips) {
@@ -723,29 +747,33 @@ async function renderBooks(box, chips) {
   let html;
   if (!BK.book) {
     html = BK.err ? `<p class="muted">${esc(BK.err)}</p>` : `<p class="muted bk-note">這些都是版權已經過期（公共領域）的經典小說、自傳和有名的演說文件，可以合法免費閱讀；哈利波特這類還有版權的書不能放進來。點句子看中文，反白單字查字典。</p>
-      <div class="bk-sort"><button class="btn subtle sm${bkSortZh() ? ' on' : ''}" data-bksort aria-pressed="${bkSortZh()}">${bkSortZh() ? '✓ ' : ''}中文翻得多的排前面</button></div>
-      ${['名言與名篇', '神話與傳說', '傳記、自傳與思想', '經典詩歌', '經典小說'].map((k) => [k, books.filter((b) => (b.kind || '經典小說') === k)]).filter(([, bs]) => bs.length).map(([k, bs]) => [k, bkSortZh() ? [...bs].sort((a, b) => bookZh(b) - bookZh(a)) : bs]).map(([k, bs]) => `<h3 class="bk-kind">${k}</h3><div class="bk-list">${bs.map((b) => {
-        const done = b.chapters.filter((c) => isSeen(`bk:${b.id}:${c.n}`)).length;
+      <div class="bk-sort"><label class="rd-pick">分類<select class="pick" id="bk-kind" aria-label="分類"><option value="">全部</option>${BK_KINDS.filter((k) => books.some((b) => (b.kind || '經典小說') === k)).map((k) => `<option ${BK.kind === k ? 'selected' : ''}>${k}</option>`).join('')}</select></label>
+        <label class="rd-pick">直接打開<select class="pick" id="bk-pick" aria-label="直接打開一本書"><option value="">選一本書…</option>${BK_KINDS.map((k) => [k, books.filter((b) => (b.kind || '經典小說') === k)]).filter(([, bs]) => bs.length).map(([k, bs]) => `<optgroup label="${k}">${bs.map((b) => `<option value="${esc(b.id)}">${esc(b.zh)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+        <button class="btn subtle sm${bkSortZh() ? ' on' : ''}" data-bksort aria-pressed="${bkSortZh()}">${bkSortZh() ? '✓ ' : ''}中文翻得多的排前面</button></div>
+      ${BK_KINDS.filter((k) => !BK.kind || BK.kind === k).map((k) => [k, books.filter((b) => (b.kind || '經典小說') === k)]).filter(([, bs]) => bs.length).map(([k, bs]) => [k, bkSortZh() ? [...bs].sort((a, b) => bookZh(b) - bookZh(a)) : bs]).map(([k, bs]) => `<h3 class="bk-kind">${k}</h3><div class="bk-list">${bs.map((b) => {
+        const done = bookRead(b);
         const zh = bookZh(b);
-        return `<button class="bk-card" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><small>${esc(b.level)}　${b.chapters.length} 章　中文翻好 ${zh}%${done ? `　讀完 ${done} 章` : ''}</small><span class="bk-desc">${esc(b.desc)}</span></button>`;
+        return `<button class="bk-card" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><small>${esc(b.level)}　${b.chapters.length} 章　中文翻好 ${zh}%${done ? `　我讀了 ${done}%` : ''}</small><span class="bk-desc">${esc(b.desc)}</span></button>`;
       }).join('')}</div>`).join('')}`;
   } else if (!BK.ch) {
     const b = BK.book;
-    html = `<div class="ls-top"><button class="btn subtle sm" data-bkback>← 回到書單</button></div>
+    html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← 回到書單</button></div>
       <h2 class="bk-h">${esc(b.zh)}<small>${esc(b.title)}｜${esc(b.author)}</small></h2><p class="muted">${esc(b.desc)}</p>
       ${(() => {
         const at = pos[b.id], c = at?.ch && b.chapters.find((x) => x.n === at.ch);
         if (!c) return '';
         const when = at.t ? new Date(at.t).toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' }) : '';
-        return `<div class="bk-resume"><div><b>上次讀到這裡</b><small>${esc(c.title)}${c.zh_title ? `（${esc(c.zh_title)}）` : ''}</small><small>第 ${(at.para || 0) + 1} 段${at.pct != null ? `，這一章讀了約 ${at.pct}%` : ''}${when ? `　${when}` : ''}</small>${at.text ? `<span class="bk-snip">${esc(at.text)}</span>` : ''}</div><button class="btn primary" data-bkjump="${c.n}">跳到這裡</button></div>`;
+        return `<div class="bk-resume"><div><b>上次讀到這裡</b><small>${esc(c.title)}${c.zh_title ? `（${esc(c.zh_title)}）` : ''}</small><small>全書讀了約 ${bookRead(b, at)}%${at.pct != null ? `，這一章讀到 ${at.pct}%` : ''}${when ? `　${when}` : ''}</small>${at.text ? `<span class="bk-snip">${esc(at.text)}</span>` : ''}</div><button class="btn primary" data-bkjump="${c.n}">跳到這裡</button></div>`;
       })()}
+      ${bkChapterPick(b)}
       <div class="vid-eps">${b.chapters.map((c) => `<button class="vid-ep${isSeen(`bk:${b.id}:${c.n}`) ? ' seen' : ''}" data-bkch="${c.n}"><span class="vid-play">${isSeen(`bk:${b.id}:${c.n}`) ? '✓' : c.n}</span><span><b>${esc(c.title)}</b>${c.zh_title ? `<small>${esc(c.zh_title)}</small>` : ''}<small>約 ${c.words} 字　${c.done >= 0.99 ? '中文翻好了' : c.done > 0 ? `中文翻好 ${Math.round(c.done * 100)}%` : '中文翻譯中'}</small></span></button>`).join('')}</div>`;
   } else {
     const b = BK.book, c = BK.ch, d = BK.data;
     const body = !d ? '<p class="muted">載入章節中…</p>' : d.error ? `<p class="muted">${esc(d.error)}</p>`
       : d.lines.map((l, i) => `<span class="rd-s" data-bs="${i}">${esc(l.en)} </span>${BK.open[i] ? `<span class="rd-zh">${esc(l.zh || '（這句還沒翻譯）')}</span>` : ''}${l.para ? '<br><br>' : ''}`).join('');
     const prev = b.chapters.find((x) => x.n === c.n - 1), next = b.chapters.find((x) => x.n === c.n + 1);
-    html = `<div class="ls-top"><button class="btn subtle sm" data-bkback>← ${esc(b.zh)}的章節</button></div>
+    html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← ${esc(b.zh)}的章節</button></div>
+      ${bkChapterPick(b, c.n)}
       <article class="rd-art"><h2>${esc(c.title)}</h2>${c.zh_title ? `<p class="muted">${esc(c.zh_title)}</p>` : ''}
       <div class="rd-bar"><div class="vid-ctl"><button class="btn subtle sm" data-bkzh>${BK.allZh ? '收起全部中文' : '顯示全部中文'}</button><button class="btn subtle sm" data-bkread>${BK.reading ? '■ 停止朗讀' : '🔊 從這裡朗讀'}</button></div></div>
       <div class="rd-text">${body}</div>
@@ -753,6 +781,9 @@ async function renderBooks(box, chips) {
   }
   box.innerHTML = chips + html;
   box.onclick = readClick;
+  $('#bk-kind') && ($('#bk-kind').onchange = (e) => ((BK.kind = e.target.value || null), renderRead()));
+  $('#bk-pick') && ($('#bk-pick').onchange = (e) => { BK.book = books.find((x) => x.id === e.target.value) || null; BK.ch = null; renderRead(); bkTop(); });
+  $('#bk-chpick') && ($('#bk-chpick').onchange = (e) => e.target.value && bookOpen(+e.target.value));
   if (BK.ch && BK.data?.lines && !BK.reading) {
     const at = bookPos()[BK.book.id];
     if (at?.ch === BK.ch.n && at.line > 0) $(`#read-body [data-bs="${at.line}"]`)?.classList.add('bk-mark');

@@ -1156,3 +1156,15 @@ body.qs-lock{overflow:hidden}
 .bk-sort { margin: 4px 0 8px; }
 .bk-sort .btn.on { font-weight: 600; }
 .qs-same { margin-bottom: 8px; }
+
+/* 閱讀：上面的選項跟聽力一樣左右滑動 */
+.vid-chips.rd-strip { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+.vid-chips.rd-strip::-webkit-scrollbar { display: none; }
+.rd-strip .vid-chip { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
+/* 下拉選單 */
+.rd-pick { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; color: var(--muted); }
+.rd-pick .pick { flex: 1; min-width: 0; max-width: 100%; font-size: 15px; padding: 6px 10px; line-height: 1.5; min-height: 42px; }
+.bk-sort { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.bk-sort .rd-pick { flex: 1 1 240px; }
+/* 返回鍵放大 */
+.btn.bk-back { font-size: 17px; padding: 12px 18px; min-height: 48px; border-radius: 12px; }

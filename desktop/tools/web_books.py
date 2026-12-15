@@ -37,7 +37,7 @@ BOOKS = [
     ("call-wild", 215, "The Call of the Wild", "野性的呼喚", "Jack London", "中級", "家犬巴克被賣到阿拉斯加拉雪橇，慢慢找回野性。一百多頁，節奏很快。"),
     ("lawson", 7144, "While the Billy Boils", "亨利・勞森短篇集", "Henry Lawson", "中高級", "澳洲最有名的短篇作家，寫內陸叢林、剪羊毛工人、牧場的生活。用字比較老，有不少澳洲方言。"),
     ("speeches-world", 0, "Speeches and Documents from Britain, Europe and Australia", "名言與名篇：英國、歐洲與澳洲", "伊莉莎白一世、約翰・鄧恩等", "中高級", "伊莉莎白一世面對西班牙無敵艦隊的演說、〈沒有人是一座孤島〉、法國人權宣言、澳洲憲法前言、古羅馬塞內卡談珍惜時間的信。"),
-    ("speeches-asia", 0, "Speeches and Writings from Asia", "名言與名篇：亞洲", "辨喜、泰戈爾等", "中高級", "印度思想家辨喜在 1893 年芝加哥世界宗教大會上那句「美國的姊妹們、兄弟們」讓全場起立鼓掌；泰戈爾寫給印度的〈心無所懼的地方〉。"),
+    ("speeches-asia", 0, "Speeches and Writings from Asia", "名言與名篇：亞洲", "辨喜、泰戈爾等", "中高級", "依「說話的人來自哪裡」分類：亞洲人物的演說和文章。印度思想家辨喜 1893 年到美國芝加哥參加世界宗教大會，第一次把印度思想介紹給西方，一句「美國的姊妹們、兄弟們」讓全場起立鼓掌；泰戈爾寫給印度的〈心無所懼的地方〉。"),
     ("speeches", 0, "Famous American Speeches and Documents", "名言與名篇：美國", "林肯、甘迺迪、小羅斯福、華盛頓等", "中高級", "蓋茲堡演說、美國獨立宣言、憲法前言、甘迺迪和小羅斯福的就職演說……英文裡最常被引用的句子大多出自這裡。短的一兩分鐘就能讀完。"),
     ("franklin", 148, "The Autobiography of Benjamin Franklin", "富蘭克林自傳", "Benjamin Franklin", "中級", "從印刷工學徒變成科學家、外交官和美國開國元勳，裡面有他有名的「13 項美德」自我修練法。"),
     ("up-from-slavery", 2376, "Up from Slavery", "從奴隸到教育家", "Booker T. Washington", "中級", "生下來就是奴隸的作者，一路半工半讀、最後創辦大學的親身經歷。句子平實，很勵志。"),
@@ -92,19 +92,19 @@ COLLECTIONS = {
     "speeches-world": [
         ("Speech to the Troops at Tilbury (1588) — Elizabeth I", "🇬🇧 伊莉莎白一世：提爾伯里演說（1588）", "ws:Speech to the Troops at Tilbury"),
         ("No Man Is an Island (1624) — John Donne", "🇬🇧 約翰・鄧恩：沒有人是一座孤島（1624）", "text:" + DONNE),
-        ("Declaration of the Rights of Man and of the Citizen (1789)", "🇫🇷 法國人權宣言（1789）", "ws:Declaration of the Rights of Man and of the Citizen"),
+        ("Declaration of the Rights of Man and of Citizens (1789, tr. Thomas Paine)", "🇫🇷 法國人權宣言（1789，潘恩英譯）", "pg:3742|The Representatives of the people of France|previous just indemnity"),
         ("Preamble to the Australian Constitution (1900)", "🇦🇺 澳洲憲法前言（1900）", "text:" + AU_PREAMBLE),
         ("On Saving Time (c. 65) — Seneca, Letter 1 to Lucilius", "🏛️ 塞內卡：給盧基里烏斯的第一封信〈論珍惜時間〉（約 65 年）", "ws:Moral letters to Lucilius/Letter 1"),
     ],
     "speeches": [
         ("The Gettysburg Address (1863) — Abraham Lincoln", "林肯：蓋茲堡演說（1863）", "text:" + GETTYSBURG),
         ("Preamble to the Constitution (1787)", "美國憲法前言（1787）", "text:" + PREAMBLE),
-        ("The Declaration of Independence (1776)", "美國獨立宣言（1776）", "pg:1"),
+        ("The Declaration of Independence (1776)", "美國獨立宣言（1776）", "pg:1|When in the Course of human events|our sacred Honor"),
         ("Inaugural Address (1961) — John F. Kennedy", "甘迺迪就職演說（1961）", "pg:3"),
         ("First Inaugural Address (1933) — Franklin D. Roosevelt", "小羅斯福第一次就職演說（1933）", "ws:Franklin Roosevelt's First Inaugural Address"),
         ("Second Inaugural Address (1865) — Abraham Lincoln", "林肯第二次就職演說（1865）", "ws:Abraham Lincoln's Second Inaugural Address"),
         ("House Divided Speech (1858) — Abraham Lincoln", "林肯：分裂之家演說（1858）", "ws:Life and Works of Abraham Lincoln/Volume 4/A House Divided Against Itself Cannot Stand"),
-        ("The Emancipation Proclamation (1863)", "解放奴隸宣言（1863）", "url:https://www.archives.gov/exhibits/featured-documents/emancipation-proclamation/transcript.html|By the President of the United States|Secretary of State"),
+        ("The Emancipation Proclamation (1863)", "解放奴隸宣言（1863）", "pg:22082|Whereas, on the twenty-second day of September|Secretary of State"),
         ("Give Me Liberty, or Give Me Death! (1775) — Patrick Henry", "派翠克・亨利：不自由，毋寧死（1775）", "pg:6"),
         ("Farewell Address (1796) — George Washington", "華盛頓告別演說（1796）", "ws:Washington's Farewell Address"),
     ],
@@ -195,24 +195,56 @@ def html_blocks(html):
     return [(k, t) for k, t in p.out if not re.fullmatch(r"[\W\d_]*", t) and not re.match(r"^\[?(illustration|picture|footnote)", t, re.I)]
 
 
+JUNK = re.compile(r"^(table of )?contents\b|^list of illustrations|^illustrations\b|^index\b|^glossary|^notes$|^footnotes|^transcriber|^index to|^errata", re.I)
+NUMERAL = re.compile(r"^(chapter |part |book |section )?([ivxlc]+|\d+)\.?$", re.I)
+
+
+def split_big(chaps, limit=12000, size=5000):
+    """一章超過 limit 字就照段落切成約 size 字的幾個部分（標題加 Part 2、Part 3…）"""
+    out = []
+    for c in chaps:
+        if c["words"] <= limit:
+            out.append(c)
+            continue
+        parts, cur, w = [], [], 0
+        for p in c["paras"]:
+            cur.append(p)
+            w += len(p.split())
+            if w >= size:
+                parts.append((cur, w))
+                cur, w = [], 0
+        if cur:
+            if parts and w < size // 3:
+                parts[-1] = (parts[-1][0] + cur, parts[-1][1] + w)
+            else:
+                parts.append((cur, w))
+        for k, (ps, w) in enumerate(parts, 1):
+            out.append({"title": c["title"] if k == 1 else f"{c['title']} (Part {k})", "paras": ps, "words": w})
+    return out
+
+
 def html_chapters(blocks):
     """選一層標題（h2、h3 或 h4）當章節"""
     levels = []
     for lv in ("h2", "h3", "h4"):
-        chaps, cur = [], None
+        chaps, cur, upper = [], None, ""
         for i, (k, t) in enumerate(blocks):
             if k == lv:
-                cur = {"title": t, "paras": [], "words": 0}
+                # 只有編號的標題（I、II、Chapter 3）前面加上它所屬的故事名，例如 WHAT MEN LIVE BY — I
+                title = f"{upper} — {t}" if NUMERAL.match(t.strip()) and upper else t
+                cur = {"title": title, "paras": [], "words": 0}
                 chaps.append(cur)
+            elif k.startswith("h") and k < lv:
+                cur = None  # PART 標題之類的上層標題，不算內文
+                upper = t.strip()
             elif cur is None:
                 continue
             elif k.startswith("h") and k > lv and not cur["paras"] and len(t) < 90 and " — " not in cur["title"]:
                 cur["title"] += " — " + t  # 下一行的章名
-            elif k.startswith("h") and k < lv:
-                cur = None  # PART 標題之類的上層標題，不算內文
             else:
                 cur["paras"].append(t)
                 cur["words"] += len(t.split())
+        chaps = [c for c in chaps if not JUNK.search(c["title"].split(" — ")[-1].strip())]  # 目錄、插圖列表、索引、名詞解釋不算一章
         merged = []
         for c in chaps:
             # 太短的段落（寓言、小節）併進前一章，但前一章已經很長就另開一章，避免整本書變成一大章
@@ -222,12 +254,12 @@ def html_chapters(blocks):
                 continue
             merged.append(c)
         levels.append([c for c in merged if c["words"] >= 300])  # 併完還是很短的（目錄、前言標題）不算一章
-    # 先選最上層、切得出 8 章以上又沒有超大章的那層（真正的「章」）；
+    # 選最上層、切得出 8 章以上的那層（真正的「章」），太長的章再切成幾個部分；
     # 以前選「章數最多」那層，會把神話集每章裡的小標題當成章，切成一百多章
     for merged in levels:
-        if len(merged) >= 8 and max(c["words"] for c in merged) <= 15000:
-            return merged
-    return max(levels, key=len) if levels else []
+        if len(merged) >= 8:
+            return split_big(merged)
+    return split_big(max(levels, key=len)) if levels else []
 
 
 def fetch_html(url):
@@ -247,28 +279,40 @@ def gutenberg_html_chapters(n):
     return []
 
 
+def _slice(ps, start, end, src):
+    """只留 start 那段到 end 那段（找不到就報錯，不要把整頁雜項當成內文）"""
+    ps = [re.sub(r"\s+", " ", t).strip() for t in ps]
+    if start:
+        i = next((i for i, t in enumerate(ps) if start in t), None)
+        if i is None:
+            raise ValueError(f"找不到開頭「{start}」：{src}")
+        ps = ps[i:]
+        ps[0] = ps[0][ps[0].find(start):]  # 同一段前面的標題、編號拿掉
+    if end:
+        j = next((i for i, t in enumerate(ps) if end in t), None)
+        if j is None:
+            raise ValueError(f"找不到結尾「{end}」：{src}")
+        ps = ps[:j + 1]
+    return ps
+
+
 def fetch_part(src):
+    """來源：text:原文、pg:編號、ws:維基文庫頁名、url:網址；pg／ws／url 後面可以加 |開頭那句|結尾那句"""
     kind, _, v = src.partition(":")
     if kind == "text":
         return v
+    v, _, rest = v.partition("|")
+    start, _, end = rest.partition("|")
     if kind == "pg":
-        return strip_gutenberg(fetch_text(int(v)))
-    if kind == "ws":
+        ps = [p.strip() for p in re.split(r"\n\s*\n", strip_gutenberg(fetch_text(int(v)))) if p.strip()]
+    elif kind == "ws":
         url = "https://en.wikisource.org/w/index.php?" + urllib.parse.urlencode({"title": v, "action": "render"})
-        return "\n\n".join(t for k, t in html_blocks(fetch_html(url)) if k == "p" or (k.startswith("h") and False))
-    if kind == "url":
-        # url:<網址>|<從這句開始>|<到這句結束>（美國政府網站等公共領域文件）
-        u, _, rest = v.partition("|")
-        start, _, end = rest.partition("|")
-        ps = [t for k, t in html_blocks(fetch_html(u)) if k == "p"]
-        if start:
-            ps = ps[next((i for i, t in enumerate(ps) if t.startswith(start)), 0):]
-        if end:
-            j = next((i for i, t in enumerate(ps) if end in t), None)
-            if j is not None:
-                ps = ps[:j + 1]
-        return "\n\n".join(ps)
-    raise ValueError(src)
+        ps = [t for k, t in html_blocks(fetch_html(url)) if k == "p"]
+    elif kind == "url":
+        ps = [t for k, t in html_blocks(fetch_html(v)) if k == "p"]
+    else:
+        raise ValueError(src)
+    return "\n\n".join(_slice(ps, start, end, src))
 
 
 def build_collection(root, bid):
@@ -310,9 +354,11 @@ SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-mil
            "happy-prince": (None, 2), "jungle-book": (None, 2), "meditations": (None, 2), "tolstoy": (None, 2), "chekhov": (None, 2),
            "bushido": (None, 2), "analects": (None, 2), "aesop": (None, 2), "franklin": (None, 2), "paterson": (None, 2),
            "douglass": (None, 2), "dot-kangaroo": (None, 2), "gitanjali": ("PARTS", 2),
-           "speeches": (None, 2), "speeches-world": (None, 3),
+           "speeches": (None, 3), "speeches-world": (None, 4),
            # 2026-12-15：改了選章節那層的規則（神話集切太細、富蘭克林／黑神駒／伊索切太粗），重抓（翻好的句子會保留）
-           "norse": (None, 2), "china-myths": (None, 2), "black-beauty": (None, 2), "aesop": (None, 3), "franklin": ("PARTS", 3)}
+           "norse": (None, 3), "china-myths": (None, 3), "black-beauty": (None, 2), "aesop": (None, 3), "franklin": ("PARTS", 3),
+           # 2026-12-15 晚上：去掉目錄／索引章、只有編號的章名加故事名、太長的章切開、名篇來源修正
+           "little-women": (None, 2), "tolstoy": (None, 3), "chekhov": (None, 3), "meditations": (None, 3)}
 
 SENT_RE = re.compile(ABBR + r"(?:(?<=[.!?])|(?<=[.!?][\"'”’)]))\s+(?=[\"'“‘(]*[A-Z])")
 
@@ -476,6 +522,75 @@ def to_trad(t, data_dir):
     return "".join(out)
 
 
+_ZH_NUM = "零一二三四五六七八九"
+
+
+def zh_num(n):
+    n = int(n)
+    if n < 10:
+        return _ZH_NUM[n]
+    if n < 20:
+        return "十" + (_ZH_NUM[n % 10] if n % 10 else "")
+    if n < 100:
+        return _ZH_NUM[n // 10] + "十" + (_ZH_NUM[n % 10] if n % 10 else "")
+    return str(n)
+
+
+def roman(t):
+    v = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}
+    t = t.lower()
+    if not t or any(ch not in v for ch in t):
+        return None
+    total = 0
+    for a, b in zip(t, t[1:] + " "):
+        total += -v[a] if b in v and v[b] > v[a] else v[a]
+    return total
+
+
+# 機器翻錯的章名：直接指定（書代號 → {章號或英文章名: 中文}）
+ZH_TITLE_FIX = {
+    "analects": dict(enumerate("卷一　學而 卷二　為政 卷三　八佾 卷四　里仁 卷五　公冶長 卷六　雍也 卷七　述而 卷八　泰伯 卷九　子罕 卷十　鄉黨 卷十一　先進 卷十二　顏淵 卷十三　子路 卷十四　憲問 卷十五　衛靈公 卷十六　季氏 卷十七　陽貨 卷十八　微子 卷十九　子張 卷二十　堯曰".replace("　", "　").split(" "), 1)),
+    "art-of-war": {i: f"第{zh_num(i)}篇\u3000{x}" for i, x in enumerate("始計 作戰 謀攻 軍形 兵勢 虛實 軍爭 九變 行軍 地形 九地 火攻 用間".split(" "), 1)},
+    "west-africa": {2: "一、「蜘蛛故事」這個名字的由來"},
+    "book-of-tea": dict(enumerate("一、人情之碗 二、茶的流派 三、道家與禪 四、茶室 五、藝術鑑賞 六、花 七、茶道宗師".split(" "), 1)),
+    "apology": {"INTRODUCTION.": "導讀", "APOLOGY": "蘇格拉底的申辯"},
+    "aesop": {"THE HORSE AND THE GROOM": "馬和馬夫", "MERCURY AND THE WOODMAN": "墨丘利（眾神的信使）和樵夫"},
+    "peter-pan": {"Chapter I. — PETER BREAKS THROUGH": "第一章　彼得闖了進來", "Chapter III. — COME AWAY, COME AWAY!": "第三章　快跟我走，快跟我走！"},
+    "secret-garden": {"CHAPTER II. — MISTRESS MARY QUITE CONTRARY": "第二章　瑪麗小姐真彆扭"},
+    "black-beauty": {"03 My Breaking In": "03 我被馴服"},
+    "call-wild": {"Chapter II. The Law of Club and Fang": "第二章　棍棒與獠牙的法則", "Chapter III. The Dominant Primordial Beast": "第三章　原始的獸性"},
+    "sherlock": {"III. A CASE OF IDENTITY": "三、身分之謎"},
+    "japan-tales": {"MY LORD BAG OF RICE": "俵藤太（米袋大人）", "THE TONGUE-CUT SPARROW": "剪舌麻雀"},
+    "tolstoy": {"WHAT MEN LIVE BY": "人靠什麼活著"},
+}
+def tidy_title(en, zh, n):
+    """整理機器翻的章名：羅馬數字別翻成「我」、Part 1 一律「第 1 部分」、章號後面的標點統一"""
+    en = en.strip()
+    m = re.match(r"^(chapter|part|book|stave|section)?\s*([ivxlc]+|\d+)\.?(\s*[—:.-]\s*|\s+|$)(.*)$", en, re.I)
+    if m and m.group(2).isdigit() and not m.group(1):
+        m = None  # 「01 My Early Home」這種只是編號，中文照原本的
+    if m and (m.group(2).isdigit() or roman(m.group(2))):
+        num = int(m.group(2)) if m.group(2).isdigit() else roman(m.group(2))
+        kind = (m.group(1) or "").lower()
+        head = {"chapter": f"第{zh_num(num)}章", "part": f"第 {num} 部分", "book": f"第{zh_num(num)}卷", "stave": f"第 {num} 節", "section": f"第{zh_num(num)}節"}.get(kind, f"{zh_num(num)}、")
+        rest = m.group(4).strip()
+        # 中文那邊拿掉原本的編號（第X章、二.、我——、II —）只留章名
+        body = re.sub(r"^\s*(第\s*[0-9一二三四五六七八九十百零]+\s*[章節卷部層篇]\s*(分)?|[0-9一二三四五六七八九十]+\s*[、.．。]|我(?=[—\-－\s　]|$)|[IVXLC]+\b\.?)\s*[。.．:：]?\s*[—\-－–]*\s*", "", zh or "") if rest else ""
+        body = body.strip(" 　。.")
+        if kind == "stave":
+            return f"{head}：{body}" if body else head
+        if head.endswith("、"):
+            return f"{head}{body}" if body else head.rstrip("、")
+        return f"{head}　{body}" if body else head
+    z = (zh or "").strip()
+    if z in ("介紹", "介紹。", "簡介"):
+        return "導言"
+    if re.fullmatch(r"THE (FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH) BOOK", en, re.I):
+        k = ["FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH", "SIXTH", "SEVENTH", "EIGHTH", "NINTH", "TENTH", "ELEVENTH", "TWELFTH"].index(en.split()[1].upper()) + 1
+        return f"第{zh_num(k)}卷"
+    return z.rstrip("。") if z.endswith("。") and len(z) < 30 else z
+
+
 def tidy_zh(root, b):
     """翻譯換成繁體、台灣用語；Stave（小氣財神的「節」）不是五線譜"""
     from core import s2t
@@ -489,10 +604,14 @@ def tidy_zh(root, b):
             if l.get("zh"):
                 l["zh"] = s2t.tw_terms(to_trad(l["zh"], root.parent))
         z = ch.get("zh_title") or ""
-        if re.match(r"stave", ch["title"], re.I):
-            z = re.sub(r"^[^：:]*?[IVXLC一二三四五0-9]+\s*[:：]\s*", f"第 {c['n']} 節：", z)
         if z:
-            ch["zh_title"] = c["zh_title"] = s2t.tw_terms(to_trad(z, root.parent))
+            z = tidy_title(ch["title"], s2t.tw_terms(to_trad(z, root.parent)), c["n"])
+        fix = ZH_TITLE_FIX.get(b["id"], {})
+        z = fix.get(c["n"]) or fix.get(ch["title"]) or z
+        if z:
+            ch["zh_title"] = c["zh_title"] = z
+        if b["id"] == "analects" and c["n"] == 1 and ch["title"].startswith("CHAPTER I. 1."):
+            ch["title"] = c["title"] = "BOOK I. HSIO R."  # 第一卷的卷名被切到下一層，補回來
         if json.dumps(ch, ensure_ascii=False) != before:
             f.write_text(json.dumps(ch, ensure_ascii=False, separators=(",", ":")), "utf-8")
 
