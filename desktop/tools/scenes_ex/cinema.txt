@@ -1,0 +1,30 @@
+movie|Do you want to see a movie tonight? || 你今晚要不要去看電影？
+ticket|I bought two tickets online. || 我在網路上買了兩張票。
+session|The next session starts at seven thirty. || 下一場七點半開始。
+seat|Can we sit in the middle seats? || 我們可以坐中間的位子嗎？
+booking|I have a booking under the name Sebastian. || 我有用 Sebastian 的名字訂位。
+popcorn|A large popcorn is enough for two people. || 大份爆米花兩個人吃剛好。
+soft drink|Can I get a small soft drink, please? || 可以給我一杯小杯汽水嗎？
+combo|The combo comes with popcorn and a drink. || 套餐有爆米花和一杯飲料。
+chocolate|I always buy chocolate before the movie. || 我看電影前一定會買巧克力。
+screen|We sat too close to the screen. || 我們坐得離銀幕太近了。
+sound|The sound in this cinema is amazing. || 這間電影院的音效很棒。
+glasses|You need special glasses for the 3D movie. || 看 3D 電影要戴特別的眼鏡。
+child|A child ticket is cheaper. || 兒童票比較便宜。
+student|Do you have a student discount? || 你們有學生優惠嗎？
+discount|Tickets are on discount on Tuesdays. || 星期二的票有打折。
+Tuesday|Tuesday is cheap movie day here. || 這裡星期二是便宜電影日。
+start|What time does the movie start? || 電影幾點開始？
+trailer|There are fifteen minutes of trailers first. || 開場前先有十五分鐘的預告片。
+exit|The exit is on the left after the movie. || 電影結束後出口在左邊。
+toilet|I'll go to the toilet before it starts. || 開始前我先去一下廁所。
+phone|Please turn off your phone during the movie. || 看電影時請把手機關掉。
+quiet|Please be quiet, the movie has started. || 請安靜，電影已經開始了。
+drama|I like slow dramas more than action movies. || 比起動作片，我比較喜歡節奏慢的劇情片。
+comedy|Let's watch a comedy. I need a laugh. || 我們看喜劇吧，我需要笑一下。
+horror|I can't watch horror movies alone. || 我不敢一個人看恐怖片。
+subtitle|English subtitles help me understand the actors. || 英文字幕幫助我聽懂演員在說什麼。
+review|The reviews for this movie are really good. || 這部電影的評價很好。
+rating|This movie has an M rating. || 這部電影是 M 級（建議 15 歲以上觀看）。
+cold|Bring a jumper, it's always cold in the cinema. || 帶件毛衣，電影院裡總是很冷。
+friend|I'm meeting a friend at the cinema. || 我跟朋友約在電影院見面。

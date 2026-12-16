@@ -1,0 +1,30 @@
+name: 自動更新看門狗（排程被 GitHub 跳過時補跑）
+# GitHub 很忙的時候會延遲或跳過排程（自動更新曾經 8 小時沒跑）。
+# 這個小工作每 30 分鐘看一次：超過 2.5 小時沒有自動更新、也沒有正在排隊的，就手動叫它跑一次。
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency: { group: watchdog, cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 自動更新太久沒跑就補跑一次
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          runs=$(gh api "repos/$REPO/actions/workflows/update.yml/runs?per_page=5")
+          busy=$(echo "$runs" | jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          last=$(echo "$runs" | jq -r '.workflow_runs[0].created_at // "1970-01-01T00:00:00Z"')
+          age=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 60 ))
+          echo "最近一次自動更新：$last（$age 分鐘前），正在跑或排隊：$busy"
+          if [ "$busy" = "0" ] && [ "$age" -gt 150 ]; then
+            gh api -X POST "repos/$REPO/actions/workflows/update.yml/dispatches" -f ref=main
+            echo "已經補跑一次自動更新"
+          fi

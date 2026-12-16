@@ -434,3 +434,28 @@ Q: 朋友說 You have to check out that new café.，意思是？ || *你一定�
 Q: 客人問你可不可以換班，你不確定，可以說？ || *Let me check with my manager. || Let me check out my manager. || Let me check in my manager. || check with＝跟某人確認。
 Q: 「你可以去看一下嬰兒睡了沒嗎？」 || *Can you check on the baby? || Can you check out the baby? || Can you check in the baby? || check on＝去看看狀況。
 Q: 到青年旅館要「辦入住」 || *check in || check up || check over || 入住＝check in。
+
+=== fill-phrasal|fill 的片語動詞（fill in、fill out、fill up…）|📝|初級
+打工度假一定會填很多表格、加很多次油、幫同事代班。這些都用 fill 加介系詞來說。
+
+## fill in／fill out：填寫（表格）
+兩個意思一樣；澳洲和英國比較常說 fill in，美國比較常說 fill out。
+> Please fill in this form and sign at the bottom. || 請填這張表，在最下面簽名。
+> I filled out the job application online. || 我在網路上填好工作申請了。
+
+## fill in for someone：代班、代替某人
+> Can you fill in for me on Saturday? I'm sick. || 你星期六可以幫我代班嗎？我生病了。
+
+## fill someone in：把情況告訴某人
+> I missed the meeting. Can you fill me in? || 我錯過會議了，你可以跟我說一下狀況嗎？
+
+## fill up：加滿、裝滿；吃飽
+> I need to fill up the car before the trip. || 出發前我要把車加滿油。
+> Don't fill up on bread before dinner! || 晚餐前別先吃麵包吃飽了！
+
+TIP: 表格上的空格叫 blank 或 field，看到 Please fill in all the fields 就是「每一欄都要填」。打工時被問 Can you fill in for Sam? 是要你幫 Sam 代班。
+Q: 「請填這張表格」（澳洲常用說法） || *Please fill in this form. || Please fill up this form. || Please fill for this form. || 填表格＝fill in／fill out。
+Q: 同事問 Can you fill in for me tomorrow?，他想要？ || *請你明天幫他代班 || 請你幫他填表 || 請你明天吃飽一點 || fill in for someone＝代班。
+Q: 「我錯過了會議，你可以跟我說一下嗎？」 || *Can you fill me in? || Can you fill me up? || Can you fill in me out? || fill someone in＝告訴某人狀況。
+Q: 「我要去加油站把油加滿」 || *I need to fill up the tank. || I need to fill in the tank. || I need to fill out the tank. || 加滿＝fill up。
+Q: Please fill in all the fields. 的 fields 是指？ || *表格上的每一欄 || 農場的田 || 運動場 || field 在表格裡是欄位。

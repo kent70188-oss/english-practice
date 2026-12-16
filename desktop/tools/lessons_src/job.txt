@@ -230,3 +230,28 @@ Q: 「實拿」的薪水英文是？ || *net pay || gross pay || super pay || ne
 Q: super 是什麼？ || *老闆另外存進退休金帳戶的錢 || 從薪水扣掉的稅 || 加班費 || super 是 superannuation，退休金。
 Q: 薪資單少算了時數，怎麼說比較好？ || *I think my payslip is missing a few hours. || You stole my money. || My payslip is bad. || 先客氣說明哪裡不對，請對方幫忙確認。
 Q: 星期天上班的加給叫？ || *penalty rates || tax withheld || gross rates || 週末、國定假日、晚班的加給叫 penalty rates。
+
+=== super|退休金（super）和離開澳洲時領回|🏦|中級
+在澳洲工作，老闆除了薪水，還要另外幫你存一筆退休金，叫 superannuation（簡稱 super）。打工度假的人離開澳洲後可以申請領回，但要先知道怎麼看、怎麼問。
+
+## super 是什麼
+老闆要依法把你薪水的一定比例存進你的 super 帳戶。根據澳洲稅務局（ATO）的資料，2025–26 和 2026–27 年度的比例都是 12%。這筆錢不是從你的薪水扣，而是老闆另外付的。
+> Is super included in my hourly rate, or is it on top? || 我的時薪有包含 super 嗎，還是另外加？
+> Which super fund do you want us to pay into? || 你要我們把 super 存到哪個基金？
+
+## 開戶和確認
+第一天上班常會拿到 Super choice form（選擇退休金基金的表格）。沒有自己的基金，老闆會幫你放進他們預設的基金。
+> I don't have a super fund yet. Can you use the default one? || 我還沒有退休金基金，可以用你們預設的嗎？
+> My payslip doesn't show any super. Could you check it for me? || 我的薪資單上沒有看到 super，可以幫我查一下嗎？
+
+## 離開澳洲時領回：DASP
+打工度假簽證（417、462）結束、離開澳洲後，可以上網申請 Departing Australia Superannuation Payment（DASP）把錢領回來。但是稅很重：ATO 規定打工度假者的 DASP 要扣 65% 的稅。
+> I'm leaving Australia next month. How do I claim my super? || 我下個月要離開澳洲，要怎麼領回 super？
+!: 這裡的 super 是 superannuation 的簡稱，不是「超級」的意思。同事問 Who's your super with? 是問「你的退休金存在哪個基金」。在美國，super 也可以指公寓大樓的管理員（superintendent），看到美國影集時別搞混。
+
+TIP: 換很多份工作時，super 可能分散在好幾個基金。可以登入 myGov 連到 ATO，查看所有帳戶並合併，離開時比較好申請。稅率和規定可能會改，申請前到 ATO 網站確認最新資訊。
+Q: 澳洲的 super 是什麼？ || *老闆另外幫你存的退休金 || 超市的會員卡 || 加班費 || superannuation＝退休金。
+Q: 想問時薪有沒有包含 super，可以說？ || *Is super included in my hourly rate? || Is super my boss? || Can I have super money now? || included＝包含。
+Q: 打工度假者離開澳洲後領回 super，叫做？ || *DASP || TFN || ABN || DASP＝離開澳洲退休金給付。
+Q: 根據 ATO，打工度假者的 DASP 要扣多少稅？ || *65% || 15% || 0% || 打工度假者的 DASP 稅率是 65%。
+Q: 薪資單上沒看到 super，最好的做法是？ || *禮貌地請主管或會計幫你查 || 什麼都不說 || 直接辭職 || 有疑問就問：Could you check it for me?

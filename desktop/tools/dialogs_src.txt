@@ -435,3 +435,17 @@ O: Yes, best not to drive, and avoid alcohol. Any allergies? || 對，最好不�
 R: *I'm allergic to penicillin. || 我對盤尼西林過敏。 || Allergy? Maybe. Whatever. || I'm allergy. || 有過敏一定要說；文法要說 I'm allergic to…，不是 I'm allergy。
 O: Good to know. This one's fine for you. Anything else today? || 知道了。這個藥你可以吃。今天還需要別的嗎？
 R: *No, that's all. Thanks for explaining everything. || 不用了，就這樣。謝謝你解釋得這麼清楚。 || Hurry up please. || Cheap one only. || 結束時道謝，有問題之後也比較好回來問。
+
+=== gym-join|去健身房辦會員|🏋️|櫃檯 Liam
+你想在住的地方附近找間健身房，到櫃檯詢問會員方案。澳洲很多健身房是按週扣款，也常要簽約。
+
+O: Hey, welcome! Are you looking to join? || 嗨，歡迎！你想加入會員嗎？
+R: *Yes, I'm thinking about it. What memberships do you have? || 對，我在考慮。你們有哪些會員方案？ || Yes, give me the cheapest. || No, I'm just using the toilet. || 先問有哪些方案，再決定，不要一開口就只講價。
+O: We've got a no-contract option for twenty-five a week, or twenty a week on a twelve-month contract. || 我們有不用綁約的方案，一週二十五塊；或是綁十二個月，一週二十塊。
+R: *I'm only here for six months, so the no-contract one sounds better. || 我只會待六個月，所以不綁約的比較適合。 || Twelve months, but I leave in six. || Why so expensive? || 打工度假時間有限，選不綁約的比較安全，提前解約可能要付違約金。
+O: Fair enough. Is there a joining fee? It's fifty dollars, but it's waived this week. || 有道理。入會費要五十塊，不過這禮拜免收。
+R: *Great. How do I cancel if I leave Australia? || 太好了。如果我離開澳洲，要怎麼取消？ || Great, I'll never cancel. || I don't want to pay anything. || 簽約前先問清楚怎麼取消、要提前多久通知（notice period）。
+O: Just give us two weeks' notice in writing. Would you like a free trial first? || 只要提前兩週用書面通知就好。你想先免費試用嗎？
+R: *Yes, please. Can I try it tomorrow morning? || 好，麻煩了。我可以明天早上來試嗎？ || No, trial is boring. || Yes, every day for free. || 先試用看看器材和人潮，確定喜歡再付錢。
+O: Sure. Bring a towel and some ID, and we'll set you up. || 可以。帶毛巾和證件來，我們會幫你處理。
+R: *Perfect, see you tomorrow. Thanks, Liam! || 好，明天見。謝謝你，Liam！ || OK. Bye. || Why do I need ID? || 澳洲健身房大多規定要帶毛巾，記住對方名字並道謝很加分。

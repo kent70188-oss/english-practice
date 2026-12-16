@@ -70,6 +70,10 @@ export const QUOTES = [
   { q: 'Just as iron rusts unless it is used, and water putrifies or, in cold, turns to ice, so our intellect spoils unless it is kept in use.', who: 'Leonardo da Vinci', src: '達文西手稿（Jean Paul Richter 1888 年英譯《達文西筆記》第 1177 則）', zh: '就像鐵不用就會生鏽，水不流動就會發臭、天冷就結冰，我們的頭腦不常用也會變壞。', bg: '義大利文藝復興時代的達文西留下幾千頁手稿，裡面除了發明和畫畫，也有很多他寫給自己的人生道理。', w: [['rust', '生鏽'], ['putrify（現在多拼 putrefy）', '腐爛、發臭'], ['intellect', '智力、頭腦'], ['spoil', '變壞']] },
   { q: 'Un pueblo ignorante es un instrumento ciego de su propia destrucción. — An ignorant people is a blind instrument of its own destruction.', who: 'Simón Bolívar', src: '〈安戈斯圖拉演說〉，委內瑞拉安戈斯圖拉國會開幕，1819 年 2 月 15 日（原文西班牙文）', zh: '無知的人民，就是一件看不見的工具，會親手毀了自己。', bg: '南美洲的「解放者」玻利瓦爾帶領多國脫離西班牙統治，他在國會開幕時強調：國家要自由，人民一定要受教育。', w: [['ignorant', '無知的'], ['blind', '瞎的、盲目的'], ['instrument', '工具'], ['destruction', '毀滅']] },
   { q: '自強不息，厚德載物 — Strive constantly to improve yourself, and carry all things with great virtue.', who: '清華大學校訓', src: '梁啟超在清華學校的演講〈君子〉，1914 年 11 月；原句出自《周易》乾、坤兩卦的象辭', zh: '像天一樣不停地奮發向上，像大地一樣用寬厚的品德包容萬物。', bg: '北京清華大學和新竹的國立清華大學用的是同一句校訓，都來自梁啟超 1914 年的一場演講。', w: [['strive', '努力奮鬥'], ['constantly', '不停地'], ['virtue', '美德']] },
+  { q: 'Omnia sponte fluant, absit violentia rebus. — Let everything flow of its own accord; let there be no force in things.', who: 'Comenius（Jan Amos Komenský）', src: '《教學論全集》（Opera didactica omnia，阿姆斯特丹，1657）扉頁的拉丁文格言', zh: '讓一切自然地流動，不要用強迫的方式。', bg: '捷克教育家康米紐斯被稱為「現代教育之父」，他反對打罵學生，主張學習要像水流一樣自然。', w: [['flow', '流動'], ['of its own accord', '自然而然地、自發地'], ['force', '強迫、暴力']] },
+  { q: 'The horses, the night and the desert know me, and the sword and the spear, the paper and the pen.', who: 'al-Mutanabbi（穆太奈比）', src: '穆太奈比的阿拉伯文詩句，10 世紀（原文：الخيل والليل والبيداء تعرفني، والسيف والرمح والقرطاس والقلم）', zh: '駿馬、黑夜和沙漠都認得我，刀劍和長矛、紙和筆也都認得我。', bg: '10 世紀生在伊拉克庫法的阿拉伯大詩人，這句是阿拉伯世界幾乎人人會背的名句，說自己既是戰士也是文人。', w: [['desert', '沙漠'], ['sword', '劍'], ['spear', '長矛'], ['pen', '筆']] },
+  { q: 'Se wo were fi na wosankofa a yenkyi. — It is not wrong to go back for that which you have forgotten.', who: '阿坎族諺語（Sankofa）', src: '西非迦納阿坎族（Akan）的諺語，跟 Sankofa 阿丁克拉符號有關', zh: '回頭去拿你忘記的東西，並沒有錯。', bg: 'Sankofa 在迦納的契維語是「回去拿」，符號是一隻頭朝後、往前飛的鳥，意思是從過去學習，才能走向未來。', w: [['forget', '忘記'], ['go back for', '回去拿'], ['wrong', '錯的']] },
+  { q: 'Uống nước nhớ nguồn. — When you drink water, remember its source.', who: '越南諺語', src: '越南最常被引用的諺語之一，跟中文的「飲水思源」同源', zh: '喝水的時候，要記得水從哪裡來。（飲水思源）', bg: '越南人從小就聽這句話，提醒大家感謝父母、老師和祖先；跟中文的「飲水思源」、台灣俗語「食果子拜樹頭」意思一樣。', w: [['source', '源頭'], ['remember', '記得'], ['gratitude', '感恩']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -95,6 +99,7 @@ const COUNTRY = {
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',
   'Swami Vivekananda': '印度', 'Rabindranath Tagore': '印度', 'Kahlil Gibran': '黎巴嫩',
   '南非開普敦大學校訓': '南非', 'Benito Juárez': '墨西哥',
+  'Comenius（Jan Amos Komenský）': '捷克', 'al-Mutanabbi（穆太奈比）': '伊拉克', '阿坎族諺語（Sankofa）': '迦納', '越南諺語': '越南',
   'Leonardo da Vinci': '義大利', 'Simón Bolívar': '委內瑞拉', '清華大學校訓': '中國、台灣',
   'Omar Khayyám': '伊朗（波斯）', '福澤諭吉': '日本', 'José Martí': '古巴', '毛利諺語（Meri Ngāroto）': '紐西蘭', '迦納大學校訓': '迦納',
 };

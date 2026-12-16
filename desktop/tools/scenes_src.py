@@ -1326,4 +1326,36 @@ SCENES = [
 🔑|locker|n.|置物櫃
 🪑|desk|n.|書桌
 """),
+    ("cinema", "au", "電影院", "🎬", "在澳洲看電影：買票、選位子、買爆米花", """
+🎬|movie|n.|電影
+🎟️|ticket|n.|票
+🕖|session|n.|場次
+💺|seat|n.|座位
+🧾|booking|n.|訂位
+🍿|popcorn|n.|爆米花
+🥤|soft drink|n.|汽水
+🧃|combo|n.|套餐
+🍫|chocolate|n.|巧克力
+🖥️|screen|n.|銀幕
+🔊|sound|n.|聲音；音效
+🕶️|glasses|n.|眼鏡（3D 眼鏡）
+🧒|child|n.|小孩
+🎓|student|n.|學生
+💸|discount|n.|折扣
+🗓️|Tuesday|n.|星期二
+⏰|start|v.|開始
+⌛|trailer|n.|預告片
+🚪|exit|n.|出口
+🚻|toilet|n.|廁所
+📵|phone|n.|手機
+🤫|quiet|adj.|安靜的
+🎭|drama|n.|劇情片
+😂|comedy|n.|喜劇
+😱|horror|n.|恐怖片
+🎞️|subtitle|n.|字幕
+🌟|review|n.|評論
+⭐|rating|n.|分級；評分
+🧥|cold|adj.|冷的
+👫|friend|n.|朋友
+"""),
 ]

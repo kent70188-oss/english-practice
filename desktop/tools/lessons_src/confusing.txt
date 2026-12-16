@@ -547,3 +547,29 @@ Q: 「這個工作對我影響很大」 || *This job had a big effect on me. || 
 Q: 「這個藥有什麼副作用？」 || *What are the side effects of this medicine? || What are the side affects of this medicine? || What affects the side medicine? || side effect＝副作用。
 Q: 「噪音會影響你讀書嗎？」 || *Does the noise affect your study? || Does the noise effect your study? || Does the noise effects your study? || 動詞 affect。
 Q: 哪一句的用字正確？ || *Stress can affect your health. || Stress can effect your health badly. || Stress has a bad affect on health. || affect 是動詞，effect 是名詞。
+
+=== fewer-less|fewer 和 less（比較少）|📉|初級
+中文都說「比較少」，英文要看後面的東西能不能數：能數的用 fewer，不能數的用 less。
+
+## fewer＋可數名詞複數
+> There are fewer backpackers in winter. || 冬天背包客比較少。
+> I worked fewer hours this week. || 我這禮拜工作時數比較少。
+
+## less＋不可數名詞
+> I want to spend less money on food. || 我想在吃的上面少花點錢。
+> There's less traffic on Sundays. || 星期天車比較少。
+
+## 時間、錢、距離常用 less
+說到一段時間、一筆錢、一段距離，即使有數字也常把它當成一個整體，用 less than：
+> It takes less than ten minutes to walk there. || 走過去不到十分鐘。
+> It costs less than fifty dollars. || 不到五十塊。
+
+## 超市的「10 items or less」
+!: 澳洲超市的快速結帳道常寫 10 items or less，文法上嚴格來說應該是 fewer，但日常大家都這樣寫、這樣說，看到不用糾正別人；寫作文和考試時用 fewer 比較保險。
+
+TIP: 判斷方法：能不能在前面加數字？three hours、five people 能數 → fewer；money、water、traffic 不能直接數 → less。
+Q: 「這次的錯誤比上次少」 || *I made fewer mistakes this time. || I made less mistakes this time. || I made few mistake this time. || mistakes 可數，用 fewer。
+Q: 「我想少喝一點咖啡」 || *I want to drink less coffee. || I want to drink fewer coffee. || I want to drink fewer coffees time. || coffee 不可數，用 less。
+Q: 「走到海邊不到五分鐘」 || *It's less than five minutes to the beach. || It's fewer than five minutes to the beach. || It's less five minute to the beach. || 一段時間常用 less than。
+Q: 「今年來的遊客比較少」 || *There are fewer tourists this year. || There are less tourist this year. || There is fewer tourists this year. || tourists 可數，用 fewer。
+Q: 寫考試作文時，「十件以下」最標準的寫法？ || *10 items or fewer || 10 items or less || 10 item or few || 考試用 fewer 比較保險。

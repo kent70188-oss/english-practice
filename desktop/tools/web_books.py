@@ -104,7 +104,7 @@ COLLECTIONS = {
         ("First Inaugural Address (1933) — Franklin D. Roosevelt", "小羅斯福第一次就職演說（1933）", "ws:Franklin Roosevelt's First Inaugural Address"),
         ("Second Inaugural Address (1865) — Abraham Lincoln", "林肯第二次就職演說（1865）", "ws:Abraham Lincoln's Second Inaugural Address"),
         ("House Divided Speech (1858) — Abraham Lincoln", "林肯：分裂之家演說（1858）", "ws:Life and Works of Abraham Lincoln/Volume 4/A House Divided Against Itself Cannot Stand"),
-        ("The Emancipation Proclamation (1863)", "解放奴隸宣言（1863）", "pg:22082|twenty-second day of September|Secretary of State"),
+        ("The Emancipation Proclamation (1863)", "解放奴隸宣言（1863）", "pg:22082|day of September, A.D. 1862|Secretary of State"),
         ("Give Me Liberty, or Give Me Death! (1775) — Patrick Henry", "派翠克・亨利：不自由，毋寧死（1775）", "pg:6"),
         ("Farewell Address (1796) — George Washington", "華盛頓告別演說（1796）", "ws:Washington's Farewell Address"),
     ],
@@ -363,7 +363,7 @@ SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-mil
            "happy-prince": (None, 2), "jungle-book": (None, 2), "meditations": (None, 2), "tolstoy": (None, 2), "chekhov": (None, 2),
            "bushido": (None, 2), "analects": (None, 2), "aesop": (None, 2), "franklin": (None, 2), "paterson": (None, 2),
            "douglass": (None, 2), "dot-kangaroo": (None, 2), "gitanjali": ("PARTS", 2),
-           "speeches": (None, 4), "speeches-world": (None, 5),
+           "speeches": (None, 5), "speeches-world": (None, 5),
            # 2026-12-15：改了選章節那層的規則（神話集切太細、富蘭克林／黑神駒／伊索切太粗），重抓（翻好的句子會保留）
            "norse": (None, 3), "china-myths": (None, 3), "black-beauty": (None, 2), "aesop": (None, 3), "franklin": ("PARTS", 3),
            # 2026-12-15 晚上：去掉目錄／索引章、只有編號的章名加故事名、太長的章切開、名篇來源修正

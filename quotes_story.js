@@ -339,6 +339,30 @@ export const STORIES = {
     ['He used two lines from the ancient Book of Changes: be strong and never stop, like heaven; be kind and broad-minded, like the earth that carries everything.', '他引用古書《周易》的兩句話：要像天一樣剛強、永不停止；也要像承載萬物的大地一樣寬厚包容。'],
     ['The students loved the words, and they became the school motto. Today Tsinghua University in Beijing and National Tsing Hua University in Hsinchu share the same motto.', '學生很喜歡這兩句話，後來就成了校訓。現在北京的清華大學和新竹的國立清華大學，用的都是這句校訓。'],
   ] },
+  'Omnia sponte fluant': { s: [
+    ['John Amos Comenius was born in 1592 in Moravia, now part of the Czech Republic. He was a teacher, a church leader and a writer.', '康米紐斯 1592 年生於摩拉維亞（現在的捷克），他是老師、教會領袖，也是作家。'],
+    ['In his time, many schools taught by beating children. Comenius thought this was wrong and made students hate learning.', '在他那個年代，很多學校靠打小孩來教書。康米紐斯認為這是錯的，只會讓學生討厭學習。'],
+    ['He wrote one of the first picture books for children and said that all people, rich or poor, boys or girls, should go to school.', '他寫了最早的兒童圖畫書之一，並主張所有人，不論貧富、男女，都應該上學。'],
+    ['His Latin motto, printed on his collected works in 1657, means that learning should flow naturally, without force.', '他的拉丁文格言印在 1657 年出版的全集上，意思是學習應該自然流動，不要強迫。'],
+  ] },
+  'The horses, the night and the desert know me': { s: [
+    ['Al-Mutanabbi was born in Kufa, Iraq, in 915. Many people call him the greatest poet of the Arabic language.', '穆太奈比 915 年生於伊拉克的庫法，很多人說他是阿拉伯語最偉大的詩人。'],
+    ['He was very proud. In this famous line he says he is both a brave fighter and a great writer.', '他非常驕傲。在這句名句裡，他說自己既是勇敢的戰士，也是偉大的作家。'],
+    ['A well-known story says that in 965 he was attacked by bandits near Baghdad. He wanted to run away, but his servant reminded him of this line.', '有一個著名的故事說，965 年他在巴格達附近遇到強盜。他本來想逃，僕人卻提醒他想想自己寫過的這句詩。'],
+    ['Ashamed, he turned back to fight and was killed. Today a famous book street in Baghdad is named after him.', '他覺得羞愧，回頭應戰，結果被殺了。現在巴格達有一條有名的書街就是用他的名字命名。'],
+  ] },
+  'Se wo were fi na wosankofa': { s: [
+    ['The Akan people live mainly in Ghana and Côte d\'Ivoire in West Africa. They use picture symbols called Adinkra to show proverbs and ideas.', '阿坎族主要住在西非的迦納和象牙海岸，他們用一種叫阿丁克拉的圖案符號來表達諺語和想法。'],
+    ['Sankofa means "go back and get it" in the Twi language. Its symbol is a bird flying forward while looking backward.', 'Sankofa 在契維語裡是「回去拿」的意思，它的符號是一隻往前飛、卻回頭看的鳥。'],
+    ['The proverb teaches that it is never too late to learn from the past, even from your own mistakes.', '這句諺語告訴我們，從過去學習永遠不嫌晚，從自己的錯誤裡學也一樣。'],
+    ['You can see the Sankofa symbol on cloth, jewellery and buildings in Ghana and around the world.', '在迦納和世界各地的布料、首飾和建築上都看得到 Sankofa 的符號。'],
+  ] },
+  'Uống nước nhớ nguồn': { s: [
+    ['This is one of the most famous proverbs in Vietnam. Parents and teachers often say it to children.', '這是越南最有名的諺語之一，父母和老師常對小孩說。'],
+    ['It comes from the same idea as the Chinese saying 飲水思源, which is also used in Taiwan.', '它跟中文的「飲水思源」是同一個概念，台灣也常用。'],
+    ['It reminds people to thank those who helped them: parents, teachers, ancestors and everyone who made their life possible.', '它提醒大家要感謝幫助過自己的人：父母、老師、祖先，以及所有讓我們能好好生活的人。'],
+    ['Taiwanese also has a similar saying: 食果子拜樹頭, "when you eat the fruit, thank the tree".', '台灣也有類似的俗語：「食果子拜樹頭」，意思是吃水果時要感謝果樹。'],
+  ] },
 };
 
 export const storyOf = (q) => {
