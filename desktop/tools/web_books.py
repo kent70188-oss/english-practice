@@ -54,6 +54,9 @@ BOOKS = [
     ("red-chamber-2", 9604, "Hung Lou Meng, or, the Dream of the Red Chamber (Book II)", "紅樓夢（英譯第二冊）", "曹雪芹（H. Bencraft Joly 英譯，1893）", "高級", "紅樓夢英譯的第二冊，接著第一冊往下讀。Joly 只翻到第五十六回就過世了。"),
     ("three-kingdoms", 77416, "San Kuo, or Romance of the Three Kingdoms (Volume 1)", "三國演義（英譯第一冊）", "羅貫中（C. H. Brewitt-Taylor 英譯，1925）", "高級", "桃園結義、三顧茅廬、赤壁之戰的英文版。第一冊是前半部，第一本完整的英文譯本。"),
     ("liaozhai", 43627, "Strange Stories from a Chinese Studio (Vol. 1)", "聊齋誌異（英譯第一冊）", "蒲松齡（Herbert A. Giles 英譯，1880）", "中高級", "狐仙、鬼魂、書生的短篇奇譚，每篇都不長，適合一次讀一兩篇。"),
+    ("chinese-lit", 10056, "Chinese Literature: Analects, Mencius, Shi-King, Fa-Hien, Sorrows of Han", "中國文學選：孟子、詩經、法顯傳、漢宮秋", "Epiphanius Wilson 編（Legge、Jennings 等英譯，1900）", "高級", "一本收了孟子、詩經、法顯《佛國記》和元雜劇《漢宮秋》（昭君出塞）的英譯選集，論語也有另一個譯本可以跟 Legge 版對照。"),
+    ("lute-jade", 390, "A Lute of Jade: Selections from the Classical Poets of China", "玉琵琶：中國古典詩選", "L. Cranmer-Byng 英譯（1909）", "中高級", "李白、杜甫、白居易等唐詩的英文詩體翻譯，句子短，很適合學英文怎麼寫詩、怎麼押韻。"),
+    ("gita", 2388, "The Song Celestial (Bhagavad-Gita)", "薄伽梵歌", "Sir Edwin Arnold 英譯（1885）", "高級", "印度最重要的哲學經典，甘地每天都讀。Arnold 用英詩翻譯，是西方最流行的版本之一。"),
     ("art-of-war", 132, "The Art of War", "孫子兵法（英譯）", "Sun Tzu（Lionel Giles 英譯，1910）", "中高級", "全世界商學院、軍校都在讀的兵書，英文版很多句子被拿來講商業和人生策略。"),
     ("bushido", 12096, "Bushido: The Soul of Japan", "武士道", "新渡戶稻造（原文就是英文，1900）", "中高級", "日本教育家新渡戶稻造用英文向西方人介紹武士道精神，他也是舊版五千日圓鈔票上的人。"),
     ("book-of-tea", 769, "The Book of Tea", "茶之書", "岡倉天心（原文就是英文，1906）", "中高級", "用英文寫給西方人看的東方美學經典，從一杯茶談到藝術和人生，篇幅短。"),
@@ -61,6 +64,8 @@ BOOKS = [
     ("pankhurst", 34856, "My Own Story", "潘克斯特自傳：我的故事", "Emmeline Pankhurst（1914）", "中高級", "英國女性參政權運動領袖寫自己怎麼帶領女性爭取投票權：請願、遊行、坐牢、絕食。"),
     # ---- 神話與傳說（各國）----
     ("heroes", 677, "The Heroes, or Greek Fairy Tales", "希臘英雄傳：柏修斯、傑森、忒修斯", "Charles Kingsley（1856）", "初中級", "🇬🇷 希臘神話三大英雄：砍下梅杜莎頭顱的柏修斯、坐阿爾戈號找金羊毛的傑森、走出迷宮殺死牛頭人的忒修斯。寫給孩子看的版本，很好讀。"),
+    ("odyssey", 1727, "The Odyssey", "奧德賽", "荷馬（Samuel Butler 散文英譯，1900）", "中高級", "西方文學的源頭之一：奧德修斯打完特洛伊戰爭，花十年漂流回家。Butler 用散文翻，比詩體好讀很多。"),
+    ("iliad", 2199, "The Iliad", "伊里亞德", "荷馬（Samuel Butler 散文英譯，1898）", "高級", "特洛伊戰爭的故事：阿基里斯的憤怒、木馬之前的十年攻城。很多英文成語（Achilles' heel、Trojan horse）都跟它有關。"),
     ("norse", 28497, "Myths of the Norsemen", "北歐神話", "H. A. Guerber（1908）", "中高級", "🇳🇴 奧丁、索爾、洛基、世界樹和諸神黃昏。漫威的雷神索爾就是從這裡來的。"),
     ("robin-hood", 10148, "The Merry Adventures of Robin Hood", "羅賓漢", "Howard Pyle（1883）", "中級", "🇬🇧 劫富濟貧的俠盜羅賓漢和他的夥伴，在雪伍德森林跟諾丁漢郡長鬥智。"),
     ("king-arthur", 60184, "The Story of King Arthur and His Knights", "亞瑟王與圓桌武士", "Howard Pyle（1903）", "中高級", "🇬🇧 拔出石中劍的少年亞瑟、魔法師梅林、湖中仙女和王者之劍，以及圓桌武士的故事。"),
@@ -77,7 +82,7 @@ BOOKS = [
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
 ABBR = r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bMs\.)(?<!\bMt\.)(?<!\bNo\.)"
 # 分類：沒寫的都是「經典小說」
-KIND = {"franklin": "傳記、自傳與思想", "up-from-slavery": "傳記、自傳與思想", "douglass": "傳記、自傳與思想", "meditations": "傳記、自傳與思想", "apology": "傳記、自傳與思想", "art-of-war": "傳記、自傳與思想", "analects": "傳記、自傳與思想", "tao-te-ching": "傳記、自傳與思想", "zhuangzi": "傳記、自傳與思想", "liaozhai": "神話與傳說", "bushido": "傳記、自傳與思想", "book-of-tea": "傳記、自傳與思想", "gitanjali": "經典詩歌", **{k: "神話與傳說" for k in ("heroes", "norse", "robin-hood", "king-arthur", "arabian", "india-tales", "china-myths", "japan-tales", "au-legends", "west-africa", "sioux")}, "pankhurst": "傳記、自傳與思想",
+KIND = {"franklin": "傳記、自傳與思想", "up-from-slavery": "傳記、自傳與思想", "douglass": "傳記、自傳與思想", "meditations": "傳記、自傳與思想", "apology": "傳記、自傳與思想", "art-of-war": "傳記、自傳與思想", "gita": "傳記、自傳與思想", "chinese-lit": "傳記、自傳與思想", "lute-jade": "經典詩歌", "odyssey": "神話與傳說", "iliad": "神話與傳說", "analects": "傳記、自傳與思想", "tao-te-ching": "傳記、自傳與思想", "zhuangzi": "傳記、自傳與思想", "liaozhai": "神話與傳說", "bushido": "傳記、自傳與思想", "book-of-tea": "傳記、自傳與思想", "gitanjali": "經典詩歌", **{k: "神話與傳說" for k in ("heroes", "norse", "robin-hood", "king-arthur", "arabian", "india-tales", "china-myths", "japan-tales", "au-legends", "west-africa", "sioux")}, "pankhurst": "傳記、自傳與思想",
         "speeches": "名言與名篇", "speeches-world": "名言與名篇", "speeches-asia": "名言與名篇", "paterson": "經典詩歌"}
 
 # 名言與名篇：一篇一章。來源 pg:<古騰堡編號>、ws:<英文維基文庫標題>、text:<原文>（短的直接寫在這裡）
