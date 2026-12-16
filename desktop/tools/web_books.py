@@ -93,6 +93,36 @@ BOOKS = [
     ("tom-sawyer", 74, "The Adventures of Tom Sawyer", "湯姆歷險記", "馬克・吐溫（1876）", "中級", "密西西比河邊調皮男孩湯姆的冒險，刷籬笆那段是有名的「讓別人搶著幫你工作」的故事。"),
     ("dorian-gray", 174, "The Picture of Dorian Gray", "格雷的畫像", "王爾德（1890）", "中高級", "人不會老、畫像替他變老變醜。王爾德唯一的長篇小說，句子充滿警句。"),
     ("crime-punishment", 2554, "Crime and Punishment", "罪與罰", "杜斯妥也夫斯基（Constance Garnett 英譯）", "高級", "窮學生拉斯柯尼科夫殺人之後的良心折磨。俄國文學代表作，很長但非常好看。"),
+    ("les-mis", 135, "Les Misérables", "悲慘世界", "雨果（Isabel F. Hapgood 英譯，1887）", "高級", "冉阿讓從偷一條麵包坐牢十九年，到被主教感化重新做人。法國文學最偉大的小說之一，很長，可以慢慢讀。"),
+    ("anna-karenina", 1399, "Anna Karenina", "安娜・卡列尼娜", "托爾斯泰（Constance Garnett 英譯）", "高級", "「幸福的家庭都是相似的，不幸的家庭各有各的不幸。」俄國上流社會的愛情悲劇。"),
+    ("war-peace", 2600, "War and Peace", "戰爭與和平", "托爾斯泰（Louise & Aylmer Maude 英譯）", "高級", "拿破崙入侵俄國時代的五個貴族家庭，世界最有名的長篇小說之一。"),
+    ("karamazov", 28054, "The Brothers Karamazov", "卡拉馬助夫兄弟", "杜斯妥也夫斯基（Constance Garnett 英譯）", "高級", "三兄弟和一樁弒父案，裡面的〈宗教大法官〉是哲學課常讀的一章。"),
+    ("bovary", 2413, "Madame Bovary", "包法利夫人", "福樓拜（Eleanor Marx-Aveling 英譯）", "高級", "愛看浪漫小說的愛瑪嫁給平凡的鄉下醫生後的幻滅。寫實主義小說的代表作。"),
+    ("quixote", 996, "Don Quixote", "唐吉訶德", "塞萬提斯（John Ormsby 英譯，1885）", "高級", "讀騎士小說讀到發瘋的老紳士，騎著瘦馬去冒險、把風車當巨人。被稱為第一部現代小說。"),
+    ("monte-cristo", 1184, "The Count of Monte Cristo", "基度山恩仇記", "大仲馬（1846 年英譯本）", "中高級", "被陷害坐牢十四年的水手越獄、找到寶藏、一個一個復仇。情節緊湊，很好追。"),
+    ("werther", 2527, "The Sorrows of Young Werther", "少年維特的煩惱", "歌德（R. D. Boylan 英譯）", "中高級", "用書信寫成的單戀故事，出版後在歐洲紅到年輕人都模仿維特穿藍外套黃背心。"),
+    ("eighty-days", 103, "Around the World in Eighty Days", "環遊世界八十天", "凡爾納（George M. Towle 英譯，1873）", "中級", "英國紳士打賭八十天繞地球一圈，坐火車、輪船、大象，一路經過印度、香港、日本。"),
+    ("noli", 6737, "The Social Cancer (Noli Me Tangere)", "社會毒瘤（不許犯我）", "黎剎（Charles Derbyshire 英譯，1912）", "高級", "菲律賓國父黎剎揭露西班牙殖民統治的小說，他因此被處決，這本書也點燃了菲律賓獨立運動。"),
+    ("home-world", 7166, "The Home and the World", "家庭與世界", "泰戈爾（Surendranath Tagore 英譯）", "中高級", "印度反英運動時期，一個妻子在丈夫和熱血革命家之間的掙扎，三個人輪流用第一人稱說。"),
+    ("divine-comedy", 8800, "The Divine Comedy", "神曲", "但丁（Henry W. Longfellow 英譯）", "高級", "但丁走過地獄、煉獄到天堂的旅程。「進來的人，放棄一切希望吧」就是地獄門上的字。"),
+    ("persian-lit", 10315, "Persian Literature: Shah Nameh, Rubaiyat, Divan", "波斯文學選：列王紀、魯拜集、哈菲茲詩集", "Firdausi、Omar Khayyam、Hafiz（舊英譯，1909 年選集）", "高級", "波斯最重要的三部作品：史詩《列王紀》（英雄魯斯坦的故事）、奧瑪・開儼的《魯拜集》四行詩、哈菲茲的抒情詩。"),
+    ("ramayana", 24869, "The Rámáyan of Válmíki", "羅摩衍那", "蟻垤（Ralph T. H. Griffith 英譯）", "高級", "印度兩大史詩之一：王子羅摩被放逐、妻子悉多被魔王搶走、猴神哈奴曼幫忙救回來（有人認為孫悟空的形象受牠影響）。"),
+    ("shakuntala", 16659, "Shakuntala and Other Works", "沙恭達羅", "迦梨陀娑（Arthur W. Ryder 英譯）", "高級", "印度最有名的古典戲劇，國王和林中少女沙恭達羅的愛情，歌德讀了大為讚嘆。"),
+    ("grimm", 2591, "Grimm's Fairy Tales", "格林童話", "格林兄弟（Edgar Taylor、Marian Edwardes 英譯）", "初中級", "白雪公主、灰姑娘、糖果屋、小紅帽……六十多篇德國童話，英文簡單。"),
+    ("andersen", 1597, "Andersen's Fairy Tales", "安徒生童話", "安徒生（H. P. Paull 英譯）", "初中級", "醜小鴨、國王的新衣、賣火柴的小女孩、小美人魚，丹麥作家安徒生的童話。"),
+    ("popol-vuh", 56550, "The Popol Vuh", "波波爾・烏：馬雅聖書", "Lewis Spence（1908）", "中高級", "中美洲馬雅基切族的創世神話：諸神用泥土、木頭、最後用玉米造人，還有英雄雙胞胎打敗冥界之神。"),
+    ("upanishads", 3283, "The Upanishads", "奧義書", "Swami Paramananda 英譯", "中高級", "印度哲學的源頭：「梵我合一」，宇宙的本源和自我其實是同一個。篇幅短，有譯者的說明。"),
+    ("dhammapada", 2017, "The Dhammapada", "法句經", "F. Max Müller 英譯（1881）", "中級", "最早的佛教經典之一，423 句短偈，像「心是一切的根本」，很適合一天讀幾句。"),
+    ("ptahhotep", 30508, "The Instruction of Ptah-Hotep", "普塔霍特普訓言：世界最古老的書", "古埃及（Battiscombe Gunn 英譯，1906）", "中級", "四千多年前埃及宰相寫給兒子的處世建議：要謙虛、說話要好、不要貪心。被稱為世界上最古老的書。"),
+    ("ghazali", 58977, "The Confessions of Al Ghazzali", "安薩里自白", "安薩里（Claud Field 英譯，1909）", "中高級", "伊斯蘭最重要的思想家之一，寫自己怎麼懷疑一切、走過哲學和神學，最後在蘇菲神祕主義找到答案。很短。"),
+    ("aristotle-politics", 6762, "Politics", "政治學", "亞里斯多德（Benjamin Jowett 英譯）", "高級", "「人天生是政治的動物」就出自這裡。比較各種政體的優缺點。"),
+    ("spinoza-ethics", 3800, "Ethics", "倫理學", "斯賓諾莎（R. H. M. Elwes 英譯）", "高級", "用幾何證明的方式（定義、公理、命題）寫哲學，談神、自然、情感和自由。"),
+    ("leviathan", 3207, "Leviathan", "利維坦", "霍布斯（原文就是英文，1651）", "高級", "沒有政府的自然狀態下，人生「孤獨、貧窮、骯髒、野蠻而短暫」，所以人們把權力交給國家。"),
+    ("beyond-good-evil", 4363, "Beyond Good and Evil", "善惡的彼岸", "尼采（Helen Zimmern 英譯）", "高級", "尼采挑戰傳統道德的代表作，用很多短短的格言寫成。"),
+    ("augustine", 3296, "The Confessions of St. Augustine", "懺悔錄", "奧古斯丁（E. B. Pusey 英譯）", "高級", "西方第一部自傳，寫自己年輕時偷梨子、追求享樂，到後來的信仰轉變；也有一段有名的「時間是什麼」。"),
+    ("lucretius", 785, "Of the Nature of Things", "物性論", "盧克萊修（William Ellery Leonard 英譯）", "高級", "兩千年前用長詩寫的原子論：萬物都由微小的原子組成，死亡不用害怕。"),
+    ("manifesto", 61, "The Communist Manifesto", "共產黨宣言", "馬克思、恩格斯（Samuel Moore 英譯，1888）", "中高級", "影響二十世紀歷史最大的小冊子之一，開頭是「一個幽靈，共產主義的幽靈，在歐洲遊蕩」。當作歷史文件來讀。"),
+    ("montaigne", 3600, "Essays of Michel de Montaigne", "蒙田隨筆集", "蒙田（Charles Cotton 英譯）", "高級", "「隨筆」（essay）這個文體就是蒙田發明的，原意是「嘗試」。談友誼、死亡、教育、食人族……什麼都寫。"),
     ("art-of-war", 132, "The Art of War", "孫子兵法（英譯）", "Sun Tzu（Lionel Giles 英譯，1910）", "中高級", "全世界商學院、軍校都在讀的兵書，英文版很多句子被拿來講商業和人生策略。"),
     ("bushido", 12096, "Bushido: The Soul of Japan", "武士道", "新渡戶稻造（原文就是英文，1900）", "中高級", "日本教育家新渡戶稻造用英文向西方人介紹武士道精神，他也是舊版五千日圓鈔票上的人。"),
     ("book-of-tea", 769, "The Book of Tea", "茶之書", "岡倉天心（原文就是英文，1906）", "中高級", "用英文寫給西方人看的東方美學經典，從一杯茶談到藝術和人生，篇幅短。"),
@@ -130,6 +160,55 @@ KIND.update({k: "戲劇" for k in "lamb-shakespeare hamlet macbeth romeo-juliet 
 KIND["sonnets"] = "經典詩歌"
 REGION.update({k: "歐洲" for k in "lamb-shakespeare hamlet macbeth romeo-juliet king-lear midsummer merchant-venice julius-caesar sonnets dolls-house tartuffe earnest pride-prejudice jane-eyre two-cities great-expectations frankenstein dorian-gray crime-punishment".split()})
 REGION["tom-sawyer"] = "美洲"
+KIND['divine-comedy'] = '經典詩歌'
+REGION['divine-comedy'] = '歐洲'
+KIND['persian-lit'] = '經典詩歌'
+REGION['persian-lit'] = '非洲與中東'
+KIND['ramayana'] = '神話與史詩'
+REGION['ramayana'] = '日本・印度・亞洲'
+KIND['shakuntala'] = '戲劇'
+REGION['shakuntala'] = '日本・印度・亞洲'
+KIND['grimm'] = '兒童文學與童話'
+REGION['grimm'] = '歐洲'
+KIND['andersen'] = '兒童文學與童話'
+REGION['andersen'] = '歐洲'
+KIND['popol-vuh'] = '神話與史詩'
+REGION['popol-vuh'] = '美洲'
+KIND['upanishads'] = '東方經典與思想'
+REGION['upanishads'] = '日本・印度・亞洲'
+KIND['dhammapada'] = '東方經典與思想'
+REGION['dhammapada'] = '日本・印度・亞洲'
+KIND['ptahhotep'] = '東方經典與思想'
+REGION['ptahhotep'] = '非洲與中東'
+KIND['ghazali'] = '東方經典與思想'
+REGION['ghazali'] = '非洲與中東'
+KIND['aristotle-politics'] = '西方哲學'
+REGION['aristotle-politics'] = '歐洲'
+KIND['spinoza-ethics'] = '西方哲學'
+REGION['spinoza-ethics'] = '歐洲'
+KIND['leviathan'] = '西方哲學'
+REGION['leviathan'] = '歐洲'
+KIND['beyond-good-evil'] = '西方哲學'
+REGION['beyond-good-evil'] = '歐洲'
+KIND['augustine'] = '西方哲學'
+REGION['augustine'] = '非洲與中東'
+KIND['lucretius'] = '西方哲學'
+REGION['lucretius'] = '歐洲'
+KIND['manifesto'] = '西方哲學'
+REGION['manifesto'] = '歐洲'
+KIND['montaigne'] = '散文與隨筆'
+REGION['montaigne'] = '歐洲'
+REGION['les-mis'] = '歐洲'
+REGION['anna-karenina'] = '歐洲'
+REGION['war-peace'] = '歐洲'
+REGION['karamazov'] = '歐洲'
+REGION['bovary'] = '歐洲'
+REGION['quixote'] = '歐洲'
+REGION['monte-cristo'] = '歐洲'
+REGION['werther'] = '歐洲'
+REGION['eighty-days'] = '歐洲'
+REGION['noli'] = '日本・印度・亞洲'
+REGION['home-world'] = '日本・印度・亞洲'
 
 # 名言與名篇：一篇一章。來源 pg:<古騰堡編號>、ws:<英文維基文庫標題>、text:<原文>（短的直接寫在這裡）
 GETTYSBURG = """Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.
@@ -516,8 +595,25 @@ def sentences(p):
     return out
 
 
-def build_book(root, bid, n):
+_STOP = {"the", "and", "of", "a", "an", "or", "in", "on", "to", "from", "with", "vol", "volume", "book", "part", "being", "other"}
+
+
+def title_ok(want, header):
+    """古騰堡編號有沒有對錯書：書單上的英文書名和古騰堡檔頭的 Title 至少要有一個重要的字一樣"""
+    m = re.search(r"^Title:\s*(.+(?:\n[ \t]+.+)*)", header, re.M)
+    if not m:
+        return True
+    got = {w for w in re.findall(r"[a-z]+", m.group(1).lower()) if len(w) > 2 and w not in _STOP}
+    need = {w for w in re.findall(r"[a-z]+", want.lower()) if len(w) > 2 and w not in _STOP}
+    return not need or bool(got & need)
+
+
+def build_book(root, bid, n, title=""):
     rx = SPECIAL.get(bid, (None, 1))[0]
+    if title and not (root / bid).exists():  # 新書第一次抓：先確認編號是對的書
+        head = fetch_text(n)[:4000]
+        if not title_ok(title, head):
+            raise RuntimeError(f"古騰堡 {n} 的書名跟書單上的「{title}」對不起來，可能編號錯了，先不加")
     chaps = [] if rx else gutenberg_html_chapters(n)
     if len(chaps) < 2:  # HTML 版切不出來，或這本書有指定純文字的標題規則
         chaps = split_chapters(strip_gutenberg(fetch_text(n)), rx) or chaps
@@ -709,7 +805,7 @@ def main():
             fix_titles(root, b)
         if not b or not b.get("chapters") or b.get("ver", 1) < ver:
             try:
-                ch = build_collection(root, bid) if bid in COLLECTIONS else build_book(root, bid, n)
+                ch = build_collection(root, bid) if bid in COLLECTIONS else build_book(root, bid, n, title)
                 print(f"{zh}：{len(ch)} 章", flush=True)
             except Exception as e:  # noqa: BLE001
                 print(f"{zh}：{e}", flush=True)
