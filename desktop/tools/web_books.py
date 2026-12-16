@@ -61,6 +61,7 @@ BOOKS = [
     ("chinese-fairy", 29939, "The Chinese Fairy Book", "中國童話集", "Richard Wilhelm 編（Frederick H. Martens 英譯，1921）", "中級", "73 篇中國童話、鬼故事和傳說，牛郎織女（鵲橋）也在裡面。英文簡單，一篇幾分鐘就能讀完。"),
     ("chinese-folk", 26070, "Chinese Folk-Lore Tales", "中國民間故事", "John Macgowan（1910）", "中級", "在廈門傳教多年的 Macgowan 記下的民間故事，有清官斷案、水鬼、善有善報。"),
     ("chinese-wonder", 18674, "A Chinese Wonder Book", "中國奇譚", "Norman Hinsdale Pitman（1919）", "初中級", "十幾篇寫給孩子的中國民間故事，英文最淺，適合當中國故事的入門。"),
+    ("shijing", 9394, "The Shih King, or Book of Poetry", "詩經（英譯）", "James Legge 英譯（1876 年韻文版）", "中高級", "「關關雎鳩，在河之洲」的英文版。中國最早的詩歌總集，三百多首，很多成語（窈窕淑女、投桃報李）都出自這裡。"),
     ("art-of-war", 132, "The Art of War", "孫子兵法（英譯）", "Sun Tzu（Lionel Giles 英譯，1910）", "中高級", "全世界商學院、軍校都在讀的兵書，英文版很多句子被拿來講商業和人生策略。"),
     ("bushido", 12096, "Bushido: The Soul of Japan", "武士道", "新渡戶稻造（原文就是英文，1900）", "中高級", "日本教育家新渡戶稻造用英文向西方人介紹武士道精神，他也是舊版五千日圓鈔票上的人。"),
     ("book-of-tea", 769, "The Book of Tea", "茶之書", "岡倉天心（原文就是英文，1906）", "中高級", "用英文寫給西方人看的東方美學經典，從一杯茶談到藝術和人生，篇幅短。"),
@@ -86,7 +87,7 @@ BOOKS = [
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
 ABBR = r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bMs\.)(?<!\bMt\.)(?<!\bNo\.)"
 # 分類：沒寫的都是「經典小說」
-KIND = {"franklin": "傳記、自傳與思想", "up-from-slavery": "傳記、自傳與思想", "douglass": "傳記、自傳與思想", "meditations": "傳記、自傳與思想", "apology": "傳記、自傳與思想", "art-of-war": "傳記、自傳與思想", "liaozhai-2": "神話與傳說", "chinese-fairy": "神話與傳說", "chinese-folk": "神話與傳說", "chinese-wonder": "神話與傳說", "gita": "傳記、自傳與思想", "chinese-lit": "傳記、自傳與思想", "lute-jade": "經典詩歌", "odyssey": "神話與傳說", "iliad": "神話與傳說", "analects": "傳記、自傳與思想", "tao-te-ching": "傳記、自傳與思想", "zhuangzi": "傳記、自傳與思想", "liaozhai": "神話與傳說", "bushido": "傳記、自傳與思想", "book-of-tea": "傳記、自傳與思想", "gitanjali": "經典詩歌", **{k: "神話與傳說" for k in ("heroes", "norse", "robin-hood", "king-arthur", "arabian", "india-tales", "china-myths", "japan-tales", "au-legends", "west-africa", "sioux")}, "pankhurst": "傳記、自傳與思想",
+KIND = {"franklin": "傳記、自傳與思想", "up-from-slavery": "傳記、自傳與思想", "douglass": "傳記、自傳與思想", "meditations": "傳記、自傳與思想", "apology": "傳記、自傳與思想", "art-of-war": "傳記、自傳與思想", "shijing": "經典詩歌", "liaozhai-2": "神話與傳說", "chinese-fairy": "神話與傳說", "chinese-folk": "神話與傳說", "chinese-wonder": "神話與傳說", "gita": "傳記、自傳與思想", "chinese-lit": "傳記、自傳與思想", "lute-jade": "經典詩歌", "odyssey": "神話與傳說", "iliad": "神話與傳說", "analects": "傳記、自傳與思想", "tao-te-ching": "傳記、自傳與思想", "zhuangzi": "傳記、自傳與思想", "liaozhai": "神話與傳說", "bushido": "傳記、自傳與思想", "book-of-tea": "傳記、自傳與思想", "gitanjali": "經典詩歌", **{k: "神話與傳說" for k in ("heroes", "norse", "robin-hood", "king-arthur", "arabian", "india-tales", "china-myths", "japan-tales", "au-legends", "west-africa", "sioux")}, "pankhurst": "傳記、自傳與思想",
         "speeches": "名言與名篇", "speeches-world": "名言與名篇", "speeches-asia": "名言與名篇", "paterson": "經典詩歌"}
 
 # 名言與名篇：一篇一章。來源 pg:<古騰堡編號>、ws:<英文維基文庫標題>、text:<原文>（短的直接寫在這裡）
