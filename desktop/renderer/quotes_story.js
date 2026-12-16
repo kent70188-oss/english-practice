@@ -395,6 +395,21 @@ export const STORIES = {
     ['Many people feared that his idea of natural selection made life seem cold and without meaning.', '很多人擔心他的天擇說會讓生命顯得冷冰冰、沒有意義。'],
     ['In the very last paragraph, he answered: from simple beginnings, endless beautiful forms have evolved, and that is something grand.', '他在全書最後一段回答：從簡單的開端，演化出無窮無盡的美麗形式，這是很壯麗的事。'],
   ] },
+  'All things excellent are as difficult as they are rare': { book: 'spinoza-ethics', s: [
+    ['Baruch Spinoza was a lens grinder in the Netherlands who spent his free time thinking about God, nature and freedom.', '史賓諾莎是荷蘭一位磨鏡片的工匠，空閒時都在思考上帝、自然與自由。'],
+    ['His Ethics was written like a geometry book, with definitions and proofs, and it was published only after he died.', '他的《倫理學》寫得像幾何課本，有定義也有證明，直到他死後才出版。'],
+    ['At the end, he admitted that the path to true freedom is hard, but said that is exactly why it is precious.', '書的最後他承認，通往真正自由的路很難走，但正因如此才珍貴。'],
+  ] },
+  'Reason is, and ought only to be': { s: [
+    ['David Hume wrote A Treatise of Human Nature when he was still in his twenties.', '休謨寫《人性論》的時候才二十幾歲。'],
+    ['At first almost nobody read it. He later said it "fell dead-born from the press."', '一開始幾乎沒人讀，他後來說這本書一出版就「胎死腹中」。'],
+    ['Today his idea that feelings, not reason, move us to act is still debated by philosophers and psychologists.', '如今，他「推動人行動的是情感而不是理性」的看法，仍然是哲學家和心理學家討論的題目。'],
+  ] },
+  'The worth of a State, in the long run': { book: 'on-liberty', s: [
+    ['John Stuart Mill wrote On Liberty with his wife, Harriet Taylor Mill, and published it in 1859.', '彌爾和妻子哈莉特・泰勒一起構思《論自由》，在 1859 年出版。'],
+    ['The book argues that people should be free to think and live as they like, as long as they do not harm others.', '這本書主張，只要不傷害別人，人應該有自由去思考、去過自己想過的生活。'],
+    ['In the last lines, he warns that a state which makes its people small will find it can do nothing great.', '最後幾句他警告：把人民變渺小的國家，會發現自己什麼大事也做不成。'],
+  ] },
 };
 
 export const storyOf = (q) => {

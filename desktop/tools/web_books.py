@@ -111,6 +111,9 @@ BOOKS = [
     ("grimm", 2591, "Grimm's Fairy Tales", "格林童話", "格林兄弟（Edgar Taylor、Marian Edwardes 英譯）", "初中級", "白雪公主、灰姑娘、糖果屋、小紅帽……六十多篇德國童話，英文簡單。"),
     ("andersen", 1597, "Andersen's Fairy Tales", "安徒生童話", "安徒生（H. P. Paull 英譯）", "初中級", "醜小鴨、國王的新衣、賣火柴的小女孩、小美人魚，丹麥作家安徒生的童話。"),
     ("popol-vuh", 56550, "The Popol Vuh", "波波爾・烏：馬雅聖書", "Lewis Spence（1908）", "中高級", "中美洲馬雅基切族的創世神話：諸神用泥土、木頭、最後用玉米造人，還有英雄雙胞胎打敗冥界之神。"),
+    ("koran", 2800, "The Koran", "古蘭經", "J. M. Rodwell（1861）", "高級", "伊斯蘭教的聖典。Rodwell 的英譯是十九世紀的經典譯本，用古雅的英文，章節大致照寫成年代排列。"),
+    ("bacon-essays", 575, "The Essays or Counsels, Civil and Moral", "培根論說文集", "Francis Bacon（1625）", "高級", "英國哲學家培根的短篇隨筆：論讀書、論友誼、論真理、論逆境，每篇都很短，句句是格言，像 Reading maketh a full man。"),
+    ("russian-fairy", 22373, "Russian Fairy Tales", "俄羅斯民間故事", "W. R. S. Ralston（1873）", "中高級", "俄羅斯的民間故事：女巫芭芭雅嘎、不死的科謝伊、傻瓜伊凡，還有譯者對故事來源的解說。"),
     ("upanishads", 3283, "The Upanishads", "奧義書", "Swami Paramananda 英譯", "中高級", "印度哲學的源頭：「梵我合一」，宇宙的本源和自我其實是同一個。篇幅短，有譯者的說明。"),
     ("dhammapada", 2017, "The Dhammapada", "法句經", "F. Max Müller 英譯（1881）", "中級", "最早的佛教經典之一，423 句短偈，像「心是一切的根本」，很適合一天讀幾句。"),
     ("ptahhotep", 30508, "The Instruction of Ptah-Hotep", "普塔霍特普訓言：世界最古老的書", "古埃及（Battiscombe Gunn 英譯，1906）", "中級", "四千多年前埃及宰相寫給兒子的處世建議：要謙虛、說話要好、不要貪心。被稱為世界上最古老的書。"),
@@ -178,6 +181,8 @@ KIND['candle'] = '科學經典'
 REGION['candle'] = '歐洲'
 KIND["white-snake"] = "民間故事與奇譚"
 REGION["white-snake"] = "中國"
+KIND.update({"koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
+REGION.update({"koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
 KIND['divine-comedy'] = '經典詩歌'
 REGION['divine-comedy'] = '歐洲'
 KIND['persian-lit'] = '經典詩歌'

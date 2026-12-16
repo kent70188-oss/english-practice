@@ -80,6 +80,9 @@ export const QUOTES = [
   { q: 'Veni, vidi, vici. — I came, I saw, I conquered.', who: 'Julius Caesar', src: '西元前 47 年澤拉戰役後寫回羅馬的捷報；普魯塔克《希臘羅馬名人傳・凱撒傳》和蘇埃托尼烏斯都有記載', zh: '我來，我見，我征服。', bg: '凱撒在小亞細亞只花了大約五天就打敗本都國王，寫信回羅馬只用了三個拉丁字，三個字都是 v 開頭、押韻又簡短，成了「迅速成功」的代名詞。', w: [['conquer', '征服'], ['victory', '勝利'], ['brief', '簡短的']] },
   { q: 'For heroes have the whole earth for their tomb.', who: 'Pericles', src: '伯里克利〈國殤演說〉，西元前 431 年，見修昔底德《伯羅奔尼撒戰爭史》第二卷（Richard Crawley 英譯）', zh: '因為英雄以整個大地作為他們的墳墓。', bg: '雅典領袖伯里克利在戰爭第一年為陣亡將士致悼詞，意思是英雄的名聲不只刻在家鄉的墓碑上，而是活在全世界的人心裡。', w: [['hero', '英雄'], ['tomb', '墳墓'], ['earth', '大地']] },
   { q: 'There is grandeur in this view of life.', who: 'Charles Darwin', src: '《物種起源》最後一段，1859 年', zh: '這樣看待生命，自有一種壯麗。', bg: '達爾文在全書最後說：從簡單的開始，演化出無數最美麗、最奇妙的生命形式，這種看法一點也不冷冰冰，反而很壯麗。', w: [['grandeur', '壯麗、宏偉'], ['view', '看法'], ['evolve', '演化']] },
+  { q: 'All things excellent are as difficult as they are rare.', who: 'Baruch Spinoza', src: '史賓諾莎《倫理學》第五部最後一句，1677 年（R. H. M. Elwes 英譯）', zh: '一切美好的事物，既難得又難求。', bg: '史賓諾莎在全書最後說，真正的自由與心靈的平靜很難達到，所以很少人做得到；但正因為難，才顯得珍貴。', w: [['excellent', '卓越的、美好的'], ['rare', '稀少的'], ['difficult', '困難的']] },
+  { q: 'Reason is, and ought only to be the slave of the passions.', who: 'David Hume', src: '休謨《人性論》第二卷第三部第三節，1739 年', zh: '理性是、而且只應該是情感的奴隸。', bg: '休謨認為，光靠理性不能讓人想做任何事；是情感和欲望決定我們要什麼，理性只負責找出達成的方法。這句話挑戰了「理性應該管住情感」的傳統看法。', w: [['reason', '理性'], ['passion', '強烈的情感'], ['slave', '奴隸']] },
+  { q: 'The worth of a State, in the long run, is the worth of the individuals composing it.', who: 'John Stuart Mill', src: '彌爾《論自由》最後一段，1859 年', zh: '一個國家的價值，長遠來看，就是組成它的每個人的價值。', bg: '彌爾在書的結尾提醒：國家如果為了好管理而把人民變得渺小、聽話，最後什麼大事也做不成，因為國家的力量來自每個能自由思考的個人。', w: [['worth', '價值'], ['individual', '個人'], ['in the long run', '長遠來看']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -99,7 +102,7 @@ const COUNTRY = {
   '美國菲利普斯中學（Phillips Academy、Phillips Exeter Academy）校訓': '美國', '哈佛大學校訓': '美國',
   'William Shakespeare': '英國', 'John Donne': '英國', 'Jane Austen': '英國', 'Isaac Newton': '英國', 'Emmeline Pankhurst 與婦女社會政治聯盟': '英國',
   'Elizabeth I': '英國', 'Charles Dickens': '英國', 'Oscar Wilde': '愛爾蘭',
-  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
+  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
   'Leo Tolstoy': '俄國', 'Fyodor Dostoevsky': '俄國', 'Anton Chekhov': '俄國',
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',

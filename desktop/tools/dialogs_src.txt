@@ -481,3 +481,21 @@ O: Yep, we've got a luggage room. Just ask at reception. || 有，我們有行�
 R: *Perfect. And what's the Wi-Fi password? || 太好了。那 Wi-Fi 密碼是什麼？ || Give me internet. || Wi-Fi? Wi-Fi? || 用完整的問句問，比只說一個字有禮貌多了。
 O: It's on the back of your key card. Enjoy your stay! || 寫在房卡背面。祝你住得愉快！
 R: *Thanks so much! || 非常感謝！ || OK. || Yes, I enjoy. || 簡單道謝就好；Enjoy your stay 的回答用 Thanks 最自然。
+
+=== gp-booking|打電話預約家庭醫師|🩺|診所櫃檯 Priya
+你喉嚨痛了好幾天，打電話給附近的家庭醫師診所（GP clinic）預約看診。
+
+O: Good morning, Harbourside Medical Centre, Priya speaking. || 早安，海港醫療中心，我是 Priya。
+R: *Hi, I'd like to make an appointment with a GP, please. || 你好，我想預約看家庭醫師。 || I am sick, give doctor. || Doctor now. || 開頭直接說 I'd like to make an appointment，櫃檯馬上就知道你要做什麼。
+O: Sure. Have you been to our clinic before? || 好的。您以前來過我們診所嗎？
+R: *No, this is my first time. || 沒有，這是第一次。 || No never. || What clinic? || 第一次去要先建檔，櫃檯會問你基本資料。
+O: No problem. Do you have a Medicare card? || 沒問題。您有 Medicare 卡嗎？
+R: *No, I'm on a working holiday visa. I have private health insurance. || 沒有，我是打工度假簽證，我有私人醫療保險。 || Medicare what? || I don't have card, bye. || 打工度假通常沒有 Medicare（除了少數有互惠協議的國家），先說清楚簽證和保險，櫃檯會告訴你費用。
+O: Okay, then it'll be a private consultation. The standard fee is 90 dollars. Is that all right? || 好的，那就是自費看診，一般費用是 90 元，可以嗎？
+R: *That's fine. When's the earliest appointment? || 可以。最早什麼時候可以看？ || 90 is expensive, cheaper. || OK OK. || 先接受費用再問時間；需要收據的話，看完可以拿去跟保險公司申請。
+O: We've got 3:15 this afternoon with Dr Nguyen. || 今天下午 3 點 15 分，阮醫師有空。
+R: *Great, I'll take it. || 太好了，就這個時間。 || Yes, afternoon. || 3:15 what? || I'll take it 是接受一個提議時最自然的說法。
+O: Lovely. Can I get your full name and a mobile number? || 好的。可以給我您的全名和手機號碼嗎？
+R: *It's Sebastian Cennius, and my number is 0412 345 678. || 我叫 Sebastian Cennius，手機是 0412 345 678。 || Sebastian. || Why number? || 澳洲手機號碼通常 4 個、3 個、3 個一組念，對方比較好記。
+O: Thanks, Sebastian. Please come about ten minutes early to fill in a form. || 謝謝 Sebastian。請提早十分鐘到，填一張表。
+R: *Will do. Thanks for your help! || 好的，謝謝你的幫忙！ || OK bye. || Form? No. || Will do 是「我會照做」的口語說法，很常用。

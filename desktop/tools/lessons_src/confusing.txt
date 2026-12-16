@@ -594,3 +594,22 @@ Q: 「她給了我很多建議」 || *She gave me a lot of advice. || She gave m
 Q: 「醫生建議我多喝水」 || *The doctor advised me to drink more water. || The doctor adviced me to drink more water. || The doctor advice me to drink more water. || 動詞是 advise。
 Q: 「我可以給你一個建議嗎？」 || *Can I give you a piece of advice? || Can I give you an advice? || Can I give you an advise? || a piece of advice。
 Q: advise 結尾念？ || */z/ || /s/ || /t/ || advise 念 /z/，advice 念 /s/。
+
+=== sensible-sensitive|sensible 和 sensitive|🧠|中級
+這兩個字長得很像，意思卻差很多：sensible 是「明智、合理」，sensitive 是「敏感」。很多人把 sensible 當成「敏感」，這是常見的錯。
+
+## sensible：明智的、實際的
+> That's a sensible idea. || 那是個明智的主意。
+> Wear sensible shoes for the hike. || 去健行要穿實用的鞋子。
+
+## sensitive：敏感的
+> I have sensitive skin. || 我的皮膚很敏感。
+> Be careful, he's sensitive about his weight. || 小心，他對自己的體重很敏感。
+> This is sensitive information. || 這是機密（敏感）資料。
+
+!: sensible 不是「敏感」，是「明智、實在」。說 She's very sensible 是在稱讚她懂事，不是說她很敏感。
+
+TIP: 記法：sensitive 裡有 -tive，跟 emotive、reactive 一樣，跟「感覺、反應」有關；sensible 跟 sense（常識）有關，common sense 就是常識。
+Q: 「我的牙齒對冷的很敏感」 || *My teeth are sensitive to cold. || My teeth are sensible to cold. || My teeth are sense to cold. || 敏感是 sensitive。
+Q: 「那是很實際的決定」 || *That's a sensible decision. || That's a sensitive decision. || That's a sensibly decision. || 明智、實際是 sensible。
+Q: She's very sensible. 意思是？ || *她很懂事、很實際 || 她很敏感 || 她很容易哭 || sensible = 明智、懂事。

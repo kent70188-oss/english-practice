@@ -846,3 +846,30 @@ Q: 「我們去看電影吧」 || *Let's see a movie. || Let's seeing a movie. |
 Q: 「去喝杯咖啡怎麼樣？」 || *How about getting a coffee? || How about get a coffee? || How about to get a coffee? || How about＋V-ing。
 Q: 「你何不問問房東？」 || *Why don't you ask the landlord? || Why don't you asking the landlord? || Why you don't ask the landlord? || Why don't you＋原形動詞。
 Q: 想委婉地給建議，比較好的說法是？ || *Maybe you could call them. || You must call them now. || Call them! || Maybe you could… 最委婉。
+
+=== so-such|so 和 such（這麼、如此）|✨|中級
+so 和 such 都是「這麼、那麼」，用來加強語氣。差別在後面接什麼：so 接形容詞或副詞，such 接名詞（通常前面有形容詞）。
+
+## so + 形容詞／副詞
+> It's so hot today. || 今天好熱。
+> Sebastian speaks so fast. || Sebastian 講話好快。
+
+## such + (a/an) + 形容詞 + 名詞
+> It's such a hot day. || 今天真是好熱的一天。
+> They're such nice people. || 他們人真好。
+可數單數名詞要加 a/an；複數或不可數名詞不用加。
+
+## so … that / such … that：結果
+> It was so cold that we stayed inside. || 天氣冷到我們待在室內。
+> It was such a long movie that I fell asleep. || 電影長到我睡著了。
+
+## 常見的錯
+> ✗ It's so a nice day. → ✓ It's such a nice day. || 今天天氣真好。
+> ✗ It's such nice. → ✓ It's so nice. || 真好。
+
+!: so 也可以是「所以」：I was tired, so I went to bed.（我累了，所以去睡覺。）看後面接的是一個句子還是形容詞，就分得出來。
+
+TIP: 看後面有沒有名詞：有名詞用 such，沒有名詞用 so。
+Q: 「他是這麼好的老師」 || *He's such a good teacher. || He's so a good teacher. || He's such good teacher. || 名詞前用 such a。
+Q: 「這間咖啡好貴」 || *This coffee is so expensive. || This coffee is such expensive. || This coffee is such an expensive. || 只有形容詞用 so。
+Q: 「天氣好到我們去了海邊」 || *The weather was so nice that we went to the beach. || The weather was such nice that we went to the beach. || The weather was so nice so we went to the beach. || so + 形容詞 + that。

@@ -484,3 +484,28 @@ Q: 「別擔心，我會挺你」 || *Don't worry, I'll back you up. || Don't wo
 Q: 「他最後一刻反悔了」 || *He backed out at the last minute. || He backed up at the last minute. || He backed in at the last minute. || back out＝反悔退出。
 Q: 想客氣地請陌生人別靠太近，最好說？ || *Could you give me some space, please? || Back off! || Back down! || Back off 聽起來很兇。
 Q: 「旅行前記得備份手機」 || *Back up your phone before you travel. || Back off your phone before you travel. || Back out your phone before you travel. || back up＝備份。
+
+=== hold-phrasal|hold 的片語動詞|✋|中級
+hold 是「拿著、抓住」，加上不同的小字，意思就會變。這幾個在電話、排隊、工作上很常聽到。
+
+## hold on：等一下
+> Hold on, I'll get a pen. || 等一下，我去拿支筆。
+> Can you hold on a second? || 你可以稍等一下嗎？
+
+## hold up：耽誤、撐住
+> Sorry I'm late, I got held up at work. || 抱歉我遲到了，工作上被耽誤了。
+> How are you holding up? || 你還撐得住嗎？（關心對方在難熬的時候）
+
+## hold back：忍住、保留
+> She held back her tears. || 她忍住眼淚。
+> Don't hold back, tell me what you really think. || 別保留，告訴我你真正的想法。
+
+## hold off：延後
+> Let's hold off on buying a car until next year. || 我們先等到明年再買車吧。
+
+!: hold up 也有「搶劫」的意思：The bank was held up.（銀行被搶了。）名詞 hold-up 可能是「延誤」也可能是「搶案」，要看上下文。
+
+TIP: 電話客服常說 Please hold.（請稍候），跟 hold on 意思一樣。
+Q: 「抱歉，我被塞車耽誤了」 || *Sorry, I got held up in traffic. || Sorry, I got held on in traffic. || Sorry, I got held back in traffic. || 耽誤是 held up。
+Q: 「等一下，我找一下鑰匙」 || *Hold on, I'm looking for my keys. || Hold off, I'm looking for my keys. || Hold back, I'm looking for my keys. || 等一下是 hold on。
+Q: 「我們先不要做決定」 || *Let's hold off on deciding. || Let's hold up on deciding. || Let's hold on deciding. || 延後是 hold off。
