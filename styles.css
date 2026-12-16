@@ -1209,3 +1209,7 @@ body.rd-full #read-body .rd-art h2 { font-size: 22px; margin-top: 6px; }
 .bk-sort .rd-pick .pick { min-width: 0; width: 100%; }
 .bk-sort [data-bksort] { grid-column: 1 / -1; justify-self: start; border: 1px solid var(--stroke); border-radius: 16px; padding: 6px 12px; }
 @media (min-width: 760px) { .bk-sort { grid-template-columns: minmax(0, 220px) minmax(0, 220px) auto; } .bk-sort [data-bksort] { grid-column: auto; } }
+
+.bk-fav { margin: 4px 0 10px; border: 1px solid var(--stroke); border-radius: 16px; padding: 6px 14px; }
+.bk-fav.on { border-color: var(--accent, #5ac8fa); color: var(--accent, #5ac8fa); }
+.rd-bh { display: block; margin-top: 2px; font-size: .92em; opacity: .8; }

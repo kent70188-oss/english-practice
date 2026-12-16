@@ -5,7 +5,7 @@ const root = '/home/claude/ep-web';
 const bd = path.join(root, 'data/books');
 fs.mkdirSync(path.join(bd, 'zz-test'), { recursive: true });  // 測試用的書（data 是真資料的連結，不要動到真的書）
 const bak = fs.existsSync(path.join(bd, 'index.json')) ? fs.readFileSync(path.join(bd, 'index.json')) : null;
-const lines = Array.from({ length: 40 }, (_, i) => ({ en: `Sentence number ${i} of the story goes here.`, zh: '', ...(i % 4 === 3 ? { para: true } : {}) }));
+const lines = Array.from({ length: 40 }, (_, i) => ({ en: `Sentence number ${i} of the story goes here.`, zh: i === 0 ? '原文' : '', ...(i === 0 ? { bh: '白話解釋' } : {}), ...(i % 4 === 3 ? { para: true } : {}) }));
 for (const n of [1, 2, 3]) fs.writeFileSync(path.join(bd, 'zz-test', `${n}.json`), JSON.stringify({ title: `Chapter ${n}`, lines }));
 fs.writeFileSync(path.join(bd, 'index.json'), JSON.stringify({ books: [
   { id: 'zz-test', title: 'Oz', zh: '綠野仙蹤', author: 'Baum', level: '初中級', desc: '測試', kind: '經典小說', region: '美洲', chapters: [1, 2, 3].map((n) => ({ n, title: `Chapter ${n}`, zh_title: `第${n}章`, words: 1000, lines: 40, done: 0 })) },
@@ -36,7 +36,13 @@ for (const w of [390, 320]) {
   await page.fill('#bk-q', ''); await page.waitForTimeout(300);
   await page.evaluate(() => document.querySelector('[data-bk="zz-test"]').click()); await page.waitForTimeout(500);
   const inBook = await page.evaluate(() => document.querySelector('.bk-h')?.firstChild.textContent);
+  await page.evaluate(() => document.querySelector('[data-bkfav]').click()); await page.waitForTimeout(300);
+  const favOn = await page.evaluate(() => document.querySelector('[data-bkfav]').getAttribute('aria-pressed'));
   const back = await page.evaluate(() => { const r = document.querySelector('.bk-back').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
+  await page.selectOption('#bk-chpick', '1'); await page.waitForTimeout(800);
+  await page.evaluate(() => document.querySelector('[data-bs="0"]').click()); await page.waitForTimeout(300);
+  const bh = await page.evaluate(() => document.querySelector('.rd-bh')?.textContent);
+  await page.evaluate(() => document.querySelector('.rd-bar [data-bkback]').click()); await page.waitForTimeout(400);
   await page.selectOption('#bk-chpick', '2'); await page.waitForTimeout(800);
   const ch = await page.evaluate(() => document.querySelector('.rd-art h2')?.textContent);
   // 打開章節 → 全螢幕：選單、上面的選項都藏起來，返回和縮小按鈕在文章上方
@@ -53,12 +59,13 @@ for (const w of [390, 320]) {
   await page.evaluate(() => document.querySelector('[data-bkback]').click()); await page.waitForTimeout(400);
   const card = await page.evaluate(() => [...document.querySelectorAll('.bk-card')].find((c) => c.dataset.bk === 'zz-test')?.querySelector('.bk-tags').textContent);
   const recent = await page.evaluate(() => [...document.querySelectorAll('.bk-recent [data-bk]')].map((x) => x.dataset.bk));
+  const shelf = await page.evaluate(() => [...document.querySelectorAll('.bk-shelf [data-bk]')].map((x) => x.dataset.bk));
   const over = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
-  out[w] = { strip, kindOnly, regionOnly, searched, recent, inBook, back, ch, full, small, notFull, resume, card, over, errs };
+  out[w] = { strip, kindOnly, regionOnly, searched, recent, shelf, favOn, bh, inBook, back, ch, full, small, notFull, resume, card, over, errs };
   await page.screenshot({ path: `/tmp/readui-${w}.png` });
 }
 console.log(JSON.stringify(out, null, 1));
-const ok = Object.values(out).every((o) => o.strip.oneRow && o.kindOnly.join() === '神話' && o.regionOnly.join() === '綠野仙蹤' && o.searched.join() === '神話' && o.recent.join() === 'zz-test' && o.inBook === '綠野仙蹤' && o.back[1] >= 44 && o.ch === 'Chapter 2' && o.full.on && o.full.nav === 'none' && o.full.strip === 'none' && o.full.back && o.full.gap > 0 && o.full.gap < 14 && !o.small.on && o.small.strip !== 'none' && o.notFull && /全書讀了約 \d+%/.test(o.resume || '') && /讀了 \d+%/.test(o.card || '') && !o.over && !o.errs.length);
+const ok = Object.values(out).every((o) => o.strip.oneRow && o.kindOnly.join() === '神話' && o.regionOnly.join() === '綠野仙蹤' && o.searched.join() === '神話' && o.recent.join() === 'zz-test' && o.shelf.join() === 'zz-test' && o.favOn === 'true' && o.bh === '白話：白話解釋' && o.inBook === '綠野仙蹤' && o.back[1] >= 44 && o.ch === 'Chapter 2' && o.full.on && o.full.nav === 'none' && o.full.strip === 'none' && o.full.back && o.full.gap > 0 && o.full.gap < 14 && !o.small.on && o.small.strip !== 'none' && o.notFull && /全書讀了約 \d+%/.test(o.resume || '') && /讀了 \d+%/.test(o.card || '') && !o.over && !o.errs.length);
 console.log(ok ? 'OK' : '問題');
 restore();
 await b.close(); server.close();

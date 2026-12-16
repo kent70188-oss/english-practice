@@ -688,6 +688,9 @@ async function readClick(e) {
 const BOOK_BASE = window.EP_WEB ? 'data/books/' : 'https://kent70188-oss.github.io/english-practice/data/books/';
 const bkTop = () => { const v = $('#view-read'); if (v) v.scrollTop = 0; window.scrollTo(0, 0); };
 const BK = { idx: null, err: '', book: null, ch: null, data: null, open: {}, allZh: false, reading: false, q: '' };
+// 我的書架：收藏想讀的書，書單最上面一排
+const bkFavs = () => { try { return JSON.parse(localStorage.getItem('ep-bk-fav') || '[]'); } catch { return []; } };
+function bkFavToggle(id) { const f = bkFavs(); const i = f.indexOf(id); if (i >= 0) f.splice(i, 1); else f.unshift(id); try { localStorage.setItem('ep-bk-fav', JSON.stringify(f)); } catch {} }
 const bookPos = () => { try { return JSON.parse(localStorage.getItem('ep-books') || '{}'); } catch { return {}; } };
 const bookSave = (id, v) => {
   try {
@@ -770,7 +773,8 @@ function bkListHtml(books) {
   const recent = books.filter((b) => pos[b.id]?.ch).sort((a, b) => (pos[b.id].t || 0) - (pos[a.id].t || 0)).slice(0, 8);
   const regions = BK_REGIONS.filter((r) => books.some((b) => b.region === r));
   const chip = (attr, val, on, label) => `<button class="vid-chip" ${attr}="${esc(val)}" aria-pressed="${on}"><b>${label}</b></button>`;
-  return `${recent.length ? `<h3 class="bk-kind">繼續閱讀</h3><div class="vid-chips rd-strip bk-recent">${recent.map((b) => `<button class="vid-chip" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><small>讀了 ${bookRead(b, pos[b.id])}%</small></button>`).join('')}</div>` : ''}
+  const favs = bkFavs().map((id) => books.find((b) => b.id === id)).filter(Boolean);
+  return `${favs.length ? `<h3 class="bk-kind">我的書架<small>${favs.length} 本</small></h3><div class="vid-chips rd-strip bk-shelf">${favs.map((b) => `<button class="vid-chip" data-bk="${esc(b.id)}"><b>★ ${esc(b.zh)}</b><small>${pos[b.id]?.ch ? `讀了 ${bookRead(b, pos[b.id])}%` : '還沒開始'}</small></button>`).join('')}</div>` : ''}${recent.length ? `<h3 class="bk-kind">繼續閱讀</h3><div class="vid-chips rd-strip bk-recent">${recent.map((b) => `<button class="vid-chip" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><small>讀了 ${bookRead(b, pos[b.id])}%</small></button>`).join('')}</div>` : ''}
     <div class="bk-search"><input id="bk-q" type="search" placeholder="搜尋書名、作者（中英文都可以）" aria-label="搜尋書名或作者" value="${esc(BK.q || '')}" autocomplete="off"></div>
     <div class="vid-chips rd-strip bk-groups">${chip('data-bkgroup', '', !f.group, '全部')}${groups.map(([g, ks]) => chip('data-bkgroup', g, f.group === g, `${g}<span class="count">${books.filter((b) => ks.includes(bkKind(b))).length}</span>`)).join('')}</div>
     ${subs.length > 1 ? `<div class="vid-chips rd-strip bk-subs">${chip('data-bkkind', '', !f.kind, '全部')}${subs.map((k) => chip('data-bkkind', k, f.kind === k, `${k}<span class="count">${books.filter((b) => bkKind(b) === k).length}</span>`)).join('')}</div>` : ''}
@@ -810,6 +814,7 @@ async function renderBooks(box, chips) {
     const b = BK.book;
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← 回到書單</button></div>
       <h2 class="bk-h">${esc(b.zh)}<small>${esc(b.title)}｜${esc(b.author)}</small></h2><p class="muted">${esc(b.desc)}</p>
+      <button class="btn subtle sm bk-fav${bkFavs().includes(b.id) ? ' on' : ''}" data-bkfav aria-pressed="${bkFavs().includes(b.id)}">${bkFavs().includes(b.id) ? '★ 已放進我的書架' : '☆ 放進我的書架'}</button>
       ${(() => {
         const at = pos[b.id], c = at?.ch && b.chapters.find((x) => x.n === at.ch);
         if (!c) return '';
@@ -821,7 +826,7 @@ async function renderBooks(box, chips) {
   } else {
     const b = BK.book, c = BK.ch, d = BK.data;
     const body = !d ? '<p class="muted">載入章節中…</p>' : d.error ? `<p class="muted">${esc(d.error)}</p>`
-      : d.lines.map((l, i) => `<span class="rd-s" data-bs="${i}">${esc(l.en)} </span>${BK.open[i] ? `<span class="rd-zh">${esc(l.zh || '（這句還沒翻譯）')}</span>` : ''}${l.para ? '<span class="rd-pb"></span>' : ''}`).join('');
+      : d.lines.map((l, i) => `<span class="rd-s" data-bs="${i}">${esc(l.en)} </span>${BK.open[i] ? `<span class="rd-zh">${esc(l.zh || '（這句還沒翻譯）')}${l.bh ? `<span class="rd-bh">白話：${esc(l.bh)}</span>` : ''}</span>` : ''}${l.para ? '<span class="rd-pb"></span>' : ''}`).join('');
     const prev = b.chapters.find((x) => x.n === c.n - 1), next = b.chapters.find((x) => x.n === c.n + 1);
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← ${esc(b.zh)}的章節</button></div>
       ${bkChapterPick(b, c.n)}
@@ -900,6 +905,7 @@ function bookClick(e) {
   const card = e.target.closest('[data-bk]');
   if (card) { BK.book = (BK.idx?.books || []).find((b) => b.id === card.dataset.bk); BK.ch = null; renderRead(); return bkTop(); }
   if (e.target.closest('[data-rdfull]')) { try { localStorage.setItem('ep-rd-full', rdFullPref() ? '0' : '1'); } catch {} renderRead(); return; }
+  if (e.target.closest('[data-bkfav]')) { bkFavToggle(BK.book.id); renderRead(); return; }
   const gb = e.target.closest('[data-bkgroup]');
   if (gb) { bkSetFilt({ group: gb.dataset.bkgroup, kind: '' }); renderRead(); return; }
   const kb = e.target.closest('[data-bkkind]');
@@ -938,7 +944,7 @@ function bookClick(e) {
     BK.open[i] = !BK.open[i];
     const zh = s.nextElementSibling?.classList.contains('rd-zh') ? s.nextElementSibling : null;
     if (zh) zh.remove();
-    else s.insertAdjacentHTML('afterend', `<span class="rd-zh">${esc(BK.data.lines[i].zh || '（這句還沒翻譯）')}</span>`);
+    else { const l = BK.data.lines[i]; s.insertAdjacentHTML('afterend', `<span class="rd-zh">${esc(l.zh || '（這句還沒翻譯）')}${l.bh ? `<span class="rd-bh">白話：${esc(l.bh)}</span>` : ''}</span>`); }
   }
 }
 // YouTube 官方頻道：用 YouTube 官方嵌入播放器在 App 裡播放（清單由自動更新從頻道的官方 RSS 抓）

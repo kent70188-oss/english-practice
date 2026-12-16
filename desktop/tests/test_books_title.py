@@ -41,3 +41,11 @@ def test_local_book(tmp_path, monkeypatch):
     assert c[0]["lines"][0]["zh"].endswith("（註：一個註解）") and c[0]["lines"][0]["para"]
     out = w.build_local(tmp_path / "data", "zz-local")
     assert out[0]["lines"] == 2 and out[0]["done"] == 1.0
+
+
+def test_local_baihua(tmp_path, monkeypatch):
+    d = tmp_path / "zz-bh"
+    d.mkdir()
+    (d / "1.txt").write_text("# Ch 1 || 第一章\nThe Way that can be told... || 道可道，非常道。 || 可以說出來的道，就不是永恆的道。\n", "utf-8")
+    monkeypatch.setattr(w, "LOCAL_DIR", tmp_path)
+    assert w.local_chapters("zz-bh")[0]["lines"][0]["bh"].startswith("可以說出來")

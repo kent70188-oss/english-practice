@@ -642,7 +642,7 @@ def para_chapters(text, rx, per=9):
 
 
 LOCAL_DIR = Path(__file__).resolve().parent / "books_src"
-# 自己翻的書（中文原文是公共領域，英文是 App 自譯）：books_src/<書>/<回>.txt，每行「英文 || 中文原文」，「註: …」接在上一句的中文後面
+# 自己翻的書（中文原文是公共領域，英文是 App 自譯）：books_src/<書>/<回>.txt，每行「英文 || 中文原文 || 白話解釋（文言文才要）」，「註: …」接在上一句的中文後面
 LOCAL = {"white-snake"}
 
 
@@ -671,8 +671,11 @@ def local_chapters(bid):
                 if lines:
                     lines[-1]["zh"] += "\n（註：" + r[2:].strip() + "）"
                 continue
-            en, _, zh = r.partition("||")
-            lines.append({"en": en.strip(), "zh": zh.strip()})
+            parts = [x.strip() for x in r.split("||")]
+            row = {"en": parts[0], "zh": parts[1] if len(parts) > 1 else ""}
+            if len(parts) > 2 and parts[2]:
+                row["bh"] = parts[2]  # 文言文的白話解釋（第三欄）
+            lines.append(row)
         if lines:
             lines[-1]["para"] = True
             out.append({"title": title, "zh_title": zh_title, "lines": lines})
