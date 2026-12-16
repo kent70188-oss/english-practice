@@ -73,6 +73,26 @@ BOOKS = [
     ("hegel-hist-phil", 51635, "Lectures on the History of Philosophy (Vol. 1)", "黑格爾：哲學史講演錄（第一卷）", "黑格爾（E. S. Haldane 英譯，1892）", "高級", "黑格爾用自己的辯證法講整部哲學史，第一卷從東方哲學（包括孔子、老子）講到希臘早期哲學家。很難，但可以看一個大哲學家怎麼評價別人。"),
     ("schopenhauer", 10741, "The Wisdom of Life", "叔本華：人生的智慧", "叔本華（T. Bailey Saunders 英譯）", "中高級", "叔本華寫給一般人看的人生建議：幸福取決於你是什麼樣的人，而不是你擁有什麼、別人怎麼看你。比他的哲學大作好讀很多。"),
     ("on-liberty", 34901, "On Liberty", "論自由", "約翰・彌爾（原文就是英文，1859）", "高級", "政府和社會什麼時候可以限制個人？彌爾的「傷害原則」到今天還是討論言論自由時最常被引用的觀點。"),
+    ("lamb-shakespeare", 573, "Tales from Shakespeare", "莎士比亞故事集", "Charles & Mary Lamb（1807）", "中級", "把 20 齣莎士比亞戲劇改寫成好讀的故事，還保留很多原劇的台詞。先讀這本，再讀原劇最輕鬆。"),
+    ("hamlet", 1524, "Hamlet", "哈姆雷特", "莎士比亞（約 1600）", "高級", "「To be, or not to be」就出自這齣。丹麥王子為父報仇的悲劇，莎士比亞最有名的作品。"),
+    ("macbeth", 1533, "Macbeth", "馬克白", "莎士比亞（1606）", "高級", "三個女巫的預言讓將軍馬克白一步步走向弒君和毀滅。莎士比亞最短的悲劇，節奏很快。"),
+    ("romeo-juliet", 1513, "Romeo and Juliet", "羅密歐與茱麗葉", "莎士比亞（約 1595）", "高級", "兩個世仇家族的年輕人相愛的悲劇，「What's in a name?」就出自這裡。"),
+    ("king-lear", 1532, "King Lear", "李爾王", "莎士比亞（約 1606）", "高級", "老國王把王國分給會說好聽話的女兒，趕走真心的小女兒。四大悲劇之一。"),
+    ("midsummer", 1514, "A Midsummer Night's Dream", "仲夏夜之夢", "莎士比亞（約 1595）", "高級", "森林裡的仙王、仙后、迷路的戀人和一群業餘演員，莎士比亞最受歡迎的喜劇。"),
+    ("merchant-venice", 1515, "The Merchant of Venice", "威尼斯商人", "莎士比亞（約 1597）", "高級", "「一磅肉」的借據和女主角波西亞的法庭辯論。"),
+    ("julius-caesar", 1522, "Julius Caesar", "凱撒大帝", "莎士比亞（1599）", "高級", "「Et tu, Brute?」和安東尼「Friends, Romans, countrymen」的演說都在這齣，很適合學英文的演說技巧。"),
+    ("sonnets", 1041, "Shakespeare's Sonnets", "莎士比亞十四行詩", "莎士比亞（1609）", "高級", "154 首十四行詩，「Shall I compare thee to a summer's day?」是第 18 首。每首只有 14 行，適合一天讀一首。"),
+    ("dolls-house", 2542, "A Doll's House", "玩偶之家", "易卜生（R. Farquharson Sharp 英譯）", "中級", "娜拉最後甩門離開的那一聲，被說是「震動了整個歐洲」。現代戲劇的開山之作，對話很口語。"),
+    ("tartuffe", 2027, "Tartuffe, or The Hypocrite", "偽君子", "莫里哀（Curtis Hidden Page 英譯）", "中高級", "法國喜劇大師莫里哀最有名的作品：一個假裝虔誠的騙子騙進一家人的家。"),
+    ("earnest", 844, "The Importance of Being Earnest", "不可兒戲", "王爾德（原文就是英文，1895）", "中級", "王爾德最好笑的喜劇，滿滿的英式機智和雙關語，Earnest（認真）和人名 Ernest 同音就是全劇的笑點。"),
+    ("pride-prejudice", 1342, "Pride and Prejudice", "傲慢與偏見", "珍・奧斯汀（1813）", "中高級", "「凡是有錢的單身漢，總想娶位太太，這是舉世公認的真理。」英國文學最有名的開頭之一。"),
+    ("jane-eyre", 1260, "Jane Eyre", "簡愛", "夏綠蒂・勃朗特（1847）", "中高級", "孤女簡愛當家庭教師、愛上主人羅徹斯特的故事，用第一人稱寫，很好進入。"),
+    ("two-cities", 98, "A Tale of Two Cities", "雙城記", "狄更斯（1859）", "高級", "「那是最好的時代，也是最壞的時代」——以法國大革命為背景，倫敦和巴黎兩座城的故事。"),
+    ("great-expectations", 1400, "Great Expectations", "遠大前程", "狄更斯（1861）", "中高級", "孤兒皮普突然得到神秘人的資助要成為紳士，狄更斯最成熟的小說之一。"),
+    ("frankenstein", 84, "Frankenstein", "科學怪人", "瑪麗・雪萊（1818）", "中高級", "十九歲的瑪麗・雪萊寫的第一部科幻小說。注意：Frankenstein 其實是科學家的名字，不是怪物。"),
+    ("tom-sawyer", 74, "The Adventures of Tom Sawyer", "湯姆歷險記", "馬克・吐溫（1876）", "中級", "密西西比河邊調皮男孩湯姆的冒險，刷籬笆那段是有名的「讓別人搶著幫你工作」的故事。"),
+    ("dorian-gray", 174, "The Picture of Dorian Gray", "格雷的畫像", "王爾德（1890）", "中高級", "人不會老、畫像替他變老變醜。王爾德唯一的長篇小說，句子充滿警句。"),
+    ("crime-punishment", 2554, "Crime and Punishment", "罪與罰", "杜斯妥也夫斯基（Constance Garnett 英譯）", "高級", "窮學生拉斯柯尼科夫殺人之後的良心折磨。俄國文學代表作，很長但非常好看。"),
     ("art-of-war", 132, "The Art of War", "孫子兵法（英譯）", "Sun Tzu（Lionel Giles 英譯，1910）", "中高級", "全世界商學院、軍校都在讀的兵書，英文版很多句子被拿來講商業和人生策略。"),
     ("bushido", 12096, "Bushido: The Soul of Japan", "武士道", "新渡戶稻造（原文就是英文，1900）", "中高級", "日本教育家新渡戶稻造用英文向西方人介紹武士道精神，他也是舊版五千日圓鈔票上的人。"),
     ("book-of-tea", 769, "The Book of Tea", "茶之書", "岡倉天心（原文就是英文，1906）", "中高級", "用英文寫給西方人看的東方美學經典，從一杯茶談到藝術和人生，篇幅短。"),
@@ -106,6 +126,10 @@ KIND.update({k: v for v, ks in {'兒童文學與童話': 'peter-rabbit velveteen
 KIND = {k: ("神話與史詩" if v == "神話與傳說" else v) for k, v in KIND.items()}
 # 地區（書單的「地區」篩選）
 REGION = {k: v for v, ks in {'中國': 'analects tao-te-ching zhuangzi red-chamber red-chamber-2 three-kingdoms liaozhai liaozhai-2 chinese-lit lute-jade chinese-fairy chinese-folk chinese-wonder shijing art-of-war china-myths', '日本・印度・亞洲': 'gita bushido book-of-tea gitanjali india-tales japan-tales speeches-asia', '歐洲': 'aesop alice peter-pan secret-garden christmas-carol sherlock black-beauty jungle-book railway-children happy-prince tolstoy chekhov meditations apology republic enchiridion consolation prince descartes locke hume kant-morals hegel-hist-phil schopenhauer on-liberty pankhurst heroes odyssey iliad norse robin-hood king-arthur treasure-island peter-rabbit velveteen speeches-world', '美洲': 'oz anne little-women four-million call-wild speeches franklin up-from-slavery douglass sioux', '澳洲': 'dot-kangaroo seven-aussies lawson paterson au-legends', '非洲與中東': 'arabian west-africa'}.items() for k in ks.split()}
+KIND.update({k: "戲劇" for k in "lamb-shakespeare hamlet macbeth romeo-juliet king-lear midsummer merchant-venice julius-caesar dolls-house tartuffe earnest".split()})
+KIND["sonnets"] = "經典詩歌"
+REGION.update({k: "歐洲" for k in "lamb-shakespeare hamlet macbeth romeo-juliet king-lear midsummer merchant-venice julius-caesar sonnets dolls-house tartuffe earnest pride-prejudice jane-eyre two-cities great-expectations frankenstein dorian-gray crime-punishment".split()})
+REGION["tom-sawyer"] = "美洲"
 
 # 名言與名篇：一篇一章。來源 pg:<古騰堡編號>、ws:<英文維基文庫標題>、text:<原文>（短的直接寫在這裡）
 GETTYSBURG = """Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.
