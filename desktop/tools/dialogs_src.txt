@@ -449,3 +449,19 @@ O: Just give us two weeks' notice in writing. Would you like a free trial first?
 R: *Yes, please. Can I try it tomorrow morning? || 好，麻煩了。我可以明天早上來試嗎？ || No, trial is boring. || Yes, every day for free. || 先試用看看器材和人潮，確定喜歡再付錢。
 O: Sure. Bring a towel and some ID, and we'll set you up. || 可以。帶毛巾和證件來，我們會幫你處理。
 R: *Perfect, see you tomorrow. Thanks, Liam! || 好，明天見。謝謝你，Liam！ || OK. Bye. || Why do I need ID? || 澳洲健身房大多規定要帶毛巾，記住對方名字並道謝很加分。
+
+=== payslip|薪資單少算了時數|💵|老闆 Mark
+你發現這週的薪資單（payslip）少算了一些工作時數，去找老闆問清楚。
+
+O: Hey, what's up? You wanted to see me? || 嘿，怎麼了？你要找我？
+R: *Yes, thanks. I have a quick question about my payslip. || 對，謝謝。我想問一下我的薪資單。 || You stole my money. || My money is wrong, give me. || 先客氣地說明來意；一開口就指控對方偷錢，事情會變得很難談。
+O: Sure. What's the problem? || 好啊，有什麼問題？
+R: *I worked 32 hours last week, but it only shows 26. || 我上週工作了 32 小時，但上面只有 26 小時。 || The hours are not good. || I want more money. || 講清楚具體的數字，對方才知道哪裡有問題。
+O: Hmm, are you sure? Did you write down your hours? || 嗯，你確定嗎？你有記下你的工時嗎？
+R: *Yes, I keep a record. Here are my start and finish times for each day. || 有，我都有記錄。這是我每天的上下班時間。 || I think so, maybe. || I remember in my head. || 自己記錄工時（日期、上下班時間）是保護自己最好的方法，有紀錄才講得清楚。
+O: OK, let me check the roster. Looks like Saturday wasn't entered. Sorry about that. || 好，我查一下班表。看起來星期六的沒有輸入，抱歉。
+R: *No worries. Could it be added to my next pay? || 沒關係。可以補在下一次的薪水裡嗎？ || OK, bye. || Never mind, forget it. || 錯誤找到了，就請對方說明怎麼補發；直接算了等於放棄自己的薪水。
+O: Yeah, I'll fix it and you'll get it next week. || 可以，我會改好，下週就會給你。
+R: *Great, thank you. Could you also send me the updated payslip? || 太好了，謝謝。也可以把更新後的薪資單寄給我嗎？ || Thanks, no need paper. || Just give me cash. || 拿到更新的薪資單才有書面紀錄；在澳洲雇主本來就要給員工薪資單。
+O: Sure, I'll email it to you. || 好，我會寄 email 給你。
+R: *Thanks, Mark. I appreciate it. || 謝謝你，Mark，感謝。 || Finally. || You should be careful. || 問題解決後道謝，保持好關係；如果之後還是一直少算，可以向 Fair Work Ombudsman（公平工作監察署）求助。

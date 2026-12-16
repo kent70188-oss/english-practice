@@ -74,6 +74,9 @@ export const QUOTES = [
   { q: 'The horses, the night and the desert know me, and the sword and the spear, the paper and the pen.', who: 'al-Mutanabbi（穆太奈比）', src: '穆太奈比的阿拉伯文詩句，10 世紀（原文：الخيل والليل والبيداء تعرفني، والسيف والرمح والقرطاس والقلم）', zh: '駿馬、黑夜和沙漠都認得我，刀劍和長矛、紙和筆也都認得我。', bg: '10 世紀生在伊拉克庫法的阿拉伯大詩人，這句是阿拉伯世界幾乎人人會背的名句，說自己既是戰士也是文人。', w: [['desert', '沙漠'], ['sword', '劍'], ['spear', '長矛'], ['pen', '筆']] },
   { q: 'Se wo were fi na wosankofa a yenkyi. — It is not wrong to go back for that which you have forgotten.', who: '阿坎族諺語（Sankofa）', src: '西非迦納阿坎族（Akan）的諺語，跟 Sankofa 阿丁克拉符號有關', zh: '回頭去拿你忘記的東西，並沒有錯。', bg: 'Sankofa 在迦納的契維語是「回去拿」，符號是一隻頭朝後、往前飛的鳥，意思是從過去學習，才能走向未來。', w: [['forget', '忘記'], ['go back for', '回去拿'], ['wrong', '錯的']] },
   { q: 'Uống nước nhớ nguồn. — When you drink water, remember its source.', who: '越南諺語', src: '越南最常被引用的諺語之一，跟中文的「飲水思源」同源', zh: '喝水的時候，要記得水從哪裡來。（飲水思源）', bg: '越南人從小就聽這句話，提醒大家感謝父母、老師和祖先；跟中文的「飲水思源」、台灣俗語「食果子拜樹頭」意思一樣。', w: [['source', '源頭'], ['remember', '記得'], ['gratitude', '感恩']] },
+  { q: 'For hatred does not cease by hatred at any time: hatred ceases by love—this is an old rule.', who: '佛陀（《法句經》）', src: '《法句經》第 5 偈，F. Max Müller 英譯（1881）', zh: '以恨止恨，恨永遠不會停止；只有愛才能止息仇恨，這是自古以來的道理。', bg: '《法句經》是最早的佛教經典之一，收集佛陀說過的短偈。中文古譯是「以怨止怨，終不得息；唯有忍能止怨，此是古聖常法」；Müller 把「不怨」翻成 love。', w: [['hatred', '仇恨'], ['cease', '停止'], ['rule', '法則、道理']] },
+  { q: 'Que sais-je? — What do I know?', who: 'Michel de Montaigne', src: '蒙田的座右銘，見《隨筆集》第二卷第十二篇〈為雷蒙・塞朋辯護〉（1580）', zh: '我知道什麼？', bg: '法國作家蒙田把這句話當成座右銘，還刻在一枚紀念章上。他用這句提醒自己：人知道的很有限，所以要一直問、一直試，「隨筆」（essai）本來的意思就是「嘗試」。', w: [['know', '知道'], ['essay', '隨筆（原意：嘗試）'], ['doubt', '懷疑']] },
+  { q: 'Tat tvam asi. — Thou art That.', who: '《奧義書》', src: '《歌者奧義書》（Chandogya Upanishad）第六章，約西元前 8～6 世紀', zh: '你就是那個（你就是宇宙的本源）。', bg: '父親烏達拉卡教兒子什維塔凱圖時一再重複的一句話，是印度哲學「梵我合一」最有名的說法：每個人的自我（ātman），跟宇宙的本源（brahman）其實是同一個。', w: [['thou art', '你是（古英文）'], ['self', '自我'], ['universe', '宇宙']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -97,7 +100,7 @@ const COUNTRY = {
   'Leo Tolstoy': '俄國', 'Fyodor Dostoevsky': '俄國', 'Anton Chekhov': '俄國',
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',
-  'Swami Vivekananda': '印度', 'Rabindranath Tagore': '印度', 'Kahlil Gibran': '黎巴嫩',
+  'Swami Vivekananda': '印度', '佛陀（《法句經》）': '印度', '《奧義書》': '印度', 'Michel de Montaigne': '法國', 'Rabindranath Tagore': '印度', 'Kahlil Gibran': '黎巴嫩',
   '南非開普敦大學校訓': '南非', 'Benito Juárez': '墨西哥',
   'Comenius（Jan Amos Komenský）': '捷克', 'al-Mutanabbi（穆太奈比）': '伊拉克', '阿坎族諺語（Sankofa）': '迦納', '越南諺語': '越南',
   'Leonardo da Vinci': '義大利', 'Simón Bolívar': '委內瑞拉', '清華大學校訓': '中國、台灣',

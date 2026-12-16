@@ -573,3 +573,24 @@ Q: 「我想少喝一點咖啡」 || *I want to drink less coffee. || I want to 
 Q: 「走到海邊不到五分鐘」 || *It's less than five minutes to the beach. || It's fewer than five minutes to the beach. || It's less five minute to the beach. || 一段時間常用 less than。
 Q: 「今年來的遊客比較少」 || *There are fewer tourists this year. || There are less tourist this year. || There is fewer tourists this year. || tourists 可數，用 fewer。
 Q: 寫考試作文時，「十件以下」最標準的寫法？ || *10 items or fewer || 10 items or less || 10 item or few || 考試用 fewer 比較保險。
+
+=== advice-advise|advice 和 advise（建議）|💡|初級
+中文都是「建議」，英文差一個字母：advice 是名詞，advise 是動詞。念法也不同：advice 結尾是 /s/，advise 結尾是 /z/。
+
+## advice：名詞，不可數
+不能說 an advice 或 advices，要說 some advice、a piece of advice。
+> Can I give you some advice? || 我可以給你一些建議嗎？
+> Thanks for the advice about the job. || 謝謝你給我關於工作的建議。
+
+## advise：動詞
+> The doctor advised me to rest for a few days. || 醫生建議我休息幾天。
+> I'd advise you to read the contract carefully. || 我建議你仔細看合約。
+
+## 常見的錯
+> ✗ She gave me an advice. → ✓ She gave me a piece of advice. || 她給了我一個建議。
+
+TIP: 跟 practice（名詞）／practise（澳洲、英國的動詞）有點像：c 是名詞，s 是動詞。advice 不可數，就像 information、furniture。
+Q: 「她給了我很多建議」 || *She gave me a lot of advice. || She gave me a lot of advices. || She gave me a lot of advise. || advice 不可數。
+Q: 「醫生建議我多喝水」 || *The doctor advised me to drink more water. || The doctor adviced me to drink more water. || The doctor advice me to drink more water. || 動詞是 advise。
+Q: 「我可以給你一個建議嗎？」 || *Can I give you a piece of advice? || Can I give you an advice? || Can I give you an advise? || a piece of advice。
+Q: advise 結尾念？ || */z/ || /s/ || /t/ || advise 念 /z/，advice 念 /s/。

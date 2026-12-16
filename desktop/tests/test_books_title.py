@@ -29,3 +29,15 @@ def test_para_chapters():
     txt = "Intro.\n\nCh. 1.\n\n1. The Tao " + "w " * 40 + "\n\n2. 1. All " + "y " * 50 + "\n\n3. 1. Not " + "z " * 50
     c = w.para_chapters(txt, w.SPECIAL["tao-te-ching"][0][5:], per=2)
     assert [x["title"] for x in c] == ["Chapters 1–2", "Chapter 3"]
+
+
+def test_local_book(tmp_path, monkeypatch):
+    d = tmp_path / "zz-local"
+    d.mkdir()
+    (d / "1.txt").write_text("# Part One || 第一段\nOnce upon a time. || 話說從前。\n註: 一個註解\n\nThe end. || 完。\n", "utf-8")
+    monkeypatch.setattr(w, "LOCAL_DIR", tmp_path)
+    c = w.local_chapters("zz-local")
+    assert c[0]["title"] == "Part One" and c[0]["zh_title"] == "第一段"
+    assert c[0]["lines"][0]["zh"].endswith("（註：一個註解）") and c[0]["lines"][0]["para"]
+    out = w.build_local(tmp_path / "data", "zz-local")
+    assert out[0]["lines"] == 2 and out[0]["done"] == 1.0

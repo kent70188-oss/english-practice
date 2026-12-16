@@ -459,3 +459,28 @@ Q: 同事問 Can you fill in for me tomorrow?，他想要？ || *請你明天幫
 Q: 「我錯過了會議，你可以跟我說一下嗎？」 || *Can you fill me in? || Can you fill me up? || Can you fill in me out? || fill someone in＝告訴某人狀況。
 Q: 「我要去加油站把油加滿」 || *I need to fill up the tank. || I need to fill in the tank. || I need to fill out the tank. || 加滿＝fill up。
 Q: Please fill in all the fields. 的 fields 是指？ || *表格上的每一欄 || 農場的田 || 運動場 || field 在表格裡是欄位。
+
+=== back-phrasal|back 的片語：back up、back off、back out、back down|🔙|初中級
+back 本來是「背、後面」，加上不同的介副詞，意思從「支持」到「退縮」都有。
+
+## back up：支持、備份、倒車
+> Don't worry, I'll back you up in the meeting. || 別擔心，開會時我會挺你。
+> Always back up your photos before you travel. || 旅行前一定要備份照片。
+> Can you back up a little? I can't open the gate. || 你可以往後倒一點嗎？我開不了門。
+
+## back off：退後、別再逼
+> The dog was barking, so I backed off slowly. || 那隻狗一直叫，我就慢慢往後退。
+!: Back off! 對人直接說聽起來很兇，意思接近「走開、別煩我」，可能讓對方覺得被冒犯；要客氣地請人給你一點空間，可以說 Could you give me some space, please?
+
+## back out (of)：反悔、退出
+> He backed out of the deal at the last minute. || 他在最後一刻反悔了。
+> I can't back out now. I already said yes. || 我現在不能反悔，已經答應了。
+
+## back down：讓步、不再堅持
+> The landlord finally backed down and returned our bond. || 房東最後讓步，把押金退給我們了。
+
+TIP: 記法：back up＝「站到後面撐你」；back off＝「往後退開」；back out＝「從答應的事退出去」；back down＝「把姿態放低、讓步」。
+Q: 「別擔心，我會挺你」 || *Don't worry, I'll back you up. || Don't worry, I'll back you off. || Don't worry, I'll back you down. || back up＝支持。
+Q: 「他最後一刻反悔了」 || *He backed out at the last minute. || He backed up at the last minute. || He backed in at the last minute. || back out＝反悔退出。
+Q: 想客氣地請陌生人別靠太近，最好說？ || *Could you give me some space, please? || Back off! || Back down! || Back off 聽起來很兇。
+Q: 「旅行前記得備份手機」 || *Back up your phone before you travel. || Back off your phone before you travel. || Back out your phone before you travel. || back up＝備份。

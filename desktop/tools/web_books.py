@@ -123,6 +123,7 @@ BOOKS = [
     ("lucretius", 785, "Of the Nature of Things", "物性論", "盧克萊修（William Ellery Leonard 英譯）", "高級", "兩千年前用長詩寫的原子論：萬物都由微小的原子組成，死亡不用害怕。"),
     ("manifesto", 61, "The Communist Manifesto", "共產黨宣言", "馬克思、恩格斯（Samuel Moore 英譯，1888）", "中高級", "影響二十世紀歷史最大的小冊子之一，開頭是「一個幽靈，共產主義的幽靈，在歐洲遊蕩」。當作歷史文件來讀。"),
     ("montaigne", 3600, "Essays of Michel de Montaigne", "蒙田隨筆集", "蒙田（Charles Cotton 英譯）", "高級", "「隨筆」（essay）這個文體就是蒙田發明的，原意是「嘗試」。談友誼、死亡、教育、食人族……什麼都寫。"),
+    ("white-snake", 0, "Lady White Is Sealed Forever Under Leifeng Pagoda", "白蛇傳：白娘子永鎮雷峰塔（App 自譯）", "馮夢龍《警世通言》卷二十八（明代）；英文由本 App 自譯", "中高級", "白蛇傳最早的完整版本。英文是本 App 自己從原文翻的（沒有參考有版權的現代譯本），中文欄就是馮夢龍的原文，可以中英對照讀。"),
     ("art-of-war", 132, "The Art of War", "孫子兵法（英譯）", "Sun Tzu（Lionel Giles 英譯，1910）", "中高級", "全世界商學院、軍校都在讀的兵書，英文版很多句子被拿來講商業和人生策略。"),
     ("bushido", 12096, "Bushido: The Soul of Japan", "武士道", "新渡戶稻造（原文就是英文，1900）", "中高級", "日本教育家新渡戶稻造用英文向西方人介紹武士道精神，他也是舊版五千日圓鈔票上的人。"),
     ("book-of-tea", 769, "The Book of Tea", "茶之書", "岡倉天心（原文就是英文，1906）", "中高級", "用英文寫給西方人看的東方美學經典，從一杯茶談到藝術和人生，篇幅短。"),
@@ -160,6 +161,8 @@ KIND.update({k: "戲劇" for k in "lamb-shakespeare hamlet macbeth romeo-juliet 
 KIND["sonnets"] = "經典詩歌"
 REGION.update({k: "歐洲" for k in "lamb-shakespeare hamlet macbeth romeo-juliet king-lear midsummer merchant-venice julius-caesar sonnets dolls-house tartuffe earnest pride-prejudice jane-eyre two-cities great-expectations frankenstein dorian-gray crime-punishment".split()})
 REGION["tom-sawyer"] = "美洲"
+KIND["white-snake"] = "民間故事與奇譚"
+REGION["white-snake"] = "中國"
 KIND['divine-comedy'] = '經典詩歌'
 REGION['divine-comedy'] = '歐洲'
 KIND['persian-lit'] = '經典詩歌'
@@ -638,6 +641,56 @@ def para_chapters(text, rx, per=9):
     return out
 
 
+LOCAL_DIR = Path(__file__).resolve().parent / "books_src"
+# 自己翻的書（中文原文是公共領域，英文是 App 自譯）：books_src/<書>/<回>.txt，每行「英文 || 中文原文」，「註: …」接在上一句的中文後面
+LOCAL = {"white-snake"}
+
+
+def local_hash(bid):
+    import hashlib
+    h = hashlib.sha1()
+    for f in sorted((LOCAL_DIR / bid).glob("[0-9]*.txt")):
+        h.update(f.name.encode() + f.read_bytes())
+    return h.hexdigest()[:12]
+
+
+def local_chapters(bid):
+    out = []
+    for f in sorted((LOCAL_DIR / bid).glob("[0-9]*.txt"), key=lambda x: int(re.match(r"\d+", x.name).group())):
+        rows = [r.rstrip() for r in f.read_text("utf-8").split("\n")]
+        head = rows[0].lstrip("# ").strip() if rows and rows[0].startswith("#") else f"Part {len(out) + 1}"
+        title, _, zh_title = head.partition("||")
+        title, zh_title = title.strip(), zh_title.strip()
+        lines = []
+        for r in rows[1:] if rows and rows[0].startswith("#") else rows:
+            if not r.strip():
+                if lines:
+                    lines[-1]["para"] = True
+                continue
+            if r.startswith("註:") or r.startswith("註："):
+                if lines:
+                    lines[-1]["zh"] += "\n（註：" + r[2:].strip() + "）"
+                continue
+            en, _, zh = r.partition("||")
+            lines.append({"en": en.strip(), "zh": zh.strip()})
+        if lines:
+            lines[-1]["para"] = True
+            out.append({"title": title, "zh_title": zh_title, "lines": lines})
+    return out
+
+
+def build_local(root, bid):
+    d = root / bid
+    d.mkdir(parents=True, exist_ok=True)
+    for f in d.glob("*.json"):
+        f.unlink()
+    out = []
+    for k, c in enumerate(local_chapters(bid), 1):
+        (d / f"{k}.json").write_text(json.dumps({"title": c["title"], "zh_title": c["zh_title"], "lines": c["lines"]}, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        out.append({"n": k, "title": c["title"], "zh_title": c["zh_title"], "words": sum(len(l["en"].split()) for l in c["lines"]), "lines": len(c["lines"]), "done": 1.0})
+    return out
+
+
 def build_book(root, bid, n, title=""):
     rx = SPECIAL.get(bid, (None, 1))[0]
     if isinstance(rx, str) and rx.startswith("PARA:"):
@@ -840,7 +893,12 @@ def main():
         ver = SPECIAL.get(bid, (None, 1))[1]
         if b and b.get("chapters"):
             fix_titles(root, b)
-        if not b or not b.get("chapters") or b.get("ver", 1) < ver:
+        if bid in LOCAL:
+            hsh = local_hash(bid)
+            if not b or b.get("src") != hsh:
+                b = {"chapters": build_local(root, bid), "ver": ver, "src": hsh}
+                print(f"{zh}（自譯）：{len(b['chapters'])} 回", flush=True)
+        elif not b or not b.get("chapters") or b.get("ver", 1) < ver:
             try:
                 ch = build_collection(root, bid) if bid in COLLECTIONS else build_book(root, bid, n, title)
                 print(f"{zh}：{len(ch)} 章", flush=True)

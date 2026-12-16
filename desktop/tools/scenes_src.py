@@ -1358,4 +1358,36 @@ SCENES = [
 🧥|cold|adj.|冷的
 👫|friend|n.|朋友
 """),
+    ("mechanic", "au", "修車廠", "🔧", "車子出問題：保養、換輪胎、問報價", """
+🔧|mechanic|n.|技師、修車師傅
+🏚️|garage|n.|修車廠；車庫
+⚙️|engine|n.|引擎
+🔋|battery|n.|電瓶、電池
+🛑|brake|n.|煞車
+🛢️|oil|n.|機油
+🛞|tire|n.|輪胎（澳洲拼 tyre）
+🎡|wheel|n.|車輪
+🧽|filter|n.|濾網、濾清器
+🧾|quote|n.|報價
+📄|invoice|n.|帳單、發票
+🛡️|warranty|n.|保固
+📯|horn|n.|喇叭
+💡|headlight|n.|大燈
+🌧️|wiper|n.|雨刷
+🦶|clutch|n.|離合器
+🔀|gear|n.|檔位
+💨|exhaust|n.|排氣管
+💧|leak|n.|漏（油、水）
+🔩|bolt|n.|螺栓
+🪛|screwdriver|n.|螺絲起子
+🟤|rust|n.|鏽
+🚗|dent|n.|凹痕
+✏️|scratch|n.|刮痕
+🔍|inspection|n.|檢查
+🚚|tow|v.|拖吊
+🧳|spare|adj.|備用的
+🎚️|pressure|n.|壓力；胎壓
+🧊|coolant|n.|冷卻液
+➰|belt|n.|皮帶
+"""),
 ]

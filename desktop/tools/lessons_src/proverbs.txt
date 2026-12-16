@@ -359,3 +359,37 @@ Q: 「我才不信，你在唬我吧！」 || *You're pulling my leg! || You're 
 Q: She got cold feet before the wedding. 的意思是？ || *她婚禮前臨陣退縮了 || 她婚禮前腳很冰 || 她婚禮前生病了 || get cold feet＝臨陣退縮。
 Q: 在澳洲拍照比 YA，哪一種比較安全？ || *手心朝外 || 手背朝外 || 兩種都一樣 || 手背朝外在澳洲、英國是罵人手勢。
 Q: 「我和主管對這件事看法不同」 || *My manager and I don't see eye to eye on this. || My manager and I don't pull legs on this. || My manager and I break a leg on this. || see eye to eye＝看法一致。
+
+=== money-proverbs|跟錢有關的諺語|💰|中級
+打工度假一定會常常想到錢：存錢、花錢、借錢。英文裡跟錢有關的諺語很多，有些出處很清楚（像富蘭克林），有些只是大家都這樣說，由來說法不一。
+
+## Time is money.：時間就是金錢
+出自美國開國元勛富蘭克林 1748 年寫的〈給一個年輕商人的忠告〉（Advice to a Young Tradesman）：浪費半天沒工作，損失的不只是那半天花的錢，還有本來可以賺到的錢。中文可以對照「一寸光陰一寸金」。
+> Let's take the train instead of waiting for the bus. Time is money. || 我們改搭火車吧，別等公車了。時間就是金錢。
+
+## A penny saved is a penny earned.：省一分錢就是賺一分錢
+大家常說是富蘭克林說的，不過他在《窮理查年鑑》（1737）寫的其實是 A penny saved is two pence clear，更早的 17 世紀英國詩人也有類似說法，所以由來說法不一。
+> I make my own lunch every day. A penny saved is a penny earned. || 我每天自己帶午餐，省一分是一分。
+
+## Money doesn't grow on trees.：錢不是天上掉下來的
+父母常對小孩說的話，意思是錢要辛苦賺，不能亂花。由來說法不一。中文可以對照「錢不是大風吹來的」。
+> No, we can't buy another phone. Money doesn't grow on trees! || 不行，不能再買一支手機，錢不是大風吹來的！
+
+## penny wise and pound foolish：小處精明，大處糊塗
+17 世紀初的英國書裡就有這個說法：pound（英鎊）比 penny（便士）大得多，為了省小錢卻損失大錢。中文可以對照「因小失大」。
+> He bought cheap tyres and then had an accident. That's penny wise and pound foolish. || 他買便宜的輪胎結果出車禍，真是因小失大。
+
+## A fool and his money are soon parted.：傻瓜留不住錢
+16 世紀英國作家 Thomas Tusser 寫過很像的句子，意思是不懂得想清楚的人，錢很快就被騙走或花光。
+> He spent all his savings on lottery tickets. A fool and his money are soon parted. || 他把存款全拿去買彩券，傻瓜的錢留不住。
+
+## spend a penny：小心這個說法
+!: spend a penny 字面是「花一便士」，但在英國（澳洲也有人聽得懂）是「上廁所」的委婉說法，因為以前英國的公共廁所要投一便士才能用。想說「花錢」時別用這個，說 spend some money 就好。
+> I need to spend a penny. Where's the toilet? || 我要去一下洗手間，廁所在哪裡？
+
+TIP: 跟錢有關的諺語很適合在聊天時用，但 A fool and his money... 是在說對方傻，當面講要小心，比較適合拿來說自己或開玩笑。
+Q: 「時間就是金錢」的出處是？ || *富蘭克林給年輕商人的忠告 || 莎士比亞的劇本 || 聖經 || 出自富蘭克林 1748 年的文章。
+Q: 為了省小錢結果損失大錢，英文怎麼說？ || *penny wise and pound foolish || a penny saved is a penny earned || time is money || penny wise and pound foolish＝因小失大。
+Q: 英國朋友說 I need to spend a penny.，他要？ || *去上廁所 || 去買東西 || 去銀行 || spend a penny 是上廁所的委婉說法。
+Q: 「錢不是大風吹來的」 || *Money doesn't grow on trees. || Money talks. || Money is a tree. || Money doesn't grow on trees＝錢要辛苦賺。
+Q: 自己帶便當省錢，可以說？ || *A penny saved is a penny earned. || A fool and his money are soon parted. || Penny wise and pound foolish. || 省一分是一分。

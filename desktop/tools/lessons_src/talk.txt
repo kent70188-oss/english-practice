@@ -937,3 +937,32 @@ Q: 「可以讓我在超市前面下車嗎？」 || *Can you drop me off in fron
 Q: 想跟計程車司機說「不用找了」 || *Keep the change. || Keep the money back. || No change please give. || Keep the change＝不用找了。
 Q: 在澳洲搭計程車，下列哪個說法正確？ || *刷卡可能會多收一點手續費 || 一定要給 20% 小費 || 不能刷卡 || 澳洲計程車刷卡常有 surcharge。
 Q: 「大概要多少錢？」 || *How much will it be, roughly? || How many money? || Roughly cost me? || roughly＝大約。
+
+=== lost-property|東西掉了：報失、找失物|🔎|初級
+在澳洲掉了皮夾、手機、護照，第一步通常是去失物招領（lost property）問，或者到警局報案拿報案號碼（申請補發、保險理賠會用到）。
+
+## 去失物招領問
+大眾運輸、購物中心、機場都有 lost property。說清楚什麼時候、在哪裡掉的，東西長什麼樣子。
+> Hi, I think I left my wallet on the train this morning. || 你好，我今天早上好像把皮夾忘在火車上。
+> It's a black leather wallet with my driver's licence in it. || 是黑色皮夾，裡面有我的駕照。
+> Has anyone handed in a phone? || 有人交來一支手機嗎？
+
+## 描述東西
+> It's a silver iPhone in a blue case. || 是銀色的 iPhone，裝在藍色手機殼裡。
+> There's a sticker of a kangaroo on the back. || 背面貼了一張袋鼠貼紙。
+
+## 去警局報失
+護照、簽證相關文件不見了，要去警局報案，再聯絡台灣駐澳辦事處補發。
+> I'd like to report a lost passport. || 我要報失護照。
+> Can I get a police report number for my insurance? || 可以給我報案號碼嗎？保險要用。
+
+## 卡片不見要馬上掛失
+> I need to cancel my card. I think it was stolen. || 我要掛失我的卡，可能被偷了。
+
+!: lost 和 stolen 不一樣：lost 是「自己弄丟」，stolen 是「被偷」。跟警察或保險公司講的時候要分清楚，因為處理方式和理賠條件可能不同。
+
+TIP: 掉東西後先想想最後一次用到它是在哪裡（When did you last have it?），店員和警察一定會問。報案號碼記得拍照存起來。
+Q: 「我好像把手機忘在公車上了」 || *I think I left my phone on the bus. || I think I forgot my phone the bus. || I think I lost on the bus my phone. || leave something somewhere＝把東西忘在某處。
+Q: 問「有人交來一個皮夾嗎？」 || *Has anyone handed in a wallet? || Has anyone handed out a wallet? || Has anyone hand a wallet? || hand in＝交給（失物招領）。
+Q: 皮夾是被偷的，應該說？ || *My wallet was stolen. || My wallet was lost by someone. || My wallet stole. || 被偷用 stolen。
+Q: 要保險理賠，你需要跟警察要什麼？ || *a police report number || a police licence || a police card || 報案號碼＝police report number。

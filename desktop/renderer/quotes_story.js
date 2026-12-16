@@ -363,6 +363,22 @@ export const STORIES = {
     ['It reminds people to thank those who helped them: parents, teachers, ancestors and everyone who made their life possible.', '它提醒大家要感謝幫助過自己的人：父母、老師、祖先，以及所有讓我們能好好生活的人。'],
     ['Taiwanese also has a similar saying: 食果子拜樹頭, "when you eat the fruit, thank the tree".', '台灣也有類似的俗語：「食果子拜樹頭」，意思是吃水果時要感謝果樹。'],
   ] },
+  'For hatred does not cease by hatred': { book: 'dhammapada', s: [
+    ['The Dhammapada is one of the oldest Buddhist books. It collects 423 short verses taught by the Buddha.', '《法句經》是最古老的佛教經典之一，收集了佛陀教導的 423 首短偈。'],
+    ['This is verse 5. It says that answering hate with hate only makes it grow, like adding wood to a fire.', '這是第 5 偈。它說用恨回應恨，只會讓恨越來越多，就像往火裡添柴。'],
+    ['Max Müller, a German scholar who lived in Oxford, translated it into English in 1881.', '住在牛津的德國學者馬克斯・繆勒在 1881 年把它翻成英文。'],
+  ] },
+  'Que sais-je?': { book: 'montaigne', s: [
+    ['Michel de Montaigne was a French writer in the 1500s. He spent years in a tower library writing about himself and the world.', '蒙田是十六世紀的法國作家，他在城堡塔樓的書房裡花了很多年，寫自己也寫這個世界。'],
+    ['He called his short pieces "essais", which means "tries" in French. That is where the English word essay comes from.', '他把這些短文叫做 essais，法文是「嘗試」的意思，英文的 essay 就是從這裡來的。'],
+    ['"What do I know?" became his motto. He even had it put on a medal, to remind himself to keep an open mind.', '「我知道什麼？」成了他的座右銘。他還把它刻在一枚紀念章上，提醒自己保持開放的心。'],
+  ] },
+  'Tat tvam asi': { book: 'upanishads', s: [
+    ['The Upanishads are very old Indian texts about the self and the universe.', '《奧義書》是很古老的印度經典，討論自我和宇宙。'],
+    ['In the Chandogya Upanishad, a father teaches his son Shvetaketu, who has come home proud after years of study.', '在《歌者奧義書》裡，一位父親教導兒子什維塔凱圖；兒子讀了多年書回家，很驕傲。'],
+    ['The father uses simple examples, like salt dissolved in water. Again and again he ends with: "Thou art That."', '父親用簡單的例子，像是溶在水裡的鹽，每一次最後都說：「你就是那個。」'],
+    ['It means that your deepest self and the source of everything are not two different things.', '意思是你最深處的自我，和萬物的本源，並不是兩個不同的東西。'],
+  ] },
 };
 
 export const storyOf = (q) => {

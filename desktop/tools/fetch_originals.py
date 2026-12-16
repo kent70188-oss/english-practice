@@ -1,0 +1,71 @@
+"""自譯用的中文原文：從古騰堡（公共領域）下載，切出要翻的那一卷，存在 desktop/tools/books_src/<書>/original.txt。
+
+例行檢查的時候 Claude 照這份原文自己翻成英文（不看有版權的現代譯本），
+譯好的每一回存成 books_src/<書>/<回>.txt，每行「英文 || 中文原文」。
+已經下載過就不會再抓。GitHub 自動更新會跑這支。"""
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent / "books_src"
+
+# 書代號: (古騰堡編號, 開頭標記, 結尾標記)；標記是原文裡的字，結尾標記之前就停（None＝到書尾）
+SOURCES = {
+    "white-snake": (24141, "白娘子永鎮雷峰塔", "第二十九卷"),
+    "shanhaijing": (25288, None, None),
+    "journey-west": (23962, None, None),
+}
+
+
+def fetch(n):
+    for url in (f"https://www.gutenberg.org/cache/epub/{n}/pg{n}.txt", f"https://www.gutenberg.org/files/{n}/{n}-0.txt"):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "english-practice-app (learning; contact via GitHub)"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode("utf-8-sig", errors="replace")
+        except Exception as e:  # noqa: BLE001
+            err = e
+    raise RuntimeError(f"下載不到古騰堡 {n}：{err}")
+
+
+def body(t):
+    t = t.replace("\r\n", "\n")
+    a = re.search(r"\*\*\* ?START OF.*?\*\*\*", t)
+    b = re.search(r"\*\*\* ?END OF", t)
+    return t[a.end() if a else 0:b.start() if b else len(t)].strip()
+
+
+def cut(t, start, end):
+    """找開頭標記：目錄裡也會出現，要選後面真的有內文（離結尾標記夠遠）的那一個"""
+    if not start:
+        return t
+    for m in re.finditer(re.escape(start), t):
+        j = t.find(end, m.end()) if end else len(t)
+        j = len(t) if j < 0 else j
+        if j - m.start() > 5000:
+            # 往回找到這一卷的卷名那行開頭
+            k = t.rfind("\n", 0, m.start()) + 1
+            return t[k:j].strip()
+    raise ValueError(f"找不到「{start}」的內文")
+
+
+def main(only=None):
+    for bid, (n, start, end) in SOURCES.items():
+        if only and bid not in only:
+            continue
+        f = ROOT / bid / "original.txt"
+        if f.exists():
+            continue
+        try:
+            text = cut(body(fetch(n)), start, end)
+        except Exception as e:  # noqa: BLE001
+            print(f"{bid}：{e}", flush=True)
+            continue
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text + "\n", "utf-8")
+        print(f"{bid}：存了 {len(text)} 字", flush=True)
+
+
+if __name__ == "__main__":
+    main(set(sys.argv[1:]) or None)

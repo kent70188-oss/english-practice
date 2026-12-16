@@ -1,0 +1,30 @@
+mechanic|The mechanic said my car needs new brakes. || 技師說我的車要換新煞車。
+garage|I left my car at the garage this morning. || 我今天早上把車留在修車廠。
+engine|The engine makes a strange noise when I start the car. || 我發動車子的時候，引擎會發出奇怪的聲音。
+battery|My car won't start. I think the battery is flat. || 我的車發不動，我覺得是電瓶沒電了。
+brake|Please check the brakes before my road trip. || 我要長途開車，請先幫我檢查煞車。
+oil|When did you last change the oil? || 你上次換機油是什麼時候？
+tire|I got a flat tire on the highway. || 我在高速公路上爆胎了。
+wheel|One of the wheels is a bit loose. || 有一個車輪有點鬆。
+filter|They also replaced the air filter during the service. || 保養的時候他們也換了空氣濾網。
+quote|Can you give me a quote before you start the work? || 開始修之前可以先給我報價嗎？
+invoice|Could I get an invoice with the details, please? || 可以給我一張有明細的帳單嗎？
+warranty|Is the new part covered by a warranty? || 新零件有保固嗎？
+horn|The horn doesn't work anymore. || 喇叭已經不會響了。
+headlight|One of my headlights is broken. || 我有一個大燈壞了。
+wiper|The wipers leave lines on the windscreen. || 雨刷刷過擋風玻璃會留下痕跡。
+clutch|The clutch feels heavy when I change gears. || 換檔的時候離合器踩起來很重。
+gear|It's hard to put the car into reverse gear. || 很難把車子打進倒車檔。
+exhaust|There's a lot of smoke coming from the exhaust. || 排氣管冒出很多煙。
+leak|I think there's an oil leak under the car. || 我覺得車子底下在漏油。
+bolt|The mechanic tightened the bolts on the wheel. || 技師把車輪上的螺栓鎖緊了。
+screwdriver|Do you have a screwdriver I can borrow? || 你有螺絲起子可以借我嗎？
+rust|There's some rust on the bottom of the door. || 車門底部有一點生鏽。
+dent|Someone left a dent in my door in the car park. || 有人在停車場把我的車門撞凹了。
+scratch|How much does it cost to fix this scratch? || 修這道刮痕要多少錢？
+inspection|The car needs an inspection before the registration is renewed. || 這台車要先通過檢查才能更新行照。
+tow|My car broke down, so I had to call a tow truck. || 我的車拋錨了，只好叫拖吊車。
+spare|Do you have a spare tire in the boot? || 你的後車廂有備胎嗎？
+pressure|Can you check the tire pressure for me? || 可以幫我檢查胎壓嗎？
+coolant|The coolant is low, so the engine is getting hot. || 冷卻液不夠，所以引擎越來越熱。
+belt|The mechanic said the belt is old and might break. || 技師說皮帶太舊了，可能會斷。
