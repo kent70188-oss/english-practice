@@ -48,6 +48,11 @@ BOOKS = [
     ("chekhov", 13415, "The Lady with the Dog and Other Stories", "契訶夫短篇集：帶小狗的女士", "Anton Chekhov（Constance Garnett 英譯）", "中高級", "俄國短篇小說大師契訶夫的代表作，寫平凡人的心情，結尾常常留白。"),
     ("paterson", 213, "The Man from Snowy River and Other Verses", "雪河來的人：班卓・派特森詩集", "A. B. 'Banjo' Paterson", "中級", "澳洲最有名的詩人，寫叢林、牧場、騎馬的人。〈Waltzing Matilda〉也是他寫的（在另一本詩集）。押韻、節奏感強，很適合朗讀。"),
     ("analects", 3330, "The Analects of Confucius", "論語（英譯）", "Confucius（James Legge 英譯）", "中高級", "中英對照讀論語：看十九世紀的英國漢學家怎麼把「學而時習之」翻成英文，最能學到用英文講抽象概念。"),
+    ("tao-te-ching", 216, "The Tao Teh King (Tao Te Ching)", "道德經（英譯）", "老子（James Legge 英譯，1891）", "中高級", "「道可道，非常道」的英文是什麼？八十一章都很短，適合一天讀一章，看英國漢學家怎麼翻譯中國最難懂的哲學。"),
+    ("zhuangzi", 59709, "Chuang Tzu: Mystic, Moralist, and Social Reformer", "莊子（英譯）", "莊子（Herbert A. Giles 英譯，1889）", "中高級", "莊周夢蝶、庖丁解牛、井底之蛙的英文版。譯者 Giles 翻譯時是英國駐淡水領事。"),
+    ("red-chamber", 9603, "Hung Lou Meng, or, the Dream of the Red Chamber (Book I)", "紅樓夢（英譯第一冊）", "曹雪芹（H. Bencraft Joly 英譯，1892）", "高級", "四大名著之一，最早的英文譯本之一（前五十六回分兩冊，這裡是第一冊）。人名、稱謂、詩詞的翻法很值得看。"),
+    ("three-kingdoms", 77416, "San Kuo, or Romance of the Three Kingdoms (Volume 1)", "三國演義（英譯第一冊）", "羅貫中（C. H. Brewitt-Taylor 英譯，1925）", "高級", "桃園結義、三顧茅廬、赤壁之戰的英文版。第一冊是前半部，第一本完整的英文譯本。"),
+    ("liaozhai", 43627, "Strange Stories from a Chinese Studio (Vol. 1)", "聊齋誌異（英譯第一冊）", "蒲松齡（Herbert A. Giles 英譯，1880）", "中高級", "狐仙、鬼魂、書生的短篇奇譚，每篇都不長，適合一次讀一兩篇。"),
     ("art-of-war", 132, "The Art of War", "孫子兵法（英譯）", "Sun Tzu（Lionel Giles 英譯，1910）", "中高級", "全世界商學院、軍校都在讀的兵書，英文版很多句子被拿來講商業和人生策略。"),
     ("bushido", 12096, "Bushido: The Soul of Japan", "武士道", "新渡戶稻造（原文就是英文，1900）", "中高級", "日本教育家新渡戶稻造用英文向西方人介紹武士道精神，他也是舊版五千日圓鈔票上的人。"),
     ("book-of-tea", 769, "The Book of Tea", "茶之書", "岡倉天心（原文就是英文，1906）", "中高級", "用英文寫給西方人看的東方美學經典，從一杯茶談到藝術和人生，篇幅短。"),
@@ -71,7 +76,7 @@ BOOKS = [
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
 ABBR = r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bMs\.)(?<!\bMt\.)(?<!\bNo\.)"
 # 分類：沒寫的都是「經典小說」
-KIND = {"franklin": "傳記、自傳與思想", "up-from-slavery": "傳記、自傳與思想", "douglass": "傳記、自傳與思想", "meditations": "傳記、自傳與思想", "apology": "傳記、自傳與思想", "art-of-war": "傳記、自傳與思想", "analects": "傳記、自傳與思想", "bushido": "傳記、自傳與思想", "book-of-tea": "傳記、自傳與思想", "gitanjali": "經典詩歌", **{k: "神話與傳說" for k in ("heroes", "norse", "robin-hood", "king-arthur", "arabian", "india-tales", "china-myths", "japan-tales", "au-legends", "west-africa", "sioux")}, "pankhurst": "傳記、自傳與思想",
+KIND = {"franklin": "傳記、自傳與思想", "up-from-slavery": "傳記、自傳與思想", "douglass": "傳記、自傳與思想", "meditations": "傳記、自傳與思想", "apology": "傳記、自傳與思想", "art-of-war": "傳記、自傳與思想", "analects": "傳記、自傳與思想", "tao-te-ching": "傳記、自傳與思想", "zhuangzi": "傳記、自傳與思想", "liaozhai": "神話與傳說", "bushido": "傳記、自傳與思想", "book-of-tea": "傳記、自傳與思想", "gitanjali": "經典詩歌", **{k: "神話與傳說" for k in ("heroes", "norse", "robin-hood", "king-arthur", "arabian", "india-tales", "china-myths", "japan-tales", "au-legends", "west-africa", "sioux")}, "pankhurst": "傳記、自傳與思想",
         "speeches": "名言與名篇", "speeches-world": "名言與名篇", "speeches-asia": "名言與名篇", "paterson": "經典詩歌"}
 
 # 名言與名篇：一篇一章。來源 pg:<古騰堡編號>、ws:<英文維基文庫標題>、text:<原文>（短的直接寫在這裡）
