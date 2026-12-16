@@ -363,19 +363,25 @@ def html_chapters(blocks):
     """選一層標題（h1～h4）當章節"""
     levels = []
     LABEL = re.compile(r"^chapter\s+([ivxlc]+|\d+|[a-z]+)\.?$", re.I)
+    FRONT = re.compile(r"^(preface|introduction|introductory|contents|translator|editor|foreword|prefatory|note)", re.I)
     for lv in ("h1", "h2", "h3", "h4"):
         chaps, cur, named, label = [], None, "", ""
+        seen = {}
+        for k, t in blocks:
+            if k == lv:
+                seen[t.strip()] = seen.get(t.strip(), 0) + 1
         for i, (k, t) in enumerate(blocks):
             t = t.strip()
             if k.startswith("h") and k != lv and LABEL.match(t) and k[1] > lv[1] and (i + 1 < len(blocks) and blocks[i + 1][0] == lv):
                 label = t  # 「Chapter I」標籤在章名的前一行、層級比章名低（中國神話這種排法）
                 continue
             if k == lv:
-                if NUMERAL.match(t) and named:
+                if NUMERAL.match(t) and named and not FRONT.match(named):
                     title = f"{named} — {t}"  # 只有編號的標題（I、II）前面加上它所屬的故事名
                 else:
                     title = f"{label} — {t}" if label else t
-                    named = t
+                    if not NUMERAL.match(t):
+                        named = t
                 label = ""
                 cur = {"title": title, "paras": [], "words": 0}
                 chaps.append(cur)
@@ -384,7 +390,7 @@ def html_chapters(blocks):
                 named = t
             elif cur is None:
                 continue
-            elif k.startswith("h") and k > lv and not cur["paras"] and len(t) < 90 and " — " not in cur["title"] and not NUMERAL.match(t):
+            elif k.startswith("h") and k > lv and not cur["paras"] and len(t) < 90 and " — " not in cur["title"] and (not NUMERAL.match(t) or seen.get(cur["title"], 0) >= 3):
                 cur["title"] += " — " + t  # 下一行的章名
             else:
                 cur["paras"].append(t)
@@ -494,7 +500,8 @@ def build_collection(root, bid):
 
 # 有些書的章節標題格式比較特別：(額外的標題規則, 版本)；改了規則就把版本加 1，那本書會重新下載切章節
 CAPS = r"^[A-Z][A-Z'’\"“” ,.!?&-]{3,60}$"  # 全大寫的篇名（短篇集：THE HAPPY PRINCE、MOWGLI'S BROTHERS）
-SPECIAL = {"treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-million": (CAPS, 1), "apology": (CAPS, 1),
+SPECIAL = {"tao-te-ching": (r"PARA:^(?:Ch\.\s*)?(\d+)\.(?:\s+1\.\s|\s*$)", 2), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 2), "red-chamber-2": (None, 2),
+           "treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-million": (CAPS, 1), "apology": (CAPS, 1),
            # 第一次用純文字切錯的，改用 HTML 版重抓（版本 2）
            "happy-prince": (None, 2), "jungle-book": (None, 2), "meditations": (None, 2), "tolstoy": (None, 2), "chekhov": (None, 2),
            "bushido": (None, 2), "analects": (None, 2), "aesop": (None, 2), "franklin": (None, 2), "paterson": (None, 2),
@@ -608,14 +615,41 @@ def title_ok(want, header):
     return not need or bool(got & need)
 
 
+def para_chapters(text, rx, per=9):
+    """章節編號寫在段落開頭（道德經「2. 1. All in the world…」）：照編號切，每頁放 per 章，標題寫「Chapters a–b」"""
+    xre = re.compile(rx)
+    chaps, cur, last = [], None, 0
+    for ptxt in paragraphs(text):
+        m = xre.match(ptxt)
+        if m and int(m.group(1)) == last + 1:
+            last = int(m.group(1))
+            cur = {"n": last, "paras": [], "words": 0}
+            chaps.append(cur)
+        if cur is None:
+            continue  # 第 1 章之前的導讀、目錄不要
+        if re.fullmatch(r"PART [0-9IVX]+\.?", ptxt.strip()):
+            continue
+        cur["paras"].append(ptxt)
+        cur["words"] += len(ptxt.split())
+    out = []
+    for i in range(0, len(chaps), per):
+        g = chaps[i:i + per]
+        out.append({"title": f"Chapters {g[0]['n']}–{g[-1]['n']}" if len(g) > 1 else f"Chapter {g[0]['n']}", "paras": [p for c in g for p in c["paras"]], "words": sum(c["words"] for c in g)})
+    return out
+
+
 def build_book(root, bid, n, title=""):
     rx = SPECIAL.get(bid, (None, 1))[0]
+    if isinstance(rx, str) and rx.startswith("PARA:"):
+        chaps = para_chapters(strip_gutenberg(fetch_text(n)), rx[5:])
+        rx = "__done__"
     if title and not (root / bid).exists():  # 新書第一次抓：先確認編號是對的書
         head = fetch_text(n)[:4000]
         if not title_ok(title, head):
             raise RuntimeError(f"古騰堡 {n} 的書名跟書單上的「{title}」對不起來，可能編號錯了，先不加")
-    chaps = [] if rx else gutenberg_html_chapters(n)
-    if len(chaps) < 2:  # HTML 版切不出來，或這本書有指定純文字的標題規則
+    if rx != "__done__":
+        chaps = [] if rx else gutenberg_html_chapters(n)
+    if rx != "__done__" and len(chaps) < 2:  # HTML 版切不出來，或這本書有指定純文字的標題規則
         chaps = split_chapters(strip_gutenberg(fetch_text(n)), rx) or chaps
     # 重切章節時保留已經翻好的句子（同一句英文 → 原本的中文）
     old = {}
@@ -730,6 +764,9 @@ ZH_TITLE_FIX = {
 def tidy_title(en, zh, n):
     """整理機器翻的章名：羅馬數字別翻成「我」、Part 1 一律「第 1 部分」、章號後面的標點統一"""
     en = en.strip()
+    mr = re.fullmatch(r"Chapters (\d+)–(\d+)", en)
+    if mr:
+        return f"第 {mr.group(1)}～{mr.group(2)} 章"
     m = re.match(r"^(chapter|part|book|stave|section)?\s*([ivxlc]+|\d+)\.?(\s*[—:.-]\s*|\s+|$)(.*)$", en, re.I)
     if m and m.group(2).isdigit() and not m.group(1):
         m = None  # 「01 My Early Home」這種只是編號，中文照原本的
