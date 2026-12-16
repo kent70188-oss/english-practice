@@ -50,6 +50,34 @@ def cut(t, start, end):
     raise ValueError(f"找不到「{start}」的內文")
 
 
+# 第二份原文（維基文庫）：古騰堡的中文本有不少 OCR 錯字，兩份對照校正後才翻
+WIKISOURCE = {
+    "white-snake": ("警世通言/", ("二十八", "28")),
+}
+
+
+def ws_get(params):
+    import json
+    import urllib.parse
+    url = "https://zh.wikisource.org/w/api.php?" + urllib.parse.urlencode({**params, "format": "json"})
+    req = urllib.request.Request(url, headers={"User-Agent": "english-practice-app (learning; contact via GitHub)"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def ws_text(prefix, keys):
+    pages = ws_get({"action": "query", "list": "prefixsearch", "pssearch": prefix, "pslimit": 100})["query"]["prefixsearch"]
+    title = next((p["title"] for p in pages if any(k in p["title"] for k in keys)), None)
+    if not title:
+        raise ValueError(f"維基文庫找不到 {prefix}{keys}")
+    data = ws_get({"action": "parse", "page": title, "prop": "wikitext", "variant": "zh-hant"})
+    t = data["parse"]["wikitext"]["*"]
+    t = re.sub(r"<ref[^>]*>.*?</ref>|<[^>]+>", "", t, flags=re.S)
+    t = re.sub(r"\{\{[^{}]*\}\}", "", t)
+    t = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", t)
+    return title, t.strip()
+
+
 def main(only=None):
     for bid, (n, start, end) in SOURCES.items():
         if only and bid not in only:
@@ -65,6 +93,20 @@ def main(only=None):
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(text + "\n", "utf-8")
         print(f"{bid}：存了 {len(text)} 字", flush=True)
+    for bid, (prefix, keys) in WIKISOURCE.items():
+        if only and bid not in only:
+            continue
+        f = ROOT / bid / "original_ws.txt"
+        if f.exists():
+            continue
+        try:
+            title, text = ws_text(prefix, keys)
+        except Exception as e:  # noqa: BLE001
+            print(f"{bid}（維基文庫）：{e}", flush=True)
+            continue
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(f"# 維基文庫：{title}\n" + text + "\n", "utf-8")
+        print(f"{bid}（維基文庫 {title}）：存了 {len(text)} 字", flush=True)
 
 
 if __name__ == "__main__":
