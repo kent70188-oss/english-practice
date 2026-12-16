@@ -62,6 +62,17 @@ BOOKS = [
     ("chinese-folk", 26070, "Chinese Folk-Lore Tales", "中國民間故事", "John Macgowan（1910）", "中級", "在廈門傳教多年的 Macgowan 記下的民間故事，有清官斷案、水鬼、善有善報。"),
     ("chinese-wonder", 18674, "A Chinese Wonder Book", "中國奇譚", "Norman Hinsdale Pitman（1919）", "初中級", "十幾篇寫給孩子的中國民間故事，英文最淺，適合當中國故事的入門。"),
     ("shijing", 9394, "The Shih King, or Book of Poetry", "詩經（英譯）", "James Legge 英譯（1876 年韻文版）", "中高級", "「關關雎鳩，在河之洲」的英文版。中國最早的詩歌總集，三百多首，很多成語（窈窕淑女、投桃報李）都出自這裡。"),
+    ("republic", 1497, "The Republic", "理想國", "柏拉圖（Benjamin Jowett 英譯，1871）", "高級", "西方哲學的起點之一：什麼是正義？有名的「洞穴寓言」就在第七卷。用蘇格拉底和朋友對話的方式寫，比想像中好讀。"),
+    ("enchiridion", 45109, "The Enchiridion", "愛比克泰德手冊", "愛比克泰德（Thomas W. Higginson 英譯，1865）", "中高級", "斯多噶哲學的小冊子，只有 50 多條短短的建議：分清楚什麼在你能控制、什麼不能。跟《沉思錄》一起讀最好。"),
+    ("consolation", 14328, "The Consolation of Philosophy", "哲學的慰藉", "波愛修斯（H. R. James 英譯，1897）", "高級", "羅馬政治家在獄中等待處死時寫的書，散文和詩交錯，談命運、幸福和失去一切之後還剩下什麼。"),
+    ("prince", 1232, "The Prince", "君王論", "馬基維利（W. K. Marriott 英譯，1908）", "中高級", "「被人畏懼比被人愛戴更安全」就出自這裡。講權力怎麼取得、怎麼保住，英文裡的 Machiavellian（不擇手段）就是從他的名字來的。"),
+    ("descartes", 59, "Discourse on the Method", "方法導論", "笛卡兒（John Veitch 英譯）", "高級", "「我思故我在」最早出現在這本書的第四部分。很短，笛卡兒用自傳的方式講他怎麼決定懷疑一切、重新思考。"),
+    ("locke", 7370, "Second Treatise of Government", "政府論（下篇）", "約翰・洛克（原文就是英文，1689）", "高級", "生命、自由、財產是天賦人權，政府的權力來自人民同意——美國獨立宣言很多想法來自這本書。"),
+    ("hume", 9662, "An Enquiry Concerning Human Understanding", "人類理解研究", "大衛・休謨（原文就是英文，1748）", "高級", "我們怎麼知道明天太陽還會升起？休謨對「因果」的懷疑，後來讓康德說自己從「獨斷的迷夢」中醒來。"),
+    ("kant-morals", 5682, "Fundamental Principles of the Metaphysic of Morals", "道德形上學基礎", "康德（Thomas K. Abbott 英譯）", "高級", "康德最短、最常被讀的倫理學作品：「只照你同時願意它成為普遍法則的準則去行動」。句子很長，適合慢慢讀。"),
+    ("hegel-hist-phil", 51635, "Lectures on the History of Philosophy (Vol. 1)", "黑格爾：哲學史講演錄（第一卷）", "黑格爾（E. S. Haldane 英譯，1892）", "高級", "黑格爾用自己的辯證法講整部哲學史，第一卷從東方哲學（包括孔子、老子）講到希臘早期哲學家。很難，但可以看一個大哲學家怎麼評價別人。"),
+    ("schopenhauer", 10741, "The Wisdom of Life", "叔本華：人生的智慧", "叔本華（T. Bailey Saunders 英譯）", "中高級", "叔本華寫給一般人看的人生建議：幸福取決於你是什麼樣的人，而不是你擁有什麼、別人怎麼看你。比他的哲學大作好讀很多。"),
+    ("on-liberty", 34901, "On Liberty", "論自由", "約翰・彌爾（原文就是英文，1859）", "高級", "政府和社會什麼時候可以限制個人？彌爾的「傷害原則」到今天還是討論言論自由時最常被引用的觀點。"),
     ("art-of-war", 132, "The Art of War", "孫子兵法（英譯）", "Sun Tzu（Lionel Giles 英譯，1910）", "中高級", "全世界商學院、軍校都在讀的兵書，英文版很多句子被拿來講商業和人生策略。"),
     ("bushido", 12096, "Bushido: The Soul of Japan", "武士道", "新渡戶稻造（原文就是英文，1900）", "中高級", "日本教育家新渡戶稻造用英文向西方人介紹武士道精神，他也是舊版五千日圓鈔票上的人。"),
     ("book-of-tea", 769, "The Book of Tea", "茶之書", "岡倉天心（原文就是英文，1906）", "中高級", "用英文寫給西方人看的東方美學經典，從一杯茶談到藝術和人生，篇幅短。"),
@@ -87,7 +98,7 @@ BOOKS = [
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
 ABBR = r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bMs\.)(?<!\bMt\.)(?<!\bNo\.)"
 # 分類：沒寫的都是「經典小說」
-KIND = {"franklin": "傳記、自傳與思想", "up-from-slavery": "傳記、自傳與思想", "douglass": "傳記、自傳與思想", "meditations": "傳記、自傳與思想", "apology": "傳記、自傳與思想", "art-of-war": "傳記、自傳與思想", "shijing": "經典詩歌", "liaozhai-2": "神話與傳說", "chinese-fairy": "神話與傳說", "chinese-folk": "神話與傳說", "chinese-wonder": "神話與傳說", "gita": "傳記、自傳與思想", "chinese-lit": "傳記、自傳與思想", "lute-jade": "經典詩歌", "odyssey": "神話與傳說", "iliad": "神話與傳說", "analects": "傳記、自傳與思想", "tao-te-ching": "傳記、自傳與思想", "zhuangzi": "傳記、自傳與思想", "liaozhai": "神話與傳說", "bushido": "傳記、自傳與思想", "book-of-tea": "傳記、自傳與思想", "gitanjali": "經典詩歌", **{k: "神話與傳說" for k in ("heroes", "norse", "robin-hood", "king-arthur", "arabian", "india-tales", "china-myths", "japan-tales", "au-legends", "west-africa", "sioux")}, "pankhurst": "傳記、自傳與思想",
+KIND = {**{k: "東方經典與思想" for k in ('analects', 'tao-te-ching', 'zhuangzi', 'art-of-war', 'gita', 'chinese-lit', 'bushido', 'book-of-tea')}, **{k: "西方哲學" for k in ('meditations', 'apology', 'republic', 'enchiridion', 'consolation', 'prince', 'descartes', 'locke', 'hume', 'kant-morals', 'hegel-hist-phil', 'schopenhauer', 'on-liberty')}, "franklin": "傳記與自傳", "up-from-slavery": "傳記與自傳", "douglass": "傳記與自傳", "shijing": "經典詩歌", "liaozhai-2": "神話與傳說", "chinese-fairy": "神話與傳說", "chinese-folk": "神話與傳說", "chinese-wonder": "神話與傳說", "lute-jade": "經典詩歌", "odyssey": "神話與傳說", "iliad": "神話與傳說", "liaozhai": "神話與傳說", "gitanjali": "經典詩歌", **{k: "神話與傳說" for k in ("heroes", "norse", "robin-hood", "king-arthur", "arabian", "india-tales", "china-myths", "japan-tales", "au-legends", "west-africa", "sioux")}, "pankhurst": "傳記與自傳",
         "speeches": "名言與名篇", "speeches-world": "名言與名篇", "speeches-asia": "名言與名篇", "paterson": "經典詩歌"}
 
 # 名言與名篇：一篇一章。來源 pg:<古騰堡編號>、ws:<英文維基文庫標題>、text:<原文>（短的直接寫在這裡）

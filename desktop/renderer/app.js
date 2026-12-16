@@ -729,7 +729,7 @@ function bookRead(b, at = bookPos()[b.id]) {
   }
   return Math.min(100, Math.round((100 * got) / total));
 }
-const BK_KINDS = ['名言與名篇', '神話與傳說', '傳記、自傳與思想', '經典詩歌', '經典小說'];
+const BK_KINDS = ['名言與名篇', '神話與傳說', '東方經典與思想', '西方哲學', '傳記與自傳', '經典詩歌', '經典小說'];
 function bkChapterPick(b, n) {
   const at = bookPos()[b.id];
   return `<label class="rd-pick">跳到章節<select class="pick" id="bk-chpick" aria-label="跳到章節">${n ? '' : '<option value="">選一章…</option>'}${b.chapters.map((c) => `<option value="${c.n}" ${c.n === n ? 'selected' : ''}>${c.n}. ${esc(c.zh_title || c.title)}${isSeen(`bk:${b.id}:${c.n}`) ? '　✓' : at?.ch === c.n && at.pct ? `　讀到 ${at.pct}%` : ''}</option>`).join('')}</select></label>`;
