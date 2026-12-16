@@ -51,6 +51,7 @@ BOOKS = [
     ("tao-te-ching", 216, "The Tao Teh King (Tao Te Ching)", "道德經（英譯）", "老子（James Legge 英譯，1891）", "中高級", "「道可道，非常道」的英文是什麼？八十一章都很短，適合一天讀一章，看英國漢學家怎麼翻譯中國最難懂的哲學。"),
     ("zhuangzi", 59709, "Chuang Tzu: Mystic, Moralist, and Social Reformer", "莊子（英譯）", "莊子（Herbert A. Giles 英譯，1889）", "中高級", "莊周夢蝶、庖丁解牛、井底之蛙的英文版。譯者 Giles 翻譯時是英國駐淡水領事。"),
     ("red-chamber", 9603, "Hung Lou Meng, or, the Dream of the Red Chamber (Book I)", "紅樓夢（英譯第一冊）", "曹雪芹（H. Bencraft Joly 英譯，1892）", "高級", "四大名著之一，最早的英文譯本之一（前五十六回分兩冊，這裡是第一冊）。人名、稱謂、詩詞的翻法很值得看。"),
+    ("red-chamber-2", 9604, "Hung Lou Meng, or, the Dream of the Red Chamber (Book II)", "紅樓夢（英譯第二冊）", "曹雪芹（H. Bencraft Joly 英譯，1893）", "高級", "紅樓夢英譯的第二冊，接著第一冊往下讀。Joly 只翻到第五十六回就過世了。"),
     ("three-kingdoms", 77416, "San Kuo, or Romance of the Three Kingdoms (Volume 1)", "三國演義（英譯第一冊）", "羅貫中（C. H. Brewitt-Taylor 英譯，1925）", "高級", "桃園結義、三顧茅廬、赤壁之戰的英文版。第一冊是前半部，第一本完整的英文譯本。"),
     ("liaozhai", 43627, "Strange Stories from a Chinese Studio (Vol. 1)", "聊齋誌異（英譯第一冊）", "蒲松齡（Herbert A. Giles 英譯，1880）", "中高級", "狐仙、鬼魂、書生的短篇奇譚，每篇都不長，適合一次讀一兩篇。"),
     ("art-of-war", 132, "The Art of War", "孫子兵法（英譯）", "Sun Tzu（Lionel Giles 英譯，1910）", "中高級", "全世界商學院、軍校都在讀的兵書，英文版很多句子被拿來講商業和人生策略。"),
