@@ -1,4 +1,4 @@
-// 閱讀頁：上方選項可以左右滑動、分類／直接打開／跳到章節的下拉選單、返回鍵夠大、閱讀進度百分比
+// 閱讀頁：上方選項可以左右滑動、書單大類／小分類／地區／搜尋、跳到章節的下拉選單、返回鍵夠大、閱讀進度百分比
 import { chromium } from 'playwright';
 import http from 'http'; import fs from 'fs'; import path from 'path';
 const root = '/home/claude/ep-web';
@@ -8,11 +8,14 @@ const bak = fs.existsSync(path.join(bd, 'index.json')) ? fs.readFileSync(path.jo
 const lines = Array.from({ length: 40 }, (_, i) => ({ en: `Sentence number ${i} of the story goes here.`, zh: '', ...(i % 4 === 3 ? { para: true } : {}) }));
 for (const n of [1, 2, 3]) fs.writeFileSync(path.join(bd, 'zz-test', `${n}.json`), JSON.stringify({ title: `Chapter ${n}`, lines }));
 fs.writeFileSync(path.join(bd, 'index.json'), JSON.stringify({ books: [
-  { id: 'zz-test', title: 'Oz', zh: '綠野仙蹤', author: 'Baum', level: '初中級', desc: '測試', kind: '經典小說', chapters: [1, 2, 3].map((n) => ({ n, title: `Chapter ${n}`, zh_title: `第${n}章`, words: 1000, lines: 40, done: 0 })) },
-  { id: 'myth', title: 'Myths', zh: '神話', author: 'x', level: '中級', desc: '測試', kind: '神話與傳說', chapters: [{ n: 1, title: 'A', words: 500, lines: 10, done: 1 }] }] }));
+  { id: 'zz-test', title: 'Oz', zh: '綠野仙蹤', author: 'Baum', level: '初中級', desc: '測試', kind: '經典小說', region: '美洲', chapters: [1, 2, 3].map((n) => ({ n, title: `Chapter ${n}`, zh_title: `第${n}章`, words: 1000, lines: 40, done: 0 })) },
+  { id: 'myth', title: 'Myths', zh: '神話', author: 'x', level: '中級', desc: '測試', kind: '神話與史詩', region: '歐洲', chapters: [{ n: 1, title: 'A', words: 500, lines: 10, done: 1 }] }] }));
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
 const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
 await new Promise((r) => server.listen(8854, r));
+const restore = () => { if (bak) fs.writeFileSync(path.join(bd, 'index.json'), bak); else fs.rmSync(path.join(bd, 'index.json'), { force: true }); fs.rmSync(path.join(bd, 'zz-test'), { recursive: true, force: true }); };
+process.on('uncaughtException', (e) => { restore(); console.error(e); process.exit(1); });
+process.on('unhandledRejection', (e) => { restore(); console.error(e); process.exit(1); });
 const b = await chromium.launch();
 const out = {};
 for (const w of [390, 320]) {
@@ -22,10 +25,16 @@ for (const w of [390, 320]) {
   await page.evaluate(() => document.querySelector('[data-tab=read]').click()); await page.waitForTimeout(1500);
   await page.evaluate(() => document.querySelector('[data-rf=books]').click()); await page.waitForTimeout(1500);
   const strip = await page.evaluate(() => { const s = document.querySelector('.rd-strip'); const r = [...s.children].map((c) => c.getBoundingClientRect().top); return { oneRow: new Set(r.map(Math.round)).size === 1, scrolls: s.scrollWidth > s.clientWidth }; });
-  await page.selectOption('#bk-kind', '神話與傳說'); await page.waitForTimeout(300);
+  await page.evaluate(() => [...document.querySelectorAll('[data-bkgroup]')].find((x) => x.dataset.bkgroup === '神話與民間故事').click()); await page.waitForTimeout(300);
   const kindOnly = await page.evaluate(() => [...document.querySelectorAll('.bk-card b')].map((x) => x.textContent));
-  await page.selectOption('#bk-kind', ''); await page.waitForTimeout(300);
-  await page.selectOption('#bk-pick', 'zz-test'); await page.waitForTimeout(500);
+  await page.evaluate(() => document.querySelector('[data-bkgroup=""]').click()); await page.waitForTimeout(300);
+  await page.selectOption('#bk-region', '美洲'); await page.waitForTimeout(300);
+  const regionOnly = await page.evaluate(() => [...document.querySelectorAll('.bk-card b')].map((x) => x.textContent));
+  await page.selectOption('#bk-region', ''); await page.waitForTimeout(300);
+  await page.fill('#bk-q', 'myths'); await page.waitForTimeout(300);
+  const searched = await page.evaluate(() => [...document.querySelectorAll('.bk-card b')].map((x) => x.textContent));
+  await page.fill('#bk-q', ''); await page.waitForTimeout(300);
+  await page.evaluate(() => document.querySelector('[data-bk="zz-test"]').click()); await page.waitForTimeout(500);
   const inBook = await page.evaluate(() => document.querySelector('.bk-h')?.firstChild.textContent);
   const back = await page.evaluate(() => { const r = document.querySelector('.bk-back').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
   await page.selectOption('#bk-chpick', '2'); await page.waitForTimeout(800);
@@ -42,14 +51,14 @@ for (const w of [390, 320]) {
   const notFull = await page.evaluate(() => !document.body.classList.contains('rd-full'));
   const resume = await page.evaluate(() => document.querySelector('.bk-resume')?.innerText.replace(/\s+/g, ' '));
   await page.evaluate(() => document.querySelector('[data-bkback]').click()); await page.waitForTimeout(400);
-  const card = await page.evaluate(() => [...document.querySelectorAll('.bk-card')].find((c) => c.dataset.bk === 'zz-test')?.querySelector('small').textContent);
+  const card = await page.evaluate(() => [...document.querySelectorAll('.bk-card')].find((c) => c.dataset.bk === 'zz-test')?.querySelector('.bk-tags').textContent);
+  const recent = await page.evaluate(() => [...document.querySelectorAll('.bk-recent [data-bk]')].map((x) => x.dataset.bk));
   const over = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
-  out[w] = { strip, kindOnly, inBook, back, ch, full, small, notFull, resume, card, over, errs };
+  out[w] = { strip, kindOnly, regionOnly, searched, recent, inBook, back, ch, full, small, notFull, resume, card, over, errs };
   await page.screenshot({ path: `/tmp/readui-${w}.png` });
 }
 console.log(JSON.stringify(out, null, 1));
-const ok = Object.values(out).every((o) => o.strip.oneRow && o.kindOnly.join() === '神話' && o.inBook === '綠野仙蹤' && o.back[1] >= 44 && o.ch === 'Chapter 2' && o.full.on && o.full.nav === 'none' && o.full.strip === 'none' && o.full.back && o.full.gap > 0 && o.full.gap < 14 && !o.small.on && o.small.strip !== 'none' && o.notFull && /全書讀了約 \d+%/.test(o.resume || '') && /我讀了 \d+%/.test(o.card || '') && !o.over && !o.errs.length);
+const ok = Object.values(out).every((o) => o.strip.oneRow && o.kindOnly.join() === '神話' && o.regionOnly.join() === '綠野仙蹤' && o.searched.join() === '神話' && o.recent.join() === 'zz-test' && o.inBook === '綠野仙蹤' && o.back[1] >= 44 && o.ch === 'Chapter 2' && o.full.on && o.full.nav === 'none' && o.full.strip === 'none' && o.full.back && o.full.gap > 0 && o.full.gap < 14 && !o.small.on && o.small.strip !== 'none' && o.notFull && /全書讀了約 \d+%/.test(o.resume || '') && /讀了 \d+%/.test(o.card || '') && !o.over && !o.errs.length);
 console.log(ok ? 'OK' : '問題');
-if (bak) fs.writeFileSync(path.join(bd, 'index.json'), bak); else fs.unlinkSync(path.join(bd, 'index.json'));
-fs.rmSync(path.join(bd, 'zz-test'), { recursive: true, force: true });
+restore();
 await b.close(); server.close();

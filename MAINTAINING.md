@@ -151,7 +151,7 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - 查過但不能放的：好逑傳 Davis 1829 譯本只有 archive.org 掃描；Chinese Fables and Folk Stories（1908）作者 Chow-Leung 卒年不明。
 
 ## 西方哲學（2026-12-16 使用者：「那西方哲學的書呢？」「黑格爾等等」）
-- 經典好書分類現在是：名言與名篇、神話與傳說、東方經典與思想、西方哲學、歷史經典、宗教經典、科學經典、散文與隨筆、戲劇、傳記與自傳、經典詩歌、經典小說（沒有書的分類不會顯示）（renderer/app.js 的 BK_KINDS、web_books.py 的 KIND）。
+- 經典好書分類（renderer/app.js 的 BK_GROUPS；web_books.py 的 KIND 是小分類、REGION 是地區）：文學（經典小說、短篇小說、兒童文學與童話、經典詩歌、戲劇、散文與隨筆）、神話與民間故事（神話與史詩、民間故事與奇譚）、哲學與思想（東方經典與思想、西方哲學、宗教經典、科學經典）、歷史與人物（歷史經典、傳記與自傳、名言與名篇）。地區：中國、日本・印度・亞洲、歐洲、美洲、澳洲、非洲與中東。新書一定要同時設 KIND 和 REGION。沒有書的分類不會顯示。（renderer/app.js 的 BK_KINDS、web_books.py 的 KIND）。
 - 已加：理想國（Jowett）、愛比克泰德手冊（Higginson）、哲學的慰藉（H. R. James）、君王論（Marriott）、方法導論（Veitch）、洛克政府論下篇、休謨人類理解研究、康德道德形上學基礎（Abbott）、黑格爾哲學史講演錄第一卷（Haldane）、叔本華人生的智慧（Saunders）、彌爾論自由；原本就有沉思錄、蘇格拉底的申辯。
 - 待處理：
   - 黑格爾《歷史哲學》（Sibree 譯，Sibree 1909 年過世）不在古騰堡，marxists.org 有全文，要用「每章一個 url: 來源」的機制加。

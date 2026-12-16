@@ -687,7 +687,7 @@ async function readClick(e) {
 // ---------- 經典小說：公共領域的英文小說（古騰堡計畫），原文＋中文，點句子看中文、可以朗讀；自動更新每次翻一部分 ----------
 const BOOK_BASE = window.EP_WEB ? 'data/books/' : 'https://kent70188-oss.github.io/english-practice/data/books/';
 const bkTop = () => { const v = $('#view-read'); if (v) v.scrollTop = 0; window.scrollTo(0, 0); };
-const BK = { idx: null, err: '', book: null, ch: null, data: null, open: {}, allZh: false, reading: false };
+const BK = { idx: null, err: '', book: null, ch: null, data: null, open: {}, allZh: false, reading: false, q: '' };
 const bookPos = () => { try { return JSON.parse(localStorage.getItem('ep-books') || '{}'); } catch { return {}; } };
 const bookSave = (id, v) => {
   try {
@@ -729,7 +729,58 @@ function bookRead(b, at = bookPos()[b.id]) {
   }
   return Math.min(100, Math.round((100 * got) / total));
 }
-const BK_KINDS = ['名言與名篇', '神話與傳說', '東方經典與思想', '西方哲學', '歷史經典', '宗教經典', '科學經典', '散文與隨筆', '戲劇', '傳記與自傳', '經典詩歌', '經典小說'];
+// 經典好書的分類：大類 → 小分類（沒有書的分類不會顯示）
+const BK_GROUPS = [
+  ['文學', ['經典小說', '短篇小說', '兒童文學與童話', '經典詩歌', '戲劇', '散文與隨筆']],
+  ['神話與民間故事', ['神話與史詩', '民間故事與奇譚']],
+  ['哲學與思想', ['東方經典與思想', '西方哲學', '宗教經典', '科學經典']],
+  ['歷史與人物', ['歷史經典', '傳記與自傳', '名言與名篇']],
+];
+const BK_KINDS = BK_GROUPS.flatMap(([, ks]) => ks);
+const BK_REGIONS = ['中國', '日本・印度・亞洲', '歐洲', '美洲', '澳洲', '非洲與中東'];
+const BK_LEVELS = ['初級', '初中級', '中級', '中高級', '高級'];
+const bkKind = (b) => (BK_KINDS.includes(b.kind) ? b.kind : '經典小說');
+function bkGroupOf(kind) { return (BK_GROUPS.find(([, ks]) => ks.includes(kind)) || BK_GROUPS[0])[0]; }
+function bkFilt() { try { return JSON.parse(localStorage.getItem('ep-bk-filter') || '{}'); } catch { return {}; } }
+function bkSetFilt(o) { const f = { ...bkFilt(), ...o }; try { localStorage.setItem('ep-bk-filter', JSON.stringify(f)); } catch {} return f; }
+function bkMatch(b, f, q) {
+  if (f.group && bkGroupOf(bkKind(b)) !== f.group) return false;
+  if (f.kind && bkKind(b) !== f.kind) return false;
+  if (f.region && b.region !== f.region) return false;
+  if (f.level && b.level !== f.level) return false;
+  if (q) { const t = `${b.zh} ${b.title} ${b.author} ${b.desc} ${b.kind} ${b.region || ''}`.toLowerCase(); if (!q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => t.includes(w))) return false; }
+  return true;
+}
+function bkCard(b) {
+  const done = bookRead(b), zh = bookZh(b);
+  return `<button class="bk-card" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><span class="bk-tags"><span class="bk-tag">${esc(b.level)}</span>${b.region ? `<span class="bk-tag">${esc(b.region)}</span>` : ''}<span class="bk-tag">${b.chapters.length} 章</span><span class="bk-tag">中文 ${zh}%</span>${done ? `<span class="bk-tag on">讀了 ${done}%</span>` : ''}</span><span class="bk-desc">${esc(b.desc)}</span></button>`;
+}
+function bkResults(books) {
+  const f = bkFilt(), q = (BK.q || '').trim();
+  const hit = books.filter((b) => bkMatch(b, f, q));
+  if (!hit.length) return `<p class="muted bk-empty">找不到符合的書。${q || f.region || f.level ? '<button class="btn subtle sm" data-bkclear>清除篩選</button>' : ''}</p>`;
+  const sortZh = bkSortZh();
+  return `<p class="muted bk-count">共 ${hit.length} 本</p>` + BK_KINDS.map((k) => [k, hit.filter((b) => bkKind(b) === k)]).filter(([, bs]) => bs.length)
+    .map(([k, bs]) => `<h3 class="bk-kind">${k}<small>${bs.length} 本</small></h3><div class="bk-list">${(sortZh ? [...bs].sort((a, b) => bookZh(b) - bookZh(a)) : bs).map(bkCard).join('')}</div>`).join('');
+}
+function bkListHtml(books) {
+  const f = bkFilt(), pos = bookPos();
+  const groups = BK_GROUPS.filter(([, ks]) => books.some((b) => ks.includes(bkKind(b))));
+  const subs = f.group ? (BK_GROUPS.find(([g]) => g === f.group)?.[1] || []).filter((k) => books.some((b) => bkKind(b) === k)) : [];
+  const recent = books.filter((b) => pos[b.id]?.ch).sort((a, b) => (pos[b.id].t || 0) - (pos[a.id].t || 0)).slice(0, 8);
+  const regions = BK_REGIONS.filter((r) => books.some((b) => b.region === r));
+  const chip = (attr, val, on, label) => `<button class="vid-chip" ${attr}="${esc(val)}" aria-pressed="${on}"><b>${label}</b></button>`;
+  return `${recent.length ? `<h3 class="bk-kind">繼續閱讀</h3><div class="vid-chips rd-strip bk-recent">${recent.map((b) => `<button class="vid-chip" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><small>讀了 ${bookRead(b, pos[b.id])}%</small></button>`).join('')}</div>` : ''}
+    <div class="bk-search"><input id="bk-q" type="search" placeholder="搜尋書名、作者（中英文都可以）" aria-label="搜尋書名或作者" value="${esc(BK.q || '')}" autocomplete="off"></div>
+    <div class="vid-chips rd-strip bk-groups">${chip('data-bkgroup', '', !f.group, '全部')}${groups.map(([g, ks]) => chip('data-bkgroup', g, f.group === g, `${g}<span class="count">${books.filter((b) => ks.includes(bkKind(b))).length}</span>`)).join('')}</div>
+    ${subs.length > 1 ? `<div class="vid-chips rd-strip bk-subs">${chip('data-bkkind', '', !f.kind, '全部')}${subs.map((k) => chip('data-bkkind', k, f.kind === k, `${k}<span class="count">${books.filter((b) => bkKind(b) === k).length}</span>`)).join('')}</div>` : ''}
+    <div class="bk-sort">
+      <label class="rd-pick">地區<select class="pick" id="bk-region" aria-label="地區"><option value="">全部地區</option>${regions.map((r) => `<option ${f.region === r ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
+      <label class="rd-pick">程度<select class="pick" id="bk-level" aria-label="程度"><option value="">全部程度</option>${BK_LEVELS.filter((l) => books.some((b) => b.level === l)).map((l) => `<option ${f.level === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <button class="btn subtle sm${bkSortZh() ? ' on' : ''}" data-bksort aria-pressed="${bkSortZh()}">${bkSortZh() ? '✓ ' : ''}中文翻得多的排前面</button></div>
+    <div id="bk-results">${bkResults(books)}</div>
+    <p class="muted bk-note">這些都是版權已經過期（公共領域）的經典作品，可以合法免費閱讀；還有版權的書不能放進來。點句子看中文，反白單字查字典。</p>`;
+}
 function bkChapterPick(b, n) {
   const at = bookPos()[b.id];
   return `<label class="rd-pick">跳到章節<select class="pick" id="bk-chpick" aria-label="跳到章節">${n ? '' : '<option value="">選一章…</option>'}${b.chapters.map((c) => `<option value="${c.n}" ${c.n === n ? 'selected' : ''}>${c.n}. ${esc(c.zh_title || c.title)}${isSeen(`bk:${b.id}:${c.n}`) ? '　✓' : at?.ch === c.n && at.pct ? `　讀到 ${at.pct}%` : ''}</option>`).join('')}</select></label>`;
@@ -754,15 +805,7 @@ async function renderBooks(box, chips) {
   const pos = bookPos();
   let html;
   if (!BK.book) {
-    html = BK.err ? `<p class="muted">${esc(BK.err)}</p>` : `<p class="muted bk-note">這些都是版權已經過期（公共領域）的經典小說、自傳和有名的演說文件，可以合法免費閱讀；哈利波特這類還有版權的書不能放進來。點句子看中文，反白單字查字典。</p>
-      <div class="bk-sort"><label class="rd-pick">分類<select class="pick" id="bk-kind" aria-label="分類"><option value="">全部</option>${BK_KINDS.filter((k) => books.some((b) => (b.kind || '經典小說') === k)).map((k) => `<option ${BK.kind === k ? 'selected' : ''}>${k}</option>`).join('')}</select></label>
-        <label class="rd-pick">直接打開<select class="pick" id="bk-pick" aria-label="直接打開一本書"><option value="">選一本書…</option>${BK_KINDS.map((k) => [k, books.filter((b) => (b.kind || '經典小說') === k)]).filter(([, bs]) => bs.length).map(([k, bs]) => `<optgroup label="${k}">${bs.map((b) => `<option value="${esc(b.id)}">${esc(b.zh)}</option>`).join('')}</optgroup>`).join('')}</select></label>
-        <button class="btn subtle sm${bkSortZh() ? ' on' : ''}" data-bksort aria-pressed="${bkSortZh()}">${bkSortZh() ? '✓ ' : ''}中文翻得多的排前面</button></div>
-      ${BK_KINDS.filter((k) => !BK.kind || BK.kind === k).map((k) => [k, books.filter((b) => (b.kind || '經典小說') === k)]).filter(([, bs]) => bs.length).map(([k, bs]) => [k, bkSortZh() ? [...bs].sort((a, b) => bookZh(b) - bookZh(a)) : bs]).map(([k, bs]) => `<h3 class="bk-kind">${k}</h3><div class="bk-list">${bs.map((b) => {
-        const done = bookRead(b);
-        const zh = bookZh(b);
-        return `<button class="bk-card" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><small>${esc(b.level)}　${b.chapters.length} 章　中文翻好 ${zh}%${done ? `　我讀了 ${done}%` : ''}</small><span class="bk-desc">${esc(b.desc)}</span></button>`;
-      }).join('')}</div>`).join('')}`;
+    html = BK.err ? `<p class="muted">${esc(BK.err)}</p>` : bkListHtml(books);
   } else if (!BK.ch) {
     const b = BK.book;
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← 回到書單</button></div>
@@ -789,8 +832,10 @@ async function renderBooks(box, chips) {
   }
   box.innerHTML = chips + html;
   box.onclick = readClick;
-  $('#bk-kind') && ($('#bk-kind').onchange = (e) => ((BK.kind = e.target.value || null), renderRead()));
-  $('#bk-pick') && ($('#bk-pick').onchange = (e) => { BK.book = books.find((x) => x.id === e.target.value) || null; BK.ch = null; renderRead(); bkTop(); });
+  $('#bk-region') && ($('#bk-region').onchange = (e) => (bkSetFilt({ region: e.target.value }), renderRead()));
+  $('#bk-level') && ($('#bk-level').onchange = (e) => (bkSetFilt({ level: e.target.value }), renderRead()));
+  ['.bk-groups', '.bk-subs'].forEach((sel) => { const on = $(`${sel} [aria-pressed="true"]`); if (on && on.offsetLeft + on.offsetWidth > on.parentElement.clientWidth) on.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+  $('#bk-q') && ($('#bk-q').oninput = (e) => { BK.q = e.target.value; const r = $('#bk-results'); if (r) r.innerHTML = bkResults(books); });
   $('#bk-chpick') && ($('#bk-chpick').onchange = (e) => e.target.value && bookOpen(+e.target.value));
   if (BK.ch && BK.data?.lines && !BK.reading) {
     const at = bookPos()[BK.book.id];
@@ -855,6 +900,11 @@ function bookClick(e) {
   const card = e.target.closest('[data-bk]');
   if (card) { BK.book = (BK.idx?.books || []).find((b) => b.id === card.dataset.bk); BK.ch = null; renderRead(); return bkTop(); }
   if (e.target.closest('[data-rdfull]')) { try { localStorage.setItem('ep-rd-full', rdFullPref() ? '0' : '1'); } catch {} renderRead(); return; }
+  const gb = e.target.closest('[data-bkgroup]');
+  if (gb) { bkSetFilt({ group: gb.dataset.bkgroup, kind: '' }); renderRead(); return; }
+  const kb = e.target.closest('[data-bkkind]');
+  if (kb) { bkSetFilt({ kind: kb.dataset.bkkind }); renderRead(); return; }
+  if (e.target.closest('[data-bkclear]')) { BK.q = ''; bkSetFilt({ group: '', kind: '', region: '', level: '' }); renderRead(); return; }
   if (e.target.closest('[data-bksort]')) { try { localStorage.setItem('ep-bk-sort', bkSortZh() ? '' : 'zh'); } catch {} renderRead(); return; }
   if (e.target.closest('[data-bkback]')) { bookStop(); if (BK.ch) BK.ch = null; else BK.book = null; renderRead(); return bkTop(); }
   const jb = e.target.closest('[data-bkjump]');

@@ -1191,3 +1191,21 @@ body.rd-full #read-body .rd-art h2 { font-size: 22px; margin-top: 6px; }
 .upd-status.late { border-left-color: #d9534f; background: color-mix(in srgb, #d9534f 12%, transparent); }
 .upd-status.late b { color: #c0392b; }
 .upd-status.hidden { display: none; }
+/* 經典好書書單：搜尋、大類／小分類、地區、程度 */
+.bk-search { margin: 10px 0 6px; }
+.bk-search input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--stroke); background: var(--card); color: var(--text); font: 16px var(--font); }
+.bk-groups, .bk-subs, .bk-recent { margin: 6px 0; }
+.bk-subs .vid-chip { min-height: 38px; }
+.vid-chip .count { margin-left: 6px; font-weight: 400; opacity: .7; }
+.bk-kind small { margin-left: 8px; font-size: 13px; font-weight: 400; opacity: .65; }
+.bk-count { margin: 8px 0 0; font-size: 13px; }
+.bk-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.bk-tag { font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--stroke); opacity: .85; }
+.bk-tag.on { border-color: var(--accent, #5ac8fa); color: var(--accent, #5ac8fa); opacity: 1; }
+.bk-card .bk-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.bk-empty { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0; }
+.bk-sort { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
+.bk-sort .rd-pick { display: flex; flex-direction: column; align-items: stretch; gap: 2px; font-size: 12px; min-width: 0; }
+.bk-sort .rd-pick .pick { min-width: 0; width: 100%; }
+.bk-sort [data-bksort] { grid-column: 1 / -1; justify-self: start; border: 1px solid var(--stroke); border-radius: 16px; padding: 6px 12px; }
+@media (min-width: 760px) { .bk-sort { grid-template-columns: minmax(0, 220px) minmax(0, 220px) auto; } .bk-sort [data-bksort] { grid-column: auto; } }

@@ -99,7 +99,13 @@ HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|
 ABBR = r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bMs\.)(?<!\bMt\.)(?<!\bNo\.)"
 # 分類：沒寫的都是「經典小說」
 KIND = {**{k: "東方經典與思想" for k in ('analects', 'tao-te-ching', 'zhuangzi', 'art-of-war', 'gita', 'chinese-lit', 'bushido', 'book-of-tea')}, **{k: "西方哲學" for k in ('meditations', 'apology', 'republic', 'enchiridion', 'consolation', 'prince', 'descartes', 'locke', 'hume', 'kant-morals', 'hegel-hist-phil', 'schopenhauer', 'on-liberty')}, "franklin": "傳記與自傳", "up-from-slavery": "傳記與自傳", "douglass": "傳記與自傳", "shijing": "經典詩歌", "liaozhai-2": "神話與傳說", "chinese-fairy": "神話與傳說", "chinese-folk": "神話與傳說", "chinese-wonder": "神話與傳說", "lute-jade": "經典詩歌", "odyssey": "神話與傳說", "iliad": "神話與傳說", "liaozhai": "神話與傳說", "gitanjali": "經典詩歌", **{k: "神話與傳說" for k in ("heroes", "norse", "robin-hood", "king-arthur", "arabian", "india-tales", "china-myths", "japan-tales", "au-legends", "west-africa", "sioux")}, "pankhurst": "傳記與自傳",
+
         "speeches": "名言與名篇", "speeches-world": "名言與名篇", "speeches-asia": "名言與名篇", "paterson": "經典詩歌"}
+# 小分類覆寫（2026-12-16 重新分類）
+KIND.update({k: v for v, ks in {'兒童文學與童話': 'peter-rabbit velveteen oz alice peter-pan secret-garden black-beauty jungle-book railway-children dot-kangaroo happy-prince seven-aussies', '短篇小說': 'four-million lawson tolstoy chekhov sherlock', '民間故事與奇譚': 'aesop arabian india-tales japan-tales au-legends west-africa sioux chinese-fairy chinese-folk chinese-wonder liaozhai liaozhai-2 robin-hood', '神話與史詩': 'heroes odyssey iliad norse king-arthur china-myths'}.items() for k in ks.split()})
+KIND = {k: ("神話與史詩" if v == "神話與傳說" else v) for k, v in KIND.items()}
+# 地區（書單的「地區」篩選）
+REGION = {k: v for v, ks in {'中國': 'analects tao-te-ching zhuangzi red-chamber red-chamber-2 three-kingdoms liaozhai liaozhai-2 chinese-lit lute-jade chinese-fairy chinese-folk chinese-wonder shijing art-of-war china-myths', '日本・印度・亞洲': 'gita bushido book-of-tea gitanjali india-tales japan-tales speeches-asia', '歐洲': 'aesop alice peter-pan secret-garden christmas-carol sherlock black-beauty jungle-book railway-children happy-prince tolstoy chekhov meditations apology republic enchiridion consolation prince descartes locke hume kant-morals hegel-hist-phil schopenhauer on-liberty pankhurst heroes odyssey iliad norse robin-hood king-arthur treasure-island peter-rabbit velveteen speeches-world', '美洲': 'oz anne little-women four-million call-wild speeches franklin up-from-slavery douglass sioux', '澳洲': 'dot-kangaroo seven-aussies lawson paterson au-legends', '非洲與中東': 'arabian west-africa'}.items() for k in ks.split()}
 
 # 名言與名篇：一篇一章。來源 pg:<古騰堡編號>、ws:<英文維基文庫標題>、text:<原文>（短的直接寫在這裡）
 GETTYSBURG = """Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.
@@ -685,7 +691,7 @@ def main():
                 print(f"{zh}：{e}", flush=True)
                 ch = []
             b = {"chapters": ch, "ver": ver}
-        b.update({"id": bid, "gutenberg": n, "title": title, "zh": zh, "author": author, "level": level, "desc": desc, "kind": KIND.get(bid, "經典小說")})
+        b.update({"id": bid, "gutenberg": n, "title": title, "zh": zh, "author": author, "level": level, "desc": desc, "kind": KIND.get(bid, "經典小說"), "region": REGION.get(bid, "")})
         if b["chapters"]:
             books.append(b)
     # 翻譯：每本書從第 1 章開始，大家輪流翻（每本都能先看前面幾章）
