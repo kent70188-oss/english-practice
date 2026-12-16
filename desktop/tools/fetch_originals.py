@@ -51,8 +51,13 @@ def cut(t, start, end):
 
 
 # 第二份原文（維基文庫）：古騰堡的中文本有不少 OCR 錯字，兩份對照校正後才翻
+# 值是 (前綴, 關鍵字)：用前綴搜尋、挑標題含關鍵字的那頁；或是 [頁名, …]：照順序抓這幾頁接起來（第一個抓不到的頁名就換下一組）
+SHJ = ["南山經", "西山經", "北山經", "東山經", "中山經", "海外南經", "海外西經", "海外北經", "海外東經",
+       "海內南經", "海內西經", "海內北經", "海內東經", "大荒東經", "大荒南經", "大荒西經", "大荒北經", "海內經"]
 WIKISOURCE = {
     "white-snake": ("警世通言/", ("二十八", "28")),
+    "shanhaijing": [f"山海經/{x}" for x in SHJ],
+    "tao-te-ching-new": ["道德經 (王弼本)"],
 }
 
 
@@ -65,17 +70,24 @@ def ws_get(params):
         return json.loads(r.read().decode("utf-8"))
 
 
-def ws_text(prefix, keys):
-    pages = ws_get({"action": "query", "list": "prefixsearch", "pssearch": prefix, "pslimit": 100})["query"]["prefixsearch"]
-    title = next((p["title"] for p in pages if any(k in p["title"] for k in keys)), None)
-    if not title:
-        raise ValueError(f"維基文庫找不到 {prefix}{keys}")
+def ws_page(title):
     data = ws_get({"action": "parse", "page": title, "prop": "wikitext", "variant": "zh-hant"})
     t = data["parse"]["wikitext"]["*"]
     t = re.sub(r"<ref[^>]*>.*?</ref>|<[^>]+>", "", t, flags=re.S)
     t = re.sub(r"\{\{[^{}]*\}\}", "", t)
     t = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", t)
-    return title, t.strip()
+    return t.strip()
+
+
+def ws_text(prefix, keys=None):
+    if isinstance(prefix, list):
+        parts = [f"## {t}\n" + ws_page(t) for t in prefix]
+        return prefix[0], "\n\n".join(parts)
+    pages = ws_get({"action": "query", "list": "prefixsearch", "pssearch": prefix, "pslimit": 100})["query"]["prefixsearch"]
+    title = next((p["title"] for p in pages if any(k in p["title"] for k in keys)), None)
+    if not title:
+        raise ValueError(f"維基文庫找不到 {prefix}{keys}")
+    return title, ws_page(title)
 
 
 def main(only=None):
@@ -93,7 +105,8 @@ def main(only=None):
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(text + "\n", "utf-8")
         print(f"{bid}：存了 {len(text)} 字", flush=True)
-    for bid, (prefix, keys) in WIKISOURCE.items():
+    for bid, spec in WIKISOURCE.items():
+        prefix, keys = (spec, None) if isinstance(spec, list) else spec
         if only and bid not in only:
             continue
         f = ROOT / bid / "original_ws.txt"
