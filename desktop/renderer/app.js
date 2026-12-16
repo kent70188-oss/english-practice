@@ -3083,6 +3083,30 @@ function renderSettings() {
   $('#speech-rate').value = r;
   $('#speech-rate-val').textContent = rateLabel(r);
   renderVoices();
+  renderUpdStatus();
+}
+// 網站版：內容自動更新（GitHub）最後一次是什麼時候；超過 4 小時沒跑就提醒
+async function renderUpdStatus() {
+  const box = $('#upd-status');
+  if (!box) return;
+  if (!/^https?:/.test(location.protocol) || !navigator.onLine) { box.className = 'upd-status hidden'; return; }  // 電腦版、沒網路時不顯示（沒網路只會拿到舊的紀錄）
+  try {
+    const r = await fetch(`data/status.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    const st = await r.json();
+    const t = new Date(st.updated);
+    if (isNaN(t)) throw new Error('bad');
+    const h = (Date.now() - t) / 3600000;
+    const when = `${t.toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' })} ${t.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false })}`;
+    const ago = h < 1 ? `${Math.max(1, Math.round(h * 60))} 分鐘前` : `${Math.floor(h)} 小時前`;
+    const late = h > 4;
+    box.className = `upd-status${late ? ' late' : ''}`;
+    box.innerHTML = late
+      ? `<b>⚠️ 內容自動更新已經 ${Math.floor(h)} 小時沒有跑了</b><span>最後一次是 ${when}。平常每 2 小時更新一次 Podcast、逐字稿、翻譯和經典好書；可能是 GitHub 那邊太忙跳過了。下一次例行檢查會處理，急的話可以跟 Claude 說「自動更新停了」。</span>`
+      : `<b>✓ 內容自動更新正常</b><span>最後一次是 ${when}（${ago}），每 2 小時更新一次。</span>`;
+  } catch {
+    box.className = 'upd-status hidden';
+  }
 }
 const SAMPLE = 'Jane started as an amateur art designer, but now she has a professional studio of her own.';
 function renderVoices() {

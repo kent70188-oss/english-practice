@@ -1185,3 +1185,9 @@ body.rd-full .main { margin-top: 0; border-top-left-radius: 0; border: 0; }
 body.rd-full .rd-fullonly { display: inline-flex; }
 body.rd-full #read-body .rd-art h2 { font-size: 22px; margin-top: 6px; }
 @media (max-width: 760px) { .rd-art { padding: 12px; } .rd-text { font-size: 16.5px; } }
+
+/* 設定頁：內容自動更新狀態 */
+.upd-status { display: flex; flex-direction: column; gap: 2px; margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; border-left: 4px solid #2e9d5b; background: color-mix(in srgb, #2e9d5b 10%, transparent); font-size: 13.5px; line-height: 1.5; }
+.upd-status.late { border-left-color: #d9534f; background: color-mix(in srgb, #d9534f 12%, transparent); }
+.upd-status.late b { color: #c0392b; }
+.upd-status.hidden { display: none; }
