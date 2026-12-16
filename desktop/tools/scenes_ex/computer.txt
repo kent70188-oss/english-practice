@@ -1,0 +1,30 @@
+laptop|I bring my laptop to the library every day. || 我每天帶筆電去圖書館。
+charger|I left my phone charger at the hostel. || 我把手機充電器忘在背包客棧了。
+battery|My phone battery dies really fast now. || 我的手機現在很快就沒電。
+signal|There's no signal out on the farm. || 在農場那邊完全沒有訊號。
+password|I forgot my password again. || 我又忘記密碼了。
+account|You need an account to book a shift online. || 你要有帳號才能在網路上排班。
+email|Please send me the details by email. || 請用電子郵件把細節寄給我。
+attachment|I attached my resume to the email. Did you get the attachment? || 我把履歷附在信裡了，你有收到附件嗎？
+file|Can you save the file on the desktop? || 你可以把檔案存在桌面嗎？
+folder|I keep all my visa documents in one folder. || 我把所有簽證文件放在同一個資料夾。
+download|You can download the app for free. || 這個應用程式可以免費下載。
+upload|Upload a photo of your passport here. || 在這裡上傳你的護照照片。
+update|My laptop is installing an update, so it's really slow. || 我的筆電在安裝更新，所以很慢。
+printer|The printer at the library costs ten cents a page. || 圖書館的印表機一頁十分錢。
+mouse|This mouse isn't working. Maybe the battery is flat. || 這個滑鼠不能用，可能沒電了。
+keyboard|The keyboard on this computer is in a different language. || 這台電腦的鍵盤是別的語言。
+screen|I dropped my phone and cracked the screen. || 我手機掉了，螢幕裂了。
+speaker|Turn up the speaker. I can't hear the video. || 把喇叭開大聲一點，我聽不到影片的聲音。
+headphones|I always wear headphones on the train. || 我搭火車都會戴耳機。
+camera|Turn on your camera for the video interview. || 視訊面試時請打開鏡頭。
+search|Search for "working holiday jobs" on the website. || 在網站上搜尋「打工度假工作」。
+website|You can apply for your tax file number on the government website. || 你可以在政府網站申請稅號。
+link|I'll send you the link to the form. || 我會把表格的連結傳給你。
+app|Which app do you use to pay for the bus? || 你搭公車用哪個應用程式付錢？
+virus|Don't open that email. It might have a virus. || 別打開那封信，可能有病毒。
+backup|Do you have a backup of your photos? || 你的照片有備份嗎？
+lock|Always lock your phone with a code. || 手機一定要設密碼上鎖。
+restart|Try to restart your computer first. || 先試試把電腦重新開機。
+delete|I accidentally deleted the photo. || 我不小心把照片刪掉了。
+copy|Can you copy this file to my USB? || 你可以把這個檔案複製到我的隨身碟嗎？

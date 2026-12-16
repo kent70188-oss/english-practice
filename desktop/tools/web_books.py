@@ -124,6 +124,11 @@ BOOKS = [
     ("manifesto", 61, "The Communist Manifesto", "共產黨宣言", "馬克思、恩格斯（Samuel Moore 英譯，1888）", "中高級", "影響二十世紀歷史最大的小冊子之一，開頭是「一個幽靈，共產主義的幽靈，在歐洲遊蕩」。當作歷史文件來讀。"),
     ("montaigne", 3600, "Essays of Michel de Montaigne", "蒙田隨筆集", "蒙田（Charles Cotton 英譯）", "高級", "「隨筆」（essay）這個文體就是蒙田發明的，原意是「嘗試」。談友誼、死亡、教育、食人族……什麼都寫。"),
     ("white-snake", 0, "Lady White Is Sealed Forever Under Leifeng Pagoda", "白蛇傳：白娘子永鎮雷峰塔（App 自譯）", "馮夢龍《警世通言》卷二十八（明代）；英文由本 App 自譯", "中高級", "白蛇傳最早的完整版本。英文是本 App 自己從原文翻的（沒有參考有版權的現代譯本），中文欄就是馮夢龍的原文，可以中英對照讀。"),
+    ('plutarch', 674, "Plutarch's Lives", '希臘羅馬名人傳', '普魯塔克（Dryden 譯本，A. H. Clough 修訂）', '高級', '把希臘和羅馬的名人兩兩配對比較：亞歷山大對凱撒、狄摩西尼對西塞羅。莎士比亞寫《凱撒大帝》就是參考這本。'),
+    ('gallic-war', 10657, 'The Gallic Wars', '高盧戰記', '凱撒（W. A. McDevitte、W. S. Bohn 英譯）', '高級', '凱撒自己寫的征戰紀錄，用第三人稱稱呼自己，開頭「全高盧分成三部分」是拉丁文課最有名的句子。'),
+    ('thucydides', 7142, 'The History of the Peloponnesian War', '伯羅奔尼撒戰爭史', '修昔底德（Richard Crawley 英譯）', '高級', '雅典和斯巴達的大戰，伯里克利的〈國殤演說〉就在第二卷。被稱為第一部用證據寫的歷史。'),
+    ('origin-species', 1228, 'On the Origin of Species', '物種起源', '達爾文（1859 年第一版，原文就是英文）', '高級', '提出「天擇」的書，寫給一般讀者看，例子從鴿子、狗到加拉巴哥群島的鳥。'),
+    ('candle', 14474, 'The Chemical History of a Candle', '蠟燭的化學史', '法拉第（1861 年聖誕節給孩子的演講）', '中高級', '電磁學大師法拉第用一根蠟燭講火、空氣、水和呼吸，六場演講都是講給青少年聽的，很好讀。'),
     ("art-of-war", 132, "The Art of War", "孫子兵法（英譯）", "Sun Tzu（Lionel Giles 英譯，1910）", "中高級", "全世界商學院、軍校都在讀的兵書，英文版很多句子被拿來講商業和人生策略。"),
     ("bushido", 12096, "Bushido: The Soul of Japan", "武士道", "新渡戶稻造（原文就是英文，1900）", "中高級", "日本教育家新渡戶稻造用英文向西方人介紹武士道精神，他也是舊版五千日圓鈔票上的人。"),
     ("book-of-tea", 769, "The Book of Tea", "茶之書", "岡倉天心（原文就是英文，1906）", "中高級", "用英文寫給西方人看的東方美學經典，從一杯茶談到藝術和人生，篇幅短。"),
@@ -161,6 +166,16 @@ KIND.update({k: "戲劇" for k in "lamb-shakespeare hamlet macbeth romeo-juliet 
 KIND["sonnets"] = "經典詩歌"
 REGION.update({k: "歐洲" for k in "lamb-shakespeare hamlet macbeth romeo-juliet king-lear midsummer merchant-venice julius-caesar sonnets dolls-house tartuffe earnest pride-prejudice jane-eyre two-cities great-expectations frankenstein dorian-gray crime-punishment".split()})
 REGION["tom-sawyer"] = "美洲"
+KIND['plutarch'] = '歷史經典'
+REGION['plutarch'] = '歐洲'
+KIND['gallic-war'] = '歷史經典'
+REGION['gallic-war'] = '歐洲'
+KIND['thucydides'] = '歷史經典'
+REGION['thucydides'] = '歐洲'
+KIND['origin-species'] = '科學經典'
+REGION['origin-species'] = '歐洲'
+KIND['candle'] = '科學經典'
+REGION['candle'] = '歐洲'
 KIND["white-snake"] = "民間故事與奇譚"
 REGION["white-snake"] = "中國"
 KIND['divine-comedy'] = '經典詩歌'
@@ -368,7 +383,7 @@ def html_chapters(blocks):
     LABEL = re.compile(r"^chapter\s+([ivxlc]+|\d+|[a-z]+)\.?$", re.I)
     FRONT = re.compile(r"^(preface|introduction|introductory|contents|translator|editor|foreword|prefatory|note)", re.I)
     for lv in ("h1", "h2", "h3", "h4"):
-        chaps, cur, named, label = [], None, "", ""
+        chaps, cur, named, label, parent = [], None, "", "", ""
         seen = {}
         for k, t in blocks:
             if k == lv:
@@ -381,6 +396,8 @@ def html_chapters(blocks):
             if k == lv:
                 if NUMERAL.match(t) and named and not FRONT.match(named):
                     title = f"{named} — {t}"  # 只有編號的標題（I、II）前面加上它所屬的故事名
+                elif re.match(r"^scene\b", t, re.I) and re.match(r"^act\b", parent, re.I):
+                    title = f"{parent.rstrip('.')} — {t}"  # 劇本：「ACT I — SCENE II. …」
                 else:
                     title = f"{label} — {t}" if label else t
                     if not NUMERAL.match(t):
@@ -390,11 +407,13 @@ def html_chapters(blocks):
                 chaps.append(cur)
             elif k.startswith("h") and k < lv:
                 cur = None  # PART 標題、書名之類的上層標題，不算內文
-                named = t
+                named = parent = t
             elif cur is None:
                 continue
             elif k.startswith("h") and k > lv and not cur["paras"] and len(t) < 90 and " — " not in cur["title"] and (not NUMERAL.match(t) or seen.get(cur["title"], 0) >= 3):
                 cur["title"] += " — " + t  # 下一行的章名
+            elif not cur["paras"] and seen.get(cur["title"], 0) >= 3 and len(t) < 120 and re.match(r"^(chapter|book|part)\b", t, re.I):
+                cur["title"] += " — " + t  # 每章標題都是書名（紅樓夢），章號寫在第一段
             else:
                 cur["paras"].append(t)
                 cur["words"] += len(t.split())
@@ -503,7 +522,7 @@ def build_collection(root, bid):
 
 # 有些書的章節標題格式比較特別：(額外的標題規則, 版本)；改了規則就把版本加 1，那本書會重新下載切章節
 CAPS = r"^[A-Z][A-Z'’\"“” ,.!?&-]{3,60}$"  # 全大寫的篇名（短篇集：THE HAPPY PRINCE、MOWGLI'S BROTHERS）
-SPECIAL = {"tao-te-ching": (r"PARA:^(?:Ch\.\s*)?(\d+)\.(?:\s+1\.\s|\s*$)", 2), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 2), "red-chamber-2": (None, 2),
+SPECIAL = {"tao-te-ching": ("PARA:numseq", 3), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 3), "red-chamber-2": (None, 3), "hamlet": (None, 2), "macbeth": (None, 2), "romeo-juliet": (None, 2), "king-lear": (None, 2), "midsummer": (None, 2), "merchant-venice": (None, 2), "julius-caesar": (None, 2),
            "treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-million": (CAPS, 1), "apology": (CAPS, 1),
            # 第一次用純文字切錯的，改用 HTML 版重抓（版本 2）
            "happy-prince": (None, 2), "jungle-book": (None, 2), "meditations": (None, 2), "tolstoy": (None, 2), "chekhov": (None, 2),
@@ -620,11 +639,26 @@ def title_ok(want, header):
 
 def para_chapters(text, rx, per=9):
     """章節編號寫在段落開頭（道德經「2. 1. All in the world…」）：照編號切，每頁放 per 章，標題寫「Chapters a–b」"""
-    xre = re.compile(rx)
-    chaps, cur, last = [], None, 0
+    chaps, cur, last, sub = [], None, 0, 0
+    numseq = rx == "numseq"
+    xre = None if numseq else re.compile(rx)
     for ptxt in paragraphs(text):
-        m = xre.match(ptxt)
-        if m and int(m.group(1)) == last + 1:
+        start = False
+        if numseq:
+            # 道德經：章號和小節號都寫在段落開頭，格式不一：「10. 1. …」「11. …」「12.」單獨一行、「Ch. 1.」
+            m = re.match(r"^(?:Ch\.\s*)?(\d+)\.(\s+1\.(?:\s|$)|\s*$|\s+)", ptxt)
+            if m:
+                n, rest = int(m.group(1)), m.group(2)
+                explicit = ptxt.startswith("Ch.") or rest.strip() == "1." or bool(re.fullmatch(r"\d+\.", ptxt.strip()))
+                if n == last + 1 and (explicit or n != sub + 1):
+                    start = True
+                    sub = 1 if rest.strip() == "1." else 0
+                elif n == sub + 1:
+                    sub = n
+        else:
+            m = xre.match(ptxt)
+            start = bool(m) and int(m.group(1)) == last + 1
+        if start:
             last = int(m.group(1))
             cur = {"n": last, "paras": [], "words": 0}
             chaps.append(cur)

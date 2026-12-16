@@ -29,6 +29,18 @@ def test_para_chapters():
     txt = "Intro.\n\nCh. 1.\n\n1. The Tao " + "w " * 40 + "\n\n2. 1. All " + "y " * 50 + "\n\n3. 1. Not " + "z " * 50
     c = w.para_chapters(txt, w.SPECIAL["tao-te-ching"][0][5:], per=2)
     assert [x["title"] for x in c] == ["Chapters 1–2", "Chapter 3"]
+    t2 = "Ch. 1.\n\n1. A " + "w " * 30 + "\n\n2. B " + "x " * 30 + "\n\n2. 1. C " + "y " * 30 + "\n\n3.\n\n1.\n\nD " + "z " * 30 + "\n\n4. E " + "z " * 30
+    c = w.para_chapters(t2, "numseq", per=1)
+    assert [x["title"] for x in c] == ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4"] and c[0]["words"] > 60
+
+
+def test_play_and_repeated_titles():
+    B = [("h2", "ACT I"), ("h3", "SCENE I. Elsinore."), ("p", "a " * 400), ("h3", "SCENE II. A room."), ("p", "b " * 400)] * 5
+    assert w.html_chapters(B)[0]["title"] == "ACT I — SCENE I. Elsinore."
+    R = []
+    for i in range(1, 10):
+        R += [("h2", "THE DREAM OF THE RED CHAMBER."), ("p", f"CHAPTER {i}."), ("p", "w " * 400)]
+    assert w.html_chapters(R)[1]["title"].endswith("CHAPTER 2.")
 
 
 def test_local_book(tmp_path, monkeypatch):

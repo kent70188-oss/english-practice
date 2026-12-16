@@ -77,6 +77,9 @@ export const QUOTES = [
   { q: 'For hatred does not cease by hatred at any time: hatred ceases by love—this is an old rule.', who: '佛陀（《法句經》）', src: '《法句經》第 5 偈，F. Max Müller 英譯（1881）', zh: '以恨止恨，恨永遠不會停止；只有愛才能止息仇恨，這是自古以來的道理。', bg: '《法句經》是最早的佛教經典之一，收集佛陀說過的短偈。中文古譯是「以怨止怨，終不得息；唯有忍能止怨，此是古聖常法」；Müller 把「不怨」翻成 love。', w: [['hatred', '仇恨'], ['cease', '停止'], ['rule', '法則、道理']] },
   { q: 'Que sais-je? — What do I know?', who: 'Michel de Montaigne', src: '蒙田的座右銘，見《隨筆集》第二卷第十二篇〈為雷蒙・塞朋辯護〉（1580）', zh: '我知道什麼？', bg: '法國作家蒙田把這句話當成座右銘，還刻在一枚紀念章上。他用這句提醒自己：人知道的很有限，所以要一直問、一直試，「隨筆」（essai）本來的意思就是「嘗試」。', w: [['know', '知道'], ['essay', '隨筆（原意：嘗試）'], ['doubt', '懷疑']] },
   { q: 'Tat tvam asi. — Thou art That.', who: '《奧義書》', src: '《歌者奧義書》（Chandogya Upanishad）第六章，約西元前 8～6 世紀', zh: '你就是那個（你就是宇宙的本源）。', bg: '父親烏達拉卡教兒子什維塔凱圖時一再重複的一句話，是印度哲學「梵我合一」最有名的說法：每個人的自我（ātman），跟宇宙的本源（brahman）其實是同一個。', w: [['thou art', '你是（古英文）'], ['self', '自我'], ['universe', '宇宙']] },
+  { q: 'Veni, vidi, vici. — I came, I saw, I conquered.', who: 'Julius Caesar', src: '西元前 47 年澤拉戰役後寫回羅馬的捷報；普魯塔克《希臘羅馬名人傳・凱撒傳》和蘇埃托尼烏斯都有記載', zh: '我來，我見，我征服。', bg: '凱撒在小亞細亞只花了大約五天就打敗本都國王，寫信回羅馬只用了三個拉丁字，三個字都是 v 開頭、押韻又簡短，成了「迅速成功」的代名詞。', w: [['conquer', '征服'], ['victory', '勝利'], ['brief', '簡短的']] },
+  { q: 'For heroes have the whole earth for their tomb.', who: 'Pericles', src: '伯里克利〈國殤演說〉，西元前 431 年，見修昔底德《伯羅奔尼撒戰爭史》第二卷（Richard Crawley 英譯）', zh: '因為英雄以整個大地作為他們的墳墓。', bg: '雅典領袖伯里克利在戰爭第一年為陣亡將士致悼詞，意思是英雄的名聲不只刻在家鄉的墓碑上，而是活在全世界的人心裡。', w: [['hero', '英雄'], ['tomb', '墳墓'], ['earth', '大地']] },
+  { q: 'There is grandeur in this view of life.', who: 'Charles Darwin', src: '《物種起源》最後一段，1859 年', zh: '這樣看待生命，自有一種壯麗。', bg: '達爾文在全書最後說：從簡單的開始，演化出無數最美麗、最奇妙的生命形式，這種看法一點也不冷冰冰，反而很壯麗。', w: [['grandeur', '壯麗、宏偉'], ['view', '看法'], ['evolve', '演化']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -96,7 +99,7 @@ const COUNTRY = {
   '美國菲利普斯中學（Phillips Academy、Phillips Exeter Academy）校訓': '美國', '哈佛大學校訓': '美國',
   'William Shakespeare': '英國', 'John Donne': '英國', 'Jane Austen': '英國', 'Isaac Newton': '英國', 'Emmeline Pankhurst 與婦女社會政治聯盟': '英國',
   'Elizabeth I': '英國', 'Charles Dickens': '英國', 'Oscar Wilde': '愛爾蘭',
-  'Marcus Aurelius': '古羅馬', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
+  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
   'Leo Tolstoy': '俄國', 'Fyodor Dostoevsky': '俄國', 'Anton Chekhov': '俄國',
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',

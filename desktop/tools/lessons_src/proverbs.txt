@@ -393,3 +393,37 @@ Q: 為了省小錢結果損失大錢，英文怎麼說？ || *penny wise and pou
 Q: 英國朋友說 I need to spend a penny.，他要？ || *去上廁所 || 去買東西 || 去銀行 || spend a penny 是上廁所的委婉說法。
 Q: 「錢不是大風吹來的」 || *Money doesn't grow on trees. || Money talks. || Money is a tree. || Money doesn't grow on trees＝錢要辛苦賺。
 Q: 自己帶便當省錢，可以說？ || *A penny saved is a penny earned. || A fool and his money are soon parted. || Penny wise and pound foolish. || 省一分是一分。
+
+=== color-idioms|顏色的慣用語|🎨|中級
+英文的顏色常常有中文沒有的意思：綠色是嫉妒、藍色是憂鬱，紅色跟文件和負債有關。學會這些，看小說和新聞會輕鬆很多。
+
+## green with envy：嫉妒得要命
+莎士比亞在《奧賽羅》（約 1603）裡把嫉妒叫做 the green-eyed monster（綠眼的怪物），之後「綠色＝嫉妒」就固定下來。中文可以對照「眼紅」——顏色剛好不一樣。
+> When she saw my new car, she was green with envy. || 她看到我的新車，眼紅得要命。
+
+## once in a blue moon：千載難逢、非常少見
+由來說法不一。16 世紀的英國就有「如果有人說月亮是藍的」這種講法，意思是不可能的事；後來變成「很少很少才發生一次」。
+> I only eat fast food once in a blue moon. || 我很少很少才吃一次速食。
+
+## out of the blue：突然、毫無預警
+從 a bolt from the blue（晴天霹靂，藍天裡突然打下來的雷）來的。中文可以對照「晴天霹靂」「突如其來」。
+> Out of the blue, my old boss called and offered me a job. || 我以前的老闆突然打來說要給我一份工作。
+
+## red tape：繁文縟節、官僚程序
+以前英國的政府和法律文件會用紅色的帶子綁起來，要辦事就得解開一捆捆紅帶子，所以 red tape 指拖拖拉拉的手續。
+> Getting a visa involves a lot of red tape. || 辦簽證有一大堆繁瑣的手續。
+
+## a white lie：善意的謊言
+白色代表「沒有惡意」，例如朋友煮的菜不好吃，你還是說好吃。
+> I told a white lie and said I loved the gift. || 我說了個善意的謊言，說我很喜歡那個禮物。
+
+## blue 和中文的「黃色」
+!: 中文說「黃色笑話、黃色電影」，英文要用 blue：a blue joke、a blue movie 是「低俗、帶色情的」。反過來，英文的 yellow 可以指「膽小」（He's yellow.＝他是膽小鬼），沒有色情的意思。直接把中文的「黃色」翻成 yellow，英文母語者會聽不懂，甚至以為你在罵人膽小。另外 feeling blue 是「心情低落」，跟色情無關，要看前後文。
+> I'm feeling a bit blue today. || 我今天心情有點低落。
+
+TIP: 顏色慣用語在不同文化意思常常不一樣：中文「眼紅」是紅色，英文是綠色；中文的「黃色」，英文是 blue。用之前先確認，別直接照中文翻。
+Q: 「他看到我的成績眼紅了」 || *He was green with envy when he saw my grades. || He was red with envy when he saw my grades. || He was yellow with envy when he saw my grades. || 英文的嫉妒是綠色。
+Q: 「我很少很少才去健身房」 || *I go to the gym once in a blue moon. || I go to the gym out of the blue. || I go to the gym in red tape. || once in a blue moon＝非常少見。
+Q: 中文的「黃色笑話」，英文比較常說？ || *a blue joke || a yellow joke || a green joke || 英文用 blue 表示低俗、帶色情。
+Q: 辦手續拖很久、文件很多，英文可以說？ || *There's a lot of red tape. || There's a lot of white lie. || There's a lot of blue moon. || red tape＝繁文縟節。
+Q: She called me out of the blue. 意思是？ || *她突然打給我 || 她在藍色房間打給我 || 她很傷心地打給我 || out of the blue＝突然。

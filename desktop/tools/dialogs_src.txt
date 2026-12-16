@@ -465,3 +465,19 @@ O: Yeah, I'll fix it and you'll get it next week. || 可以，我會改好，下
 R: *Great, thank you. Could you also send me the updated payslip? || 太好了，謝謝。也可以把更新後的薪資單寄給我嗎？ || Thanks, no need paper. || Just give me cash. || 拿到更新的薪資單才有書面紀錄；在澳洲雇主本來就要給員工薪資單。
 O: Sure, I'll email it to you. || 好，我會寄 email 給你。
 R: *Thanks, Mark. I appreciate it. || 謝謝你，Mark，感謝。 || Finally. || You should be careful. || 問題解決後道謝，保持好關係；如果之後還是一直少算，可以向 Fair Work Ombudsman（公平工作監察署）求助。
+
+=== hostel-checkin|背包客棧入住|🛏️|櫃檯人員 Jess
+你剛到雪梨，背著大背包走進預訂好的背包客棧（hostel）辦入住。
+
+O: Hi there, welcome! Checking in? || 嗨，歡迎！要辦入住嗎？
+R: *Yes, I have a booking under the name Sebastian. || 對，我有用 Sebastian 的名字訂房。 || Yes, room. || I want sleep. || 先報訂房的名字，櫃檯才能查到你的資料。
+O: Great, I've found you. Four nights in a six-bed dorm. Can I see your passport, please? || 好，找到了。六人房住四晚。可以看一下你的護照嗎？
+R: *Sure, here you go. || 當然，給你。 || Why you need it? || No passport. || 背包客棧入住通常要看護照，這很正常；here you go 是遞東西給別人時最自然的說法。
+O: Thanks. There's a 20-dollar key deposit. You'll get it back when you check out. || 謝謝。房卡押金 20 元，退房時會還你。
+R: *No worries. Can I pay by card? || 沒問題。可以刷卡嗎？ || 20 dollars is too much, no. || I don't give money. || 押金退房會還，問付款方式就好。
+O: Of course. Breakfast is from 7 to 10 in the kitchen downstairs, and check-out is at 10. || 當然可以。早餐在樓下廚房，7 點到 10 點；退房時間是 10 點。
+R: *Thanks. Is there somewhere I can leave my bag after check-out? || 謝謝。退房之後有地方可以寄放行李嗎？ || Thanks, bye. || 10 is too early. || 很多背包客退房後還要逛一天，先問行李寄放（luggage storage）很實用。
+O: Yep, we've got a luggage room. Just ask at reception. || 有，我們有行李間，到櫃檯說一聲就好。
+R: *Perfect. And what's the Wi-Fi password? || 太好了。那 Wi-Fi 密碼是什麼？ || Give me internet. || Wi-Fi? Wi-Fi? || 用完整的問句問，比只說一個字有禮貌多了。
+O: It's on the back of your key card. Enjoy your stay! || 寫在房卡背面。祝你住得愉快！
+R: *Thanks so much! || 非常感謝！ || OK. || Yes, I enjoy. || 簡單道謝就好；Enjoy your stay 的回答用 Thanks 最自然。

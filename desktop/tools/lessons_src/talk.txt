@@ -966,3 +966,31 @@ Q: 「我好像把手機忘在公車上了」 || *I think I left my phone on the
 Q: 問「有人交來一個皮夾嗎？」 || *Has anyone handed in a wallet? || Has anyone handed out a wallet? || Has anyone hand a wallet? || hand in＝交給（失物招領）。
 Q: 皮夾是被偷的，應該說？ || *My wallet was stolen. || My wallet was lost by someone. || My wallet stole. || 被偷用 stolen。
 Q: 要保險理賠，你需要跟警察要什麼？ || *a police report number || a police licence || a police card || 報案號碼＝police report number。
+
+=== customer-complaint|當客人時禮貌地抱怨、要求處理|🙋|初級
+東西壞了、餐點不對、服務有問題，在澳洲直接、客氣地說出來是很正常的。重點是：說清楚問題、說你希望怎麼處理。
+
+## 開頭先客氣
+> Sorry to bother you, but there's a problem with my order. || 不好意思打擾一下，我的餐點有點問題。
+> Excuse me, I think there might be a mistake on the bill. || 不好意思，帳單好像有錯。
+
+## 說清楚哪裡有問題
+> I ordered it without onion, but it has onion in it. || 我點的是不加洋蔥，但裡面有洋蔥。
+> I bought this kettle last week, and it's already stopped working. || 我上週買了這個熱水壺，已經壞了。
+
+## 說你希望怎麼處理
+> Could I get a refund, please? || 可以退錢給我嗎？
+> Would it be possible to swap it for a new one? || 可以換一個新的嗎？
+> Could I speak to the manager, please? || 可以請你們經理來嗎？
+
+## 澳洲的消費者保障
+在澳洲，商品有重大問題時，依照澳洲消費者法（Australian Consumer Law），商家通常要提供退款、換貨或維修，「恕不退換」的告示不能取消這個權利。記得保留收據。
+> I have the receipt here. || 我有帶收據。
+
+!: complain 是動詞，complaint 是名詞：I want to make a complaint.（我要投訴）。另外 This is terrible! 這種說法太衝，店員反而不想幫你；先說 Sorry to bother you 再講問題，效果好很多。
+
+TIP: 句型順序：客氣開場 → 說問題 → 說你要什麼（退款、換貨、修理）。語氣平靜、事情講具體，最容易得到處理。
+Q: 想客氣地開始抱怨，比較好的說法是？ || *Sorry to bother you, but there's a problem. || This is terrible! || You did it wrong! || 先客氣再說問題。
+Q: 「可以退錢給我嗎？」 || *Could I get a refund, please? || Could I get a return money? || Give me money back. || refund＝退款。
+Q: 「我要投訴」 || *I'd like to make a complaint. || I'd like to make a complain. || I'd like to complaint. || 名詞是 complaint。
+Q: 在澳洲商品有重大瑕疵，店家貼「恕不退換」，你？ || *依澳洲消費者法通常還是可以要求處理 || 一定不能退 || 只能自己修 || 澳洲消費者法的保障不能被告示取消。

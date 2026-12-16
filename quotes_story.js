@@ -379,6 +379,22 @@ export const STORIES = {
     ['The father uses simple examples, like salt dissolved in water. Again and again he ends with: "Thou art That."', '父親用簡單的例子，像是溶在水裡的鹽，每一次最後都說：「你就是那個。」'],
     ['It means that your deepest self and the source of everything are not two different things.', '意思是你最深處的自我，和萬物的本源，並不是兩個不同的東西。'],
   ] },
+  'Veni, vidi, vici': { book: 'plutarch', s: [
+    ['In 47 BC, Julius Caesar fought King Pharnaces of Pontus near the town of Zela, in today\'s Turkey.', '西元前 47 年，凱撒在澤拉附近（今天的土耳其）跟本都國王法納西斯作戰。'],
+    ['The war was over in about five days. Caesar sent a very short message to a friend in Rome: Veni, vidi, vici.', '這場仗大約五天就結束了。凱撒寫了一封很短的信給羅馬的朋友：「我來，我見，我征服。」'],
+    ['Plutarch says the three Latin words, with the same sound at the start and end, showed how fast the victory was.', '普魯塔克說，這三個開頭和結尾聲音都一樣的拉丁字，正好表現出勝利有多快。'],
+  ] },
+  'For heroes have the whole earth': { book: 'thucydides', s: [
+    ['In 431 BC, Athens and Sparta began a long war. At the end of the first year, Athens held a public funeral for its dead soldiers.', '西元前 431 年，雅典和斯巴達開戰。第一年結束時，雅典為陣亡的士兵舉行公祭。'],
+    ['The leader Pericles gave the funeral speech. He praised Athens as a free and open city worth dying for.', '領袖伯里克利發表悼詞，讚美雅典是一座自由開放、值得為它犧牲的城市。'],
+    ['He said that brave men are remembered not only by stones at home, but in the hearts of people everywhere.', '他說勇敢的人被記得，不只是靠家鄉的石碑，而是活在各地人們的心裡。'],
+    ['The historian Thucydides wrote the speech down in his history of the war.', '歷史學家修昔底德把這篇演說寫進了他的戰爭史。'],
+  ] },
+  'There is grandeur in this view of life': { book: 'origin-species', s: [
+    ['Charles Darwin spent more than twenty years collecting evidence before he published On the Origin of Species in 1859.', '達爾文花了二十多年蒐集證據，才在 1859 年出版《物種起源》。'],
+    ['Many people feared that his idea of natural selection made life seem cold and without meaning.', '很多人擔心他的天擇說會讓生命顯得冷冰冰、沒有意義。'],
+    ['In the very last paragraph, he answered: from simple beginnings, endless beautiful forms have evolved, and that is something grand.', '他在全書最後一段回答：從簡單的開端，演化出無窮無盡的美麗形式，這是很壯麗的事。'],
+  ] },
 };
 
 export const storyOf = (q) => {

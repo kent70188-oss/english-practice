@@ -818,3 +818,31 @@ Q: 「主管跟我說我明天放假」 || *My manager told me I had the next da
 Q: "Do you like Sydney?" 轉述成？ || *She asked if I liked Sydney. || She asked do I like Sydney? || She asked if did I like Sydney. || 問句轉述用 if＋一般語順。
 Q: "Where is the station?" 轉述成？ || *He asked where the station was. || He asked where was the station. || He asked where is the station? || 疑問詞後面用一般語順。
 Q: 哪一句可以不退時態？ || *She said she's from Japan.（她現在還是日本人） || She said she's tired yesterday. || He said he's at the party last week. || 說的事到現在還是真的才可以不退。
+
+=== suggest|提出建議：Let's…、Why don't we…、How about…?|💬|初級
+想約朋友做什麼、或給別人建議時，英文有幾個固定句型，後面接的動詞形式不一樣，要特別記。
+
+## Let's＋原形動詞
+> Let's go to the beach this weekend. || 這個週末我們去海邊吧。
+> Let's not take the bus. It's too slow. || 我們別搭公車了，太慢了。
+
+## Why don't we／you＋原形動詞？
+看起來是問句，其實是建議，不是問「為什麼不」。
+> Why don't we have lunch together? || 我們要不要一起吃午餐？
+> Why don't you ask your manager? || 你何不問問你的主管？
+
+## How about／What about＋V-ing 或名詞？
+> How about going for a walk? || 去散個步怎麼樣？
+> What about Thai food tonight? || 今晚吃泰國菜如何？
+
+## You could／You should＋原形動詞
+could 比較委婉，should 比較直接。
+> You could try the library. It's free. || 你可以試試圖書館，免費的。
+
+!: Why don't you…? 用溫和的語氣說是建議，但如果語氣很衝，可能聽起來像在責怪對方「你為什麼不做」。給建議時語氣放輕，或改用 Maybe you could… 比較保險。
+
+TIP: 最容易錯的是 How about 後面：要接 going（V-ing），不能說 How about go。Let's 和 Why don't we 後面則接原形動詞。
+Q: 「我們去看電影吧」 || *Let's see a movie. || Let's seeing a movie. || Let's to see a movie. || Let's＋原形動詞。
+Q: 「去喝杯咖啡怎麼樣？」 || *How about getting a coffee? || How about get a coffee? || How about to get a coffee? || How about＋V-ing。
+Q: 「你何不問問房東？」 || *Why don't you ask the landlord? || Why don't you asking the landlord? || Why you don't ask the landlord? || Why don't you＋原形動詞。
+Q: 想委婉地給建議，比較好的說法是？ || *Maybe you could call them. || You must call them now. || Call them! || Maybe you could… 最委婉。
