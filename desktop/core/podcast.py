@@ -72,7 +72,7 @@ FEEDS = [
     {"id": "real-eng-conv", "group": "general", "name": "Real English Conversations（職場、新移民英語）", "level": "中級", "url": "itunes:977345837|Real English Conversations|real english"},
     {"id": "plain-english", "group": "general", "name": "Plain English（慢速時事＋一個片語，每週一、四）", "level": "初中級", "url": "itunes:1327149893|Plain English|plain english"},
     {"id": "speak-now", "group": "general", "name": "Speak English Now（小故事＋問答練口說，約 15 分鐘）", "level": "初中級", "url": "itunes:1216879060|Speak English Now|speak english now"},
-    {"id": "culips", "group": "general", "name": "Culips Everyday English（日常對話、慢速版 Simplified Speech，每週更新）", "level": "中級", "url": "itunes:279999557|Culips|culips"},
+    {"id": "culips", "group": "general", "name": "Culips Everyday English（日常對話、慢速版 Simplified Speech，每週更新）", "level": "中級", "url": "https://feeds.feedburner.com/EslCulips"},
     {"id": "levelup", "group": "general", "name": "Level Up English（英式英文、片語動詞，每週更新）", "level": "中級", "url": "itunes:1459642847|Level Up English|level up english"},
     {"id": "easy-fm", "group": "general", "name": "Easy English（兩位主持人的日常英文對話，約 20 分鐘）", "level": "初中級", "url": "itunes-search:Easy English Learn English with everyday conversations|everyday conversations"},
     {"id": "easy-oliver", "group": "general", "name": "Easy English Podcast（Oliver 慢慢說、說清楚）", "level": "初中級", "url": "itunes-search:Easy English Podcast Learn English Through Listening|through listening"},
