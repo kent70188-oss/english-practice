@@ -495,3 +495,36 @@ Q: 「我還在學怎麼做」（新工作） || *I'm still learning the ropes. 
 Q: 「整體來說，這份工作不錯」 || *By and large, the job is good. || All hands on deck, the job is good. || Plain sailing, the job is good. || by and large＝大致上。
 Q: 「拿到簽證之後就很順利了」 || *After I got my visa, it was plain sailing. || After I got my visa, I rocked the boat. || After I got my visa, it was all hands on deck. || plain sailing＝順利。
 Q: 不想在公司惹麻煩，可以說？ || *I don't want to rock the boat. || I don't want to learn the ropes. || I don't want plain sailing. || rock the boat＝打破現狀、惹事。
+
+=== number-idioms|有數字的慣用語|🔢|中級
+英文很多慣用語裡藏著數字，但意思跟數字本身沒什麼關係。很多由來都沒有定論，下面會標出來。
+
+## on cloud nine：高興得飛上天
+意思是非常快樂。為什麼是「第九朵雲」說法不一，網路上流傳的「氣象局雲層分類」說法沒有可靠證據。中文可以對照「樂翻天」「飄飄然」。
+> She's been on cloud nine since she got the job offer. || 她拿到工作錄取之後就一直開心得不得了。
+
+## at sixes and sevens：亂七八糟、沒頭緒
+很古老的說法，14 世紀英國詩人喬叟的作品裡就有類似的「把世界押在六和七上」，原本可能跟擲骰子有關。中文剛好也說「亂七八糟」「七上八下」。
+> We moved in yesterday, so everything is still at sixes and sevens. || 我們昨天才搬進來，所以東西還是亂七八糟的。
+
+## back to square one：回到原點
+意思是事情失敗，要從頭再來。由來說法不一，常見的解釋有棋盤遊戲、早期廣播足球轉播的球場格子圖，但都沒有定論。中文可以對照「從頭來過」「打回原形」。
+> The landlord said no, so we're back to square one with finding a place. || 房東拒絕了，所以找房子的事又回到原點。
+
+## second nature：第二天性、變成習慣
+意思是練到不用想就會做。古希臘的亞里斯多德就說過習慣像是「第二天性」。中文可以對照「熟能生巧」「習慣成自然」。
+> After a month in Australia, driving on the left became second nature. || 在澳洲一個月後，靠左開車已經變成習慣了。
+
+## a third wheel：電燈泡
+兩個人約會時，跟在旁邊的第三個人。早期英文說 fifth wheel（多餘的第五個輪子），後來才變成 third wheel，由來說法不一。中文就說「電燈泡」。
+> I don't want to be a third wheel, so you two go to the movie without me. || 我不想當電燈泡，你們兩個去看電影就好。
+
+## dressed to the nines：盛裝打扮
+意思是穿得非常正式、漂亮。為什麼是 nines 說法不一。中文可以對照「盛裝出席」「打扮得光鮮亮麗」。
+> Everyone was dressed to the nines for the Melbourne Cup. || 大家都為了墨爾本盃賽馬日盛裝打扮。
+
+TIP: 數字慣用語不能逐字翻，要整句記。聽到 nine、six、square one 這些詞出現在奇怪的地方，就要想到可能是慣用語。
+Q: 「她開心得不得了」 || *She's on cloud nine. || She's at sixes and sevens. || She's back to square one. || on cloud nine＝非常開心。
+Q: 「計畫失敗，又要從頭來」 || *We're back to square one. || We're on cloud nine. || It's second nature. || back to square one＝回到原點。
+Q: 「我不想當電燈泡」 || *I don't want to be a third wheel. || I don't want to be second nature. || I don't want to be at sixes and sevens. || third wheel＝電燈泡。
+Q: 「家裡還是亂七八糟」 || *Everything is still at sixes and sevens. || Everything is still on cloud nine. || Everything is dressed to the nines. || at sixes and sevens＝亂七八糟。

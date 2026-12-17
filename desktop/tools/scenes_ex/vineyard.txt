@@ -1,0 +1,30 @@
+grape|We picked grapes from sunrise until lunch. || 我們從日出一直採葡萄到中午。
+vine|Be careful not to damage the vine when you cut the bunch. || 剪葡萄串的時候小心不要弄傷葡萄藤。
+winery|The winery buys all the grapes from this farm. || 這間酒莊收購這個農場所有的葡萄。
+secateurs|Keep your secateurs sharp and clean. || 修枝剪要保持鋒利、乾淨。
+bucket|Fill the bucket, then empty it into the bin. || 把水桶裝滿，再倒進大採收箱。
+bin|Each full bin weighs about half a tonne. || 每個裝滿的大採收箱大約半公噸重。
+basket|Put the best bunches in this basket. || 把最好的葡萄串放進這個籃子。
+tractor|The tractor comes down the row to collect the bins. || 拖拉機會開進這一排來收採收箱。
+row|You start at the end of row twelve. || 你從第十二排的尾端開始。
+post|The wire is tied to a wooden post at the end of each row. || 鐵線綁在每一排尾端的木樁上。
+wire|Don't pull the wire too hard. || 鐵線不要拉太用力。
+prune|In winter we prune the vines to get them ready for spring. || 冬天我們修剪葡萄藤，讓它們準備好迎接春天。
+pick|How many buckets can you pick in an hour? || 你一小時可以採幾桶？
+leaf|Remove a few leaves so the grapes get more sun. || 拔掉一些葉子，讓葡萄多曬點太陽。
+harvest|The harvest usually starts in February. || 採收通常從二月開始。
+shift|Our shift starts at six to avoid the afternoon heat. || 我們的班六點開始，避開下午的高溫。
+rate|What's the hourly rate for pruning? || 修剪的時薪是多少？
+piece|Picking is paid by piece rate, so faster workers earn more. || 採收是按件計酬，所以動作快的人賺比較多。
+hat|Wear a hat with a wide brim. || 戴一頂寬邊帽。
+sunglasses|My sunglasses help a lot with the glare. || 太陽眼鏡幫我擋掉很多刺眼的光。
+gloves|Thin gloves protect your hands from the sticky juice. || 薄手套可以保護你的手不被黏黏的葡萄汁弄髒。
+heat|Work stops when the heat goes over forty degrees. || 氣溫超過四十度就停工。
+hydrated|Drink water every half hour to stay hydrated. || 每半小時喝水，保持身體水分充足。
+bee|Bees love the sweet grapes, so move slowly. || 蜜蜂很愛甜甜的葡萄，所以動作要慢。
+spider|There was a spider web between the vines. || 葡萄藤之間有一張蜘蛛網。
+cut|Clean the cut on your finger and put a plaster on it. || 把手指上的割傷清乾淨，貼上 OK 繃。
+supervisor|Ask the supervisor if you're not sure which bunches to pick. || 如果不確定要採哪些串，就問領班。
+ute|The supervisor drives a white ute around the farm. || 領班開著一台白色小貨卡在農場裡巡。
+break|We get a ten-minute break every two hours. || 我們每兩小時有十分鐘的休息時間。
+season|The grape season only lasts about two months. || 葡萄產季大概只有兩個月。

@@ -529,3 +529,19 @@ O: No, it goes straight there. Just remember there's an extra station fee at the
 R: *Thanks for letting me know. Do I tap off when I get there? || 謝謝提醒。到站要再感應一次卡嗎？ || OK fee. || Why fee? Too expensive. || 澳洲很多交通卡上車和下車都要感應（tap on、tap off），忘了 tap off 可能被扣最高的車資。
 O: Yes, always tap on and tap off. Have a good flight! || 對，上下車都要感應。祝你一路順風！
 R: *Thanks, have a good day! || 謝謝，祝你有美好的一天！ || Bye bye. || OK. || 對方祝你一路順風，回一句祝福最有禮貌。
+
+=== more-hours|跟主管要求多排一點班|📅|店經理 Rachel
+你在超市打工，最近班太少、錢不夠用，想跟經理談能不能多排幾班。
+
+O: Hey, you wanted to see me? || 嗨，你找我？
+R: *Yes, thanks for your time. Do you have a minute to talk about my roster? || 對，謝謝你撥時間。你有空聊一下我的班表嗎？ || I want money. || Why so few shifts? || 先謝謝對方撥時間，再說明要談的主題，態度有禮又清楚。
+O: Sure. What's up? || 好啊，怎麼了？
+R: *I'm only getting about twelve hours a week at the moment. I was wondering if I could pick up some extra shifts. || 我現在一週大概只有十二小時，想問能不能多排幾班。 || Give me more hours now. || Twelve is bad. || I was wondering if… 是很委婉的請求句型；pick up shifts 是「多接幾班」。
+O: I see. When are you available? || 了解。你什麼時候有空？
+R: *I'm free any weekday, and I can also do early mornings or weekends. || 平日都可以，早班或週末也可以。 || Anytime, whatever. || Not Monday, not Friday, not morning… || 把能上班的時間說得越具體、越有彈性，主管越好排。
+O: That helps. Tom's going on holiday next month, so I might be able to give you some of his shifts. || 這樣很有幫助。Tom 下個月要休假，我也許可以把他的一些班給你。
+R: *That would be great. I'm also happy to be called in if someone's sick. || 那太好了。如果有人請病假，臨時叫我來我也可以。 || Only Tom's shifts? || Great, give me all. || 主動說可以臨時補班（be called in），主管會記得你。
+O: Good to know. I'll put you on the list. || 好，我把你加進名單。
+R: *Thanks, I really appreciate it. Could you let me know by the end of the week? || 謝謝，真的很感激。可以在這週結束前告訴我嗎？ || OK. When? Tell me tomorrow. || Promise? || 禮貌地約一個時間點，比一直追問好。
+O: No worries, I'll have next month's roster done by Friday. || 沒問題，我週五前會把下個月的班表排好。
+R: *Perfect. Thanks again, Rachel. || 太好了，再次謝謝你，Rachel。 || Bye. || Don't forget! || 最後叫對方名字道謝，讓談話好好收尾。

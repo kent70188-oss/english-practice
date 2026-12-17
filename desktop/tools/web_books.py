@@ -111,6 +111,8 @@ BOOKS = [
     ("grimm", 2591, "Grimm's Fairy Tales", "格林童話", "格林兄弟（Edgar Taylor、Marian Edwardes 英譯）", "初中級", "白雪公主、灰姑娘、糖果屋、小紅帽……六十多篇德國童話，英文簡單。"),
     ("andersen", 1597, "Andersen's Fairy Tales", "安徒生童話", "安徒生（H. P. Paull 英譯）", "初中級", "醜小鴨、國王的新衣、賣火柴的小女孩、小美人魚，丹麥作家安徒生的童話。"),
     ("popol-vuh", 56550, "The Popol Vuh", "波波爾・烏：馬雅聖書", "Lewis Spence（1908）", "中高級", "中美洲馬雅基切族的創世神話：諸神用泥土、木頭、最後用玉米造人，還有英雄雙胞胎打敗冥界之神。"),
+    ("herodotus", 2707, "The History of Herodotus, Volume 1", "希羅多德歷史（上）", "G. C. Macaulay 譯（1890）", "高級", "「歷史之父」希羅多德寫希臘和波斯的戰爭，一路講到埃及、巴比倫、斯基泰各民族的風俗和傳說，像一本古代世界的旅遊見聞錄。上冊是第一到四卷。"),
+    ("herodotus-2", 2456, "The History of Herodotus, Volume 2", "希羅多德歷史（下）", "G. C. Macaulay 譯（1890）", "高級", "下冊是第五到九卷：馬拉松戰役、溫泉關三百壯士、薩拉米斯海戰，希臘城邦怎麼擋下波斯大軍。"),
     ("mabinogion", 5160, "The Mabinogion", "馬比諾吉昂：威爾斯傳說", "Lady Charlotte Guest 譯（1838–1849）", "中高級", "中世紀威爾斯的傳說故事集：亞瑟王的騎士、泉水夫人、魔法和變形，是凱爾特神話最重要的來源之一。"),
     ("moby-dick", 2701, "Moby-Dick; or, The Whale", "白鯨記", "Herman Melville（1851）", "高級", "水手以實瑪利跟著亞哈船長出海捕鯨，船長一心要向咬斷他腿的白鯨報仇。開頭那句 Call me Ishmael 是英文小說最有名的第一句之一。"),
     ("leaves-grass", 1322, "Leaves of Grass", "草葉集", "Walt Whitman（1855–1892）", "高級", "美國詩人惠特曼一生不斷增補的詩集，用自由詩歌頌普通人、身體、大自然和民主，包括〈自我之歌〉和悼念林肯的〈啊，船長！我的船長！〉。"),
@@ -185,8 +187,8 @@ KIND['candle'] = '科學經典'
 REGION['candle'] = '歐洲'
 KIND["white-snake"] = "民間故事與奇譚"
 REGION["white-snake"] = "中國"
-KIND.update({"mabinogion": "神話與史詩", "moby-dick": "經典小說", "leaves-grass": "經典詩歌", "cellini": "傳記與自傳", "koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
-REGION.update({"mabinogion": "歐洲", "moby-dick": "美洲", "leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
+KIND.update({"herodotus": "歷史經典", "herodotus-2": "歷史經典", "mabinogion": "神話與史詩", "moby-dick": "經典小說", "leaves-grass": "經典詩歌", "cellini": "傳記與自傳", "koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
+REGION.update({"herodotus": "歐洲", "herodotus-2": "歐洲", "mabinogion": "歐洲", "moby-dick": "美洲", "leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
 KIND['divine-comedy'] = '經典詩歌'
 REGION['divine-comedy'] = '歐洲'
 KIND['persian-lit'] = '經典詩歌'
@@ -543,7 +545,7 @@ def build_collection(root, bid):
 
 # 有些書的章節標題格式比較特別：(額外的標題規則, 版本)；改了規則就把版本加 1，那本書會重新下載切章節
 CAPS = r"^[A-Z][A-Z'’\"“” ,.!?&-]{3,60}$"  # 全大寫的篇名（短篇集：THE HAPPY PRINCE、MOWGLI'S BROTHERS）
-SPECIAL = {"tao-te-ching": ("PARA:numseq", 3), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 5), "red-chamber-2": (None, 5), "koran": (None, 2), "russian-fairy": (None, 2), "leaves-grass": (None, 2), "cellini": (None, 2), "hamlet": (None, 2), "macbeth": (None, 2), "romeo-juliet": (None, 2), "king-lear": (None, 2), "midsummer": (None, 2), "merchant-venice": (None, 2), "julius-caesar": (None, 2),
+SPECIAL = {"tao-te-ching": ("PARA:numseq", 3), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 5), "red-chamber-2": (None, 5), "koran": (None, 2), "russian-fairy": (None, 2), "leaves-grass": (None, 3), "cellini": (None, 3), "hamlet": (None, 2), "macbeth": (None, 2), "romeo-juliet": (None, 2), "king-lear": (None, 2), "midsummer": (None, 2), "merchant-venice": (None, 2), "julius-caesar": (None, 2),
            "treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-million": (CAPS, 1), "apology": (CAPS, 1),
            # 第一次用純文字切錯的，改用 HTML 版重抓（版本 2）
            "happy-prince": (None, 2), "jungle-book": (None, 2), "meditations": (None, 2), "tolstoy": (None, 2), "chekhov": (None, 2),
@@ -576,9 +578,10 @@ def strip_gutenberg(t):
     a = re.search(r"\*\*\*\s*START OF (THE|THIS) PROJECT GUTENBERG.*?\*\*\*", t, re.I)
     b = re.search(r"\*\*\*\s*END OF (THE|THIS) PROJECT GUTENBERG", t, re.I)
     t = t[a.end() if a else 0:b.start() if b else len(t)]
-    m = re.search(r"^.*\*END\*.*$", t[:60000], re.M)  # 舊版古騰堡的「小字說明」結尾（*END*THE SMALL PRINT!…、Ver.10/04/01*END*）
-    if m and re.search(r"small print", t[:m.start()], re.I):
-        t = t[m.end():]
+    # 舊版古騰堡的「小字說明」結尾（*END*THE SMALL PRINT!…*Ver.10/04/01*END*，可能斷成兩行）：切到最後一個 *END* 之後
+    ms = [m for m in re.finditer(r"^.*\*END\*.*$", t[:60000], re.M) if re.search(r"small print", t[:m.end()], re.I)]
+    if ms:
+        t = t[ms[-1].end():]
     return t
 
 
@@ -775,7 +778,7 @@ def tidy_chapters(bid, chaps, title=""):
                 out[-1]["words"] += c["words"]
             else:
                 out.append(c)
-        chaps = out
+        chaps = split_big(out)
     return chaps
 
 

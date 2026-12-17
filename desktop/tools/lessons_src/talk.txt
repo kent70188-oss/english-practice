@@ -1044,3 +1044,28 @@ TIP: 打工度假只待幾個月的話，選不綁約（no lock-in contract）�
 Q: 「網路一直斷線」 || *The internet keeps dropping out. || The internet keeps falling down. || The internet is always broke. || 斷線用 drop out。
 Q: 「有綁約嗎？」 || *Is there a contract? || Is there a lock? || Do I marry this plan? || 綁約是 contract。
 Q: 「有附數據機嗎？」 || *Is the modem included? || Is the modem free inside? || Modem have? || 有沒有附用 included。
+
+=== scam-calls|小心詐騙電話和簡訊|🚨|中級
+在澳洲也常有人假冒政府機關（例如 ATO 稅務局、移民局）、銀行或快遞公司打電話、傳簡訊騙錢。學會怎麼拒絕、怎麼確認，比英文好不好更重要。
+
+## 常見的詐騙說法
+> This is the ATO. You owe tax and will be arrested today unless you pay now. || 這裡是稅務局，你欠稅，今天不付錢就會被逮捕。
+> Your parcel is on hold. Click this link to pay a small fee. || 你的包裹被扣住了，點這個連結付一點費用。
+> We've noticed suspicious activity on your account. Please confirm your PIN. || 我們發現你的帳戶有可疑活動，請確認你的密碼。
+真的政府機關和銀行不會要你用禮物卡、加密貨幣付款，也不會在電話裡問你的密碼。
+
+## 怎麼回應
+> I'm not comfortable giving that information over the phone. || 我不方便在電話裡給這些資料。
+> I'll call the bank back on the official number. || 我會用官方電話打回銀行。
+> Please don't call me again. || 請不要再打給我。
+
+## 確認和回報
+> Can you give me your name and a reference number? || 可以給我你的名字和案件編號嗎？
+> I'd like to report a scam call. || 我想檢舉一通詐騙電話。
+
+!: 對方說 Don't hang up 或 This is urgent，越急越要小心。英文裡 urgent（緊急）、arrest（逮捕）、gift card（禮物卡）這幾個字一起出現，幾乎一定是詐騙。
+
+TIP: 遇到可疑的電話，直接掛掉，再自己上官方網站查電話打回去確認。澳洲政府的 Scamwatch 網站可以查最新的詐騙手法和檢舉。
+Q: 對方要你在電話裡說銀行密碼，你可以說？ || *I'm not comfortable giving that information over the phone. || OK, my PIN is… || Wait, I'll find it. || 不要在電話裡給密碼。
+Q: 「我會用官方電話打回去」 || *I'll call back on the official number. || I'll call you back on this number. || I'll call back the number you text me. || 用官方公布的號碼，不要用對方給的。
+Q: 哪一個最可能是詐騙？ || *Pay with gift cards now or you'll be arrested. || Your appointment is tomorrow at 10. || Your order has been delivered. || 要你用禮物卡付款加上威脅，就是詐騙。

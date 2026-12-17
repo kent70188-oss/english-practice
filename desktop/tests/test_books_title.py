@@ -101,3 +101,5 @@ def test_tidy_chapters_book_prefix_and_numbers():
 def test_strip_old_small_print():
     t = "*** START OF THE PROJECT GUTENBERG EBOOK X ***\n**The Project Gutenberg Etext**\nSMALL PRINT! FOR PUBLIC DOMAIN ETEXTS\nblah\nVer.10/04/01*END*\nReal text here.\n*** END OF THE PROJECT GUTENBERG EBOOK X ***"
     assert w.strip_gutenberg(t).strip() == "Real text here."
+    t2 = "header\n*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*\nVer.10/04/01*END*\nThis etext was produced by X.\nReal."
+    assert w.strip_gutenberg(t2).strip().startswith("This etext")

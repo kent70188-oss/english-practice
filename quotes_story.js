@@ -450,6 +450,21 @@ export const STORIES = {
     ['A Belgian scholar had asked him how Japanese children learned right and wrong without religious classes at school.', '有一位比利時學者問他：日本學校沒有宗教課，孩子怎麼學是非對錯？'],
     ['His answer was this book, which explains the samurai virtues, beginning with rectitude.', '他的回答就是這本書，從「義」開始介紹武士的各種品德。'],
   ] },
+  'Be not proud because thou art learned': { book: 'ptahhotep', s: [
+    ['Ptah-hotep was a high official of an Egyptian king more than four thousand years ago.', '普塔霍特普是四千多年前一位埃及國王手下的高官。'],
+    ['When he grew old, he asked the king to let him teach his son how to live and work wisely.', '他年老時，請求國王讓他把做人做事的道理傳給兒子。'],
+    ['His very first lesson is about humility: no one ever reaches the end of learning.', '他的第一課就是謙虛：沒有人能把學問學到盡頭。'],
+  ] },
+  'Fair speech is more rare than the emerald': { book: 'ptahhotep', s: [
+    ['This line comes from the same ancient Egyptian book of advice.', '這句也出自同一本古埃及箴言。'],
+    ['In Egypt, people sometimes found green stones among ordinary pebbles.', '在埃及，人們有時會在普通的小石子裡找到綠色的寶石。'],
+    ['Ptah-hotep meant that wise words are precious, and that they can come from anyone, even the humblest people.', '普塔霍特普的意思是：智慧的話很珍貴，而且可能出自任何人，連最卑微的人也一樣。'],
+  ] },
+  'Whoso shall offer Me in faith and love': { book: 'gita', s: [
+    ['The Bhagavad Gita is a conversation between Prince Arjuna and the god Krishna on a battlefield.', '《薄伽梵歌》是王子阿周那和天神黑天在戰場上的一段對話。'],
+    ['It is part of the great Indian epic, the Mahabharata.', '它是印度大史詩《摩訶婆羅多》的一部分。'],
+    ['In chapter nine, Krishna explains that even the simplest gift is welcome if it is given with love.', '在第九章，黑天說明：只要帶著愛心獻上，再簡單的禮物都會被接受。'],
+  ] },
 };
 
 export const storyOf = (q) => {

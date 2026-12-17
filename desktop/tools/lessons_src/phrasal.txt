@@ -509,3 +509,29 @@ TIP: 電話客服常說 Please hold.（請稍候），跟 hold on 意思一樣�
 Q: 「抱歉，我被塞車耽誤了」 || *Sorry, I got held up in traffic. || Sorry, I got held on in traffic. || Sorry, I got held back in traffic. || 耽誤是 held up。
 Q: 「等一下，我找一下鑰匙」 || *Hold on, I'm looking for my keys. || Hold off, I'm looking for my keys. || Hold back, I'm looking for my keys. || 等一下是 hold on。
 Q: 「我們先不要做決定」 || *Let's hold off on deciding. || Let's hold up on deciding. || Let's hold on deciding. || 延後是 hold off。
+
+=== cut-phrasal|cut 的片語動詞|✂️|中級
+cut 是「切、剪」，加上小字以後，常用來說減少、打斷、斷掉。
+
+## cut down (on)：減少
+> I'm trying to cut down on coffee. || 我在試著少喝咖啡。
+> We need to cut down our spending this month. || 這個月我們要減少開銷。
+
+## cut off：切斷、斷線
+> We got cut off in the middle of the call. || 我們講電話講到一半斷線了。
+> They'll cut off the electricity if you don't pay the bill. || 如果你不繳電費，他們會斷電。
+
+## cut in：插話、插隊
+> Sorry to cut in, but can I ask a quick question? || 抱歉打斷一下，我可以問個小問題嗎？
+> A car cut in right in front of me on the highway. || 高速公路上有一台車突然切到我前面。
+
+## cut out：剪下；戒掉；（機器）突然停掉
+> I've cut out sugar completely. || 我已經完全戒掉糖了。
+> The engine keeps cutting out. || 引擎一直熄火。
+
+!: cut 在英國、澳洲口語也可以是「很難過、很受傷」：I was really cut up about it（我對那件事很難過）。cut up 字面是「切碎」，意思差很多，看上下文判斷。
+
+TIP: cut down 是「慢慢減少」，cut out 是「完全拿掉」：cut down on sugar（少吃糖）、cut out sugar（不吃糖）。
+Q: 「我在試著少吃速食」 || *I'm trying to cut down on fast food. || I'm trying to cut in fast food. || I'm trying to cut off on fast food. || 減少是 cut down on。
+Q: 「電話講到一半斷了」 || *We got cut off. || We got cut in. || We got cut down. || 斷線是 cut off。
+Q: 「抱歉打斷一下」 || *Sorry to cut in. || Sorry to cut out. || Sorry to cut down. || 插話是 cut in。

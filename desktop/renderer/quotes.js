@@ -91,6 +91,9 @@ export const QUOTES = [
   { q: 'The journey of a thousand li commenced with a single step.', who: '老子', src: '《道德經》第六十四章「千里之行，始於足下」（James Legge 1891 年英譯）', zh: '千里之行，始於足下。', bg: '老子說，再大的事都是從很小的地方開始：合抱的大樹從小芽長起，九層高臺從一堆土蓋起。所以要在事情還小、還容易的時候就著手。li（里）是中國的長度單位。', w: [['journey', '旅程'], ['commence', '開始（正式用字）'], ['single', '單一的']] },
   { q: 'Once upon a time, I, Chuang Tzŭ, dreamt I was a butterfly.', who: '莊子', src: '《莊子・齊物論》「昔者莊周夢為胡蝶」（Herbert A. Giles 1889 年英譯）', zh: '從前，我莊周夢見自己變成一隻蝴蝶。', bg: '莊子醒來後分不清：是莊周夢見自己變成蝴蝶，還是蝴蝶夢見自己變成莊周？他用這個故事說明，我們以為很清楚的界線（人和物、夢和醒）其實沒有那麼絕對。', w: [['dream', '做夢（過去式 dreamt／dreamed）'], ['butterfly', '蝴蝶'], ['once upon a time', '從前']] },
   { q: 'Rectitude is the power of deciding upon a certain course of conduct in accordance with reason, without wavering.', who: '新渡戶稻造（引一位武士的話）', src: '新渡戶稻造《武士道》第三章〈義〉，1900 年（英文原著）', zh: '義，就是依照道理決定該怎麼做，而且毫不動搖的能力。', bg: '新渡戶稻造用英文寫《武士道》，向西方人介紹日本武士的道德。他在〈義〉這一章引用一位有名武士的定義，說「義」是武士道最重要的品德。', w: [['rectitude', '正直、正義'], ['conduct', '行為'], ['waver', '動搖、猶豫']] },
+  { q: 'Be not proud because thou art learned; but discourse with the ignorant man, as with the sage.', who: '普塔霍特普（Ptah-hotep）', src: '《普塔霍特普箴言》，古埃及約西元前 2400 年（Battiscombe Gunn 1906 年英譯）', zh: '不要因為自己有學問就驕傲；跟無知的人談話，要像跟智者談話一樣。', bg: '這是現存最古老的智慧書之一，據說是古埃及一位宰相老了以後，寫給接班兒子的做人道理。第一條就是要謙虛，因為學問永遠學不完。thou art 是古英文的 you are。', w: [['proud', '驕傲的'], ['learned', '有學問的（讀作 LER-nid）'], ['sage', '智者']] },
+  { q: 'Fair speech is more rare than the emerald that is found by slave-maidens on the pebbles.', who: '普塔霍特普（Ptah-hotep）', src: '《普塔霍特普箴言》，古埃及約西元前 2400 年（Battiscombe Gunn 1906 年英譯）', zh: '好的言語比綠寶石還難得，而綠寶石卻是女僕在小石子堆裡就能撿到的。', bg: '普塔霍特普說，好話很珍貴，但不只屬於有學問的人：就像寶石可能被最普通的人在路邊撿到，智慧的話也可能出自任何人口中。', w: [['fair', '（古）美好的'], ['emerald', '綠寶石'], ['pebble', '小石子']] },
+  { q: 'Whoso shall offer Me in faith and love a leaf, a flower, a fruit, water poured forth, that offering I accept.', who: '《薄伽梵歌》', src: '《薄伽梵歌》第九章（Edwin Arnold 1885 年英譯 The Song Celestial）', zh: '凡是帶著信心和愛，獻給我一片葉、一朵花、一顆果子或一點水的人，我都接受那份供品。', bg: '在《薄伽梵歌》裡，黑天（Krishna）對王子阿周那說：獻給神的東西貴不貴重不重要，重要的是心意。這句話常被用來說明印度教「虔誠之道」的精神。', w: [['offer', '獻上'], ['faith', '信心、信仰'], ['offering', '供品']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -110,7 +113,7 @@ const COUNTRY = {
   '美國菲利普斯中學（Phillips Academy、Phillips Exeter Academy）校訓': '美國', '哈佛大學校訓': '美國',
   'William Shakespeare': '英國', 'John Donne': '英國', 'Jane Austen': '英國', 'Isaac Newton': '英國', 'Emmeline Pankhurst 與婦女社會政治聯盟': '英國',
   'Elizabeth I': '英國', 'Charles Dickens': '英國', 'Oscar Wilde': '愛爾蘭',
-  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', '老子': '中國', '莊子': '中國', '新渡戶稻造（引一位武士的話）': '日本', 'Francis Bacon': '英國', 'Hippocrates': '古希臘', 'Alexandre Dumas': '法國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
+  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', '普塔霍特普（Ptah-hotep）': '古埃及', '《薄伽梵歌》': '印度', '老子': '中國', '莊子': '中國', '新渡戶稻造（引一位武士的話）': '日本', 'Francis Bacon': '英國', 'Hippocrates': '古希臘', 'Alexandre Dumas': '法國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
   'Leo Tolstoy': '俄國', 'Fyodor Dostoevsky': '俄國', 'Anton Chekhov': '俄國',
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',

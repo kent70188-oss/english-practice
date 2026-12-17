@@ -1454,6 +1454,38 @@ SCENES = [
 ⚠️|slippery|adj.|滑的
 🔥|burn|v.|燙傷；燒焦
 """),
+    ("vineyard", "au", "葡萄園打工", "🍇", "葡萄園採收、修剪：工具、天氣、按件計酬", """
+🍇|grape|n.|葡萄
+🌿|vine|n.|葡萄藤
+🍷|winery|n.|酒莊
+✂️|secateurs|n.|修枝剪（澳洲、英國說法）
+🪣|bucket|n.|水桶
+📦|bin|n.|大採收箱
+🧺|basket|n.|籃子
+🚜|tractor|n.|拖拉機
+🌾|row|n.|一排（葡萄樹的行）
+🪵|post|n.|樁子
+🧵|wire|n.|鐵線
+🌱|prune|v.|修剪
+🤲|pick|v.|採摘
+🍃|leaf|n.|葉子
+🌞|harvest|n.|採收；採收期
+⏰|shift|n.|班
+💵|rate|n.|費率、工資標準
+📏|piece|n.|按件（piece rate 按件計酬）
+🧢|hat|n.|帽子
+🕶️|sunglasses|n.|太陽眼鏡
+🧤|gloves|n.|手套
+🥵|heat|n.|炎熱
+💧|hydrated|adj.|有補充水分的
+🐝|bee|n.|蜜蜂
+🕷️|spider|n.|蜘蛛
+🩹|cut|n.|割傷
+🧑‍🌾|supervisor|n.|領班、主管
+🚐|ute|n.|小貨卡（澳洲說法）
+☕|break|n.|休息時間
+🍂|season|n.|季節；產季
+"""),
     ("computer", "home", "電腦與手機", "💻", "用電腦、手機：密碼、檔案、上網、出問題", """
 💻|laptop|n.|筆記型電腦
 🔌|charger|n.|充電器
