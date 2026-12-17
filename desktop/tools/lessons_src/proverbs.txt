@@ -528,3 +528,37 @@ Q: 「她開心得不得了」 || *She's on cloud nine. || She's at sixes and se
 Q: 「計畫失敗，又要從頭來」 || *We're back to square one. || We're on cloud nine. || It's second nature. || back to square one＝回到原點。
 Q: 「我不想當電燈泡」 || *I don't want to be a third wheel. || I don't want to be second nature. || I don't want to be at sixes and sevens. || third wheel＝電燈泡。
 Q: 「家裡還是亂七八糟」 || *Everything is still at sixes and sevens. || Everything is still on cloud nine. || Everything is dressed to the nines. || at sixes and sevens＝亂七八糟。
+
+=== sports-idioms|從運動來的慣用語|🏏|中級
+英文很多慣用語來自運動。澳洲和英國人特別常用板球（cricket）的說法，美國人則愛用棒球。
+
+## The ball is in your court.：輪到你決定了
+來自網球：球打到你這邊，就該你回擊了。意思是「我已經做完我能做的，接下來看你」。中文可以對照「球在你手上」「看你的了」。
+> I've sent my application. Now the ball is in their court. || 我已經送出申請了，現在就看他們了。
+
+## move the goalposts：中途改規則
+來自足球：比賽中把球門移走，對方怎麼踢都進不了。意思是事情做到一半，對方突然改標準。中文可以對照「出爾反爾」「臨時改規則」。
+> My boss keeps moving the goalposts. First it was ten pages, now it's twenty. || 我老闆一直改要求，先說十頁，現在又要二十頁。
+
+## a level playing field：公平的競爭環境
+球場如果一邊高一邊低，低的那邊比較吃虧。平的球場代表大家條件一樣。中文可以對照「公平競爭」。
+> The new rules should create a level playing field for small businesses. || 新規定應該能讓小商家公平競爭。
+
+## a sticky wicket：棘手的處境
+來自板球：wicket 這裡指投手和打者之間的草地，下雨後變得又濕又黏，球會亂彈，打者很難打。英國、澳洲常用。中文可以對照「棘手」「進退兩難」。
+> Telling my housemate to clean up is a bit of a sticky wicket. || 叫室友打掃有點棘手。
+
+## hit someone for six：讓人大受打擊
+來自板球：球被打出場外不落地，可以得六分，是最強的一擊。用在人身上，意思是「被某件事重重打擊」。英國、澳洲說法。
+> The news about the job cuts really hit me for six. || 裁員的消息真的讓我大受打擊。
+!: hit for six 在板球裡是好事（得最多分），但用在「人被打」時是壞消息。He hit the ball for six 是稱讚；The news hit me for six 是很難過。看受詞是球還是人。
+
+## drop the ball：出包、疏忽
+來自球類運動：接球時掉球就失誤了。意思是該做的事沒做好。中文可以對照「出包」「掉鏈子」。
+> Sorry, I dropped the ball on that email. I'll send it now. || 抱歉，那封信是我疏忽了，我現在馬上寄。
+
+TIP: 跟主管道歉時說 I dropped the ball 很常見，聽起來負責又不會太嚴重。
+Q: 「我已經盡力了，現在看你了」 || *The ball is in your court. || You dropped the ball. || It's a level playing field. || 輪到對方決定。
+Q: 老闆一直改要求，可以說他？ || *keeps moving the goalposts || keeps dropping the ball || is on a sticky wicket || 中途改規則。
+Q: The news hit me for six. 意思是？ || *那個消息讓我大受打擊 || 那個消息讓我得了六分 || 那個消息很好笑 || 用在人身上是打擊。
+Q: 「抱歉，是我疏忽了」 || *Sorry, I dropped the ball. || Sorry, I moved the goalposts. || Sorry, the ball is in my court. || drop the ball＝出包。

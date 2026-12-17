@@ -465,6 +465,21 @@ export const STORIES = {
     ['It is part of the great Indian epic, the Mahabharata.', '它是印度大史詩《摩訶婆羅多》的一部分。'],
     ['In chapter nine, Krishna explains that even the simplest gift is welcome if it is given with love.', '在第九章，黑天說明：只要帶著愛心獻上，再簡單的禮物都會被接受。'],
   ] },
+  'There is no better, there is no more open door': { book: 'candle', s: [
+    ['Michael Faraday was the son of a blacksmith and left school at thirteen to work for a bookbinder.', '法拉第是鐵匠的兒子，十三歲就離開學校，去書本裝訂店當學徒。'],
+    ['He taught himself science by reading the books he was binding, and became one of the greatest scientists of his time.', '他靠閱讀手上裝訂的書自學科學，後來成為那個時代最偉大的科學家之一。'],
+    ['At Christmas he gave talks for young people, and in these lectures he explained science using just a candle.', '聖誕節時他會為年輕人演講，在這些講座裡，他只用一根蠟燭來說明科學。'],
+  ] },
+  'And the life of man, solitary': { book: 'leviathan', s: [
+    ['Thomas Hobbes wrote Leviathan during a time of civil war in England.', '霍布斯在英國內戰的年代寫了《利維坦》。'],
+    ['He had seen how much people suffer when there is no stable government.', '他親眼看到沒有穩定政府時，人們有多痛苦。'],
+    ['This famous line describes life in a world without laws, and explains why he thought people need a strong state.', '這句名言描寫沒有法律的世界裡的生活，也說明他為什麼認為人們需要一個強大的國家。'],
+  ] },
+  'Man is naturally a political animal': { book: 'aristotle-politics', s: [
+    ['Aristotle was a student of Plato and a teacher of Alexander the Great.', '亞里斯多德是柏拉圖的學生，也是亞歷山大大帝的老師。'],
+    ['In Politics, he studied how Greek city-states were organized and which kind of government was best.', '在《政治學》裡，他研究希臘城邦怎麼組成，以及哪一種政府最好。'],
+    ['He believed humans are made to live together, and that a person can only reach a good life as part of a community.', '他相信人天生就要一起生活，一個人只有在群體裡，才能過上美好的生活。'],
+  ] },
 };
 
 export const storyOf = (q) => {

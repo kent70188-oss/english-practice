@@ -545,3 +545,19 @@ O: Good to know. I'll put you on the list. || 好，我把你加進名單。
 R: *Thanks, I really appreciate it. Could you let me know by the end of the week? || 謝謝，真的很感激。可以在這週結束前告訴我嗎？ || OK. When? Tell me tomorrow. || Promise? || 禮貌地約一個時間點，比一直追問好。
 O: No worries, I'll have next month's roster done by Friday. || 沒問題，我週五前會把下個月的班表排好。
 R: *Perfect. Thanks again, Rachel. || 太好了，再次謝謝你，Rachel。 || Bye. || Don't forget! || 最後叫對方名字道謝，讓談話好好收尾。
+
+=== job-enquiry|打電話問工作|📞|農場主管 Dave
+你在網路上看到一則農場採收工的徵人廣告，打電話過去問。
+
+O: Hello, Greenvale Farms, Dave speaking. || 喂，綠谷農場，我是 Dave。
+R: *Hi Dave, I'm calling about the fruit picking job I saw online. Is it still available? || 嗨 Dave，我打來問網路上看到的採水果工作，還有缺嗎？ || Job? You have? || I want work please give. || 先說你為什麼打來、在哪裡看到廣告，再問還有沒有缺，對方馬上就懂。
+O: Yeah, we've still got a few spots. Have you done picking before? || 有，還有幾個名額。你以前採過水果嗎？
+R: *Not fruit picking, but I've worked in a warehouse, so I'm used to physical work. || 沒有採過水果，但我在倉庫做過，所以習慣體力活。 || No, never. || Yes, many times. || 沒經驗也不要說謊，說出相關的經驗（體力活、早起）一樣加分。
+O: Good. It's piece rate, paid by the bin. Are you okay with that? || 好。我們是按件計酬，一箱算一次錢，你可以接受嗎？
+R: *That's fine. Roughly how much do people usually make per day? || 可以。大家一天通常大概賺多少？ || How much? Tell me exact. || Piece rate is bad. || 澳洲的按件計酬有法律規定的最低保障，問一般能賺多少是合理的問題。
+O: Depends how fast you are. Most people make around two hundred a day once they get the hang of it. || 看你多快。大部分人上手之後一天大概賺兩百左右。
+R: *Sounds good. Is accommodation available near the farm? || 聽起來不錯。農場附近有住宿嗎？ || Where I sleep? || I need house free. || accommodation 是「住宿」，問清楚住哪裡、多少錢很重要。
+O: We've got a few caravans on site, sixty dollars a week. || 農場裡有幾台露營拖車，一週六十元。
+R: *Great. When could I start? || 太好了，我什麼時候可以開始？ || OK. || Sixty is too much. || 問開始的時間表示你很有意願。
+O: Can you come Monday at six? Bring a hat and closed shoes. || 你週一早上六點可以來嗎？帶帽子和包鞋。
+R: *Yes, I'll be there. Could you text me the address, please? || 可以，我會到。可以把地址傳簡訊給我嗎？ || Where is it? I don't know. || Six is early. || 請對方用簡訊傳地址，才不會聽錯。

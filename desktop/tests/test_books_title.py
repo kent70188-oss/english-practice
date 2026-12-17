@@ -103,3 +103,5 @@ def test_strip_old_small_print():
     assert w.strip_gutenberg(t).strip() == "Real text here."
     t2 = "header\n*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*\nVer.10/04/01*END*\nThis etext was produced by X.\nReal."
     assert w.strip_gutenberg(t2).strip().startswith("This etext")
+    t3 = "*** START OF THE PROJECT GUTENBERG EBOOK C ***\nVer.10/04/01*END*\nThis etext was produced by N.\nAutobiography"
+    assert w.strip_gutenberg(t3).strip().startswith("This etext")

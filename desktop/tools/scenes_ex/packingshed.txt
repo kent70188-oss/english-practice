@@ -1,0 +1,30 @@
+shed|The packing shed opens at six every morning. || 包裝廠每天早上六點開工。
+conveyor|Keep your hands away from the conveyor when it's moving. || 輸送帶在動的時候，手要離遠一點。
+apple|Bruised apples go in the blue bin. || 有碰傷的蘋果丟進藍色的桶子。
+mango|We pack thousands of mangoes a day in summer. || 夏天我們一天要包裝好幾千顆芒果。
+orange|Check every orange for marks on the skin. || 每顆柳丁都要檢查果皮上有沒有斑點。
+sort|My job is to sort the fruit by size. || 我的工作是按大小把水果分類。
+grade|Only first grade fruit goes to the supermarkets. || 只有一級的水果會送到超市。
+carton|Fold the carton before you fill it. || 先把紙箱摺好再裝。
+tray|Place twelve pieces on each tray. || 每個托盤放十二顆。
+pallet|Stack the cartons neatly on the pallet. || 把紙箱整齊地疊在棧板上。
+forklift|Only trained staff can drive the forklift. || 只有受過訓練的員工可以開堆高機。
+vest|Wear your vest so the forklift drivers can see you. || 穿上反光背心，堆高機司機才看得到你。
+goggles|Put on goggles when you use the cleaning spray. || 用清潔噴劑時要戴護目鏡。
+earplugs|The machines are loud, so wear earplugs. || 機器很吵，所以要戴耳塞。
+gloves|My gloves got wet, so I asked for a new pair. || 我的手套濕了，所以要了一雙新的。
+boots|Steel-toe boots are required on the floor. || 在廠區一定要穿鋼頭工作靴。
+weigh|Weigh each carton before you seal it. || 每個紙箱封起來之前先秤重。
+label|Stick the label on the end of the box. || 把標籤貼在箱子的側邊。
+scanner|Use the scanner to check every pallet. || 用掃描器檢查每一個棧板。
+truck|The truck leaves for Sydney at four. || 卡車四點出發去雪梨。
+storage|The finished pallets go into cold storage. || 包好的棧板會送進冷藏倉儲。
+overtime|We often do overtime during the peak season. || 旺季的時候我們常常加班。
+break|Smoko is our ten o'clock break. || smoko 是我們十點的休息時間。
+siren|When the siren goes, everyone stops for lunch. || 鈴聲一響，大家就停下來吃午餐。
+sweep|Sweep the floor at the end of your shift. || 下班前要把地掃乾淨。
+hazard|Report any hazard to your supervisor straight away. || 看到任何危險要馬上跟主管說。
+injury|Even a small injury must be written in the logbook. || 就算是小傷也要寫進紀錄本。
+induction|Everyone does a safety induction on the first day. || 每個人第一天都要上安全講習。
+supervisor|My supervisor showed me how to pack the trays. || 我的主管教我怎麼裝托盤。
+wage|The wage is paid every Thursday. || 薪水每週四發。

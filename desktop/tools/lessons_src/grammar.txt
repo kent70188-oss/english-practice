@@ -899,3 +899,32 @@ TIP: too 放在形容詞前面，enough 放在形容詞後面：too big／big en
 Q: 「這杯咖啡太燙，不能喝」 || *This coffee is too hot to drink. || This coffee is very hot to drink. || This coffee is hot enough to drink. || too … to 表示不能。
 Q: 「他夠高，可以拿到架子上面」 || *He's tall enough to reach the top shelf. || He's enough tall to reach the top shelf. || He's too tall to reach the top shelf. || 形容詞 + enough。
 Q: 「這間房間不夠大」 || *This room isn't big enough. || This room isn't enough big. || This room is too big. || not big enough。
+
+=== each-every|each 和 every（每一個）|🔁|初級
+each 和 every 都是「每一個」，後面都接單數名詞和單數動詞。差別在於 each 強調「一個一個分開看」，every 強調「全部、沒有例外」。
+
+## every：全部都（看成一整群）
+> Every room has a fan. || 每個房間都有電風扇。
+> I go to the gym every day. || 我每天都去健身房。
+
+## each：一個一個（分開看）
+> Each room has its own key. || 每個房間都有自己的鑰匙。
+> The teacher spoke to each student. || 老師跟每個學生一一談過。
+
+## 只有兩個時用 each
+> She had a bag in each hand. || 她兩手各拿一個袋子。
+> ✗ She had a bag in every hand. || （錯：只有兩隻手要用 each）
+
+## each of + 複數名詞
+> Each of the workers gets a break. || 每個工人都有休息時間。
+> ✗ Every of the workers gets a break. || （錯：every 不能接 of）
+
+## 常見的錯
+> ✗ Every students are here. → ✓ Every student is here. || 每個學生都到了。
+
+!: every 後面接數字是「每隔……」：every two weeks（每兩週一次）。澳洲很多薪水是 paid every two weeks（兩週發一次），也叫 fortnightly。
+
+TIP: 兩個東西只能用 each；要說「每隔幾天」只能用 every。
+Q: 「每個學生都要交作業」 || *Every student has to hand in homework. || Every students have to hand in homework. || Every of students has to hand in homework. || every + 單數名詞。
+Q: 「她兩隻手上各戴一枚戒指」 || *She wears a ring on each hand. || She wears a ring on every hand. || She wears a ring on all hand. || 兩個用 each。
+Q: 「我們兩週發一次薪水」 || *We get paid every two weeks. || We get paid each two weeks. || We get paid every two week. || every + 數字。

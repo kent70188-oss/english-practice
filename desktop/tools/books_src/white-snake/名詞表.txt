@@ -20,3 +20,5 @@
 張主管 = Manager Zhang（不要寫 Old Zhang，那是船夫張阿公）；趙主管 = Manager Zhao
 王公（鎮江五條巷賣豆腐）= old Wang（跟蘇州的 Mr. Wang 王主人不同人）；五條巷 = Five Lanes
 蔣和 = Jiang He
+法海禪師 = Chan Master Fahai；金山寺 = Jinshan Temple；淨慈寺 = Jingci Temple；英烈龍王 = the Brave Dragon King
+李員外在第五段以後統一寫 Li Keyong（不用 Master Li）

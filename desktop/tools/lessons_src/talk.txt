@@ -1069,3 +1069,29 @@ TIP: 遇到可疑的電話，直接掛掉，再自己上官方網站查電話打
 Q: 對方要你在電話裡說銀行密碼，你可以說？ || *I'm not comfortable giving that information over the phone. || OK, my PIN is… || Wait, I'll find it. || 不要在電話裡給密碼。
 Q: 「我會用官方電話打回去」 || *I'll call back on the official number. || I'll call you back on this number. || I'll call back the number you text me. || 用官方公布的號碼，不要用對方給的。
 Q: 哪一個最可能是詐騙？ || *Pay with gift cards now or you'll be arrested. || Your appointment is tomorrow at 10. || Your order has been delivered. || 要你用禮物卡付款加上威脅，就是詐騙。
+
+=== tfn-super|申請稅號和退休金帳戶|🧾|中級
+在澳洲打工前要先申請稅號（TFN，Tax File Number），開始上班後老闆會問你的退休金帳戶（super fund）。這兩個跟你的薪水、退稅都有關係。
+
+## 申請稅號
+可以在澳洲稅務局（ATO）的網站上申請，免費，不用找代辦。
+> I've applied for my TFN online. || 我已經在網路上申請稅號了。
+> I'm still waiting for my TFN to arrive in the mail. || 我還在等稅號寄來。
+
+## 新工作要填的表
+> Do you need my TFN declaration form? || 你需要我的稅號申報表嗎？
+> I'm on a working holiday visa. || 我是打工度假簽證。
+打工度假的人有自己的稅率，告訴老闆你的簽證類別，扣稅才會正確。
+
+## 退休金（super）
+澳洲老闆要另外幫員工存一筆退休金到 super 帳戶。
+> Which super fund should I choose? || 我該選哪一家退休金公司？
+> Can you pay my super into this fund? || 可以把我的退休金存到這個帳戶嗎？
+離開澳洲後，打工度假的人可以申請把 super 領回來（DASP），但要扣比較高的稅。
+
+!: super 在這裡是 superannuation（退休金）的簡稱。平常 super 也當「超級、很」：It's super hot（超熱）。聽到 Have you got a super fund? 是在問退休金帳戶。
+
+TIP: 稅號很重要，不要隨便給陌生人；只有老闆、銀行、稅務局需要。要申請和確認，都直接上 ATO 官網，不要點簡訊裡的連結。
+Q: 澳洲的稅號叫？ || *TFN || ABN || PIN || TFN＝Tax File Number。
+Q: 「可以把我的退休金存到這個帳戶嗎？」 || *Can you pay my super into this fund? || Can you super my money? || Can you put my retirement here money? || super＝退休金。
+Q: 申請稅號要怎麼做比較安全？ || *直接上 ATO 官網免費申請 || 點簡訊裡的連結 || 付錢找網路上的代辦 || ATO 官網免費申請。
