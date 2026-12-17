@@ -73,3 +73,16 @@ def test_local_baihua(tmp_path, monkeypatch):
     (d / "1.txt").write_text("# Ch 1 || 第一章\nThe Way that can be told... || 道可道，非常道。 || 可以說出來的道，就不是永恆的道。\n", "utf-8")
     monkeypatch.setattr(w, "LOCAL_DIR", tmp_path)
     assert w.local_chapters("zz-bh")[0]["lines"][0]["bh"].startswith("可以說出來")
+
+
+def test_local_cast(tmp_path, monkeypatch):
+    d = tmp_path / "zz-cast"
+    d.mkdir()
+    (d / "1.txt").write_text("# Ch 1 || 第一章\n人物: Xu Xuan || 許宣 || 生藥鋪主管\n人物：Qingqing || 青青\nHello. || 你好。\n", "utf-8")
+    monkeypatch.setattr(w, "LOCAL_DIR", tmp_path)
+    c = w.local_chapters("zz-cast")[0]
+    assert c["cast"] == [{"en": "Xu Xuan", "zh": "許宣", "note": "生藥鋪主管"}, {"en": "Qingqing", "zh": "青青", "note": ""}]
+    assert len(c["lines"]) == 1
+    out = w.build_local(tmp_path / "data", "zz-cast")
+    import json
+    assert json.loads((tmp_path / "data" / "zz-cast" / "1.json").read_text("utf-8"))["cast"][0]["zh"] == "許宣"

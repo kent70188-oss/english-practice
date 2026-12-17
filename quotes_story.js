@@ -425,6 +425,16 @@ export const STORIES = {
     ['After fourteen years he escapes, finds a hidden treasure and slowly takes revenge on the men who betrayed him.', '十四年後他逃了出來，找到一批寶藏，慢慢向背叛他的人復仇。'],
     ['At the very end of the novel, he leaves a letter for two young friends, telling them to wait and hope.', '小說最後，他留了一封信給兩位年輕朋友，要他們「等待和希望」。'],
   ] },
+  'Some books are to be tasted': { book: 'bacon-essays', s: [
+    ['This line also comes from Bacon\'s essay "Of Studies."', '這句也出自培根的〈論讀書〉。'],
+    ['Books were expensive in his time, and he wanted readers to use their time well.', '在他那個時代書很貴，他希望讀者好好分配讀書的時間。'],
+    ['So he compared books to food: some you just taste, and a few you must chew slowly.', '所以他把書比成食物：有的嚐一口就好，少數幾本要慢慢咀嚼。'],
+  ] },
+  'There is neither happiness nor misery in the world': { book: 'monte-cristo', s: [
+    ['This sentence is from the same letter that Edmond Dantès writes at the end of The Count of Monte Cristo.', '這句話出自《基度山恩仇記》最後，唐泰斯寫的同一封信。'],
+    ['He had lost everything in prison, so he knew how deep unhappiness could be.', '他在獄中失去了一切，所以知道不幸可以有多深。'],
+    ['He tells his young friends that only someone who has suffered can truly feel great happiness.', '他告訴年輕的朋友：只有受過苦的人，才能真正感受到最大的幸福。'],
+  ] },
 };
 
 export const storyOf = (q) => {

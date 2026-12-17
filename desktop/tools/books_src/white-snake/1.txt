@@ -1,4 +1,10 @@
 # Part 1: A Rainy Day at West Lake || 第一段：西湖雨中相遇
+人物: Xu Xuan || 許宣 || 二十二歲，父母早逝，在表叔李將仕的生藥鋪當主管，住在姐姐家。小名小乙。
+人物: Lady White || 白娘子 || 一身白衣的年輕寡婦，在西湖船上和許宣相遇。
+人物: Qingqing || 青青 || 白娘子的丫鬟，穿青衣。
+人物: Li Ren (Clerk Li) || 李仁（李募事） || 許宣的姐夫，在官府管錢糧。
+人物: Gentleman Li || 李將仕 || 許宣的表叔，生藥鋪的老闆。
+人物: Grandpa Zhang || 張阿公 || 西湖上划船的老船夫，認得許宣。
 Beyond the green hills lie more green hills, beyond the towers more towers; when will the songs and dances on West Lake ever end? || 山外青山樓外樓，西湖歌舞幾時休？
 The warm breeze makes the visitors drunk, until they mistake Hangzhou for Bianzhou. || 暖風薰得遊人醉，直把杭州作汴州。 || 南宋時人們在杭州享樂，好像把它當成被金人占去的舊都汴州（開封），忘了收復失土。
 註: 這首是南宋林升的〈題臨安邸〉，說書人拿來當開場。

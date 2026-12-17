@@ -19,6 +19,15 @@ for (const w of [320, 390]) {
   const list = await page.evaluate(() => document.querySelectorAll('.qs-item').length);
   await page.evaluate(() => document.querySelectorAll('.qs-item')[0].click()); await page.waitForTimeout(150);
   const first = await page.evaluate(() => document.querySelector('.qs-q')?.innerText.slice(0, 30));
+  const sameBook = await page.evaluate(async () => {
+    document.querySelector('[data-qlist]').click(); await new Promise((r) => setTimeout(r, 150));
+    [...document.querySelectorAll('.qs-item')].find((e) => e.textContent.includes('Reading maketh'))?.click(); await new Promise((r) => setTimeout(r, 150));
+    const r = [document.querySelector('.qs-book')?.previousElementSibling?.textContent, [...document.querySelectorAll('.qs-book .qs-item')].map((e) => e.textContent.slice(0, 15))];
+    [...document.querySelectorAll('.qs-item')][0]; return r;
+  });
+  if (!sameBook[0]?.includes('同一本書') || !sameBook[1].some((t) => t.startsWith('Some books'))) console.log('同一本書的其他名言 FAIL', JSON.stringify(sameBook));
+  await page.evaluate(() => document.querySelector('[data-qlist]').click()); await page.waitForTimeout(150);
+  await page.evaluate(() => document.querySelectorAll('.qs-item')[0].click()); await page.waitForTimeout(150);
   const overS = await page.evaluate(() => [...document.querySelectorAll('#quote-sheet *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1).length);
   if (w === 390) await page.screenshot({ path: '/tmp/qsheet.png' });
   const hasBook = await page.evaluate(() => !!document.querySelector('[data-qbook]'));

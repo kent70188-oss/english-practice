@@ -714,8 +714,12 @@ def local_chapters(bid):
         head = rows[0].lstrip("# ").strip() if rows and rows[0].startswith("#") else f"Part {len(out) + 1}"
         title, _, zh_title = head.partition("||")
         title, zh_title = title.strip(), zh_title.strip()
-        lines = []
+        lines, cast = [], []
         for r in rows[1:] if rows and rows[0].startswith("#") else rows:
+            if r.startswith("人物:") or r.startswith("人物："):  # 本段人物表：「人物: Xu Xuan || 許宣 || 說明」
+                p = [x.strip() for x in r[3:].split("||")]
+                cast.append({"en": p[0], "zh": p[1] if len(p) > 1 else "", "note": p[2] if len(p) > 2 else ""})
+                continue
             if not r.strip():
                 if lines:
                     lines[-1]["para"] = True
@@ -731,7 +735,7 @@ def local_chapters(bid):
             lines.append(row)
         if lines:
             lines[-1]["para"] = True
-            out.append({"title": title, "zh_title": zh_title, "lines": lines})
+            out.append({"title": title, "zh_title": zh_title, "lines": lines, **({"cast": cast} if cast else {})})
     return out
 
 
@@ -742,7 +746,7 @@ def build_local(root, bid):
         f.unlink()
     out = []
     for k, c in enumerate(local_chapters(bid), 1):
-        (d / f"{k}.json").write_text(json.dumps({"title": c["title"], "zh_title": c["zh_title"], "lines": c["lines"]}, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        (d / f"{k}.json").write_text(json.dumps({"title": c["title"], "zh_title": c["zh_title"], "lines": c["lines"], **({"cast": c["cast"]} if c.get("cast") else {})}, ensure_ascii=False, separators=(",", ":")), "utf-8")
         out.append({"n": k, "title": c["title"], "zh_title": c["zh_title"], "words": sum(len(l["en"].split()) for l in c["lines"]), "lines": len(c["lines"]), "done": 1.0})
     return out
 

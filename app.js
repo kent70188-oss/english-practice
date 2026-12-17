@@ -832,6 +832,7 @@ async function renderBooks(box, chips) {
       ${bkChapterPick(b, c.n)}
       <article class="rd-art"><h2>${esc(c.title)}</h2>${c.zh_title ? `<p class="muted">${esc(c.zh_title)}</p>` : ''}
       <div class="rd-bar"><div class="vid-ctl">${rdFullBtns('data-bkback')}<button class="btn subtle sm" data-bkzh>${BK.allZh ? '收起全部中文' : '顯示全部中文'}</button><button class="btn subtle sm" data-bkread>${BK.reading ? '■ 停止朗讀' : '🔊 從這裡朗讀'}</button></div></div>
+      ${d?.cast?.length ? `<details class="rd-cast" open><summary>本段人物</summary><ul>${d.cast.map((p) => `<li><b>${esc(p.zh)}</b><span lang="en">${esc(p.en)}</span>${p.note ? `<small>${esc(p.note)}</small>` : ''}</li>`).join('')}</ul></details>` : ''}
       <div class="rd-text">${body}</div>
       <div class="bk-nav">${prev ? `<button class="btn subtle" data-bkch="${prev.n}">← 上一章</button>` : '<span></span>'}<button class="btn primary" data-bkdone>${next ? '讀完了，下一章 →' : '讀完了 ✓'}</button></div></article>`;
   }

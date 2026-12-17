@@ -86,6 +86,8 @@ export const QUOTES = [
   { q: 'Reading maketh a full man; conference a ready man; and writing an exact man.', who: 'Francis Bacon', src: '培根〈論讀書〉（Of Studies），《論說文集》1625 年版', zh: '讀書使人充實，討論使人機敏，寫作使人精確。', bg: '培根在〈論讀書〉裡說明讀、說、寫各有用處：讀書讓腦子裝滿知識，跟人討論讓你反應快，動筆寫則逼你把想法弄清楚。maketh 是古英文的 makes。', w: [['conference', '（古）討論、交談'], ['ready', '機敏的、反應快的'], ['exact', '精確的']] },
   { q: 'Life is short, and Art long.', who: 'Hippocrates', src: '希波克拉底《箴言》第一條，西元前約 400 年（Francis Adams 1849 年英譯）', zh: '人生短暫，醫術長遠。', bg: '「醫學之父」希波克拉底的 Art 指的是醫術：要學的東西太多，一輩子都學不完。後來拉丁文 Ars longa, vita brevis 流傳開來，大家也拿它來說藝術和學問。', w: [['art', '技藝；藝術'], ['short', '短的'], ['aphorism', '格言、箴言']] },
   { q: 'All human wisdom is contained in these two words: "Wait and hope."', who: 'Alexandre Dumas', src: '大仲馬《基度山恩仇記》最後一句，1844–1846 年（1846 年英譯本）', zh: '人類所有的智慧，都包含在這兩個詞裡：「等待」和「希望」。', bg: '主角唐泰斯被冤枉關了十四年，逃出來後花了好多年復仇。小說最後，他在留給年輕朋友的信裡寫下這句話，勸他們在最痛苦的時候也不要放棄。', w: [['wisdom', '智慧'], ['contain', '包含'], ['hope', '希望']] },
+  { q: 'Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.', who: 'Francis Bacon', src: '培根〈論讀書〉（Of Studies），《論說文集》1625 年版', zh: '有些書淺嘗即可，有些書可以吞下去，只有少數的書要細細咀嚼、好好消化。', bg: '培根把讀書比成吃東西：不是每本書都要從頭到尾仔細讀，有的翻翻就好，有的讀過就好，真正重要的少數幾本才需要反覆思考。', w: [['taste', '品嚐'], ['swallow', '吞下'], ['digest', '消化；理解吸收']] },
+  { q: 'There is neither happiness nor misery in the world; there is only the comparison of one state with another, nothing more.', who: 'Alexandre Dumas', src: '大仲馬《基度山恩仇記》最後一章唐泰斯的信，1844–1846 年（1846 年英譯本）', zh: '世上沒有幸福，也沒有不幸，只有一種狀態和另一種狀態的比較，如此而已。', bg: '唐泰斯經歷過最深的絕望，才懂得什麼是最大的快樂。他在信裡說，一個人要先體會過痛苦，才知道活著有多好。', w: [['misery', '痛苦、不幸'], ['comparison', '比較'], ['state', '狀態']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -126,6 +128,8 @@ export function quoteHtml() {
     <div class="qt-act"><button class="btn primary sm" data-qopen="${i}">看由來（中英對照）</button><button class="btn subtle sm" data-qsay>🔊 聽這句</button><button class="btn subtle sm" data-qnext>換一句</button></div></section>`;
 }
 
+const qsItem = (y, i) => `<button class="qs-item" data-qopen="${i}"><span>${esc(y.q.length > 70 ? y.q.slice(0, 68) + '…' : y.q)}</span><small>${esc(y.who)}｜${esc(y.zh.length > 30 ? y.zh.slice(0, 29) + '…' : y.zh)}</small></button>`;
+
 // 點進去的頁面：原文、翻譯、出處、由來（英文一句、中文一句）、重點字、讀全文
 function sheetHtml() {
   if (listOpen) {
@@ -133,6 +137,8 @@ function sheetHtml() {
       <div class="qs-list">${QUOTES.map((x, i) => `<button class="qs-item" data-qopen="${i}"><span>${esc(x.q.length > 70 ? x.q.slice(0, 68) + '…' : x.q)}</span><small>${esc(x.who)}｜${esc(x.zh.length > 30 ? x.zh.slice(0, 29) + '…' : x.zh)}</small></button>`).join('')}</div>`;
   }
   const x = QUOTES[sheetIdx], st = storyOf(x.q);
+  // 同一本書（由來頁的 book 一樣）或同一位作者的其他名言
+  const sameBook = QUOTES.map((y, i) => [y, i]).filter(([y, i]) => i !== sheetIdx && (y.who === x.who || (st?.book && storyOf(y.q)?.book === st.book)));
   return `<div class="qs-top"><button class="btn subtle sm" data-qclose>✕ 關閉</button><button class="btn subtle sm" data-qlist>所有名言</button></div>
     <blockquote class="qt-en qs-q">${esc(x.q)}</blockquote>
     <p class="qt-zh">${esc(x.zh)}</p>
@@ -142,8 +148,9 @@ function sheetHtml() {
     ${st ? `<div class="qs-story">${st.s.map(([en, zh]) => `<p><span class="qs-en" data-qsent="${esc(en)}">${esc(en)}</span>${sheetZh ? `<span class="qs-zh">${esc(zh)}</span>` : ''}</p>`).join('')}</div>` : ''}
     <h3 class="qs-h">小知識</h3><p class="qs-bg">${esc(x.bg)}</p>
     <h3 class="qs-h">重點字</h3><div class="qt-words">${x.w.map(([a, b]) => `<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('')}</div>
+    ${sameBook.length ? `<h3 class="qs-h">${st?.book && sameBook.some(([y]) => storyOf(y.q)?.book === st.book) ? '同一本書的其他名言' : `${esc(x.who)}的其他名言`}</h3><div class="qs-list qs-same qs-book">${sameBook.map(([y, i]) => qsItem(y, i)).join('')}</div>` : ''}
     ${(() => {
-      const c = countryOf(x), same = c ? QUOTES.map((y, i) => [y, i]).filter(([y, i]) => i !== sheetIdx && countryOf(y) === c) : [];
+      const c = countryOf(x), same = c ? QUOTES.map((y, i) => [y, i]).filter(([y, i]) => i !== sheetIdx && countryOf(y) === c && !sameBook.some(([, j]) => j === i)) : [];
       return same.length ? `<h3 class="qs-h">同一個國家的其他名言（${esc(c)}）</h3><div class="qs-list qs-same">${same.map(([y, i]) => `<button class="qs-item" data-qopen="${i}"><span>${esc(y.q.length > 70 ? y.q.slice(0, 68) + '…' : y.q)}</span><small>${esc(y.who)}｜${esc(y.zh.length > 30 ? y.zh.slice(0, 29) + '…' : y.zh)}</small></button>`).join('')}</div>` : '';
     })()}
     <div class="qs-nav">${sheetIdx > 0 ? `<button class="btn subtle sm" data-qopen="${sheetIdx - 1}">← 上一句</button>` : '<span></span>'}${sheetIdx < QUOTES.length - 1 ? `<button class="btn subtle sm" data-qopen="${sheetIdx + 1}">下一句 →</button>` : ''}</div>`;

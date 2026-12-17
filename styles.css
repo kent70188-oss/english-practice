@@ -1213,3 +1213,9 @@ body.rd-full #read-body .rd-art h2 { font-size: 22px; margin-top: 6px; }
 .bk-fav { margin: 4px 0 10px; border: 1px solid var(--stroke); border-radius: 16px; padding: 6px 14px; }
 .bk-fav.on { border-color: var(--accent, #5ac8fa); color: var(--accent, #5ac8fa); }
 .rd-bh { display: block; margin-top: 2px; font-size: .92em; opacity: .8; }
+.rd-cast { margin: 4px 0 14px; padding: 8px 12px; border: 1px solid var(--stroke); border-radius: 6px; background: var(--card); font-size: 14px; }
+.rd-cast summary { cursor: pointer; font-weight: 600; }
+.rd-cast ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.rd-cast li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.rd-cast li span { opacity: .75; }
+.rd-cast li small { flex-basis: 100%; opacity: .8; }
