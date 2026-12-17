@@ -513,3 +513,19 @@ O: Great. Do you want to add insurance or tracking? || 好。要加保險或追�
 R: *Tracking, please. Is that included? || 要追蹤，請問有包含嗎？ || What is tracking? || No, nothing, bye. || 問清楚是不是包含在價錢裡，避免多付錢。
 O: Yes, it comes with tracking. Here's your receipt with the tracking number. || 有，有附追蹤。這是你的收據，上面有追蹤號碼。
 R: *Perfect, thanks for your help. || 太好了，謝謝你的幫忙。 || OK. || Number? Where? || 收下收據道謝就好；追蹤號碼要保留到包裹寄到為止。
+
+=== opal-train|搭火車：加值交通卡、問月台|🚆|車站人員 Sam
+你在雪梨要搭火車去機場，交通卡（Opal card）快沒錢了，到車站服務台問人。
+
+O: Morning! Can I help you with something? || 早安！需要幫忙嗎？
+R: *Hi, I'd like to top up my Opal card, please. || 你好，我想幫我的 Opal 卡加值。 || Card money. || Give me more money. || top up 是「加值」，手機加值也用同一個字。
+O: Sure. You can do it at that machine, or I can do it here. How much would you like to add? || 好的，你可以用那台機器加值，或是我在這裡幫你。要加多少？
+R: *Thirty dollars, please. Can I pay by card? || 30 元，可以刷卡嗎？ || Thirty. || Some dollars. || 說清楚金額，再問付款方式。
+O: Yes, just tap here. ... All done. Anything else? || 可以，這裡感應就好。……好了，還需要什麼嗎？
+R: *Which platform do I need for the airport? || 去機場要到哪個月台？ || Where airport? || Airport train is where? || Which platform do I need for… 是問月台最自然的說法。
+O: Platform 3. The next train leaves in about ten minutes. || 第 3 月台，下一班大約十分鐘後開。
+R: *Do I need to change trains? || 需要換車嗎？ || I change? || Change what? || change trains 是「換車、轉車」，trains 要用複數。
+O: No, it goes straight there. Just remember there's an extra station fee at the airport, so make sure you have enough on your card. || 不用，直達。不過記得機場站有額外的車站費，卡裡要留夠錢。
+R: *Thanks for letting me know. Do I tap off when I get there? || 謝謝提醒。到站要再感應一次卡嗎？ || OK fee. || Why fee? Too expensive. || 澳洲很多交通卡上車和下車都要感應（tap on、tap off），忘了 tap off 可能被扣最高的車資。
+O: Yes, always tap on and tap off. Have a good flight! || 對，上下車都要感應。祝你一路順風！
+R: *Thanks, have a good day! || 謝謝，祝你有美好的一天！ || Bye bye. || OK. || 對方祝你一路順風，回一句祝福最有禮貌。

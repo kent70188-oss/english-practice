@@ -86,3 +86,18 @@ def test_local_cast(tmp_path, monkeypatch):
     out = w.build_local(tmp_path / "data", "zz-cast")
     import json
     assert json.loads((tmp_path / "data" / "zz-cast" / "1.json").read_text("utf-8"))["cast"][0]["zh"] == "許宣"
+
+
+def test_tidy_chapters_book_prefix_and_numbers():
+    ch = [{"title": f"THE DREAM OF THE RED CHAMBER. — CHAPTER {r}.", "paras": ["x"], "words": 1} for r in ("I", "II", "III")]
+    assert [c["title"] for c in w.tidy_chapters("red", ch, "The Dream of the Red Chamber")] == ["CHAPTER I.", "CHAPTER II.", "CHAPTER III."]
+    plays = [{"title": f"ACT I — SCENE {r}", "paras": [], "words": 0} for r in ("I", "II", "III")]
+    assert w.tidy_chapters("hamlet", plays, "Hamlet")[0]["title"] == "ACT I — SCENE I"
+    lg = [{"title": "BOOK I. INSCRIPTIONS", "paras": ["a"], "words": 1}, {"title": "6", "paras": ["b"], "words": 2}, {"title": "BOOK II", "paras": ["c"], "words": 1}]
+    out = w.tidy_chapters("leaves-grass", lg, "Leaves of Grass")
+    assert [c["title"] for c in out] == ["BOOK I. INSCRIPTIONS", "BOOK II"] and out[0]["paras"] == ["a", "b"] and out[0]["words"] == 3
+
+
+def test_strip_old_small_print():
+    t = "*** START OF THE PROJECT GUTENBERG EBOOK X ***\n**The Project Gutenberg Etext**\nSMALL PRINT! FOR PUBLIC DOMAIN ETEXTS\nblah\nVer.10/04/01*END*\nReal text here.\n*** END OF THE PROJECT GUTENBERG EBOOK X ***"
+    assert w.strip_gutenberg(t).strip() == "Real text here."

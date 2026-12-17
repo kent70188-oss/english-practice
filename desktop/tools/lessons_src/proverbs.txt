@@ -461,3 +461,37 @@ Q: 「禍不單行」最接近？ || *It never rains but it pours. || Make hay w
 Q: 朋友有個難得的好機會，你可以說？ || *Make hay while the sun shines! || It's a storm in a teacup. || It's raining cats and dogs. || 好機會要把握。
 Q: 「他們為小事吵架，根本小題大作」？ || *It's just a storm in a teacup. || It's the calm before the storm. || It never rains but it pours. || 小事大驚小怪。
 Q: 現在要說「雨下好大」，最自然的是？ || *It's pouring. || It's raining cats and dogs. || It's raining big. || raining cats and dogs 有點老派。
+
+=== sea-idioms|跟航海有關的慣用語|⛵|中級
+英國是航海大國，很多日常英文其實是從帆船上來的。現在說這些話的人，多半已經不知道原本跟船有關。
+
+## learn the ropes：學會基本的門道
+帆船上有很多繩索，新來的水手要先學會每條繩子是做什麼的。一般認為這句是從這裡來的。現在用在新工作、新環境上。中文可以對照「摸清門路」「上手」。
+> It's my first week at the farm, so I'm still learning the ropes. || 這是我在農場的第一週，所以我還在摸索怎麼做。
+
+## by and large：大體上、整體來說
+原本是航海用語：by 是逆著風斜斜地開，large 是順風開。兩種都會，就表示船「大致上」都開得動。中文可以對照「大致上」「總的來說」。
+> By and large, the people in this hostel are friendly. || 整體來說，這間背包客棧的人都很友善。
+
+## show your true colours：露出真面目
+colours 在這裡是「旗子」。以前有些船會先掛假旗子接近別的船，等靠近了才換上自己真正的旗子。中文可以對照「原形畢露」。
+> He seemed nice at first, but he showed his true colours when he refused to pay us. || 他一開始看起來人很好，結果拒絕付錢給我們，就露出真面目了。
+
+## plain sailing：一帆風順、很順利
+原本是 plane sailing，一種把地球當成平面來算航線的簡單方法，後來拼成 plain，意思變成「容易、順利」。中文可以對照「一帆風順」。
+> Once you get your tax file number, the rest is plain sailing. || 只要拿到稅號，其他的就很順利了。
+
+## rock the boat：興風作浪、打破現狀
+在小船上亂動，船就會搖、大家都可能掉下水。比喻在團體裡惹麻煩、改變大家習慣的做法。這個說法大約 20 世紀才流行，由來說法不一。
+> I don't agree with the new roster, but I don't want to rock the boat. || 我不同意新的班表，但我不想惹事。
+!: rock 也有「很厲害」的意思（You rock! 你太棒了），跟 rock the boat 完全無關，別搞混。
+
+## all hands on deck：所有人都來幫忙
+hands 在船上是「水手、人手」，deck 是甲板。遇到暴風雨，船長會叫所有水手都上甲板。中文可以對照「全員出動」。
+> The café is packed today. It's all hands on deck! || 今天咖啡店爆滿，所有人都來幫忙！
+
+TIP: hand 當「人手」很常用：We're short of hands today（今天人手不夠）；farmhand 就是農場工人。
+Q: 「我還在學怎麼做」（新工作） || *I'm still learning the ropes. || I'm still rocking the boat. || I'm still showing my true colours. || learn the ropes＝摸清門路。
+Q: 「整體來說，這份工作不錯」 || *By and large, the job is good. || All hands on deck, the job is good. || Plain sailing, the job is good. || by and large＝大致上。
+Q: 「拿到簽證之後就很順利了」 || *After I got my visa, it was plain sailing. || After I got my visa, I rocked the boat. || After I got my visa, it was all hands on deck. || plain sailing＝順利。
+Q: 不想在公司惹麻煩，可以說？ || *I don't want to rock the boat. || I don't want to learn the ropes. || I don't want plain sailing. || rock the boat＝打破現狀、惹事。

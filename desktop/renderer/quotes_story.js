@@ -435,6 +435,21 @@ export const STORIES = {
     ['He had lost everything in prison, so he knew how deep unhappiness could be.', '他在獄中失去了一切，所以知道不幸可以有多深。'],
     ['He tells his young friends that only someone who has suffered can truly feel great happiness.', '他告訴年輕的朋友：只有受過苦的人，才能真正感受到最大的幸福。'],
   ] },
+  'The journey of a thousand li': { book: 'tao-te-ching', s: [
+    ['Laozi is said to have lived in China around 2,500 years ago, but very little is known about his life.', '一般說老子生活在大約兩千五百年前的中國，但他的生平我們所知很少。'],
+    ['The Tao Te Ching is a short book of only about five thousand Chinese characters.', '《道德經》很短，只有大約五千字。'],
+    ['In chapter 64, he says that big things grow from small beginnings, so we should act early, while things are still easy.', '第六十四章說，大事都從小處開始，所以要趁事情還容易的時候早點動手。'],
+  ] },
+  'Once upon a time, I, Chuang Tz': { book: 'zhuangzi', s: [
+    ['Zhuangzi was a Chinese thinker who lived about 2,300 years ago and loved to teach through funny, strange stories.', '莊子是大約兩千三百年前的中國思想家，很喜歡用有趣又奇特的故事來說道理。'],
+    ['In this famous story, he dreams he is a happy butterfly and forgets that he is Zhuangzi.', '在這個有名的故事裡，他夢見自己是一隻快樂的蝴蝶，忘了自己是莊周。'],
+    ['When he wakes up, he wonders whether he is a man who dreamed of being a butterfly, or a butterfly dreaming of being a man.', '醒來後他不禁想：自己是夢見變成蝴蝶的人，還是正在夢見變成人的蝴蝶？'],
+  ] },
+  'Rectitude is the power of deciding': { book: 'bushido', s: [
+    ['Nitobe Inazō was a Japanese educator who wrote Bushido: The Soul of Japan in English in 1900.', '新渡戶稻造是日本教育家，1900 年用英文寫了《武士道》。'],
+    ['A Belgian scholar had asked him how Japanese children learned right and wrong without religious classes at school.', '有一位比利時學者問他：日本學校沒有宗教課，孩子怎麼學是非對錯？'],
+    ['His answer was this book, which explains the samurai virtues, beginning with rectitude.', '他的回答就是這本書，從「義」開始介紹武士的各種品德。'],
+  ] },
 };
 
 export const storyOf = (q) => {

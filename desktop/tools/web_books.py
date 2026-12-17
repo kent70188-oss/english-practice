@@ -111,6 +111,8 @@ BOOKS = [
     ("grimm", 2591, "Grimm's Fairy Tales", "格林童話", "格林兄弟（Edgar Taylor、Marian Edwardes 英譯）", "初中級", "白雪公主、灰姑娘、糖果屋、小紅帽……六十多篇德國童話，英文簡單。"),
     ("andersen", 1597, "Andersen's Fairy Tales", "安徒生童話", "安徒生（H. P. Paull 英譯）", "初中級", "醜小鴨、國王的新衣、賣火柴的小女孩、小美人魚，丹麥作家安徒生的童話。"),
     ("popol-vuh", 56550, "The Popol Vuh", "波波爾・烏：馬雅聖書", "Lewis Spence（1908）", "中高級", "中美洲馬雅基切族的創世神話：諸神用泥土、木頭、最後用玉米造人，還有英雄雙胞胎打敗冥界之神。"),
+    ("mabinogion", 5160, "The Mabinogion", "馬比諾吉昂：威爾斯傳說", "Lady Charlotte Guest 譯（1838–1849）", "中高級", "中世紀威爾斯的傳說故事集：亞瑟王的騎士、泉水夫人、魔法和變形，是凱爾特神話最重要的來源之一。"),
+    ("moby-dick", 2701, "Moby-Dick; or, The Whale", "白鯨記", "Herman Melville（1851）", "高級", "水手以實瑪利跟著亞哈船長出海捕鯨，船長一心要向咬斷他腿的白鯨報仇。開頭那句 Call me Ishmael 是英文小說最有名的第一句之一。"),
     ("leaves-grass", 1322, "Leaves of Grass", "草葉集", "Walt Whitman（1855–1892）", "高級", "美國詩人惠特曼一生不斷增補的詩集，用自由詩歌頌普通人、身體、大自然和民主，包括〈自我之歌〉和悼念林肯的〈啊，船長！我的船長！〉。"),
     ("cellini", 4028, "The Autobiography of Benvenuto Cellini", "切利尼自傳", "J. A. Symonds 譯（1888）", "高級", "義大利文藝復興時代金匠、雕刻家切利尼口述的自傳：替教宗和國王做藝術品、打架、坐牢又越獄，是那個時代最生動的第一手紀錄。"),
     ("koran", 2800, "The Koran", "古蘭經", "J. M. Rodwell（1861）", "高級", "伊斯蘭教的聖典。Rodwell 的英譯是十九世紀的經典譯本，用古雅的英文，章節大致照寫成年代排列。"),
@@ -183,8 +185,8 @@ KIND['candle'] = '科學經典'
 REGION['candle'] = '歐洲'
 KIND["white-snake"] = "民間故事與奇譚"
 REGION["white-snake"] = "中國"
-KIND.update({"leaves-grass": "經典詩歌", "cellini": "傳記與自傳", "koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
-REGION.update({"leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
+KIND.update({"mabinogion": "神話與史詩", "moby-dick": "經典小說", "leaves-grass": "經典詩歌", "cellini": "傳記與自傳", "koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
+REGION.update({"mabinogion": "歐洲", "moby-dick": "美洲", "leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
 KIND['divine-comedy'] = '經典詩歌'
 REGION['divine-comedy'] = '歐洲'
 KIND['persian-lit'] = '經典詩歌'
@@ -541,7 +543,7 @@ def build_collection(root, bid):
 
 # 有些書的章節標題格式比較特別：(額外的標題規則, 版本)；改了規則就把版本加 1，那本書會重新下載切章節
 CAPS = r"^[A-Z][A-Z'’\"“” ,.!?&-]{3,60}$"  # 全大寫的篇名（短篇集：THE HAPPY PRINCE、MOWGLI'S BROTHERS）
-SPECIAL = {"tao-te-ching": ("PARA:numseq", 3), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 4), "red-chamber-2": (None, 4), "koran": (None, 2), "russian-fairy": (None, 2), "hamlet": (None, 2), "macbeth": (None, 2), "romeo-juliet": (None, 2), "king-lear": (None, 2), "midsummer": (None, 2), "merchant-venice": (None, 2), "julius-caesar": (None, 2),
+SPECIAL = {"tao-te-ching": ("PARA:numseq", 3), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 5), "red-chamber-2": (None, 5), "koran": (None, 2), "russian-fairy": (None, 2), "leaves-grass": (None, 2), "cellini": (None, 2), "hamlet": (None, 2), "macbeth": (None, 2), "romeo-juliet": (None, 2), "king-lear": (None, 2), "midsummer": (None, 2), "merchant-venice": (None, 2), "julius-caesar": (None, 2),
            "treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-million": (CAPS, 1), "apology": (CAPS, 1),
            # 第一次用純文字切錯的，改用 HTML 版重抓（版本 2）
            "happy-prince": (None, 2), "jungle-book": (None, 2), "meditations": (None, 2), "tolstoy": (None, 2), "chekhov": (None, 2),
@@ -573,7 +575,11 @@ def strip_gutenberg(t):
     t = t.replace("\r\n", "\n")
     a = re.search(r"\*\*\*\s*START OF (THE|THIS) PROJECT GUTENBERG.*?\*\*\*", t, re.I)
     b = re.search(r"\*\*\*\s*END OF (THE|THIS) PROJECT GUTENBERG", t, re.I)
-    return t[a.end() if a else 0:b.start() if b else len(t)]
+    t = t[a.end() if a else 0:b.start() if b else len(t)]
+    m = re.search(r"^.*\*END\*.*$", t[:60000], re.M)  # 舊版古騰堡的「小字說明」結尾（*END*THE SMALL PRINT!…、Ver.10/04/01*END*）
+    if m and re.search(r"small print", t[:m.start()], re.I):
+        t = t[m.end():]
+    return t
 
 
 def paragraphs(block):
@@ -751,6 +757,28 @@ def build_local(root, bid):
     return out
 
 
+MERGE_NUM = {"leaves-grass"}  # 只用數字當小標的（詩的第 6 節、第 12 節）併回前一章
+
+
+def tidy_chapters(bid, chaps, title=""):
+    """切好章節後的整理：每章前面都掛著書名（THE DREAM OF THE RED CHAMBER. — CHAPTER I.）就拿掉；指定的書把只有數字的小節併回前一章"""
+    pre = [c["title"].partition(" — ")[0] for c in chaps if " — " in c["title"]]
+    if title and len(pre) >= 3 and len(set(pre)) == 1 and title_ok(title, pre[0]) and not re.match(r"(act|book|part|volume)\b", pre[0], re.I):
+        for c in chaps:
+            if c["title"].startswith(pre[0] + " — "):
+                c["title"] = c["title"][len(pre[0]) + 3:]
+    if bid in MERGE_NUM:
+        out = []
+        for c in chaps:
+            if out and re.fullmatch(r"\d+\.?( — .*)?", c["title"].strip()):
+                out[-1]["paras"] += c["paras"]
+                out[-1]["words"] += c["words"]
+            else:
+                out.append(c)
+        chaps = out
+    return chaps
+
+
 def build_book(root, bid, n, title=""):
     rx = SPECIAL.get(bid, (None, 1))[0]
     if isinstance(rx, str) and rx.startswith("PARA:"):
@@ -764,6 +792,7 @@ def build_book(root, bid, n, title=""):
         chaps = [] if rx else gutenberg_html_chapters(n)
     if rx != "__done__" and len(chaps) < 2:  # HTML 版切不出來，或這本書有指定純文字的標題規則
         chaps = split_chapters(strip_gutenberg(fetch_text(n)), rx) or chaps
+    chaps = tidy_chapters(bid, chaps, title)
     # 重切章節時保留已經翻好的句子（同一句英文 → 原本的中文）
     old = {}
     if (root / bid).exists():

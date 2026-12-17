@@ -1422,6 +1422,38 @@ SCENES = [
 🧑‍🚒|ranger|n.|國家公園管理員
 🏕️|campsite|n.|營地
 """),
+    ("kitchenhand", "au", "餐廳廚房打工", "🍳", "在餐廳廚房當幫手：備料、洗碗、聽廚師指令", """
+🧑‍🍳|chef|n.|主廚
+🔪|knife|n.|刀子
+🪵|board|n.|砧板（chopping board）
+🥕|chop|v.|切塊、剁
+🧅|peel|v.|削皮、剝皮
+🥄|ladle|n.|湯勺
+🍳|pan|n.|平底鍋
+🫕|pot|n.|鍋子
+🔥|stove|n.|爐子
+♨️|oven|n.|烤箱
+🧊|freezer|n.|冷凍庫
+❄️|fridge|n.|冰箱
+🍽️|plate|n.|盤子
+🧽|dishwasher|n.|洗碗機；洗碗工
+🧴|detergent|n.|清潔劑
+🧤|gloves|n.|手套
+👕|apron|n.|圍裙
+🧂|salt|n.|鹽
+🫒|oil|n.|油
+🧈|butter|n.|奶油
+🥩|meat|n.|肉
+🐟|fish|n.|魚
+🥬|vegetable|n.|蔬菜
+🍲|sauce|n.|醬汁
+🧾|order|n.|點單
+🔔|ready|adj.|準備好的
+⏲️|timer|n.|計時器
+🗑️|bin|n.|垃圾桶（澳洲說法）
+⚠️|slippery|adj.|滑的
+🔥|burn|v.|燙傷；燒焦
+"""),
     ("computer", "home", "電腦與手機", "💻", "用電腦、手機：密碼、檔案、上網、出問題", """
 💻|laptop|n.|筆記型電腦
 🔌|charger|n.|充電器

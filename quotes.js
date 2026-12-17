@@ -88,6 +88,9 @@ export const QUOTES = [
   { q: 'All human wisdom is contained in these two words: "Wait and hope."', who: 'Alexandre Dumas', src: '大仲馬《基度山恩仇記》最後一句，1844–1846 年（1846 年英譯本）', zh: '人類所有的智慧，都包含在這兩個詞裡：「等待」和「希望」。', bg: '主角唐泰斯被冤枉關了十四年，逃出來後花了好多年復仇。小說最後，他在留給年輕朋友的信裡寫下這句話，勸他們在最痛苦的時候也不要放棄。', w: [['wisdom', '智慧'], ['contain', '包含'], ['hope', '希望']] },
   { q: 'Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.', who: 'Francis Bacon', src: '培根〈論讀書〉（Of Studies），《論說文集》1625 年版', zh: '有些書淺嘗即可，有些書可以吞下去，只有少數的書要細細咀嚼、好好消化。', bg: '培根把讀書比成吃東西：不是每本書都要從頭到尾仔細讀，有的翻翻就好，有的讀過就好，真正重要的少數幾本才需要反覆思考。', w: [['taste', '品嚐'], ['swallow', '吞下'], ['digest', '消化；理解吸收']] },
   { q: 'There is neither happiness nor misery in the world; there is only the comparison of one state with another, nothing more.', who: 'Alexandre Dumas', src: '大仲馬《基度山恩仇記》最後一章唐泰斯的信，1844–1846 年（1846 年英譯本）', zh: '世上沒有幸福，也沒有不幸，只有一種狀態和另一種狀態的比較，如此而已。', bg: '唐泰斯經歷過最深的絕望，才懂得什麼是最大的快樂。他在信裡說，一個人要先體會過痛苦，才知道活著有多好。', w: [['misery', '痛苦、不幸'], ['comparison', '比較'], ['state', '狀態']] },
+  { q: 'The journey of a thousand li commenced with a single step.', who: '老子', src: '《道德經》第六十四章「千里之行，始於足下」（James Legge 1891 年英譯）', zh: '千里之行，始於足下。', bg: '老子說，再大的事都是從很小的地方開始：合抱的大樹從小芽長起，九層高臺從一堆土蓋起。所以要在事情還小、還容易的時候就著手。li（里）是中國的長度單位。', w: [['journey', '旅程'], ['commence', '開始（正式用字）'], ['single', '單一的']] },
+  { q: 'Once upon a time, I, Chuang Tzŭ, dreamt I was a butterfly.', who: '莊子', src: '《莊子・齊物論》「昔者莊周夢為胡蝶」（Herbert A. Giles 1889 年英譯）', zh: '從前，我莊周夢見自己變成一隻蝴蝶。', bg: '莊子醒來後分不清：是莊周夢見自己變成蝴蝶，還是蝴蝶夢見自己變成莊周？他用這個故事說明，我們以為很清楚的界線（人和物、夢和醒）其實沒有那麼絕對。', w: [['dream', '做夢（過去式 dreamt／dreamed）'], ['butterfly', '蝴蝶'], ['once upon a time', '從前']] },
+  { q: 'Rectitude is the power of deciding upon a certain course of conduct in accordance with reason, without wavering.', who: '新渡戶稻造（引一位武士的話）', src: '新渡戶稻造《武士道》第三章〈義〉，1900 年（英文原著）', zh: '義，就是依照道理決定該怎麼做，而且毫不動搖的能力。', bg: '新渡戶稻造用英文寫《武士道》，向西方人介紹日本武士的道德。他在〈義〉這一章引用一位有名武士的定義，說「義」是武士道最重要的品德。', w: [['rectitude', '正直、正義'], ['conduct', '行為'], ['waver', '動搖、猶豫']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -107,7 +110,7 @@ const COUNTRY = {
   '美國菲利普斯中學（Phillips Academy、Phillips Exeter Academy）校訓': '美國', '哈佛大學校訓': '美國',
   'William Shakespeare': '英國', 'John Donne': '英國', 'Jane Austen': '英國', 'Isaac Newton': '英國', 'Emmeline Pankhurst 與婦女社會政治聯盟': '英國',
   'Elizabeth I': '英國', 'Charles Dickens': '英國', 'Oscar Wilde': '愛爾蘭',
-  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Francis Bacon': '英國', 'Hippocrates': '古希臘', 'Alexandre Dumas': '法國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
+  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', '老子': '中國', '莊子': '中國', '新渡戶稻造（引一位武士的話）': '日本', 'Francis Bacon': '英國', 'Hippocrates': '古希臘', 'Alexandre Dumas': '法國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
   'Leo Tolstoy': '俄國', 'Fyodor Dostoevsky': '俄國', 'Anton Chekhov': '俄國',
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',

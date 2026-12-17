@@ -1,0 +1,30 @@
+chef|The chef told me to prepare the vegetables first. || 主廚叫我先把蔬菜準備好。
+knife|Always carry a knife with the blade pointing down. || 拿刀子的時候，刀刃一定要朝下。
+board|Use the green board for vegetables and the red one for meat. || 綠色砧板切菜，紅色的切肉。
+chop|Can you chop these onions into small pieces? || 你可以把這些洋蔥切成小塊嗎？
+peel|I peeled a whole box of potatoes this morning. || 我今天早上削了一整箱馬鈴薯。
+ladle|Use the ladle to put the soup into the bowls. || 用湯勺把湯舀進碗裡。
+pan|Heat the pan before you add the oil. || 先把平底鍋燒熱再倒油。
+pot|The big pot is for boiling pasta. || 大鍋子是用來煮義大利麵的。
+stove|Turn off the stove when you're finished. || 用完記得把爐子關掉。
+oven|The bread needs twenty minutes in the oven. || 麵包要放進烤箱烤二十分鐘。
+freezer|Put the ice cream back in the freezer. || 把冰淇淋放回冷凍庫。
+fridge|Label everything before you put it in the fridge. || 東西放進冰箱前都要貼標籤。
+plate|Make sure every plate is clean and dry. || 確定每個盤子都乾淨、沒有水。
+dishwasher|I started as a dishwasher, and now I help with the cooking. || 我一開始是洗碗工，現在會幫忙做菜。
+detergent|Don't use too much detergent in the sink. || 水槽裡清潔劑不要放太多。
+gloves|Wear gloves when you handle raw chicken. || 處理生雞肉時要戴手套。
+apron|My apron is covered in flour. || 我的圍裙上沾滿了麵粉。
+salt|This sauce needs a little more salt. || 這個醬汁要再加一點鹽。
+oil|We change the oil in the fryer every week. || 我們每週換一次油炸鍋的油。
+butter|Melt the butter slowly so it doesn't burn. || 奶油要慢慢融化，才不會燒焦。
+meat|Keep the raw meat on the bottom shelf. || 生肉要放在最下層。
+fish|The fish arrives fresh every morning. || 魚每天早上新鮮送來。
+vegetable|Wash every vegetable before you cut it. || 每樣蔬菜切之前都要洗。
+sauce|The chef makes the sauce from scratch. || 主廚的醬汁都是從頭自己做的。
+order|A new order just came in for table six. || 六號桌剛點了新的單。
+ready|Two steaks are ready to go out! || 兩份牛排好了，可以出餐！
+timer|Set a timer so you don't forget the cake. || 設個計時器，才不會忘了蛋糕。
+bin|Put the food scraps in the green bin. || 廚餘丟進綠色垃圾桶。
+slippery|Be careful, the floor is slippery near the sink. || 小心，水槽旁邊的地板很滑。
+burn|I burned my hand on the hot tray. || 我的手被燙的烤盤燙到了。

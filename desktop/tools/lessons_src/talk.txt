@@ -1019,3 +1019,28 @@ Q: 「我什麼時候可以做退房檢查？」 || *When can we do the final in
 Q: 「那個痕跡我搬進來就有了」 || *That mark was already there when I moved in. || That mark was there before I move. || That mark is old, not me. || 用 was already there when I moved in。
 Q: 澳洲租屋的押金通常叫？ || *bond || bail || tip || 租屋押金是 bond。
 Q: 想問為什麼扣錢，比較有禮貌的是？ || *Could you tell me why you're deducting 200 dollars? || Why you take my money? || Give me my 200 dollars. || 用 Could you tell me why…。
+
+=== internet-setup|租屋處裝網路|📶|中級
+在澳洲租屋，網路通常要自己申請。大部分地方用國家寬頻網路（NBN），你要找一家網路公司（provider）申請方案（plan）。
+
+## 申請網路
+> I'd like to sign up for an NBN plan. || 我想申請 NBN 網路方案。
+> Is there a contract, or is it month to month? || 有綁約嗎？還是按月計算？
+> How long does it take to connect? || 開通要多久？
+
+## 比較方案
+> What's the speed on this plan? || 這個方案的速度是多少？
+> Is the modem included? || 有附數據機嗎？
+> Are there any set-up fees? || 有開通費嗎？
+
+## 網路出問題
+> The internet keeps dropping out. || 網路一直斷線。
+> I've already restarted the modem. || 我已經重開數據機了。
+> Can you send a technician? || 可以派技術人員來嗎？
+
+!: drop out 在網路上是「斷線」，但說人的時候是「退學、中途退出」：He dropped out of uni（他大學沒念完）。
+
+TIP: 打工度假只待幾個月的話，選不綁約（no lock-in contract）的方案比較保險，搬家時也比較好處理。
+Q: 「網路一直斷線」 || *The internet keeps dropping out. || The internet keeps falling down. || The internet is always broke. || 斷線用 drop out。
+Q: 「有綁約嗎？」 || *Is there a contract? || Is there a lock? || Do I marry this plan? || 綁約是 contract。
+Q: 「有附數據機嗎？」 || *Is the modem included? || Is the modem free inside? || Modem have? || 有沒有附用 included。

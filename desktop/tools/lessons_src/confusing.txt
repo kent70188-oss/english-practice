@@ -613,3 +613,28 @@ TIP: 記法：sensitive 裡有 -tive，跟 emotive、reactive 一樣，跟「感
 Q: 「我的牙齒對冷的很敏感」 || *My teeth are sensitive to cold. || My teeth are sensible to cold. || My teeth are sense to cold. || 敏感是 sensitive。
 Q: 「那是很實際的決定」 || *That's a sensible decision. || That's a sensitive decision. || That's a sensibly decision. || 明智、實際是 sensible。
 Q: She's very sensible. 意思是？ || *她很懂事、很實際 || 她很敏感 || 她很容易哭 || sensible = 明智、懂事。
+
+=== lie-lay|lie 和 lay|🛏️|中級
+lie（躺）和 lay（放）是連母語者都常搞錯的一組字，因為 lie 的過去式剛好是 lay。
+
+## lie：躺（後面不接東西）
+三態：lie – lay – lain。
+> I'm going to lie down for a bit. || 我要去躺一下。
+> Yesterday I lay on the beach all afternoon. || 昨天我在海灘躺了一整個下午。
+
+## lay：放、擺（後面一定接東西）
+三態：lay – laid – laid。
+> Please lay the towels on the bed. || 請把毛巾放在床上。
+> She laid the baby in the cot. || 她把寶寶放進嬰兒床。
+> Hens lay eggs. || 母雞下蛋。
+
+## lie：說謊
+這個 lie 的三態是規則的：lie – lied – lied。
+> He lied about his age. || 他謊報年齡。
+
+!: lay 在口語裡也有性方面的粗俗意思（get laid 是「上床」），所以在職場或正式場合，「躺下」請說 lie down，不要說 lay down，以免聽起來怪怪的。
+
+TIP: 看後面有沒有「被放的東西」：有東西用 lay（lay the table 擺餐具），沒有東西用 lie（lie down）。
+Q: 「我頭痛，想躺一下」 || *I have a headache, I want to lie down. || I have a headache, I want to lay down. || I have a headache, I want to laid down. || 自己躺用 lie。
+Q: 「她把信放在桌上」 || *She laid the letter on the table. || She lay the letter on the table. || She lied the letter on the table. || 放東西是 lay，過去式 laid。
+Q: 「昨天他在沙發上躺了一整天」 || *Yesterday he lay on the sofa all day. || Yesterday he laid on the sofa all day. || Yesterday he lied on the sofa all day. || lie 的過去式是 lay。
