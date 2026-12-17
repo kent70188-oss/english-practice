@@ -994,3 +994,28 @@ Q: 想客氣地開始抱怨，比較好的說法是？ || *Sorry to bother you, 
 Q: 「可以退錢給我嗎？」 || *Could I get a refund, please? || Could I get a return money? || Give me money back. || refund＝退款。
 Q: 「我要投訴」 || *I'd like to make a complaint. || I'd like to make a complain. || I'd like to complaint. || 名詞是 complaint。
 Q: 在澳洲商品有重大瑕疵，店家貼「恕不退換」，你？ || *依澳洲消費者法通常還是可以要求處理 || 一定不能退 || 只能自己修 || 澳洲消費者法的保障不能被告示取消。
+
+=== bond-refund|退租拿回押金|🔑|中級
+在澳洲租房子要付押金（bond），通常是四週房租，交給州政府的押金機構保管，不是房東自己收著。搬走前要做好退房檢查（final inspection），押金才拿得回來。
+
+## 跟房東或仲介約退房
+> I'm moving out on the 30th. When can we do the final inspection? || 我 30 號搬走，什麼時候可以做退房檢查？
+> I'll return the keys on the last day. || 我最後一天會把鑰匙還回去。
+
+## 打掃和檢查
+很多租約要求退租時做到 end of lease clean（退租大掃除）。
+> I've cleaned the oven and the carpets. || 我已經清過烤箱和地毯了。
+> That mark was already there when I moved in. It's in the condition report. || 那個痕跡我搬進來時就有了，入住狀況報告（condition report）裡有寫。
+
+## 拿回押金
+> Have you lodged the bond claim yet? || 你送出押金退還申請了嗎？
+> Could you tell me why you're deducting 200 dollars? || 可以告訴我為什麼要扣 200 元嗎？
+> I don't agree with this deduction. || 我不同意這筆扣款。
+
+!: bond 在這裡是「租屋押金」，不是「債券」，也跟「感情的連結」（a strong bond）無關，看上下文就知道。
+
+TIP: 搬進去時一定要把 condition report 仔細看、拍照存證，退租時才能證明哪些壞掉的不是你弄的。如果真的談不攏，各州都有處理租屋糾紛的機構（例如新南威爾斯州的 NCAT），可以上州政府網站查。
+Q: 「我什麼時候可以做退房檢查？」 || *When can we do the final inspection? || When can we do the last looking? || When can you check me out? || 退房檢查是 final inspection。
+Q: 「那個痕跡我搬進來就有了」 || *That mark was already there when I moved in. || That mark was there before I move. || That mark is old, not me. || 用 was already there when I moved in。
+Q: 澳洲租屋的押金通常叫？ || *bond || bail || tip || 租屋押金是 bond。
+Q: 想問為什麼扣錢，比較有禮貌的是？ || *Could you tell me why you're deducting 200 dollars? || Why you take my money? || Give me my 200 dollars. || 用 Could you tell me why…。

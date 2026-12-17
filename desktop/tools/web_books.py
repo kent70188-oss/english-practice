@@ -111,6 +111,8 @@ BOOKS = [
     ("grimm", 2591, "Grimm's Fairy Tales", "格林童話", "格林兄弟（Edgar Taylor、Marian Edwardes 英譯）", "初中級", "白雪公主、灰姑娘、糖果屋、小紅帽……六十多篇德國童話，英文簡單。"),
     ("andersen", 1597, "Andersen's Fairy Tales", "安徒生童話", "安徒生（H. P. Paull 英譯）", "初中級", "醜小鴨、國王的新衣、賣火柴的小女孩、小美人魚，丹麥作家安徒生的童話。"),
     ("popol-vuh", 56550, "The Popol Vuh", "波波爾・烏：馬雅聖書", "Lewis Spence（1908）", "中高級", "中美洲馬雅基切族的創世神話：諸神用泥土、木頭、最後用玉米造人，還有英雄雙胞胎打敗冥界之神。"),
+    ("leaves-grass", 1322, "Leaves of Grass", "草葉集", "Walt Whitman（1855–1892）", "高級", "美國詩人惠特曼一生不斷增補的詩集，用自由詩歌頌普通人、身體、大自然和民主，包括〈自我之歌〉和悼念林肯的〈啊，船長！我的船長！〉。"),
+    ("cellini", 4028, "The Autobiography of Benvenuto Cellini", "切利尼自傳", "J. A. Symonds 譯（1888）", "高級", "義大利文藝復興時代金匠、雕刻家切利尼口述的自傳：替教宗和國王做藝術品、打架、坐牢又越獄，是那個時代最生動的第一手紀錄。"),
     ("koran", 2800, "The Koran", "古蘭經", "J. M. Rodwell（1861）", "高級", "伊斯蘭教的聖典。Rodwell 的英譯是十九世紀的經典譯本，用古雅的英文，章節大致照寫成年代排列。"),
     ("bacon-essays", 575, "The Essays or Counsels, Civil and Moral", "培根論說文集", "Francis Bacon（1625）", "高級", "英國哲學家培根的短篇隨筆：論讀書、論友誼、論真理、論逆境，每篇都很短，句句是格言，像 Reading maketh a full man。"),
     ("russian-fairy", 22373, "Russian Fairy Tales", "俄羅斯民間故事", "W. R. S. Ralston（1873）", "中高級", "俄羅斯的民間故事：女巫芭芭雅嘎、不死的科謝伊、傻瓜伊凡，還有譯者對故事來源的解說。"),
@@ -181,8 +183,8 @@ KIND['candle'] = '科學經典'
 REGION['candle'] = '歐洲'
 KIND["white-snake"] = "民間故事與奇譚"
 REGION["white-snake"] = "中國"
-KIND.update({"koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
-REGION.update({"koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
+KIND.update({"leaves-grass": "經典詩歌", "cellini": "傳記與自傳", "koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
+REGION.update({"leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
 KIND['divine-comedy'] = '經典詩歌'
 REGION['divine-comedy'] = '歐洲'
 KIND['persian-lit'] = '經典詩歌'
@@ -382,6 +384,15 @@ def split_big(chaps, limit=12000, size=5000):
     return out
 
 
+def clean_title(t):
+    """拿掉章名裡的註腳編號：「SURA1 XCVI.-THICK BLOOD」「The Fiend.[18]」"""
+    t = re.sub(r"\s*\[\d+\]", "", t)
+    t = re.sub(r"(?<=[A-Z])\d{1,2}(?=[\s.,:;\-]|$)", "", t)
+    t = re.sub(r"(?<=\.)\d{1,2}(?=-)", "", t)
+    t = re.sub(r"\.-(?=\S)", ". — ", t)
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+
 def html_chapters(blocks):
     """選一層標題（h1～h4）當章節"""
     levels = []
@@ -416,12 +427,15 @@ def html_chapters(blocks):
             elif cur is None:
                 continue
             elif k.startswith("h") and k > lv and not cur["paras"] and len(t) < 90 and " — " not in cur["title"] and (not NUMERAL.match(t) or seen.get(cur["title"], 0) >= 3):
-                cur["title"] += " — " + t  # 下一行的章名
+                # 下一行的章名；每章標題都一樣（都是書名）就直接用下一行當章名
+                cur["title"] = t if seen.get(cur["title"], 0) >= 3 else cur["title"] + " — " + t
             elif not cur["paras"] and seen.get(cur["title"], 0) >= 3 and len(t) < 120 and re.match(r"^(chapter|book|part)\b", t, re.I):
-                cur["title"] += " — " + t  # 每章標題都是書名（紅樓夢），章號寫在第一段
+                cur["title"] = t  # 每章標題都是書名（紅樓夢），章號寫在第一段，就用它當章名
             else:
                 cur["paras"].append(t)
                 cur["words"] += len(t.split())
+        for c in chaps:
+            c["title"] = clean_title(c["title"])
         chaps = [c for c in chaps if not JUNK.search(c["title"].split(" — ")[-1].strip())]  # 目錄、插圖列表、索引、名詞解釋不算一章
         merged = []
         for c in chaps:
@@ -527,7 +541,7 @@ def build_collection(root, bid):
 
 # 有些書的章節標題格式比較特別：(額外的標題規則, 版本)；改了規則就把版本加 1，那本書會重新下載切章節
 CAPS = r"^[A-Z][A-Z'’\"“” ,.!?&-]{3,60}$"  # 全大寫的篇名（短篇集：THE HAPPY PRINCE、MOWGLI'S BROTHERS）
-SPECIAL = {"tao-te-ching": ("PARA:numseq", 3), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 3), "red-chamber-2": (None, 3), "hamlet": (None, 2), "macbeth": (None, 2), "romeo-juliet": (None, 2), "king-lear": (None, 2), "midsummer": (None, 2), "merchant-venice": (None, 2), "julius-caesar": (None, 2),
+SPECIAL = {"tao-te-ching": ("PARA:numseq", 3), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 4), "red-chamber-2": (None, 4), "koran": (None, 2), "russian-fairy": (None, 2), "hamlet": (None, 2), "macbeth": (None, 2), "romeo-juliet": (None, 2), "king-lear": (None, 2), "midsummer": (None, 2), "merchant-venice": (None, 2), "julius-caesar": (None, 2),
            "treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-million": (CAPS, 1), "apology": (CAPS, 1),
            # 第一次用純文字切錯的，改用 HTML 版重抓（版本 2）
            "happy-prince": (None, 2), "jungle-book": (None, 2), "meditations": (None, 2), "tolstoy": (None, 2), "chekhov": (None, 2),

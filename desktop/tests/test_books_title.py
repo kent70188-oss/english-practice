@@ -22,7 +22,13 @@ def test_chapter_titles():
     R = []
     for i in range(1, 10):
         R += [("h2", "THE DREAM OF THE RED CHAMBER"), ("h3", f"CHAPTER {i}."), ("p", "w " * 400)]
-    assert w.html_chapters(R)[1]["title"].endswith("CHAPTER 2.")
+    assert w.html_chapters(R)[1]["title"] == "CHAPTER 2."
+
+
+def test_clean_title_footnotes():
+    assert w.clean_title("SURA1 XCVI.-THICK BLOOD [I.]") == "SURA XCVI. — THICK BLOOD [I.]"
+    assert w.clean_title("The Fiend.[18]") == "The Fiend."
+    assert w.clean_title("Chapter 12. The End") == "Chapter 12. The End"
 
 
 def test_para_chapters():
@@ -40,7 +46,13 @@ def test_play_and_repeated_titles():
     R = []
     for i in range(1, 10):
         R += [("h2", "THE DREAM OF THE RED CHAMBER."), ("p", f"CHAPTER {i}."), ("p", "w " * 400)]
-    assert w.html_chapters(R)[1]["title"].endswith("CHAPTER 2.")
+    assert w.html_chapters(R)[1]["title"] == "CHAPTER 2."
+
+
+def test_clean_title_footnotes():
+    assert w.clean_title("SURA1 XCVI.-THICK BLOOD [I.]") == "SURA XCVI. — THICK BLOOD [I.]"
+    assert w.clean_title("The Fiend.[18]") == "The Fiend."
+    assert w.clean_title("Chapter 12. The End") == "Chapter 12. The End"
 
 
 def test_local_book(tmp_path, monkeypatch):

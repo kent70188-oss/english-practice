@@ -1,0 +1,30 @@
+boots|Wear good boots, because the track is rocky. || 要穿好一點的登山鞋，因為步道上很多石頭。
+backpack|I packed lunch and a raincoat in my backpack. || 我在背包裡裝了午餐和雨衣。
+map|Let's check the map before we start walking. || 我們出發前先看一下地圖吧。
+compass|My phone has a compass app, but I also bring a real one. || 我手機有指南針 app，但我也會帶一個真的。
+track|This track takes about three hours to finish. || 這條步道大約要走三個小時。
+summit|We reached the summit just before sunset. || 我們在日落前剛好登上山頂。
+lookout|The view from the lookout is amazing. || 從觀景台看出去的景色超美。
+waterfall|After heavy rain, the waterfall is much bigger. || 下過大雨之後，瀑布變得大很多。
+valley|You can see the whole valley from up here. || 從這上面可以看到整個山谷。
+cliff|Stay behind the fence and don't go near the cliff edge. || 待在圍欄後面，不要靠近懸崖邊。
+forest|The track goes through a rainforest full of tall trees. || 這條步道會穿過一片長滿高大樹木的雨林。
+fern|Giant ferns grow along the creek. || 小溪旁邊長著很大的蕨類。
+snake|If you see a snake, stay still and let it move away. || 如果看到蛇，就站著別動，讓牠自己離開。
+spider|Check your boots for spiders before you put them on. || 穿鞋之前先檢查裡面有沒有蜘蛛。
+insect|Bring insect repellent, the mosquitoes are bad here. || 帶防蚊液，這裡蚊子很多。
+leech|I found a leech on my leg after walking through the wet grass. || 走過濕草地之後，我發現腿上有一隻水蛭。
+sunscreen|Put on sunscreen even if it's cloudy. || 就算是陰天也要擦防曬乳。
+hat|A wide hat keeps the sun off your face and neck. || 寬邊帽可以幫臉和脖子擋太陽。
+water|Carry at least two litres of water on a hot day. || 天氣熱的時候至少要帶兩公升的水。
+snack|Let's stop here for a snack and a rest. || 我們在這裡停下來吃點東西、休息一下吧。
+bandage|I always pack a bandage in case of a snake bite. || 我都會帶一條繃帶，以防被蛇咬。
+reception|There's no reception in the valley, so tell someone your plan. || 山谷裡沒有手機訊號，所以要先跟別人說你的行程。
+torch|Bring a torch in case it gets dark before you finish. || 帶支手電筒，以防還沒走完天就黑了。
+distance|The sign shows the distance to the next lookout. || 告示牌上寫著到下一個觀景台的距離。
+steep|The last part of the climb is really steep. || 最後一段爬坡真的很陡。
+step|There are more than nine hundred steps down to the bottom. || 走到底下有九百多個階梯。
+closed|The track is closed today because of storm damage. || 這條步道今天因為暴風雨造成損壞而封閉。
+bushfire|Check the bushfire warnings before you go walking in summer. || 夏天去健行之前，先查一下森林大火的警報。
+ranger|The ranger told us which tracks were safe after the rain. || 管理員告訴我們下過雨之後哪些步道是安全的。
+campsite|We set up our tent at the campsite near the river. || 我們在河邊的營地搭帳篷。

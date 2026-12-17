@@ -482,20 +482,34 @@ R: *Perfect. And what's the Wi-Fi password? || 太好了。那 Wi-Fi 密碼是�
 O: It's on the back of your key card. Enjoy your stay! || 寫在房卡背面。祝你住得愉快！
 R: *Thanks so much! || 非常感謝！ || OK. || Yes, I enjoy. || 簡單道謝就好；Enjoy your stay 的回答用 Thanks 最自然。
 
-=== gp-booking|打電話預約家庭醫師|🩺|診所櫃檯 Priya
-你喉嚨痛了好幾天，打電話給附近的家庭醫師診所（GP clinic）預約看診。
+=== haircut|去理髮店剪頭髮|💇|理髮師 Tom
+你第一次在澳洲剪頭髮，走進一家不用預約（walk-in）的理髮店。
 
-O: Good morning, Harbourside Medical Centre, Priya speaking. || 早安，海港醫療中心，我是 Priya。
-R: *Hi, I'd like to make an appointment with a GP, please. || 你好，我想預約看家庭醫師。 || I am sick, give doctor. || Doctor now. || 開頭直接說 I'd like to make an appointment，櫃檯馬上就知道你要做什麼。
-O: Sure. Have you been to our clinic before? || 好的。您以前來過我們診所嗎？
-R: *No, this is my first time. || 沒有，這是第一次。 || No never. || What clinic? || 第一次去要先建檔，櫃檯會問你基本資料。
-O: No problem. Do you have a Medicare card? || 沒問題。您有 Medicare 卡嗎？
-R: *No, I'm on a working holiday visa. I have private health insurance. || 沒有，我是打工度假簽證，我有私人醫療保險。 || Medicare what? || I don't have card, bye. || 打工度假通常沒有 Medicare（除了少數有互惠協議的國家），先說清楚簽證和保險，櫃檯會告訴你費用。
-O: Okay, then it'll be a private consultation. The standard fee is 90 dollars. Is that all right? || 好的，那就是自費看診，一般費用是 90 元，可以嗎？
-R: *That's fine. When's the earliest appointment? || 可以。最早什麼時候可以看？ || 90 is expensive, cheaper. || OK OK. || 先接受費用再問時間；需要收據的話，看完可以拿去跟保險公司申請。
-O: We've got 3:15 this afternoon with Dr Nguyen. || 今天下午 3 點 15 分，阮醫師有空。
-R: *Great, I'll take it. || 太好了，就這個時間。 || Yes, afternoon. || 3:15 what? || I'll take it 是接受一個提議時最自然的說法。
-O: Lovely. Can I get your full name and a mobile number? || 好的。可以給我您的全名和手機號碼嗎？
-R: *It's Sebastian Cennius, and my number is 0412 345 678. || 我叫 Sebastian Cennius，手機是 0412 345 678。 || Sebastian. || Why number? || 澳洲手機號碼通常 4 個、3 個、3 個一組念，對方比較好記。
-O: Thanks, Sebastian. Please come about ten minutes early to fill in a form. || 謝謝 Sebastian。請提早十分鐘到，填一張表。
-R: *Will do. Thanks for your help! || 好的，謝謝你的幫忙！ || OK bye. || Form? No. || Will do 是「我會照做」的口語說法，很常用。
+O: G'day mate, what can I do for you today? || 嗨，今天想怎麼弄？
+R: *Hi, just a trim, please. Not too short. || 嗨，修一下就好，不要剪太短。 || Cut hair. || Make me handsome. || just a trim 是「稍微修一下」，最常用；說清楚 not too short，理髮師就知道分寸。
+O: No worries. How about the sides? || 沒問題。兩邊呢？
+R: *Can you do a number three on the sides? || 兩邊可以用三號推嗎？ || Sides, yes. || Do the sides like the top. || 澳洲理髮常用推剪號數說長度（number two、number three），號數越小越短。
+O: Sure. And do you want me to take much off the top? || 好。上面要剪很多嗎？
+R: *Just a couple of centimetres, please. || 剪個兩公分就好。 || Take everything off. || Top is long. || take off the top 是「剪掉上面的長度」，用公分講最清楚。
+O: Got it. Do you usually part it on the left? || 了解。你平常是左邊分線嗎？
+R: *Yes, on the left, thanks. || 對，左邊分，謝謝。 || I don't know left. || Part? What part? || part 在這裡是「分線（頭髮分邊）」。
+O: Alright, have a look in the mirror. How's that? || 好了，看一下鏡子。這樣可以嗎？
+R: *Looks great. Could you take a little more off the back? || 很好看。後面可以再剪短一點嗎？ || It's OK, whatever. || Bad. Again. || 先稱讚再提出要修的地方，對方比較好接受。
+O: Easy. ... There you go. That's 30 dollars. || 小事。……好了，30 元。
+R: *Thanks, mate. Can I pay by card? || 謝啦。可以刷卡嗎？ || 30 is expensive. || Here, no tip. || 澳洲剪頭髮通常不用給小費，直接付錢道謝就好。
+
+=== post-parcel|去郵局寄包裹回台灣|📦|郵局櫃檯 Linda
+你要把一些冬天的衣服和紀念品寄回台灣，到澳洲郵局（Australia Post）櫃檯辦理。
+
+O: Hi, how can I help? || 你好，需要什麼服務？
+R: *Hi, I'd like to send this parcel to Taiwan, please. || 你好，我想把這個包裹寄到台灣。 || Taiwan, box. || Send home. || 說清楚 send this parcel to + 國家，櫃檯就知道要寄國際包裹。
+O: Sure. Can you pop it on the scale for me? ... It's 4.2 kilos. Do you want it to go standard or express? || 好的，麻煩放到秤上。……4.2 公斤。要寄一般還是快捷？
+R: *How long does standard take, and how much is it? || 一般的要寄多久？多少錢？ || The cheap one, fast. || Express is too much. || 先問時間和價錢再決定，這是最實際的問法。
+O: Standard is about two to three weeks. Express is around a week, but it's nearly double the price. || 一般大約兩到三週；快捷大概一週，但價錢差不多貴一倍。
+R: *Standard is fine. I'm not in a hurry. || 一般的就好，我不趕。 || Two weeks? Too slow, why? || OK express no. || I'm not in a hurry 說明你的選擇理由，很自然。
+O: No problem. You'll need to fill in this customs form. What's inside? || 沒問題。你要填這張海關申報單。裡面是什麼？
+R: *Just some clothes and a few souvenirs. No food or batteries. || 只有一些衣服和幾個紀念品，沒有食物也沒有電池。 || Secret. || Many things. || 國際包裹要誠實申報內容；食物、電池常有限制，主動說沒有會比較快。
+O: Great. Do you want to add insurance or tracking? || 好。要加保險或追蹤嗎？
+R: *Tracking, please. Is that included? || 要追蹤，請問有包含嗎？ || What is tracking? || No, nothing, bye. || 問清楚是不是包含在價錢裡，避免多付錢。
+O: Yes, it comes with tracking. Here's your receipt with the tracking number. || 有，有附追蹤。這是你的收據，上面有追蹤號碼。
+R: *Perfect, thanks for your help. || 太好了，謝謝你的幫忙。 || OK. || Number? Where? || 收下收據道謝就好；追蹤號碼要保留到包裹寄到為止。

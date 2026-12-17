@@ -83,6 +83,9 @@ export const QUOTES = [
   { q: 'All things excellent are as difficult as they are rare.', who: 'Baruch Spinoza', src: '史賓諾莎《倫理學》第五部最後一句，1677 年（R. H. M. Elwes 英譯）', zh: '一切美好的事物，既難得又難求。', bg: '史賓諾莎在全書最後說，真正的自由與心靈的平靜很難達到，所以很少人做得到；但正因為難，才顯得珍貴。', w: [['excellent', '卓越的、美好的'], ['rare', '稀少的'], ['difficult', '困難的']] },
   { q: 'Reason is, and ought only to be the slave of the passions.', who: 'David Hume', src: '休謨《人性論》第二卷第三部第三節，1739 年', zh: '理性是、而且只應該是情感的奴隸。', bg: '休謨認為，光靠理性不能讓人想做任何事；是情感和欲望決定我們要什麼，理性只負責找出達成的方法。這句話挑戰了「理性應該管住情感」的傳統看法。', w: [['reason', '理性'], ['passion', '強烈的情感'], ['slave', '奴隸']] },
   { q: 'The worth of a State, in the long run, is the worth of the individuals composing it.', who: 'John Stuart Mill', src: '彌爾《論自由》最後一段，1859 年', zh: '一個國家的價值，長遠來看，就是組成它的每個人的價值。', bg: '彌爾在書的結尾提醒：國家如果為了好管理而把人民變得渺小、聽話，最後什麼大事也做不成，因為國家的力量來自每個能自由思考的個人。', w: [['worth', '價值'], ['individual', '個人'], ['in the long run', '長遠來看']] },
+  { q: 'Reading maketh a full man; conference a ready man; and writing an exact man.', who: 'Francis Bacon', src: '培根〈論讀書〉（Of Studies），《論說文集》1625 年版', zh: '讀書使人充實，討論使人機敏，寫作使人精確。', bg: '培根在〈論讀書〉裡說明讀、說、寫各有用處：讀書讓腦子裝滿知識，跟人討論讓你反應快，動筆寫則逼你把想法弄清楚。maketh 是古英文的 makes。', w: [['conference', '（古）討論、交談'], ['ready', '機敏的、反應快的'], ['exact', '精確的']] },
+  { q: 'Life is short, and Art long.', who: 'Hippocrates', src: '希波克拉底《箴言》第一條，西元前約 400 年（Francis Adams 1849 年英譯）', zh: '人生短暫，醫術長遠。', bg: '「醫學之父」希波克拉底的 Art 指的是醫術：要學的東西太多，一輩子都學不完。後來拉丁文 Ars longa, vita brevis 流傳開來，大家也拿它來說藝術和學問。', w: [['art', '技藝；藝術'], ['short', '短的'], ['aphorism', '格言、箴言']] },
+  { q: 'All human wisdom is contained in these two words: "Wait and hope."', who: 'Alexandre Dumas', src: '大仲馬《基度山恩仇記》最後一句，1844–1846 年（1846 年英譯本）', zh: '人類所有的智慧，都包含在這兩個詞裡：「等待」和「希望」。', bg: '主角唐泰斯被冤枉關了十四年，逃出來後花了好多年復仇。小說最後，他在留給年輕朋友的信裡寫下這句話，勸他們在最痛苦的時候也不要放棄。', w: [['wisdom', '智慧'], ['contain', '包含'], ['hope', '希望']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -102,7 +105,7 @@ const COUNTRY = {
   '美國菲利普斯中學（Phillips Academy、Phillips Exeter Academy）校訓': '美國', '哈佛大學校訓': '美國',
   'William Shakespeare': '英國', 'John Donne': '英國', 'Jane Austen': '英國', 'Isaac Newton': '英國', 'Emmeline Pankhurst 與婦女社會政治聯盟': '英國',
   'Elizabeth I': '英國', 'Charles Dickens': '英國', 'Oscar Wilde': '愛爾蘭',
-  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
+  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Francis Bacon': '英國', 'Hippocrates': '古希臘', 'Alexandre Dumas': '法國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
   'Leo Tolstoy': '俄國', 'Fyodor Dostoevsky': '俄國', 'Anton Chekhov': '俄國',
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',

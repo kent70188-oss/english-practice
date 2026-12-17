@@ -873,3 +873,29 @@ TIP: 看後面有沒有名詞：有名詞用 such，沒有名詞用 so。
 Q: 「他是這麼好的老師」 || *He's such a good teacher. || He's so a good teacher. || He's such good teacher. || 名詞前用 such a。
 Q: 「這間咖啡好貴」 || *This coffee is so expensive. || This coffee is such expensive. || This coffee is such an expensive. || 只有形容詞用 so。
 Q: 「天氣好到我們去了海邊」 || *The weather was so nice that we went to the beach. || The weather was such nice that we went to the beach. || The weather was so nice so we went to the beach. || so + 形容詞 + that。
+
+=== too-to|too … to 和 enough to（太……而不能、夠……可以）|📏|初級
+too 和 enough 後面都可以接 to + 動詞原形，用來說「能不能做某件事」。
+
+## too + 形容詞 + to：太……而不能
+> This box is too heavy to lift. || 這個箱子太重了，抬不起來。
+> Sebastian was too tired to go out. || Sebastian 累到不想出門。
+
+## 形容詞 + enough + to：夠……可以
+注意 enough 放在形容詞後面。
+> Is the water warm enough to swim in? || 水夠暖可以游泳嗎？
+> She's old enough to drive. || 她已經到可以開車的年紀了。
+
+## not + 形容詞 + enough：不夠……
+> The room isn't big enough for three people. || 這個房間不夠三個人住。
+
+## 常見的錯
+> ✗ It's too hot to not go out. → ✓ It's too hot to go out. || 太熱了，不能出門。
+> ✗ He's enough old. → ✓ He's old enough. || 他年紀夠大了。
+
+!: too 本身就有「太、過頭、所以不行」的意思，不要拿來代替 very 誇獎東西：This cake is too good 在口語偶爾是稱讚（好吃到不行），但 This shirt is too nice 可能讓人以為「太好了所以不買」。要稱讚直接說 very 或 really。
+
+TIP: too 放在形容詞前面，enough 放在形容詞後面：too big／big enough。
+Q: 「這杯咖啡太燙，不能喝」 || *This coffee is too hot to drink. || This coffee is very hot to drink. || This coffee is hot enough to drink. || too … to 表示不能。
+Q: 「他夠高，可以拿到架子上面」 || *He's tall enough to reach the top shelf. || He's enough tall to reach the top shelf. || He's too tall to reach the top shelf. || 形容詞 + enough。
+Q: 「這間房間不夠大」 || *This room isn't big enough. || This room isn't enough big. || This room is too big. || not big enough。

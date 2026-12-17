@@ -410,6 +410,21 @@ export const STORIES = {
     ['The book argues that people should be free to think and live as they like, as long as they do not harm others.', '這本書主張，只要不傷害別人，人應該有自由去思考、去過自己想過的生活。'],
     ['In the last lines, he warns that a state which makes its people small will find it can do nothing great.', '最後幾句他警告：把人民變渺小的國家，會發現自己什麼大事也做不成。'],
   ] },
+  'Reading maketh a full man': { book: 'bacon-essays', s: [
+    ['Francis Bacon was a lawyer, a politician and a philosopher in the time of Queen Elizabeth I and King James I.', '培根是伊莉莎白一世和詹姆士一世時代的律師、政治人物和哲學家。'],
+    ['His essays are very short, and almost every sentence sounds like a proverb.', '他的散文都很短，幾乎每一句都像格言。'],
+    ['In "Of Studies," he explains how reading, talking with others and writing each train the mind in a different way.', '在〈論讀書〉裡，他說明讀書、跟人討論和寫作，各自用不同的方式鍛鍊頭腦。'],
+  ] },
+  'Life is short, and Art long': { s: [
+    ['Hippocrates was a Greek doctor who lived about 2,400 years ago. He is often called the father of medicine.', '希波克拉底是大約兩千四百年前的希臘醫生，常被稱為「醫學之父」。'],
+    ['This sentence opens his Aphorisms, a book of short rules for doctors.', '這句話是他《箴言》的第一句，那是一本給醫生看的簡短守則。'],
+    ['He meant that a doctor\'s skill takes so long to learn that one lifetime is not enough.', '他的意思是：醫術要學很久，一輩子都學不完。'],
+  ] },
+  'All human wisdom is contained in these two words': { book: 'monte-cristo', s: [
+    ['In The Count of Monte Cristo, a young sailor named Edmond Dantès is sent to prison for a crime he did not commit.', '在《基度山恩仇記》裡，年輕水手唐泰斯因為莫須有的罪名被關進監獄。'],
+    ['After fourteen years he escapes, finds a hidden treasure and slowly takes revenge on the men who betrayed him.', '十四年後他逃了出來，找到一批寶藏，慢慢向背叛他的人復仇。'],
+    ['At the very end of the novel, he leaves a letter for two young friends, telling them to wait and hope.', '小說最後，他留了一封信給兩位年輕朋友，要他們「等待和希望」。'],
+  ] },
 };
 
 export const storyOf = (q) => {

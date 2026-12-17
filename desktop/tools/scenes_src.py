@@ -1390,6 +1390,38 @@ SCENES = [
 🧊|coolant|n.|冷卻液
 ➰|belt|n.|皮帶
 """),
+    ("bushwalk", "au", "國家公園健行", "🥾", "去國家公園走步道：路線、裝備、安全、野生動物", """
+🥾|boots|n.|登山鞋
+🎒|backpack|n.|背包
+🗺️|map|n.|地圖
+🧭|compass|n.|指南針
+🛤️|track|n.|步道（澳洲常說 walking track）
+⛰️|summit|n.|山頂
+🌄|lookout|n.|觀景台
+💧|waterfall|n.|瀑布
+🏞️|valley|n.|山谷
+🪨|cliff|n.|懸崖
+🌳|forest|n.|森林
+🌿|fern|n.|蕨類
+🐍|snake|n.|蛇
+🕷️|spider|n.|蜘蛛
+🦟|insect|n.|昆蟲
+🩸|leech|n.|水蛭
+🧴|sunscreen|n.|防曬乳
+🧢|hat|n.|帽子
+🚰|water|n.|水
+🍫|snack|n.|點心、零食
+🩹|bandage|n.|繃帶
+📱|reception|n.|手機訊號（澳洲常說 no reception）
+🔦|torch|n.|手電筒（澳洲、英國說法）
+⏱️|distance|n.|距離
+📈|steep|adj.|陡的
+🪜|step|n.|階梯
+🚧|closed|adj.|封閉的
+🔥|bushfire|n.|森林大火
+🧑‍🚒|ranger|n.|國家公園管理員
+🏕️|campsite|n.|營地
+"""),
     ("computer", "home", "電腦與手機", "💻", "用電腦、手機：密碼、檔案、上網、出問題", """
 💻|laptop|n.|筆記型電腦
 🔌|charger|n.|充電器
