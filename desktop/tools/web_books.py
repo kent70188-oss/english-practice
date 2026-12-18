@@ -111,6 +111,33 @@ BOOKS = [
     ("grimm", 2591, "Grimm's Fairy Tales", "格林童話", "格林兄弟（Edgar Taylor、Marian Edwardes 英譯）", "初中級", "白雪公主、灰姑娘、糖果屋、小紅帽……六十多篇德國童話，英文簡單。"),
     ("andersen", 1597, "Andersen's Fairy Tales", "安徒生童話", "安徒生（H. P. Paull 英譯）", "初中級", "醜小鴨、國王的新衣、賣火柴的小女孩、小美人魚，丹麥作家安徒生的童話。"),
     ("popol-vuh", 56550, "The Popol Vuh", "波波爾・烏：馬雅聖書", "Lewis Spence（1908）", "中高級", "中美洲馬雅基切族的創世神話：諸神用泥土、木頭、最後用玉米造人，還有英雄雙胞胎打敗冥界之神。"),
+    ("wuthering-heights", 768, "Wuthering Heights", "咆哮山莊", "Emily Brontë（1847）", "高級", "約克郡荒原上兩個家族、兩代人的愛恨糾纏：被收養的孤兒希斯克里夫和凱瑟琳愛得瘋狂，最後變成一場復仇。"),
+    ("dracula", 345, "Dracula", "德古拉", "Bram Stoker（1897）", "中高級", "用日記和書信寫成的吸血鬼小說：英國律師到川西凡尼亞的城堡出差，從此一群人要聯手對抗德古拉伯爵。"),
+    ("heart-darkness", 219, "Heart of Darkness", "黑暗之心", "Joseph Conrad（1899）", "高級", "水手馬羅沿著剛果河深入非洲，去找一個神祕的象牙商人庫爾茲，看到殖民主義的黑暗。篇幅不長，但每一句都很有分量。"),
+    ("gulliver", 829, "Gulliver's Travels", "格列佛遊記", "Jonathan Swift（1726）", "中高級", "船醫格列佛漂流到小人國、大人國、飛島國和慧駰國。表面是奇幻冒險，其實是在諷刺英國的政治和人性。"),
+    ("robinson-crusoe", 521, "Robinson Crusoe", "魯賓遜漂流記", "Daniel Defoe（1719）", "中高級", "船難後一個人在荒島上生活二十八年：蓋房子、種田、養羊，後來救了一個叫星期五的人。被認為是最早的英文小說之一。"),
+    ("emma", 158, "Emma", "艾瑪", "Jane Austen（1815）", "高級", "聰明又自信的艾瑪很愛幫別人牽紅線，結果越幫越亂，也慢慢看清自己的心。"),
+    ("huck-finn", 76, "Adventures of Huckleberry Finn", "頑童歷險記", "Mark Twain（1884）", "中高級", "哈克和逃跑的黑奴吉姆乘著木筏沿密西西比河而下的冒險。書裡大量用美國南方口語，也有當時的種族用語，是了解美國歷史的重要作品。"),
+    ("time-machine", 35, "The Time Machine", "時間機器", "H. G. Wells（1895）", "中級", "一位發明家搭著自己做的時光機到八十萬年後的未來，發現人類分成了兩種。篇幅短，很適合當第一本英文科幻小說。"),
+    ("war-worlds", 36, "The War of the Worlds", "世界大戰", "H. G. Wells（1898）", "中高級", "火星人登陸英格蘭，用三腳戰鬥機器橫掃倫敦。外星人入侵故事的始祖。"),
+    ("jekyll-hyde", 43, "The Strange Case of Dr. Jekyll and Mr. Hyde", "化身博士", "Robert Louis Stevenson（1886）", "中級", "善良的傑奇醫生喝了自己調的藥水，變成邪惡的海德先生。很短的中篇，Jekyll and Hyde 也變成英文裡「雙重人格」的代名詞。"),
+    ("candide", 19942, "Candide", "憨第德", "Voltaire（1759）", "中高級", "天真的憨第德相信老師說的「這是所有可能的世界中最好的一個」，卻一路遇上戰爭、地震和各種災難。伏爾泰用幽默諷刺盲目樂觀。"),
+    ("notes-underground", 600, "Notes from the Underground", "地下室手記", "Fyodor Dostoyevsky（Constance Garnett 譯）", "高級", "一個退休小公務員躲在地下室裡的獨白，憤怒、自嘲又矛盾，被認為是存在主義文學的先驅。"),
+    ("dubliners", 2814, "Dubliners", "都柏林人", "James Joyce（1914）", "中高級", "喬伊斯寫都柏林普通人的十五個短篇，最後一篇〈死者〉是英文短篇小說的經典。"),
+    ("great-gatsby", 64317, "The Great Gatsby", "大亨小傳", "F. Scott Fitzgerald（1925）", "中高級", "1920 年代紐約長島，神祕富豪蓋茨比每晚開派對，只為了等對岸的黛西。美國夢的光鮮和空虛。"),
+    ("kwaidan", 1210, "Kwaidan: Stories and Studies of Strange Things", "怪談", "Lafcadio Hearn（1904）", "中級", "小泉八雲用英文改寫的日本鬼怪故事：無耳芳一、雪女、轆轤首。短短的一篇一篇，很適合睡前讀。"),
+    ("equiano", 15399, "The Interesting Narrative of the Life of Olaudah Equiano", "奧勞達・艾奎亞諾自傳", "Olaudah Equiano（1789）", "高級", "一位從西非被擄走、賣為奴隸，後來買回自由的人親筆寫的自傳，是英國廢除奴隸貿易運動的重要作品。"),
+    ("faust", 14591, "Faust", "浮士德", "Goethe（Bayard Taylor 譯）", "高級", "歌德的詩劇：學者浮士德對知識感到絕望，跟魔鬼梅菲斯特訂約，用靈魂換取人生的滿足。"),
+    ("oedipus", 31, "The Oedipus Trilogy", "伊底帕斯三部曲", "Sophocles（F. Storr 譯）", "高級", "古希臘索福克勒斯的悲劇：伊底帕斯王一步步查出自己就是殺父娶母的人，以及他的女兒安蒂岡妮的故事。"),
+    ("kjv-bible", 10, "The King James Version of the Bible", "聖經（欽定本）", "1611 年英譯", "高級", "基督教的聖經，1611 年英王詹姆士一世下令翻譯的版本。它的句子深深影響了英文，像 the salt of the earth、a labour of love 都出自這裡。這裡當作文學和文化經典來讀。"),
+    ("imitation-christ", 1653, "The Imitation of Christ", "師主篇", "Thomas à Kempis（William Benham 譯）", "中高級", "十五世紀修士寫的靈修短文，談謙卑、內心平靜和簡樸生活，是基督教世界讀者最多的書之一。"),
+    ("book-mormon", 17, "The Book of Mormon", "摩爾門經", "1830 年", "高級", "後期聖徒教會（摩門教）的經典，記述古代美洲民族的故事。這裡當作宗教文化文獻來讀。"),
+    ("golden-bough", 3623, "The Golden Bough", "金枝", "James George Frazer（1922 節本）", "高級", "人類學經典：比較世界各地的巫術、禁忌、祭祀和神話，探討宗教是怎麼產生的。"),
+    ("gibbon-1", 731, "The History of the Decline and Fall of the Roman Empire, Volume 1", "羅馬帝國衰亡史（第一冊）", "Edward Gibbon（1776）", "高級", "英文史學的經典，從羅馬帝國全盛期寫起，探討這個大帝國為什麼一步步衰落。文字典雅，句子很長，是練高級英文的好材料。"),
+    ("federalist", 1404, "The Federalist Papers", "聯邦黨人文集", "Hamilton、Madison、Jay（1787–1788）", "高級", "美國開國元勳為了說服各州接受新憲法寫的 85 篇文章，解釋三權分立、聯邦制度的道理。"),
+    ("democracy-america", 815, "Democracy in America, Volume 1", "民主在美國（上卷）", "Alexis de Tocqueville（Henry Reeve 譯）", "高級", "法國人托克維爾 1831 年考察美國後寫的分析：民主社會的優點、危險和「多數暴政」。"),
+    ("wealth-nations", 3300, "An Inquiry into the Nature and Causes of the Wealth of Nations", "國富論", "Adam Smith（1776）", "高級", "經濟學的開山之作：分工、市場、「看不見的手」，解釋國家怎麼變得富有。"),
+    ("descent-man", 2300, "The Descent of Man", "人類的由來", "Charles Darwin（1871）", "高級", "達爾文把演化論用到人類身上，討論人類的起源和性擇。"),
     ("walden", 205, "Walden, and On the Duty of Civil Disobedience", "湖濱散記（附〈公民不服從〉）", "Henry David Thoreau（1854）", "高級", "梭羅在華爾騰湖邊自己蓋小木屋、獨居兩年的生活紀錄：怎麼用最少的錢過日子、讀書、觀察季節變化。後面附的〈公民不服從〉影響了甘地和馬丁・路德・金恩。"),
     ("elia", 10343, "The Works of Charles and Mary Lamb: Elia and The Last Essays of Elia", "伊利亞隨筆", "Charles Lamb（1823、1833）", "高級", "英國散文家蘭姆用「伊利亞」的筆名寫的隨筆：童年、老房子、窮親戚、烤豬的由來，幽默又帶點感傷，被稱為最討人喜歡的英國散文。"),
     ("beagle", 944, "The Voyage of the Beagle", "小獵犬號航海記", "Charles Darwin（1839／1845）", "高級", "達爾文二十二歲搭小獵犬號環遊世界五年的旅行日記：南美洲的化石、火地島的原住民、加拉巴哥群島的雀鳥和巨龜，還有在澳洲雪梨、塔斯馬尼亞的見聞。後來《物種起源》的想法就是從這趟旅行開始的。"),
@@ -191,8 +218,8 @@ KIND['candle'] = '科學經典'
 REGION['candle'] = '歐洲'
 KIND["white-snake"] = "民間故事與奇譚"
 REGION["white-snake"] = "中國"
-KIND.update({"walden": "散文與隨筆", "elia": "散文與隨筆", "beagle": "科學經典", "symposium": "西方哲學", "herodotus": "歷史經典", "herodotus-2": "歷史經典", "mabinogion": "神話與史詩", "moby-dick": "經典小說", "leaves-grass": "經典詩歌", "cellini": "傳記與自傳", "koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
-REGION.update({"walden": "美洲", "elia": "歐洲", "beagle": "歐洲", "symposium": "歐洲", "herodotus": "歐洲", "herodotus-2": "歐洲", "mabinogion": "歐洲", "moby-dick": "美洲", "leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
+KIND.update({"kjv-bible": "宗教經典", "imitation-christ": "宗教經典", "book-mormon": "宗教經典", "golden-bough": "政治、經濟與社會", "gibbon-1": "歷史經典", "federalist": "政治、經濟與社會", "democracy-america": "政治、經濟與社會", "wealth-nations": "政治、經濟與社會", "descent-man": "科學經典", "wuthering-heights": "經典小說", "dracula": "經典小說", "heart-darkness": "經典小說", "gulliver": "經典小說", "robinson-crusoe": "經典小說", "emma": "經典小說", "huck-finn": "經典小說", "time-machine": "經典小說", "war-worlds": "經典小說", "jekyll-hyde": "經典小說", "candide": "經典小說", "notes-underground": "經典小說", "dubliners": "短篇小說", "great-gatsby": "經典小說", "kwaidan": "民間故事與奇譚", "equiano": "傳記與自傳", "faust": "戲劇", "oedipus": "戲劇", "walden": "散文與隨筆", "elia": "散文與隨筆", "beagle": "科學經典", "symposium": "西方哲學", "herodotus": "歷史經典", "herodotus-2": "歷史經典", "mabinogion": "神話與史詩", "moby-dick": "經典小說", "leaves-grass": "經典詩歌", "cellini": "傳記與自傳", "koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
+REGION.update({"kjv-bible": "非洲與中東", "imitation-christ": "歐洲", "book-mormon": "美洲", "golden-bough": "歐洲", "gibbon-1": "歐洲", "federalist": "美洲", "democracy-america": "歐洲", "wealth-nations": "歐洲", "descent-man": "歐洲", "wuthering-heights": "歐洲", "dracula": "歐洲", "heart-darkness": "歐洲", "gulliver": "歐洲", "robinson-crusoe": "歐洲", "emma": "歐洲", "huck-finn": "美洲", "time-machine": "歐洲", "war-worlds": "歐洲", "jekyll-hyde": "歐洲", "candide": "歐洲", "notes-underground": "歐洲", "dubliners": "歐洲", "great-gatsby": "美洲", "kwaidan": "日本・印度・亞洲", "equiano": "非洲與中東", "faust": "歐洲", "oedipus": "歐洲", "walden": "美洲", "elia": "歐洲", "beagle": "歐洲", "symposium": "歐洲", "herodotus": "歐洲", "herodotus-2": "歐洲", "mabinogion": "歐洲", "moby-dick": "美洲", "leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
 KIND['divine-comedy'] = '經典詩歌'
 REGION['divine-comedy'] = '歐洲'
 KIND['persian-lit'] = '經典詩歌'
@@ -764,6 +791,9 @@ def build_local(root, bid):
     return out
 
 
+# 使用者說「想先看這本」的書：每次自動更新先把這幾本整本翻完，再輪到其他書（照順序，翻完的可以留著，不影響）
+PRIORITY = []
+
 MERGE_NUM = {"leaves-grass"}  # 只用數字當小標的（詩的第 6 節、第 12 節）併回前一章
 
 
@@ -1005,6 +1035,8 @@ def main():
         b.update({"id": bid, "gutenberg": n, "title": title, "zh": zh, "author": author, "level": level, "desc": desc, "kind": KIND.get(bid, "經典小說"), "region": REGION.get(bid, "")})
         if b["chapters"]:
             books.append(b)
+    # 抓完書先存一次目錄：一次加很多本時抓書很久，萬一後面翻譯階段被 timeout 中斷，新書也不會白抓
+    (root / "index.json").write_text(json.dumps({"books": books}, ensure_ascii=False, separators=(",", ":")), "utf-8")
     # 翻譯：每本書從第 1 章開始，大家輪流翻（每本都能先看前面幾章）
     from core import translate
     from core.backend import Backend
@@ -1013,7 +1045,11 @@ def main():
 
     b0 = Backend(Http(), Store(data.parent / (data.name + "-cache")), lambda m: None)
     start, got, blocked = time.time(), 0, False
-    todo = [(bk, c) for k in range(max((len(bk["chapters"]) for bk in books), default=0)) for bk in books if k < len(bk["chapters"]) for c in [bk["chapters"][k]]]
+    # 使用者指定要優先翻的書（PRIORITY，照順序）先整本翻完，剩下的時間其他書再輪流翻
+    first = [bk for pid in PRIORITY for bk in books if bk["id"] == pid]
+    rest = [bk for bk in books if bk["id"] not in PRIORITY]
+    todo = [(bk, c) for bk in first for c in bk["chapters"]]
+    todo += [(bk, c) for k in range(max((len(bk["chapters"]) for bk in rest), default=0)) for bk in rest if k < len(bk["chapters"]) for c in [bk["chapters"][k]]]
     for bk, c in todo:
         if blocked or time.time() - start > minutes * 60:
             break

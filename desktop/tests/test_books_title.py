@@ -105,3 +105,9 @@ def test_strip_old_small_print():
     assert w.strip_gutenberg(t2).strip().startswith("This etext")
     t3 = "*** START OF THE PROJECT GUTENBERG EBOOK C ***\nVer.10/04/01*END*\nThis etext was produced by N.\nAutobiography"
     assert w.strip_gutenberg(t3).strip().startswith("This etext")
+
+
+def test_priority_list_exists():
+    assert isinstance(w.PRIORITY, list)
+    ids = {b[0] for b in w.BOOKS}
+    assert all(p in ids for p in w.PRIORITY)
