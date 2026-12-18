@@ -1095,3 +1095,28 @@ TIP: 稅號很重要，不要隨便給陌生人；只有老闆、銀行、稅務
 Q: 澳洲的稅號叫？ || *TFN || ABN || PIN || TFN＝Tax File Number。
 Q: 「可以把我的退休金存到這個帳戶嗎？」 || *Can you pay my super into this fund? || Can you super my money? || Can you put my retirement here money? || super＝退休金。
 Q: 申請稅號要怎麼做比較安全？ || *直接上 ATO 官網免費申請 || 點簡訊裡的連結 || 付錢找網路上的代辦 || ATO 官網免費申請。
+
+=== library-card|在圖書館辦卡、借書|📚|初級
+澳洲的公共圖書館（public library）很好用：辦卡免費，可以借書、用電腦、印東西、上免費的英文會話課，冷氣還很涼。
+
+## 辦借書證
+> Hi, I'd like to join the library. || 你好，我想辦借書證。
+> What do I need to sign up? || 辦卡需要什麼？
+> Is a letter with my address okay as proof of address? || 有我地址的信件可以當地址證明嗎？
+
+## 借書和還書
+> How many books can I borrow at once? || 一次可以借幾本？
+> When are these due back? || 這些什麼時候要還？
+> Can I renew them online? || 可以上網續借嗎？
+
+## 其他服務
+> Do you have free English conversation classes? || 你們有免費的英文會話課嗎？
+> How much is it to print a page? || 印一張多少錢？
+> Can I book a computer for an hour? || 我可以預約一小時的電腦嗎？
+
+!: due 在這裡是「到期」：The books are due on Friday（週五要還）。overdue 是「過期」，overdue fees 是逾期罰金，不是「應該付的錢」。
+
+TIP: 很多澳洲圖書館有給新移民和背包客的免費英文課（conversation group），是練口說和交朋友的好地方，可以問櫃檯或上圖書館網站查。
+Q: 「我想辦借書證」 || *I'd like to join the library. || I want to buy the library. || Give me library card now. || 辦卡用 join the library。
+Q: 「這些什麼時候要還？」 || *When are these due back? || When do these die? || When is the end of books? || due back＝到期要還。
+Q: 「可以上網續借嗎？」 || *Can I renew them online? || Can I borrow again online new? || Can I re-borrow internet? || 續借是 renew。

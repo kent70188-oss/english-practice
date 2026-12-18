@@ -111,6 +111,8 @@ BOOKS = [
     ("grimm", 2591, "Grimm's Fairy Tales", "格林童話", "格林兄弟（Edgar Taylor、Marian Edwardes 英譯）", "初中級", "白雪公主、灰姑娘、糖果屋、小紅帽……六十多篇德國童話，英文簡單。"),
     ("andersen", 1597, "Andersen's Fairy Tales", "安徒生童話", "安徒生（H. P. Paull 英譯）", "初中級", "醜小鴨、國王的新衣、賣火柴的小女孩、小美人魚，丹麥作家安徒生的童話。"),
     ("popol-vuh", 56550, "The Popol Vuh", "波波爾・烏：馬雅聖書", "Lewis Spence（1908）", "中高級", "中美洲馬雅基切族的創世神話：諸神用泥土、木頭、最後用玉米造人，還有英雄雙胞胎打敗冥界之神。"),
+    ("walden", 205, "Walden, and On the Duty of Civil Disobedience", "湖濱散記（附〈公民不服從〉）", "Henry David Thoreau（1854）", "高級", "梭羅在華爾騰湖邊自己蓋小木屋、獨居兩年的生活紀錄：怎麼用最少的錢過日子、讀書、觀察季節變化。後面附的〈公民不服從〉影響了甘地和馬丁・路德・金恩。"),
+    ("elia", 10343, "The Works of Charles and Mary Lamb: Elia and The Last Essays of Elia", "伊利亞隨筆", "Charles Lamb（1823、1833）", "高級", "英國散文家蘭姆用「伊利亞」的筆名寫的隨筆：童年、老房子、窮親戚、烤豬的由來，幽默又帶點感傷，被稱為最討人喜歡的英國散文。"),
     ("beagle", 944, "The Voyage of the Beagle", "小獵犬號航海記", "Charles Darwin（1839／1845）", "高級", "達爾文二十二歲搭小獵犬號環遊世界五年的旅行日記：南美洲的化石、火地島的原住民、加拉巴哥群島的雀鳥和巨龜，還有在澳洲雪梨、塔斯馬尼亞的見聞。後來《物種起源》的想法就是從這趟旅行開始的。"),
     ("symposium", 1600, "Symposium", "會飲篇", "Plato（Benjamin Jowett 譯）", "高級", "柏拉圖的對話錄：雅典人在晚宴上輪流發表「什麼是愛」的演說，有人說愛是兩半的人找回另一半，最後蘇格拉底說出愛如何引人追求美與智慧。"),
     ("herodotus", 2707, "The History of Herodotus, Volume 1", "希羅多德歷史（上）", "G. C. Macaulay 譯（1890）", "高級", "「歷史之父」希羅多德寫希臘和波斯的戰爭，一路講到埃及、巴比倫、斯基泰各民族的風俗和傳說，像一本古代世界的旅遊見聞錄。上冊是第一到四卷。"),
@@ -189,8 +191,8 @@ KIND['candle'] = '科學經典'
 REGION['candle'] = '歐洲'
 KIND["white-snake"] = "民間故事與奇譚"
 REGION["white-snake"] = "中國"
-KIND.update({"beagle": "科學經典", "symposium": "西方哲學", "herodotus": "歷史經典", "herodotus-2": "歷史經典", "mabinogion": "神話與史詩", "moby-dick": "經典小說", "leaves-grass": "經典詩歌", "cellini": "傳記與自傳", "koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
-REGION.update({"beagle": "歐洲", "symposium": "歐洲", "herodotus": "歐洲", "herodotus-2": "歐洲", "mabinogion": "歐洲", "moby-dick": "美洲", "leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
+KIND.update({"walden": "散文與隨筆", "elia": "散文與隨筆", "beagle": "科學經典", "symposium": "西方哲學", "herodotus": "歷史經典", "herodotus-2": "歷史經典", "mabinogion": "神話與史詩", "moby-dick": "經典小說", "leaves-grass": "經典詩歌", "cellini": "傳記與自傳", "koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
+REGION.update({"walden": "美洲", "elia": "歐洲", "beagle": "歐洲", "symposium": "歐洲", "herodotus": "歐洲", "herodotus-2": "歐洲", "mabinogion": "歐洲", "moby-dick": "美洲", "leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
 KIND['divine-comedy'] = '經典詩歌'
 REGION['divine-comedy'] = '歐洲'
 KIND['persian-lit'] = '經典詩歌'

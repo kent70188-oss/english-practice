@@ -22,3 +22,5 @@
 蔣和 = Jiang He
 法海禪師 = Chan Master Fahai；金山寺 = Jinshan Temple；淨慈寺 = Jingci Temple；英烈龍王 = the Brave Dragon King
 李員外在第五段以後統一寫 Li Keyong（不用 Master Li）
+戴先生 = Mr. Dai（不要叫 the master，master 只給法海）；白馬廟 = the White Horse Temple
+張成 = Zhang Cheng；赤山埠 = Chishan Wharf；長橋 = the Long Bridge；第三橋 = the Third Bridge；雷峰寺 = Leifeng Temple

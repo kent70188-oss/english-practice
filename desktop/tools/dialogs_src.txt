@@ -561,3 +561,19 @@ O: We've got a few caravans on site, sixty dollars a week. || 農場裡有幾台
 R: *Great. When could I start? || 太好了，我什麼時候可以開始？ || OK. || Sixty is too much. || 問開始的時間表示你很有意願。
 O: Can you come Monday at six? Bring a hat and closed shoes. || 你週一早上六點可以來嗎？帶帽子和包鞋。
 R: *Yes, I'll be there. Could you text me the address, please? || 可以，我會到。可以把地址傳簡訊給我嗎？ || Where is it? I don't know. || Six is early. || 請對方用簡訊傳地址，才不會聽錯。
+
+=== resign|跟老闆說要離職|👋|咖啡店老闆 Lisa
+你的打工度假簽證快到期了（或要去別的城市做二簽工作），要跟咖啡店老闆說你要離職。
+
+O: Hey, you wanted a word? || 嘿，你有事要跟我說？
+R: *Yes, thanks for your time. I wanted to let you know that I'll be leaving next month. || 對，謝謝你撥時間。我想跟你說，我下個月要離職了。 || I quit. Bye. || I don't want this job. || 先謝謝對方，再直接說明要離開，簡單又有禮貌。
+O: Oh no, that's a shame. Can I ask why? || 喔不，好可惜。可以問為什麼嗎？
+R: *I need to do regional work for my second-year visa, so I'm moving to Queensland. || 我要去偏遠地區工作才能申請第二年簽證，所以要搬到昆士蘭。 || Your café is boring. || I found more money. || 給一個實際的理由就好，不需要批評原本的工作。
+O: Fair enough. When's your last day? || 有道理。你最後一天是哪天？
+R: *My last day will be the 20th. That gives you two weeks' notice. Is that okay? || 我最後一天是 20 號，等於提前兩週通知。這樣可以嗎？ || Tomorrow. || I don't know, soon. || 澳洲很多工作要求提前通知（notice），常見是一到兩週，看你的合約或適用的獎勵薪資規定（award）。
+O: That's fine. Thanks for letting me know early. || 可以，謝謝你提早說。
+R: *Thanks for everything. I've really enjoyed working here. Could you give me a reference? || 謝謝你的一切，我在這裡工作很開心。可以幫我寫推薦信嗎？ || Give me a letter. || You must write me a good letter. || reference 是推薦人或推薦信，找下一份工作很有用，用 Could you…? 禮貌地問。
+O: Of course. You've been great. I'll write one up for you. || 當然，你一直做得很好，我會幫你寫一封。
+R: *That's really kind. Will my final pay include my unused annual leave? || 你人真好。我最後一筆薪水會包含沒休完的年假嗎？ || Where is my money? || Pay me everything now. || 正職或兼職員工離職時，沒休完的年假要折算成錢給你（臨時工 casual 通常沒有年假）。
+O: Yes, it'll all be in your last pay, along with your super. || 會，都會在你最後一筆薪水裡，退休金也會一起存進去。
+R: *Great, thank you so much, Lisa. || 太好了，非常謝謝你，Lisa。 || OK. || Finally. || 最後好好道謝，留下好印象。

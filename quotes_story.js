@@ -480,6 +480,21 @@ export const STORIES = {
     ['In Politics, he studied how Greek city-states were organized and which kind of government was best.', '在《政治學》裡，他研究希臘城邦怎麼組成，以及哪一種政府最好。'],
     ['He believed humans are made to live together, and that a person can only reach a good life as part of a community.', '他相信人天生就要一起生活，一個人只有在群體裡，才能過上美好的生活。'],
   ] },
+  'Do I contradict myself?': { book: 'leaves-grass', s: [
+    ['Walt Whitman published the first edition of Leaves of Grass himself in 1855.', '惠特曼在 1855 年自費出版了第一版《草葉集》。'],
+    ['He kept adding and changing poems for the rest of his life, so the book grew bigger and bigger.', '他一輩子不斷增加、修改詩作，所以這本書越來越厚。'],
+    ['Near the end of "Song of Myself," he admits that he is full of contradictions, and says that is fine.', '在〈自我之歌〉快結束時，他承認自己充滿矛盾，並說這沒有關係。'],
+  ] },
+  'Call me Ishmael': { book: 'moby-dick', s: [
+    ['Herman Melville had worked on a whaling ship when he was young.', '梅爾維爾年輕時曾在捕鯨船上工作。'],
+    ['Moby-Dick sold poorly when it came out in 1851, and Melville died almost forgotten.', '《白鯨記》1851 年出版時賣得很差，梅爾維爾去世時幾乎被人遺忘。'],
+    ['Decades later, readers rediscovered it, and its first line became one of the most famous in English literature.', '幾十年後讀者重新發現這本書，它的第一句也成為英語文學裡最有名的句子之一。'],
+  ] },
+  'Let there be no compulsion in Religion': { book: 'koran', s: [
+    ['The Quran is the holy book of Islam. Muslims believe it was revealed to the Prophet Muhammad in the seventh century.', '《古蘭經》是伊斯蘭教的聖典，穆斯林相信它在七世紀啟示給先知穆罕默德。'],
+    ['This verse comes from the second chapter, which is the longest in the book.', '這一節出自第二章，也是全書最長的一章。'],
+    ['It is often quoted to explain that faith should be a free choice, though scholars have discussed its exact meaning for centuries.', '它常被引用來說明信仰應該是自由的選擇，不過學者幾百年來對它的確切意思一直有討論。'],
+  ] },
 };
 
 export const storyOf = (q) => {

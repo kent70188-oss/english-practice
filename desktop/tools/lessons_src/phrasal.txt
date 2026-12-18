@@ -535,3 +535,31 @@ TIP: cut down 是「慢慢減少」，cut out 是「完全拿掉」：cut down o
 Q: 「我在試著少吃速食」 || *I'm trying to cut down on fast food. || I'm trying to cut in fast food. || I'm trying to cut off on fast food. || 減少是 cut down on。
 Q: 「電話講到一半斷了」 || *We got cut off. || We got cut in. || We got cut down. || 斷線是 cut off。
 Q: 「抱歉打斷一下」 || *Sorry to cut in. || Sorry to cut out. || Sorry to cut down. || 插話是 cut in。
+
+=== fall-phrasal|fall 的片語動詞|🍂|中級
+fall 是「掉下來、跌倒」，加上小字以後，常用來說計畫失敗、感情、吵架和落後。
+
+## fall through：（計畫）告吹
+> The deal fell through at the last minute. || 交易在最後一刻告吹了。
+> Our trip fell through because the car broke down. || 我們的旅行因為車壞了而泡湯。
+
+## fall out (with)：鬧翻、吵架
+> I fell out with my housemate over the bills. || 我跟室友為了帳單鬧翻了。
+
+## fall behind：落後、跟不上
+> I fell behind on my rent last month. || 我上個月房租遲繳了。
+> Don't fall behind with your homework. || 作業不要落後。
+
+## fall for：愛上；被騙
+> He fell for her the first time they met. || 他第一次見到她就愛上她了。
+> Don't fall for that scam. || 不要被那個詐騙騙了。
+
+## fall apart：散掉、崩潰
+> My old shoes are falling apart. || 我的舊鞋快爛掉了。
+
+!: fall for 有兩個完全不同的意思：fall for someone 是「愛上某人」，fall for something 是「上當」。I fell for it 是「我上當了」，不是「我愛上它了」。
+
+TIP: fall out 字面是「掉出來」，但說人跟人的時候是「鬧翻」；牙齒、頭髮 fall out 才是真的掉出來。
+Q: 「計畫最後泡湯了」 || *The plan fell through. || The plan fell for. || The plan fell behind. || 告吹是 fall through。
+Q: 「我跟朋友鬧翻了」 || *I fell out with my friend. || I fell through with my friend. || I fell apart with my friend. || 鬧翻是 fall out with。
+Q: 「我上當了」 || *I fell for it. || I fell behind it. || I fell out it. || 上當是 fall for。

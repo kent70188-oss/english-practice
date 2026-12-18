@@ -1518,6 +1518,38 @@ SCENES = [
 🧑‍💼|supervisor|n.|主管、領班
 💵|wage|n.|薪水
 """),
+    ("hairsalon", "au", "理髮院、美髮店", "💇", "剪頭髮、染髮、跟設計師溝通想要的髮型", """
+💇|haircut|n.|剪頭髮
+✂️|scissors|n.|剪刀
+🪒|razor|n.|剃刀
+🔌|clippers|n.|電動推剪
+🪮|comb|n.|梳子
+🖌️|brush|n.|刷子；梳子
+🚿|wash|v.|洗
+🧴|shampoo|n.|洗髮精
+🧴|conditioner|n.|潤髮乳
+💨|dryer|n.|吹風機
+🎨|dye|v.|染
+🌈|colour|n.|顏色（澳洲、英國拼法）
+✨|highlights|n.|挑染
+📏|length|n.|長度
+⬇️|short|adj.|短的
+⬆️|long|adj.|長的
+➖|fringe|n.|瀏海（澳洲、英國說法）
+↔️|layers|n.|層次
+🧔|beard|n.|鬍子
+👨|moustache|n.|小鬍子（澳洲、英國拼法）
+🪞|mirror|n.|鏡子
+📸|photo|n.|照片
+💺|chair|n.|椅子
+📅|appointment|n.|預約
+🚶|walk|v.|走（walk-in 不用預約）
+🧑‍🎨|stylist|n.|設計師
+💈|barber|n.|男士理髮師
+🌀|curly|adj.|捲的
+➰|straight|adj.|直的
+💵|tip|n.|小費
+"""),
     ("computer", "home", "電腦與手機", "💻", "用電腦、手機：密碼、檔案、上網、出問題", """
 💻|laptop|n.|筆記型電腦
 🔌|charger|n.|充電器

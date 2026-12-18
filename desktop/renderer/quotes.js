@@ -97,6 +97,9 @@ export const QUOTES = [
   { q: 'There is no better, there is no more open door by which you can enter into the study of natural philosophy, than by considering the physical phenomena of a candle.', who: 'Michael Faraday', src: '法拉第《蠟燭的化學史》第一講，1860–1861 年聖誕講座', zh: '要走進自然科學的研究，沒有比觀察一根蠟燭的物理現象更好、更敞開的門了。', bg: '法拉第在倫敦皇家研究院為青少年做聖誕講座，只用一根蠟燭，就講出燃燒、空氣、水和化學反應的道理。natural philosophy 是當時對「自然科學」的叫法。', w: [['phenomena', '現象（phenomenon 的複數）'], ['natural philosophy', '（舊）自然科學'], ['consider', '仔細思考、觀察']] },
   { q: 'And the life of man, solitary, poor, nasty, brutish, and short.', who: 'Thomas Hobbes', src: '霍布斯《利維坦》第十三章，1651 年', zh: '而人的一生，孤獨、貧窮、骯髒、野蠻，而且短暫。', bg: '霍布斯想像：如果沒有政府和法律，每個人都要靠自己防備別人，社會就會變成「所有人對抗所有人」的戰爭，人生就會是這個樣子。所以他主張人們需要一個強大的國家來維持秩序。原書拼成 poore，這裡用現代拼法。', w: [['solitary', '孤獨的'], ['nasty', '惡劣的、骯髒的'], ['brutish', '野蠻的']] },
   { q: 'Man is naturally a political animal.', who: 'Aristotle', src: '亞里斯多德《政治學》第一卷第二章（William Ellis 1776 年英譯）', zh: '人天生是政治的動物。', bg: '亞里斯多德說的 political 來自希臘文 polis（城邦）。他的意思是：人天生就要和別人一起生活在城邦、社會裡，才能過好的生活；離開社會還能活得好的，不是野獸就是神。', w: [['naturally', '天生地'], ['political', '政治的；（這裡）群居於城邦的'], ['animal', '動物']] },
+  { q: 'Do I contradict myself? Very well then I contradict myself, (I am large, I contain multitudes.)', who: 'Walt Whitman', src: '惠特曼〈自我之歌〉第 51 節，《草葉集》', zh: '我自相矛盾嗎？那好吧，我就是自相矛盾。（我很遼闊，我包容萬千。）', bg: '惠特曼認為一個人本來就不是單純、一致的：心裡同時有很多想法、很多面向，這不是缺點，而是人的豐富。這句常被拿來說「人可以有矛盾，可以改變」。', w: [['contradict', '矛盾、反駁'], ['contain', '包含'], ['multitude', '眾多、大量']] },
+  { q: 'Call me Ishmael.', who: 'Herman Melville', src: '梅爾維爾《白鯨記》第一章第一句，1851 年', zh: '叫我以實瑪利吧。', bg: '這是英文小說最有名的開頭之一。敘述者不說自己的真名，只說「叫我以實瑪利」，以實瑪利是聖經裡被趕到曠野流浪的人，暗示他是一個四處漂泊的人。', w: [['call', '叫、稱呼'], ['narrator', '敘述者'], ['opening line', '開頭第一句']] },
+  { q: 'Let there be no compulsion in Religion.', who: '《古蘭經》', src: '《古蘭經》第二章第 256 節（J. M. Rodwell 1861 年英譯）', zh: '對於宗教，絕無強迫。', bg: '這是《古蘭經》裡常被引用的一節，一般解讀是：信仰應該出於自願，不能用武力逼人改信。歷代學者對它的適用範圍有不同的看法。', w: [['compulsion', '強迫'], ['religion', '宗教'], ['let there be', '要有、讓……存在']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -116,7 +119,7 @@ const COUNTRY = {
   '美國菲利普斯中學（Phillips Academy、Phillips Exeter Academy）校訓': '美國', '哈佛大學校訓': '美國',
   'William Shakespeare': '英國', 'John Donne': '英國', 'Jane Austen': '英國', 'Isaac Newton': '英國', 'Emmeline Pankhurst 與婦女社會政治聯盟': '英國',
   'Elizabeth I': '英國', 'Charles Dickens': '英國', 'Oscar Wilde': '愛爾蘭',
-  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Michael Faraday': '英國', 'Thomas Hobbes': '英國', 'Aristotle': '古希臘', '普塔霍特普（Ptah-hotep）': '古埃及', '《薄伽梵歌》': '印度', '老子': '中國', '莊子': '中國', '新渡戶稻造（引一位武士的話）': '日本', 'Francis Bacon': '英國', 'Hippocrates': '古希臘', 'Alexandre Dumas': '法國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
+  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Walt Whitman': '美國', 'Herman Melville': '美國', '《古蘭經》': '阿拉伯', 'Michael Faraday': '英國', 'Thomas Hobbes': '英國', 'Aristotle': '古希臘', '普塔霍特普（Ptah-hotep）': '古埃及', '《薄伽梵歌》': '印度', '老子': '中國', '莊子': '中國', '新渡戶稻造（引一位武士的話）': '日本', 'Francis Bacon': '英國', 'Hippocrates': '古希臘', 'Alexandre Dumas': '法國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
   'Leo Tolstoy': '俄國', 'Fyodor Dostoevsky': '俄國', 'Anton Chekhov': '俄國',
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',

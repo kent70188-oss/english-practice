@@ -1,0 +1,30 @@
+haircut|I need a haircut before my job interview. || 面試前我要去剪頭髮。
+scissors|She cut the ends with a small pair of scissors. || 她用一把小剪刀修髮尾。
+razor|The barber used a razor to tidy up my neck. || 理髮師用剃刀幫我修脖子後面。
+clippers|Can you use the clippers on the sides? || 兩邊可以用推剪嗎？
+comb|He combed my hair before he started cutting. || 他開始剪之前先幫我梳頭髮。
+brush|Use a brush to get the knots out. || 用梳子把打結的頭髮梳開。
+wash|Would you like me to wash your hair first? || 要不要先幫你洗頭？
+shampoo|This shampoo smells like coconut. || 這個洗髮精有椰子的味道。
+conditioner|Leave the conditioner in for two minutes. || 潤髮乳停留兩分鐘再沖掉。
+dryer|The hair dryer is really loud. || 吹風機真的很吵。
+dye|I want to dye my hair brown. || 我想把頭髮染成棕色。
+colour|How long does the colour usually last? || 這個顏色通常可以維持多久？
+highlights|She asked for a few blonde highlights. || 她要了幾撮金色挑染。
+length|I'd like to keep the length, just tidy it up. || 我想保留長度，修一下就好。
+short|Please don't cut it too short. || 請不要剪太短。
+long|My hair is getting too long in the heat. || 天氣熱，我的頭髮變得太長了。
+fringe|Could you trim my fringe a little? || 可以幫我把瀏海修短一點嗎？
+layers|Some layers would make your hair look lighter. || 剪一點層次會讓你的頭髮看起來比較輕盈。
+beard|Can you trim my beard as well? || 可以順便幫我修鬍子嗎？
+moustache|He shaved off his moustache for summer. || 他夏天把小鬍子剃掉了。
+mirror|The stylist held up a mirror so I could see the back. || 設計師拿著鏡子讓我看後面。
+photo|I showed her a photo of the style I wanted. || 我給她看我想要的髮型照片。
+chair|Take a seat in that chair, please. || 請坐在那張椅子上。
+appointment|I made an appointment for Saturday morning. || 我預約了星期六早上。
+walk|This barber takes walk-ins, so you don't need to book. || 這家理髮店可以直接走進來，不用預約。
+stylist|My stylist always remembers how I like my hair. || 我的設計師一直記得我喜歡的髮型。
+barber|The barber charges thirty dollars for a men's cut. || 理髮師剪男生頭收三十元。
+curly|Curly hair needs a different kind of cut. || 捲髮需要不同的剪法。
+straight|My hair is very straight, so it's hard to style. || 我的頭髮很直，所以很難整理造型。
+tip|You don't usually need to leave a tip in Australia. || 在澳洲通常不需要給小費。
