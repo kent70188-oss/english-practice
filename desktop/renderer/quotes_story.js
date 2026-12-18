@@ -495,6 +495,26 @@ export const STORIES = {
     ['This verse comes from the second chapter, which is the longest in the book.', '這一節出自第二章，也是全書最長的一章。'],
     ['It is often quoted to explain that faith should be a free choice, though scholars have discussed its exact meaning for centuries.', '它常被引用來說明信仰應該是自由的選擇，不過學者幾百年來對它的確切意思一直有討論。'],
   ] },
+  'The mind is its own place': { book: 'paradise-lost', s: [
+    ['John Milton was completely blind when he wrote Paradise Lost, so he spoke the lines aloud and others wrote them down.', '彌爾頓寫《失樂園》時已經完全失明，所以他口述詩句，由別人幫他寫下來。'],
+    ['The poem retells the Bible story of how Satan rebelled and how Adam and Eve lost the Garden of Eden.', '這首詩重述聖經的故事：撒旦怎麼反叛，亞當和夏娃又怎麼失去伊甸園。'],
+    ['Satan says these words just after falling into Hell, trying to show he has not been defeated.', '撒旦剛掉進地獄時說了這些話，想表示自己還沒被打敗。'],
+  ] },
+  'Man is born free': { book: 'social-contract', s: [
+    ['Rousseau was born in Geneva in 1712 and later lived mostly in France.', '盧梭 1712 年生於日內瓦，後來大多住在法國。'],
+    ['The Social Contract was banned in Paris and Geneva soon after it came out.', '《社會契約論》出版後不久，就在巴黎和日內瓦被禁。'],
+    ['Its ideas about the will of the people later inspired many leaders of the French Revolution.', '書裡關於「人民意志」的想法，後來啟發了許多法國大革命的領導人。'],
+  ] },
+  'It is not from the benevolence of the butcher': { book: 'wealth-nations', s: [
+    ['Adam Smith was a Scottish professor of moral philosophy.', '亞當・斯密是蘇格蘭的道德哲學教授。'],
+    ['The Wealth of Nations came out in 1776, the same year as the American Declaration of Independence.', '《國富論》在 1776 年出版，和美國《獨立宣言》同一年。'],
+    ['Smith also wrote a book about sympathy, so he did not think people only care about money.', '斯密也寫過一本講同情心的書，所以他並不認為人只在乎錢。'],
+  ] },
+  'We must cultivate our garden': { book: 'candide', s: [
+    ['Voltaire was a French writer famous for his sharp humour and his attacks on injustice.', '伏爾泰是法國作家，以犀利的幽默和抨擊不公聞名。'],
+    ['He wrote Candide partly after the great Lisbon earthquake of 1755, which killed tens of thousands of people.', '他寫《憨第德》的原因之一，是 1755 年里斯本大地震，那次地震死了好幾萬人。'],
+    ['The book laughs at people who say that everything that happens is for the best.', '這本書嘲笑那些說「發生的一切都是最好的安排」的人。'],
+  ] },
 };
 
 export const storyOf = (q) => {

@@ -1120,3 +1120,27 @@ TIP: 很多澳洲圖書館有給新移民和背包客的免費英文課（conver
 Q: 「我想辦借書證」 || *I'd like to join the library. || I want to buy the library. || Give me library card now. || 辦卡用 join the library。
 Q: 「這些什麼時候要還？」 || *When are these due back? || When do these die? || When is the end of books? || due back＝到期要還。
 Q: 「可以上網續借嗎？」 || *Can I renew them online? || Can I borrow again online new? || Can I re-borrow internet? || 續借是 renew。
+
+=== volunteer|去當志工|🤝|中級
+在澳洲當志工（volunteer）是練英文、認識當地人、累積經歷的好方法，例如食物銀行、二手店（op shop）、淨灘、動物收容所。注意：打工度假簽證的人做志工是可以的，但真正的志工不會拿薪水。
+
+## 詢問機會
+> Hi, I'd like to volunteer here. Are you looking for helpers? || 你好，我想來這裡當志工，你們需要幫手嗎？
+> How many hours a week do volunteers usually do? || 志工一週通常做幾個小時？
+> Do I need any experience or a police check? || 需要經驗或良民證嗎？
+
+## 說明自己能做什麼
+> I'm available on weekends. || 我週末有空。
+> I'm happy to help with sorting donations. || 我很樂意幫忙整理捐贈的物品。
+> I speak Mandarin, if that's useful. || 我會說中文，如果有幫助的話。
+
+## 第一天
+> What should I wear? || 我該穿什麼？
+> Who should I ask if I have a question? || 有問題的話該問誰？
+
+!: op shop 是澳洲說法的「二手慈善商店」（opportunity shop），美國叫 thrift store。不是 operation（手術）也不是 opposite 的縮寫。
+
+TIP: 很多城市有志工媒合網站（例如 Volunteering Australia），可以按地區和興趣找機會。跟動物或小孩有關的志工，常常要先辦「與兒童工作許可」（Working with Children Check）。
+Q: 「我想來這裡當志工」 || *I'd like to volunteer here. || I want free work here. || I want to job here no money. || volunteer 可以當動詞。
+Q: 澳洲說的 op shop 是？ || *二手慈善商店 || 手術室 || 對面的商店 || opportunity shop。
+Q: 「我週末有空」 || *I'm available on weekends. || I'm free weekend time. || I have empty weekends. || available＝有空。

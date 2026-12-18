@@ -595,3 +595,36 @@ Q: 「他說那份工作不好，其實是吃不到葡萄說葡萄酸」 || *It'
 Q: 「找了半天什麼都沒有，白跑一趟」 || *It was a wild goose chase. || It was the writing on the wall. || It was a wolf in sheep's clothing. || wild goose chase＝白費力氣。
 Q: 「她是她爸爸的掌上明珠」 || *She's the apple of her father's eye. || She's a wolf in her father's clothing. || She's her father's sour grapes. || apple of my eye。
 Q: 外表友善、心裡不懷好意的人是？ || *a wolf in sheep's clothing || the apple of my eye || sour grapes || 披著羊皮的狼。
+
+=== japan-proverbs|日本諺語的英文說法|🗾|中級
+日本有很多諺語，有些跟中文一樣來自古代中國，有些是日本自己的說法。學會用英文說，跟日本朋友或背包客聊天時很好用。
+
+## Even monkeys fall from trees.：猴子也會從樹上掉下來
+日文「猿も木から落ちる」。意思是再厲害的人也會失手。英文本來就有類似的說法 Even Homer nods（連荷馬也會打瞌睡）。中文可以對照「智者千慮，必有一失」「馬有失蹄」。
+> Don't worry about the mistake. Even monkeys fall from trees. || 別在意那個錯，猴子也會從樹上掉下來嘛。
+
+## Fall down seven times, get up eight.：跌倒七次，站起來八次
+日文「七転び八起き」。意思是不管失敗幾次都要重新站起來。中文可以對照「百折不撓」。
+> I failed my driving test twice, but fall down seven times, get up eight. || 我考駕照考了兩次都沒過，但跌倒七次就站起來八次。
+
+## The nail that sticks out gets hammered down.：凸出來的釘子會被敲下去
+日文「出る杭は打たれる」。意思是太出風頭的人容易被排擠。中文可以對照「槍打出頭鳥」「樹大招風」。
+> In some offices, the nail that sticks out gets hammered down, so people stay quiet. || 有些辦公室裡槍打出頭鳥，所以大家都不太敢說話。
+
+## Dumplings over flowers.：比起花，糰子比較好
+日文「花より団子」。賞櫻時有人只顧著吃，意思是比起好看的東西，實際的好處更重要。中文可以對照「實惠勝於虛名」。
+> We went to the festival, but my brother only cared about the food. Dumplings over flowers! || 我們去了祭典，結果我弟只在乎吃的，真是花不如糰子！
+
+## Three years on a stone.：在石頭上坐三年
+日文「石の上にも三年」。冰冷的石頭坐久了也會變暖，意思是只要有耐心，總會有成果。中文可以對照「滴水穿石」「鐵杵磨成繡花針」。
+> Learning English takes time. Think of it as three years on a stone. || 學英文需要時間，就當作是在石頭上坐三年吧。
+
+## A frog in a well：井底之蛙
+日文「井の中の蛙」，其實出自中國的《莊子・秋水》。意思是見識很窄的人。英文也可以說 a big fish in a small pond（小池塘裡的大魚），意思接近但多了「在小地方自以為了不起」。
+> Travelling helped me realise I'd been a frog in a well. || 旅行讓我發現自己以前是井底之蛙。
+
+TIP: 這些是翻譯過來的說法，不是英文母語者天天說的諺語。用的時候可以加一句 As the Japanese saying goes...（就像日本諺語說的……），對方就聽得懂。
+Q: 「智者千慮，必有一失」最接近哪一句？ || *Even monkeys fall from trees. || Dumplings over flowers. || A frog in a well. || 再厲害的人也會失手。
+Q: 「百折不撓」可以說？ || *Fall down seven times, get up eight. || The nail that sticks out gets hammered down. || Three years on a stone. || 一直重新站起來。
+Q: 「槍打出頭鳥」是哪一句？ || *The nail that sticks out gets hammered down. || Even monkeys fall from trees. || Dumplings over flowers. || 凸出來的釘子會被敲。
+Q: 「井底之蛙」原本出自？ || *中國的《莊子》 || 日本的《古事記》 || 伊索寓言 || 出自《莊子・秋水》。

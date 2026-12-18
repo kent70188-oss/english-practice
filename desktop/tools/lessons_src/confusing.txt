@@ -638,3 +638,26 @@ TIP: 看後面有沒有「被放的東西」：有東西用 lay（lay the table 
 Q: 「我頭痛，想躺一下」 || *I have a headache, I want to lie down. || I have a headache, I want to lay down. || I have a headache, I want to laid down. || 自己躺用 lie。
 Q: 「她把信放在桌上」 || *She laid the letter on the table. || She lay the letter on the table. || She lied the letter on the table. || 放東西是 lay，過去式 laid。
 Q: 「昨天他在沙發上躺了一整天」 || *Yesterday he lay on the sofa all day. || Yesterday he laid on the sofa all day. || Yesterday he lied on the sofa all day. || lie 的過去式是 lay。
+
+=== alone-lonely|alone 和 lonely|🧍|初級
+alone 是「一個人、單獨」，只是說旁邊沒有別人；lonely 是「寂寞、孤單」，說的是心裡的感覺。一個人可以 alone 但不 lonely，也可以在人群裡覺得 lonely。
+
+## alone：單獨、獨自（事實）
+> I live alone. || 我一個人住。
+> She travelled alone around Australia. || 她一個人環遊澳洲。
+> Leave me alone! || 別煩我！
+
+## lonely：寂寞的（感覺）
+> I felt lonely during my first week in Sydney. || 我在雪梨的第一週覺得很寂寞。
+> It's a lonely road with no towns for hours. || 這條路很荒涼，好幾個小時都沒有城鎮。
+
+## 用法差別
+alone 不能放在名詞前面：✗ an alone man → ✓ a man alone / a lonely man。
+> ✗ He is an alone person. → ✓ He lives alone. || 他一個人住。
+
+!: Leave me alone 是「別煩我、讓我靜一靜」，語氣很強，對朋友說可能很傷人。想委婉一點可以說 I need some time to myself（我需要一點自己的時間）。
+
+TIP: 問自己：是在說「旁邊有沒有人」（alone），還是「心裡好不好受」（lonely）？
+Q: 「我一個人去看電影」 || *I went to the movies alone. || I went to the movies lonely. || I went to the movies lonelily. || 單獨用 alone。
+Q: 「剛搬來時我覺得很寂寞」 || *I felt lonely when I first moved here. || I felt alone person when I first moved here. || I felt lone when I first moved here. || 寂寞用 lonely。
+Q: 想委婉說需要自己的空間？ || *I need some time to myself. || Leave me alone! || Go away! || Leave me alone 語氣很強。

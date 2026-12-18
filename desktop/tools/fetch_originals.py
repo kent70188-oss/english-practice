@@ -6,6 +6,7 @@
 import re
 import sys
 import urllib.request
+import urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "books_src"
@@ -65,9 +66,16 @@ def ws_get(params):
     import json
     import urllib.parse
     url = "https://zh.wikisource.org/w/api.php?" + urllib.parse.urlencode({**params, "format": "json"})
+    import time
     req = urllib.request.Request(url, headers={"User-Agent": "english-practice-app (learning; contact via GitHub)"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode("utf-8"))
+    for k in range(4):  # 維基文庫連續抓太快會回 429：每次間隔 2 秒，被擋就等久一點再試
+        time.sleep(2 + k * 10)
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or k == 3:
+                raise
 
 
 def ws_page(title):

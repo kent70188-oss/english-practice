@@ -1,0 +1,20 @@
+op shop|I found a great jacket at the op shop for ten dollars. || 我在二手慈善商店用十塊錢買到一件很棒的外套。
+donation|Please leave your donation at the back door. || 請把捐贈的東西放在後門。
+donate|I'm going to donate my old clothes before I leave Australia. || 離開澳洲前我要把舊衣服捐出去。
+volunteer|She works as a volunteer every Saturday. || 她每週六都去當志工。
+second-hand|Most of my furniture is second-hand. || 我大部分的家具都是二手的。
+price tag|There's no price tag on this mug. How much is it? || 這個馬克杯沒有價格標籤，多少錢？
+coat hanger|Can I have a coat hanger for this shirt? || 可以給我一個衣架掛這件襯衫嗎？
+rack|The winter coats are on the rack by the window. || 冬天的外套在窗邊那排衣架上。
+bookshelf|The bookshelf at the back has English novels. || 後面的書架上有英文小說。
+crockery|The crockery is very cheap here. || 這裡的碗盤很便宜。
+frame|I bought this frame for two dollars. || 我花兩塊錢買了這個相框。
+toy|The kids' toys are in the corner. || 小孩的玩具在角落。
+pre-loved|All our clothes are pre-loved but in good condition. || 我們所有的衣服都是別人穿過的，但狀況很好。
+knit|My grandmother knitted this scarf. || 這條圍巾是我奶奶織的。
+bargain|Five dollars for these boots? What a bargain! || 這雙靴子才五塊？太划算了！
+cash only|Sorry, it's cash only today. The card machine is broken. || 抱歉，今天只收現金，刷卡機壞了。
+sort|Could you help me sort these books? || 你可以幫我整理這些書嗎？
+rag|We use old towels as rags for cleaning. || 我們用舊毛巾當抹布打掃。
+receipt|Would you like a receipt? || 你需要收據嗎？
+charity|The money goes to a local charity. || 這些錢會捐給本地的慈善機構。

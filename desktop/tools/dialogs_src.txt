@@ -577,3 +577,19 @@ O: Of course. You've been great. I'll write one up for you. || 當然，你一�
 R: *That's really kind. Will my final pay include my unused annual leave? || 你人真好。我最後一筆薪水會包含沒休完的年假嗎？ || Where is my money? || Pay me everything now. || 正職或兼職員工離職時，沒休完的年假要折算成錢給你（臨時工 casual 通常沒有年假）。
 O: Yes, it'll all be in your last pay, along with your super. || 會，都會在你最後一筆薪水裡，退休金也會一起存進去。
 R: *Great, thank you so much, Lisa. || 太好了，非常謝謝你，Lisa。 || OK. || Finally. || 最後好好道謝，留下好印象。
+
+=== op-shop|在二手慈善商店當志工|🛍️|志工主管 Margaret
+你第一天到二手慈善商店（op shop）當志工，主管帶你認識工作。
+
+O: Welcome! You must be our new volunteer. I'm Margaret. || 歡迎！你一定是我們新來的志工，我是 Margaret。
+R: *Hi Margaret, nice to meet you. Thanks for having me. || 嗨 Margaret，很高興認識你，謝謝你讓我來幫忙。 || Hello. What I do? || I am volunteer man. || 先打招呼、道謝，再等對方說明工作，是很自然的開場。
+O: Today you'll be sorting donations out the back. Have you done anything like this before? || 今天你要在後面整理捐贈的東西，你以前做過類似的事嗎？
+R: *Not exactly, but I've worked in retail, so I'm happy to learn. || 沒有完全一樣的，但我做過零售，很樂意學。 || No. || Yes, I'm expert. || 沒經驗就說出相關經驗，再表示願意學。
+O: Great. Clothes go in these bags, books on that shelf. Anything broken goes in the bin. || 很好。衣服放這些袋子，書放那個架子，壞掉的東西丟垃圾桶。
+R: *Got it. What should I do with things that are stained but still usable? || 了解。有污漬但還能用的東西要怎麼處理？ || OK OK. || I know everything. || 遇到說明沒提到的情況，主動問清楚比較不會出錯。
+O: Good question. Put those in the rag bag. We sell them by weight. || 好問題，放進抹布袋，我們按重量賣。
+R: *Makes sense. Should I check the pockets before sorting the clothes? || 有道理。整理衣服前要先檢查口袋嗎？ || Pockets? || I don't touch dirty clothes. || 用 Should I...? 問該不該做，聽起來細心又有禮貌。
+O: Yes, please. People leave all sorts in there. Anything valuable, bring it to me. || 要，麻煩你。大家什麼東西都會留在口袋裡，有值錢的就拿來給我。
+R: *Will do. What time is morning tea? || 好的。早茶時間是幾點？ || When I eat? || I'm hungry now. || morning tea 是澳洲上午十點左右的休息時間，問這個很正常。
+O: Around ten thirty. There's tea and biscuits in the kitchen. Help yourself. || 大概十點半，廚房有茶和餅乾，自己拿。
+R: *Lovely, thank you. I'll get started then. || 太好了，謝謝。那我開始囉。 || OK bye. || Finally. || Lovely 是澳洲和英國常用的「太好了」，很適合這種場合。

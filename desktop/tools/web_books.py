@@ -135,6 +135,12 @@ BOOKS = [
     ("anabasis", 1170, "Anabasis", "長征記", "Xenophon（H. G. Dakyns 譯）", "高級", "色諾芬親身參與的遠征：一萬名希臘傭兵深入波斯，主帥戰死後，他帶領大家一路殺回故鄉。看到大海時士兵大喊「Thalatta! Thalatta!（海！海！）」。"),
     ("livy", 10828, "Roman History, Books I-III", "羅馬史（第一至三卷）", "Livy（Church、Brodribb、Freese 譯）", "高級", "李維寫羅馬建城的傳說和早期歷史：羅慕路斯和雷穆斯、劫掠薩賓婦女、驅逐國王、建立共和。"),
     ("tacitus-tiberius", 7959, "The Reign of Tiberius, Out of the First Six Annals of Tacitus", "塔西佗編年史：提比略的統治", "Tacitus（Thomas Gordon 譯）", "高級", "羅馬史家塔西佗寫第二任皇帝提比略的統治，冷靜又尖銳，另外附了《日耳曼尼亞志》和《阿古利可拉傳》。"),
+    ("paradise-lost", 26, "Paradise Lost", "失樂園", "John Milton（1667）", "高級", "彌爾頓的長篇史詩：撒旦反叛上帝被打入地獄，引誘亞當和夏娃吃下禁果。英文詩歌最重要的作品之一，很多英文說法從這裡來。"),
+    ("beowulf", 16328, "Beowulf: An Anglo-Saxon Epic Poem", "貝武夫", "Francis B. Gummere 譯（1910）", "高級", "古英語最古老的史詩：英雄貝武夫打敗怪物格倫戴爾和牠的母親，年老時再和火龍決戰。"),
+    ("decameron", 23700, "The Decameron", "十日談", "Giovanni Boccaccio（J. M. Rigg 譯）", "高級", "黑死病時十個年輕人躲到郊外別墅，十天裡每人每天講一個故事，共一百個，有愛情、機智也有諷刺。"),
+    ("gilgamesh", 11000, "An Old Babylonian Version of the Gilgamesh Epic", "吉爾伽美什史詩（古巴比倫版）", "Morris Jastrow、Albert T. Clay 譯（1920）", "高級", "人類現存最古老的史詩之一：烏魯克國王吉爾伽美什和好友恩奇杜的冒險，以及他尋找長生不死的故事。"),
+    ("wind-willows", 289, "The Wind in the Willows", "柳林風聲", "Kenneth Grahame（1908）", "中級", "河邊的鼴鼠、河鼠、獾和愛炫耀的蟾蜍先生的冒險，寫英國鄉間四季的經典兒童文學。"),
+    ("epic-kings", 2788, "The Epic of Kings: Hero Tales of Ancient Persia", "列王紀：古波斯英雄故事", "Ferdowsi（Helen Zimmern 改寫，1883）", "中高級", "波斯詩人菲爾多西的《列王紀》英文改寫本：英雄魯斯坦姆和他的神駒，以及他和兒子蘇赫拉布的悲劇。"),
     ("social-contract", 46333, "The Social Contract & Discourses", "社會契約論（附論文）", "Jean-Jacques Rousseau（G. D. H. Cole 譯，1913）", "高級", "「人生而自由，卻無往不在枷鎖之中。」盧梭談政府的正當性從哪裡來、什麼是「公共意志」，影響了法國大革命和現代民主。"),
     ("keller", 2397, "The Story of My Life", "海倫・凱勒自傳：我的生平", "Helen Keller（1903）", "中級", "又盲又聾的海倫・凱勒寫自己的童年：蘇利文老師在她手心拼出 w-a-t-e-r，她第一次懂得「水」這個字，從此打開了整個世界。"),
     ("souls-black-folk", 408, "The Souls of Black Folk", "黑人的靈魂", "W. E. B. Du Bois（1903）", "高級", "杜波依斯的散文集，提出「雙重意識」的概念，寫美國黑人在種族隔離下的處境和希望，是民權運動的重要經典。"),
@@ -186,7 +192,7 @@ BOOKS = [
     ("montaigne", 3600, "Essays of Michel de Montaigne", "蒙田隨筆集", "蒙田（Charles Cotton 英譯）", "高級", "「隨筆」（essay）這個文體就是蒙田發明的，原意是「嘗試」。談友誼、死亡、教育、食人族……什麼都寫。"),
     ("white-snake", 0, "Lady White Is Sealed Forever Under Leifeng Pagoda", "白蛇傳：白娘子永鎮雷峰塔（App 自譯）", "馮夢龍《警世通言》卷二十八（明代）；英文由本 App 自譯", "中高級", "白蛇傳最早的完整版本。英文是本 App 自己從原文翻的（沒有參考有版權的現代譯本），中文欄就是馮夢龍的原文，可以中英對照讀。"),
     ('plutarch', 674, "Plutarch's Lives", '希臘羅馬名人傳', '普魯塔克（Dryden 譯本，A. H. Clough 修訂）', '高級', '把希臘和羅馬的名人兩兩配對比較：亞歷山大對凱撒、狄摩西尼對西塞羅。莎士比亞寫《凱撒大帝》就是參考這本。'),
-    ('gallic-war', 10657, 'The Gallic Wars', '高盧戰記', '凱撒（W. A. McDevitte、W. S. Bohn 英譯）', '高級', '凱撒自己寫的征戰紀錄，用第三人稱稱呼自己，開頭「全高盧分成三部分」是拉丁文課最有名的句子。'),
+    ('gallic-war', 10657, '"De Bello Gallico" and Other Commentaries (The Gallic Wars)', '高盧戰記', '凱撒（W. A. McDevitte、W. S. Bohn 英譯）', '高級', '凱撒自己寫的征戰紀錄，用第三人稱稱呼自己，開頭「全高盧分成三部分」是拉丁文課最有名的句子。'),
     ('thucydides', 7142, 'The History of the Peloponnesian War', '伯羅奔尼撒戰爭史', '修昔底德（Richard Crawley 英譯）', '高級', '雅典和斯巴達的大戰，伯里克利的〈國殤演說〉就在第二卷。被稱為第一部用證據寫的歷史。'),
     ('origin-species', 1228, 'On the Origin of Species', '物種起源', '達爾文（1859 年第一版，原文就是英文）', '高級', '提出「天擇」的書，寫給一般讀者看，例子從鴿子、狗到加拉巴哥群島的鳥。'),
     ('candle', 14474, 'The Chemical History of a Candle', '蠟燭的化學史', '法拉第（1861 年聖誕節給孩子的演講）', '中高級', '電磁學大師法拉第用一根蠟燭講火、空氣、水和呼吸，六場演講都是講給青少年聽的，很好讀。'),
@@ -239,8 +245,8 @@ KIND['candle'] = '科學經典'
 REGION['candle'] = '歐洲'
 KIND["white-snake"] = "民間故事與奇譚"
 REGION["white-snake"] = "中國"
-KIND.update({"social-contract": "政治、經濟與社會", "keller": "傳記與自傳", "souls-black-folk": "政治、經濟與社會", "sun-also-rises": "經典小說", "winnie-pooh": "兒童文學與童話", "pooh-corner": "兒童文學與童話", "relativity": "科學經典", "russell-problems": "西方哲學", "prophet": "經典詩歌", "mencius": "東方經典與思想", "great-learning": "東方經典與思想", "shinto": "宗教經典", "anabasis": "歷史經典", "livy": "歷史經典", "tacitus-tiberius": "歷史經典", "life-johnson": "傳記與自傳", "mill-autobio": "傳記與自傳", "rousseau-confessions": "傳記與自傳", "twelve-caesars": "傳記與自傳", "bronte-life": "傳記與自傳", "mississippi": "傳記與自傳", "kjv-bible": "宗教經典", "imitation-christ": "宗教經典", "book-mormon": "宗教經典", "golden-bough": "政治、經濟與社會", "gibbon-1": "歷史經典", "federalist": "政治、經濟與社會", "democracy-america": "政治、經濟與社會", "wealth-nations": "政治、經濟與社會", "descent-man": "科學經典", "wuthering-heights": "經典小說", "dracula": "經典小說", "heart-darkness": "經典小說", "gulliver": "經典小說", "robinson-crusoe": "經典小說", "emma": "經典小說", "huck-finn": "經典小說", "time-machine": "經典小說", "war-worlds": "經典小說", "jekyll-hyde": "經典小說", "candide": "經典小說", "notes-underground": "經典小說", "dubliners": "短篇小說", "great-gatsby": "經典小說", "kwaidan": "民間故事與奇譚", "equiano": "傳記與自傳", "faust": "戲劇", "oedipus": "戲劇", "walden": "散文與隨筆", "elia": "散文與隨筆", "beagle": "科學經典", "symposium": "西方哲學", "herodotus": "歷史經典", "herodotus-2": "歷史經典", "mabinogion": "神話與史詩", "moby-dick": "經典小說", "leaves-grass": "經典詩歌", "cellini": "傳記與自傳", "koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
-REGION.update({"social-contract": "歐洲", "keller": "美洲", "souls-black-folk": "美洲", "sun-also-rises": "美洲", "winnie-pooh": "歐洲", "pooh-corner": "歐洲", "relativity": "歐洲", "russell-problems": "歐洲", "prophet": "非洲與中東", "mencius": "中國", "great-learning": "中國", "shinto": "日本・印度・亞洲", "anabasis": "歐洲", "livy": "歐洲", "tacitus-tiberius": "歐洲", "life-johnson": "歐洲", "mill-autobio": "歐洲", "rousseau-confessions": "歐洲", "twelve-caesars": "歐洲", "bronte-life": "歐洲", "mississippi": "美洲", "kjv-bible": "非洲與中東", "imitation-christ": "歐洲", "book-mormon": "美洲", "golden-bough": "歐洲", "gibbon-1": "歐洲", "federalist": "美洲", "democracy-america": "歐洲", "wealth-nations": "歐洲", "descent-man": "歐洲", "wuthering-heights": "歐洲", "dracula": "歐洲", "heart-darkness": "歐洲", "gulliver": "歐洲", "robinson-crusoe": "歐洲", "emma": "歐洲", "huck-finn": "美洲", "time-machine": "歐洲", "war-worlds": "歐洲", "jekyll-hyde": "歐洲", "candide": "歐洲", "notes-underground": "歐洲", "dubliners": "歐洲", "great-gatsby": "美洲", "kwaidan": "日本・印度・亞洲", "equiano": "非洲與中東", "faust": "歐洲", "oedipus": "歐洲", "walden": "美洲", "elia": "歐洲", "beagle": "歐洲", "symposium": "歐洲", "herodotus": "歐洲", "herodotus-2": "歐洲", "mabinogion": "歐洲", "moby-dick": "美洲", "leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
+KIND.update({"paradise-lost": "經典詩歌", "beowulf": "神話與史詩", "decameron": "短篇小說", "gilgamesh": "神話與史詩", "wind-willows": "兒童文學與童話", "epic-kings": "神話與史詩", "social-contract": "政治、經濟與社會", "keller": "傳記與自傳", "souls-black-folk": "政治、經濟與社會", "sun-also-rises": "經典小說", "winnie-pooh": "兒童文學與童話", "pooh-corner": "兒童文學與童話", "relativity": "科學經典", "russell-problems": "西方哲學", "prophet": "經典詩歌", "mencius": "東方經典與思想", "great-learning": "東方經典與思想", "shinto": "宗教經典", "anabasis": "歷史經典", "livy": "歷史經典", "tacitus-tiberius": "歷史經典", "life-johnson": "傳記與自傳", "mill-autobio": "傳記與自傳", "rousseau-confessions": "傳記與自傳", "twelve-caesars": "傳記與自傳", "bronte-life": "傳記與自傳", "mississippi": "傳記與自傳", "kjv-bible": "宗教經典", "imitation-christ": "宗教經典", "book-mormon": "宗教經典", "golden-bough": "政治、經濟與社會", "gibbon-1": "歷史經典", "federalist": "政治、經濟與社會", "democracy-america": "政治、經濟與社會", "wealth-nations": "政治、經濟與社會", "descent-man": "科學經典", "wuthering-heights": "經典小說", "dracula": "經典小說", "heart-darkness": "經典小說", "gulliver": "經典小說", "robinson-crusoe": "經典小說", "emma": "經典小說", "huck-finn": "經典小說", "time-machine": "經典小說", "war-worlds": "經典小說", "jekyll-hyde": "經典小說", "candide": "經典小說", "notes-underground": "經典小說", "dubliners": "短篇小說", "great-gatsby": "經典小說", "kwaidan": "民間故事與奇譚", "equiano": "傳記與自傳", "faust": "戲劇", "oedipus": "戲劇", "walden": "散文與隨筆", "elia": "散文與隨筆", "beagle": "科學經典", "symposium": "西方哲學", "herodotus": "歷史經典", "herodotus-2": "歷史經典", "mabinogion": "神話與史詩", "moby-dick": "經典小說", "leaves-grass": "經典詩歌", "cellini": "傳記與自傳", "koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
+REGION.update({"paradise-lost": "歐洲", "beowulf": "歐洲", "decameron": "歐洲", "gilgamesh": "非洲與中東", "wind-willows": "歐洲", "epic-kings": "非洲與中東", "social-contract": "歐洲", "keller": "美洲", "souls-black-folk": "美洲", "sun-also-rises": "美洲", "winnie-pooh": "歐洲", "pooh-corner": "歐洲", "relativity": "歐洲", "russell-problems": "歐洲", "prophet": "非洲與中東", "mencius": "中國", "great-learning": "中國", "shinto": "日本・印度・亞洲", "anabasis": "歐洲", "livy": "歐洲", "tacitus-tiberius": "歐洲", "life-johnson": "歐洲", "mill-autobio": "歐洲", "rousseau-confessions": "歐洲", "twelve-caesars": "歐洲", "bronte-life": "歐洲", "mississippi": "美洲", "kjv-bible": "非洲與中東", "imitation-christ": "歐洲", "book-mormon": "美洲", "golden-bough": "歐洲", "gibbon-1": "歐洲", "federalist": "美洲", "democracy-america": "歐洲", "wealth-nations": "歐洲", "descent-man": "歐洲", "wuthering-heights": "歐洲", "dracula": "歐洲", "heart-darkness": "歐洲", "gulliver": "歐洲", "robinson-crusoe": "歐洲", "emma": "歐洲", "huck-finn": "美洲", "time-machine": "歐洲", "war-worlds": "歐洲", "jekyll-hyde": "歐洲", "candide": "歐洲", "notes-underground": "歐洲", "dubliners": "歐洲", "great-gatsby": "美洲", "kwaidan": "日本・印度・亞洲", "equiano": "非洲與中東", "faust": "歐洲", "oedipus": "歐洲", "walden": "美洲", "elia": "歐洲", "beagle": "歐洲", "symposium": "歐洲", "herodotus": "歐洲", "herodotus-2": "歐洲", "mabinogion": "歐洲", "moby-dick": "美洲", "leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
 KIND['divine-comedy'] = '經典詩歌'
 REGION['divine-comedy'] = '歐洲'
 KIND['persian-lit'] = '經典詩歌'
@@ -591,7 +597,14 @@ def build_collection(root, bid):
     out = []
     for title, zh, src in COLLECTIONS[bid]:
         try:
-            paras = paragraphs(fetch_part(src))
+            try:
+                paras = paragraphs(fetch_part(src))
+            except Exception:  # noqa: BLE001
+                # 維基文庫子頁名稱有的補 0（chapter01），有的不補（chapter10）：補 0 再試一次
+                m = re.match(r"(ws:.*?)(\d)(\|.*)?$", src)
+                if not m:
+                    raise
+                paras = paragraphs(fetch_part(m.group(1) + "0" + m.group(2) + (m.group(3) or "")))
         except Exception as e:  # noqa: BLE001
             print(f"  {zh}：抓不到（{e}）", flush=True)
             continue
@@ -613,7 +626,7 @@ def build_collection(root, bid):
 
 # 有些書的章節標題格式比較特別：(額外的標題規則, 版本)；改了規則就把版本加 1，那本書會重新下載切章節
 CAPS = r"^[A-Z][A-Z'’\"“” ,.!?&-]{3,60}$"  # 全大寫的篇名（短篇集：THE HAPPY PRINCE、MOWGLI'S BROTHERS）
-SPECIAL = {"tao-te-ching": ("PARA:numseq", 3), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 5), "red-chamber-2": (None, 5), "koran": (None, 2), "russian-fairy": (None, 2), "leaves-grass": (None, 3), "cellini": (None, 4), "hamlet": (None, 2), "macbeth": (None, 2), "romeo-juliet": (None, 2), "king-lear": (None, 2), "midsummer": (None, 2), "merchant-venice": (None, 2), "julius-caesar": (None, 2),
+SPECIAL = {"tao-te-ching": ("PARA:numseq", 3), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 5), "red-chamber-2": (None, 5), "koran": (None, 2), "russian-fairy": (None, 2), "mencius": (None, 2), "great-learning": (None, 2), "golden-bough": (None, 2), "leaves-grass": (None, 3), "cellini": (None, 4), "hamlet": (None, 2), "macbeth": (None, 2), "romeo-juliet": (None, 2), "king-lear": (None, 2), "midsummer": (None, 2), "merchant-venice": (None, 2), "julius-caesar": (None, 2),
            "treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-million": (CAPS, 1), "apology": (CAPS, 1),
            # 第一次用純文字切錯的，改用 HTML 版重抓（版本 2）
            "happy-prince": (None, 2), "jungle-book": (None, 2), "meditations": (None, 2), "tolstoy": (None, 2), "chekhov": (None, 2),
@@ -849,8 +862,10 @@ def tidy_chapters(bid, chaps, title=""):
                 out[-1]["words"] += c["words"]
             else:
                 out.append(c)
-        chaps = split_big(out)
-    return chaps
+        chaps = out
+    # 目錄被當成一章（「CONTENTS — Preface」）就拿掉；太大的章一律切小（古騰堡 HTML 沒有章節標題時整本會變一章）
+    chaps = [c for c in chaps if not re.match(r"(table of )?contents\b", c["title"], re.I)] or chaps
+    return split_big(chaps)
 
 
 def build_book(root, bid, n, title=""):

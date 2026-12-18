@@ -1550,6 +1550,28 @@ SCENES = [
 ➰|straight|adj.|直的
 💵|tip|n.|小費
 """),
+    ("opshop", "au", "二手慈善商店", "🛍️", "逛二手店、捐東西、在 op shop 當志工", """
+🛍️|op shop|n.|二手慈善商店（澳洲說法）
+🎁|donation|n.|捐贈品
+🤲|donate|v.|捐贈
+🙋|volunteer|n.|志工
+👕|second-hand|adj.|二手的
+🏷️|price tag|n.|價格標籤
+🧥|coat hanger|n.|衣架
+👗|rack|n.|衣架（一整排的）
+📚|bookshelf|n.|書架
+🍽️|crockery|n.|碗盤
+🖼️|frame|n.|相框
+🧸|toy|n.|玩具
+👟|pre-loved|adj.|別人用過的（委婉說法）
+🧶|knit|v.|編織
+🔖|bargain|n.|便宜貨、划算的東西
+💰|cash only|phr.|只收現金
+🧹|sort|v.|分類整理
+🗑️|rag|n.|破布、抹布
+🧾|receipt|n.|收據
+🏪|charity|n.|慈善機構
+"""),
     ("computer", "home", "電腦與手機", "💻", "用電腦、手機：密碼、檔案、上網、出問題", """
 💻|laptop|n.|筆記型電腦
 🔌|charger|n.|充電器

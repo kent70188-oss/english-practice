@@ -100,6 +100,10 @@ export const QUOTES = [
   { q: 'Do I contradict myself? Very well then I contradict myself, (I am large, I contain multitudes.)', who: 'Walt Whitman', src: '惠特曼〈自我之歌〉第 51 節，《草葉集》', zh: '我自相矛盾嗎？那好吧，我就是自相矛盾。（我很遼闊，我包容萬千。）', bg: '惠特曼認為一個人本來就不是單純、一致的：心裡同時有很多想法、很多面向，這不是缺點，而是人的豐富。這句常被拿來說「人可以有矛盾，可以改變」。', w: [['contradict', '矛盾、反駁'], ['contain', '包含'], ['multitude', '眾多、大量']] },
   { q: 'Call me Ishmael.', who: 'Herman Melville', src: '梅爾維爾《白鯨記》第一章第一句，1851 年', zh: '叫我以實瑪利吧。', bg: '這是英文小說最有名的開頭之一。敘述者不說自己的真名，只說「叫我以實瑪利」，以實瑪利是聖經裡被趕到曠野流浪的人，暗示他是一個四處漂泊的人。', w: [['call', '叫、稱呼'], ['narrator', '敘述者'], ['opening line', '開頭第一句']] },
   { q: 'Let there be no compulsion in Religion.', who: '《古蘭經》', src: '《古蘭經》第二章第 256 節（J. M. Rodwell 1861 年英譯）', zh: '對於宗教，絕無強迫。', bg: '這是《古蘭經》裡常被引用的一節，一般解讀是：信仰應該出於自願，不能用武力逼人改信。歷代學者對它的適用範圍有不同的看法。', w: [['compulsion', '強迫'], ['religion', '宗教'], ['let there be', '要有、讓……存在']] },
+  { q: 'The mind is its own place, and in itself can make a Heaven of Hell, a Hell of Heaven.', who: 'John Milton', src: '彌爾頓《失樂園》第一卷，1667', zh: '心靈自有它的天地，它本身能把地獄變成天堂，也能把天堂變成地獄。', bg: '這是撒旦被打入地獄後說的話：他不肯認輸，說環境不重要，心怎麼想才重要。後來這句常被單獨引用，意思是快樂或痛苦很大部分取決於自己怎麼看。', w: [['mind', '心靈、頭腦'], ['place', '地方、天地'], ['heaven', '天堂']] },
+  { q: 'Man is born free; and everywhere he is in chains.', who: 'Jean-Jacques Rousseau', src: '盧梭《社會契約論》第一卷第一章，1762（G. D. H. Cole 英譯）', zh: '人生而自由，卻無處不在枷鎖之中。', bg: '這是《社會契約論》開頭第一句。盧梭想問的是：既然人天生自由，什麼樣的社會規則才算正當？他的答案是人民共同同意的規則。這本書影響了後來的法國大革命。', w: [['born', '出生'], ['everywhere', '到處'], ['chains', '鎖鏈、枷鎖']] },
+  { q: 'It is not from the benevolence of the butcher, the brewer, or the baker, that we expect our dinner, but from their regard to their own interest.', who: 'Adam Smith', src: '亞當・斯密《國富論》第一卷第二章，1776', zh: '我們能吃到晚餐，不是因為肉販、釀酒師或麵包師傅心地好，而是因為他們在乎自己的利益。', bg: '亞當・斯密用這個例子說明市場怎麼運作：每個人為了自己賺錢去做別人需要的東西，結果大家都得到好處。這是經濟學最常被引用的句子之一。', w: [['benevolence', '仁慈、善心'], ['butcher', '肉販'], ['interest', '利益']] },
+  { q: 'We must cultivate our garden.', who: 'Voltaire', src: '伏爾泰《憨第德》最後一句，1759', zh: '我們得好好耕種自己的園子。', bg: '主角憨第德一路被教導「這是所有可能世界中最好的一個」，卻遇到戰爭、地震和各種災難。最後他不再空談大道理，只說要好好照顧自己的園子，意思是腳踏實地做好眼前的事。', w: [['cultivate', '耕種、培養'], ['garden', '花園、菜園'], ['must', '必須']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -119,7 +123,7 @@ const COUNTRY = {
   '美國菲利普斯中學（Phillips Academy、Phillips Exeter Academy）校訓': '美國', '哈佛大學校訓': '美國',
   'William Shakespeare': '英國', 'John Donne': '英國', 'Jane Austen': '英國', 'Isaac Newton': '英國', 'Emmeline Pankhurst 與婦女社會政治聯盟': '英國',
   'Elizabeth I': '英國', 'Charles Dickens': '英國', 'Oscar Wilde': '愛爾蘭',
-  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Walt Whitman': '美國', 'Herman Melville': '美國', '《古蘭經》': '阿拉伯', 'Michael Faraday': '英國', 'Thomas Hobbes': '英國', 'Aristotle': '古希臘', '普塔霍特普（Ptah-hotep）': '古埃及', '《薄伽梵歌》': '印度', '老子': '中國', '莊子': '中國', '新渡戶稻造（引一位武士的話）': '日本', 'Francis Bacon': '英國', 'Hippocrates': '古希臘', 'Alexandre Dumas': '法國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
+  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Walt Whitman': '美國', 'John Milton': '英國', 'Jean-Jacques Rousseau': '法國（日內瓦出生）', 'Adam Smith': '英國（蘇格蘭）', 'Voltaire': '法國', 'Herman Melville': '美國', '《古蘭經》': '阿拉伯', 'Michael Faraday': '英國', 'Thomas Hobbes': '英國', 'Aristotle': '古希臘', '普塔霍特普（Ptah-hotep）': '古埃及', '《薄伽梵歌》': '印度', '老子': '中國', '莊子': '中國', '新渡戶稻造（引一位武士的話）': '日本', 'Francis Bacon': '英國', 'Hippocrates': '古希臘', 'Alexandre Dumas': '法國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
   'Leo Tolstoy': '俄國', 'Fyodor Dostoevsky': '俄國', 'Anton Chekhov': '俄國',
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',
