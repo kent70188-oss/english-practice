@@ -11,6 +11,32 @@ from pathlib import Path
 FEEDS = ["voa-minute", "voa-movies", "voa-grammar-tv", "voa-pron"]  # 要跟 app.js 的 VIDEO_FEEDS 一樣
 
 
+def covers(root):
+    """聽力頁每個 Podcast 節目的封面小圖（RSS 的原圖常常 3000×3000，手機載很久）：縮成 160 寬"""
+    out = root / "podcast" / "covers"
+    out.mkdir(parents=True, exist_ok=True)
+    cf = root / "podcast" / "covers.json"
+    idx = json.loads(cf.read_text("utf-8")) if cf.exists() else {}
+    feeds = json.loads((root / "podcast" / "feeds.json").read_text("utf-8")) if (root / "podcast" / "feeds.json").exists() else []
+    n = 0
+    for f in feeds:
+        fid = f["id"]
+        p = root / "podcast" / f"{fid}.json"
+        if not p.exists():
+            continue
+        img = (json.loads(p.read_text("utf-8")) or {}).get("image") or ""
+        if not img or (idx.get(fid, {}).get("src") == img and (out / f"{fid}.jpg").exists()):
+            continue
+        try:
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", img, "-vf", "scale=160:-2", "-q:v", "5", str(out / f"{fid}.jpg")], timeout=40, check=True)
+            idx[fid] = {"src": img, "f": f"{fid}.jpg"}
+            n += 1
+        except Exception as e:  # noqa: BLE001
+            print(f"{fid}：封面縮圖失敗（{e.__class__.__name__}）")
+    cf.write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    print(f"節目封面：新做 {n} 張，共 {len(idx)} 張")
+
+
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else "data")
     limit = int(sys.argv[2]) if len(sys.argv) > 2 else 60
@@ -45,6 +71,7 @@ def main():
                 fail += 1
                 print(f"{fid}：截圖失敗 {url[-40:]}（{e.__class__.__name__}）")
     idx_f.write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    covers(root)
     print(f"影片預覽圖：新做 {done} 張，失敗 {fail} 張，共 {len(idx)} 張")
 
 

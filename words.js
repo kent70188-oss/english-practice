@@ -101,7 +101,11 @@ export function renderWords(opts = {}) {
   if (w.flash && !dict) return renderFlash(list);
   if (dict) {
     if (!w.selected || !w.adhoc) w.selected = null;
-  } else if (!w.selected || (!w.adhoc && !list.some((v) => key(v.word) === w.selected))) {
+  } else if (w.selected && !w.adhoc && !list.some((v) => key(v.word) === w.selected)) {
+    w.selected = null;
+    w.adhoc = false;
+  } else if (!w.selected && !matchMedia('(max-width: 760px)').matches) {
+    // 電腦寬度左右兩欄：右邊先顯示第一個字；手機只有一欄，先看清單，點了才打開
     w.selected = list[0] ? key(list[0].word) : null;
     w.adhoc = false;
   }
@@ -140,7 +144,7 @@ export function renderWords(opts = {}) {
   $('#words-body').innerHTML = `<div style="display:flex;flex:1;min-width:0;height:100%">
     <div class="wl">
       <div class="wl-head"><h1>${dict ? '字典' : '單字'}</h1>
-        ${dict ? '' : '<button class="ws-entrybtn" data-gotab="space"><b>詞彙空間</b><small>日常用語和論文詞彙：詞根詞綴、例句、遺忘曲線複習、每日打卡</small></button>'}
+        ${dict ? '' : '<button class="ws-entrybtn" data-gotab="space"><b>詞彙空間</b><small>所有單字一起背：7 種記憶方式隨時切換、遺忘曲線複習、每日打卡</small></button>'}
         ${dict ? '' : `<div class="seg" role="tablist" aria-label="單字或片語">
           <button role="tab" data-tab="word" aria-selected="${w.tab === 'word'}">單字<span class="count">${nWord}</span></button>
           <button role="tab" data-tab="phrase" aria-selected="${w.tab === 'phrase'}">片語<span class="count">${all.length - nWord}</span></button>
@@ -149,7 +153,7 @@ export function renderWords(opts = {}) {
         ${paperSel}${dict ? '' : scanStatusHtml()}</div>
       ${dict ? '' : `<div class="wl-tools" id="wl-tools">${toolsHtml}</div>`}
       <div class="wl-list" id="wl-list" role="listbox" aria-label="${label}列表">${listHtml}</div>
-      ${dict ? '' : `<div style="padding:10px 16px;border-top:1px solid var(--stroke)"><button class="btn accent big" style="width:100%;justify-content:center" data-act="flash" ${list.length ? '' : 'disabled'}>背這些字${label}</button></div>`}
+      ${dict ? '' : `<div style="padding:10px 16px;border-top:1px solid var(--stroke)"><button class="btn accent big" style="width:100%;justify-content:center" data-act="flash" ${list.length ? '' : 'disabled'}>背這些${label}</button></div>`}
     </div>
     <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="拖動調整寬度" tabindex="0"></div>
     <div class="entry" id="entry">${cur ? entryHtml(cur) : `<div class="entry-inner"><div class="empty"><b>${dict ? '字典' : `還沒有${label}`}</b>${dict ? '在左邊輸入要查的英文字或中文。查到的字可以按「加入單字本」收進來背。' : w.tab === 'phrase' ? '在左上角輸入英文或中文，就能查內建片語字典。' : '在「錯題練習」裡按住一個英文字，也可以把它加進來。'}</div></div>`}</div>

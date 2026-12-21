@@ -1561,3 +1561,80 @@ mark { background: color-mix(in srgb, var(--accent) 16%, transparent); color: in
 }
 .lib-seg { margin: 0 auto 0 16px; min-width: 200px; }
 @media (max-width: 760px) { .lib-seg { order: 3; width: 100%; margin: 8px 0 0; } }
+
+/* =====================================================================
+   質感版面（2026-12-22 使用者要求「所有版面改成像 Python 從零開始那樣：美觀、直觀、有質感」）
+   深色更沉穩、卡片大圓角、主要按鈕漸層、標題更粗；只改外觀，不改功能。
+   ===================================================================== */
+:root { --r-card: 20px; --r-item: 14px; --r-btn: 12px; --grad: linear-gradient(135deg, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent)); --glow: 0 6px 20px color-mix(in srgb, var(--accent) 28%, transparent); --lift: 0 1px 2px rgba(0, 0, 0, .04), 0 4px 14px rgba(0, 0, 0, .05); }
+[data-theme="dark"] {
+  --bg: #111317; --layer: #15181d; --card: #1c1f26; --card-hover: #23272f;
+  --stroke: rgba(255, 255, 255, .075); --stroke-strong: rgba(255, 255, 255, .16);
+  --lift: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 8px 24px rgba(0, 0, 0, .35);
+}
+/* 標題 */
+.page-head h1, .ws-head h1 { font-weight: 800; letter-spacing: -.5px; }
+.page-head h1 { font-size: 32px; line-height: 42px; }
+.page-sub { color: var(--text-2); }
+/* 按鈕 */
+.btn { border-radius: var(--r-btn); border-bottom-color: var(--stroke); font-weight: 500; }
+.btn.accent, .btn.primary { background: var(--grad); color: var(--on-accent); border: 0; box-shadow: var(--glow); font-weight: 700; }
+.btn.accent:hover, .btn.primary:hover { filter: brightness(1.05); background: var(--grad); }
+.btn.big { height: 48px; border-radius: 16px; font-size: 16px; }
+.btn.sm { border-radius: 10px; }
+.seg { border-radius: 14px; padding: 4px; }
+.seg button { border-radius: 10px; }
+/* 卡片 */
+.ws-card, .hm-card, .vid-card, .pod-head, .hm-cont, .hm-week, .ws-list, .v7-card, .card,
+#home-body .today-card, #home-body .quote-card, #home-body .weak, .wl-list, .entry-card, .lesson-card, .ls-card, .bk-card, .shelf .grid > *, .paper-card {
+  border-radius: var(--r-card); box-shadow: var(--lift);
+}
+.vid-item, .pod-ep, .ws-row, .yt-item, .ws-scene, .ws-morph-part, .ws-def { border-radius: var(--r-item); }
+.ws-row { border-radius: 0; }
+/* 首頁：背單字卡做成主視覺（像進度卡） */
+.hm-wordcard { background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--card); border-color: color-mix(in srgb, var(--accent) 30%, var(--stroke)); }
+.hm-nums b { font-weight: 800; }
+.hm-hello { font-weight: 800; }
+.hm-streak { border-radius: 999px; box-shadow: var(--lift); }
+/* 詞彙空間 */
+.ws-goal { background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 60%), var(--card); }
+.ws-nums b, .ws-streak b { font-weight: 800; }
+.ws-mode, .ws-fchip, .vid-src { border-radius: 999px; }
+.ws-mode.on, .vid-src[aria-selected="true"] { background: var(--grad); box-shadow: var(--glow); border-color: transparent; }
+.ws-run-card { border-radius: 24px; box-shadow: var(--lift); }
+.ws-r { border-radius: 16px; }
+.ws-opt { border-radius: 14px; }
+/* 左側選單（電腦）：選到的那一項做成圓角色塊 */
+.nav button { border-radius: 12px; }
+.nav button[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+.nav button[aria-current="page"]::before { display: none; }
+@media (max-width: 760px) {
+  /* 手機下方選單：選到的那一個加圓角底色（像 Python 從零開始） */
+  .nav button { border-radius: 16px; margin: 4px 2px; height: 52px; }
+  .nav button[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+  .page-head h1 { font-size: 28px; line-height: 36px; }
+}
+
+/* ---------- 聽力：節目一排左右滑、節目卡、集數卡 ---------- */
+.pod-src { flex-direction: row; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; }
+.pod-src > span { display: flex; flex-direction: column; min-width: 0; }
+.pod-src-img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; background: var(--subtle-2); display: grid; place-items: center; font-size: 15px; }
+.pod-head { display: flex; align-items: center; gap: 14px; padding: 14px; margin: 0 0 12px; background: var(--card); border: 1px solid var(--stroke); flex-wrap: wrap; }
+.pod-head-img { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; flex: none; background: var(--subtle-2); display: grid; place-items: center; font-size: 30px; }
+.pod-head-txt { flex: 1; min-width: 160px; }
+.pod-head-txt h2 { margin: 0 0 4px; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.pod-head-act { display: flex; gap: 6px; flex-wrap: wrap; }
+.pod-dlbox { margin: 0 0 12px; }
+.pod-dlbox > summary { cursor: pointer; color: var(--text-2); font-size: 13px; padding: 4px 2px; }
+.pod-list { display: flex; flex-direction: column; gap: 10px; }
+.pod-ep { display: flex; gap: 12px; align-items: flex-start; padding: 12px; background: var(--card); border: 1px solid var(--stroke); box-shadow: var(--lift); }
+.pod-ep.on { border-color: var(--accent); }
+.pod-play { position: relative; flex: none; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--subtle-2); cursor: pointer; }
+.pod-play .pod-ep-img { width: 100%; height: 100%; object-fit: cover; display: grid; place-items: center; font-size: 24px; }
+.pod-play i { position: absolute; inset: auto 4px 4px auto; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: var(--on-accent); font-style: normal; font-size: 11px; box-shadow: 0 2px 8px rgba(0, 0, 0, .3); }
+.pod-ep .pod-info { flex: 1; min-width: 0; }
+.pod-ep .pod-info b { line-height: 1.35; }
+.pod-ep .pod-info p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 760px) { .pod-play { width: 56px; height: 56px; } .pod-head-img { width: 60px; height: 60px; } }
+
+#listen-body > p.muted:has(+ .pod-zh), #listen-body .pod-list ~ p, #listen-body > p.muted[style] { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

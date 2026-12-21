@@ -20,10 +20,10 @@ const errs = []; page.on('pageerror', (e) => errs.push(e.message));
 await page.goto('http://localhost:8877/'); await page.waitForTimeout(2500);
 await page.evaluate(() => document.querySelector('[data-tab="listen"]').click()); await page.waitForTimeout(600);
 await page.evaluate(() => document.querySelector('[data-mlg="voa"]').click()); await page.waitForTimeout(1500);
-const feeds = await page.evaluate(() => [...document.querySelectorAll('#pod-feed option')].map((o) => o.value));
+const feeds = await page.evaluate(() => [...document.querySelectorAll('[data-podf]')].map((o) => o.dataset.podf));
 console.log('VOA 節目：', feeds.join(', '));
 // 快聽完的集數：顯示已聽完、按播放從頭開始；聽到一半的照樣接著聽
-await page.evaluate(() => { const s = document.querySelector('#pod-feed'); s.value = 'voa-podcast'; s.onchange(); }); await page.waitForTimeout(2000);
+await page.evaluate(() => document.querySelector('[data-podf="voa-podcast"]').click()); await page.waitForTimeout(2000);
 const badges = await page.evaluate(() => [0, 1].map((i) => document.querySelector(`.pod-info[data-tr="${i}"]`)?.innerText.match(/已聽完|聽到 [\d:／]+/)?.[0]));
 console.log('進度標籤：', badges);
 await page.evaluate(() => document.querySelector('[data-ep="0"]').click()); await page.waitForTimeout(2500);
@@ -32,7 +32,7 @@ console.log('快聽完那集從', Math.round(t0), '秒開始');
 if (badges[0] !== '已聽完' || t0 > 10) errs.push('快聽完的集數沒有從頭播');
 for (const fid of feeds) {
   await page.evaluate(() => document.querySelector('[data-epback]')?.click()); await page.waitForTimeout(500);
-  await page.evaluate((v) => { const s = document.querySelector('#pod-feed'); s.value = v; s.onchange(); }, fid); await page.waitForTimeout(2500);
+  await page.evaluate((v) => document.querySelector(`[data-podf="${v}"]`).click(), fid); await page.waitForTimeout(2500);
   await page.evaluate(() => document.querySelector('[data-ep="0"]').click()); await page.waitForTimeout(2500);
   const st = await page.evaluate(() => { const a = document.querySelector('#pod-audio'); if (!a) return { audio: false }; a.scrollIntoView({ block: 'center' }); const r = a.getBoundingClientRect(); const top = document.elementFromPoint(r.left + 20, r.top + r.height / 2); return { audio: true, h: Math.round(r.height), hit: top === a ? 'audio' : (top?.className || top?.tagName), paused: a.paused, t: Math.round(a.currentTime), src: a.src.slice(0, 60), err: a.error?.code || 0 }; });
   await page.evaluate(() => document.querySelector('#pod-audio')?.pause());

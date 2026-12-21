@@ -31,7 +31,7 @@ await page.evaluate(() => document.querySelector('[data-yt="btn000000001"]').cli
 console.log('YouTube 播放器：', await page.evaluate(() => !!document.querySelector('.yt-frame iframe')));
 await page.evaluate(() => document.querySelector('[data-tab="listen"]').click()); await page.waitForTimeout(600);
 await page.evaluate(() => document.querySelector('[data-mlg="voa"]').click()); await page.waitForTimeout(1500);
-console.log('聽力 VOA 節目清單：', await page.evaluate(() => [...document.querySelectorAll('#pod-feed option')].map((o) => o.value).filter((v) => /minute|movies|tv|pron/.test(v))));
+console.log('聽力 VOA 節目清單：', await page.evaluate(() => [...document.querySelectorAll('[data-podf]')].map((o) => o.dataset.podf).filter((v) => /minute|movies|tv|pron/.test(v))));
 await page.evaluate(() => document.querySelector('[data-tab="video"]').click()); await page.waitForTimeout(500);
 console.log('超出畫面：', await page.evaluate(() => [...document.querySelectorAll('.vid-ep, .yt-card, .yt-item, .vid-strip')].filter((c) => c.getBoundingClientRect().right > innerWidth + 1).length));
 console.log('錯誤：', errs);

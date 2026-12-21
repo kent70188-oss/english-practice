@@ -608,6 +608,14 @@ function prefetchVideos() {
     ytLoad();
     vThumbsLoad();
     try { if (!L.feeds) L.feeds = await api.podcastFeeds(); } catch {}
+    podCoversLoad();
+    // 聽力預設的節目也先載好
+    try {
+      const g = 'general';
+      let sv = null; try { sv = localStorage.getItem('ep-podf-' + g); } catch {}
+      const f = (L.feeds || []).find((x) => x.id === sv) || (L.feeds || []).find((x) => (x.group || 'general') === g && !VIDEO_FEEDS.includes(x.id));
+      if (f && !L.data[f.id]) L.data[f.id] = await api.getPodcast(f.url);
+    } catch {}
   };
   (window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)))(go);
 }
@@ -1224,11 +1232,26 @@ document.addEventListener('click', (e) => {
 });
 
 // 英語 Podcast：讀公開的 RSS，直接串流播放
+// 節目封面小圖（自動更新縮好的 160 寬圖；沒有就顯示耳機圖示）
+let PCOV = null;
+function podCoversLoad() {
+  if (PCOV) return;
+  try { PCOV = JSON.parse(localStorage.getItem('ep-pcov') || 'null'); } catch {}
+  PCOV ||= {};
+  fetch(DATA_BASE + 'podcast/covers.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d || JSON.stringify(d) === JSON.stringify(PCOV)) return;
+    PCOV = d;
+    try { localStorage.setItem('ep-pcov', JSON.stringify(d)); } catch {}
+    if (L.tab === 'pod' && !$('#view-listen').classList.contains('hidden') && !L.tr) renderPodcasts();
+  }).catch(() => {});
+}
+const podCover = (id, cls) => (PCOV?.[id]?.f ? `<img class="${cls}" loading="lazy" alt="" src="${DATA_BASE}podcast/covers/${esc(PCOV[id].f)}">` : `<span class="${cls} pod-noimg" aria-hidden="true">🎧</span>`);
 async function renderPodcasts() {
   const body = $('#listen-body');
   if (window.EP_OFFLINE && !L.offSet) L.offSet = await window.EP_OFFLINE.list().catch(() => new Set());
+  podCoversLoad();
   if (!L.feeds) {
-    body.innerHTML = '<p class="muted">讀取節目清單…</p>';
+    body.innerHTML = '<div class="vid-skel"><span></span><span></span><span></span></div>';
     try {
       L.feeds = await api.podcastFeeds();
     } catch (e) {
@@ -1237,7 +1260,7 @@ async function renderPodcasts() {
     }
   }
   const feeds = L.feeds.filter((x) => (x.group || 'general') === (L.group || 'general') && !VIDEO_FEEDS.includes(x.id)); // 影片節目放在「影片」頁
-  if (!feeds.find((x) => x.id === L.feed)) L.feed = feeds[0]?.id;
+  if (!feeds.find((x) => x.id === L.feed)) { let sv = null; try { sv = localStorage.getItem('ep-podf-' + (L.group || 'general')); } catch {} L.feed = feeds.find((x) => x.id === sv)?.id || feeds[0]?.id; }
   const f = feeds.find((x) => x.id === L.feed);
   if (!f) {
     body.innerHTML = '<p class="muted">這個分類還沒有節目，可以按「加入其他 Podcast」加入。</p><button class="btn subtle sm" data-pod="add">加入其他 Podcast（RSS 網址）</button>';
@@ -1259,14 +1282,15 @@ async function renderPodcasts() {
       <div class="ep-actions">${on ? '' : `<button class="btn accent sm" data-ep="${epi}">${icon('speaker')}播放這一集</button>`}${offBtn(ep, epi)}</div>
       ${transcriptHtml(L.tr)}
       <div class="pod-player ep-sticky ${L.playing ? '' : 'hidden'}" id="pod-player">${L.playing ? playerHtml() : ''}</div>`;
-  } else body.innerHTML = `${lresumeHtml()}<div class="pod-top"><label>節目<select class="pick" id="pod-feed">${feeds.map((x) => `<option value="${esc(x.id)}" ${x.id === f.id ? 'selected' : ''}>${esc(x.name)}（${esc(x.level)}）</option>`).join('')}</select></label>
-      <button class="btn subtle sm" data-pod="refresh">重新整理</button><span class="spacer"></span><button class="btn subtle sm" data-pod="add">加入其他 Podcast（RSS 網址）</button></div>
-    <div class="pod-dl">${L.dl ? `<span class="spin"></span><span id="pod-dl-msg">${L.dl.done}/${L.dl.total}　${esc(L.dl.msg)}</span><button class="btn subtle sm" data-pod="dlstop">停止</button>`
-      : `<button class="btn sm" data-pod="dlall">全部下載這個節目</button><label class="muted"><input type="checkbox" id="pod-dl-asr" ${L.dlAsr === false ? '' : 'checked'}> 同時用語音辨識對時；沒有逐字稿的集數用語音辨識產生（每集要幾分鐘）</label>`}</div>
+  } else body.innerHTML = `${lresumeHtml()}<div class="vid-strip pod-strip" role="tablist" aria-label="選擇節目（可以左右滑）">${feeds.map((x) => `<button class="vid-src pod-src" role="tab" data-podf="${esc(x.id)}" aria-selected="${x.id === f.id}">${podCover(x.id, 'pod-src-img')}<span><b>${esc(x.name.replace(/（.*?）/g, ''))}</b><small>${esc(x.level)}</small></span></button>`).join('')}</div>
+    <section class="pod-head">${podCover(f.id, 'pod-head-img')}<div class="pod-head-txt"><h2>${esc(f.name)}</h2><p class="vid-meta"><span>${esc(f.level)}</span>${d && !d.error ? `<span>${d.episodes.length} 集</span>` : ''}</p></div>
+      <div class="pod-head-act"><button class="btn subtle sm" data-pod="refresh">重新整理</button><button class="btn subtle sm" data-pod="add">加入其他 Podcast</button></div></section>
+    <details class="pod-dlbox"><summary>下載整個節目、語音辨識對時</summary><div class="pod-dl">${L.dl ? `<span class="spin"></span><span id="pod-dl-msg">${L.dl.done}/${L.dl.total}　${esc(L.dl.msg)}</span><button class="btn subtle sm" data-pod="dlstop">停止</button>`
+      : `<button class="btn sm" data-pod="dlall">全部下載這個節目</button><label class="muted"><input type="checkbox" id="pod-dl-asr" ${L.dlAsr === false ? '' : 'checked'}> 同時用語音辨識對時；沒有逐字稿的集數用語音辨識產生（每集要幾分鐘）</label>`}</div></details>
     <div class="pod-player ${L.playing ? '' : 'hidden'}" id="pod-player">${L.playing ? playerHtml() : ''}</div>
     ${d?.error ? `<div class="infobar warn"><span class="ic">${icon('info')}</span>${esc(d.error)}</div>` : ''}
     ${d && !d.error ? `${d.desc ? `<p class="muted" style="font-size:13px">${esc(d.desc)}</p>${zhHtmlP(d.desc)}` : ''}<div class="pod-list">${d.episodes
-      .map((ep, i) => `<div class="pod-ep ${L.playing?.audio === ep.audio ? 'on' : ''}"><button class="icon-btn" data-ep="${i}" aria-label="播放">${icon('speaker')}</button>
+      .map((ep, i) => `<div class="pod-ep ${L.playing?.audio === ep.audio ? 'on' : ''}"><button class="pod-play" data-ep="${i}" aria-label="播放">${podCover(f.id, 'pod-ep-img')}<i aria-hidden="true">▶</i></button>
         <div class="pod-info" data-tr="${i}" role="button" title="點一下打開逐字稿和中文翻譯"><b>${esc(ep.title)}</b>${zhHtmlP(ep.title, 'pod-zh-t')}<span class="muted">${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}${epPosBadge(ep)}</span>${ep.desc ? `<p>${esc(ep.desc)}</p>${zhHtmlP(ep.desc)}` : ''}<span class="pod-open">${L.tr?.audio === ep.audio ? '▲ 收起逐字稿' : '▼ 點標題看逐字稿和中文'}</span>${offBtn(ep, i)}</div></div>
         ${L.tr?.audio === ep.audio ? transcriptHtml(L.tr) : ''}`)
       .join('')}</div>` : d ? '' : '<p class="muted">讀取節目中…</p>'}
@@ -1276,8 +1300,14 @@ async function renderPodcasts() {
   bindEpPos(nu);
   if (oldAu && nu && oldAu.dataset.key === nu.dataset.key) nu.replaceWith(oldAu);
   else if (nu && L.playPos) resumeSeek(nu, L.playPos); // 回到上次聽到的地方，但不自動播放
-  const sel = $('#pod-feed');
-  if (sel) sel.onchange = () => ((L.feed = sel.value), renderPodcasts());
+  const pst = body.querySelector('.pod-strip');
+  if (pst) {
+    if (L.stripX != null) pst.scrollLeft = L.stripX;
+    const on = pst.querySelector('[aria-selected="true"]');
+    if (on && (on.offsetLeft < pst.scrollLeft || on.offsetLeft + on.offsetWidth > pst.scrollLeft + pst.clientWidth)) pst.scrollLeft = Math.max(0, on.offsetLeft - 12);
+    pst.onscroll = () => (L.stripX = pst.scrollLeft);
+    pst.onclick = (e) => { const b = e.target.closest('[data-podf]'); if (b && b.dataset.podf !== L.feed) { L.feed = b.dataset.podf; try { localStorage.setItem('ep-podf-' + (L.group || 'general'), L.feed); } catch {} renderPodcasts(); } };
+  }
   if (d && !d.error) fillPodZh(d);
   bindPlayer();
   syncTranscript(true);

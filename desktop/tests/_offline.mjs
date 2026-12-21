@@ -25,7 +25,7 @@ const core = await page.evaluate(() => document.querySelector('.off-pack[data-pa
 console.log('基本資料：', core);
 // Podcast：下載一集（找允許下載的節目）
 await page.evaluate(() => document.querySelector('.nav [data-tab=listen]').click()); await page.waitForTimeout(1500);
-await page.evaluate(() => { const s = document.querySelector('#pod-feed'); const o = [...s.options].find((o) => /6 Minute|voa-asitis|news/i.test(o.value + o.textContent)) || s.options[0]; s.value = s.options[0].value; s.onchange(); }); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-podf]').click()); await page.waitForTimeout(2500);
 const offBtn = await page.$('[data-off-act="get"]');
 console.log('有下載按鈕：', !!offBtn);
 await page.evaluate(() => document.querySelector('[data-off-act="get"]').click());
@@ -39,7 +39,7 @@ const shell = await page.evaluate(() => !!document.querySelector('.nav [data-tab
 await page.evaluate(() => document.querySelector('.nav [data-tab=lessons]')?.click()); await page.waitForTimeout(1200);
 const lessons = await page.evaluate(() => document.querySelectorAll('#lessons-body [data-lesson], #lessons-body .ls-card, #lessons-body button').length);
 await page.evaluate(() => document.querySelector('.nav [data-tab=listen]').click()); await page.waitForTimeout(1500);
-await page.evaluate(() => { const s = document.querySelector('#pod-feed'); s.value = s.options[0].value; s.onchange(); }); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-podf]').click()); await page.waitForTimeout(2500);
 const listOk = await page.evaluate(() => document.querySelectorAll('.pod-ep').length);
 await page.evaluate(() => document.querySelector('[data-ep="0"]').click()); await page.waitForTimeout(2500);
 const play = await page.evaluate(async () => { const a = document.querySelector('#pod-audio'); if (!a) return 'no audio'; await new Promise((r) => setTimeout(r, 1000)); a.currentTime = 30; await new Promise((r) => setTimeout(r, 1500)); return { err: a.error?.code || 0, dur: Math.round(a.duration), t: Math.round(a.currentTime), ready: a.readyState }; });
