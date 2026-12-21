@@ -36,7 +36,7 @@ DECKS = [
     ("academic-data", "數據、變化與因果", "描述趨勢、比較和因果關係的字", "學術"),
     ("news", "時事新聞常用字", "看國際新聞一定會碰到的字", "時事"),
 ]
-DECK_IDS = {d[0] for d in DECKS}
+DECK_IDS = {d[0] for d in DECKS} | {f"v7-{l}" for l in range(1, 7)}  # 7000 單字補完整詞條：deck 寫 v7-級別
 ONE = {"deck", "pos", "uk", "us", "zh", "en", "pre", "root", "suf", "ety", "mem", "syn", "ant"}
 NEED = ["deck", "pos", "uk", "us", "zh", "en", "pre", "root", "suf", "ety", "mem", "syn", "ant"]
 # 常見的簡體字或大陸用語（台灣用語檢查）
