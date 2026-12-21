@@ -1,0 +1,403 @@
+# 日常：工作與生活
+@ schedule
+deck daily-life
+pos n./v.
+uk ˈʃedʒ.uːl
+us ˈskedʒ.uːl
+zh 行程表、時間表；安排（時間）
+en a plan that lists what will happen and when; to arrange for something to happen at a particular time
+pre —
+root sched | 希臘文 skhede「一片紙草」，晚期拉丁文 scheda「紙頁」
+suf -ule | 拉丁文表示「小」的字尾（schedula「小紙條」）
+ety 晚期拉丁文 schedula「小紙條」，14 世紀經法文進入英文，原本是附在文件上的小清單，後來變成「時間表」。英式 /ʃ/、美式 /sk/ 兩種唸法都標準。
+mem 寫在「小紙條」上的行程。-ule 是「小」：molecule（小分子）、capsule（小盒子）。
+col on schedule | 照進度
+col behind schedule | 進度落後
+col a busy schedule | 行程很滿
+col be scheduled for | 排定在……
+syn timetable; plan; arrange
+ant —
+ex Sorry, my {schedule} is really full this week. | 抱歉，我這週行程很滿。 | 日常：婉拒邀約
+ex The meeting is {scheduled} for 3 p.m. on Friday. | 會議排在週五下午三點。 | 職場：安排會議
+
+@ deadline
+deck daily-life
+pos n.
+uk ˈded.laɪn
+us ˈded.laɪn
+zh 截止期限
+en a time or day by which something must be done
+pre —
+root dead + line | 英文複合字：dead（死）＋line（線）
+suf —
+ety 19 世紀美國南北戰爭時，戰俘營裡畫的一條線，犯人越過就會被射殺，叫 dead-line；20 世紀初報社用來指「截稿時間」，之後變成一般的「期限」。這是複合字，不是字根字首組成。
+mem 越過這條線（line）就「死定了」（dead）。
+col meet a deadline | 趕上期限
+col miss a deadline | 錯過期限
+col a tight deadline | 很趕的期限
+col extend the deadline | 延長期限
+syn due date; time limit; cutoff
+ant —
+ex I can't go out tonight; I have a {deadline} tomorrow. | 我今晚不能出去，明天有個東西要交。 | 日常：婉拒
+ex The {deadline} for applications is 31 January. | 申請截止日是 1 月 31 日。 | 職場：申請
+
+@ postpone
+deck daily-life
+pos v.
+uk pəʊstˈpəʊn
+us poʊstˈpoʊn
+zh 延期、延後
+en to change an event to a later time or date
+pre post- | 拉丁文 post「在……之後」
+root pon | 拉丁文 ponere「放」
+suf —
+ety 拉丁文 postponere「放到後面」，15 世紀進入英文。
+mem 放（pon）到後面（post）。同根：position、opponent（放在對面的人）、component（放在一起的零件）。
+col postpone the meeting | 延後會議
+col be postponed until | 延到……
+col postpone a decision | 延後做決定
+syn delay; put off; reschedule
+ant bring forward; advance
+ex The game was {postponed} because of the typhoon. | 比賽因為颱風延期了。 | 新聞：天氣
+ex Can we {postpone} dinner until next week? | 我們晚餐可以改到下週嗎？ | 日常：改約
+
+@ convenient
+deck daily-life
+pos adj.
+uk kənˈviː.ni.ənt
+us kənˈviː.ni.ənt
+zh 方便的、便利的
+en easy to use or suitable for your plans; near and easy to get to
+pre con- | 拉丁文 com-「一起」
+root ven | 拉丁文 venire「來」
+suf -ient | 形容詞字尾
+ety 拉丁文 convenire「一起來、相合」，引申為「合適的」，14 世紀進入英文。
+mem 剛好「一起來」到你需要的地方。同根：convenience store（便利商店）、event、avenue、convention（大家來開的會）。
+col a convenient time | 方便的時間
+col convenient for | 對……方便
+col conveniently located | 位置方便
+syn handy; suitable; accessible
+ant inconvenient
+ex Is Monday morning {convenient} for you? | 星期一早上你方便嗎？ | 職場：約時間
+ex The hotel is very {convenient}, right next to the MRT station. | 這家飯店很方便，就在捷運站旁邊。 | 日常：旅遊
+
+@ budget
+deck daily-life
+pos n./v.
+uk ˈbʌdʒ.ɪt
+us ˈbʌdʒ.ɪt
+zh 預算；編預算、規劃開銷
+en the amount of money you have for something, or a plan for how to spend it
+pre —
+root budg | 古法文 bouge「皮袋」，來自拉丁文 bulga（源自高盧語）
+suf -et | 法文表示「小」的字尾（bougette「小皮包」）
+ety 古法文 bougette「小皮包」，15 世紀進入英文；18 世紀英國財政大臣「打開錢包（open the budget）」報告國家收支，從此 budget 變成「預算」。
+mem 錢都放在「小皮包」裡，花多少要先算好。-et 是「小」：booklet、tablet。
+col on a budget | 預算有限
+col over budget | 超出預算
+col a tight budget | 很緊的預算
+col budget for | 為……編列預算
+syn funds; allowance; plan spending
+ant —
+ex We're travelling on a tight {budget}, so we'll stay in hostels. | 我們旅行預算很緊，所以會住青年旅館。 | 日常：旅行
+ex The project went 20% over {budget}. | 這個專案超出預算兩成。 | 職場：專案
+
+@ priority
+deck daily-life
+pos n.
+uk praɪˈɒr.ə.ti
+us praɪˈɔːr.ə.ti
+zh 優先事項；優先權
+en something that you think is more important than other things and should be dealt with first
+pre —
+root prior | 拉丁文 prior「之前的、優先的」
+suf -ity | 名詞字尾
+ety 中世紀拉丁文 prioritas「在前」，14 世紀經法文進入英文。
+mem prior＝前面的：排在前面的事。prioritize（排優先順序）。
+col top priority | 第一優先
+col set priorities | 決定優先順序
+col give priority to | 優先處理……
+syn concern; first choice; precedence
+ant —
+ex My health is my top {priority} this year. | 健康是我今年的第一優先。 | 日常：新年目標
+ex Elderly passengers have {priority} seating on the bus. | 公車上年長乘客可以優先坐博愛座。 | 日常：搭車
+
+@ commute
+deck daily-life
+pos v./n.
+uk kəˈmjuːt
+us kəˈmjuːt
+zh 通勤；通勤（路程）；減刑
+en to travel regularly between home and work or school; the journey you make to do this
+pre com- | 拉丁文 com-「互相、一起」
+root mut | 拉丁文 mutare「改變、交換」
+suf —
+ety 拉丁文 commutare「交換」。19 世紀美國鐵路的 commutation ticket（把多次車資「換成」一張優惠票）讓 commute 變成「通勤」。「減刑」（把重刑換成輕刑）保留了「交換」的原意。
+mem 每天在家和公司之間「交換」位置。同根：mutation（突變）、mutual（互相的）。
+col a long commute | 很長的通勤時間
+col commute to work | 通勤上班
+col commute by train | 搭火車通勤
+syn travel; journey
+ant —
+ex My {commute} takes about an hour each way. | 我單程通勤大約一小時。 | 日常：生活
+ex Many people {commute} from Taoyuan to Taipei every day. | 很多人每天從桃園通勤到台北。 | 新聞：交通
+
+@ efficient
+deck daily-life
+pos adj.
+uk ɪˈfɪʃ.ənt
+us ɪˈfɪʃ.ənt
+zh 有效率的
+en working well without wasting time, money or energy
+pre ef- | 拉丁文 ex-「出來、完成」（在 f 前變 ef-）
+root fic | 拉丁文 facere「做」（efficere「完成」）
+suf -ient | 形容詞字尾
+ety 拉丁文 efficiens「產生結果的」，14 世紀進入英文；現代「有效率」的意思是 18、19 世紀工業時代才普遍。
+mem 把事情做（fic）完（ef-），而且不浪費。和 effective（有效果的）分清楚：efficient 是不浪費，effective 是有達到目的。
+col energy-efficient | 節能的
+col an efficient way to | ……的有效率方法
+col highly efficient | 非常有效率
+syn productive; organized; economical
+ant inefficient; wasteful
+ex Online banking is more {efficient} than going to the branch. | 網路銀行比跑分行有效率。 | 日常：辦事
+ex We bought an energy-{efficient} fridge to save on electricity. | 我們買了一台節能冰箱來省電。 | 日常：家電
+
+@ flexible
+deck daily-life
+pos adj.
+uk ˈflek.sə.bəl
+us ˈflek.sə.bəl
+zh 有彈性的、靈活的；可彎曲的
+en able to change easily to suit new situations; able to bend without breaking
+pre —
+root flex | 拉丁文 flectere「彎曲」（過去分詞 flexus）
+suf -ible | 「可以……的」
+ety 拉丁文 flexibilis「可彎的」，15 世紀進入英文；「時間、做法有彈性」是後來的引申。
+mem 可以（-ible）彎（flex）。同根：reflex（彎回來＝反射）、reflect（光彎回來＝反射）。
+col flexible working hours | 彈性工時
+col be flexible about | 對……有彈性
+col a flexible approach | 靈活的做法
+syn adaptable; adjustable; bendable
+ant rigid; inflexible
+ex The job offers {flexible} hours, so I can pick up my kids. | 這份工作工時有彈性，所以我可以接小孩。 | 職場：求職
+ex I'm {flexible} about the date; any weekend works for me. | 日期我都可以，哪個週末都行。 | 日常：約時間
+
+@ negotiate
+deck daily-life
+pos v.
+uk nɪˈɡəʊ.ʃi.eɪt
+us nɪˈɡoʊ.ʃi.eɪt
+zh 談判、協商；順利通過（難關）
+en to discuss something formally in order to reach an agreement
+pre neg- | 拉丁文 nec「不」
+root oti | 拉丁文 otium「空閒」（negotium「沒空＝做生意」）
+suf -ate | 構成動詞
+ety 拉丁文 negotiari「做生意」，來自 negotium「事務」，字面上是 nec＋otium「沒有空閒」；17 世紀進入英文。
+mem 羅馬人覺得「沒有空閒」（neg-＋otium）就是在做生意、談判。
+col negotiate a deal | 談成一筆交易
+col negotiate a salary | 談薪水
+col negotiate with | 和……協商
+syn bargain; discuss; work out
+ant —
+ex It's normal to {negotiate} your salary when you get a job offer. | 拿到工作錄取時談薪水是很正常的。 | 職場：談薪
+ex The two sides are still {negotiating} a ceasefire. | 雙方仍在協商停火。 | 新聞：國際
+
+@ routine
+deck daily-life
+pos n./adj.
+uk ruːˈtiːn
+us ruːˈtiːn
+zh 例行公事、日常習慣；例行的、平常的
+en the usual order in which you do things every day; ordinary and not special
+pre —
+root rout | 法文 route「路」
+suf -ine | 法文名詞字尾
+ety 法文 routine「常走的小路」，來自 route（路），17 世紀進入英文：每天都走同一條路。
+mem 每天走同一條路（route）。daily routine（每日作息）。
+col daily routine | 每日作息
+col morning routine | 早晨習慣
+col a routine check | 例行檢查
+syn habit; schedule; regular
+ant unusual; special
+ex My morning {routine} starts with a cup of coffee and a short walk. | 我的早晨習慣從一杯咖啡和散步開始。 | 日常：生活習慣
+ex Don't worry, it's just a {routine} check. | 別擔心，這只是例行檢查。 | 日常：看醫生
+
+@ cancel
+deck daily-life
+pos v.
+uk ˈkæn.səl
+us ˈkæn.səl
+zh 取消
+en to decide that an event will not happen; to stop an order or arrangement
+pre —
+root cancel | 拉丁文 cancelli「格子、柵欄」（cancellare「畫格子劃掉」）
+suf —
+ety 拉丁文 cancellare「打上交叉的格子線」，指在文件上劃線作廢；14 世紀經法文進入英文。英文裡已經不能再拆。
+mem 在文件上畫「柵欄格子」把它劃掉。過去式英式 cancelled、美式 canceled。
+col cancel a flight | 取消航班
+col cancel an order | 取消訂單
+col be cancelled due to | 因……取消
+syn call off; scrap; withdraw
+ant confirm; arrange
+ex Our flight was {cancelled} because of the storm. | 我們的航班因暴風雨被取消了。 | 日常：旅行
+ex I need to {cancel} my dentist appointment. | 我需要取消看牙的預約。 | 日常：打電話
+
+@ reliable
+deck daily-life
+pos adj.
+uk rɪˈlaɪ.ə.bəl
+us rɪˈlaɪ.ə.bəl
+zh 可靠的、可信賴的
+en able to be trusted to do what you expect
+pre —
+root rely | 古法文 relier「綁在一起」，來自拉丁文 religare（re-＋ligare「綁」）
+suf -able | 「可以……的」
+ety rely 原本是「綁在一起、聚集」，後來變成「依靠」；16 世紀加上 -able 成 reliable「可以依靠的」。
+mem 緊緊「綁」（ligare）在一起，靠得住。同根：ligament（韌帶）、obligation（義務：綁住你）。
+col a reliable source | 可靠的消息來源
+col reliable information | 可靠的資訊
+col highly reliable | 非常可靠
+syn dependable; trustworthy; consistent
+ant unreliable
+ex Is this website a {reliable} source of news? | 這個網站是可靠的新聞來源嗎？ | 日常：查資料
+ex My old car is slow but very {reliable}. | 我的舊車雖然慢，但很可靠。 | 日常：聊車
+
+@ maintain
+deck daily-life
+pos v.
+uk meɪnˈteɪn
+us meɪnˈteɪn
+zh 維持、保持；保養；堅稱
+en to keep something at the same level or in good condition; to keep saying that something is true
+pre —
+root main + tain | 拉丁文 manus「手」＋tenere「握住」
+suf —
+ety 拉丁文 manu tenere「用手握著」，經古法文 maintenir 進入英文。
+mem 用手（main）握住（tain）不放。同根：manual（用手的）、manage；contain、obtain、retain 都有 tenere「握」。
+col maintain a balance | 保持平衡
+col maintain contact | 保持聯絡
+col well maintained | 保養得很好
+syn keep; preserve; insist
+ant neglect; abandon
+ex It's important to {maintain} a healthy weight. | 維持健康的體重很重要。 | 日常：健康
+ex He {maintains} that he did nothing wrong. | 他堅稱自己沒有做錯事。 | 新聞：當事人說法
+
+@ afford
+deck daily-life
+pos v.
+uk əˈfɔːd
+us əˈfɔːrd
+zh 負擔得起、買得起；有餘裕做
+en to have enough money or time to pay for or do something
+pre —
+root afford | 古英文 geforthian「完成、做到」
+suf —
+ety 古英文 geforthian（ge-＋forth「往前」）「推進、完成」，後來變成「有能力做到」，再變成「付得起」。拼法的 af- 是後來受拉丁文 ad- 影響改的，並不是真的拉丁字首，所以這個字不照 ad-＋ford 拆。
+mem 記「能把事情往前推（forth）＝做得到」。形容詞 affordable（價格實惠的）。
+col can't afford to | 負擔不起……
+col afford a house | 買得起房子
+col can afford the time | 抽得出時間
+syn pay for; manage
+ant —
+ex I can't {afford} a new phone right now. | 我現在買不起新手機。 | 日常：花錢
+ex We can't {afford} to make mistakes on this project. | 這個專案我們不能出錯。 | 職場：壓力
+
+@ recommend
+deck daily-life
+pos v.
+uk ˌrek.əˈmend
+us ˌrek.əˈmend
+zh 推薦；建議
+en to say that someone or something is good; to advise someone to do something
+pre re- | 拉丁文 re-，加強語氣
+root commend | 拉丁文 commendare「託付」（com-＋mandare「交給、命令」）
+suf —
+ety 中世紀拉丁文 recommendare「再託付」，14 世紀進入英文。
+mem 再（re）把它託付（commend）給你：推薦。同根：command、demand、mandate 都有 mandare「交付」。
+col highly recommend | 大力推薦
+col recommend that | 建議……
+col a letter of recommendation | 推薦信
+syn suggest; advise; endorse
+ant —
+ex Can you {recommend} a good place for dinner? | 你可以推薦一家好吃的晚餐店嗎？ | 日常：問推薦
+ex Doctors {recommend} at least seven hours of sleep. | 醫生建議至少睡七小時。 | 健康：建議
+
+@ colleague
+deck daily-life
+pos n.
+uk ˈkɒl.iːɡ
+us ˈkɑː.liːɡ
+zh 同事
+en a person that you work with, especially in a job or profession
+pre col- | 拉丁文 com-「一起」（在 l 前變 col-）
+root leg | 拉丁文 legare「指派、委任」
+suf —
+ety 拉丁文 collega「一起被委任的人、同僚」，16 世紀經法文進入英文。看起來像 league（聯盟），但兩個字來源不同。
+mem 一起（col）被派（leg）來工作的人。同根：delegate（派出去的代表）、legacy。
+col a former colleague | 以前的同事
+col work colleague | 工作上的同事
+col colleagues at work | 公司同事
+syn coworker; associate; peer
+ant —
+ex I'm having lunch with a few {colleagues}. | 我要跟幾個同事吃午餐。 | 職場：日常
+ex My {colleague} will cover for me while I'm on leave. | 我休假時同事會幫我代班。 | 職場：請假
+
+@ available
+deck daily-life
+pos adj.
+uk əˈveɪ.lə.bəl
+us əˈveɪ.lə.bəl
+zh 可用的、有空的、買得到的
+en able to be used, bought or found; free to do something
+pre —
+root avail | 古法文 valoir「有價值」，來自拉丁文 valere「強壯、有用」
+suf -able | 「可以……的」
+ety 15 世紀由 avail（有用、有益）加上 -able 組成，原意「有用的」，後來變成「可以取得的、有空的」。avail 前面的 a- 是古法文的字首，不是拉丁文 ad-。
+mem 跟 value、valid 同一個 valere「有用」：有用、拿得到的。
+col available online | 網路上可以取得
+col be available for | 有空……
+col readily available | 隨手可得
+syn free; accessible; obtainable
+ant unavailable; busy
+ex Are you {available} for a quick call this afternoon? | 你今天下午有空簡短通個電話嗎？ | 職場：約時間
+ex This model is no longer {available} in stores. | 這個型號店裡已經買不到了。 | 日常：購物
+
+@ organize
+deck daily-life
+pos v.
+uk ˈɔː.ɡən.aɪz
+us ˈɔːr.ɡən.aɪz
+zh 籌辦、安排；整理
+en to plan or arrange something; to put things in order
+pre —
+root organ | 希臘文 organon「工具、器官」
+suf -ize | 構成動詞（英式也寫 organise）
+ety 中世紀拉丁文 organizare「使成為有機體」，15 世紀進入英文：像身體器官一樣各就各位。
+mem 讓每個部分像器官（organ）一樣各司其職。同根：organ、organic、organization。
+col organize a party | 辦派對
+col organize your notes | 整理筆記
+col well organized | 很有條理
+syn arrange; plan; sort
+ant mess up; disorganize
+ex We're {organizing} a farewell party for our manager. | 我們在幫經理籌辦歡送會。 | 職場：活動
+ex I need to {organize} my desk; I can't find anything. | 我得整理一下桌子了，什麼都找不到。 | 日常：整理
+
+@ deliver
+deck daily-life
+pos v.
+uk dɪˈlɪv.ər
+us dɪˈlɪv.ɚ
+zh 遞送、送達；發表（演說）；兌現（承諾）
+en to take goods or letters to a place; to give a speech; to do what you promised
+pre de- | 拉丁文 de「完全、離開」
+root liber | 拉丁文 liberare「使自由」
+suf —
+ety 晚期拉丁文 deliberare「完全解放」，經古法文 delivrer 進入英文，原本是「釋放、交出」，後來變成「把東西交到對方手上」。
+mem 讓東西「自由」（liber）離開你、交到別人手上。同根：liberty、liberal。
+col deliver a package | 送包裹
+col deliver a speech | 發表演說
+col deliver on a promise | 兌現承諾
+syn bring; hand over; give
+ant keep; withhold
+ex Can you {deliver} it to my office? | 可以送到我辦公室嗎？ | 日常：外送、寄貨
+ex The new manager has {delivered} on her promises. | 新經理兌現了她的承諾。 | 職場：評價

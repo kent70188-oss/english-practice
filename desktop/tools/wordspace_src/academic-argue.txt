@@ -1,0 +1,402 @@
+# 學術：論證與觀點
+@ claim
+deck academic-argue
+pos v./n.
+uk kleɪm
+us kleɪm
+zh 聲稱、主張；要求（權利、賠償）；說法、主張
+en to say that something is true although it has not been proved; to ask for something you think belongs to you
+pre —
+root claim | 拉丁文 clamare「大聲喊」
+suf —
+ety 拉丁文 clamare「喊叫」，經古法文 clamer 進入英文：大聲說出自己的主張或權利。claim 本身不能再拆。
+mem 「喊」出來：exclaim（喊出來）、proclaim（向大家宣告）、claim（喊說是真的、是我的）。
+col claim that | 聲稱……
+col make a claim | 提出主張
+col support a claim | 支持某個說法
+col claim compensation | 要求賠償
+syn assert; maintain; demand
+ant deny; disclaim
+ex The authors {claim} that their method is faster than earlier ones. | 作者聲稱他們的方法比以前的快。 | 論文：引述別人的主張
+ex You can {claim} your bag at the lost-and-found office. | 你可以到失物招領處領回你的包包。 | 日常：失物招領
+
+@ argue
+deck academic-argue
+pos v.
+uk ˈɑːɡ.juː
+us ˈɑːrɡ.juː
+zh 主張、論證；爭吵
+en to give reasons for or against an idea; to disagree angrily with someone
+pre —
+root argu | 拉丁文 arguere「說明清楚、證明」
+suf —
+ety 拉丁文 arguere「弄清楚、證明」，經古法文 arguer 進入英文。「爭吵」是後來的引申：雙方都在「證明」自己對。argue 不能再拆。
+mem 名詞 argument 有兩個意思：論點（論文）和吵架（日常）。寫論文時 argue that 是「主張」，不是吵架。
+col argue that | 主張……
+col argue for / against | 支持／反對
+col argue with someone | 跟某人吵架
+syn contend; maintain; quarrel
+ant agree
+ex In this essay, I {argue} that cities should invest more in public transport. | 本文主張城市應該投入更多經費在大眾運輸。 | 論文：提出論點
+ex My parents {argue} about money all the time. | 我爸媽常常為錢吵架。 | 日常：家庭
+
+@ evidence
+deck academic-argue
+pos n.
+uk ˈev.ɪ.dəns
+us ˈev.ə.dəns
+zh 證據、跡象（不可數）
+en facts, signs or objects that show that something is true or exists
+pre e- | 拉丁文 ex-「出來」
+root vid | 拉丁文 videre「看」
+suf -ence | 名詞字尾，表示狀態
+ety 拉丁文 evidentia「明顯、看得清楚」，來自 evidens「看得出來的」；14 世紀經法文進入英文。
+mem 看（vid）得出來（e-）的東西就是證據。同根：video、evident、provide（往前看＝預先準備）。注意不可數：a piece of evidence。
+col strong evidence | 有力的證據
+col evidence suggests that | 證據顯示……
+col there is no evidence that | 沒有證據顯示……
+col a piece of evidence | 一項證據
+syn proof; data; sign
+ant —
+ex There is growing {evidence} that exercise protects the brain. | 越來越多證據顯示運動能保護大腦。 | 論文：文獻回顧
+ex The police found no {evidence} of a break-in. | 警方沒有發現有人闖入的跡象。 | 新聞：案件
+
+@ assume
+deck academic-argue
+pos v.
+uk əˈsjuːm
+us əˈsuːm
+zh 假定、以為；承擔（責任）
+en to accept something as true without proof; to take on a responsibility or role
+pre as- | 拉丁文 ad-「向」
+root sum | 拉丁文 sumere「拿、取」
+suf —
+ety 拉丁文 assumere「拿過來」，15 世紀進入英文：把一個想法「拿過來」當成前提，或把責任「拿到身上」。
+mem 拿（sum）過來（as-）當成真的。同根：consume（全部拿光＝消耗）、resume（再拿起來＝重新開始）。名詞 assumption。
+col assume that | 假定……
+col it is assumed that | 一般假定……
+col assume responsibility | 承擔責任
+syn suppose; presume; take on
+ant doubt; know
+ex The model {assumes} that prices stay the same. | 這個模型假定價格不變。 | 論文：研究前提
+ex Don't {assume} everyone knows what you mean. | 別以為每個人都懂你的意思。 | 日常：溝通
+
+@ contradict
+deck academic-argue
+pos v.
+uk ˌkɒn.trəˈdɪkt
+us ˌkɑːn.trəˈdɪkt
+zh 反駁；與……矛盾、相抵觸
+en to say the opposite of what someone has said; to be so different from something that one of them must be wrong
+pre contra- | 拉丁文 contra「反對、相反」
+root dict | 拉丁文 dicere「說」（過去分詞 dictus）
+suf —
+ety 拉丁文 contradicere「說反話」，16 世紀進入英文。
+mem 說（dict）相反（contra）的話。同根：dictionary、predict（先說）、dictate。
+col contradict previous findings | 與先前的發現矛盾
+col contradict yourself | 自相矛盾
+col contradictory evidence | 互相矛盾的證據
+syn conflict with; deny; oppose
+ant confirm; support
+ex These results {contradict} earlier studies on the topic. | 這些結果和這個主題的早期研究相矛盾。 | 論文：討論
+ex Sorry to {contradict} you, but the meeting is on Tuesday, not Monday. | 抱歉要糾正你，會議是星期二，不是星期一。 | 職場：禮貌糾正
+
+@ emphasize
+deck academic-argue
+pos v.
+uk ˈem.fə.saɪz
+us ˈem.fə.saɪz
+zh 強調
+en to show that something is especially important or needs special attention
+pre em- | 希臘文 en「在……裡」
+root phas | 希臘文 phainein「顯示」（emphasis「顯現出來的樣子」）
+suf -ize | 構成動詞（英式也寫 emphasise）
+ety 希臘文 emphasis 原本是修辭學用語「言外之意、加重語氣」；英文 17 世紀有了 emphasis，19 世紀再加 -ize 成為動詞。
+mem 讓它「顯示出來」（phas）。同根：phase（顯現的階段）、phenomenon（顯現出來的現象）。
+col emphasize the importance of | 強調……的重要
+col it should be emphasized that | 應該強調的是……
+col strongly emphasize | 特別強調
+syn stress; highlight; underline
+ant downplay; play down
+ex The report {emphasizes} the need for more research. | 報告強調需要更多研究。 | 論文：結論
+ex The coach kept {emphasizing} teamwork. | 教練一直強調團隊合作。 | 日常：運動
+
+@ implication
+deck academic-argue
+pos n.
+uk ˌɪm.plɪˈkeɪ.ʃən
+us ˌɪm.pləˈkeɪ.ʃən
+zh 影響、後果；含意、暗示
+en a possible effect or result; something that is suggested without being said directly
+pre im- | 拉丁文 in「在裡面」（在 p 前變 im-）
+root plic | 拉丁文 plicare「摺」
+suf -ation | 名詞字尾
+ety 拉丁文 implicatio「纏在一起」，來自 implicare「摺進去」；15 世紀進入英文。
+mem 摺（plic）在裡面（im-）沒直接說出來的意思，就是含意；摺在事情裡、之後才展開的就是影響。同根：imply、complicated、explicit（摺開來＝說清楚的）。
+col implications for policy | 對政策的意涵
+col have serious implications | 有嚴重的影響
+col by implication | 言下之意
+syn consequence; effect; suggestion
+ant —
+ex The findings have important {implications} for teachers. | 這些發現對教師有重要的意涵。 | 論文：研究意涵
+ex The {implication} was clear: she didn't want to come. | 言下之意很清楚：她不想來。 | 日常：聽懂暗示
+
+@ perspective
+deck academic-argue
+pos n.
+uk pəˈspek.tɪv
+us pɚˈspek.tɪv
+zh 觀點、角度；透視法
+en a particular way of thinking about something; the ability to judge how important things are
+pre per- | 拉丁文 per「穿過、徹底」
+root spect | 拉丁文 specere「看」
+suf -ive | 形容詞、名詞字尾
+ety 中世紀拉丁文 perspectiva（ars）「光學、看透的學問」，來自 perspicere「看穿」。繪畫的「透視法」是文藝復興時期的意思，後來引申為「看事情的角度」。
+mem 穿過（per）去看（spect）。同根：inspect（往裡看）、respect（回頭看）、spectator（觀眾）。
+col from a ... perspective | 從……的角度
+col a different perspective | 不同的觀點
+col put things into perspective | 把事情放回正確的比例看待
+syn viewpoint; point of view; angle
+ant —
+ex From a historical {perspective}, this change is quite recent. | 從歷史的角度看，這個改變相當新。 | 論文：分析角度
+ex Talking to my grandma always helps me put things into {perspective}. | 跟奶奶聊天總能讓我把事情看開一點。 | 日常：心情
+
+@ critique
+deck academic-argue
+pos n./v.
+uk krɪˈtiːk
+us krɪˈtiːk
+zh 評論、評析；評論、評析（動詞）
+en a careful written or spoken judgment of something such as a theory, book or piece of art
+pre —
+root crit | 希臘文 krinein「判斷」
+suf -ique | 法文字尾（＝英文 -ic）
+ety 法文 critique，來自希臘文 kritike tekhne「判斷的技藝」；17 世紀進入英文。critique 不等於 criticism 的「批評、挑毛病」，比較中性，是「分析優缺點」。
+mem 跟 criterion、critic、crisis 同一個 krinein「判斷」。critique 是有條理的判斷，不是罵人。
+col a critique of | 對……的評析
+col offer a critique | 提出評析
+col a detailed critique | 詳細的評論
+syn analysis; review; evaluation
+ant praise
+ex Her paper offers a sharp {critique} of current climate policy. | 她的論文對目前的氣候政策提出犀利的評析。 | 論文：文獻評論
+ex Our teacher asked us to {critique} each other's drafts. | 老師要我們互相評論彼此的草稿。 | 學校：同儕互評
+
+@ acknowledge
+deck academic-argue
+pos v.
+uk əkˈnɒl.ɪdʒ
+us əkˈnɑː.lɪdʒ
+zh 承認；致謝；確認收到
+en to accept or admit that something is true; to thank someone publicly; to show that you have received something
+pre ac- | 不是拉丁文 ad-，而是古英文動詞 acknow（承認）的開頭
+root knowledge | 英文 knowledge「知識、知道」
+suf —
+ety 由中古英文的動詞 aknowen「承認」（古英文 oncnawan）和名詞 knowledge 混合而成，16 世紀定型。看起來像 ac-＋knowledge，但 ac- 並不是拉丁文的 ad-，所以不要套用「ad＝向」來拆。
+mem 把「知道」（knowledge）公開說出來：承認、致謝。論文最後的「致謝」就叫 Acknowledgements。
+col acknowledge the limitations | 承認研究限制
+col acknowledge receipt | 確認收到
+col widely acknowledged | 公認的
+syn admit; recognize; thank
+ant deny; ignore
+ex We {acknowledge} that the sample size was small. | 我們承認樣本數偏小。 | 論文：研究限制
+ex He finally {acknowledged} that he was wrong. | 他終於承認自己錯了。 | 日常：認錯
+
+@ consensus
+deck academic-argue
+pos n.
+uk kənˈsen.səs
+us kənˈsen.səs
+zh 共識、一致的意見
+en general agreement among a group of people
+pre con- | 拉丁文 com-「一起」
+root sens | 拉丁文 sentire「感覺、認為」（過去分詞 sensus）
+suf —
+ety 拉丁文 consensus「一致的感覺」，17 世紀進入英文。general consensus 有人認為重複（consensus 本身就是大家的），正式寫作可以只寫 consensus。
+mem 大家一起（con）有同樣的感覺（sens）。同根：sense、sentiment、consent（同意）。
+col reach a consensus | 達成共識
+col scientific consensus | 科學界的共識
+col there is a consensus that | 大家一致認為……
+syn agreement; accord; unanimity
+ant disagreement; dispute
+ex There is a broad {consensus} among scientists that the climate is warming. | 科學家普遍認同氣候正在暖化。 | 論文：引用共識
+ex After two hours, the team still couldn't reach a {consensus}. | 兩個小時後，團隊還是無法達成共識。 | 職場：開會
+
+@ controversial
+deck academic-argue
+pos adj.
+uk ˌkɒn.trəˈvɜː.ʃəl
+us ˌkɑːn.trəˈvɝː.ʃəl
+zh 有爭議的
+en causing a lot of disagreement or strong public discussion
+pre contro- | 拉丁文 contra「相反」的變體
+root vers | 拉丁文 vertere「轉」（過去分詞 versus）
+suf -ial | 形容詞字尾
+ety 拉丁文 controversia「意見轉向相反方向」，英文先有名詞 controversy，16 世紀出現形容詞 controversial。
+mem 意見轉（vers）到相反（contra）的方向。同根：reverse（轉回來）、convert（轉變）、versus（對上）。
+col a controversial decision | 有爭議的決定
+col highly controversial | 極具爭議
+col controversial issue | 爭議話題
+syn disputed; debatable; contentious
+ant uncontroversial; accepted
+ex The use of AI in grading remains {controversial}. | 用 AI 打分數仍然很有爭議。 | 論文：說明爭議
+ex The referee made a {controversial} call in the final minute. | 裁判在最後一分鐘做了一個有爭議的判決。 | 新聞：運動
+
+@ justify
+deck academic-argue
+pos v.
+uk ˈdʒʌs.tɪ.faɪ
+us ˈdʒʌs.tə.faɪ
+zh 證明……是合理的、為……辯護
+en to give a good reason for something that others think is wrong or unreasonable
+pre —
+root just | 拉丁文 justus「公正的、正當的」
+suf -ify | 「使成為」（拉丁文 -ficare，來自 facere「做」）
+ety 拉丁文 justificare「使成為正當的」，14 世紀經法文進入英文。
+mem 讓它變成（-ify）正當的（just）。-ify 同組：simplify、clarify、classify。名詞 justification。
+col justify a decision | 為決定提出理由
+col difficult to justify | 很難自圓其說
+col the end justifies the means | 為達目的不擇手段
+syn defend; explain; warrant
+ant —
+ex The authors do not {justify} their choice of sample. | 作者沒有說明為什麼選這個樣本。 | 論文：審稿意見
+ex How can you {justify} spending that much on shoes? | 你怎麼能說花那麼多錢買鞋子是合理的？ | 日常：吐槽
+
+@ infer
+deck academic-argue
+pos v.
+uk ɪnˈfɜːr
+us ɪnˈfɝː
+zh 推論、推斷
+en to form an opinion or conclusion from the facts or information you have
+pre in- | 拉丁文 in「進入」
+root fer | 拉丁文 ferre「帶、拿」
+suf —
+ety 拉丁文 inferre「帶進來」，引申為「把結論帶進來」，16 世紀進入英文。注意 infer（聽的人推論）和 imply（說的人暗示）方向相反。
+mem 從資料裡把結論帶（fer）進來（in）。同根：transfer（帶過去）、refer（帶回去）、prefer（放在前面）。
+col infer from | 從……推論
+col it can be inferred that | 可以推斷……
+col infer the meaning | 推測意思
+syn deduce; conclude; gather
+ant —
+ex From these data, we can {infer} that the drug is safe at low doses. | 從這些資料可以推論這種藥低劑量是安全的。 | 論文：推論
+ex Try to {infer} the meaning of the word from the sentence. | 試著從句子推測這個字的意思。 | 學校：閱讀技巧
+
+@ cite
+deck academic-argue
+pos v.
+uk saɪt
+us saɪt
+zh 引用、引述；舉出（理由、例子）
+en to mention something as an example or proof; to refer to another writer's work in your own writing
+pre —
+root cit | 拉丁文 citare「使動起來、傳喚」
+suf —
+ety 拉丁文 citare「催促、傳喚」，15 世紀經法文進入英文，原本指法庭「傳喚」，後來引申為「把別人的話叫出來」＝引用。cite 不能再拆。
+mem 把別人的話「叫出來」。同根：excite（叫起來＝使興奮）、recite（再叫一次＝背誦）。名詞 citation（引用文獻）。別和 site、sight 搞混（發音一樣）。
+col cite a source | 引用資料來源
+col widely cited | 被廣泛引用
+col cite an example | 舉例
+syn quote; refer to; mention
+ant —
+ex This paper has been {cited} more than 3,000 times. | 這篇論文被引用超過三千次。 | 論文：學術影響力
+ex She {cited} health reasons for leaving the job. | 她說是因為健康因素而離職。 | 新聞：辭職原因
+
+@ refute
+deck academic-argue
+pos v.
+uk rɪˈfjuːt
+us rɪˈfjuːt
+zh 駁斥、證明……是錯的
+en to prove that a statement or idea is wrong
+pre re- | 拉丁文 re-「回、往後」
+root fut | 拉丁文 refutare「擋回去」的後半，原意說法不一
+suf —
+ety 拉丁文 refutare「擊退、駁回」，16 世紀進入英文。re- 是「往回」，後半 -futare 的原意學者沒有定論（可能和「打」有關，也出現在 confute），所以只記 re-「打回去」就好。
+mem 把對方的說法打回（re-）去。refute 是「用證據證明錯」，只是說「不同意」要用 reject 或 deny。
+col refute a claim | 駁斥某個說法
+col refute the argument | 駁倒論點
+col flatly refute | 斷然駁斥
+syn disprove; rebut; counter
+ant prove; confirm
+ex New data {refuted} the theory that the disease spread through water. | 新的資料推翻了「這種病是經由水傳播」的理論。 | 論文：推翻舊說
+ex The company {refuted} reports that it was planning layoffs. | 公司駁斥了計畫裁員的報導。 | 新聞：公司聲明
+
+@ plausible
+deck academic-argue
+pos adj.
+uk ˈplɔː.zə.bəl
+us ˈplɑː.zə.bəl
+zh 似乎合理的、說得通的
+en seeming likely to be true or able to be believed
+pre —
+root plaus | 拉丁文 plaudere「拍手、喝采」（過去分詞 plausus）
+suf -ible | 「可以……的」
+ety 拉丁文 plausibilis「值得喝采的」，16 世紀進入英文；後來從「值得喝采」變成「聽起來可信」，有時帶一點「表面上」的味道。
+mem 值得拍手（plaus）的說法，聽起來很像真的。同根：applause（拍手）、applaud。反義：implausible。
+col a plausible explanation | 合理的解釋
+col seem plausible | 看起來說得通
+col perfectly plausible | 完全說得通
+syn believable; credible; reasonable
+ant implausible; unlikely
+ex A more {plausible} explanation is that the patients were already recovering. | 比較合理的解釋是病人本來就在康復中。 | 論文：另一種解釋
+ex His excuse sounded {plausible}, so the teacher believed him. | 他的藉口聽起來很合理，所以老師相信了。 | 日常：找藉口
+
+@ concede
+deck academic-argue
+pos v.
+uk kənˈsiːd
+us kənˈsiːd
+zh （勉強）承認；讓步；認輸
+en to admit, often unwillingly, that something is true; to admit defeat
+pre con- | 拉丁文 com-，這裡是加強語氣
+root ced | 拉丁文 cedere「走開、讓開」
+suf —
+ety 拉丁文 concedere「讓開、讓步」，15 世紀進入英文。
+mem 讓開（ced）路給對方：承認對方有道理、認輸。同根：cede（割讓）、proceed、exceed。名詞 concession（讓步）。
+col concede that | 承認……
+col concede defeat | 承認落敗
+col concede a point | 在某一點上讓步
+syn admit; acknowledge; give in
+ant deny; win
+ex Even critics {concede} that the plan has some benefits. | 就連批評者也承認這個計畫有一些好處。 | 論文：讓步論證
+ex The candidate {conceded} defeat late on election night. | 候選人在選舉當晚深夜承認敗選。 | 新聞：選舉
+
+@ undermine
+deck academic-argue
+pos v.
+uk ˌʌn.dəˈmaɪn
+us ˌʌn.dɚˈmaɪn
+zh 削弱、暗中破壞
+en to make something weaker or less effective, often gradually or secretly
+pre under- | 英文「在下面」
+root mine | 英文 mine「挖坑道」
+suf —
+ety 英文複合字，14 世紀原指打仗時在城牆底下挖坑道，讓牆倒塌；後來引申為「從根本慢慢破壞」。
+mem 在下面（under）挖洞（mine），牆就慢慢垮了。說論點時常用：undermine the argument（削弱論點）。
+col undermine confidence | 削弱信心
+col undermine the argument | 削弱論點
+col seriously undermine | 嚴重破壞
+syn weaken; damage; erode
+ant strengthen; support
+ex A small sample may {undermine} the reliability of the results. | 樣本太小可能會削弱結果的可靠性。 | 論文：研究限制
+ex Constant criticism can {undermine} a child's confidence. | 一直批評會削弱孩子的自信。 | 日常：教養
+
+@ notion
+deck academic-argue
+pos n.
+uk ˈnəʊ.ʃən
+us ˈnoʊ.ʃən
+zh 概念、想法、看法
+en an idea or belief about something
+pre —
+root not | 拉丁文 noscere「認識、知道」（過去分詞 notus）
+suf -ion | 名詞字尾
+ety 拉丁文 notio「認識、概念」，16 世紀進入英文。
+mem 「知道」（not）之後形成的想法。同根：notice（注意到）、notorious（大家都知道的＝惡名昭彰）、recognize。
+col the notion that | ……的想法
+col reject the notion | 否定這個概念
+col have no notion of | 完全不知道……
+syn idea; concept; belief
+ant —
+ex This study challenges the {notion} that older adults cannot learn new languages. | 這項研究挑戰了「年長者學不會新語言」的看法。 | 論文：挑戰舊觀念
+ex I have no {notion} of what time it is. | 我完全不知道現在幾點。 | 日常：比較正式的說法

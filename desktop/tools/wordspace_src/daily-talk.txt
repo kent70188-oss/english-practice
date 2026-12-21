@@ -1,0 +1,400 @@
+# 日常：溝通與情緒
+@ grateful
+deck daily-talk
+pos adj.
+uk ˈɡreɪt.fəl
+us ˈɡreɪt.fəl
+zh 感激的、感謝的
+en feeling or showing thanks because someone has done something kind for you
+pre —
+root grate | 已不用的英文形容詞 grate「令人高興的、感激的」，來自拉丁文 gratus
+suf -ful | 「充滿……的」
+ety 16 世紀由舊字 grate（拉丁文 gratus「感激的、討人喜歡的」）加上 -ful 組成。和「磨碎」的動詞 grate 無關，只是拼法一樣。
+mem gratus「感謝」也在 gratitude（感激）、congratulate（一起道喜）、gratis（免費）裡。
+col be grateful for | 為……感激
+col be grateful to someone | 感謝某人
+col I'd be grateful if | 如果……我會很感激（客氣的請求）
+syn thankful; appreciative
+ant ungrateful
+ex I'm really {grateful} for your help last week. | 真的很感謝你上週幫忙。 | 日常：道謝
+ex I'd be {grateful} if you could send me the file by Friday. | 如果你能在週五前把檔案寄給我，我會很感激。 | 職場：客氣的請求
+
+@ frustrated
+deck daily-talk
+pos adj.
+uk frʌsˈtreɪ.tɪd
+us ˈfrʌs.treɪ.tɪd
+zh 沮喪的、挫折的、很煩的
+en feeling annoyed and upset because you cannot do or get what you want
+pre —
+root frustr | 拉丁文 frustra「白費地、徒勞」，frustrari「使落空」
+suf -ate + -ed | 動詞字尾＋形容詞（過去分詞）
+ety 拉丁文 frustrari「欺騙、使落空」，15 世紀進入英文；frustrated 描述「努力落空」的感覺。注意英式重音在第二音節、美式在第一音節。
+mem frustra＝白費力氣：一直努力卻白費，當然 frustrated。frustrating 是「令人挫折的（事情）」。
+col feel frustrated | 覺得很挫折
+col frustrated with / at | 對……感到沮喪
+col get frustrated | 開始煩躁
+syn annoyed; discouraged; fed up
+ant satisfied; content
+ex I get so {frustrated} when my phone keeps freezing. | 手機一直當機的時候我超煩的。 | 日常：抱怨
+ex Many young people feel {frustrated} by high housing prices. | 許多年輕人對高房價感到無力。 | 新聞：社會議題
+
+@ embarrassed
+deck daily-talk
+pos adj.
+uk ɪmˈbær.əst
+us ɪmˈber.əst
+zh 尷尬的、不好意思的
+en feeling nervous, ashamed or uncomfortable, especially in front of other people
+pre em- | 「使進入」
+root barr | 羅曼語 barra「橫木、障礙」
+suf -ass + -ed | 法文動詞字尾＋形容詞（過去分詞）
+ety 法文 embarrasser「擋住、妨礙」，來自西班牙文或葡萄牙文 embaraçar，核心是 barra「橫木」：被橫木擋住，動彈不得。17 世紀進入英文，後來引申為「窘迫、不好意思」。
+mem 被一根橫木（bar）擋住，卡在那邊進退不得。拼字訣竅：兩個 r、兩個 s。embarrassing 是「令人尷尬的」。
+col feel embarrassed | 覺得尷尬
+col embarrassed about | 對……感到不好意思
+col too embarrassed to | 不好意思……
+syn awkward; ashamed; self-conscious
+ant confident; proud
+ex I was so {embarrassed} when I called my teacher "Mom". | 我叫老師「媽」的時候超尷尬的。 | 日常：糗事
+ex He was too {embarrassed} to ask for help. | 他不好意思開口求助。 | 日常：個性
+
+@ awkward
+deck daily-talk
+pos adj.
+uk ˈɔː.kwəd
+us ˈɑː.kwɚd
+zh 尷尬的、不自在的；笨拙的；不方便的
+en making you feel uncomfortable; difficult to use or deal with; not moving smoothly
+pre —
+root awk | 中古英文 awk「反方向的、彆扭的」，來自古北歐語 afugr「轉反了的」
+suf -ward | 「往……方向」（如 backward、toward）
+ety 14 世紀由 awk（反的、左手的）加上 -ward（方向）組成，原意是「方向反了」，後來變成「笨拙、彆扭」，再引申成「場面尷尬」。
+mem awk＋ward：往「不對」的方向走，所以彆扭。和 backward 一起記。
+col an awkward silence | 一陣尷尬的沉默
+col feel awkward | 覺得不自在
+col an awkward time | 不方便的時間
+syn uncomfortable; clumsy; inconvenient
+ant comfortable; graceful; convenient
+ex There was an {awkward} silence after he told the joke. | 他講完笑話後，現場一陣尷尬的沉默。 | 日常：冷場
+ex Sorry, is this an {awkward} time to call? | 抱歉，現在打給你方便嗎？ | 日常：打電話
+
+@ anxious
+deck daily-talk
+pos adj.
+uk ˈæŋk.ʃəs
+us ˈæŋk.ʃəs
+zh 焦慮的、擔心的；渴望的
+en worried and nervous about something that might happen; wanting something very much
+pre —
+root anx | 拉丁文 angere「勒緊、使窒息」（anxius「心裡被勒緊的」）
+suf -ious | 形容詞字尾「充滿……的」
+ety 拉丁文 anxius「憂慮的」，17 世紀進入英文。名詞 anxiety（焦慮）。
+mem 心被勒緊（angere）喘不過氣。同源：anguish（極度痛苦，也來自 angere）；anger 是古北歐語借字，和 angere 遠古同源，原意也是「苦惱」。
+col anxious about | 擔心……
+col feel anxious | 感到焦慮
+col anxious to | 急著想……
+syn worried; nervous; eager
+ant calm; relaxed
+ex I always feel {anxious} before job interviews. | 我面試前總是很焦慮。 | 日常：心情
+ex We're {anxious} to hear the results. | 我們很想趕快知道結果。 | 職場：等消息
+
+@ reluctant
+deck daily-talk
+pos adj.
+uk rɪˈlʌk.tənt
+us rɪˈlʌk.tənt
+zh 不情願的、勉強的
+en not willing to do something and therefore slow to do it
+pre re- | 拉丁文 re-「反抗、往回」
+root luct | 拉丁文 luctari「掙扎、扭打」
+suf -ant | 形容詞字尾
+ety 拉丁文 reluctari「掙扎反抗」，17 世紀進入英文。
+mem 往回（re）掙扎（luct），心不甘情不願。常用 be reluctant to do。
+col be reluctant to | 不願意……
+col a reluctant agreement | 勉強的同意
+col reluctantly agree | 勉強同意
+syn unwilling; hesitant
+ant willing; eager
+ex He was {reluctant} to admit he was lost. | 他不願意承認自己迷路了。 | 日常：死要面子
+ex Many companies are {reluctant} to hire during an economic slowdown. | 經濟放緩時很多公司不太願意招人。 | 新聞：經濟
+
+@ confident
+deck daily-talk
+pos adj.
+uk ˈkɒn.fɪ.dənt
+us ˈkɑːn.fə.dənt
+zh 有自信的；有把握的
+en feeling sure about your own abilities; feeling certain that something will happen
+pre con- | 拉丁文 com-，這裡是加強語氣
+root fid | 拉丁文 fidere「信任」
+suf -ent | 形容詞字尾
+ety 拉丁文 confidere「完全信任」，16 世紀進入英文。
+mem 完全（con）信任（fid）自己。同根：confide（吐露心事）、fidelity（忠誠）、Fido（常見狗名：忠心的）。
+col feel confident | 覺得有自信
+col confident about / that | 對……有把握
+col a confident speaker | 有自信的講者
+syn self-assured; certain; sure
+ant insecure; doubtful
+ex After a month of practice, I feel more {confident} speaking English. | 練了一個月後，我說英文比較有自信了。 | 日常：學習
+ex The coach is {confident} that the team will win. | 教練有把握球隊會贏。 | 新聞：運動
+
+@ sincere
+deck daily-talk
+pos adj.
+uk sɪnˈsɪər
+us sɪnˈsɪr
+zh 真誠的、誠懇的
+en honest and meaning what you say or feel
+pre —
+root sincer | 拉丁文 sincerus「純淨的、完整的」
+suf —
+ety 拉丁文 sincerus「純的、沒摻雜的」，16 世紀經法文進入英文。網路上常說它來自 sine cera「沒有蠟」（雕像沒用蠟補裂縫），這是流傳很廣的民間字源，語言學上不成立；sincerus 的真正來源目前沒有定論，所以這個字不拆。
+mem 記「純淨、沒摻雜」的心意就是 sincere。結信時常用 Yours sincerely（英）／Sincerely（美）。
+col sincere apology | 真誠的道歉
+col sincere thanks | 誠摯的感謝
+col Yours sincerely | 謹上（英式信件結尾）
+syn genuine; honest; heartfelt
+ant insincere; fake
+ex Please accept our {sincere} apologies for the delay. | 對於延誤，我們誠摯地向您致歉。 | 職場：正式道歉
+ex She seems {sincere}, so I trust her. | 她看起來很真誠，所以我相信她。 | 日常：看人
+
+@ overwhelmed
+deck daily-talk
+pos adj.
+uk ˌəʊ.vəˈwelmd
+us ˌoʊ.vɚˈwelmd
+zh 不知所措的、壓力大到喘不過氣；（感情）深受感動的
+en having so much to do or feel that you cannot deal with it
+pre over- | 英文「在上面、過度」
+root whelm | 中古英文 whelmen「翻覆、蓋住」
+suf -ed | 形容詞（過去分詞）
+ety 14 世紀由 over＋whelm 組成，原意是浪打過來把船「整個蓋住翻掉」。單獨的 whelm 現在幾乎不用了。
+mem 浪從上面（over）整個蓋下來（whelm），淹到喘不過氣。
+col feel overwhelmed | 覺得喘不過氣
+col overwhelmed with work | 工作多到忙不過來
+col overwhelmed by emotion | 激動得說不出話
+syn swamped; stressed; deeply moved
+ant calm; in control
+ex I felt {overwhelmed} during my first week at the new job. | 新工作的第一週我忙到不知所措。 | 職場：新工作
+ex She was {overwhelmed} by all the birthday messages. | 收到那麼多生日祝福，她感動得不得了。 | 日常：生日
+
+@ nostalgic
+deck daily-talk
+pos adj.
+uk nɒsˈtæl.dʒɪk
+us nɑːˈstæl.dʒɪk
+zh 懷舊的、懷念過去的
+en feeling happy and a little sad when you think about the past
+pre —
+root nost + alg | 希臘文 nostos「回家」＋algos「痛」
+suf -ic | 形容詞字尾
+ety nostalgia 是 1688 年瑞士醫學生 Johannes Hofer 用兩個希臘字組合創造的醫學名詞，指離鄉的士兵「想家想到生病」；19 世紀後才變成一般的「懷舊」。
+mem 想回家（nostos）想到心痛（algos）。algos 也在 analgesic（止痛藥）、neuralgia（神經痛）裡。
+col feel nostalgic | 覺得懷念
+col nostalgic for | 懷念……
+col a nostalgic song | 懷舊的歌
+syn sentimental; wistful
+ant —
+ex Old cartoons make me feel {nostalgic} for my childhood. | 老卡通讓我很懷念小時候。 | 日常：回憶
+ex The café has a {nostalgic} 1980s style. | 這家咖啡店是懷舊的八○年代風格。 | 日常：介紹店家
+
+@ curious
+deck daily-talk
+pos adj.
+uk ˈkjʊə.ri.əs
+us ˈkjʊr.i.əs
+zh 好奇的；奇特的
+en wanting to know about something; strange and unusual
+pre —
+root cur | 拉丁文 cura「關心、照顧」
+suf -ious | 形容詞字尾
+ety 拉丁文 curiosus「細心的、愛打聽的」，14 世紀經法文進入英文。從「很關心」變成「想知道」，再引申出「奇特的（引人好奇的）」。
+mem 很在意（cura）所以想知道。同根：cure（照顧到好）、accurate（很用心＝精確）、secure（不用擔心）。
+col curious about | 對……好奇
+col just curious | 只是好奇問問
+col a curious thing | 一件奇怪的事
+syn inquisitive; interested; strange
+ant uninterested; indifferent
+ex Just {curious}, where did you learn to cook like this? | 只是好奇，你在哪裡學會這樣做菜的？ | 日常：聊天
+ex Children are naturally {curious} about the world. | 小孩天生對世界充滿好奇。 | 日常：教養
+
+@ sympathize
+deck daily-talk
+pos v.
+uk ˈsɪm.pə.θaɪz
+us ˈsɪm.pə.θaɪz
+zh 同情、體諒；贊同
+en to understand and care about someone's problems; to support an idea
+pre sym- | 希臘文 syn「一起」（在 p 前變 sym-）
+root path | 希臘文 pathos「感受、痛苦」
+suf -ize | 構成動詞
+ety 希臘文 sympatheia「感同身受」，英文 16 世紀有 sympathy，17 世紀出現動詞 sympathize。
+mem 一起（sym）感受（path）。同根：empathy（設身處地）、apathy（沒感覺＝冷漠）、pathetic。
+col sympathize with | 同情、體諒……
+col I sympathize, but | 我能體會，但……
+syn feel for; understand; support
+ant —
+ex I {sympathize} with you, but I can't change the rules. | 我能體會你的心情，但我沒辦法改規定。 | 職場：委婉拒絕
+ex Many people {sympathized} with the striking workers. | 很多人支持罷工的勞工。 | 新聞：罷工
+
+@ apologize
+deck daily-talk
+pos v.
+uk əˈpɒl.ə.dʒaɪz
+us əˈpɑː.lə.dʒaɪz
+zh 道歉
+en to say that you are sorry for doing something wrong or causing a problem
+pre apo- | 希臘文 apo「離開、免除」
+root log | 希臘文 logos「話語」
+suf -ize | 構成動詞
+ety 希臘文 apologia 原本是「辯護的演說」（蘇格拉底的《申辯篇》就叫 Apology），16 世紀英文 apology 還是「辯護」；後來慢慢變成「認錯道歉」。
+mem 說話（log）讓自己脫罪（apo）。從「辯解」變成「道歉」是有趣的語意轉變。
+col apologize for | 為……道歉
+col apologize to someone | 向某人道歉
+col I apologize for the inconvenience | 造成不便，敬請見諒
+syn say sorry; express regret
+ant —
+ex I {apologize} for being late. | 抱歉我遲到了。 | 日常：道歉
+ex The airline {apologized} to passengers for the long delay. | 航空公司為長時間延誤向旅客道歉。 | 新聞：航班延誤
+
+@ compliment
+deck daily-talk
+pos n./v.
+uk n. ˈkɒm.plɪ.mənt；v. ˈkɒm.plɪ.ment
+us n. ˈkɑːm.plə.mənt；v. ˈkɑːm.plə.ment
+zh 稱讚、恭維；稱讚（動詞）
+en a polite remark that shows you admire someone or something
+pre com- | 拉丁文 com-，加強語氣
+root ple | 拉丁文 plere「裝滿」（complere「裝滿、完成」）
+suf -ment | 名詞字尾
+ety 經義大利文 complimento、西班牙文 cumplimiento（「完成禮數」）進入英文，最早來自拉丁文 complere「填滿」：把禮貌做滿。17 世紀出現。和 complement（補充）同源但意思不同，別拼錯。
+mem 把禮數「填滿」（ple）就是說好話。complEment 是補足、complIment 是稱讚：I like to compliment people（I 喜歡稱讚）。
+col pay someone a compliment | 稱讚某人
+col take it as a compliment | 當作是稱讚
+col compliment someone on | 稱讚某人的……
+syn praise; flattery
+ant insult; criticism
+ex Thanks, I'll take that as a {compliment}! | 謝啦，我就當你是在稱讚我！ | 日常：回應稱讚
+ex She {complimented} me on my presentation. | 她稱讚我的簡報做得好。 | 職場：被稱讚
+
+@ hesitate
+deck daily-talk
+pos v.
+uk ˈhez.ɪ.teɪt
+us ˈhez.ə.teɪt
+zh 猶豫、遲疑
+en to pause before doing or saying something because you are uncertain or nervous
+pre —
+root haes | 拉丁文 haerere「黏住」（haesitare「一直卡住」）
+suf -it + -ate | 拉丁文表示反覆的 -it-＋動詞字尾
+ety 拉丁文 haesitare「卡住、結巴」，是 haerere「黏住」的反覆形，17 世紀進入英文。
+mem 腳像被黏住（haes）一樣停在原地。同根：adhesive（黏著劑）、coherent（黏在一起＝有條理的）。
+col don't hesitate to | 不用客氣，儘管……
+col hesitate before | ……之前猶豫一下
+col without hesitation | 毫不猶豫
+syn pause; waver; hold back
+ant act; decide
+ex Please don't {hesitate} to contact me if you have any questions. | 如果有任何問題，請不用客氣，儘管聯絡我。 | 職場：信件結尾
+ex She {hesitated} for a moment before answering. | 她猶豫了一下才回答。 | 日常：對話
+
+@ complain
+deck daily-talk
+pos v.
+uk kəmˈpleɪn
+us kəmˈpleɪn
+zh 抱怨、投訴
+en to say that you are unhappy or annoyed about something
+pre com- | 拉丁文 com-，加強語氣
+root plain | 拉丁文 plangere「搥胸哀悼」
+suf —
+ety 通俗拉丁文 complangere「搥胸痛哭」，經古法文 complaindre 進入英文。從「哀嘆」變成「抱怨」。這裡的 -plain 和形容詞 plain（平的）無關。
+mem 搥著胸（plangere）大聲哀嘆。同根：plaintiff（原告：去法院哭訴的人）、plaintive（哀怨的）。名詞 complaint。
+col complain about | 抱怨……
+col complain to someone | 向某人投訴
+col make a complaint | 提出投訴
+syn grumble; object; protest
+ant praise
+ex Stop {complaining} and help me clean up! | 別再抱怨了，來幫我收拾！ | 日常：家務
+ex Several guests {complained} about the noise. | 好幾位房客投訴噪音問題。 | 職場：飯店
+
+@ encourage
+deck daily-talk
+pos v.
+uk ɪnˈkʌr.ɪdʒ
+us ɪnˈkɝː.ɪdʒ
+zh 鼓勵、激勵；促進
+en to give someone confidence or support to do something; to make something more likely to happen
+pre en- | 「使、給予」
+root courage | 古法文 corage「勇氣」，來自拉丁文 cor「心」
+suf —
+ety 古法文 encoragier「給予勇氣」，15 世紀進入英文。
+mem 給（en）人勇氣（courage）。cor「心」也在 cordial（衷心的）、core（核心）、record（記在心裡）裡。反義：discourage。
+col encourage someone to | 鼓勵某人去……
+col be encouraged by | 受到……鼓舞
+col encourage growth | 促進成長
+syn motivate; support; promote
+ant discourage
+ex My teacher {encouraged} me to enter the speech contest. | 老師鼓勵我參加演講比賽。 | 日常：學校
+ex The government wants to {encourage} people to use public transport. | 政府想鼓勵大家搭大眾運輸。 | 新聞：政策
+
+@ offend
+deck daily-talk
+pos v.
+uk əˈfend
+us əˈfend
+zh 冒犯、得罪；犯法
+en to make someone upset or angry by doing or saying something rude; to commit a crime
+pre of- | 拉丁文 ob-「對著、反對」（在 f 前變 of-）
+root fend | 拉丁文 fendere「打、撞」
+suf —
+ety 拉丁文 offendere「撞上、打擊」，14 世紀經法文進入英文。
+mem 正面撞上（of-＋fend）別人的感受。同根：defend（把打擊擋開）、fence（defence 的縮寫）。形容詞 offensive。
+col offend someone | 冒犯某人
+col no offense | 沒有冒犯的意思
+col be offended by | 被……冒犯
+syn upset; insult; hurt
+ant please; flatter
+ex I hope I didn't {offend} you with that joke. | 希望那個玩笑沒有冒犯到你。 | 日常：道歉
+ex The ad was pulled after it {offended} many viewers. | 那支廣告冒犯了很多觀眾，後來被撤下。 | 新聞：廣告爭議
+
+@ genuine
+deck daily-talk
+pos adj.
+uk ˈdʒen.ju.ɪn
+us ˈdʒen.ju.ɪn
+zh 真正的、真誠的
+en real and exactly what it seems to be; sincere and honest
+pre —
+root genu | 拉丁文 genuinus「天生的、原本的」，可能來自 gignere「生」
+suf -ine | 形容詞字尾
+ety 拉丁文 genuinus「天生的、真的」，16 世紀進入英文。genuinus 一般認為和 gignere / genus「出生、種類」有關；也有人認為和 genu「膝蓋」有關（古羅馬父親把嬰兒放在膝上承認是親生的），但後者證據不足，學界多半不採用。
+mem 「與生俱來（gen）」的就是真的。同根推測：gene、generate、genre。
+col genuine leather | 真皮
+col a genuine interest | 真心的興趣
+col genuine concern | 真誠的關心
+syn real; authentic; sincere
+ant fake; false
+ex Is this bag made of {genuine} leather? | 這個包包是真皮的嗎？ | 日常：購物
+ex He showed a {genuine} interest in my work. | 他對我的工作展現出真心的興趣。 | 職場：交流
+
+@ appreciate
+deck daily-talk
+pos v.
+uk əˈpriː.ʃi.eɪt
+us əˈpriː.ʃi.eɪt
+zh 感謝；欣賞、重視；理解；增值
+en to be grateful for something; to understand the value or importance of something; to increase in value
+pre ap- | 拉丁文 ad-「向、對」
+root preci | 拉丁文 pretium「價格、價值」
+suf -ate | 構成動詞
+ety 晚期拉丁文 appretiare「定價」，17 世紀進入英文；從「估出價值」到「懂得它的價值」，再到「感謝」。財經上的「增值」也還保留原意。
+mem 給它定一個價（preci）＝懂得它的價值。同根：price、precious（貴重的）、depreciate（貶值）。
+col I really appreciate it | 真的很感謝
+col appreciate the help | 感謝幫忙
+col appreciate art | 欣賞藝術
+col appreciate in value | 增值
+syn value; be thankful for; understand
+ant depreciate; overlook
+ex I really {appreciate} you coming all this way. | 很感謝你大老遠跑來。 | 日常：道謝
+ex You'll {appreciate} the view more if you hike to the top yourself. | 自己爬上山頂，你會更懂得欣賞那片風景。 | 日常：旅遊

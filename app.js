@@ -25,6 +25,7 @@ import { quoteHtml, quoteClick } from './quotes.js';
 import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
 import { homeCard, weekReport } from './v7000.js';
+import { renderSpace, spaceHomeCard } from './wordspace.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
 const PDF_OPTS = {
@@ -50,13 +51,13 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ---------- 導覽 ----------
-const PAGES = ['home', 'library', 'wrong', 'words', 'listen', 'lessons', 'read', 'video', 'history', 'settings', 'exam'];
+const PAGES = ['home', 'library', 'wrong', 'words', 'space', 'listen', 'lessons', 'read', 'video', 'history', 'settings', 'exam'];
 let curTab = 'home';
 export function showTab(tab, { fromBack = false } = {}) {
   if (!fromBack && curTab && curTab !== tab) navPush();
   curTab = tab;
   for (const b of $$('#nav button, .nav-items.bottom button')) {
-    if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page');
+    if (b.dataset.tab === tab || (tab === 'space' && b.dataset.tab === 'words')) b.setAttribute('aria-current', 'page'); // 詞彙空間算在「單字」底下
     else b.removeAttribute('aria-current');
   }
   // 「查字典」和「背單字」共用同一個畫面
@@ -73,6 +74,7 @@ export function showTab(tab, { fromBack = false } = {}) {
   if (tab === 'library') renderLibrary();
   if (tab === 'wrong') renderWrong();
   if (tab === 'words' || tab === 'dict') renderWords();
+  if (tab === 'space') renderSpace();
   if (tab === 'history') renderHistory();
   if (tab === 'settings' && deskCloud) deskCloud.mount($('#cloud-box-desk'));
   if (tab === 'listen') renderListen();
@@ -87,6 +89,11 @@ export function updateBadges() {
   $('#nav-wrong').textContent = items.length || '';
   $('#nav-words').textContent = Object.values(state.vocab || {}).filter((v) => v.custom).length || ''; // 單字本：自己加的字
 }
+// 頁面裡的「到某一頁」按鈕（例如單字頁的「詞彙空間」）
+document.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-gotab]');
+  if (g && confirmLeave()) showTab(g.dataset.gotab);
+});
 $$('.nav button[data-tab]').forEach((b) =>
   b.addEventListener('click', () => {
     if (b.dataset.tab === 'listen') return toggleListenSub(); // 「聽力」點一下展開下面的分類
@@ -190,11 +197,13 @@ function renderHome() {
     <div id="today-box">${todayHtml()}</div>
     <div id="home-quote">${quoteHtml()}</div>
     ${lresumeHtml()}
+    <div id="ws-home-card"></div>
     <div id="v7-home"></div>
     <div id="home-weak"></div>
     <div id="home-week"></div>
     <p class="home-tip">小提示：在錯題、單字頁和交卷後的考卷上，<b>按住一個英文字不放</b>可以看中文意思；<b>用手指反白一句話</b>可以看整句翻譯。</p>`;
   homeCard($('#v7-home'));
+  spaceHomeCard($('#ws-home-card'));
   weekReport($('#home-week'));
   weakCard($('#home-weak'));
   if (!LPOS.d) lposLoad().then(() => LPOS.d.last && curTab === 'home' && renderHome());

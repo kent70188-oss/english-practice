@@ -1,0 +1,402 @@
+# 時事新聞常用字
+@ ceasefire
+deck news
+pos n.
+uk ˈsiːs.faɪər
+us ˈsiːs.faɪɚ
+zh 停火（協議）
+en an agreement to stop fighting for a period of time
+pre —
+root cease + fire | 英文複合字：cease（停止）＋fire（開火）
+suf —
+ety 來自軍隊的口令 cease fire!（停止射擊），20 世紀初合成一個名詞。cease 來自拉丁文 cessare「停下」。這是複合字。
+mem 停止（cease）開火（fire）。cease 同根：incessant（不停的）、cessation（停止）。
+col agree to a ceasefire | 同意停火
+col a ceasefire deal | 停火協議
+col break the ceasefire | 違反停火
+col a fragile ceasefire | 脆弱的停火
+syn truce; armistice
+ant war; hostilities
+ex Both sides agreed to a {ceasefire} starting at midnight. | 雙方同意從午夜開始停火。 | 新聞：戰爭
+ex My brother and I declared a {ceasefire} for Mom's birthday. | 我和我哥為了媽媽生日宣布暫時休兵。 | 日常：開玩笑的比喻
+
+@ sanction
+deck news
+pos n./v.
+uk ˈsæŋk.ʃən
+us ˈsæŋk.ʃən
+zh 制裁（常用複數）；批准；制裁、批准（動詞）
+en an official order to stop trade or contact with a country as a punishment; official permission
+pre —
+root sanct | 拉丁文 sancire「使神聖、頒布為法令」
+suf -ion | 名詞字尾
+ety 拉丁文 sanctio「法令、法律的處罰條款」，15 世紀進入英文。一個字同時有「批准」和「制裁」兩個相反的意思，因為法令既「核准」什麼，也「懲罰」違反的人。
+mem 跟 saint、sacred、sanctuary（神聖的避難所）同一個 sanct「神聖」：法令有神聖的效力。
+col impose sanctions on | 對……實施制裁
+col lift sanctions | 解除制裁
+col economic sanctions | 經濟制裁
+syn penalty; embargo; approval
+ant reward
+ex The EU announced new {sanctions} on several banks. | 歐盟宣布對幾家銀行實施新的制裁。 | 新聞：國際
+ex The plan was {sanctioned} by the city council. | 這項計畫獲得市議會批准。 | 新聞：地方政治
+
+@ inflation
+deck news
+pos n.
+uk ɪnˈfleɪ.ʃən
+us ɪnˈfleɪ.ʃən
+zh 通貨膨脹；充氣
+en a general rise in prices and fall in the value of money
+pre in- | 拉丁文 in「進入」
+root fla | 拉丁文 flare「吹」
+suf -tion | 名詞字尾
+ety 拉丁文 inflatio「吹脹」，14 世紀進入英文；19 世紀美國開始用來說「貨幣太多、物價像吹氣球一樣漲」。
+mem 把氣吹（fla）進去（in），物價像氣球一樣脹起來。同根：inflate（充氣）、deflation（通貨緊縮）。
+col high inflation | 高通膨
+col inflation rate | 通膨率
+col curb inflation | 抑制通膨
+syn rising prices
+ant deflation
+ex {Inflation} fell to 2.1% last month. | 上個月通膨率降到 2.1%。 | 新聞：經濟數據
+ex With {inflation} this high, my salary feels smaller every year. | 通膨這麼高，我的薪水一年比一年少的感覺。 | 日常：抱怨物價
+
+@ recession
+deck news
+pos n.
+uk rɪˈseʃ.ən
+us rɪˈseʃ.ən
+zh 經濟衰退
+en a period when a country's economy grows less or shrinks and many people lose their jobs
+pre re- | 拉丁文 re-「往後」
+root cess | 拉丁文 cedere「走」（過去分詞 cessus）
+suf -ion | 名詞字尾
+ety 拉丁文 recessio「後退」，17 世紀進入英文；20 世紀才專指「經濟衰退」（常見定義是 GDP 連續兩季負成長，但各國認定方式不同）。
+mem 經濟往後（re）走（cess）。同根：recess（休會、課間休息）、process、access。
+col fall into recession | 陷入衰退
+col a global recession | 全球經濟衰退
+col fears of a recession | 對衰退的擔憂
+syn downturn; slump; depression
+ant boom; recovery
+ex Economists warn that the country could fall into {recession} next year. | 經濟學家警告這個國家明年可能陷入衰退。 | 新聞：經濟
+ex Lots of people lost their jobs during the last {recession}. | 上次經濟衰退時很多人丟了工作。 | 日常：聊經濟
+
+@ tariff
+deck news
+pos n.
+uk ˈtær.ɪf
+us ˈter.ɪf
+zh 關稅；收費表
+en a tax on goods coming into or going out of a country; a list of prices
+pre —
+root tariff | 阿拉伯文 taʿrīf「告知、價目表」
+suf —
+ety 阿拉伯文 taʿrīf「公告、價格清單」，經義大利文 tariffa 在 16 世紀進入英文。這是借字，不能用拉丁字根拆。
+mem 記成「公告出來的價目表」，貨物過境照表收稅。阿拉伯文借字還有 algebra、sugar、coffee。
+col impose tariffs on | 對……課徵關稅
+col raise tariffs | 提高關稅
+col a tariff on steel | 鋼鐵關稅
+syn duty; tax; levy
+ant —
+ex The government raised {tariffs} on imported cars. | 政府提高了進口汽車的關稅。 | 新聞：貿易
+ex Higher {tariffs} usually mean higher prices for shoppers. | 關稅提高通常代表消費者要付更多錢。 | 新聞：解說
+
+@ summit
+deck news
+pos n.
+uk ˈsʌm.ɪt
+us ˈsʌm.ɪt
+zh 高峰會；山頂
+en an important meeting between leaders of governments; the top of a mountain
+pre —
+root summ | 拉丁文 summum「最高的地方」
+suf -it | 古法文表示「小」的字尾（sommet「山頂」）
+ety 古法文 somete「山頂」，來自拉丁文 summum「最高點」。1950 年英國首相邱吉爾用「在高峰上的會談」比喻領袖會議，從此 summit 也指「高峰會」。
+mem 最高（summ）的地方：山頂，也是最高層級的會議。同根：sum（總和：算到最上面）、supreme。
+col a G20 summit | 二十國集團峰會
+col hold a summit | 舉行峰會
+col reach the summit | 登頂
+syn top; peak; conference
+ant base; bottom
+ex Leaders gathered in Miami for the G20 {summit}. | 各國領袖齊聚邁阿密參加二十國集團峰會。 | 新聞：國際
+ex We reached the {summit} just before sunrise. | 我們在日出前登頂。 | 日常：爬山
+
+@ crisis
+deck news
+pos n.
+uk ˈkraɪ.sɪs
+us ˈkraɪ.sɪs
+zh 危機（複數 crises）
+en a time of great difficulty, danger or uncertainty when important decisions must be made
+pre —
+root cri | 希臘文 krinein「判斷、決定」
+suf -sis | 希臘文名詞字尾
+ety 希臘文 krisis「決定、轉折點」，原本是醫學用語，指病情好轉或惡化的關鍵時刻；15 世紀進入英文。複數照希臘文是 crises。
+mem 必須「判斷」（cri）往哪走的關鍵時刻。和 criterion、critic 同根。
+col an economic crisis | 經濟危機
+col a crisis of confidence | 信心危機
+col in crisis | 處於危機中
+col crisis management | 危機處理
+syn emergency; disaster; turning point
+ant stability
+ex The country is facing an energy {crisis}. | 這個國家正面臨能源危機。 | 新聞：能源
+ex Don't panic, it's not a {crisis}, just a broken printer. | 別慌，這不是什麼危機，只是印表機壞了。 | 職場：開玩笑
+
+@ legislation
+deck news
+pos n.
+uk ˌledʒ.ɪˈsleɪ.ʃən
+us ˌledʒ.əˈsleɪ.ʃən
+zh 法律、立法（不可數）
+en a law or set of laws made by a government
+pre —
+root leg | 拉丁文 lex（所有格 legis）「法律」
+suf -islation | 來自拉丁文 latio「提出」（ferre「帶」的名詞）
+ety 拉丁文片語 legis latio「提出法律」，17 世紀進入英文。
+mem 把法律（leg）帶（lat）出來。同根：legal、legitimate（合法的）、legislature（立法機關）。
+col pass legislation | 通過法案
+col introduce legislation | 提出法案
+col new legislation on | 關於……的新法
+syn law; act; statute
+ant —
+ex Parliament passed new {legislation} to protect online privacy. | 國會通過保護網路隱私的新法。 | 新聞：立法
+ex The company changed its policy after new {legislation} came into force. | 新法上路後公司改了政策。 | 職場：法規
+
+@ protest
+deck news
+pos n./v.
+uk n. ˈprəʊ.test；v. prəˈtest
+us n. ˈproʊ.test；v. prəˈtest
+zh 抗議、示威；抗議（動詞）
+en a strong public complaint or action against something; to show that you strongly disagree
+pre pro- | 拉丁文 pro「向前、公開地」
+root test | 拉丁文 testari「作證」，testis「證人」
+suf —
+ety 拉丁文 protestari「公開作證、宣告」，15 世紀進入英文。美式英文 protest 後面可以直接接受詞（protest the decision），英式通常加 against。
+mem 公開（pro）站出來作證（test）。同根：testify（作證）、contest、Protestant（新教徒：抗議的人）。
+col a peaceful protest | 和平抗議
+col protest against | 抗議……
+col take to the streets in protest | 上街抗議
+syn demonstration; rally; object
+ant support; accept
+ex Thousands joined a peaceful {protest} in the capital. | 數千人在首都參加和平抗議。 | 新聞：社會運動
+ex The kids {protested} when I turned off the TV. | 我把電視關掉時，小孩們大聲抗議。 | 日常：家庭
+
+@ refugee
+deck news
+pos n.
+uk ˌref.juˈdʒiː
+us ˌref.juˈdʒiː
+zh 難民
+en a person who has been forced to leave their country because of war, danger or persecution
+pre re- | 拉丁文 re-「往後」
+root fug | 拉丁文 fugere「逃」
+suf -ee | 「……的人」（被動的一方）
+ety 法文 réfugié「去避難的人」，1680 年代用來指逃到英國的法國胡格諾派新教徒，之後泛指所有難民。
+mem 往後（re）逃（fug）去避難的人（-ee）。同根：refuge（避難所）、fugitive（逃犯）。
+col refugee camp | 難民營
+col political refugee | 政治難民
+col a flood of refugees | 大批難民
+syn asylum seeker; displaced person
+ant —
+ex The UN is helping {refugees} who fled the fighting. | 聯合國正在協助逃離戰火的難民。 | 新聞：人道
+ex She came to Canada as a {refugee} when she was six. | 她六歲時以難民身分來到加拿大。 | 人物故事
+
+@ unprecedented
+deck news
+pos adj.
+uk ʌnˈpres.ɪ.den.tɪd
+us ʌnˈpres.ə.den.tɪd
+zh 前所未有的、史無前例的
+en never having happened or existed before
+pre un- | 英文「不」
+root preced | 拉丁文 praecedere「走在前面」（prae-＋cedere）
+suf -ent + -ed | 名詞 precedent（前例）＋形容詞字尾
+ety precedent「先例」來自拉丁文 praecedens「走在前面的」；17 世紀出現 unprecedented「沒有前例的」。
+mem un（沒有）＋precedent（走在前面的例子）＋ed。新聞很愛用，在學術寫作裡要有證據才用。
+col unprecedented levels | 前所未有的程度
+col an unprecedented move | 史無前例的舉動
+col unprecedented challenges | 前所未有的挑戰
+syn unparalleled; record-breaking; new
+ant common; ordinary
+ex The city saw {unprecedented} rainfall this month. | 這座城市這個月降下前所未有的雨量。 | 新聞：天氣
+ex The pandemic created {unprecedented} challenges for schools. | 疫情為學校帶來前所未有的挑戰。 | 論文：背景
+
+@ escalate
+deck news
+pos v.
+uk ˈes.kə.leɪt
+us ˈes.kə.leɪt
+zh （衝突、情勢）升級、惡化；（價格）上漲
+en to become more serious or intense, or to make something do this
+pre —
+root escal | 拉丁文 scala「梯子」
+suf -ate | 構成動詞
+ety 從 escalator（電扶梯，1900 年的商標名）倒推出來的動詞，20 世紀中出現。escalator 又來自 escalade「用梯子攻城」，最早是拉丁文 scala「梯子」。
+mem 像搭電扶梯（escalator）一樣一層一層往上升。同根：scale（刻度：一格一格往上）。反義：de-escalate（降溫）。
+col escalate into | 升級成……
+col tensions escalate | 緊張情勢升高
+col an escalating conflict | 不斷升級的衝突
+syn intensify; worsen; increase
+ant de-escalate; calm down
+ex The argument quickly {escalated} into a fight. | 爭吵很快就升級成打架。 | 日常：衝突
+ex Officials fear the conflict could {escalate} further. | 官員擔心衝突可能進一步升級。 | 新聞：國際
+
+@ diplomat
+deck news
+pos n.
+uk ˈdɪp.lə.mæt
+us ˈdɪp.lə.mæt
+zh 外交官；很會處理人際關係的人
+en a person whose job is to represent their country in another country; someone who deals with people tactfully
+pre —
+root diplo | 希臘文 diploos「雙層的、對摺的」
+suf -mat | 來自 diploma（對摺的公文）＋法文字尾
+ety 希臘文 diploma「對摺的紙」，羅馬時代指官方文件或通行證；法文 diplomatique「與公文有關的」產生 diplomate（外交官），19 世紀進入英文。
+mem 外交官手上拿著「對摺的公文」。同根：diploma（畢業證書）、double（同源的「雙」）。
+col a senior diplomat | 資深外交官
+col expel diplomats | 驅逐外交官
+col be a good diplomat | 很會處理人際關係
+syn envoy; ambassador; peacemaker
+ant —
+ex Two {diplomats} were expelled after the incident. | 事件發生後，兩名外交官被驅逐出境。 | 新聞：外交
+ex My sister is the {diplomat} of our family; she stops every argument. | 我姊是我們家的和事佬，每次吵架都靠她化解。 | 日常：家人
+
+@ verdict
+deck news
+pos n.
+uk ˈvɜː.dɪkt
+us ˈvɝː.dɪkt
+zh （陪審團的）裁決；判斷、意見
+en an official decision made in a court of law; an opinion after testing or thinking about something
+pre —
+root ver + dict | 拉丁文 verus「真的」＋dicere「說」（過去分詞 dictus）
+suf —
+ety 盎格魯法文 verdit「說出真相」，由 ver（真）和 dit（說）組成，13 世紀進入英文；拼法後來照拉丁文改成 -dict。
+mem 說出（dict）真相（ver）。同根：very（原意是「真的」）、verify（證實）。
+col reach a verdict | 做出裁決
+col a guilty verdict | 有罪判決
+col give your verdict | 說出你的評價
+syn ruling; judgment; conclusion
+ant —
+ex The jury reached a {verdict} after three days. | 陪審團三天後做出裁決。 | 新聞：司法
+ex So what's your {verdict} on the new burger place? | 所以你覺得那家新開的漢堡店怎麼樣？ | 日常：問評價
+
+@ emission
+deck news
+pos n.
+uk ɪˈmɪʃ.ən
+us ɪˈmɪʃ.ən
+zh 排放、排放物
+en gas or other substances that are sent out into the air; the act of sending something out
+pre e- | 拉丁文 ex-「出去」
+root miss | 拉丁文 mittere「送」（過去分詞 missus）
+suf -ion | 名詞字尾
+ety 拉丁文 emissio「送出去」，17 世紀進入英文；今天新聞裡最常說 carbon emissions（碳排放）。
+mem 送（miss）出去（e-）的東西。同根：mission、transmit、submit。
+col carbon emissions | 碳排放
+col cut emissions | 減少排放
+col net-zero emissions | 淨零排放
+syn discharge; release; output
+ant absorption
+ex The country aims to reach net-zero {emissions} by 2050. | 這個國家的目標是 2050 年達到淨零排放。 | 新聞：氣候
+ex Electric buses produce no {emissions} on the road. | 電動公車在路上行駛時不會排放廢氣。 | 日常：交通
+
+@ alliance
+deck news
+pos n.
+uk əˈlaɪ.əns
+us əˈlaɪ.əns
+zh 聯盟、同盟
+en an agreement between countries, groups or people to work together
+pre al- | 拉丁文 ad-「向」（在 l 前變 al-）
+root li | 拉丁文 ligare「綁」（經古法文 alier「結合」）
+suf -ance | 名詞字尾
+ety 古法文 aliance，來自 alier「結合」，最早是拉丁文 alligare「綁在一起」；13 世紀進入英文。
+mem 綁（ligare）在一起的關係。和 rely、ligament 同根；動詞 ally（結盟）。
+col form an alliance | 結盟
+col a military alliance | 軍事同盟
+col in alliance with | 和……聯手
+syn coalition; partnership; union
+ant rivalry
+ex The two parties formed an {alliance} to win the election. | 兩黨結盟以贏得選舉。 | 新聞：政治
+ex Several small cafés formed an {alliance} to buy coffee beans together. | 幾家小咖啡店結盟一起買咖啡豆。 | 商業：合作
+
+@ surge
+deck news
+pos n./v.
+uk sɜːdʒ
+us sɝːdʒ
+zh 激增、暴漲；（人群、情緒）湧現
+en a sudden large increase; to move forward or increase suddenly and strongly
+pre —
+root surg | 拉丁文 surgere「升起」
+suf —
+ety 拉丁文 surgere「升起」，經古法文進入英文，15 世紀指海浪湧起，後來引申為數量「暴增」。
+mem 像浪一樣突然升起（surg）。同根：resurgence（復甦）、source（水源湧出的地方）。
+col a surge in demand | 需求暴增
+col prices surged | 價格飆漲
+col surge of anger | 一股怒氣
+syn soar; jump; rush
+ant plunge; drop
+ex Shares {surged} 15% after the announcement. | 宣布消息後股價大漲 15%。 | 新聞：股市
+ex There's been a {surge} in people learning Korean. | 學韓文的人激增。 | 日常：趨勢
+
+@ volatile
+deck news
+pos adj.
+uk ˈvɒl.ə.taɪl
+us ˈvɑː.lə.təl
+zh 不穩定的、易變的；（化學）易揮發的
+en likely to change suddenly and unexpectedly; (of a substance) easily changing into gas
+pre —
+root vol | 拉丁文 volare「飛」
+suf -atile | 形容詞字尾（拉丁文 -atilis）
+ety 拉丁文 volatilis「會飛的」，17 世紀進入英文先指液體「揮發」（像會飛走），後來引申為市場、情勢「不穩定」。
+mem 會飛（vol）走、說變就變。同根：volley（凌空擊球）。英美唸法不同：英 -taɪl、美 -təl。
+col a volatile market | 動盪的市場
+col highly volatile | 非常不穩定
+col a volatile situation | 一觸即發的情勢
+syn unstable; unpredictable; explosive
+ant stable; steady
+ex Oil prices have been extremely {volatile} this year. | 今年油價波動非常劇烈。 | 新聞：能源
+ex He has a {volatile} temper, so be careful what you say. | 他脾氣很不穩定，說話小心點。 | 日常：形容人
+
+@ stimulus
+deck news
+pos n.
+uk ˈstɪm.jə.ləs
+us ˈstɪm.jə.ləs
+zh 刺激、刺激物；（經濟）振興方案（複數 stimuli）
+en something that causes a reaction or makes activity grow; government spending to help the economy
+pre —
+root stimul | 拉丁文 stimulus「趕牛用的尖棒」
+suf —
+ety 拉丁文 stimulus「刺棒」，17 世紀進入英文；生理學「刺激」、經濟學「振興方案」都是從「戳一下讓它動起來」引申的。複數照拉丁文是 stimuli。
+mem 用尖棒戳一下，牛就動起來了。動詞 stimulate（刺激、促進）。
+col an economic stimulus | 經濟刺激方案
+col stimulus package | 振興方案
+col respond to a stimulus | 對刺激產生反應
+syn incentive; boost; trigger
+ant deterrent
+ex The government announced a new {stimulus} package to boost spending. | 政府宣布新的振興方案來刺激消費。 | 新聞：經濟
+ex Babies respond to the {stimulus} of bright colors. | 嬰兒會對鮮豔顏色的刺激產生反應。 | 論文：心理學
+
+@ allegation
+deck news
+pos n.
+uk ˌæl.əˈɡeɪ.ʃən
+us ˌæl.əˈɡeɪ.ʃən
+zh （未經證實的）指控、指稱
+en a statement, without proof, that someone has done something wrong or illegal
+pre al- | 拉丁文 ad-「向」
+root leg | 拉丁文 legare「派遣、委託；引證」
+suf -ation | 名詞字尾
+ety 拉丁文 allegatio「引證、提出」，15 世紀進入英文。新聞用 allegation 是在強調「還沒證實」，形容詞 alleged（被指稱的）也是同樣的用意。
+mem 拿出來（al-）引證（leg）的說法，但還沒證實。新聞說 the alleged thief 是「涉嫌的竊賊」。
+col face allegations | 面臨指控
+col deny the allegations | 否認指控
+col allegations of corruption | 貪污的指控
+syn accusation; claim; charge
+ant —
+ex The minister denied all {allegations} of corruption. | 部長否認所有貪污的指控。 | 新聞：政治
+ex Before you repeat that {allegation}, make sure it's true. | 在你轉述那個指控之前，先確定它是真的。 | 日常：提醒別亂傳

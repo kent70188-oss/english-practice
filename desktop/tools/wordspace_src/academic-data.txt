@@ -1,0 +1,403 @@
+# 學術：數據、變化與因果
+@ significant
+deck academic-data
+pos adj.
+uk sɪɡˈnɪf.ɪ.kənt
+us sɪɡˈnɪf.ə.kənt
+zh 重要的、顯著的；（統計上）顯著的
+en large or important enough to have an effect or be noticed; (in statistics) not likely to be due to chance
+pre —
+root sign + ific | 拉丁文 signum「記號」＋facere「做」：significare「做記號、表示」
+suf -ant | 形容詞字尾
+ety 拉丁文 significans「有意義的」，16 世紀進入英文。統計上的 statistically significant 是 20 世紀的用法，意思是「不太可能是巧合」，不一定等於「很重要」。
+mem 「做了記號（sign）」值得注意的。同根：signal、signify、design。
+col statistically significant | 統計上顯著
+col a significant increase | 顯著增加
+col play a significant role | 扮演重要角色
+syn important; notable; considerable
+ant insignificant; minor
+ex There was a {significant} difference between the two groups. | 兩組之間有顯著差異。 | 論文：統計結果
+ex Moving abroad was a {significant} decision in my life. | 出國是我人生中很重要的決定。 | 日常：人生大事
+
+@ trend
+deck academic-data
+pos n.
+uk trend
+us trend
+zh 趨勢、潮流
+en a general direction in which a situation is changing or developing
+pre —
+root trend | 古英文 trendan「轉動、滾動」
+suf —
+ety 古英文 trendan「轉」，原本指河流或海岸「轉向」的方向，18 世紀變成「走向、趨勢」，20 世紀又多了「流行」的意思。trend 不能再拆。
+mem 河流轉（trendan）往哪個方向，就是 trend。形容詞 trendy（時髦的）。
+col an upward trend | 上升的趨勢
+col a downward trend | 下降的趨勢
+col follow the trend | 跟上潮流
+col reverse the trend | 扭轉趨勢
+syn tendency; pattern; fashion
+ant —
+ex The data show a clear upward {trend} in online shopping. | 資料顯示網購有明顯的上升趨勢。 | 論文：描述圖表
+ex Short videos are the biggest {trend} on social media right now. | 短影音是目前社群媒體最大的潮流。 | 日常：社群媒體
+
+@ fluctuate
+deck academic-data
+pos v.
+uk ˈflʌk.tʃu.eɪt
+us ˈflʌk.tʃu.eɪt
+zh 波動、起伏不定
+en to change often, especially going up and down in amount or level
+pre —
+root flu | 拉丁文 fluctus「波浪」，來自 fluere「流」
+suf -ate | 構成動詞
+ety 拉丁文 fluctuare「像波浪一樣起伏」，17 世紀進入英文。
+mem 像波浪（fluctus）一樣上下。同根：fluid（流體）、fluent（流利的）、influence（流進來）。
+col fluctuate between | 在……之間波動
+col prices fluctuate | 價格波動
+col fluctuate wildly | 劇烈波動
+syn vary; rise and fall; swing
+ant stabilize; remain steady
+ex Temperatures {fluctuated} between 5 and 18 degrees during the study. | 研究期間氣溫在 5 到 18 度之間波動。 | 論文：描述數據
+ex My mood {fluctuates} a lot when I'm tired. | 我累的時候情緒起伏很大。 | 日常：心情
+
+@ decline
+deck academic-data
+pos v./n.
+uk dɪˈklaɪn
+us dɪˈklaɪn
+zh 下降、衰退；婉拒；下降、衰退（名詞）
+en to become less, smaller or worse; to politely refuse
+pre de- | 拉丁文 de「向下、離開」
+root clin | 拉丁文 clinare「彎、傾斜」
+suf —
+ety 拉丁文 declinare「彎開、轉向一邊」，14 世紀經法文進入英文：往下彎＝下降；把頭轉開＝婉拒。
+mem 往下（de）傾斜（clin）。同根：incline（傾向）、recline（往後躺）；clinic 來自同源的希臘文 klinē「床」。
+col decline sharply | 急遽下降
+col a steady decline | 穩定下滑
+col in decline | 在衰退中
+col decline an invitation | 婉拒邀請
+syn decrease; fall; refuse
+ant increase; rise; accept
+ex Birth rates have {declined} steadily since the 1990s. | 出生率從 1990 年代以來穩定下降。 | 論文：描述趨勢
+ex She politely {declined} the invitation. | 她禮貌地婉拒了邀請。 | 日常：拒絕
+
+@ substantial
+deck academic-data
+pos adj.
+uk səbˈstæn.ʃəl
+us səbˈstæn.ʃəl
+zh 大量的、可觀的；實質的
+en large in amount, size or importance
+pre sub- | 拉丁文 sub「在下面」
+root sta | 拉丁文 stare「站」（substantia「站在底下支撐的東西＝實體」）
+suf -ial | 形容詞字尾
+ety 拉丁文 substantia「本質、實體」，英文 14 世紀有 substance；substantial 原指「有實體的」，後來引申為「分量很多的」。
+mem 站（sta）在底下（sub）撐著的，是實實在在、分量很重的東西。同根：stand、stable、constant。
+col a substantial amount | 相當大的量
+col substantial evidence | 充分的證據
+col a substantial increase | 大幅增加
+syn considerable; large; significant
+ant small; insignificant
+ex A {substantial} proportion of students work part-time. | 相當大比例的學生有打工。 | 論文：描述比例
+ex We had a {substantial} breakfast before the hike. | 爬山前我們吃了一頓很豐盛的早餐。 | 日常：吃飯
+
+@ proportion
+deck academic-data
+pos n.
+uk prəˈpɔː.ʃən
+us prəˈpɔːr.ʃən
+zh 比例；部分
+en a part or share of a whole; the relationship between the size of two things
+pre pro- | 拉丁文 pro「按照、為了」
+root port | 拉丁文 portio「一份」
+suf -ion | 名詞字尾
+ety 來自拉丁文片語 pro portione「按照各自的份」，合成 proportio；14 世紀經法文進入英文。
+mem 按照（pro）每個人的份（portio）。同根：portion（一份）。
+col a large proportion of | ……的大部分
+col in proportion to | 和……成比例
+col out of proportion | 不成比例、誇大
+syn percentage; share; ratio
+ant —
+ex The {proportion} of older workers has increased. | 年長勞工的比例增加了。 | 論文：描述比例
+ex Don't let a small problem get blown out of {proportion}. | 別讓小問題被誇大。 | 日常：別小題大作
+
+@ correlation
+deck academic-data
+pos n.
+uk ˌkɒr.əˈleɪ.ʃən
+us ˌkɔːr.əˈleɪ.ʃən
+zh 相關、相關性
+en a connection between two things in which one changes when the other changes
+pre cor- | 拉丁文 com-「一起」（在 r 前變 cor-）
+root lat | 拉丁文 relatus「帶回來」，是 referre（re＋ferre「帶」）的過去分詞
+suf -ion | 名詞字尾
+ety 中世紀拉丁文 correlatio，16 世紀進入英文；統計學的「相關係數」用法是 19 世紀高爾頓等人建立的。
+mem 互相（cor）有關係（relation）。名言：correlation is not causation（相關不等於因果）。
+col a strong correlation | 強烈的相關
+col a positive / negative correlation | 正／負相關
+col correlation between A and B | A 和 B 之間的相關
+syn relationship; connection; link
+ant —
+ex We found a weak {correlation} between screen time and grades. | 我們發現螢幕時間和成績之間只有微弱的相關。 | 論文：統計結果
+ex There's a funny {correlation} between my coffee intake and my emails. | 我喝的咖啡量和我回的信件數有個好笑的關聯。 | 日常：開玩笑
+
+@ consequence
+deck academic-data
+pos n.
+uk ˈkɒn.sɪ.kwəns
+us ˈkɑːn.sə.kwens
+zh 後果、結果；重要性
+en a result of an action or situation, often a bad one
+pre con- | 拉丁文 com-「一起」
+root sequ | 拉丁文 sequi「跟隨」
+suf -ence | 名詞字尾
+ety 拉丁文 consequentia「隨之而來的事」，14 世紀經法文進入英文。
+mem 跟著（sequ）一起（con）來的事。同根：sequence（順序）、second（跟在第一後面）、subsequent。
+col as a consequence | 因此
+col serious consequences | 嚴重的後果
+col face the consequences | 承擔後果
+col of no consequence | 不重要
+syn result; effect; outcome
+ant cause
+ex As a {consequence}, many small farms closed. | 結果，許多小農場倒閉了。 | 論文：說明因果
+ex If you skip class, you'll have to face the {consequences}. | 你翹課的話，就要承擔後果。 | 日常：警告
+
+@ factor
+deck academic-data
+pos n.
+uk ˈfæk.tər
+us ˈfæk.tɚ
+zh 因素；（數學）因數
+en one of the things that cause or influence a situation
+pre —
+root fact | 拉丁文 facere「做」
+suf -or | 「做的人、做的東西」
+ety 拉丁文 factor「做事的人、代理人」，15 世紀進入英文；17 世紀用在數學「因數」，後來引申成「促成結果的因素」。
+mem 「做出（fact）結果的東西（or）」。同根：factory、manufacture、effect。
+col a key factor | 關鍵因素
+col risk factor | 風險因素
+col a major factor in | ……的主要因素
+syn element; cause; influence
+ant —
+ex Income was the most important {factor} in predicting health. | 收入是預測健康最重要的因素。 | 論文：研究結果
+ex Price was a big {factor} in our choice of hotel. | 價格是我們選飯店的重要因素。 | 日常：旅行
+
+@ derive
+deck academic-data
+pos v.
+uk dɪˈraɪv
+us dɪˈraɪv
+zh 得到、獲得；源自
+en to get something from something else; to come from something
+pre de- | 拉丁文 de「從……離開」
+root riv | 拉丁文 rivus「小溪」
+suf —
+ety 拉丁文 derivare「把水從溪裡引出來」，14 世紀經法文進入英文：從源頭引出來＝獲得、源自。
+mem 從溪（riv）裡把水引出（de）來。同根：river、rival（原意是同用一條溪的人）。derive from 也是說字源的常用語。
+col be derived from | 源自……
+col derive pleasure from | 從……得到樂趣
+col data derived from | 取自……的資料
+syn obtain; come from; originate
+ant —
+ex These figures are {derived} from government data. | 這些數字取自政府資料。 | 論文：資料來源
+ex The word "salary" is {derived} from the Latin word for salt. | salary 這個字源自拉丁文的「鹽」。 | 日常：字源小知識
+
+@ indicate
+deck academic-data
+pos v.
+uk ˈɪn.dɪ.keɪt
+us ˈɪn.də.keɪt
+zh 顯示、表明；指出
+en to show that something exists or is true; to point to something
+pre in- | 拉丁文 in「向、在」
+root dic | 拉丁文 dicare「宣告、指出」（和 dicere「說」同源）
+suf -ate | 構成動詞
+ety 拉丁文 indicare「指出」，17 世紀進入英文。
+mem 指向（in）並說出來（dic）。同根：index（食指、索引）、dedicate、indicator（指標）。
+col results indicate that | 結果顯示……
+col clearly indicate | 清楚顯示
+col indicate a problem | 表示有問題
+syn show; suggest; point to
+ant —
+ex Our results {indicate} that the treatment works best for young patients. | 我們的結果顯示這種療法對年輕病人效果最好。 | 論文：研究結果
+ex The red light {indicates} that the battery is low. | 紅燈表示電池電量不足。 | 日常：看說明
+
+@ estimate
+deck academic-data
+pos v./n.
+uk v. ˈes.tɪ.meɪt；n. ˈes.tɪ.mət
+us v. ˈes.tə.meɪt；n. ˈes.tə.mət
+zh 估計、估算；估計值、估價
+en to guess the size, value or cost of something without calculating it exactly
+pre —
+root estim | 拉丁文 aestimare「估價、評價」
+suf -ate | 構成動詞
+ety 拉丁文 aestimare「估價」，16 世紀進入英文；aestimare 本身的來源學界沒有定論，所以不再往下拆。和 esteem（尊重）同源。
+mem 和 esteem（尊重：評價很高）是同一個拉丁字。動詞尾音唸 /eɪt/，名詞唸 /ət/。
+col it is estimated that | 據估計……
+col a rough estimate | 粗略的估計
+col estimate the cost | 估算費用
+syn calculate; guess; approximate
+ant —
+ex It is {estimated} that 20% of adults sleep less than six hours. | 據估計，兩成成年人睡不到六小時。 | 論文：引用數據
+ex Can you give me a rough {estimate} for fixing the car? | 你可以大概估一下修車要多少錢嗎？ | 日常：修車
+
+@ approximately
+deck academic-data
+pos adv.
+uk əˈprɒk.sɪ.mət.li
+us əˈprɑːk.sə.mət.li
+zh 大約、大概
+en close to a particular number or time, but not exactly
+pre ap- | 拉丁文 ad-「向」
+root proxim | 拉丁文 proximus「最近的」（prope「近」的最高級）
+suf -ate + -ly | 形容詞字尾＋副詞字尾
+ety 晚期拉丁文 approximare「靠近」，英文 15 世紀有 approximate，副詞 approximately 是 17 世紀出現的。
+mem 往（ap-）最近（proxim）的地方靠：很接近但不是剛好。和 approach 同一個 prope「近」。口語常用 about、around。
+col approximately half | 大約一半
+col approximately 30 minutes | 大約 30 分鐘
+col approximately equal | 大致相等
+syn about; roughly; around
+ant exactly; precisely
+ex {Approximately} 40% of participants were women. | 大約四成受試者是女性。 | 論文：描述樣本
+ex The flight takes {approximately} three hours. | 這班飛機大約要飛三個小時。 | 日常：旅行
+
+@ dramatically
+deck academic-data
+pos adv.
+uk drəˈmæt.ɪ.kəl.i
+us drəˈmæt.ɪ.kəl.i
+zh 大幅地、劇烈地；戲劇性地
+en suddenly and to a very large degree
+pre —
+root drama | 希臘文 drama「行動、戲劇」，來自 dran「做」
+suf -atic + -ally | 形容詞字尾＋副詞字尾
+ety 希臘文 drama「演出的動作」，16 世紀進入英文；dramatic 從「戲劇的」引申成「像戲一樣突然又強烈的」。
+mem 像演戲一樣誇張地變。描述數據時 rise / fall dramatically 是「暴增／暴跌」。
+col increase dramatically | 大幅增加
+col change dramatically | 劇烈改變
+col dramatically improve | 大幅改善
+syn sharply; significantly; greatly
+ant slightly; gradually
+ex House prices rose {dramatically} between 2010 and 2020. | 房價在 2010 到 2020 年之間大幅上漲。 | 論文：描述趨勢
+ex My life changed {dramatically} after I got a dog. | 養狗之後我的生活大大改變。 | 日常：生活改變
+
+@ negligible
+deck academic-data
+pos adj.
+uk ˈneɡ.lɪ.dʒə.bəl
+us ˈneɡ.lɪ.dʒə.bəl
+zh 微不足道的、可以忽略的
+en so small or unimportant that it is not worth considering
+pre neg- | 拉丁文 nec「不」
+root lig | 拉丁文 legere「挑選、撿起」（neglegere「不撿起＝忽略」）
+suf -ible | 「可以……的」
+ety 拉丁文 neglegere「不理會」，英文 neglect 來自同一個字；negligible「可以忽略的」是 19 世紀出現的。
+mem 不（neg）值得撿起來（lig）的。同根：neglect（忽略）、negligent（疏忽的）、select（挑出來）。
+col negligible effect | 微乎其微的影響
+col negligible risk | 可以忽略的風險
+col the difference is negligible | 差異小到可以忽略
+syn insignificant; tiny; trivial
+ant significant; considerable
+ex The effect of age was {negligible} once income was controlled. | 控制收入之後，年齡的影響小到可以忽略。 | 論文：統計結果
+ex The price difference is {negligible}, so just buy the one you like. | 價差很小，就買你喜歡的那個吧。 | 日常：購物
+
+@ exceed
+deck academic-data
+pos v.
+uk ɪkˈsiːd
+us ɪkˈsiːd
+zh 超過、超出
+en to be greater than a number or amount; to go beyond what is allowed
+pre ex- | 拉丁文 ex「出去、超出」
+root ceed | 拉丁文 cedere「走」
+suf —
+ety 拉丁文 excedere「走出去」，14 世紀經法文進入英文。
+mem 走（ceed）出（ex）界線。同根：proceed、succeed、excess（超過的量）。
+col exceed expectations | 超乎預期
+col exceed the limit | 超過限制
+col not exceed | 不得超過
+syn surpass; go beyond; outnumber
+ant fall short of
+ex In some areas, pollution levels {exceeded} safe limits. | 有些地區的污染程度超過安全標準。 | 論文：描述數據
+ex The hotel {exceeded} all our expectations. | 這家飯店遠遠超出我們的期待。 | 日常：旅遊心得
+
+@ contribute
+deck academic-data
+pos v.
+uk kənˈtrɪb.juːt
+us kənˈtrɪb.juːt
+zh 促成、是……的原因之一；貢獻、捐獻
+en to help cause something to happen; to give money, ideas or help to a shared effort
+pre con- | 拉丁文 com-「一起」
+root tribu | 拉丁文 tribuere「分配、給予」
+suf —
+ety 拉丁文 contribuere「一起出份」，16 世紀進入英文。tribuere 原本和 tribus（部落）有關：分給各部落。
+mem 大家一起（con）出（tribu）一份。同根：distribute（分出去）、attribute（歸給）、tribute（貢品）。contribute to 常指「促成（壞事）」。
+col contribute to | 促成、導致
+col contribute significantly | 有很大的貢獻
+col contribute money | 捐錢
+syn cause; help; donate
+ant prevent; withhold
+ex Poor sleep may {contribute} to weight gain. | 睡眠不足可能是體重增加的原因之一。 | 論文：因果
+ex Everyone {contributed} ten dollars for her birthday present. | 每個人出十塊錢買她的生日禮物。 | 日常：湊錢
+
+@ attribute
+deck academic-data
+pos v./n.
+uk v. əˈtrɪb.juːt；n. ˈæt.rɪ.bjuːt
+us v. əˈtrɪb.juːt；n. ˈæt.rə.bjuːt
+zh 把……歸因於；特質、屬性
+en (v.) to say that something is caused by something else; (n.) a quality or feature
+pre at- | 拉丁文 ad-「向」（在 t 前變 at-）
+root tribu | 拉丁文 tribuere「分配、給予」
+suf —
+ety 拉丁文 attribuere「分給、歸給」，15 世紀進入英文。動詞重音在後、名詞重音在前。
+mem 把原因分給（tribu）某件事（at-）。attribute A to B：把 A 歸因於 B。和 contribute、distribute 一起記。
+col attribute A to B | 把 A 歸因於 B
+col be attributed to | 被認為是……造成的
+col a key attribute | 重要的特質
+syn ascribe; credit; quality
+ant —
+ex The authors {attribute} the decline to lower fuel prices. | 作者把下降歸因於油價變低。 | 論文：解釋原因
+ex Patience is an important {attribute} for a teacher. | 耐心是老師很重要的特質。 | 職場：特質
+
+@ relative
+deck academic-data
+pos adj./n.
+uk ˈrel.ə.tɪv
+us ˈrel.ə.tɪv
+zh 相對的、比較的；親戚
+en considered in comparison with something else; (n.) a member of your family
+pre re- | 拉丁文 re-「回」
+root lat | 拉丁文 latus，是 ferre「帶」的過去分詞（relatus「帶回來、提到」）
+suf -ive | 形容詞字尾
+ety 晚期拉丁文 relativus「有關聯的」，14 世紀經法文進入英文；「親戚」是 17 世紀的用法：跟你有關係的人。
+mem 跟別的東西「有關係」（relate）才比得出來：相對的。同根：relation、relate、relativity（相對論）。
+col relative to | 相對於……
+col relatively small | 相對小
+col a close relative | 近親
+syn comparative; family member
+ant absolute
+ex Prices remained low {relative} to other countries. | 相對於其他國家，價格仍然偏低。 | 論文：比較
+ex We're visiting {relatives} in Tainan during the holiday. | 假期我們要去台南拜訪親戚。 | 日常：過節
+
+@ consistent
+deck academic-data
+pos adj.
+uk kənˈsɪs.tənt
+us kənˈsɪs.tənt
+zh 一致的、前後一貫的；持續穩定的
+en always behaving or happening in the same way; in agreement with other facts
+pre con- | 拉丁文 com-「一起」
+root sist | 拉丁文 sistere「站住、使站立」
+suf -ent | 形容詞字尾
+ety 拉丁文 consistere「一起站穩」，16 世紀進入英文。
+mem 一起（con）站（sist）在同一個位置，不會東倒西歪。同根：insist（站在上面不動＝堅持）、resist（站著擋回去）、assist。
+col consistent with | 與……一致
+col remain consistent | 保持一致
+col a consistent pattern | 一貫的模式
+syn constant; regular; compatible
+ant inconsistent; contradictory
+ex These results are {consistent} with previous research. | 這些結果和先前的研究一致。 | 論文：討論
+ex The key to learning English is being {consistent}, not studying for hours once a week. | 學英文的關鍵是持續，而不是一週讀一次讀很久。 | 日常：學習心得

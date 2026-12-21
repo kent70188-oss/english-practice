@@ -1,0 +1,400 @@
+# 學術：第二批
+@ observe
+deck academic-method
+pos v.
+uk əbˈzɜːv
+us əbˈzɝːv
+zh 觀察；遵守；評論說
+en to watch something carefully; to obey a rule; to make a remark
+pre ob- | 拉丁文 ob「朝向、在……前」
+root serv | 拉丁文 servare「看守、保持」
+suf —
+ety 拉丁文 observare「注意看、遵守」，14 世紀經法文進入英文。
+mem 在面前（ob）守著（serv）看。同根：preserve（預先保存）、conserve、reserve。名詞 observation。
+col observe behavior | 觀察行為
+col observe the rules | 遵守規則
+col as observed in | 如……所觀察到的
+syn watch; notice; obey; remark
+ant ignore; break
+ex Researchers {observed} the children during free play. | 研究人員在自由玩耍時間觀察孩子們。 | 論文：研究方法
+ex Please {observe} the speed limit near the school. | 學校附近請遵守速限。 | 日常：交通
+
+@ data
+deck academic-method
+pos n.
+uk ˈdeɪ.tə
+us ˈdeɪ.tə
+zh 資料、數據
+en facts or information, especially numbers, collected to be examined
+pre —
+root dat | 拉丁文 dare「給」（datum「被給的東西」）
+suf -a | 拉丁文中性複數字尾
+ety 拉丁文 datum「已知的事、給出的東西」的複數，17 世紀進入英文。學術寫作有人堅持 data are（複數），日常和很多期刊也接受 data is（不可數）。美式也常唸 /ˈdæ.tə/。
+mem 「給」（dare）你的事實。同根：date（原指信上寫的「於某日給出」）、donate、add。
+col collect data | 收集資料
+col data analysis | 資料分析
+col the data show | 資料顯示
+syn information; figures; statistics
+ant —
+ex The {data} were collected over a period of six months. | 資料是在六個月內收集的。 | 論文：資料收集
+ex My phone plan has unlimited {data}. | 我的手機方案是吃到飽。 | 日常：手機
+
+@ systematic
+deck academic-method
+pos adj.
+uk ˌsɪs.təˈmæt.ɪk
+us ˌsɪs.təˈmæt.ɪk
+zh 有系統的、系統性的
+en done according to a careful plan or method
+pre sy- | 希臘文 syn「一起」（在 s 前變 sy-）
+root stem | 希臘文 histanai「使站立」（systema「放在一起的整體」）
+suf -atic | 形容詞字尾
+ety 希臘文 systema「組成的整體」，英文 17 世紀有 system，18 世紀出現 systematic。
+mem 把東西一起（sy）立（stem）好、排好。systematic review（系統性文獻回顧）是醫學、教育很常見的研究類型。
+col systematic review | 系統性回顧
+col a systematic approach | 有系統的做法
+col systematic error | 系統誤差
+syn methodical; organized; structured
+ant random; haphazard
+ex We conducted a {systematic} review of 45 studies. | 我們對 45 篇研究做了系統性回顧。 | 論文：研究方法
+ex She has a very {systematic} way of packing for trips. | 她打包行李非常有系統。 | 日常：個性
+
+@ identify
+deck academic-method
+pos v.
+uk aɪˈden.tɪ.faɪ
+us aɪˈden.tə.faɪ
+zh 找出、辨認；認同
+en to recognize someone or something and say who or what they are; to find something
+pre —
+root ident | 拉丁文 idem「相同的」
+suf -ify | 「使成為」
+ety 晚期拉丁文 identificare「使相同」，17 世紀進入英文：確認兩者「是同一個」＝辨認。
+mem 確認是同一個（idem）。同根：identity（身分）、identical（完全相同的）、ID。
+col identify the problem | 找出問題
+col identify factors | 找出因素
+col identify with | 認同、有共鳴
+syn recognize; detect; pinpoint
+ant —
+ex This study aims to {identify} the main causes of stress among nurses. | 本研究旨在找出護理師壓力的主要原因。 | 論文：研究目的
+ex Many readers {identify} with the main character. | 很多讀者對主角很有共鳴。 | 日常：讀書心得
+
+@ survey
+deck academic-method
+pos n./v.
+uk n. ˈsɜː.veɪ；v. səˈveɪ
+us n. ˈsɝː.veɪ；v. sɚˈveɪ
+zh 問卷調查；勘測；（動詞）調查、俯瞰
+en a set of questions asked to many people; a careful look at or study of something
+pre sur- | 古法文 sur（拉丁文 super「在上面」）
+root vey | 古法文 veoir「看」，來自拉丁文 videre
+suf —
+ety 盎格魯法文 surveier「從上面看、監督」，15 世紀進入英文；「問卷調查」是 20 世紀的用法。
+mem 從上面（sur）看（vey）全局。同根：supervise（從上面看＝監督）、view、video。
+col conduct a survey | 做調查
+col a survey of 1,000 people | 一千人的調查
+col survey respondents | 問卷填答者
+syn questionnaire; poll; study
+ant —
+ex A {survey} of 1,000 parents found that most worry about screen time. | 一項針對一千位家長的調查發現，多數人擔心孩子的螢幕時間。 | 論文、新聞：調查結果
+ex Could you fill out a short {survey} about our service? | 可以請您填一份關於我們服務的簡短問卷嗎？ | 日常：顧客問卷
+
+@ technique
+deck academic-method
+pos n.
+uk tekˈniːk
+us tekˈniːk
+zh 技巧、技術、方法
+en a particular way of doing something that needs skill
+pre —
+root techn | 希臘文 tekhne「技藝、手藝」
+suf -ique | 法文字尾
+ety 法文 technique，來自希臘文 tekhnikos「有技藝的」，19 世紀進入英文。
+mem tekhne「技藝」也在 technology（技術學）、technical 裡。
+col research techniques | 研究技術
+col learn a technique | 學一種技巧
+col a new technique for | ……的新方法
+syn method; skill; procedure
+ant —
+ex This {technique} allows researchers to measure brain activity. | 這項技術讓研究人員能測量腦部活動。 | 論文：方法
+ex The coach taught us a breathing {technique} for running. | 教練教我們跑步的呼吸技巧。 | 日常：運動
+
+@ preliminary
+deck academic-method
+pos adj.
+uk prɪˈlɪm.ɪ.nər.i
+us prɪˈlɪm.ə.ner.i
+zh 初步的、預備的
+en happening before a more important action or event
+pre pre- | 拉丁文 prae「在……之前」
+root limin | 拉丁文 limen「門檻」
+suf -ary | 形容詞字尾
+ety 現代拉丁文 praeliminaris「在門檻之前的」，17 世紀經法文進入英文。
+mem 還在門檻（limin）前面（pre），還沒正式進去。同根：eliminate（趕出門檻＝淘汰）、subliminal（門檻以下＝潛意識的）。
+col preliminary results | 初步結果
+col preliminary study | 前導研究
+col a preliminary round | 預賽
+syn initial; early; introductory
+ant final
+ex {Preliminary} results suggest the vaccine is safe. | 初步結果顯示疫苗是安全的。 | 論文、新聞：初步發現
+ex She won her {preliminary} round easily. | 她輕鬆贏了預賽。 | 新聞：運動
+
+@ advocate
+deck academic-argue
+pos v./n.
+uk v. ˈæd.və.keɪt；n. ˈæd.və.kət
+us v. ˈæd.və.keɪt；n. ˈæd.və.kət
+zh 提倡、主張；提倡者、擁護者
+en to publicly support an idea or way of doing something; a person who does this
+pre ad- | 拉丁文 ad「向」
+root voc | 拉丁文 vocare「叫、呼喚」
+suf -ate | 動詞、名詞字尾
+ety 拉丁文 advocatus「被叫來幫忙的人」，原指法庭上的辯護人，14 世紀經法文進入英文。動詞尾音唸 /eɪt/、名詞唸 /ət/。
+mem 被叫（voc）來（ad）替你說話的人。同根：voice、vocabulary、vocal。
+col advocate for | 為……發聲
+col a strong advocate of | ……的堅定擁護者
+col patient advocate | 病人權益倡導者
+syn support; champion; supporter
+ant oppose; opponent
+ex Many experts {advocate} a four-day school week. | 許多專家主張每週上四天課。 | 論文：引用主張
+ex She is a passionate {advocate} for animal rights. | 她熱心倡導動物權利。 | 新聞：人物
+
+@ assert
+deck academic-argue
+pos v.
+uk əˈsɜːt
+us əˈsɝːt
+zh 斷言、明確主張；維護（權利）
+en to state firmly that something is true; to behave in a way that makes others notice your authority
+pre as- | 拉丁文 ad-「向」
+root sert | 拉丁文 serere「連接、排成一列」（過去分詞 sertus）
+suf —
+ety 拉丁文 asserere「宣稱屬於自己、主張」，17 世紀進入英文。
+mem 把說法緊緊接（sert）到自己身上。同根：insert（接進去）、series（排成一列）、desert（拆開＝拋棄）。assertive 是「有主見、敢表達的」。
+col assert that | 斷言……
+col assert your rights | 維護自己的權利
+col firmly assert | 堅定主張
+syn claim; state; maintain
+ant deny
+ex The author {asserts} that social media harms teenagers, but offers little evidence. | 作者斷言社群媒體傷害青少年，卻沒提出多少證據。 | 論文：評論別人的論點
+ex You need to {assert} yourself more in meetings. | 你在會議上要更敢表達自己的意見。 | 職場：建議
+
+@ imply
+deck academic-argue
+pos v.
+uk ɪmˈplaɪ
+us ɪmˈplaɪ
+zh 暗示、意味著
+en to suggest something without saying it directly; to show that something is likely to be true
+pre im- | 拉丁文 in「在裡面」
+root ply | 拉丁文 plicare「摺」（經古法文 emplier）
+suf —
+ety 古法文 emplier「纏住、包含」，來自拉丁文 implicare「摺進去」，14 世紀進入英文。和 implication 同一家。
+mem 意思摺（ply）在話裡面（im）。說的人 imply，聽的人 infer。同根：reply、apply、multiply。
+col imply that | 暗示……
+col be implied | 被暗示
+col what are you implying? | 你這是什麼意思？
+syn suggest; hint; indicate
+ant state; express
+ex These results {imply} that the method works for adults as well. | 這些結果意味著這個方法對成人也有效。 | 論文：推論
+ex Are you {implying} that I'm always late? | 你是在暗示我老是遲到嗎？ | 日常：吵嘴
+
+@ objective
+deck academic-argue
+pos adj./n.
+uk əbˈdʒek.tɪv
+us əbˈdʒek.tɪv
+zh 客觀的；目標
+en based on facts rather than feelings or opinions; something you are trying to achieve
+pre ob- | 拉丁文 ob「在……前面」
+root ject | 拉丁文 jacere「丟」（過去分詞 jactus）
+suf -ive | 形容詞、名詞字尾
+ety 中世紀拉丁文 objectivus，來自 objectum「丟到眼前的東西」；「客觀的」意思在 19 世紀哲學裡定型，「目標」是軍事用語「要攻下的地點」來的。
+mem 丟（ject）在眼前（ob）的東西，大家都看得到：客觀。同根：project（往前丟）、reject（丟回去）、subject。反義 subjective。
+col objective evidence | 客觀證據
+col remain objective | 保持客觀
+col main objective | 主要目標
+syn impartial; neutral; goal
+ant subjective; biased
+ex Researchers must try to remain {objective}. | 研究人員必須盡量保持客觀。 | 論文：研究態度
+ex Our main {objective} this year is to reduce costs. | 我們今年的主要目標是降低成本。 | 職場：目標
+
+@ bias
+deck academic-argue
+pos n./v.
+uk ˈbaɪ.əs
+us ˈbaɪ.əs
+zh 偏見、偏差；使有偏見
+en an unfair preference for or against someone or something; a tendency in research results to be wrong in one direction
+pre —
+root bias | 法文 biais「斜的、歪的」
+suf —
+ety 法文 biais「斜線、傾斜」，16 世紀進入英文，原指保齡球（滾木球）因為重心不正而走歪；再往前的來源不確定，所以不拆。
+mem 球走「歪」了：判斷歪向一邊就是偏見。研究常說 selection bias（選樣偏差）、confirmation bias（確認偏誤）。
+col confirmation bias | 確認偏誤
+col selection bias | 選樣偏差
+col bias against | 對……的偏見
+syn prejudice; partiality; distortion
+ant fairness; neutrality
+ex The small sample may have introduced {bias} into the results. | 樣本太小可能讓結果產生偏差。 | 論文：研究限制
+ex We all have some {bias}, even if we don't notice it. | 我們每個人都有些偏見，即使自己沒察覺。 | 日常：反思
+
+@ premise
+deck academic-argue
+pos n.
+uk ˈprem.ɪs
+us ˈprem.ɪs
+zh 前提；（複數 premises）場所、建築物
+en an idea that you accept as true and use as the basis for an argument; (plural) the land and buildings of a business
+pre pre- | 拉丁文 prae「在前」
+root mis | 拉丁文 mittere「送、放」（過去分詞 missus）
+suf —
+ety 中世紀拉丁文 praemissa（propositio）「放在前面的命題」，14 世紀進入英文。「場所」的意思來自法律文件裡「前面提到的（房地產）」。
+mem 先放（mis）在前面（pre）的想法。同根：mission、promise（往前送出的話）、dismiss。
+col the basic premise | 基本前提
+col be based on the premise that | 基於……的前提
+col on the premises | 在店內、在場內
+syn assumption; basis; foundation
+ant conclusion
+ex The argument rests on the {premise} that people act rationally. | 這個論點建立在「人會理性行事」的前提上。 | 論文：分析論證
+ex Smoking is not allowed on the {premises}. | 本場所內禁止吸菸。 | 日常：告示
+
+@ coherent
+deck academic-argue
+pos adj.
+uk kəʊˈhɪə.rənt
+us koʊˈhɪr.ənt
+zh 有條理的、連貫的
+en clear and carefully thought out, with parts that fit together well
+pre co- | 拉丁文 com-「一起」
+root her | 拉丁文 haerere「黏著」
+suf -ent | 形容詞字尾
+ety 拉丁文 cohaerere「黏在一起」，16 世紀經法文進入英文。
+mem 各部分黏（her）在一起（co），不會散掉。和 hesitate、adhesive 同一個 haerere。寫作評分常看 coherence（連貫性）。
+col a coherent argument | 有條理的論點
+col coherent plan | 前後一致的計畫
+col barely coherent | 說話幾乎語無倫次
+syn logical; clear; consistent
+ant incoherent; confused
+ex Your essay needs a more {coherent} structure. | 你的文章需要更有條理的結構。 | 學校：寫作回饋
+ex He was so tired he could hardly give a {coherent} answer. | 他累到幾乎說不出一句有條理的話。 | 日常：疲勞
+
+@ accumulate
+deck academic-data
+pos v.
+uk əˈkjuː.mjə.leɪt
+us əˈkjuː.mjə.leɪt
+zh 累積、積累
+en to gradually get more of something over time
+pre ac- | 拉丁文 ad-「向」
+root cumul | 拉丁文 cumulus「一堆」
+suf -ate | 構成動詞
+ety 拉丁文 accumulare「堆起來」，16 世紀進入英文。
+mem 一直往（ac）上堆（cumul）。同根：cumulative（累計的）、cumulus（積雲：一團一團堆起來的雲）。
+col accumulate wealth | 累積財富
+col accumulate evidence | 累積證據
+col dust accumulates | 灰塵堆積
+syn gather; collect; build up
+ant disperse; reduce
+ex Evidence has {accumulated} over the past decade. | 過去十年證據不斷累積。 | 論文：文獻回顧
+ex Dust {accumulates} quickly if you don't clean. | 不打掃的話灰塵很快就會堆積。 | 日常：家務
+
+@ peak
+deck academic-data
+pos n./v./adj.
+uk piːk
+us piːk
+zh 高峰、頂點；達到高峰；尖峰的
+en the highest point or level of something; to reach the highest point
+pre —
+root peak | 英文 peak，可能是 pike「尖端」的變體，來源不確定
+suf —
+ety 16 世紀開始出現，可能和 pike（尖矛、尖頂）有關，但確切來源不明，所以這個字不拆。
+mem 想像山的「尖頂」。peak hours（尖峰時間）、off-peak（離峰）。
+col reach a peak | 達到高峰
+col peak at | 在……達到高峰
+col peak hours | 尖峰時段
+syn top; high point; maximum
+ant low point; trough
+ex Infections {peaked} in early January and then declined. | 感染人數在一月初達到高峰後下降。 | 論文：描述趨勢
+ex Avoid the MRT during {peak} hours if you can. | 可以的話避開尖峰時段搭捷運。 | 日常：交通
+
+@ ratio
+deck academic-data
+pos n.
+uk ˈreɪ.ʃi.əʊ
+us ˈreɪ.ʃi.oʊ
+zh 比率、比例
+en the relationship between two amounts, shown as two numbers
+pre —
+root rat | 拉丁文 ratio「計算、理性」，來自 reri「計算、認為」
+suf -io | 拉丁文名詞字尾
+ety 拉丁文 ratio「計算」，17 世紀進入英文當數學用語。同一個拉丁字也變成 reason（理由）、ration（配給）、rational（理性的）。
+mem 拉丁文的「計算」：算出兩個數之間的關係。和 reason、rational 是同一家。
+col the ratio of A to B | A 和 B 的比率
+col a high ratio | 比率很高
+col student-teacher ratio | 師生比
+syn proportion; rate; relationship
+ant —
+ex The {ratio} of men to women in the sample was 1:2. | 樣本中男女比例是一比二。 | 論文：描述樣本
+ex Small classes have a better student-teacher {ratio}. | 小班制的師生比比較好。 | 新聞：教育
+
+@ steady
+deck academic-data
+pos adj./v.
+uk ˈsted.i
+us ˈsted.i
+zh 穩定的、平穩的；使穩定
+en developing or happening at a regular, even rate; firmly fixed and not moving
+pre —
+root stead | 古英文 stede「地方、位置」
+suf -y | 形容詞字尾
+ety 16 世紀由 stead（位置，見 instead「在這個位置上」）加上 -y 組成：「站在原位不動的」。
+mem 一直待在原位（stead）。instead（在……的位置上＝代替）也是同一個 stead。
+col a steady increase | 穩定增加
+col steady growth | 穩定成長
+col hold it steady | 拿穩
+syn stable; constant; regular
+ant unsteady; erratic
+ex Sales showed {steady} growth over five years. | 銷售額五年來穩定成長。 | 論文：描述趨勢
+ex Can you hold the ladder {steady} for me? | 你可以幫我把梯子扶穩嗎？ | 日常：幫忙
+
+@ outcome
+deck academic-data
+pos n.
+uk ˈaʊt.kʌm
+us ˈaʊt.kʌm
+zh 結果、成果
+en the final result of an activity or process
+pre —
+root out + come | 英文複合字：out（出來）＋come（來）
+suf —
+ety 13 世紀已有，原意是「出來、出現」，19 世紀才普遍當「結果」。這是複合字，不能用拉丁字根拆。
+mem 最後「出來」（come out）的東西。醫學、教育論文常用 outcomes（成效指標）。
+col the final outcome | 最後的結果
+col health outcomes | 健康結果
+col a positive outcome | 好的結果
+syn result; consequence; effect
+ant cause
+ex We measured three {outcomes}: sleep, mood and test scores. | 我們測量三項結果：睡眠、情緒和考試成績。 | 論文：研究設計
+ex Whatever the {outcome}, I'm proud of you for trying. | 不管結果如何，你願意嘗試我就以你為榮。 | 日常：鼓勵
+
+@ distribution
+deck academic-data
+pos n.
+uk ˌdɪs.trɪˈbjuː.ʃən
+us ˌdɪs.trəˈbjuː.ʃən
+zh 分布；分配、分發；（商品）配送
+en the way something is shared out or spread over an area; the act of giving things to many people
+pre dis- | 拉丁文 dis-「分開、各處」
+root tribu | 拉丁文 tribuere「分配、給予」
+suf -tion | 名詞字尾
+ety 拉丁文 distributio「分配」，14 世紀經法文進入英文；統計學的「分布」是 19 世紀以後的用法。
+mem 分（tribu）到各處（dis）。和 contribute、attribute 同一個 tribuere。normal distribution 是常態分布。
+col normal distribution | 常態分布
+col the distribution of wealth | 財富分配
+col food distribution | 發放食物
+syn spread; allocation; delivery
+ant collection; concentration
+ex The {distribution} of scores was roughly normal. | 分數大致呈常態分布。 | 論文：統計
+ex Volunteers helped with food {distribution} after the flood. | 水災後志工幫忙發放食物。 | 新聞：救災

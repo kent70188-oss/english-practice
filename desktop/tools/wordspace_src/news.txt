@@ -1,0 +1,98 @@
+# 每日時事表達：每則一段。內容要查證過（寫來源和日期），說明和例句自己寫，不照抄新聞原文；立場中立。
+date 2026-12-08
+topic 美國第三季勞工生產力被大幅上修
+src Reuters，2026-12-08
+exp revise up / be revised higher | 上修（數據）
+note 官方數據公布後，常常會根據更完整的資料「修正」。往上修是 revise up 或 be revised higher，往下修是 revise down。新聞很常見，看財經新聞必懂。
+ex Growth for the third quarter was {revised up} to 3%. | 第三季成長率被上修到 3%。
+
+date 2026-12-09
+topic 巴拉圭暴風雨造成首都大規模停電
+src Reuters，2026-12-09
+exp knock out power | 造成停電
+note knock out 原本是「擊倒」，用在電力就是「把電打掉」。也可以說 cause a blackout、leave … without power。颱風季在台灣也用得到。
+ex The storm {knocked out power} to thousands of homes. | 暴風雨讓好幾千戶停電。
+
+date 2026-12-11
+topic 美國參議院通過臨時撥款法案，避免政府週末停擺
+src Reuters，2026-12-11
+exp stopgap bill / avert a shutdown | 臨時撥款法案／避免政府停擺
+note stopgap 是「暫時補洞的東西」，stopgap bill 是先撐一段時間的臨時法案。avert 是「避開（壞事）」，比 avoid 正式，新聞很愛用。
+ex Lawmakers passed a {stopgap bill} to keep the government open. | 議員通過臨時法案，讓政府繼續運作。
+
+date 2026-12-12
+topic 聯合國水資源會議在阿布達比閉幕，各國承諾數十億美元資金
+src Reuters，2026-12-10
+exp financing commitments | 資金承諾
+note commitment 是「承諾」，financing commitments 是各國「答應要出的錢」。新聞常提醒：承諾不等於真的撥款，所以會看到 pledges（認捐）和 delivered（實際到位）的對比。
+ex The conference drew billions of dollars in {financing commitments}. | 這場會議吸引了數十億美元的資金承諾。
+
+date 2026-12-13
+topic 報告：記憶體晶片價格預計從 2028 年起下滑，因為供給超過需求
+src Reuters，2026-12-15
+exp supply outpaces demand | 供過於求
+note outpace 是「跑得比……快」，supply outpaces demand 就是「供給成長得比需求快」，價格通常會跌。反過來 demand outpaces supply 是供不應求。
+ex Prices usually fall when {supply outpaces demand}. | 供過於求的時候，價格通常會下跌。
+
+date 2026-12-14
+topic 二十國集團（G20）峰會在美國邁阿密舉行
+src Geopolitical Monitor，2026-12；Reuters，2026-12-15
+exp host a summit | 主辦峰會
+note host 當動詞是「主辦、當東道主」：host a summit / the Olympics / a party。summit 原意是山頂，見詞庫 summit。
+ex The country will {host a summit} on climate next year. | 這個國家明年將主辦氣候峰會。
+
+date 2026-12-15
+topic 烏克蘭和俄羅斯各交換 500 名戰俘
+src Reuters，2026-12-15
+exp prisoner swap / exchange | 交換戰俘、換囚
+note swap 是口語的「交換」，新聞標題愛用短字：swap 比 exchange 短。POW 是 prisoner of war（戰俘）的縮寫。
+ex The two countries carried out a {prisoner swap} on Monday. | 兩國星期一進行了換俘。
+
+date 2026-12-15
+topic 美銀調查：全球投資人 12 月仍偏樂觀，儘管擔心 AI 泡沫
+src Reuters，2026-12-15
+exp bullish / bearish | 看漲、樂觀／看跌、悲觀
+note 股市用牛（bull，牛角往上頂）代表看漲，熊（bear，熊掌往下拍）代表看跌。bullish 也可以用在日常：I'm bullish about this plan（我很看好這個計畫）。
+ex Investors remain {bullish} despite fears of an AI bubble. | 儘管擔心 AI 泡沫，投資人依然看漲。
+
+date 2026-12-16
+topic 歐洲央行預期在 12 月 17 日升息
+src Reuters 經濟學家調查，2026-12-09
+exp hike rates / raise interest rates | 升息
+note hike 原本是「健行、往上走」，新聞用 hike 表示「調漲」（rate hike、price hike）。降息是 cut rates，按兵不動是 hold rates steady。
+ex The central bank is expected to {hike rates} again next quarter. | 預料央行下一季會再升息。
+
+date 2026-12-17
+topic 世界氣象組織：超強聖嬰現象將延續到 2027 年
+src Reuters，2026-12
+exp persist into | 持續到……
+note persist 是「持續存在」（per-「徹底」＋sistere「站」），persist into 2027 是「一直延續到 2027 年」。常和天氣、問題、症狀連用。
+ex Experts say the dry weather could {persist into} next spring. | 專家說乾燥天氣可能持續到明年春天。
+
+date 2026-12-18
+topic 無國界記者：今年遇害記者人數是 20 年來最低
+src Reuters，2026-12
+exp the lowest in two decades | 二十年來最低
+note 新聞很愛用 decade（十年）：the lowest in two decades、a three-decade high（三十年來最高）。也常說 record low / record high（歷史新低／新高）。
+ex Unemployment fell to {the lowest in two decades}. | 失業率降到二十年來最低。
+
+date 2026-12-19
+topic 國際航空運輸協會：主要市場航空燃油庫存仍接近歷史低點
+src Reuters，2026-12-08
+exp near historic lows | 接近歷史低點
+note historic low 是「歷史低點」，和上一則 record low 意思接近。inventory / stocks 在這裡是「庫存」，不是股票。
+ex Water levels in the reservoir are {near historic lows}. | 水庫水位接近歷史低點。
+
+date 2026-12-20
+topic 美國 10 月貿易逆差大幅擴大，進口創新高
+src Reuters，2026-12-08
+exp the trade deficit widened | 貿易逆差擴大
+note deficit 是「赤字、逆差」（花的比賺的多），反義是 surplus（盈餘、順差）。差距變大用 widen，變小用 narrow。
+ex {The trade deficit widened} as imports hit a record. | 進口創新高，貿易逆差擴大。
+
+date 2026-12-21
+topic 美國那斯達克 100 指數成分股調整，新公司加入
+src Reuters，2026-12-11
+exp join an index / be added to an index | 被納入（股價）指數
+note 股價指數會定期調整成分股：公司「被納入」叫 be added to / join the index，「被剔除」叫 be removed from / drop out of the index。
+ex The company will {join the index} later this month. | 這家公司本月稍晚將被納入指數。

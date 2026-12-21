@@ -1,0 +1,400 @@
+# 日常：第二批
+@ tolerate
+deck daily-talk
+pos v.
+uk ˈtɒl.ər.eɪt
+us ˈtɑː.lə.reɪt
+zh 容忍、忍受；（身體）耐受
+en to accept something unpleasant without complaining; to allow behavior you do not like
+pre —
+root toler | 拉丁文 tolerare「承受、忍耐」
+suf -ate | 構成動詞
+ety 拉丁文 tolerare「扛著、忍受」，16 世紀進入英文。
+mem 把重擔扛（toler）著不放下。名詞 tolerance（包容、耐受度），lactose intolerance 是乳糖不耐症。
+col can't tolerate | 無法忍受
+col tolerate pain | 忍受疼痛
+col zero tolerance | 零容忍
+syn put up with; bear; stand
+ant reject; forbid
+ex I can't {tolerate} people talking loudly in the cinema. | 我受不了有人在電影院大聲講話。 | 日常：抱怨
+ex Some plants {tolerate} cold weather better than others. | 有些植物比較耐寒。 | 生活：園藝
+
+@ distract
+deck daily-talk
+pos v.
+uk dɪˈstrækt
+us dɪˈstrækt
+zh 使分心
+en to take someone's attention away from what they are doing
+pre dis- | 拉丁文 dis-「分開、離開」
+root tract | 拉丁文 trahere「拉」（過去分詞 tractus）
+suf —
+ety 拉丁文 distrahere「往不同方向拉」，14 世紀進入英文。
+mem 把注意力往別的方向拉（tract）開（dis）。同根：attract（拉過來）、tractor（拉車的機器）、extract。
+col distract someone from | 讓某人從……分心
+col easily distracted | 很容易分心
+col a distraction | 讓人分心的東西
+syn divert; sidetrack
+ant focus; concentrate
+ex Turn off your phone so it doesn't {distract} you. | 把手機關掉，才不會害你分心。 | 日常：讀書
+ex He told a joke to {distract} the kids from the needle. | 他講笑話讓孩子們不去注意針頭。 | 日常：看醫生
+
+@ regret
+deck daily-talk
+pos v./n.
+uk rɪˈɡret
+us rɪˈɡret
+zh 後悔、遺憾；後悔（名詞）
+en to feel sorry about something you did or did not do; (formal) to be sorry to tell someone something
+pre re- | 古法文字首 re-
+root gret | 古法文 regreter「哀悼死者」的後半，來源說法不一
+suf —
+ety 古法文 regreter「哀悼、惋惜」，14 世紀進入英文。後半部的來源學界沒有定論（有人認為來自日耳曼語「哭」的字），所以這個字不建議硬拆。
+mem 記片語最有用：regret doing（後悔做了）、regret to say（很遺憾地說）。
+col regret doing | 後悔做了……
+col we regret to inform you | 很遺憾通知您
+col no regrets | 不後悔
+syn be sorry; feel bad
+ant be glad
+ex I {regret} not studying harder in high school. | 我後悔高中沒有更用功。 | 日常：回顧
+ex We {regret} to inform you that the event has been cancelled. | 很遺憾通知您，活動已取消。 | 職場：正式通知
+
+@ impress
+deck daily-talk
+pos v.
+uk ɪmˈpres
+us ɪmˈpres
+zh 使印象深刻、使欽佩
+en to make someone admire or respect you
+pre im- | 拉丁文 in「在……上」
+root press | 拉丁文 premere「壓」（過去分詞 pressus）
+suf —
+ety 拉丁文 imprimere「壓在上面、蓋印」，14 世紀進入英文；從「蓋印」引申成「在心裡留下印子」。
+mem 壓（press）在心上（im）留下印記。同根：express（壓出來）、depress（往下壓）、print。名詞 impression。
+col be impressed by / with | 對……印象深刻
+col try to impress | 想給人好印象
+col impress on someone | 讓某人牢記
+syn amaze; move; inspire
+ant disappoint
+ex I was really {impressed} by her English. | 她的英文讓我很佩服。 | 日常：稱讚
+ex He's just trying to {impress} his boss. | 他只是想在老闆面前表現。 | 職場：吐槽
+
+@ persuade
+deck daily-talk
+pos v.
+uk pəˈsweɪd
+us pɚˈsweɪd
+zh 說服、勸
+en to make someone agree to do or believe something by giving good reasons
+pre per- | 拉丁文 per「徹底」
+root suad | 拉丁文 suadere「勸告、使喜歡」
+suf —
+ety 拉丁文 persuadere「徹底勸服」，16 世紀進入英文。
+mem 徹底（per）勸（suad）到對方點頭。反義 dissuade（勸阻）。名詞 persuasion、形容詞 persuasive（有說服力的）。
+col persuade someone to | 說服某人去……
+col try to persuade | 試著說服
+col persuade someone that | 讓某人相信……
+syn convince; talk into
+ant dissuade; discourage
+ex I finally {persuaded} my dad to try sushi. | 我終於說服我爸試吃壽司。 | 日常：家人
+ex The essay tries to {persuade} readers that cities need more trees. | 這篇文章想說服讀者城市需要更多樹。 | 寫作：論說文
+
+@ admire
+deck daily-talk
+pos v.
+uk ədˈmaɪər
+us ədˈmaɪɚ
+zh 欽佩、欣賞；讚嘆地看
+en to respect someone for what they have done; to look at something with pleasure
+pre ad- | 拉丁文 ad「向、對」
+root mir | 拉丁文 mirari「驚奇」
+suf —
+ety 拉丁文 admirari「對……感到驚奇」，16 世紀進入英文。
+mem 對著（ad）它驚奇（mir）。同根：miracle（奇蹟）、mirror（讓人驚奇地看自己）、mirage（海市蜃樓）。
+col admire someone for | 因為……欽佩某人
+col greatly admire | 非常欽佩
+col admire the view | 欣賞風景
+syn respect; look up to; appreciate
+ant despise; look down on
+ex I really {admire} how calm she is under pressure. | 我很佩服她在壓力下還那麼冷靜。 | 日常：稱讚
+ex We stopped to {admire} the sunset. | 我們停下來欣賞夕陽。 | 日常：旅遊
+
+@ patient
+deck daily-talk
+pos adj./n.
+uk ˈpeɪ.ʃənt
+us ˈpeɪ.ʃənt
+zh 有耐心的；病人
+en able to wait calmly without getting annoyed; (n.) a person receiving medical care
+pre —
+root pati | 拉丁文 pati「承受、受苦」
+suf -ent | 形容詞、名詞字尾
+ety 拉丁文 patiens「忍受的」，14 世紀經法文進入英文。「有耐心的」和「病人」都是「在承受」的人。
+mem 承受（pati）的人：耐心等的人、受病痛的人。同根：passion（原意是受苦）、compatible（能一起承受的）。反義 impatient。
+col be patient with | 對……有耐心
+col a patient teacher | 有耐心的老師
+col hospital patients | 住院病人
+syn tolerant; calm
+ant impatient
+ex Please be {patient}; your order will arrive soon. | 請耐心等候，您的餐點很快就到。 | 日常：服務
+ex The doctor sees about forty {patients} a day. | 這位醫生一天看大約四十個病人。 | 日常：醫療
+
+@ generous
+deck daily-talk
+pos adj.
+uk ˈdʒen.ər.əs
+us ˈdʒen.ɚ.əs
+zh 慷慨的、大方的；（份量）充足的
+en willing to give money, help or time; larger than usual
+pre —
+root gener | 拉丁文 genus「出身、種族」
+suf -ous | 形容詞字尾
+ety 拉丁文 generosus「出身高貴的」，16 世紀經法文進入英文；從「貴族的」引申成「貴族應有的大方」。
+mem 出身（gener）好的人應該大方。同根：gene、general、generation。
+col generous with | 對……很大方
+col a generous offer | 很優渥的條件
+col a generous portion | 份量很足
+syn kind; giving; ample
+ant mean; stingy
+ex It's very {generous} of you to pay for dinner. | 你請吃晚餐真是太大方了。 | 日常：道謝
+ex The restaurant serves {generous} portions. | 這家餐廳份量很大。 | 日常：吃飯
+
+@ mutual
+deck daily-talk
+pos adj.
+uk ˈmjuː.tʃu.əl
+us ˈmjuː.tʃu.əl
+zh 互相的、共同的
+en felt or done by two or more people toward each other; shared by two or more people
+pre —
+root mut | 拉丁文 mutuus「互相的、借來的」，和 mutare「交換」有關
+suf -al | 形容詞字尾
+ety 拉丁文 mutuus「互相交換的」，15 世紀經法文進入英文。
+mem 互相交換（mut）的。和 commute（交換位置）同一個 mut。
+col mutual friend | 共同的朋友
+col mutual respect | 互相尊重
+col mutual benefit | 互惠
+syn shared; common; reciprocal
+ant one-sided
+ex We met through a {mutual} friend. | 我們是透過共同的朋友認識的。 | 日常：交友
+ex A good team needs {mutual} trust. | 好的團隊需要互相信任。 | 職場：團隊
+
+@ interrupt
+deck daily-talk
+pos v.
+uk ˌɪn.təˈrʌpt
+us ˌɪn.təˈrʌpt
+zh 打斷、插嘴；中斷
+en to stop someone while they are speaking; to stop something for a short time
+pre inter- | 拉丁文 inter「在……之間」
+root rupt | 拉丁文 rumpere「破、斷」（過去分詞 ruptus）
+suf —
+ety 拉丁文 interrumpere「從中間打斷」，15 世紀進入英文。
+mem 從中間（inter）弄斷（rupt）。同根：erupt（爆發）、bankrupt（破產）、corrupt。
+col sorry to interrupt | 抱歉打斷一下
+col interrupt someone | 打斷某人
+col be interrupted by | 被……中斷
+syn cut in; disrupt; break off
+ant continue
+ex Sorry to {interrupt}, but your taxi is here. | 抱歉打斷一下，你的計程車到了。 | 日常：禮貌插話
+ex The game was {interrupted} by heavy rain. | 比賽因大雨中斷。 | 新聞：運動
+
+@ appointment
+deck daily-life
+pos n.
+uk əˈpɔɪnt.mənt
+us əˈpɔɪnt.mənt
+zh 預約、約會（看診、洽公）；任命
+en an arrangement to meet someone at a particular time; the act of choosing someone for a job
+pre ap- | 拉丁文 ad-「向」
+root point | 拉丁文 punctum「點」（經古法文 apointier「安排妥當」）
+suf -ment | 名詞字尾
+ety 古法文 apointier「約定、安排好」，最早來自拉丁文 punctum「點」：把時間定在某一點上。15 世紀進入英文。
+mem 把時間定在某個點（point）。注意：appointment 多半是看醫生、洽公的預約；朋友約會說 plans 或 date。
+col make an appointment | 預約
+col have an appointment | 有約
+col cancel an appointment | 取消預約
+syn booking; meeting; nomination
+ant —
+ex I have a dentist {appointment} at ten. | 我十點要看牙醫。 | 日常：看診
+ex She was congratulated on her {appointment} as director. | 大家恭喜她被任命為主管。 | 職場：人事
+
+@ register
+deck daily-life
+pos v./n.
+uk ˈredʒ.ɪ.stər
+us ˈredʒ.ə.stɚ
+zh 登記、註冊；登記簿、名冊；收銀機
+en to put your name on an official list; an official list of names
+pre re- | 拉丁文 re-「回、再」
+root gist | 拉丁文 gerere「帶、記錄」（過去分詞 gestus）
+suf —
+ety 中世紀拉丁文 registrum「登記簿」，來自 regesta「記錄下來的事」（re＋gerere）。14 世紀經法文進入英文。
+mem 把事情帶回來（re＋gest）寫進本子。同根：suggest、digest。
+col register for | 報名、註冊……
+col register online | 線上登記
+col cash register | 收銀機
+syn sign up; enroll; record
+ant —
+ex You need to {register} before the course starts. | 課程開始前你要先報名。 | 日常：報名
+ex Please {register} your new phone with the warranty service. | 請為新手機登記保固。 | 日常：購物
+
+@ refund
+deck daily-life
+pos n./v.
+uk n. ˈriː.fʌnd；v. rɪˈfʌnd
+us n. ˈriː.fʌnd；v. rɪˈfʌnd
+zh 退款；退款（動詞）
+en money that is given back to you; to give back money
+pre re- | 拉丁文 re-「回」
+root fund | 拉丁文 fundere「倒、流」
+suf —
+ety 拉丁文 refundere「倒回去」，14 世紀進入英文；把錢「倒回」給付錢的人。
+mem 把錢倒（fund）回去（re）。同根：confuse（倒在一起）、refuse（倒回去＝拒絕）。名詞重音在前、動詞在後。
+col get a refund | 拿到退款
+col full refund | 全額退款
+col ask for a refund | 要求退款
+syn reimbursement; repay; pay back
+ant charge
+ex Can I get a {refund} if it doesn't fit? | 如果不合身可以退款嗎？ | 日常：購物
+ex The airline agreed to {refund} our tickets. | 航空公司同意退我們的機票錢。 | 日常：旅行
+
+@ expense
+deck daily-life
+pos n.
+uk ɪkˈspens
+us ɪkˈspens
+zh 費用、開銷；（公司）報帳的費用
+en the cost of something; money spent on something
+pre ex- | 拉丁文 ex「出去」
+root pens | 拉丁文 pendere「秤、付錢」（過去分詞 pensus）
+suf —
+ety 晚期拉丁文 expensa「付出去的錢」，14 世紀經法文進入英文。古代用秤秤金屬付錢，所以「秤」和「付」是同一個字。
+mem 秤（pens）出去（ex）的錢。同根：expensive、spend（expend 縮短）、pension（退休金）。
+col living expenses | 生活費
+col at the expense of | 以……為代價
+col travel expenses | 差旅費
+syn cost; spending; outlay
+ant income; profit
+ex Rent is my biggest monthly {expense}. | 房租是我每個月最大的開銷。 | 日常：理財
+ex The company covers all travel {expenses}. | 公司負擔所有差旅費。 | 職場：出差
+
+@ install
+deck daily-life
+pos v.
+uk ɪnˈstɔːl
+us ɪnˈstɑːl
+zh 安裝；就任
+en to put a machine, program or system in place and make it ready to use
+pre in- | 拉丁文 in「在……裡」
+root stall | 中世紀拉丁文 stallum「座位」（來自日耳曼語）
+suf —
+ety 中世紀拉丁文 installare「讓人坐上職位的座位」，指任命神職人員；15 世紀進入英文，後來引申為「把機器放到位」。
+mem 讓它坐進（in）自己的位子（stall）。名詞 installation（安裝），分期付款 instalment 也有「分批放進去」的意思。
+col install an app | 安裝 app
+col install software | 安裝軟體
+col have something installed | 請人安裝
+syn set up; put in; fit
+ant uninstall; remove
+ex You need to {install} the update before restarting. | 重新開機前你要先安裝更新。 | 日常：電腦
+ex We're having solar panels {installed} next week. | 我們下週要請人裝太陽能板。 | 日常：居家
+
+@ purchase
+deck daily-life
+pos n./v.
+uk ˈpɜː.tʃəs
+us ˈpɝː.tʃəs
+zh 購買；購買的東西
+en to buy something (formal); something that you have bought
+pre pur- | 古法文 pur-（拉丁文 pro-「為了、向前」）
+root chase | 古法文 chacier「追趕」
+suf —
+ety 盎格魯法文 purchacer「設法取得」：先「追（chase）」到手才算買到。13 世紀進入英文。比 buy 正式，常用在收據、合約、網站。
+mem 追（chase）著要到手（pur-）。注意唸法：最後是 /tʃəs/，不唸 chase。
+col make a purchase | 購買
+col proof of purchase | 購買證明
+col purchase online | 網路購買
+syn buy; acquisition
+ant sell; sale
+ex Keep your receipt as proof of {purchase}. | 請保留收據作為購買證明。 | 日常：購物
+ex Tickets can be {purchased} at the station. | 票可以在車站購買。 | 日常：公告
+
+@ renew
+deck daily-life
+pos v.
+uk rɪˈnjuː
+us rɪˈnuː
+zh 續約、更新；重新開始
+en to extend the period for which something is valid; to begin something again
+pre re- | 拉丁文字首 re-「再」
+root new | 英文 new「新的」
+suf —
+ety 14 世紀由拉丁字首 re- 加上英文 new 組成，是混合字（一半拉丁、一半英文本土字）。
+mem 再（re）變新（new）。renew a passport、renew a lease、renew a subscription。
+col renew a passport | 換發護照
+col renew a contract | 續約
+col renew a subscription | 續訂
+syn extend; update; restart
+ant cancel; let expire
+ex My passport expires soon, so I need to {renew} it. | 我的護照快到期了，要去換新的。 | 日常：辦證件
+ex They decided not to {renew} his contract. | 他們決定不跟他續約。 | 職場：合約
+
+@ accommodation
+deck daily-life
+pos n.
+uk əˌkɒm.əˈdeɪ.ʃən
+us əˌkɑː.məˈdeɪ.ʃən
+zh 住宿、住處；（美式）配合、通融
+en a place to live or stay; (US) a change made to help someone
+pre ac- | 拉丁文 ad-「向」
+root commod | 拉丁文 commodus「合適的、方便的」（com＋modus「尺度」）
+suf -ation | 名詞字尾
+ety 拉丁文 accommodare「使合適」，17 世紀進入英文；讓人住得「合適」就是住宿。英式多用不可數 accommodation，美式常用複數 accommodations。
+mem 讓你住得「剛好合適」（commod）。拼字訣竅：兩個 c、兩個 m。
+col find accommodation | 找住處
+col student accommodation | 學生宿舍
+col cheap accommodation | 便宜的住宿
+syn housing; lodging; place to stay
+ant —
+ex The price includes flights and {accommodation}. | 價格包含機票和住宿。 | 日常：旅遊
+ex It's hard to find {accommodation} near the university. | 學校附近很難找到住處。 | 日常：租屋
+
+@ emergency
+deck daily-life
+pos n.
+uk ɪˈmɜː.dʒən.si
+us ɪˈmɝː.dʒən.si
+zh 緊急情況
+en a sudden dangerous situation that needs quick action
+pre e- | 拉丁文 ex-「出來」
+root merg | 拉丁文 mergere「沉入、浸」
+suf -ency | 名詞字尾
+ety 拉丁文 emergere「從水裡冒出來」，英文 emerge（出現）；17 世紀出現 emergency「突然冒出來的事」。
+mem 突然從水裡冒出（e-＋merg）來的事。同根：emerge、merge（合併：沉在一起）。
+col in an emergency | 緊急的時候
+col emergency exit | 緊急出口
+col emergency room | 急診室
+syn crisis; urgent situation
+ant —
+ex In an {emergency}, call 119. | 緊急時請撥 119。 | 日常：安全
+ex Sorry, I have to leave; it's a family {emergency}. | 抱歉我得先走，家裡有急事。 | 日常：臨時有事
+
+@ insurance
+deck daily-life
+pos n.
+uk ɪnˈʃɔː.rəns
+us ɪnˈʃʊr.əns
+zh 保險
+en an arrangement in which you pay a company regularly and it pays you if something bad happens
+pre in- | 古法文 en-「使」
+root sure | 古法文 seur「安全的、確定的」，來自拉丁文 securus
+suf -ance | 名詞字尾
+ety 古法文 enseurer「使確定」，英文 ensure / insure 都由此而來；insurance 15 世紀出現，17 世紀才專指「保險」。
+mem 讓你（in）安心（sure）。和 secure、assure、ensure 同一家。
+col travel insurance | 旅遊保險
+col health insurance | 健康保險
+col insurance policy | 保單
+syn cover; protection
+ant —
+ex Don't forget to buy travel {insurance}. | 別忘了買旅遊保險。 | 日常：出國
+ex Does your {insurance} cover dental care? | 你的保險有包含牙科嗎？ | 日常：醫療

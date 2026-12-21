@@ -1,0 +1,406 @@
+# 學術：研究與方法
+@ hypothesis
+deck academic-method
+pos n.
+uk haɪˈpɒθ.ə.sɪs
+us haɪˈpɑː.θə.sɪs
+zh 假設、假說（複數 hypotheses）
+en an idea or explanation that has not yet been proved and that a study is designed to test
+pre hypo- | 希臘文 hypo「在……下面」
+root thesis | 希臘文 thesis「放置」，來自 tithenai「放」
+suf —
+ety 來自希臘文 hypothesis「放在下面的東西」，也就是推論的基礎；16 世紀經拉丁文進入英文。複數照希臘文規則改成 -es：hypotheses。
+mem thesis 是「放下的主張」（論文也叫 thesis）；hypo- 在下面：放在研究底下、還沒證實的想法。同組：hypodermic（皮下的）、antithesis（對立面）。
+col test a hypothesis | 檢驗假設
+col support the hypothesis | 支持這個假設
+col reject the hypothesis | 推翻假設
+col null hypothesis | 虛無假設
+syn theory; assumption; proposition
+ant fact; proof
+ex The results support the {hypothesis} that sleep improves memory. | 結果支持「睡眠能增進記憶」的假設。 | 論文：研究結果
+ex My {hypothesis} is that the cat broke the vase, not the dog. | 我的推測是：花瓶是貓打破的，不是狗。 | 日常：半開玩笑的推測
+
+@ methodology
+deck academic-method
+pos n.
+uk ˌmeθ.əˈdɒl.ə.dʒi
+us ˌmeθ.əˈdɑː.lə.dʒi
+zh 研究方法、方法論
+en the set of methods and principles used to carry out a piece of research
+pre —
+root method | 希臘文 methodos「追尋的路」：meta「在……之後」＋hodos「路」
+suf -ology | 希臘文 -logia「研究、學問」
+ety method 來自希臘文 methodos「追著走的路」，引申為有系統的做法；加上 -ology（……學）就是「對方法的說明」。19 世紀開始常用在學術寫作。
+mem -ology 都是「……學」：biology、psychology；method-ology 就是「方法的說明」。hodos「路」也出現在 exodus（出走：走出去的路）。
+col research methodology | 研究方法
+col describe the methodology | 說明研究方法
+col a flawed methodology | 有瑕疵的研究方法
+syn approach; procedure; methods
+ant —
+ex Section 3 explains the {methodology} used to collect the interview data. | 第三節說明收集訪談資料所用的研究方法。 | 論文：章節介紹
+ex Critics questioned the poll's {methodology}, saying the sample was too small. | 批評者質疑這份民調的方法，說樣本太小。 | 新聞：質疑民調
+
+@ sample
+deck academic-method
+pos n./v.
+uk ˈsɑːm.pəl
+us ˈsæm.pəl
+zh 樣本、樣品；試吃、取樣
+en a small group or amount chosen to show what the whole group or substance is like
+pre —
+root sample | 古法文 essample，來自拉丁文 exemplum「例子」
+suf —
+ety sample 是 example 的縮短形：古法文 essample 掉了開頭的音，變成 sample。拉丁文 exemplum 原本是 ex-「出來」＋emere「拿」，「拿出來給人看的那一個」。在現代英文裡 sample 已經不能再拆。
+mem 記成「example 的兄弟」：拿一個出來當 example，就是 sample。
+col a random sample | 隨機樣本
+col a sample size of 200 | 樣本數 200
+col a free sample | 免費試用品
+col take a blood sample | 抽血樣本
+syn specimen; example; selection
+ant whole; population
+ex We surveyed a random {sample} of 1,200 adults. | 我們隨機抽樣調查了 1,200 名成年人。 | 論文：抽樣方法
+ex The supermarket was giving out free {samples} of cheese. | 超市在發免費試吃的起司。 | 日常：試吃
+
+@ variable
+deck academic-method
+pos n./adj.
+uk ˈveə.ri.ə.bəl
+us ˈver.i.ə.bəl
+zh 變數、變項；多變的、可變的
+en a factor that can change in an experiment or situation; (adj.) likely to change often
+pre —
+root vari | 拉丁文 varius「各式各樣的」、variare「改變」
+suf -able | 「可以……的」
+ety 來自拉丁文 variabilis「會變的」，14 世紀經法文進入英文；當名詞「變數」是 19 世紀數學、科學的用法。
+mem vary（改變）＋able（可以）＝可以變的。同根：various、variety、variation。
+col independent variable | 自變項
+col dependent variable | 依變項
+col control for a variable | 控制某個變項
+col variable weather | 多變的天氣
+syn factor; changeable; inconsistent
+ant constant; stable
+ex Age and income were treated as control {variables}. | 年齡和收入被當作控制變項。 | 論文：研究設計
+ex The weather in Taipei is very {variable} in spring. | 台北春天的天氣很多變。 | 日常：天氣
+
+@ analyze
+deck academic-method
+pos v.
+uk ˈæn.əl.aɪz
+us ˈæn.əl.aɪz
+zh 分析
+en to examine something carefully, often by looking at its parts, in order to understand or explain it
+pre ana- | 希臘文 ana「徹底、從頭到尾」
+root ly | 希臘文 lyein「鬆開、分解」
+suf -ize | 構成動詞（英式拼成 analyse）
+ety 從名詞 analysis（希臘文 analusis「拆開」）倒推出的動詞，16～17 世紀經法文進入英文。英式拼法 analyse 比較貼近原本的 -lyse。
+mem 把整體「鬆開」成小塊來看。同根：paralysis（癱瘓：身體鬆掉）、catalyst（催化劑：讓反應鬆開進行）。
+col analyze data | 分析資料
+col analyze the results | 分析結果
+col carefully analyze | 仔細分析
+syn examine; evaluate; break down
+ant synthesize
+ex We {analyzed} the data using a simple regression model. | 我們用簡單的迴歸模型分析資料。 | 論文：分析方法
+ex Stop trying to {analyze} every word he says. | 別再分析他說的每一個字了。 | 日常：過度解讀
+
+@ assess
+deck academic-method
+pos v.
+uk əˈses
+us əˈses
+zh 評估、評定
+en to judge or decide the amount, value, quality or importance of something
+pre as- | 拉丁文 ad-「到、向」（在 s 前面變成 as-）
+root sess | 拉丁文 sedere「坐」（過去分詞 sessus）
+suf —
+ety 拉丁文 assidere「坐在旁邊」指坐在法官旁邊協助判斷的人；中世紀拉丁文 assessare 變成「核定稅額」，再引申成「評估」。
+mem 坐（sess）在旁邊（as-）仔細看再下判斷。同根：session（坐下來開的會）、obsess（一直坐在心上）。
+col assess the impact | 評估影響
+col assess the risk | 評估風險
+col difficult to assess | 很難評估
+syn evaluate; judge; estimate
+ant ignore; overlook
+ex The study {assessed} the impact of screen time on children's sleep. | 這項研究評估了螢幕使用時間對兒童睡眠的影響。 | 論文：研究目的
+ex Doctors are still {assessing} how badly he was hurt. | 醫生還在評估他傷得多重。 | 新聞：受傷報導
+
+@ conduct
+deck academic-method
+pos v./n.
+uk v. kənˈdʌkt；n. ˈkɒn.dʌkt
+us v. kənˈdʌkt；n. ˈkɑːn.dʌkt
+zh 進行、執行（研究、調查）；行為、舉止
+en (v.) to organize and carry out an activity; (n.) the way someone behaves
+pre con- | 拉丁文 com-「一起」
+root duct | 拉丁文 ducere「帶領」（過去分詞 ductus）
+suf —
+ety 拉丁文 conducere「一起帶領」，經古法文進入英文。動詞重音在後、名詞重音在前，是英文雙音節字常見的規則（record、present 也一樣）。
+mem 把大家「一起帶著走」：帶領一場研究就是 conduct。同根：conductor（指揮）、introduce、produce、educate。
+col conduct research | 進行研究
+col conduct a survey | 做問卷調查
+col conduct an interview | 進行訪談
+col code of conduct | 行為準則
+syn carry out; perform; behavior
+ant —
+ex The interviews were {conducted} in Mandarin and later translated. | 訪談用華語進行，之後再翻譯。 | 論文：資料收集
+ex The company has a strict code of {conduct} for staff. | 這家公司對員工有嚴格的行為準則。 | 職場：規定
+
+@ participant
+deck academic-method
+pos n.
+uk pɑːˈtɪs.ɪ.pənt
+us pɑːrˈtɪs.ə.pənt
+zh 參與者、受試者
+en a person who takes part in an activity or a study
+pre —
+root part + cip | 拉丁文 pars「部分」＋capere「拿」：拿一份
+suf -ant | 「……的人」
+ety 來自拉丁文 participare「分到一份」，由 pars（部分）和 capere（拿）組成；participant 是「拿一份的人」，15 世紀進入英文。論文裡現在多用 participants，比 subjects 尊重受試者。
+mem part（一份）＋cip（拿）＋ant（人）：拿一份、參一腳的人。capere 也在 capture、capacity、receive 裡。
+col study participants | 研究參與者
+col recruit participants | 招募受試者
+col active participant | 積極參與的人
+syn subject; member; contributor
+ant observer; spectator
+ex All {participants} gave written consent before the study began. | 所有受試者在研究開始前都簽了書面同意書。 | 論文：研究倫理
+ex She was an active {participant} in the class discussion. | 她在課堂討論中很積極參與。 | 學校：課堂
+
+@ empirical
+deck academic-method
+pos adj.
+uk ɪmˈpɪr.ɪ.kəl
+us ɪmˈpɪr.ɪ.kəl
+zh 實證的、以觀察或實驗為根據的
+en based on what is seen, measured or experienced rather than on theory alone
+pre em- | 希臘文 en「在……裡」（在 p 前變 em）
+root peir | 希臘文 peira「嘗試、經驗」
+suf -ical | 形容詞字尾
+ety 希臘文 empeirikos「靠經驗的」，原本指古希臘一派只靠臨床經驗、不靠理論的醫生；16 世紀進入英文，後來成為科學研究的重要用語。
+mem 在（em-）嘗試（peira）裡得到的知識。同根：experience、experiment、expert 都有「試」的意思（拉丁文 periri）。
+col empirical evidence | 實證證據
+col empirical study | 實證研究
+col empirical data | 實證資料
+syn observed; experimental; evidence-based
+ant theoretical; speculative
+ex There is little {empirical} evidence that the policy reduced crime. | 幾乎沒有實證證據顯示這項政策減少了犯罪。 | 論文：文獻回顧
+ex Is that just a feeling, or do you have {empirical} proof? | 那只是你的感覺，還是你有實際的證據？ | 日常：吐槽朋友
+
+@ criterion
+deck academic-method
+pos n.
+uk kraɪˈtɪə.ri.ən
+us kraɪˈtɪr.i.ən
+zh 標準、準則（複數 criteria）
+en a standard by which you judge, decide about or deal with something
+pre —
+root cri | 希臘文 krinein「判斷、分開」
+suf -terion | 希臘文表示「工具、用來……的東西」
+ety 希臘文 kriterion「用來判斷的工具」，17 世紀進入英文。複數照希臘文是 criteria；把 criteria 當單數用很常見，但正式寫作還是單數用 criterion。
+mem krinein「判斷」也在 critic（評論家）、crisis（關鍵的判斷時刻）、criticize 裡：criterion 是判斷用的尺。
+col meet the criteria | 符合標準
+col selection criteria | 選拔標準
+col inclusion criteria | 納入條件
+syn standard; benchmark; measure
+ant —
+ex Only studies that met all three {criteria} were included in the review. | 只有符合三項標準的研究才被納入回顧。 | 論文：文獻篩選
+ex Price is my main {criterion} when choosing a phone. | 選手機時，價格是我主要的標準。 | 日常：購物
+
+@ evaluate
+deck academic-method
+pos v.
+uk ɪˈvæl.ju.eɪt
+us ɪˈvæl.ju.eɪt
+zh 評估、評價
+en to judge how good, useful or successful something is
+pre e- | 拉丁文 ex-「出來」
+root val | 拉丁文 valere「強壯、有價值」
+suf -ate | 構成動詞
+ety 法文 évaluer「估出價值」，英文先有名詞 evaluation，19 世紀再倒推出動詞 evaluate。
+mem 把價值（value）估算出來（e-）。同根：value、valid、available、equivalent。
+col evaluate the effectiveness | 評估成效
+col critically evaluate | 批判性地評估
+col evaluate a program | 評估一個計畫
+syn assess; judge; appraise
+ant —
+ex The program was {evaluated} after its first year. | 這個計畫在第一年後接受評估。 | 論文：計畫成效
+ex Take some time to {evaluate} both job offers before deciding. | 決定前花點時間評估兩份工作機會。 | 日常：做決定
+
+@ valid
+deck academic-method
+pos adj.
+uk ˈvæl.ɪd
+us ˈvæl.ɪd
+zh 有效的、合理的、站得住腳的
+en (of a reason, argument or result) based on sound reasoning or evidence; (of a ticket or document) legally acceptable
+pre —
+root val | 拉丁文 valere「強壯」
+suf -id | 形容詞字尾（拉丁文 -idus）
+ety 拉丁文 validus「強壯的、有力的」，16 世紀經法文進入英文：有力的理由、有效力的文件。
+mem 「有力氣（val）的」論點站得住。反義加 in-：invalid（無效的）。同根：evaluate、value、prevail。
+col a valid point | 有道理的論點
+col a valid passport | 有效的護照
+col valid for one year | 有效期一年
+col statistically valid | 在統計上有效
+syn sound; reasonable; legitimate
+ant invalid; unfounded
+ex The questionnaire was tested to make sure the results were {valid}. | 問卷經過測試，確保結果有效。 | 論文：研究效度
+ex You make a {valid} point, but I still disagree. | 你說得有道理，但我還是不同意。 | 日常：討論
+
+@ procedure
+deck academic-method
+pos n.
+uk prəˈsiː.dʒər
+us prəˈsiː.dʒɚ
+zh 程序、步驟；（醫療）手術、處置
+en a set of actions done in a fixed order, especially the official or accepted way of doing something
+pre pro- | 拉丁文 pro「向前」
+root ced | 拉丁文 cedere「走」
+suf -ure | 名詞字尾，表示動作或結果
+ety 法文 procédure，來自 procéder「往前進行」（拉丁文 procedere）。
+mem 一步一步往前（pro）走（ced）。同根：proceed、process、precede（走在前面）、exceed（走超過）。
+col follow the procedure | 照程序做
+col standard procedure | 標準程序
+col a simple procedure | 簡單的手術
+syn process; method; steps
+ant —
+ex The same {procedure} was repeated for each participant. | 每位受試者都重複同樣的程序。 | 論文：實驗步驟
+ex It's a routine {procedure}, so you can go home the same day. | 這是例行的處置，當天就可以回家。 | 日常：看醫生
+
+@ interpret
+deck academic-method
+pos v.
+uk ɪnˈtɜː.prɪt
+us ɪnˈtɝː.prət
+zh 解讀、詮釋；口譯
+en to explain the meaning of something; to translate what someone says into another language as they speak
+pre inter- | 拉丁文 inter「在……之間」
+root pret | 拉丁文 interpres「中間人、解說者」的後半，來源說法不一
+suf —
+ety 拉丁文 interpretari「解說」，來自 interpres「在雙方之間傳話的人」。inter- 很確定是「之間」，後半 -pret 的來源學者說法不一（有人認為和 pretium「價格」有關，原指談價錢的中間人），所以記憶時只抓 inter-「站在中間」就好。
+mem 站在兩邊中間（inter）把意思說清楚的人：interpreter（口譯員）。
+col interpret the results | 解讀結果
+col interpret data | 解讀資料
+col be interpreted as | 被解讀為
+col interpret for someone | 幫某人口譯
+syn explain; construe; translate
+ant misinterpret; misread
+ex These findings should be {interpreted} with caution. | 這些發現應該謹慎解讀。 | 論文：研究限制
+ex His silence was {interpreted} as a yes. | 他的沉默被當成是同意。 | 日常：誤會
+
+@ investigate
+deck academic-method
+pos v.
+uk ɪnˈves.tɪ.ɡeɪt
+us ɪnˈves.tə.ɡeɪt
+zh 調查、研究
+en to examine a problem or situation carefully to discover the truth
+pre in- | 拉丁文 in「進入」
+root vestig | 拉丁文 vestigare「追蹤足跡」，vestigium「腳印」
+suf -ate | 構成動詞
+ety 拉丁文 investigare「追著足跡找」，16 世紀進入英文。
+mem 跟著腳印（vestig）一路追進去（in-）。同根：vestige（殘留的痕跡）。
+col investigate the cause | 調查原因
+col investigate the relationship between | 研究……之間的關係
+col police are investigating | 警方正在調查
+syn examine; explore; look into
+ant ignore
+ex This study {investigates} the relationship between diet and mood. | 本研究探討飲食與情緒之間的關係。 | 論文：研究目的
+ex Police are {investigating} the cause of the fire. | 警方正在調查火災原因。 | 新聞：事故
+
+@ framework
+deck academic-method
+pos n.
+uk ˈfreɪm.wɜːk
+us ˈfreɪm.wɝːk
+zh 架構、框架
+en a set of ideas, rules or beliefs that you use to understand or deal with something; a supporting structure
+pre —
+root frame + work | 英文複合字：frame（框）＋work（作品、構造）
+suf —
+ety 英文本身組成的複合字，16 世紀指木頭框架結構，後來引申為「理論或制度的框架」。這個字是複合字，不是字根字首組成。
+mem 字面就是「框架工程」：先搭好框，內容才放得進去。
+col theoretical framework | 理論架構
+col legal framework | 法律框架
+col within the framework of | 在……的架構下
+syn structure; model; system
+ant —
+ex We use a sociocultural {framework} to explain these results. | 我們用社會文化的理論架構來解釋這些結果。 | 論文：理論基礎
+ex The two countries agreed on a {framework} for future talks. | 兩國就未來會談的框架達成共識。 | 新聞：外交
+
+@ quantitative
+deck academic-method
+pos adj.
+uk ˈkwɒn.tɪ.tə.tɪv
+us ˈkwɑːn.tə.teɪ.tɪv
+zh 量化的、定量的
+en relating to amounts or numbers rather than qualities
+pre —
+root quant | 拉丁文 quantus「多少」
+suf -itative | 由 quantity＋形容詞字尾 -ative 組成
+ety 中世紀拉丁文 quantitativus，來自 quantitas「數量」；16 世紀進入英文。
+mem quant＝「多少」：quantity（數量）、quantum（量子）。問「多少」的研究就是量化研究。
+col quantitative research | 量化研究
+col quantitative data | 量化資料
+col quantitative analysis | 量化分析
+syn numerical; statistical; measurable
+ant qualitative
+ex The study combines {quantitative} survey data with interviews. | 這項研究結合量化的問卷資料和訪談。 | 論文：混合方法
+ex Banks use {quantitative} models to measure risk. | 銀行用量化模型來衡量風險。 | 新聞：金融
+
+@ qualitative
+deck academic-method
+pos adj.
+uk ˈkwɒl.ɪ.tə.tɪv
+us ˈkwɑː.lə.teɪ.tɪv
+zh 質性的、定性的
+en relating to the quality or nature of something rather than to numbers
+pre —
+root qual | 拉丁文 qualis「什麼樣的」
+suf -itative | 由 quality＋形容詞字尾 -ative 組成
+ety 中世紀拉丁文 qualitativus，來自 qualitas「性質」（據說是西塞羅為了翻譯希臘哲學創的字），15 世紀進入英文。
+mem qual＝「什麼樣子」：quality（品質）。問「怎麼樣、為什麼」的研究就是質性研究。和 quantitative 成對記。
+col qualitative research | 質性研究
+col qualitative study | 質性研究
+col qualitative difference | 本質上的差異
+syn descriptive; interpretive
+ant quantitative
+ex We used a {qualitative} approach to understand students' experiences. | 我們用質性方法來了解學生的經驗。 | 論文：研究方法
+ex There's a {qualitative} difference between being busy and being productive. | 「很忙」和「有生產力」在本質上不一樣。 | 日常：工作心得
+
+@ replicate
+deck academic-method
+pos v.
+uk ˈrep.lɪ.keɪt
+us ˈrep.lə.keɪt
+zh 重做（並得到相同結果）、複製
+en to repeat a study or experiment to see whether the same results are found; to copy exactly
+pre re- | 拉丁文 re-「回、再」
+root plic | 拉丁文 plicare「摺」
+suf -ate | 構成動詞
+ety 拉丁文 replicare「摺回來、重複」。英文先有 replica（複製品）、replication，replicate 當「重複實驗」是 20 世紀科學用語。
+mem 再（re）摺（plic）一次，摺出一模一樣的。同根：reply（原意也是摺回去）、complicated（摺在一起）、duplicate。
+col replicate the findings | 重現研究結果
+col fail to replicate | 無法重現
+col difficult to replicate | 很難複製
+syn reproduce; repeat; copy
+ant —
+ex Other labs have not been able to {replicate} these results. | 其他實驗室一直無法重現這些結果。 | 論文：研究爭議
+ex It's hard to {replicate} my grandma's soup without her recipe. | 沒有食譜很難做出奶奶那鍋湯的味道。 | 日常：做菜
+
+@ approach
+deck academic-method
+pos n./v.
+uk əˈprəʊtʃ
+us əˈproʊtʃ
+zh 方法、處理方式；接近、靠近
+en (n.) a way of dealing with something; (v.) to move nearer to someone or something
+pre ap- | 拉丁文 ad-「向」（在 p 前變 ap-）
+root proach | 拉丁文 prope「靠近」（經古法文 aprochier）
+suf —
+ety 晚期拉丁文 appropiare「靠近」，經古法文 aprochier 進入英文。「處理問題的方法」是 17 世紀以後的引申：接近問題的方式。
+mem 往（ap-）近處（prope）走：靠近。同根：proximity（鄰近）、approximate（接近的、大約的）。
+col a new approach to | 處理……的新方法
+col take an approach | 採取某種方法
+col approach someone | 走近某人、找某人談
+syn method; strategy; come near
+ant leave; avoid
+ex This paper takes a different {approach} to the problem. | 本文用不同的方法處理這個問題。 | 論文：說明研究角度
+ex A stranger {approached} me at the station and asked for directions. | 在車站有個陌生人走過來問我路。 | 日常：街上

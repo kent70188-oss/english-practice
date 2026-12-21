@@ -139,6 +139,7 @@ export function renderWords(opts = {}) {
   $('#words-body').innerHTML = `<div style="display:flex;flex:1;min-width:0;height:100%">
     <div class="wl">
       <div class="wl-head"><h1>${dict ? '字典' : '單字'}</h1>
+        ${dict ? '' : '<button class="ws-entrybtn" data-gotab="space"><b>詞彙空間</b><small>日常用語和論文詞彙：詞根詞綴、例句、遺忘曲線複習、每日打卡</small></button>'}
         ${dict ? '' : `<div class="seg" role="tablist" aria-label="單字或片語">
           <button role="tab" data-tab="word" aria-selected="${w.tab === 'word'}">單字<span class="count">${nWord}</span></button>
           <button role="tab" data-tab="phrase" aria-selected="${w.tab === 'phrase'}">片語<span class="count">${all.length - nWord}</span></button>
