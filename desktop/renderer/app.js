@@ -24,8 +24,8 @@ import { renderLessons, openLesson, lessonTitles } from './lessons.js';
 import { quoteHtml, quoteClick } from './quotes.js';
 import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
-import { homeCard, weekReport } from './v7000.js';
-import { renderSpace, spaceHomeCard } from './wordspace.js';
+import { weekReport } from './v7000.js';
+import { renderSpace, homeWordsCard, homeNewsCard, wsStreak } from './wordspace.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
 const PDF_OPTS = {
@@ -57,7 +57,7 @@ export function showTab(tab, { fromBack = false } = {}) {
   if (!fromBack && curTab && curTab !== tab) navPush();
   curTab = tab;
   for (const b of $$('#nav button, .nav-items.bottom button')) {
-    if (b.dataset.tab === tab || (tab === 'space' && b.dataset.tab === 'words')) b.setAttribute('aria-current', 'page'); // 詞彙空間算在「單字」底下
+    if (b.dataset.tab === tab || (tab === 'space' && b.dataset.tab === 'words') || (tab === 'history' && b.dataset.tab === 'library')) b.setAttribute('aria-current', 'page'); // 詞彙空間算在「單字」底下
     else b.removeAttribute('aria-current');
   }
   // 「查字典」和「背單字」共用同一個畫面
@@ -114,7 +114,7 @@ function wordCount() {
 }
 // ---------- 首頁「今日任務」：單字複習、聽一集或看一支影片、一課教學或句子複習 ----------
 const TASKS = [
-  ['words', '單字複習', '做完今天的 7000 單字測驗，或學完一個場景', 'words'],
+  ['words', '背單字', '在詞彙空間完成今天的複習和新字', 'space'],
   ['listen', '聽一集或看一支影片', 'Podcast、邊聽邊讀、影片都算（聽滿 1 分鐘）', 'listen'],
   ['lesson', '一課教學或句子複習', '做完一課的小測驗，或複習到期的句子', 'lessons'],
 ];
@@ -142,7 +142,6 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-today]');
   if (!t) return;
   const go = t.dataset.today;
-  if (go === 'words') { const b = $('[data-v7="start"]'); if (b) return b.click(); }
   showTab(go);
 });
 // YouTube 影片在別的網域播放，抓不到播放時間：點開播放就算
@@ -183,29 +182,36 @@ document.addEventListener('click', (e) => {
 });
 function renderHome() {
   const papers = state.catalog.papers.length;
-  const todo = Object.values(state.book || {}).filter((i) => !i.mastered).length;
-  const last = state.history[0];
   const prog = Object.entries(state.allProgress || {}).filter(([id, p]) => p && Object.values(p.answers || {}).some(Boolean) && state.catalog.papers.some((x) => x.id === id))
     .sort((a, b) => (b[1].savedAt || '').localeCompare(a[1].savedAt || ''))[0];
-  const hour = new Date().getHours();
-  const hello = hour < 11 ? '早安！' : hour < 18 ? '午安！' : '晚安！';
+  const now = new Date();
+  const hour = now.getHours();
+  const hello = hour < 5 ? '夜深了' : hour < 11 ? '早安' : hour < 18 ? '午安' : '晚安';
+  const date = `${now.getMonth() + 1} 月 ${now.getDate()} 日　星期${'日一二三四五六'[now.getDay()]}`;
+  const cont = [
+    !papers ? `<div class="hm-row"><span class="hm-ic">${icon('refresh')}</span><div><b>第一步：下載試題</b><small>程式會自動到官方網站下載歷屆英文考題，大約 1～3 分鐘。</small></div><button class="btn accent" data-home="download">下載試題</button></div>` : '',
+    prog ? `<div class="hm-row"><span class="hm-ic">${icon('clock')}</span><div><b>繼續寫：${esc(state.catalog.papers.find((x) => x.id === prog[0]).title)}</b><small>已經填了 ${Object.values(prog[1].answers).filter(Boolean).length} 題</small></div><button class="btn accent" data-resume="${esc(prog[0])}">繼續寫</button></div>` : '',
+    (() => { const k = LPOS.d?.last; const p = k && LPOS.d.eps[k]; return !p || p.done || !resumeAt(p) || L.playing?.audio === k ? '' : `<div class="hm-row"><span class="hm-ic">${icon('headphones')}</span><div><b>繼續收聽：${esc(p.title)}</b><small>${esc(p.feed || '')}　上次聽到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</small></div><button class="btn accent" data-lresume>繼續聽</button></div>`; })(),
+  ].filter(Boolean).join('');
   $('#home-body').innerHTML = `
-    <div class="home-hello">${hello}今天想練習什麼？</div>
-    <p class="home-sub">試卷、錯題、單字、聽力和成績都在${matchMedia('(max-width: 760px)').matches ? '下方' : '左邊'}的選單。</p>
-    ${!papers ? `<div class="first-step"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('refresh')}</span><div><b>第一步：下載試題</b><span class="muted">按右邊的按鈕，程式會自動到官方網站下載歷屆英文考題，大約 1～3 分鐘。</span></div><span class="spacer"></span><button class="btn accent big" data-home="download">下載試題</button></div>` : ''}
-    ${prog ? `<div class="first-step"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('clock')}</span><div><b>繼續寫：${esc(state.catalog.papers.find((x) => x.id === prog[0]).title)}</b><span class="muted">上次寫到一半，已經填了 ${Object.values(prog[1].answers).filter(Boolean).length} 題。</span></div><span class="spacer"></span><button class="btn accent big" data-resume="${esc(prog[0])}">繼續寫</button></div>` : ''}
-    <div id="today-box">${todayHtml()}</div>
-    <div id="home-quote">${quoteHtml()}</div>
-    ${lresumeHtml()}
-    <div id="ws-home-card"></div>
-    <div id="v7-home"></div>
+    <header class="hm-head"><div><p class="hm-date">${date}</p><h1 class="hm-hello">${hello}</h1></div><div id="hm-streak"></div></header>
+    ${cont ? `<section class="hm-cont">${cont}</section>` : ''}
+    <div class="hm-grid">
+      <div id="today-box">${todayHtml()}</div>
+      <div id="hm-words"></div>
+    </div>
+    <div class="hm-grid hm-grid-2">
+      <div id="hm-news"></div>
+      <div id="home-quote">${quoteHtml()}</div>
+    </div>
     <div id="home-weak"></div>
-    <div id="home-week"></div>
-    <p class="home-tip">小提示：在錯題、單字頁和交卷後的考卷上，<b>按住一個英文字不放</b>可以看中文意思；<b>用滑鼠反白一句話</b>可以看整句翻譯。</p>`;
-  homeCard($('#v7-home'));
-  spaceHomeCard($('#ws-home-card'));
-  weekReport($('#home-week'));
+    <details class="hm-week"><summary>這 7 天的學習報告</summary><div id="home-week"></div></details>`;
+  homeWordsCard($('#hm-words'));
+  homeNewsCard($('#hm-news'));
+  wsStreak($('#hm-streak'));
   weakCard($('#home-weak'));
+  const wk = $('.hm-week');
+  wk.addEventListener('toggle', () => wk.open && !wk.dataset.done && ((wk.dataset.done = 1), weekReport($('#home-week'))), { once: false });
   if (!LPOS.d) lposLoad().then(() => LPOS.d.last && curTab === 'home' && renderHome());
 }
 // 官方或公益的免費英文學習網站（在瀏覽器開啟）
@@ -533,7 +539,7 @@ async function renderVideos() {
   }
   ytCached();
   vThumbsLoad();
-  if (!V.ytWait) { V.ytWait = true; ytLoad().then((changed) => changed && !$('#view-video').classList.contains('hidden') && renderVideos()); }
+  if (!V.ytWait) { V.ytWait = true; ytLoad().then((changed) => { ytZh(); changed && !$('#view-video').classList.contains('hidden') && renderVideos(); }); }
   if (!L.feeds) { try { L.feeds = await api.podcastFeeds(); } catch { L.feeds = []; } }
   if (window.EP_OFFLINE && !L.offSet) L.offSet = await window.EP_OFFLINE.list().catch(() => new Set());
   const srcs = vSources();
@@ -555,7 +561,7 @@ async function renderVideos() {
     body = `<article class="vid-card yt-card" data-ytc="${esc(c.id)}"><div class="vid-head"><h2>${esc(c.name)}</h2><span class="yt-badge">在 App 裡播放</span></div>
       <p class="vid-meta"><span>YouTube 官方頻道</span><span>${esc(c.level)}</span><span>英文字幕（CC）</span></p><p class="vid-desc">${esc(c.desc)}</p>
       <div class="yt-player hidden"></div>
-      <div class="vid-list">${c.videos.slice(0, n).map((v) => `<button class="vid-item yt-item${isSeen('yt:' + v.id) ? ' seen' : ''}" data-yt="${esc(v.id)}"><span class="vid-thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg">${isSeen('yt:' + v.id) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(v.title)}</b>${YT.zh?.[v.title] ? `<small class="yt-zh">${esc(YT.zh[v.title])}</small>` : ''}<small>${esc(v.date)}</small></span></button>`).join('')}</div>
+      <div class="vid-list">${c.videos.slice(0, n).map((v) => `<button class="vid-item yt-item${isSeen('yt:' + v.id) ? ' seen' : ''}" data-yt="${esc(v.id)}"><span class="vid-thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg">${isSeen('yt:' + v.id) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(v.title)}</b>${v.zh || YT.zh?.[v.title] ? `<small class="yt-zh">${esc(v.zh || YT.zh[v.title])}</small>` : ''}<small>${esc(v.date)}</small></span></button>`).join('')}</div>
       ${c.videos.length > n ? `<button class="btn subtle sm vid-more" data-ytmore="${esc(c.id)}">再看 ${Math.min(10, c.videos.length - n)} 支</button>` : ''}</article>`;
   } else {
     const f = L.feeds.find((x) => x.id === cur.feed);
@@ -1050,15 +1056,22 @@ function ytLoad() {
       try { localStorage.setItem('ep-ytcache', JSON.stringify({ updated: fresh.updated, channels: fresh.channels, zh: zh || {} })); } catch {}
     }
     YT ||= { channels: [] };
-    const titles = YT.channels.flatMap((c) => c.videos.map((v) => v.title)).filter((t) => !YT.zh?.[t]);
-    if (titles.length && api.translateMany) api.translateMany(titles).then((z) => {
-      YT.zh = { ...(YT.zh || {}), ...(z || {}) };
-      try { localStorage.setItem('ep-ytcache', JSON.stringify({ updated: YT.updated, channels: YT.channels, zh: YT.zh })); } catch {}
-      if (!$('#view-video').classList.contains('hidden') && V.src?.startsWith('yt:')) renderVideos();
-    }).catch(() => {});
     return changed;
   })();
   return ytFetching;
+}
+// 標題中文：自動更新已經先翻好（v.zh）；少數還沒翻的，打開影片頁時才補翻
+let ytZhAsked = false;
+function ytZh() {
+  if (ytZhAsked || !YT?.channels?.length || !api.translateMany) return;
+  const titles = YT.channels.flatMap((c) => c.videos.filter((v) => !v.zh).map((v) => v.title)).filter((t) => !YT.zh?.[t]);
+  if (!titles.length) return;
+  ytZhAsked = true;
+  api.translateMany(titles).then((z) => {
+    YT.zh = { ...(YT.zh || {}), ...(z || {}) };
+    try { localStorage.setItem('ep-ytcache', JSON.stringify({ updated: YT.updated, channels: YT.channels, zh: YT.zh })); } catch {}
+    if (!$('#view-video').classList.contains('hidden') && V.src?.startsWith('yt:')) renderVideos();
+  }).catch(() => {});
 }
 function ytClick(e) {
   const more = e.target.closest('[data-ytmore]');
@@ -3157,7 +3170,6 @@ function examOf(rec) {
   return p?.custom ? 'custom' : p?.exam || rec.paperId?.split('-')[0] || 'custom';
 }
 function renderHistory() {
-  weekReport($('#week-report'));
   const h = state.history;
   $('#btn-clear-history').disabled = !h.length;
   if (!h.length) {

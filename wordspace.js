@@ -1,6 +1,7 @@
 // 詞彙空間：日常用語和論文常見詞彙。每個字有英美音標、中英釋義、詞根詞綴、搭配、同反義、例句（tools/wordspace_src → wordspace.json）。
 // 記憶模式可以在同一輪裡隨時切換；照艾賓浩斯遺忘曲線排複習（當天、1、2、4、7、15、30 天）；完成每天的目標自動打卡。
 import { ctx, $, esc, speak, markDaily } from './ui.js';
+import { v7Data, setProgressSource, openScene } from './v7000.js';
 
 const DAYS = [0, 1, 2, 4, 7, 15, 30, 60]; // 升到第 k 階段後，隔幾天再複習（第 0 階段＝當天）
 const MASTER = 6; // 撐過 15 天的複習，算「記住了」
@@ -17,10 +18,13 @@ const MODES = [
 const POS_ZH = { n: '名詞', v: '動詞', adj: '形容詞', adv: '副詞', prep: '介系詞', conj: '連接詞', pron: '代名詞' };
 
 let D = null; // { decks, words, news }
+let V7 = null; // 7000 單字、場景單字、單字本（v7000.js）
+let ALL = null; // 全部的字：詞彙空間的完整詞條＋7000／場景／單字本的基本資料
+let STAGES = null; // 學習計畫的階段
 let S = null; // 自己的進度
 let tab = 'today';
 let run = null; // 正在學的這一輪
-let lib = { q: '', deck: 'all', st: 'all' };
+let lib = { q: '', deck: 'all', st: 'all', n: 200 };
 let drawerWord = null;
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -33,8 +37,40 @@ const fmtDate = (ms) => { const d = new Date(ms); return `${d.getMonth() + 1}/${
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const posText = (p) => p.split('/').map((x) => x.replace('.', '')).map((x) => `${x}. ${POS_ZH[x] || ''}`.trim()).join('／');
 
+const LVN = ['', '國小～國中基礎', '國中', '高中', '高中', '高中（學測）', '高中進階（分科）'];
+// 沒有完整詞條的字：例句裡把這個字（含變化形）用 {} 標出來，才能挖空、反白
+function brace(sent, h) {
+  const base = h.toLowerCase().replace(/[^a-z' -]/g, '');
+  if (!base) return sent;
+  const stem = base.length > 4 ? base.replace(/(e|y)$/, '') : base;
+  const re = new RegExp(`\\b(${stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[a-z]*)\\b`, 'i');
+  return re.test(sent) ? sent.replace(re, '{$1}') : sent;
+}
+function buildAll() {
+  const rich = new Map(D.words.map((x) => [x.w.toLowerCase(), x]));
+  ALL = D.words.map((x) => Object.assign(x, { rich: true }));
+  for (const v of V7?.LIST || []) {
+    const k = v.w.toLowerCase();
+    const r = rich.get(k) || rich.get((v.h || '').toLowerCase());
+    if (r) { if (v.mine) r.mine = true; continue; }
+    const ex = [];
+    for (const e of (V7.EX?.[v.w] || []).slice(0, 3)) if (e[1]) ex.push([brace(e[1], v.h || v.w), e[2] || '', `考古題：${e[0]}`]);
+    if (v.sx) ex.unshift([brace(v.sx[0], v.h || v.w), v.sx[1], '生活例句']);
+    ALL.push({ w: v.w, h: v.h || v.w, pos: v.p || '', zh: v.sz || v.z || '', kk: v.k || '', ex, col: [], syn: [], ant: [], basic: true, mine: !!v.mine,
+      deck: v.l > 0 ? 'v7-' + v.l : v.l === 0 ? 'scene' : 'mine', lv: v.l });
+  }
+  for (const x of ALL) if (x.mine && x.deck !== 'mine' && !x.rich) x.deck2 = 'mine';
+  STAGES = [...D.decks.map((d) => ({ ...d, group: 'rich' })),
+    { id: 'mine', name: '我的單字本', desc: '你自己加進單字本的字（優先排進每天的新字）', kind: '單字本', group: 'mine' },
+    ...[1, 2, 3, 4, 5, 6].map((l) => ({ id: 'v7-' + l, name: `7000 單字第 ${l} 級`, desc: LVN[l], kind: '7000', group: 'v7' })),
+    { id: 'scene', name: '場景單字', desc: '依生活場景分類的字，在「場景」分頁一個場景一個場景學', kind: '場景', group: 'scene' }];
+  D._by = null;
+}
+const inStage = (x, id) => x.deck === id || (id === 'mine' && x.mine);
 async function load() {
   if (!D) D = await (await fetch('wordspace.json')).json();
+  if (!V7) { try { V7 = await v7Data(); } catch { V7 = { LIST: [], SCN: null, S: { words: {} }, EX: {} }; } }
+  if (!ALL) buildAll();
   if (!S) {
     try { S = (await ctx.api.kvGet?.('wordspace')) || {}; } catch { S = {}; }
     S.w ||= {}; // 字: [階段, 下次複習時間(ms), 記得次數, 忘了次數, 第一次學的日期]
@@ -43,7 +79,20 @@ async function load() {
     S.perDay ||= 10;
     S.mode ||= 'mix';
     S.accent ||= 'us';
+    S.on ||= [...D.decks.map((d) => d.id), 'mine', ...(V7.S?.levels || [1, 2]).map((l) => 'v7-' + l)];
+    // 以前「7000 單字測驗」的複習紀錄搬過來（只搬一次）：v7 第 s 階段的間隔＝這裡第 s+1 階段
+    if (!S.v7moved) {
+      for (const [w, v] of Object.entries(V7.S?.words || {})) {
+        if (S.w[w] || !Array.isArray(v)) continue;
+        const due = new Date((v[1] || today()) + 'T00:00:00').getTime();
+        S.w[w] = [Math.min((v[0] || 0) + 1, DAYS.length - 1), isNaN(due) ? Date.now() : due, v[2] || 0, v[3] || 0, null];
+      }
+      S.v7moved = 1;
+      save();
+    }
   }
+  // 場景單字的進度也看這裡（v7000.js 的 MASTER 是 4，這裡是 6）
+  setProgressSource((w) => (S.w[w] ? [Math.max(0, S.w[w][0] - 2)] : undefined));
 }
 let saveT;
 function save() { clearTimeout(saveT); saveT = setTimeout(() => ((saveT = null), ctx.api.kvSet?.('wordspace', S).catch(() => {})), 300); }
@@ -52,11 +101,20 @@ addEventListener('pagehide', flush);
 document.addEventListener('visibilitychange', () => document.hidden && flush());
 
 // ---------- 進度計算 ----------
-const byW = () => (D._by ||= new Map(D.words.map((x) => [x.w, x])));
-const dueList = () => D.words.filter((x) => S.w[x.w] && S.w[x.w][1] <= Date.now());
-const dueTodayList = () => D.words.filter((x) => S.w[x.w] && S.w[x.w][1] < dayStart(1));
+const byW = () => (D._by ||= new Map(ALL.map((x) => [x.w, x])));
+const dueList = () => ALL.filter((x) => S.w[x.w] && S.w[x.w][1] <= Date.now());
+const dueTodayList = () => ALL.filter((x) => S.w[x.w] && S.w[x.w][1] < dayStart(1));
 const newToday = () => S.log[today()]?.n || 0;
-const freshList = () => D.decks.flatMap((d) => D.words.filter((x) => x.deck === d.id && !S.w[x.w])); // 照學習計畫的階段順序
+// 每天的新字：單字本的字先排，再照學習計畫的階段順序（只排有打勾的階段）
+const freshList = () => {
+  const seen = new Set();
+  const out = [];
+  for (const st of [STAGES.find((x) => x.id === 'mine'), ...STAGES.filter((x) => x.id !== 'mine')]) {
+    if (!S.on.includes(st.id)) continue;
+    for (const x of ALL) if (inStage(x, st.id) && !S.w[x.w] && !seen.has(x.w)) seen.add(x.w), out.push(x);
+  }
+  return out;
+};
 const newLeft = () => Math.min(Math.max(0, S.perDay - newToday()), freshList().length);
 const status = (x) => { const s = S.w[x.w]; return !s ? 'new' : s[0] >= MASTER ? 'master' : 'learning'; };
 function goalDone() { return newLeft() === 0 && dueTodayList().length === 0 && (newToday() > 0 || (S.log[today()]?.r || 0) > 0); }
@@ -99,7 +157,23 @@ const exHtml = (s, blank) => esc(s).replace(/\{([^{}]+)\}/g, (_, w) => (blank ? 
 const exPlain = (s) => s.replace(/[{}]/g, '');
 
 // ---------- 完整詞條 ----------
+const deckName = (x) => STAGES.find((d) => d.id === x.deck)?.name || '';
+function basicEntryHtml(x, hideDef) {
+  return `<article class="ws-entry">
+    <header class="ws-entry-head">
+      <div><h2 class="ws-word">${esc(x.w)}</h2><span class="ws-pos">${esc(posText(x.pos || ''))}</span></div>
+      <span class="ws-st ws-st-${status(x)}">${{ new: '還沒學', learning: '學習中', master: '已記住' }[status(x)]}${S.w[x.w] && status(x) !== 'new' ? `・下次 ${fmtDate(S.w[x.w][1])}` : ''}</span>
+    </header>
+    <div class="ws-ipa">${x.kk ? `<span>KK ${esc(x.kk)}</span>` : ''}<span>英式 ${sayBtn(x.h, '🔊', 'uk')}</span><span>美式 ${sayBtn(x.h, '🔊', 'us')}</span></div>
+    <div class="ws-def${hideDef ? ' ws-covered' : ''}" ${hideDef ? 'data-uncover tabindex="0" role="button" aria-label="點一下看釋義"' : ''}>
+      <p class="ws-zh">${esc(x.zh)}</p>${hideDef ? '<span class="ws-cover-hint">先在心裡說出意思，再點一下看答案</span>' : ''}
+    </div>
+    ${x.ex.length ? `<section class="ws-sec"><h3>例句</h3>${x.ex.map((e) => `<div class="ws-ex"><p class="ws-ex-en">${exHtml(e[0])} ${sayBtn(exPlain(e[0]), '🔊')}</p>${e[1] ? `<p class="ws-ex-zh">${esc(e[1])}</p>` : ''}<span class="ws-ctx">${esc(e[2])}</span></div>`).join('')}</section>` : ''}
+    <p class="ws-muted ws-basic-note">${esc(deckName(x))}。這個字的英式／美式音標、英文釋義、詞根詞綴、搭配和同反義詞還在整理中，會從常用的字先補。</p>
+  </article>`;
+}
 function entryHtml(x, { hideDef = false } = {}) {
+  if (x.basic) return basicEntryHtml(x, hideDef);
   const part = (p, label) => (p ? `<div class="ws-morph-part"><span class="ws-morph-tag">${label}</span><b>${esc(p.m)}</b><small>${esc(p.d)}</small></div>` : '');
   const s = S.w[x.w];
   return `<article class="ws-entry">
@@ -131,19 +205,21 @@ export async function renderSpace() {
   const box = $('#space-body');
   if (!box) return;
   await load();
-  const tabs = [['today', '今天'], ['lib', '詞庫'], ['plan', '計畫與紀錄']];
+  const tabs = [['today', '今天'], ['lib', '詞庫'], ['scene', '場景'], ['plan', '計畫']];
   box.innerHTML = `<header class="ws-head">
-      <div><h1>詞彙空間</h1><p class="page-sub">日常用語和論文常見詞彙，${D.words.length} 個字都附詞根詞綴、搭配和例句。照遺忘曲線複習，每天完成目標就打卡。</p></div>
+      <div><h1>詞彙空間</h1><p class="page-sub">日常用語、論文詞彙、7000 單字、場景單字和你的單字本都在這裡用同一套方式背：記憶方式隨時切換、照遺忘曲線複習、每天完成目標就打卡。共 ${ALL.length} 個字，其中 ${D.words.length} 個有完整詞條（詞根詞綴、搭配、例句）。</p></div>
       <div class="seg ws-tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" data-wstab="${k}" aria-selected="${tab === k}">${n}</button>`).join('')}</div>
     </header>
-    <div class="ws-body">${tab === 'today' ? todayHtml() : tab === 'lib' ? libHtml() : planHtml()}</div>`;
+    <div class="ws-body">${tab === 'today' ? todayHtml() : tab === 'lib' ? libHtml() : tab === 'scene' ? sceneHtml() : planHtml()}</div>`;
   box.onclick = onPageClick;
   box.oninput = (e) => {
-    if (e.target.id === 'ws-q') { lib.q = e.target.value; $('#ws-list').innerHTML = libListHtml(); }
+    if (e.target.id === 'ws-q') { lib.q = e.target.value; lib.n = 200; $('#ws-list').innerHTML = libListHtml(); }
   };
   box.onchange = (e) => {
     if (e.target.id === 'ws-per') { S.perDay = +e.target.value; save(); renderSpace(); }
     if (e.target.id === 'ws-acc') { S.accent = e.target.value; save(); }
+    const on = e.target.closest('[data-wson]');
+    if (on) { const id = on.dataset.wson; S.on = on.checked ? [...new Set([...S.on, id])] : S.on.filter((x) => x !== id); save(); renderSpace(); }
   };
 }
 
@@ -159,7 +235,6 @@ function todayHtml() {
   const sk = streak();
   const week = [...Array(7)].map((_, i) => addDays(today(), i - 6));
   const mins = Math.max(1, Math.round(nNew * 1.5 + due * 0.5));
-  const news = newsOfDay();
   const story = storyOfDay();
   return `<div class="ws-grid">
     <section class="ws-card ws-goal">
@@ -184,15 +259,6 @@ function todayHtml() {
       <p class="ws-check-msg">${checked ? '今天已打卡。明天記得回來，複習的字會在對的時間出現。' : `完成今天的複習和新字就會自動打卡${due + nNew ? `，還差 ${due ? `${due} 個複習` : ''}${due && nNew ? '、' : ''}${nNew ? `${nNew} 個新字` : ''}` : ''}。`}</p>
       <p class="ws-check-sub">最長連續 ${longest()} 天・累計 ${Object.keys(S.check).length} 天</p>
     </section>
-    ${news ? `<section class="ws-card ws-news">
-      <h2 class="ws-card-title">今日時事表達</h2>
-      <p class="ws-news-topic">${esc(news.topic)}</p>
-      <p class="ws-news-exp">${esc(news.exp)} ${sayBtn(news.exp.split(' / ')[0])}</p>
-      <p class="ws-news-zh">${esc(news.zh)}</p>
-      <p class="ws-news-note">${esc(news.note)}</p>
-      <p class="ws-news-ex">${exHtml(news.ex[0])} ${sayBtn(exPlain(news.ex[0]))}</p><p class="ws-news-exzh">${esc(news.ex[1])}</p>
-      <p class="ws-src">新聞來源：${esc(news.src)}</p>
-    </section>` : ''}
     ${story ? `<section class="ws-card ws-story">
       <h2 class="ws-card-title">字的故事</h2>
       <p class="ws-story-word">${esc(story.w)}<small>${esc(story.zh)}</small></p>
@@ -219,7 +285,7 @@ function libHtml() {
   return `<div class="ws-lib">
     <div class="ws-lib-tools">
       <label class="search"><input id="ws-q" placeholder="搜尋英文、中文或詞根（例如 spect）" value="${esc(lib.q)}" aria-label="搜尋詞庫"></label>
-      <div class="ws-filter">${[['all', '全部'], ...D.decks.map((d) => [d.id, d.name])].map(([k, n]) => `<button class="ws-fchip${lib.deck === k ? ' on' : ''}" data-wsdeck="${k}">${esc(n)}</button>`).join('')}</div>
+      <div class="ws-filter">${[['all', '全部'], ['rich', '有完整詞條'], ['mine', '我的單字本'], ['v7', '7000 單字'], ['scene', '場景單字'], ...D.decks.map((d) => [d.id, d.name])].map(([k, n]) => `<button class="ws-fchip${lib.deck === k ? ' on' : ''}" data-wsdeck="${k}">${esc(n)}</button>`).join('')}</div>
       <div class="ws-filter">${[['all', '全部狀態'], ['new', '還沒學'], ['learning', '學習中'], ['master', '已記住']].map(([k, n]) => `<button class="ws-fchip${lib.st === k ? ' on' : ''}" data-wsst="${k}">${n}</button>`).join('')}</div>
     </div>
     <div class="ws-list" id="ws-list">${libListHtml()}</div>
@@ -227,38 +293,49 @@ function libHtml() {
 }
 function libListHtml() {
   const q = lib.q.trim().toLowerCase();
-  const list = D.words.filter((x) => (lib.deck === 'all' || x.deck === lib.deck) && (lib.st === 'all' || status(x) === lib.st)
+  const inLib = (x) => lib.deck === 'all' || (lib.deck === 'rich' ? x.rich : lib.deck === 'v7' ? /^v7-/.test(x.deck) : lib.deck === 'mine' ? x.mine : x.deck === lib.deck);
+  const list = ALL.filter((x) => inLib(x) && (lib.st === 'all' || status(x) === lib.st)
     && (!q || x.w.toLowerCase().includes(q) || x.zh.includes(q) || [x.pre, x.root, x.suf].some((p) => p && p.m.toLowerCase().includes(q))));
   if (!list.length) return '<p class="ws-empty">找不到符合的字。換個關鍵字或清除篩選試試。</p>';
-  return list.map((x) => `<button class="ws-row" data-wsopen="${esc(x.w)}"><span class="ws-dot ws-st-${status(x)}" aria-hidden="true"></span><b>${esc(x.w)}</b><span class="ws-row-pos">${esc(x.pos)}</span><span class="ws-row-zh">${esc(x.zh)}</span><span class="ws-row-deck">${esc(D.decks.find((d) => d.id === x.deck)?.name || '')}</span></button>`).join('');
+  const more = list.length > lib.n ? `<button class="btn subtle ws-libmore" data-wslibmore>再顯示 ${Math.min(200, list.length - lib.n)} 個（共 ${list.length} 個）</button>` : '';
+  return list.slice(0, lib.n).map((x) => `<button class="ws-row" data-wsopen="${esc(x.w)}"><span class="ws-dot ws-st-${status(x)}" aria-hidden="true"></span><b>${esc(x.w)}</b><span class="ws-row-pos">${esc(x.pos)}</span><span class="ws-row-zh">${esc(x.zh)}</span><span class="ws-row-deck">${esc(deckName(x))}</span></button>`).join('') + more;
 }
 
+function sceneHtml() {
+  const SCN = V7?.SCN;
+  if (!SCN?.scenes?.length) return '<p class="ws-empty">讀不到場景單字。</p>';
+  const stat = (sc) => ({ got: sc.items.filter((x) => S.w[x.w]).length, all: sc.items.length });
+  const next = SCN.scenes.find((sc) => stat(sc).got < sc.items.length);
+  return `<p class="ws-muted">依生活場景記單字：同一個場景的字一起學比較好記。點一個場景先看整頁、聽發音，再按「開始學」用詞彙空間的方式背，學過的字一樣照遺忘曲線回來複習。</p>
+    ${SCN.groups.map((g) => { const list = SCN.scenes.filter((sc) => sc.group === g.id); return list.length ? `<section class="ws-sgroup"><h3>${esc(g.name)}</h3><div class="ws-scenes">${list.map((sc) => { const st = stat(sc); return `<button class="ws-scene${st.got === st.all ? ' done' : ''}${sc === next ? ' next' : ''}" data-wsscene="${esc(sc.id)}"><span class="ws-sicon" aria-hidden="true">${sc.icon}</span><span><b>${esc(sc.name)}</b><small>${st.got === st.all ? '已學完' : st.got ? `學了 ${st.got}／${st.all}` : `${st.all} 個字`}${sc === next ? '・建議下一個' : ''}</small></span></button>`; }).join('')}</div></section>` : ''; }).join('')}`;
+}
 function planHtml() {
   let day = today();
   let carry = newToday(); // 今天已經學的新字也算在今天的額度裡
-  const stages = D.decks.map((d, i) => {
-    const all = D.words.filter((x) => x.deck === d.id);
+  const order = [STAGES.find((x) => x.id === 'mine'), ...STAGES.filter((x) => x.id !== 'mine')];
+  const stages = order.map((d, i) => {
+    const all = ALL.filter((x) => inStage(x, d.id));
     const got = all.filter((x) => S.w[x.w]).length;
     const master = all.filter((x) => status(x) === 'master').length;
     const left = all.length - got;
     let end = null;
-    if (left) {
+    if (left && S.on.includes(d.id)) {
       let n = left;
       while (n > 0) { const room = S.perDay - carry; if (room <= 0) { day = addDays(day, 1); carry = 0; continue; } const take = Math.min(room, n); n -= take; carry += take; }
       end = day;
     }
     return { d, i, all: all.length, got, master, end };
   });
-  const cur = stages.find((s) => s.got < s.all);
+  const cur = stages.find((s) => s.all && s.got < s.all && S.on.includes(s.d.id));
   const finish = stages.filter((s) => s.end).at(-1)?.end;
   const heat = [...Array(16 * 7)].map((_, i) => addDays(today(), i - (16 * 7 - 1)));
   return `<div class="ws-plan">
     <section class="ws-card">
       <h2 class="ws-card-title">階段學習計畫</h2>
-      <p class="ws-muted">每天 ${S.perDay} 個新字，照下面的順序學：先打好日常基礎，再進入論文用字，最後是新聞。${finish ? `照這個速度，預計 ${md(finish)} 學完全部新字；之後只要複習。` : '全部的字都學過了，接下來照遺忘曲線複習就好。'}</p>
-      <ol class="ws-stages">${stages.map((s) => `<li class="${s === cur ? 'now' : s.got === s.all ? 'done' : ''}">
-        <span class="ws-stage-n">${s.i + 1}</span>
-        <div class="ws-stage-body"><div class="ws-stage-top"><b>${esc(s.d.name)}</b><span class="ws-kind">${esc(s.d.kind)}</span><span class="ws-stage-st">${s.got === s.all ? '已學完' : s === cur ? '進行中' : '還沒開始'}</span></div>
+      <p class="ws-muted">每天 ${S.perDay} 個新字，照下面的順序學（打勾的階段才會排進每天的新字；你的單字本最優先）。${finish ? `照這個速度，預計 ${md(finish)} 學完全部新字；之後只要複習。` : '全部的字都學過了，接下來照遺忘曲線複習就好。'}</p>
+      <ol class="ws-stages">${stages.filter((s) => s.all).map((s, k) => `<li class="${s === cur ? 'now' : s.got === s.all ? 'done' : ''}${S.on.includes(s.d.id) ? '' : ' off'}">
+        <label class="ws-stage-on"><input type="checkbox" data-wson="${s.d.id}" ${S.on.includes(s.d.id) ? 'checked' : ''} aria-label="把「${esc(s.d.name)}」排進每天的新字"><span class="ws-stage-n">${k + 1}</span></label>
+        <div class="ws-stage-body"><div class="ws-stage-top"><b>${esc(s.d.name)}</b><span class="ws-kind">${esc(s.d.kind)}</span><span class="ws-stage-st">${s.got === s.all ? '已學完' : !S.on.includes(s.d.id) ? '不排新字' : s === cur ? '進行中' : '還沒開始'}</span></div>
           <small>${esc(s.d.desc)}・${s.all} 個字${s.end ? `・預計 ${md(s.end)} 學完` : ''}</small>
           <div class="ws-bar2"><i style="width:${(s.master / s.all) * 100}%"></i><em style="width:${(s.got / s.all) * 100}%"></em></div>
           <small class="ws-muted">學過 ${s.got}・記住 ${s.master}</small></div></li>`).join('')}</ol>
@@ -287,8 +364,11 @@ function onPageClick(e) {
   if (m) { S.mode = m.dataset.wsmode; save(); return renderSpace(); }
   const op = e.target.closest('[data-wsopen]');
   if (op) return openDrawer(op.dataset.wsopen);
+  if (e.target.closest('[data-wslibmore]')) { lib.n += 200; $('#ws-list').innerHTML = libListHtml(); return; }
+  const sc = e.target.closest('[data-wsscene]');
+  if (sc) return openScene(sc.dataset.wsscene);
   const dk = e.target.closest('[data-wsdeck]');
-  if (dk) { lib.deck = dk.dataset.wsdeck; return renderSpace(); }
+  if (dk) { lib.deck = dk.dataset.wsdeck; lib.n = 200; return renderSpace(); }
   const st = e.target.closest('[data-wsst]');
   if (st) { lib.st = st.dataset.wsst; return renderSpace(); }
   const a = e.target.closest('[data-ws]')?.dataset.ws;
@@ -323,10 +403,12 @@ function closeDrawer() { $('#ws-drawer')?.classList.remove('open'); drawerWord =
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawerWord) closeDrawer(); });
 
 // ---------- 學習（一輪） ----------
-function start(extra) {
-  const due = dueList().sort((a, b) => S.w[a.w][1] - S.w[b.w][1]).slice(0, 120);
-  const nNew = extra || newLeft();
-  const fresh = freshList().slice(0, nNew);
+function start(extra, only, practice) {
+  const pick = only ? new Set(only.map((w) => String(w).toLowerCase())) : null;
+  const pk = (x) => pick.has(x.w.toLowerCase()) || pick.has((x.h || '').toLowerCase());
+  const due = (pick ? (practice ? ALL.filter((x) => pk(x) && S.w[x.w]) : dueList().filter(pk)) : dueList()).sort((a, b) => S.w[a.w][1] - S.w[b.w][1]).slice(0, 120);
+  const nNew = pick ? 999 : extra || newLeft();
+  const fresh = (pick ? ALL.filter((x) => pk(x) && !S.w[x.w]) : freshList()).slice(0, nNew);
   // 先複習幾個舊字暖身，再穿插新字；新字學完 3～4 題後會再考一次（當天複習）
   const queue = [];
   const rev = due.map((x) => ({ w: x.w, kind: 'test' }));
@@ -368,13 +450,14 @@ function modeOf(it) {
     // 越熟的字用越難的方式（翻卡、英→中 → 遮釋義、例句 → 聽音、中→英）
     const pool = st <= 1 ? ['flip', 'en', 'cover'] : st <= 3 ? ['en', 'context', 'cover', 'listen'] : ['zh', 'listen', 'context'];
     it.mix = pool[Math.floor(Math.random() * pool.length)];
-    if (it.mix === 'context' && !x.ex.length) it.mix = 'en';
+    if (it.mix === 'context' && !hasCloze(x)) it.mix = 'en';
   }
   return it.mix;
 }
+const hasCloze = (x) => x.ex.some((e) => /\{/.test(e[0]));
 function options(x) {
-  const same = D.words.filter((y) => y !== x && y.deck === x.deck);
-  const others = shuffle(same.length >= 3 ? same : D.words.filter((y) => y !== x)).slice(0, 3);
+  const same = ALL.filter((y) => y !== x && y.deck === x.deck);
+  const others = shuffle(same.length >= 3 ? same : ALL.filter((y) => y !== x)).slice(0, 3);
   return shuffle([x, ...others]).map((y) => y.w);
 }
 
@@ -384,7 +467,7 @@ function draw() {
   const x = byW().get(it.w);
   const mode = modeOf(it);
   if ((mode === 'listen' || mode === 'context') && !it.opts) it.opts = options(x);
-  if (mode === 'context' && it.exi == null) it.exi = Math.floor(Math.random() * x.ex.length);
+  if (mode === 'context' && it.exi == null) { const ok = x.ex.map((e, i) => (/\{/.test(e[0]) ? i : -1)).filter((i) => i >= 0); it.exi = ok.length ? ok[Math.floor(Math.random() * ok.length)] : -1; }
   const total = run.queue.length;
   const st = S.w[it.w];
   const tag = it.kind === 'learn' ? '新字' : it.retry ? '再考一次' : st && st[0] === 0 ? '當天複習' : `第 ${(st?.[0] || 0) + 1} 次複習`;
@@ -395,17 +478,18 @@ function draw() {
       <span class="ws-muted">${run.i + 1}／${total}</span>
     </div>
     <div class="ws-run-modes" role="radiogroup" aria-label="記憶方式（可以隨時切換）">${MODES.map(([k, n, d]) => `<button class="ws-mode${S.mode === k ? ' on' : ''}" role="radio" aria-checked="${S.mode === k}" data-wsrm="${k}" title="${d}">${n}</button>`).join('')}</div>
-    <div class="ws-run-tag"><span class="ws-pill">${tag}</span><span class="ws-pill ghost">${esc(D.decks.find((d) => d.id === x.deck)?.name || '')}</span>${it.kind !== 'learn' ? `<button class="ws-linkbtn" data-wsopen="${esc(x.w)}">看完整詞條</button>` : ''}</div>
+    <div class="ws-run-tag"><span class="ws-pill">${tag}</span><span class="ws-pill ghost">${esc(deckName(x))}</span>${it.kind !== 'learn' ? `<button class="ws-linkbtn" data-wsopen="${esc(x.w)}">看完整詞條</button>` : ''}</div>
     <div class="ws-run-card">${cardHtml(it, x, mode)}</div>
     <div class="ws-run-foot">${footHtml(it, mode)}</div>
   </div>`;
-  if (!it.spoke && (mode === 'listen' || (mode === 'flip' && !it.revealed) || mode === 'learn')) { it.spoke = true; say(x.w, S.accent); }
+  if (!it.spoke && (mode === 'listen' || (mode === 'flip' && !it.revealed) || mode === 'learn')) { it.spoke = true; say(x.h || x.w, S.accent); }
   if (mode === 'zh' && !it.revealed) setTimeout(() => $('#ws-type')?.focus(), 40);
 }
 
 function cardHtml(it, x, mode) {
-  const ipa = `<div class="ws-ipa center"><span>英 /${esc(x.uk)}/ ${sayBtn(x.w, '🔊', 'uk')}</span><span>美 /${esc(x.us)}/ ${sayBtn(x.w, '🔊', 'us')}</span></div>`;
-  const answer = `<div class="ws-answer"><p class="ws-zh">${esc(x.zh)}</p><p class="ws-en">${esc(x.en)}</p><p class="ws-ex-en">${exHtml(x.ex[0][0])}</p><p class="ws-ex-zh">${esc(x.ex[0][1])}</p></div>`;
+  const ipa = x.basic ? `<div class="ws-ipa center">${x.kk ? `<span>KK ${esc(x.kk)}</span>` : ''}<span>英式 ${sayBtn(x.h, '🔊', 'uk')}</span><span>美式 ${sayBtn(x.h, '🔊', 'us')}</span></div>`
+    : `<div class="ws-ipa center"><span>英 /${esc(x.uk)}/ ${sayBtn(x.w, '🔊', 'uk')}</span><span>美 /${esc(x.us)}/ ${sayBtn(x.w, '🔊', 'us')}</span></div>`;
+  const answer = `<div class="ws-answer"><p class="ws-zh">${esc(x.zh)}</p>${x.en ? `<p class="ws-en">${esc(x.en)}</p>` : ''}${x.ex[0] ? `<p class="ws-ex-en">${exHtml(x.ex[0][0])}</p><p class="ws-ex-zh">${esc(x.ex[0][1])}</p>` : ''}</div>`;
   if (mode === 'learn') return `<p class="ws-hint">新字：先讀一遍詞條，跟著唸，再看詞根怎麼組成。等一下會再考一次。</p>${entryHtml(x)}`;
   if (mode === 'flip') return `<div class="ws-flip${it.revealed ? ' back' : ''}" data-wsr="reveal" role="button" tabindex="0" aria-label="${it.revealed ? '' : '點一下翻面'}">
       <div class="ws-flip-front"><h2 class="ws-big">${esc(x.w)}</h2><span class="ws-pos">${esc(posText(x.pos))}</span>${ipa}${it.revealed ? '' : '<p class="ws-tap">點卡片翻面（或按空白鍵）</p>'}</div>
@@ -415,8 +499,9 @@ function cardHtml(it, x, mode) {
   if (mode === 'zh') return `<p class="ws-zh big">${esc(x.zh)}</p><span class="ws-pos center">${esc(posText(x.pos))}</span>
       <p class="ws-q">英文是哪個字？（提示：${esc(x.w[0])} 開頭，${x.w.length} 個字母）</p>
       <form class="ws-typebox"><input id="ws-type" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="可以打出來，也可以直接看答案" value="${esc(it.typed || '')}" ${it.revealed ? 'disabled' : ''}><button class="btn" ${it.revealed ? 'disabled' : ''}>對答案</button></form>
-      ${it.revealed ? `${it.typed != null && it.typed !== '' ? `<p class="ws-typed ${it.typedOk ? 'ok' : 'bad'}">${it.typedOk ? '拼對了！' : `你拼的是 <s>${esc(it.typed)}</s>`}</p>` : ''}<h2 class="ws-big">${esc(x.w)}</h2>${ipa}<p class="ws-en center">${esc(x.en)}</p>` : ''}`;
+      ${it.revealed ? `${it.typed != null && it.typed !== '' ? `<p class="ws-typed ${it.typedOk ? 'ok' : 'bad'}">${it.typedOk ? '拼對了！' : `你拼的是 <s>${esc(it.typed)}</s>`}</p>` : ''}<h2 class="ws-big">${esc(x.w)}</h2>${ipa}${x.en ? `<p class="ws-en center">${esc(x.en)}</p>` : ''}` : ''}`;
   if (mode === 'listen') return `<button class="ws-listen" data-say="${esc(x.w)}" data-acc="${S.accent}" aria-label="再聽一次">🔊</button><p class="ws-q">聽發音，選出你聽到的字（可以再按喇叭）</p>${optsHtml(it, x)}${it.revealed ? answer : ''}`;
+  if (mode === 'context' && it.exi < 0) return `<p class="ws-hint">這個字還沒有可以挖空的例句，先用「英→中」的方式。</p><h2 class="ws-big">${esc(x.w)}</h2>${ipa}${it.revealed ? answer : ''}`;
   if (mode === 'context') { const e = x.ex[it.exi]; return `<p class="ws-cloze">${exHtml(e[0], !it.revealed)}</p><p class="ws-ex-zh center">${esc(e[1])}</p><p class="ws-q">根據上下文，空格要填哪個字？（可能要換成適當的形式）</p>${optsHtml(it, x)}${it.revealed ? answer : ''}`; }
   if (mode === 'cover') return `<p class="ws-hint">釋義先遮起來：看單字和例句，主動回想意思，再點遮住的地方對答案。</p>${entryHtml(x, { hideDef: !it.revealed })}`;
   return '';
@@ -552,15 +637,51 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// ---------- 首頁的小卡 ----------
-export async function spaceHomeCard(box) {
+// ---------- 首頁 ----------
+export async function homeWordsCard(box) {
   if (!box) return;
   try { await load(); } catch { return; }
   const due = dueTodayList().length;
   const nNew = newLeft();
+  const done = (S.log[today()]?.n || 0) + (S.log[today()]?.r || 0);
+  const checked = !!S.check[today()];
+  box.innerHTML = `<section class="hm-card hm-wordcard${checked ? ' done' : ''}">
+    <div class="hm-card-h"><h2>背單字</h2><button class="hm-link" data-go="space">詞彙空間</button></div>
+    <div class="hm-nums"><div><b>${due}</b><span>要複習</span></div><div><b>${nNew}</b><span>新字</span></div><div><b>${done}</b><span>今天做了</span></div></div>
+    ${due || nNew ? `<button class="btn accent big hm-go" data-wshome="start">開始背單字</button>` : `<p class="hm-ok">${checked ? '今天已打卡，明天見。' : '今天沒有要背的字了。'}</p>`}
+    <p class="hm-foot">日常、論文、7000 單字、場景單字和單字本一起照遺忘曲線複習</p>
+  </section>`;
+  box.onclick = (e) => { if (e.target.closest('[data-wshome="start"]')) start(0); };
+}
+export async function homeNewsCard(box) {
+  if (!box) return;
+  try { await load(); } catch { return; }
+  const n = newsOfDay();
+  if (!n) return (box.innerHTML = '');
+  box.innerHTML = `<section class="hm-card hm-news">
+    <div class="hm-card-h"><h2>今日時事表達</h2><span class="hm-src">${esc(n.src)}</span></div>
+    <p class="hm-news-topic">${esc(n.topic)}</p>
+    <p class="hm-news-exp">${esc(n.exp)} ${sayBtn(n.exp.split(' / ')[0])}</p>
+    <p class="hm-news-zh">${esc(n.zh)}</p>
+    <p class="hm-news-note">${esc(n.note)}</p>
+    <p class="hm-news-ex">${exHtml(n.ex[0])} ${sayBtn(exPlain(n.ex[0]))}</p>
+    <p class="hm-news-exzh">${esc(n.ex[1])}</p>
+  </section>`;
+  box.onclick = (e) => { const sb = e.target.closest('[data-say]'); if (sb) say(sb.dataset.say, sb.dataset.acc || S.accent); };
+}
+export async function wsStreak(box) {
+  if (!box) return;
+  try { await load(); } catch { return; }
   const sk = streak();
-  box.innerHTML = `<button class="ws-home" data-go="space">
-    <span class="ws-home-main"><b>詞彙空間</b><small>${S.check[today()] ? '今天已打卡' : due || nNew ? `今天 ${due} 個複習、${nNew} 個新字` : '今天的目標完成了'}・日常用語和論文詞彙</small></span>
-    <span class="ws-home-streak"><b>${sk}</b><small>天連續</small></span>
-  </button>`;
+  box.innerHTML = `<button class="hm-streak${S.check[today()] ? ' on' : ''}" data-go="space" aria-label="連續打卡 ${sk} 天"><b>${sk}</b><small>天連續打卡</small></button>`;
+}
+
+// 場景單字「開始學」、單字頁「用卡片背」都交給這裡
+document.addEventListener('ws-start', async (e) => {
+  await load();
+  start(0, e.detail.words, e.detail.practice);
+});
+export async function startWords(words) {
+  await load();
+  start(0, words, true);
 }

@@ -175,9 +175,13 @@ export async function homeCard(box) {
 }
 
 // ---------- 場景單字：依生活場景分類，每天 1～2 個場景，學完照遺忘曲線複習 ----------
+// 詞彙空間接手複習排程後，場景的進度改看詞彙空間的紀錄
+let PROG = null;
+export function setProgressSource(fn) { PROG = fn; }
+const prog = (w) => (PROG ? PROG(w) : S.words[w]);
 const sceneStat = (sc) => {
-  const got = sc.items.filter((x) => S.words[x.w]).length;
-  const master = sc.items.filter((x) => S.words[x.w]?.[0] >= MASTER).length;
+  const got = sc.items.filter((x) => prog(x.w)).length;
+  const master = sc.items.filter((x) => prog(x.w)?.[0] >= MASTER).length;
   return { got, master, all: sc.items.length };
 };
 function sceneCard() {
@@ -188,23 +192,28 @@ function sceneCard() {
   </section>`;
 }
 let sceneOpen = null;
-function openScene(id) {
+export function openScene(id) {
   const sc = SCN.scenes.find((x) => x.id === id);
   if (!sc) return;
   sceneOpen = id;
   openOverlay();
   const st = sceneStat(sc);
-  const nNew = sc.items.filter((x) => !S.words[x.w]).length;
+  const nNew = sc.items.filter((x) => !prog(x.w)).length;
   $('#v7-run').innerHTML = `<div class="v7-box">
     <div class="v7-top"><button class="btn subtle" data-v7="close">回首頁</button><b class="v7-htitle">${sc.icon} ${esc(sc.name)}</b></div>
     <p class="muted v7-hsum">${esc(sc.desc)}。共 ${st.all} 個字，學過 ${st.got} 個、記住 ${st.master} 個。先把整頁看一遍、每個字點一下聽發音並跟著唸，再按「開始學」測驗。</p>
     <div class="v7-hbtns"><button class="btn accent" data-v7="scenelearn" ${nNew ? '' : 'disabled'}>${nNew ? `開始學（${nNew} 個新字）` : '這個場景都學過了'}</button><button class="btn" data-v7="scenepractice">全部練一次</button></div>
-    <div class="v7-hlist">${sc.words.map((w, i) => { const x = sc.items[i]; const s = S.words[x.w]; return `<div class="v7-hrow v7-hrow2 v7-srow"><span class="v7-semoji" aria-hidden="true">${w.e}</span><div class="v7-hbody"><button class="v7-hword" data-v7say="${esc(x.h)}" data-v7lp="${esc(x.h)}"><span class="v7-hw"><b>${esc(w.w)}</b><small>${esc(w.k || '')}　${esc(posText(w.pos))}${x.l ? `　（7000 單字第 ${x.l} 級）` : ''}</small><span>${esc(w.zh)}</span></span><span class="v7-smark">${s ? (s[0] >= MASTER ? '記住了' : '學過') : ''}</span><span aria-hidden="true">🔊</span></button>${w.x ? `<div class="v7-hex"><p>${markWord(w.x[0], x.h, false)}</p><p class="v7-hzh">${esc(w.x[1])}</p><button class="btn subtle sm" data-v7say="${esc(w.x[0])}">🔊 聽例句</button></div>` : ''}</div></div>`; }).join('')}</div>
+    <div class="v7-hlist">${sc.words.map((w, i) => { const x = sc.items[i]; const s = prog(x.w); return `<div class="v7-hrow v7-hrow2 v7-srow"><span class="v7-semoji" aria-hidden="true">${w.e}</span><div class="v7-hbody"><button class="v7-hword" data-v7say="${esc(x.h)}" data-v7lp="${esc(x.h)}"><span class="v7-hw"><b>${esc(w.w)}</b><small>${esc(w.k || '')}　${esc(posText(w.pos))}${x.l ? `　（7000 單字第 ${x.l} 級）` : ''}</small><span>${esc(w.zh)}</span></span><span class="v7-smark">${s ? (s[0] >= MASTER ? '記住了' : '學過') : ''}</span><span aria-hidden="true">🔊</span></button>${w.x ? `<div class="v7-hex"><p>${markWord(w.x[0], x.h, false)}</p><p class="v7-hzh">${esc(w.x[1])}</p><button class="btn subtle sm" data-v7say="${esc(w.x[0])}">🔊 聽例句</button></div>` : ''}</div></div>`; }).join('')}</div>
     <p class="muted v7-note">「開始學」的新字會加進遺忘曲線，在第 1、2、4、7、15、30 天跟 7000 單字一起回來複習；「全部練一次」不改變複習日期。點單字聽發音，長按查字典；例句可以反白看翻譯、按「聽例句」聽整句。</p></div>`;
 }
 function startScene(practiceAll) {
   const sc = SCN.scenes.find((x) => x.id === sceneOpen);
   if (!sc) return;
+  if (PROG) { // 交給詞彙空間：同一套記憶方式和複習排程
+    close();
+    document.dispatchEvent(new CustomEvent('ws-start', { detail: { words: sc.items.map((x) => x.w), practice: !!practiceAll } }));
+    return;
+  }
   const items = practiceAll ? sc.items : sc.items.filter((x) => !S.words[x.w]);
   if (!items.length) return;
   run = { queue: shuffle(items.map((x) => ({ x, isNew: !practiceAll }))), i: 0, ok: 0, bad: 0, total: items.length, wrongAgain: [], scene: sc.id, practice: !!practiceAll };
@@ -634,4 +643,13 @@ export async function weekReport(box) {
     <div class="wr-bars">${act.map((v, k) => `<div><i style="height:${Math.round((v / mx) * 48)}px" class="${v ? '' : 'zero'}"></i><small>${wdOf(days[k])}</small></div>`).join('')}</div>
     <p class="wr-note">${missed.length ? `${missed.join('、')}沒有練習。` : activeDays >= 6 ? '這週每天都有練習，很棒！' : ''}${newWrong.length ? `這週多了 ${newWrong.length} 題錯題，最常錯的是：${top.map(([c, n]) => `<b>${esc(c)}</b>（${n} 題）`).join('、')}。到「錯題練習」選這個考點多練幾次。` : ''}${mins ? `考卷作答時間共 ${mins} 分鐘。` : ''}</p>
   </section>`;
+}
+
+// 給詞彙空間用：7000 單字、場景單字、單字本的字，和以前的複習紀錄（搬過去用）
+export async function v7Data() {
+  await load();
+  await ensureMine().catch(() => {});
+  await exLoad();
+  EXD = (await exLoad()) || {};
+  return { LIST, SCN, S, EX: EXD, LV_NAME, LV_NOTE, MINE_PER_DAY };
 }

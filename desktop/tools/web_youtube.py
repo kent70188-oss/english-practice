@@ -69,6 +69,27 @@ def fetch(spec):
     return cid, out
 
 
+def zh_titles(chans):
+    """影片標題的中文：在這裡先翻好（App 打開影片頁就不用等翻譯，也不會被翻譯網站擋）"""
+    todo = [v for c in chans for v in c["videos"] if not v.get("zh")]
+    if not todo:
+        return
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from core import translate
+        from core.net import Http
+        http = Http()
+        for i in range(0, len(todo), 20):
+            part = todo[i:i + 20]
+            res = translate.translate_lines(http, [v["title"] for v in part], raise_error=True)
+            for v, z in zip(part, res):
+                if z and re.search(r"[\u4e00-\u9fff]", z):
+                    v["zh"] = z.strip()
+            time.sleep(1.5)
+    except Exception as e:  # noqa: BLE001
+        print(f"影片標題翻譯被擋，下次再翻：{e}")
+
+
 def main(data):
     f = Path(data) / "videos-yt.json"
     old = json.loads(f.read_text("utf-8")) if f.exists() else {}
@@ -86,6 +107,9 @@ def main(data):
             # 留住以前抓過的影片（RSS 只有最新 15 支），最多 40 支
             seen = {v["id"] for v in vids}
             vids += [v for v in old_ch.get(cid_, {}).get("videos", []) if v["id"] not in seen]
+            oldzh = {v["id"]: v.get("zh") for v in old_ch.get(cid_, {}).get("videos", []) if v.get("zh")}
+            for v in vids:
+                v.setdefault("zh", oldzh.get(v["id"], ""))
             vids = vids[:40]
             print(f"{name}：{len(vids)} 支")
         except Exception as e:
@@ -93,6 +117,7 @@ def main(data):
             ytid, vids = old_ch.get(cid_, {}).get("yt", ""), old_ch.get(cid_, {}).get("videos", [])
         chans.append({"id": cid_, "group": group, "name": name, "yt": ytid, "level": level, "desc": desc, "videos": vids})
         time.sleep(1)
+    zh_titles(chans)
     f.write_text(json.dumps({"updated": time.strftime("%Y-%m-%d %H:%M"), "channels": chans}, ensure_ascii=False, separators=(",", ":")), "utf-8")
 
 

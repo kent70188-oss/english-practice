@@ -29,7 +29,6 @@
       <button data-tab="lessons"><span class="ic" data-icon="lesson"></span>教學</button>
       <button data-tab="read"><span class="ic" data-icon="read"></span>閱讀</button>
       <button data-tab="video"><span class="ic" data-icon="video"></span>影片</button>
-      <button data-tab="history"><span class="ic" data-icon="chart"></span>我的成績</button>
     </div>
     <div class="nav-items bottom">
       <button data-tab="settings"><span class="ic" data-icon="gear"></span>設定</button>
@@ -48,6 +47,7 @@
     <section id="view-library" class="page hidden">
       <header class="page-head">
         <h1>試卷</h1>
+        <div class="seg lib-seg" role="tablist"><button role="tab" aria-selected="true">試卷</button><button role="tab" aria-selected="false" data-gotab="history">我的成績</button></div>
         <div class="actions">
           <button class="btn" id="btn-zh-all" title="把所有考卷的文章和題目翻成中文存起來，交卷後按「全卷中文翻譯」就能馬上看">全部考卷翻成中文</button>
           <button class="btn" id="btn-import"><span class="ic" data-icon="import"></span>匯入 PDF</button>
@@ -85,10 +85,10 @@
     <!-- 成績 -->
     <section id="view-history" class="page hidden">
       <header class="page-head">
-        <h1>我的成績</h1>
+        <h1>試卷</h1>
+        <div class="seg lib-seg" role="tablist"><button role="tab" aria-selected="false" data-gotab="library">試卷</button><button role="tab" aria-selected="true">我的成績</button></div>
         <div class="actions"><button class="btn" id="btn-clear-history"><span class="ic" data-icon="trash"></span>清除全部紀錄</button></div>
       </header>
-      <div id="week-report"></div>
       <p class="page-sub" id="hist-sub"></p>
       <div id="history-list"></div>
     </section>

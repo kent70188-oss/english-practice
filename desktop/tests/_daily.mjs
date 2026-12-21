@@ -34,7 +34,8 @@ for (let k = 0; k < 80; k++) {
 }
 console.log('5. 複習結束：', await page.evaluate(() => document.querySelector('.ls-lesson p')?.textContent));
 // 邊聽邊讀
-await page.evaluate(() => document.querySelector('[data-tab="read"]').click()); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-tab="read"]').click()); await page.waitForTimeout(1500);
+await page.evaluate(() => document.querySelector('[data-rf="voa-asitis"]').click()); await page.waitForTimeout(2000);
 console.log('6. 閱讀節目：', await page.evaluate(() => [...document.querySelectorAll('[data-rf] b')].map((x) => x.textContent)), '篇數', await page.evaluate(() => document.querySelectorAll('[data-rep]').length));
 await page.evaluate(() => document.querySelector('[data-rep="0"]').click()); await page.waitForTimeout(4000);
 console.log('7. 文章：', await page.evaluate(() => [document.querySelector('.rd-art h2')?.textContent, document.querySelectorAll('.rd-s').length, document.querySelector('.rd-text')?.innerText.slice(0, 80)]));

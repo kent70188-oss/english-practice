@@ -2,6 +2,7 @@
 import { ctx, state, EXAMS, $, esc, icon, speak, errMsg, paperLabel, navPush, navBack, nav } from './ui.js';
 import { occurrences, scan, missing, scannable, scanAll } from './corpus.js';
 import { slangHtml } from './slang_warn.js';
+import { startWords } from './wordspace.js';
 
 const key = (w) => w.toLowerCase().trim();
 const W = () => state.words;
@@ -148,7 +149,7 @@ export function renderWords(opts = {}) {
         ${paperSel}${dict ? '' : scanStatusHtml()}</div>
       ${dict ? '' : `<div class="wl-tools" id="wl-tools">${toolsHtml}</div>`}
       <div class="wl-list" id="wl-list" role="listbox" aria-label="${label}列表">${listHtml}</div>
-      ${dict ? '' : `<div style="padding:10px 16px;border-top:1px solid var(--stroke)"><button class="btn accent big" style="width:100%;justify-content:center" data-act="flash" ${list.length ? '' : 'disabled'}>用卡片背${label}</button></div>`}
+      ${dict ? '' : `<div style="padding:10px 16px;border-top:1px solid var(--stroke)"><button class="btn accent big" style="width:100%;justify-content:center" data-act="flash" ${list.length ? '' : 'disabled'}>背這些字${label}</button></div>`}
     </div>
     <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="拖動調整寬度" tabindex="0"></div>
     <div class="entry" id="entry">${cur ? entryHtml(cur) : `<div class="entry-inner"><div class="empty"><b>${dict ? '字典' : `還沒有${label}`}</b>${dict ? '在左邊輸入要查的英文字或中文。查到的字可以按「加入單字本」收進來背。' : w.tab === 'phrase' ? '在左上角輸入英文或中文，就能查內建片語字典。' : '在「錯題練習」裡按住一個英文字，也可以把它加進來。'}</div></div>`}</div>
@@ -575,7 +576,11 @@ $('#view-words').addEventListener('click', async (e) => {
     w.selected = null;
     return renderWords();
   }
-  if (act === 'flash') {
+  if (act === 'flash') { // 用詞彙空間的方式背（七種記憶方式、遺忘曲線、打卡）
+    startWords(list.map((v) => v.word));
+    return;
+  }
+  if (act === 'flash-old') {
     const queue = list.filter((v) => !known(v.word)).map((v) => key(v.word));
     w.flash = { queue: (queue.length ? queue : list.map((v) => key(v.word))).slice(0, 20), i: 0, reveal: false, right: 0 };
     return renderWords();

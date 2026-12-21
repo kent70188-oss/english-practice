@@ -11,10 +11,10 @@ const page = await (await b.newContext({ viewport: { width: W, height: 844 }, is
 const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
 await page.addInitScript(() => { window.__said = []; window.speechSynthesis.speak = (u) => window.__said.push(u.text); HTMLMediaElement.prototype.play = function () { window.__said.push(this.src); return Promise.resolve(); }; });
 await page.goto('http://localhost:8851/'); await page.waitForTimeout(2500);
-const home = await page.evaluate(() => document.querySelector('#ws-home-card')?.innerText.replace(/\s+/g, ' '));
+const home = await page.evaluate(() => document.querySelector('#hm-words')?.innerText.replace(/\s+/g, ' '));
 console.log('首頁小卡：', home);
-await page.evaluate(() => document.querySelector('#ws-home-card [data-go=space]').click()); await page.waitForTimeout(800);
-const today = await page.evaluate(() => ({ vis: !document.querySelector('#view-space').classList.contains('hidden'), nav: document.querySelector('.nav [data-tab=words]').getAttribute('aria-current'), nums: [...document.querySelectorAll('.ws-goal .ws-nums b')].map((x) => x.textContent), news: document.querySelector('.ws-news-exp')?.textContent, story: !!document.querySelector('.ws-story') }));
+await page.evaluate(() => document.querySelector('#hm-words [data-go=space]').click()); await page.waitForTimeout(800);
+const today = await page.evaluate(() => ({ vis: !document.querySelector('#view-space').classList.contains('hidden'), nav: document.querySelector('.nav [data-tab=words]').getAttribute('aria-current'), nums: [...document.querySelectorAll('.ws-goal .ws-nums b')].map((x) => x.textContent), story: !!document.querySelector('.ws-story') }));
 console.log('今天：', JSON.stringify(today));
 await page.screenshot({ path: `/tmp/ws-today-${W}.png`, fullPage: true });
 // 換預設方式成「翻卡」，開始學
@@ -75,6 +75,6 @@ await page.screenshot({ path: `/tmp/ws-plan-${W}.png`, fullPage: true });
 await page.evaluate(() => document.querySelector('.nav [data-tab=words]').click()); await page.waitForTimeout(500);
 await page.evaluate(() => document.querySelector('[data-gotab=space]').click()); await page.waitForTimeout(300);
 const back = await page.evaluate(() => !document.querySelector('#view-space').classList.contains('hidden'));
-const ok = today.vis && today.nav === 'page' && today.news && learn.entry && learn.morph >= 1 && learn.ex >= 2 && learn.mark >= 2 && modesSeen.size >= 7 && /打卡成功/.test(fin.txt || '') && /words/.test(fin.daily || '') && saved.n >= 10 && saved.check.length === 1 && /done/.test(after.check) && after.streak === '1' && hits.includes('perspective') && dr.open && /英/.test(dr.ipa) && plan.stages === 6 && plan.heatC === 1 && !plan.over && back;
+const ok = today.vis && today.nav === 'page' && learn.entry && learn.morph >= 1 && learn.ex >= 2 && learn.mark >= 2 && modesSeen.size >= 7 && /打卡成功/.test(fin.txt || '') && /words/.test(fin.daily || '') && saved.n >= 10 && saved.check.length === 1 && /done/.test(after.check) && after.streak === '1' && hits.includes('perspective') && dr.open && /英/.test(dr.ipa) && plan.stages >= 6 && plan.heatC === 1 && !plan.over && back;
 console.log(ok ? 'OK' : '問題', errs);
 await b.close(); server.close();
