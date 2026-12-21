@@ -669,6 +669,11 @@ export async function homeNewsCard(box) {
   </section>`;
   box.onclick = (e) => { const sb = e.target.closest('[data-say]'); if (sb) say(sb.dataset.say, sb.dataset.acc || S.accent); };
 }
+export async function wsToday() {
+  await load();
+  return { due: dueTodayList().length, nNew: newLeft(), checked: !!S.check[today()], streak: streak(), fresh: freshList().length };
+}
+export async function wsStart(extra = 0) { await load(); start(extra); }
 export async function wsStreak(box) {
   if (!box) return;
   try { await load(); } catch { return; }

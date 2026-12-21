@@ -11,9 +11,9 @@ const page = await (await b.newContext({ viewport: { width: W, height: 844 }, is
 const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
 await page.addInitScript(() => { window.__said = []; window.speechSynthesis.speak = (u) => window.__said.push(u.text); HTMLMediaElement.prototype.play = function () { window.__said.push(this.src); return Promise.resolve(); }; });
 await page.goto('http://localhost:8851/'); await page.waitForTimeout(2500);
-const home = await page.evaluate(() => document.querySelector('#hm-words')?.innerText.replace(/\s+/g, ' '));
+const home = await page.evaluate(() => document.querySelector('#hm-next')?.innerText.replace(/\s+/g, ' '));
 console.log('首頁小卡：', home);
-await page.evaluate(() => document.querySelector('#hm-words [data-go=space]').click()); await page.waitForTimeout(800);
+await page.evaluate(() => document.querySelector('[data-tab="words"]').click()); await page.waitForTimeout(500); await page.evaluate(() => document.querySelector('[data-gotab="space"]').click()); await page.waitForTimeout(800);
 const today = await page.evaluate(() => ({ vis: !document.querySelector('#view-space').classList.contains('hidden'), nav: document.querySelector('.nav [data-tab=words]').getAttribute('aria-current'), nums: [...document.querySelectorAll('.ws-goal .ws-nums b')].map((x) => x.textContent), story: !!document.querySelector('.ws-story') }));
 console.log('今天：', JSON.stringify(today));
 await page.screenshot({ path: `/tmp/ws-today-${W}.png`, fullPage: true });

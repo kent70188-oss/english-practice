@@ -14,7 +14,7 @@ const errs = []; page.on('pageerror', (e) => errs.push(e.message));
 await page.goto('http://localhost:8853/'); await page.waitForTimeout(3500);
 await page.evaluate(() => document.querySelector('.whatsnew button, #web-news button')?.click());
 await page.evaluate(() => document.documentElement.dataset.theme = 'dark');
-for (const [tab, extra] of [['home'], ['words'], ['listen', 'general'], ['space'], ['library']]) {
+for (const [tab, extra] of [['home'], ['words'], ['listen', 'general'], ['space'], ['library'], ['lessons'], ['video'], ['read']]) {
   await page.evaluate((t) => document.querySelector(`[data-tab="${t}"]`)?.click(), tab); await page.waitForTimeout(400);
   if (extra) await page.evaluate((g) => document.querySelector(`[data-lsub="${g}"], [data-mlg="${g}"]`)?.click(), extra);
   await page.waitForTimeout(2500);

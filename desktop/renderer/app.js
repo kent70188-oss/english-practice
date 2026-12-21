@@ -20,12 +20,12 @@ import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, s
 import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wordTimes, alignWords, extraLines } from './align.js';
 import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
-import { renderLessons, openLesson, lessonTitles } from './lessons.js';
+import { renderLessons, openLesson, lessonTitles, lessonCats, catGridHtml, openCat } from './lessons.js';
 import { quoteHtml, quoteClick } from './quotes.js';
 import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
 import { weekReport } from './v7000.js';
-import { renderSpace, homeWordsCard, homeNewsCard, wsStreak } from './wordspace.js';
+import { renderSpace, homeNewsCard, wsToday, wsStart } from './wordspace.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
 const PDF_OPTS = {
@@ -124,7 +124,7 @@ function todayHtml() {
   return `<section class="today-card${n === 3 ? ' all' : ''}"><div class="today-head"><b>今日任務</b><span>${n === 3 ? '🎉 今天 3 項都完成了！' : `完成 ${n}／3 項`}</span></div>
     ${TASKS.map(([k, name, desc, go]) => `<button class="today-item${d[k] ? ' done' : ''}" data-today="${go}"><span class="today-ck">${d[k] ? '✓' : ''}</span><span><b>${name}</b><small>${desc}</small></span></button>`).join('')}</section>`;
 }
-document.addEventListener('ep-daily', () => { const b = $('#today-box'); if (b) b.innerHTML = todayHtml(); });
+document.addEventListener('ep-daily', () => { const b = $('#today-box'); if (b) b.innerHTML = todayHtml(); if (curTab === 'home' && $('.hm-hero')) renderHome(); });
 // 聽、看滿 1 分鐘就算完成今天的「聽一集或看一支影片」
 const heard = new WeakMap();
 document.addEventListener('timeupdate', (e) => {
@@ -184,36 +184,70 @@ function renderHome() {
   const papers = state.catalog.papers.length;
   const prog = Object.entries(state.allProgress || {}).filter(([id, p]) => p && Object.values(p.answers || {}).some(Boolean) && state.catalog.papers.some((x) => x.id === id))
     .sort((a, b) => (b[1].savedAt || '').localeCompare(a[1].savedAt || ''))[0];
-  const now = new Date();
-  const hour = now.getHours();
+  const hour = new Date().getHours();
   const hello = hour < 5 ? '夜深了' : hour < 11 ? '早安' : hour < 18 ? '午安' : '晚安';
-  const date = `${now.getMonth() + 1} 月 ${now.getDate()} 日　星期${'日一二三四五六'[now.getDay()]}`;
-  const cont = [
-    !papers ? `<div class="hm-row"><span class="hm-ic">${icon('refresh')}</span><div><b>第一步：下載試題</b><small>程式會自動到官方網站下載歷屆英文考題，大約 1～3 分鐘。</small></div><button class="btn accent" data-home="download">下載試題</button></div>` : '',
-    prog ? `<div class="hm-row"><span class="hm-ic">${icon('clock')}</span><div><b>繼續寫：${esc(state.catalog.papers.find((x) => x.id === prog[0]).title)}</b><small>已經填了 ${Object.values(prog[1].answers).filter(Boolean).length} 題</small></div><button class="btn accent" data-resume="${esc(prog[0])}">繼續寫</button></div>` : '',
-    (() => { const k = LPOS.d?.last; const p = k && LPOS.d.eps[k]; return !p || p.done || !resumeAt(p) || L.playing?.audio === k ? '' : `<div class="hm-row"><span class="hm-ic">${icon('headphones')}</span><div><b>繼續收聽：${esc(p.title)}</b><small>${esc(p.feed || '')}　上次聽到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</small></div><button class="btn accent" data-lresume>繼續聽</button></div>`; })(),
-  ].filter(Boolean).join('');
+  const d = dailyGet();
+  const nDone = TASKS.filter(([k]) => d[k]).length;
+  const pct = Math.round((nDone / TASKS.length) * 100);
+  const R = 52, C = 2 * Math.PI * R;
+  const upd = document.querySelector('.upd-note'); // 「上次打開之後的更新」放進首頁的「最近更新」
   $('#home-body').innerHTML = `
-    <header class="hm-head"><div><p class="hm-date">${date}</p><h1 class="hm-hello">${hello}</h1></div><div id="hm-streak"></div></header>
-    ${cont ? `<section class="hm-cont">${cont}</section>` : ''}
-    <div class="hm-grid">
-      <div id="today-box">${todayHtml()}</div>
-      <div id="hm-words"></div>
-    </div>
+    <section class="hm-hero">
+      <div class="hm-hero-txt"><span class="hm-eyebrow">今日進度</span>
+        <p class="hm-big"><b>${nDone}</b><span>/ ${TASKS.length} 項</span></p>
+        <p class="hm-hero-sub">${hello}！<span id="hm-streak-txt">繼續保持，一次一小步。</span></p></div>
+      <svg class="hm-ring" viewBox="0 0 120 120" aria-label="今日任務完成 ${pct}%"><circle cx="60" cy="60" r="${R}" class="hm-ring-bg"/><circle cx="60" cy="60" r="${R}" class="hm-ring-fg" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle">${pct}%</text></svg>
+      <div class="hm-tasks">${TASKS.map(([k, name, , go]) => `<button class="hm-task${d[k] ? ' done' : ''}" data-today="${go}"><span class="hm-ck">${d[k] ? '✓' : ''}</span>${name}</button>`).join('')}</div>
+    </section>
+    <section class="hm-next" id="hm-next">${nextStepHtml(prog, papers, d, null)}</section>
+    <div id="hm-upd"></div>
+    <section class="hm-cats"><div class="hm-sec-h"><h2>教學分類</h2><button class="hm-link" data-go="lessons">全部教學</button></div><div id="hm-catgrid"></div></section>
     <div class="hm-grid hm-grid-2">
       <div id="hm-news"></div>
       <div id="home-quote">${quoteHtml()}</div>
     </div>
     <div id="home-weak"></div>
     <details class="hm-week"><summary>這 7 天的學習報告</summary><div id="home-week"></div></details>`;
-  homeWordsCard($('#hm-words'));
+  if (upd) $('#hm-upd').append(upd);
+  wsToday().then((w) => {
+    if (curTab !== 'home') return;
+    const st = $('#hm-streak-txt');
+    if (st && w.streak) st.textContent = `已經連續打卡 ${w.streak} 天，繼續保持。`;
+    const nx = $('#hm-next');
+    if (nx) nx.innerHTML = nextStepHtml(prog, papers, dailyGet(), w);
+  }).catch(() => {});
   homeNewsCard($('#hm-news'));
-  wsStreak($('#hm-streak'));
+  lessonCats().then((c) => { const g = $('#hm-catgrid'); if (g) g.innerHTML = catGridHtml(c); }).catch(() => {});
   weakCard($('#home-weak'));
   const wk = $('.hm-week');
-  wk.addEventListener('toggle', () => wk.open && !wk.dataset.done && ((wk.dataset.done = 1), weekReport($('#home-week'))), { once: false });
+  wk.addEventListener('toggle', () => wk.open && !wk.dataset.done && ((wk.dataset.done = 1), weekReport($('#home-week'))));
   if (!LPOS.d) lposLoad().then(() => LPOS.d.last && curTab === 'home' && renderHome());
 }
+// 首頁「下一步」：只放一件最該做的事
+function nextStepHtml(prog, papers, d, w) {
+  const card = (label, title, desc, btn, attr) => `<span class="hm-eyebrow hm-accent">${label}</span><h2 class="hm-next-title">${title}</h2><p class="hm-next-desc">${desc}</p><button class="btn accent big hm-go" ${attr}>${btn}</button>`;
+  if (!papers) return card('第一步', '下載歷屆英文試題', '程式會自動到官方網站下載歷屆英文考題，大約 1～3 分鐘。', '下載試題', 'data-home="download"');
+  if (prog) {
+    const p = state.catalog.papers.find((x) => x.id === prog[0]);
+    return card('下一步・寫考卷', `繼續寫：${esc(p.title)}`, `上次寫到一半，已經填了 ${Object.values(prog[1].answers).filter(Boolean).length} 題。`, '繼續寫', `data-resume="${esc(prog[0])}"`);
+  }
+  const k = LPOS.d?.last;
+  const lp = k && LPOS.d.eps[k];
+  if (lp && !lp.done && resumeAt(lp) && L.playing?.audio !== k) return card('下一步・繼續收聽', esc(lp.title), `${esc(lp.feed || '')}　上次聽到 ${mmss(lp.t)}${lp.dur ? '／' + mmss(lp.dur) : ''}`, '繼續聽', 'data-lresume');
+  if (!d.words) {
+    const t = w ? (w.due || w.nNew ? `今天 ${w.due} 個複習、${w.nNew} 個新字` : '今天的單字都背完了') : '今天的單字';
+    return card('下一步・背單字', t, '日常用語、論文詞彙、7000 單字和你的單字本一起照遺忘曲線複習，記憶方式可以隨時切換。', w && !w.due && !w.nNew ? '再背 5 個新字' : '開始背單字', `data-hmws="${w && !w.due && !w.nNew ? 5 : 0}"`);
+  }
+  if (!d.listen) return card('下一步・聽力', '聽一集 Podcast 或看一支影片', '聽滿 1 分鐘就算完成今天的聽力任務，邊聽可以看逐字稿和中文。', '去聽力', 'data-go="listen"');
+  if (!d.lesson) return card('下一步・教學', '上一課教學或複習句子', '做完一課的小測驗，或把到期的句子複習完。', '去教學', 'data-go="lessons"');
+  return card('今天的任務都完成了', '太棒了，明天再來', '想多練一點，可以多背幾個新字或寫一份考卷。', '再背 5 個新字', 'data-hmws="5"');
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-hmws]');
+  if (b) wsStart(+b.dataset.hmws);
+  const c = e.target.closest('#home-body [data-lscat]');
+  if (c) { openCat(c.dataset.lscat); showTab('lessons'); }
+});
 // 官方或公益的免費英文學習網站（在瀏覽器開啟）
 const FREE_LINKS = [
   { name: '酷英 Cool English', desc: '教育部免費英語學習平台，國小到高中職的聽說讀寫、單字文法和遊戲。', url: 'https://www.coolenglish.edu.tw/' },
@@ -3470,3 +3504,22 @@ window.addEventListener('ep-save-fail', () => toastError?.('手機的儲存空�
 
 // 開 App 後有空檔就先載影片清單
 prefetchVideos();
+
+// 手機最上面的 App 名稱列：版本、能不能離線用
+(async () => {
+  const ver = $('#appbar-ver');
+  for (let i = 0; i < 100 && !api?.getAppInfo; i++) await new Promise((r) => setTimeout(r, 100));
+  try { const info = await api.getAppInfo(); if (ver) ver.textContent = 'v' + String(info.version || '').split('.').slice(0, 2).join('.'); } catch {}
+  const st = $('#appbar-st');
+  const paint = () => {
+    if (!st) return;
+    const on = navigator.onLine;
+    const sw = !!navigator.serviceWorker?.controller;
+    st.className = 'appbar-st ' + (!on ? 'off' : sw || !window.EP_WEB ? 'ok' : 'wait');
+    st.lastElementChild.textContent = !on ? '離線中（用已存的資料）' : sw || !window.EP_WEB ? '可離線使用' : '準備離線資料中';
+  };
+  paint();
+  addEventListener('online', paint);
+  addEventListener('offline', paint);
+  navigator.serviceWorker?.addEventListener?.('controllerchange', paint);
+})();
