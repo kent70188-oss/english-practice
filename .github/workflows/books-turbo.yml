@@ -1,0 +1,40 @@
+name: 加速翻譯經典好書（到 2026-12-24 為止，每小時一次）
+on:
+  schedule:
+    - cron: '11 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: data-update   # 跟一般自動更新排隊，不會同時改到同一批檔案
+  cancel-in-progress: false
+jobs:
+  books:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: 過了 12/24 就不跑（使用者要求 12/24 前加速）
+        id: chk
+        run: |
+          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -gt 20261224 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.skip != '1'
+      - uses: actions/setup-python@v5
+        if: steps.chk.outputs.skip != '1'
+        with:
+          python-version: '3.12'
+      - if: steps.chk.outputs.skip != '1'
+        run: pip install -q requests truststore
+      - name: 抓新書、翻中文 40 分鐘
+        if: steps.chk.outputs.skip != '1'
+        run: timeout 50m python desktop/tools/web_books.py data 40 || true
+      - name: 存回網站
+        if: steps.chk.outputs.skip != '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/books
+          git diff --cached --quiet && exit 0
+          git commit -q -m "加速翻譯經典好書（$(date +%F)）"
+          for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          exit 1
