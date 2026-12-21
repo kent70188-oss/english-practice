@@ -21,15 +21,17 @@ await page.goto('http://localhost:8873/'); await page.waitForTimeout(2500);
 const toEnd = (sel) => page.evaluate(async (sel) => { const v = document.querySelector(sel); v.muted = true; await v.play().catch(() => {}); await new Promise((r) => setTimeout(r, 400)); v.currentTime = v.duration - 0.5; await new Promise((r) => setTimeout(r, 1500)); }, sel);
 // 影片
 await page.evaluate(() => document.querySelector('[data-tab="video"]').click()); await page.waitForTimeout(3000);
+await page.evaluate(() => document.querySelector('[data-vsrc^="voa:"]')?.click()); await page.waitForTimeout(1500);
 await page.evaluate(() => document.querySelector('[data-vep="0"]').click()); await page.waitForTimeout(2500);
 await toEnd('#vid-player');
-await page.evaluate(() => document.querySelector('[data-vf]')?.click()); await page.waitForTimeout(800);
+await page.evaluate(() => document.querySelector('[data-vsrc^="voa:"]')?.click()); await page.waitForTimeout(800);
 console.log('影片：', await page.evaluate(() => document.querySelector('[data-vep="0"]')?.innerText.replace(/\n/g, ' ').slice(0, 60)));
 // YouTube
 const hasYt = await page.evaluate(() => !!document.querySelector('[data-yt]'));
 if (hasYt) { await page.evaluate(() => document.querySelector('[data-yt]').click()); await page.waitForTimeout(500); console.log('YouTube：', await page.evaluate(() => document.querySelector('[data-yt]').innerText.replace(/\n/g, ' ').slice(0, 50))); }
 // 閱讀
-await page.evaluate(() => document.querySelector('[data-tab="read"]').click()); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-tab="read"]').click()); await page.waitForTimeout(1500);
+await page.evaluate(() => document.querySelector('[data-rf="voa-asitis"]').click()); await page.waitForTimeout(2000);
 await page.evaluate(() => document.querySelector('[data-rep="0"]').click()); await page.waitForTimeout(3500);
 await toEnd('#rd-audio');
 await page.evaluate(() => document.querySelector('[data-rback]').click()); await page.waitForTimeout(800);
@@ -43,7 +45,8 @@ await page.evaluate(() => document.querySelector('[data-lsback]').click()); awai
 console.log('教學：', await page.evaluate(() => document.querySelector('[data-ls="talk-greet"].ls-item')?.innerText.replace(/\n/g, ' ')));
 // 重新整理後還在
 await page.reload(); await page.waitForTimeout(2500);
-await page.evaluate(() => document.querySelector('[data-tab="read"]').click()); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-tab="read"]').click()); await page.waitForTimeout(1500);
+await page.evaluate(() => document.querySelector('[data-rf="voa-asitis"]').click()); await page.waitForTimeout(1500);
 console.log('重新整理後閱讀：', await page.evaluate(() => document.querySelector('[data-rep="0"]')?.innerText.includes('已讀完')));
 // 測驗卡片：放一筆作答紀錄
 await page.evaluate(() => document.querySelector('[data-tab="library"]').click()); await page.waitForTimeout(1500);

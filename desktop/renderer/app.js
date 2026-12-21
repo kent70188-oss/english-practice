@@ -499,33 +499,85 @@ async function vOffClick(btn) {
   V.offDl = null;
   renderVideos();
 }
+// 影片來源：VOA 影片節目＋官方 YouTube 頻道，上面一排左右滑動選一個
+const VSRC_KEY = 'ep-vsrc';
+const DATA_BASE = window.EP_WEB ? 'data/' : 'https://kent70188-oss.github.io/english-practice/data/';
+let VTHUMB = null; // VOA 影片網址 → 預覽圖檔名（每 2 小時的自動更新用 ffmpeg 截圖）
+function vThumbsLoad() {
+  if (VTHUMB) return;
+  try { VTHUMB = JSON.parse(localStorage.getItem('ep-vthumb') || 'null'); } catch {}
+  VTHUMB ||= {};
+  fetch(DATA_BASE + 'podcast/thumbs.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d || JSON.stringify(d) === JSON.stringify(VTHUMB)) return;
+    VTHUMB = d;
+    try { localStorage.setItem('ep-vthumb', JSON.stringify(d)); } catch {}
+    if (!$('#view-video').classList.contains('hidden') && V.src?.startsWith('voa:')) renderVideos();
+  }).catch(() => {});
+}
+const vThumb = (ep) => (VTHUMB?.[ep.audio] ? `<img loading="lazy" alt="" src="${DATA_BASE}podcast/thumbs/${esc(VTHUMB[ep.audio])}">` : '<span class="vid-noimg" aria-hidden="true">▶</span>');
+function vSources() {
+  const app = VIDEOS?.groups.find((g) => g.id === 'app');
+  const voa = (app?.items || []).filter((v) => (L.feeds || []).some((f) => f.id === v.feed))
+    .map((v) => ({ key: 'voa:' + v.feed, feed: v.feed, name: v.name.replace(/^VOA /, ''), sub: `VOA・${v.level}`, level: v.level, desc: v.desc, len: v.len }));
+  const order = (VIDEOS?.groups || []).map((g) => g.id);
+  const yt = (YT?.channels || []).filter((c) => c.videos.length).sort((x, y) => order.indexOf(x.group) - order.indexOf(y.group))
+    .map((c) => ({ key: 'yt:' + c.id, ch: c, name: c.name, sub: `YouTube・${c.level}`, level: c.level, desc: c.desc }));
+  return [...yt, ...voa];
+}
 async function renderVideos() {
   const box = $('#video-body');
-  if (window.EP_OFFLINE && !L.offSet) L.offSet = await window.EP_OFFLINE.list().catch(() => new Set());
+  const strip0 = box.querySelector('.vid-strip')?.scrollLeft;
   if (!VIDEOS) {
-    box.innerHTML = '<p class="muted">載入中…</p>';
+    box.innerHTML = '<div class="vid-skel"><span></span><span></span><span></span></div>';
     try { VIDEOS = await (await fetch('videos.json')).json(); } catch { box.innerHTML = '<p class="muted">讀不到影片清單，請檢查網路後重新整理。</p>'; return; }
   }
+  ytCached();
+  vThumbsLoad();
+  if (!V.ytWait) { V.ytWait = true; ytLoad().then((changed) => changed && !$('#view-video').classList.contains('hidden') && renderVideos()); }
   if (!L.feeds) { try { L.feeds = await api.podcastFeeds(); } catch { L.feeds = []; } }
-  const app = VIDEOS.groups.find((g) => g.id === 'app');
-  const items = app.items.filter((v) => L.feeds.some((f) => f.id === v.feed));
-  V.feed ||= items[0]?.feed;
-  const cur = items.find((v) => v.feed === V.feed);
-  const f = L.feeds.find((x) => x.id === V.feed);
-  const d = V.data[V.feed];
+  if (window.EP_OFFLINE && !L.offSet) L.offSet = await window.EP_OFFLINE.list().catch(() => new Set());
+  const srcs = vSources();
+  if (!V.src || !srcs.some((x) => x.key === V.src)) {
+    let saved = null;
+    try { saved = localStorage.getItem(VSRC_KEY); } catch {}
+    V.src = srcs.some((x) => x.key === saved) ? saved : srcs[0]?.key;
+  }
+  const cur = srcs.find((x) => x.key === V.src);
+  V.feed = cur?.feed || null;
   const old = $('#vid-player');
   if (old && V.playing) V.pos = old.currentTime;
-  box.innerHTML = `<section class="shelf vid-group" data-vg="app"><h2>${esc(app.name)}</h2>
-    <div class="vid-chips">${items.map((v) => `<button class="vid-chip" data-vf="${esc(v.feed)}" aria-pressed="${v.feed === V.feed}"><b>${esc(v.name.replace(/^VOA /, ''))}</b><small>${esc(v.level)}・${esc(v.len)}</small></button>`).join('')}</div>
-    ${cur ? `<p class="muted vid-desc">${esc(cur.desc)}</p>` : ''}
-    <div class="vid-stage ${V.playing ? '' : 'hidden'}">${V.playing ? `<b class="vid-now">${esc(V.playing.title)}</b>
-      <video id="vid-player" class="pod-video" controls playsinline preload="metadata" data-key="${esc(V.playing.audio)}" src="${esc(V.playing.audio)}"></video>
-      <div class="vid-ctl"><label class="au-rate">字幕<select class="pick" id="vid-submode">${SUB_MODES.map(([k, n]) => `<option value="${k}" ${k === subMode() ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-      <span class="muted" id="vid-subnote">${V.tr?.loading ? '載入字幕中…' : V.tr?.lines ? '' : V.tr?.error ? esc(V.tr.error) : ''}</span></div>` : ''}</div>
-    ${!f ? '' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-eps">${d.episodes.slice(0, V.n).map((ep, i) => `<button class="vid-ep${V.playing?.audio === ep.audio ? ' on' : ''}${isSeen('v:' + ep.audio) ? ' seen' : ''}" data-vep="${i}"><span class="vid-play">${isSeen('v:' + ep.audio) ? '✓' : '▶'}</span><span><b>${esc(ep.title.replace(/^[^:]+:\s*/, ''))}</b><small>${isSeen('v:' + ep.audio) ? '<span class="done-pill">✓ 已看完</span> ' : ''}${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</small>${vOffBtn(ep, i)}</span></button>`).join('')}</div>
-      ${d.episodes.length > V.n ? '<button class="btn subtle sm" data-vmore>看更多集</button>' : ''}` : '<p class="muted">讀取節目中…</p>'}
-  </section>
-  ${VIDEOS.groups.filter((g) => g.id !== 'app').map((g) => `<section class="shelf vid-group hidden" data-vg="${esc(g.id)}"><h2>${esc(g.name)}</h2></section>`).join('')}`;
+  const strip = `<div class="vid-strip" role="tablist" aria-label="選擇影片來源（可以左右滑）">${srcs.map((x) => `<button class="vid-src" role="tab" data-vsrc="${esc(x.key)}" aria-selected="${x.key === V.src}"><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></button>`).join('')}</div>`;
+  let body = '';
+  if (!cur) body = '<div class="vid-skel"><span></span><span></span><span></span></div>';
+  else if (cur.ch) {
+    const c = cur.ch;
+    const n = ytOpen[c.id] || 10;
+    body = `<article class="vid-card yt-card" data-ytc="${esc(c.id)}"><div class="vid-head"><h2>${esc(c.name)}</h2><span class="yt-badge">在 App 裡播放</span></div>
+      <p class="vid-meta"><span>YouTube 官方頻道</span><span>${esc(c.level)}</span><span>英文字幕（CC）</span></p><p class="vid-desc">${esc(c.desc)}</p>
+      <div class="yt-player hidden"></div>
+      <div class="vid-list">${c.videos.slice(0, n).map((v) => `<button class="vid-item yt-item${isSeen('yt:' + v.id) ? ' seen' : ''}" data-yt="${esc(v.id)}"><span class="vid-thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg">${isSeen('yt:' + v.id) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(v.title)}</b>${YT.zh?.[v.title] ? `<small class="yt-zh">${esc(YT.zh[v.title])}</small>` : ''}<small>${esc(v.date)}</small></span></button>`).join('')}</div>
+      ${c.videos.length > n ? `<button class="btn subtle sm vid-more" data-ytmore="${esc(c.id)}">再看 ${Math.min(10, c.videos.length - n)} 支</button>` : ''}</article>`;
+  } else {
+    const f = L.feeds.find((x) => x.id === cur.feed);
+    const d = V.data[cur.feed];
+    body = `<article class="vid-card"><div class="vid-head"><h2>${esc(cur.name)}</h2><span class="yt-badge">AI 雙語字幕</span></div>
+      <p class="vid-meta"><span>VOA Learning English</span><span>${esc(cur.level)}</span><span>${esc(cur.len || '')}</span></p><p class="vid-desc">${esc(cur.desc)}</p>
+      <div class="vid-stage ${V.playing ? '' : 'hidden'}">${V.playing ? `<b class="vid-now">${esc(V.playing.title)}</b>
+        <video id="vid-player" class="pod-video" controls playsinline preload="metadata" data-key="${esc(V.playing.audio)}" src="${esc(V.playing.audio)}"></video>
+        <div class="vid-ctl"><label class="au-rate">字幕<select class="pick" id="vid-submode">${SUB_MODES.map(([k, nm]) => `<option value="${k}" ${k === subMode() ? 'selected' : ''}>${nm}</option>`).join('')}</select></label>
+        <span class="muted" id="vid-subnote">${V.tr?.loading ? '載入字幕中…' : V.tr?.lines ? '' : V.tr?.error ? esc(V.tr.error) : ''}</span></div>` : ''}</div>
+      ${!f ? '' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-list">${d.episodes.slice(0, V.n).map((ep, i) => `<button class="vid-item vid-ep${V.playing?.audio === ep.audio ? ' on' : ''}${isSeen('v:' + ep.audio) ? ' seen' : ''}" data-vep="${i}"><span class="vid-thumb">${vThumb(ep)}${ep.duration ? `<i class="vid-dur">${esc(fmtDur(ep.duration))}</i>` : ''}${isSeen('v:' + ep.audio) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(ep.title.replace(/^[^:]+:\s*/, ''))}</b><small>${esc(fmtDate(ep.date))}${badges(ep)}</small>${vOffBtn(ep, i)}</span></button>`).join('')}</div>
+        ${d.episodes.length > V.n ? '<button class="btn subtle sm vid-more" data-vmore>看更多集</button>' : ''}` : '<div class="vid-skel"><span></span><span></span><span></span></div>'}
+    </article>`;
+  }
+  box.innerHTML = strip + body;
+  const st = box.querySelector('.vid-strip');
+  if (st) {
+    if (strip0 != null) st.scrollLeft = strip0;
+    const on = st.querySelector('[aria-selected="true"]');
+    // 選到的來源在畫面外才捲過去（不要把第一個擠出畫面）
+    if (on && (on.offsetLeft < st.scrollLeft || on.offsetLeft + on.offsetWidth > st.scrollLeft + st.clientWidth)) st.scrollLeft = Math.max(0, on.offsetLeft - 12);
+  }
   const v = $('#vid-player');
   if (v) {
     if (V.pos) { const p = V.pos; v.addEventListener('loadedmetadata', () => (v.currentTime = p), { once: true }); }
@@ -536,11 +588,22 @@ async function renderVideos() {
     if (v.readyState > 0) vidSubs();
   }
   box.onclick = vidClick;
-  ytLoad().then(() => !$('#view-video').classList.contains('hidden') && ytRender());
-  if (f && !d) {
+  const f = cur?.feed && L.feeds.find((x) => x.id === cur.feed);
+  if (f && !V.data[f.id]) {
     try { V.data[f.id] = await api.getPodcast(f.url); } catch (e) { V.data[f.id] = { error: `讀不到「${f.name}」：${errMsg(e)}`, episodes: [] }; }
-    if (V.feed === f.id && !$('#view-video').classList.contains('hidden')) renderVideos();
+    if (V.src === 'voa:' + f.id && !$('#view-video').classList.contains('hidden')) renderVideos();
   }
+}
+// 開 App 後有空檔就先把影片清單載好，點進影片頁不用等
+function prefetchVideos() {
+  const go = async () => {
+    try { if (!VIDEOS) VIDEOS = await (await fetch('videos.json')).json(); } catch {}
+    ytCached();
+    ytLoad();
+    vThumbsLoad();
+    try { if (!L.feeds) L.feeds = await api.podcastFeeds(); } catch {}
+  };
+  (window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)))(go);
 }
 function vidSubs() {
   const v = $('#vid-player');
@@ -549,8 +612,13 @@ function vidSubs() {
 async function vidClick(e) {
   const vo = e.target.closest('[data-voff]');
   if (vo) { e.stopPropagation(); vOffClick(vo); return; }
-  const chip = e.target.closest('[data-vf]');
-  if (chip) return (V.feed = chip.dataset.vf), (V.n = 12), renderVideos();
+  const src = e.target.closest('[data-vsrc]');
+  if (src) {
+    V.src = src.dataset.vsrc;
+    V.n = 12;
+    try { localStorage.setItem(VSRC_KEY, V.src); } catch {}
+    return renderVideos();
+  }
   if (e.target.closest('[data-vmore]')) return (V.n += 12), renderVideos();
   const epb = e.target.closest('[data-vep]');
   if (epb) {
@@ -587,13 +655,14 @@ async function renderRead() {
   await renderRead0();
   rdFull(rdFullPref() && (R.ep || BK.ch) && !$('#view-read').classList.contains('hidden'));
   const on = $('#read-body .rd-strip [aria-pressed="true"]');
-  if (on) { const st = on.parentElement; st.scrollLeft = Math.max(0, on.offsetLeft - 12); }
+  // 選到的在畫面外才捲過去，不然保持從最左邊（經典好書）開始
+  if (on) { const st = on.parentElement; if (on.offsetLeft + on.offsetWidth > st.clientWidth) st.scrollLeft = Math.max(0, on.offsetLeft - 12); else st.scrollLeft = 0; }
 }
 async function renderRead0() {
   const box = $('#read-body');
   if (!L.feeds) { try { L.feeds = await api.podcastFeeds(); } catch { L.feeds = []; } }
   const feeds = READ_FEEDS.map((id) => L.feeds.find((f) => f.id === id)).filter(Boolean);
-  R.feed ||= feeds[0]?.id;
+  R.feed ||= 'books'; // 預設先看經典好書（排在最前面，不會被擠出畫面）
   const f = feeds.find((x) => x.id === R.feed);
   if (R.ep) return renderArticle(box, f);
   const d = R.data[R.feed];
@@ -961,33 +1030,39 @@ function bookClick(e) {
 let YT = null;
 const YT_URL = window.EP_WEB ? 'data/videos-yt.json' : 'https://kent70188-oss.github.io/english-practice/data/videos-yt.json';
 const ytOpen = {}; // 每個頻道顯示幾支
-async function ytLoad() {
-  if (YT) return YT;
-  try { YT = await (await fetch(YT_URL, { cache: 'no-cache' })).json(); } catch { YT = { channels: [] }; }
-  const titles = YT.channels.flatMap((c) => c.videos.map((v) => v.title));
-  if (titles.length && api.translateMany) api.translateMany(titles).then((z) => { YT.zh = z || {}; !$('#view-video').classList.contains('hidden') && ytRender(); }).catch(() => {});
-  return YT;
+// YouTube 清單：先用上次存在手機的那份立刻顯示，再到網路上拿新的（有變才重畫）
+function ytCached() {
+  if (YT) return;
+  try { const c = JSON.parse(localStorage.getItem('ep-ytcache') || 'null'); if (c?.channels) YT = c; } catch {}
 }
-function ytRender() {
-  for (const g of VIDEOS?.groups || []) {
-    const sec = $(`#video-body .vid-group[data-vg="${g.id}"]`);
-    const chans = (YT?.channels || []).filter((c) => c.group === g.id && c.videos.length);
-    if (!sec || !chans.length) continue;
-    sec.classList.remove('hidden');
-    sec.querySelector('.yt-chans')?.remove();
-    sec.querySelector('h2').insertAdjacentHTML('afterend', `<div class="yt-chans">${chans.map((c) => {
-      const n = ytOpen[c.id] || 6;
-      return `<article class="vid-card yt-card" data-ytc="${esc(c.id)}"><h3>${esc(c.name)}<span class="yt-badge">在 App 裡播放</span></h3>
-        <p class="vid-meta"><span>YouTube 官方頻道</span><span>${esc(c.level)}</span><span>英文字幕（CC）</span></p><p>${esc(c.desc)}</p>
-        <div class="yt-player hidden"></div>
-        <div class="yt-list">${c.videos.slice(0, n).map((v) => `<button class="yt-item${isSeen('yt:' + v.id) ? ' seen' : ''}" data-yt="${esc(v.id)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg"><span><b>${esc(v.title)}</b>${YT.zh?.[v.title] ? `<small class="yt-zh">${esc(YT.zh[v.title])}</small>` : ''}<small>${isSeen('yt:' + v.id) ? '<span class="done-pill">✓ 看過</span> ' : ''}${esc(v.date)}</small></span></button>`).join('')}</div>
-        ${c.videos.length > n ? `<button class="btn subtle sm" data-ytmore="${esc(c.id)}">再看 ${Math.min(6, c.videos.length - n)} 支</button>` : ''}</article>`;
-    }).join('')}</div>`);
-  }
+let ytFetching = null;
+function ytLoad() {
+  if (ytFetching) return ytFetching;
+  ytFetching = (async () => {
+    let fresh = null;
+    try { fresh = await (await fetch(YT_URL, { cache: 'no-cache' })).json(); } catch {}
+    let changed = false;
+    if (fresh?.channels && (!YT?.channels?.length || !fresh.updated || fresh.updated !== YT.updated)) {
+      const zh = YT?.zh;
+      YT = fresh;
+      YT.zh = zh;
+      changed = true;
+      try { localStorage.setItem('ep-ytcache', JSON.stringify({ updated: fresh.updated, channels: fresh.channels, zh: zh || {} })); } catch {}
+    }
+    YT ||= { channels: [] };
+    const titles = YT.channels.flatMap((c) => c.videos.map((v) => v.title)).filter((t) => !YT.zh?.[t]);
+    if (titles.length && api.translateMany) api.translateMany(titles).then((z) => {
+      YT.zh = { ...(YT.zh || {}), ...(z || {}) };
+      try { localStorage.setItem('ep-ytcache', JSON.stringify({ updated: YT.updated, channels: YT.channels, zh: YT.zh })); } catch {}
+      if (!$('#view-video').classList.contains('hidden') && V.src?.startsWith('yt:')) renderVideos();
+    }).catch(() => {});
+    return changed;
+  })();
+  return ytFetching;
 }
 function ytClick(e) {
   const more = e.target.closest('[data-ytmore]');
-  if (more) return (ytOpen[more.dataset.ytmore] = (ytOpen[more.dataset.ytmore] || 6) + 6), ytRender();
+  if (more) return (ytOpen[more.dataset.ytmore] = (ytOpen[more.dataset.ytmore] || 10) + 10), renderVideos();
   const it = e.target.closest('[data-yt]');
   if (!it) return;
   const card = it.closest('.yt-card');
@@ -3350,3 +3425,6 @@ document.addEventListener('click', async (e) => {
 
 // 手機儲存空間滿了、清過快取還是存不進去：告訴使用者（不然進度會像不見了）
 window.addEventListener('ep-save-fail', () => toastError?.('手機的儲存空間滿了，剛剛的進度可能沒存到。請到「設定」備份，或清掉 Safari 的網站資料後再試。'));
+
+// 開 App 後有空檔就先載影片清單
+prefetchVideos();
