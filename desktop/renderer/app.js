@@ -197,15 +197,13 @@ function renderHome() {
         <p class="hm-big"><b>${nDone}</b><span>/ ${TASKS.length} 項</span></p>
         <p class="hm-hero-sub">${hello}！<span id="hm-streak-txt">繼續保持，一次一小步。</span></p></div>
       <svg class="hm-ring" viewBox="0 0 120 120" aria-label="今日任務完成 ${pct}%"><circle cx="60" cy="60" r="${R}" class="hm-ring-bg"/><circle cx="60" cy="60" r="${R}" class="hm-ring-fg" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle">${pct}%</text></svg>
-      <div class="hm-tasks">${TASKS.map(([k, name, , go]) => `<button class="hm-task${d[k] ? ' done' : ''}" data-today="${go}"><span class="hm-ck">${d[k] ? '✓' : ''}</span>${name}</button>`).join('')}</div>
     </section>
     <section class="hm-next" id="hm-next">${nextStepHtml(prog, papers, d, null)}</section>
+    <div id="today-box">${todayHtml()}</div>
+    <div id="hm-news"></div>
     <div id="hm-upd"></div>
     <section class="hm-cats"><div class="hm-sec-h"><h2>教學分類</h2><button class="hm-link" data-go="lessons">全部教學</button></div><div id="hm-catgrid"></div></section>
-    <div class="hm-grid hm-grid-2">
-      <div id="hm-news"></div>
-      <div id="home-quote">${quoteHtml()}</div>
-    </div>
+    <div id="home-quote">${quoteHtml()}</div>
     <div id="home-weak"></div>
     <details class="hm-week"><summary>這 7 天的學習報告</summary><div id="home-week"></div></details>`;
   if (upd) $('#hm-upd').append(upd);

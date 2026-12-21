@@ -128,9 +128,13 @@ def parse_news():
         lines = [l.rstrip() for l in block.strip().splitlines() if l.strip() and not l.startswith("#")]
         if not lines:
             continue
-        n = {}
+        n, story = {}, []
         for l in lines:
             k, _, v = l.partition(" ")
+            if k == "s":  # 新聞內容（自己的話寫，一句英文 | 中文）
+                e, _, z = v.partition("|")
+                story.append([e.strip(), z.strip()])
+                continue
             n[k] = v.strip()
         miss = [k for k in ("date", "topic", "src", "exp", "note", "ex") if k not in n]
         if miss:
@@ -140,7 +144,7 @@ def parse_news():
         e, _, z = n["ex"].partition("|")
         if not re.search(r"\{[^{}]+\}", e):
             errs.append(f"時事 {a}：例句沒有用 {{}} 標出表達")
-        out.append({"date": n["date"], "topic": n["topic"], "src": n["src"], "exp": a.strip(), "zh": b.strip(), "note": n["note"], "ex": [e.strip(), z.strip()]})
+        out.append({"date": n["date"], "topic": n["topic"], "src": n["src"], "exp": a.strip(), "zh": b.strip(), "note": n["note"], "ex": [e.strip(), z.strip()], "story": story})
     out.sort(key=lambda x: x["date"])
     return out, errs
 

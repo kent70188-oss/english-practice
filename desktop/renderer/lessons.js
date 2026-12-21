@@ -201,7 +201,7 @@ export async function renderLessons() {
   if (rv) return (box.innerHTML = reviewHtml());
   const nDue = dueCards().length;
   const nCards = Object.keys(P.cards).length;
-  box.innerHTML = `<div class="ls-sum ls-rv"><b>句子複習</b>${nDue ? `<span>今天有 ${nDue} 句要複習</span><button class="btn accent sm" data-rvstart>開始複習</button>` : nCards ? `<span>今天的句子都複習完了，學過 ${nCards} 句。</span>` : '<span>學完一課（做完小測驗）後，那課的重點句子會照遺忘曲線回來考你。</span>'}</div><div class="ls-sum"><b>已經學完 ${doneN}／${all.length} 課</b>${next ? `<button class="btn accent sm" data-ls="${esc(next.id)}">繼續下一課：${esc(next.title)}</button>` : '<span>全部學完了！可以隨時回來複習。</span>'}</div>
+  box.innerHTML = `<div class="ls-sum ls-rv"><b>句子複習</b>${nDue ? `<span>今天有 ${nDue} 句要複習</span><button class="btn accent big ls-go" data-rvstart>開始複習</button>` : nCards ? `<span>今天的句子都複習完了，學過 ${nCards} 句。</span>` : '<span>學完一課（做完小測驗）後，那課的重點句子會照遺忘曲線回來考你。</span>'}</div><div class="ls-sum"><b>已經學完 ${doneN}／${all.length} 課</b>${next ? `<span>下一課：${esc(next.title)}</span><button class="btn accent big ls-go" data-ls="${esc(next.id)}">繼續上課</button>` : '<span>全部學完了！可以隨時回來複習。</span>'}</div>
     <section class="shelf"><h2>教學分類</h2>${catGridHtml(DATA.cats.map((c, i) => ({ id: c.id, name: c.name, total: c.lessons.length, done: c.lessons.filter((l) => P.done[l.id]).length, color: CAT_COLORS[i % CAT_COLORS.length] })))}</section>
     ${writeShelf()}
     ${dialogShelf()}

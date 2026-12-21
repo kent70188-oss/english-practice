@@ -5,6 +5,9 @@ src Reuters，2026-12-08
 exp revise up / be revised higher | 上修（數據）
 note 官方數據公布後，常常會根據更完整的資料「修正」。往上修是 revise up 或 be revised higher，往下修是 revise down。新聞很常見，看財經新聞必懂。
 ex Growth for the third quarter was {revised up} to 3%. | 第三季成長率被上修到 3%。
+s The US government said that worker productivity in the third quarter grew faster than it first reported. | 美國政府表示，第三季勞工生產力的成長比第一次公布的更快。
+s Productivity means how much a worker produces in one hour of work. | 生產力是指勞工每工作一小時能產出多少東西。
+s When productivity rises, companies can make more without raising prices as much. | 生產力提高時，公司不用漲那麼多價格也能生產更多。
 
 date 2026-12-09
 topic 巴拉圭暴風雨造成首都大規模停電
@@ -12,6 +15,9 @@ src Reuters，2026-12-09
 exp knock out power | 造成停電
 note knock out 原本是「擊倒」，用在電力就是「把電打掉」。也可以說 cause a blackout、leave … without power。颱風季在台灣也用得到。
 ex The storm {knocked out power} to thousands of homes. | 暴風雨讓好幾千戶停電。
+s A strong storm hit Asunción, the capital of Paraguay. | 一場強烈暴風雨襲擊巴拉圭首都亞松森。
+s Strong winds brought down trees and power lines, and many homes lost electricity. | 強風吹倒樹木和電線，許多住家停電。
+s In English news, storms often "knock out" power: they suddenly stop it. | 在英文新聞裡，暴風雨常常 knock out power，也就是突然讓電中斷。
 
 date 2026-12-11
 topic 美國參議院通過臨時撥款法案，避免政府週末停擺
@@ -19,6 +25,9 @@ src Reuters，2026-12-11
 exp stopgap bill / avert a shutdown | 臨時撥款法案／避免政府停擺
 note stopgap 是「暫時補洞的東西」，stopgap bill 是先撐一段時間的臨時法案。avert 是「避開（壞事）」，比 avoid 正式，新聞很愛用。
 ex Lawmakers passed a {stopgap bill} to keep the government open. | 議員通過臨時法案，讓政府繼續運作。
+s The US Senate passed a temporary spending bill to keep the government running. | 美國參議院通過一項臨時撥款法案，讓政府繼續運作。
+s Without it, parts of the federal government would have shut down that weekend. | 如果沒有這項法案，聯邦政府部分單位那個週末就會停擺。
+s A stopgap bill gives lawmakers more time to agree on a full budget. | 臨時法案讓議員有更多時間談出完整的預算。
 
 date 2026-12-12
 topic 聯合國水資源會議在阿布達比閉幕，各國承諾數十億美元資金
@@ -26,6 +35,9 @@ src Reuters，2026-12-10
 exp financing commitments | 資金承諾
 note commitment 是「承諾」，financing commitments 是各國「答應要出的錢」。新聞常提醒：承諾不等於真的撥款，所以會看到 pledges（認捐）和 delivered（實際到位）的對比。
 ex The conference drew billions of dollars in {financing commitments}. | 這場會議吸引了數十億美元的資金承諾。
+s A United Nations conference on water ended in Abu Dhabi. | 一場聯合國水資源會議在阿布達比閉幕。
+s Countries and organizations promised billions of dollars for water projects. | 各國和各組織承諾提供數十億美元給水資源計畫。
+s A commitment is a promise, so people will watch whether the money is really spent. | 承諾只是答應，所以大家會看這些錢是不是真的花下去。
 
 date 2026-12-13
 topic 報告：記憶體晶片價格預計從 2028 年起下滑，因為供給超過需求
@@ -33,6 +45,9 @@ src Reuters，2026-12-15
 exp supply outpaces demand | 供過於求
 note outpace 是「跑得比……快」，supply outpaces demand 就是「供給成長得比需求快」，價格通常會跌。反過來 demand outpaces supply 是供不應求。
 ex Prices usually fall when {supply outpaces demand}. | 供過於求的時候，價格通常會下跌。
+s A report says that prices of memory chips could start falling from 2028. | 一份報告指出，記憶體晶片價格可能從 2028 年開始下跌。
+s The reason is that factories are expected to make more chips than buyers need. | 原因是預期工廠生產的晶片會比買家需要的還多。
+s When supply grows faster than demand, prices usually go down. | 供給成長得比需求快的時候，價格通常會下跌。
 
 date 2026-12-14
 topic 二十國集團（G20）峰會在美國邁阿密舉行
@@ -40,6 +55,9 @@ src Geopolitical Monitor，2026-12；Reuters，2026-12-15
 exp host a summit | 主辦峰會
 note host 當動詞是「主辦、當東道主」：host a summit / the Olympics / a party。summit 原意是山頂，見詞庫 summit。
 ex The country will {host a summit} on climate next year. | 這個國家明年將主辦氣候峰會。
+s Leaders of the G20, a group of major economies, met in Miami in the United States. | 二十國集團（主要經濟體組成的團體）的領袖在美國邁阿密開會。
+s The summit was held on December 14 and 15. | 這場峰會在 12 月 14 日和 15 日舉行。
+s The country that holds the meeting is called the host. | 舉辦會議的國家叫做主辦國（host）。
 
 date 2026-12-15
 topic 烏克蘭和俄羅斯各交換 500 名戰俘
@@ -47,6 +65,9 @@ src Reuters，2026-12-15
 exp prisoner swap / exchange | 交換戰俘、換囚
 note swap 是口語的「交換」，新聞標題愛用短字：swap 比 exchange 短。POW 是 prisoner of war（戰俘）的縮寫。
 ex The two countries carried out a {prisoner swap} on Monday. | 兩國星期一進行了換俘。
+s Ukraine and Russia each released 500 prisoners of war in an exchange. | 烏克蘭和俄羅斯各釋放 500 名戰俘，互相交換。
+s Swaps like this have happened several times during the war. | 戰爭期間已經進行過好幾次這樣的交換。
+s News headlines like the short word "swap" because it saves space. | 新聞標題喜歡用 swap 這種短字，因為比較省空間。
 
 date 2026-12-15
 topic 美銀調查：全球投資人 12 月仍偏樂觀，儘管擔心 AI 泡沫
@@ -54,6 +75,9 @@ src Reuters，2026-12-15
 exp bullish / bearish | 看漲、樂觀／看跌、悲觀
 note 股市用牛（bull，牛角往上頂）代表看漲，熊（bear，熊掌往下拍）代表看跌。bullish 也可以用在日常：I'm bullish about this plan（我很看好這個計畫）。
 ex Investors remain {bullish} despite fears of an AI bubble. | 儘管擔心 AI 泡沫，投資人依然看漲。
+s A monthly Bank of America survey of fund managers found that investors were still optimistic in December. | 美國銀行每月對基金經理人的調查發現，投資人在 12 月仍然樂觀。
+s Many of them were worried that AI stocks might be in a bubble. | 其中很多人擔心 AI 類股可能有泡沫。
+s Even so, most of them still expected markets to do well. | 即使這樣，大多數人還是預期市場表現會不錯。
 
 date 2026-12-16
 topic 歐洲央行預期在 12 月 17 日升息
@@ -61,6 +85,9 @@ src Reuters 經濟學家調查，2026-12-09
 exp hike rates / raise interest rates | 升息
 note hike 原本是「健行、往上走」，新聞用 hike 表示「調漲」（rate hike、price hike）。降息是 cut rates，按兵不動是 hold rates steady。
 ex The central bank is expected to {hike rates} again next quarter. | 預料央行下一季會再升息。
+s Economists surveyed by Reuters expected the European Central Bank to raise interest rates on December 17. | 路透社調查的經濟學家預期，歐洲央行會在 12 月 17 日升息。
+s Higher interest rates make borrowing money more expensive. | 利率提高會讓借錢的成本變高。
+s Central banks raise rates to slow down rising prices. | 央行升息是為了減緩物價上漲。
 
 date 2026-12-17
 topic 世界氣象組織：超強聖嬰現象將延續到 2027 年
@@ -68,6 +95,9 @@ src Reuters，2026-12
 exp persist into | 持續到……
 note persist 是「持續存在」（per-「徹底」＋sistere「站」），persist into 2027 是「一直延續到 2027 年」。常和天氣、問題、症狀連用。
 ex Experts say the dry weather could {persist into} next spring. | 專家說乾燥天氣可能持續到明年春天。
+s The World Meteorological Organization said a strong El Niño may continue into 2027. | 世界氣象組織表示，強烈的聖嬰現象可能延續到 2027 年。
+s El Niño is a warming of the Pacific Ocean that changes weather around the world. | 聖嬰現象是太平洋海水變暖，會改變全世界的天氣。
+s It can bring heavy rain to some places and drought to others. | 它可能讓某些地方下大雨，另一些地方乾旱。
 
 date 2026-12-18
 topic 無國界記者：今年遇害記者人數是 20 年來最低
@@ -75,6 +105,9 @@ src Reuters，2026-12
 exp the lowest in two decades | 二十年來最低
 note 新聞很愛用 decade（十年）：the lowest in two decades、a three-decade high（三十年來最高）。也常說 record low / record high（歷史新低／新高）。
 ex Unemployment fell to {the lowest in two decades}. | 失業率降到二十年來最低。
+s Reporters Without Borders said the number of journalists killed this year was the lowest in about twenty years. | 無國界記者表示，今年遇害的記者人數是大約二十年來最低。
+s The group publishes this count every December. | 這個組織每年 12 月都會公布這項統計。
+s A decade is ten years, so two decades means twenty years. | decade 是十年，所以 two decades 就是二十年。
 
 date 2026-12-19
 topic 國際航空運輸協會：主要市場航空燃油庫存仍接近歷史低點
@@ -82,6 +115,9 @@ src Reuters，2026-12-08
 exp near historic lows | 接近歷史低點
 note historic low 是「歷史低點」，和上一則 record low 意思接近。inventory / stocks 在這裡是「庫存」，不是股票。
 ex Water levels in the reservoir are {near historic lows}. | 水庫水位接近歷史低點。
+s The International Air Transport Association said jet fuel stocks in major markets are close to their lowest level in history. | 國際航空運輸協會表示，主要市場的航空燃油庫存接近歷史低點。
+s Fuel is one of the biggest costs for airlines. | 燃油是航空公司最大的成本之一。
+s Here, "stocks" means supplies kept for later, not shares in a company. | 這裡的 stocks 是指存放的庫存，不是公司的股票。
 
 date 2026-12-20
 topic 美國 10 月貿易逆差大幅擴大，進口創新高
@@ -89,6 +125,9 @@ src Reuters，2026-12-08
 exp the trade deficit widened | 貿易逆差擴大
 note deficit 是「赤字、逆差」（花的比賺的多），反義是 surplus（盈餘、順差）。差距變大用 widen，變小用 narrow。
 ex {The trade deficit widened} as imports hit a record. | 進口創新高，貿易逆差擴大。
+s The US trade deficit grew sharply in October. | 美國 10 月的貿易逆差大幅擴大。
+s Imports reached a record high. | 進口金額創下新高。
+s A trade deficit means a country buys more from other countries than it sells to them. | 貿易逆差是指一個國家向別國買的比賣給別國的多。
 
 date 2026-12-21
 topic 美國那斯達克 100 指數成分股調整，新公司加入
@@ -96,3 +135,6 @@ src Reuters，2026-12-11
 exp join an index / be added to an index | 被納入（股價）指數
 note 股價指數會定期調整成分股：公司「被納入」叫 be added to / join the index，「被剔除」叫 be removed from / drop out of the index。
 ex The company will {join the index} later this month. | 這家公司本月稍晚將被納入指數。
+s The Nasdaq-100 stock index changes its member companies once a year in December. | 那斯達克 100 指數每年 12 月調整一次成分公司。
+s Companies that have grown large enough are added, and smaller ones are removed. | 規模夠大的公司會被納入，比較小的會被剔除。
+s Being added often brings more investors, because funds that follow the index must buy the new members. | 被納入後常常會吸引更多投資人，因為追蹤指數的基金必須買進新成員。

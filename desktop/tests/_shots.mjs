@@ -6,7 +6,7 @@ const server = http.createServer((req, res) => { let u = decodeURIComponent(req.
 await new Promise((r) => server.listen(8853, r));
 const b = await chromium.launch();
 const W = +(process.env.W || 390);
-const ctx = await b.newContext({ viewport: { width: W, height: 844 }, isMobile: W < 700, colorScheme: 'dark' });
+const ctx = await b.newContext({ viewport: { width: W, height: +(process.env.H || 844) }, isMobile: W < 700, colorScheme: 'dark' });
 await ctx.addInitScript(() => { try { localStorage.setItem('ep-theme', 'dark'); } catch {} });
 await ctx.route(/translate\.googleapis|mymemory/, (r) => r.fulfill({ status: 200, body: '' }));
 const page = await ctx.newPage();
@@ -20,5 +20,8 @@ for (const [tab, extra] of [['home'], ['words'], ['listen', 'general'], ['space'
   await page.waitForTimeout(2500);
   await page.screenshot({ path: `/tmp/s-${tab}-${W}.png` });
 }
+await page.evaluate(() => document.querySelector('[data-tab="home"]').click()); await page.waitForTimeout(1500);
+await page.evaluate(() => document.querySelector('.hm-news [data-wsnews]')?.click()); await page.waitForTimeout(800);
+await page.screenshot({ path: `/tmp/s-news-${W}.png` });
 console.log(errs);
 await b.close(); server.close();

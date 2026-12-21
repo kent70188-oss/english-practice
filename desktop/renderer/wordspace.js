@@ -658,17 +658,42 @@ export async function homeNewsCard(box) {
   try { await load(); } catch { return; }
   const n = newsOfDay();
   if (!n) return (box.innerHTML = '');
-  box.innerHTML = `<section class="hm-card hm-news">
-    <div class="hm-card-h"><h2>今日時事表達</h2><span class="hm-src">${esc(n.src)}</span></div>
-    <p class="hm-news-topic">${esc(n.topic)}</p>
-    <p class="hm-news-exp">${esc(n.exp)} ${sayBtn(n.exp.split(' / ')[0])}</p>
-    <p class="hm-news-zh">${esc(n.zh)}</p>
-    <p class="hm-news-note">${esc(n.note)}</p>
-    <p class="hm-news-ex">${exHtml(n.ex[0])} ${sayBtn(exPlain(n.ex[0]))}</p>
-    <p class="hm-news-exzh">${esc(n.ex[1])}</p>
+  box.innerHTML = `<section class="hm-card hm-news" data-wsnews="${D.news.indexOf(n)}" role="button" tabindex="0">
+    <div class="hm-card-h"><h2>今日時事</h2><span class="hm-src">${esc(n.date.slice(5).replace('-', '/'))}</span></div>
+    <p class="hm-news-title">${esc(n.topic)}</p>
+    ${n.story?.[0] ? `<p class="hm-news-lead">${esc(n.story[0][0])}</p>` : ''}
+    <p class="hm-news-key"><span>今天的表達</span><b>${esc(n.exp)}</b>${esc(n.zh)}</p>
+    <button class="btn gray hm-go" data-wsnews="${D.news.indexOf(n)}">看內容（中英對照）</button>
   </section>`;
-  box.onclick = (e) => { const sb = e.target.closest('[data-say]'); if (sb) say(sb.dataset.say, sb.dataset.acc || S.accent); };
 }
+// 時事內容頁：用自己的話寫的中英對照短文、今天的表達、例句、來源；下面可以看前幾天的
+function openNews(i) {
+  const n = D.news[i];
+  if (!n) return;
+  drawerWord = 'news';
+  let dr = $('#ws-drawer');
+  if (!dr) { openDrawer(D.words[0].w); dr = $('#ws-drawer'); }
+  const list = [...D.news].filter((x) => x.date <= today()).reverse();
+  dr.innerHTML = `<div class="ws-drawer-panel ws-newsp"><button class="btn subtle ws-drawer-x" data-wsclose aria-label="關閉">關閉</button>
+    <span class="hm-eyebrow hm-accent">今日時事・${esc(n.date.slice(5).replace('-', '/'))}</span>
+    <h2 class="ws-news-h">${esc(n.topic)}</h2>
+    <div class="ws-story">${(n.story || []).map((x) => `<div class="ws-story-s"><p class="ws-ex-en">${esc(x[0])} ${sayBtn(x[0])}</p><p class="ws-ex-zh">${esc(x[1])}</p></div>`).join('')}</div>
+    <section class="ws-keybox"><span class="hm-eyebrow">今天的表達</span><p class="ws-key-exp">${esc(n.exp)} ${sayBtn(n.exp.split(' / ')[0])}</p><p class="ws-key-zh">${esc(n.zh)}</p><p>${esc(n.note)}</p>
+      <p class="ws-ex-en">${exHtml(n.ex[0])} ${sayBtn(exPlain(n.ex[0]))}</p><p class="ws-ex-zh">${esc(n.ex[1])}</p></section>
+    <p class="ws-muted">內容是 App 參考新聞報導、用自己的話寫的學習短文；新聞來源：${esc(n.src)}。</p>
+    <h3 class="ws-more-h">前幾天的時事</h3>
+    <div class="ws-newslist">${list.filter((x) => x !== n).slice(0, 20).map((x) => `<button class="ws-newsrow" data-wsnews="${D.news.indexOf(x)}"><span>${esc(x.date.slice(5).replace('-', '/'))}</span><b>${esc(x.topic)}</b><small>${esc(x.exp)}</small></button>`).join('')}</div>
+  </div>`;
+  dr.classList.add('open');
+  dr.scrollTop = 0;
+  dr.querySelector('.ws-drawer-panel').scrollTop = 0;
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-wsnews]');
+  if (!b || e.target.closest('[data-say]')) return;
+  await load();
+  openNews(+b.dataset.wsnews);
+});
 export async function wsToday() {
   await load();
   return { due: dueTodayList().length, nNew: newLeft(), checked: !!S.check[today()], streak: streak(), fresh: freshList().length };
