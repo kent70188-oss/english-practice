@@ -712,7 +712,27 @@ function rThumbsLoad() {
     if (!$('#view-read').classList.contains('hidden') && R.feed !== 'books' && !R.ep) renderRead();
   }).catch(() => {});
 }
-const rThumb = (ep, f) => RTHUMB?.[ep.audio] ? `<img loading="lazy" alt="" src="${esc(RTHUMB[ep.audio])}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'vid-noimg',textContent:'📖'}))">` : (PCOV?.[f.id]?.f ? `<img class="rd-cov" loading="lazy" alt="" src="${DATA_BASE}podcast/covers/${esc(PCOV[f.id].f)}">` : '<span class="vid-noimg" aria-hidden="true">📖</span>');
+// VOA 很多文章共用同一張節目圖：同一張圖被 3 篇以上用到就當作沒有，改用依標題產生的文字預覽圖
+let RTH_DUP = null;
+function rThumbUrl(ep) {
+  const u = RTHUMB?.[ep.audio];
+  if (!u) return '';
+  if (!RTH_DUP || RTH_DUP.src !== RTHUMB) {
+    const n = {};
+    for (const v of Object.values(RTHUMB)) if (v) n[v] = (n[v] || 0) + 1;
+    RTH_DUP = { src: RTHUMB, n };
+  }
+  return RTH_DUP.n[u] >= 3 ? '' : u;
+}
+const STOP = new Set('a an the of to in on at for and or but is are was were be with from by as how why what who when where this that these those its it his her their our your my can will do does new'.split(' '));
+function rTextThumb(ep) {
+  const t = (ep.title || '').replace(/\s+-\s+\w+ \d{1,2},? \d{4}\s*$/, '');
+  const words = t.replace(/[’']s\b/g, '').replace(/[^\w\s.-]/g, ' ').split(/\s+/).filter(Boolean);
+  const key = words.filter((w) => !STOP.has(w.toLowerCase())).slice(0, 2).join(' ') || 'Read';
+  const h = [...(ep.title || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+  return `<span class="rd-txt" style="--bh:${h}" aria-hidden="true"><b>${esc(key)}</b></span>`;
+}
+const rThumb = (ep) => { const u = rThumbUrl(ep); return u ? `<img loading="lazy" alt="" src="${esc(u)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'vid-noimg',textContent:'📖'}))">` : rTextThumb(ep); };
 // 經典好書的封面：沒有版權問題的做法——依分類配色、用書名第一個字做成書封
 const BK_HUE = { '經典小說': 210, '短篇小說': 195, '兒童文學與童話': 45, '經典詩歌': 280, '戲劇': 340, '散文與隨筆': 160, '神話與史詩': 20, '民間故事與奇譚': 30, '東方經典與思想': 0, '西方哲學': 230, '宗教經典': 50, '政治、經濟與社會': 260, '科學經典': 175, '歷史經典': 25, '傳記與自傳': 140, '名言與名篇': 300 };
 function bkCover(b) {

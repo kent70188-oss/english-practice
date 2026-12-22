@@ -1873,3 +1873,6 @@ body { font-size: 16.5px; line-height: 1.75; }
   .ws-mode { height: auto; min-height: 44px; padding: 0 16px; border-radius: 22px; font-size: 15px; }
   .m-lgroups button { min-height: 44px; }
 }
+.rd-txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; text-align: center;
+  background: linear-gradient(140deg, hsl(var(--bh) 50% 38%), hsl(calc(var(--bh) + 40) 55% 22%)); }
+.rd-txt b { color: #fff; font-size: 17px; line-height: 1.15; letter-spacing: .01em; overflow-wrap: anywhere; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
