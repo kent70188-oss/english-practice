@@ -16,7 +16,7 @@ from core.backend import Backend  # noqa: E402
 from core.net import Http  # noqa: E402
 from core.storage import Store  # noqa: E402
 
-OFFICIAL = {"cap", "bctest", "gsat", "ast", "tvet", "police", "listen", "listen_hs"}
+OFFICIAL = {"cap", "bctest", "saa", "gsat", "ast", "tvet", "police", "listen", "listen_hs"}
 
 
 def dump(path: Path, obj):

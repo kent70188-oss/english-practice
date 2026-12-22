@@ -43,9 +43,9 @@ class Backend:
                 if kept:
                     res["papers"] += kept
                     res["errors"].append(f"{sources.EXAMS[exam]['short']}這次沒有連上，先保留上次找到的 {len(kept)} 份。")
-        order = {"cap": 0, "bctest": 1, "gsat": 2, "ast": 3, "tvet": 4, "police": 5, "cert": 6, "listen": 7, "listen_hs": 8, "listen_toefl": 9}
+        order = {"cap": 0, "bctest": 1, "saa": 2, "gsat": 3, "ast": 4, "tvet": 5, "police": 6, "cert": 7, "listen": 8, "listen_hs": 9, "listen_toefl": 10}
         res["papers"] = [p for p in res["papers"] if p.get("exam") != "cert"]
-        res["papers"].sort(key=lambda p: (order.get(p["exam"], 9), -(p.get("year") or 0), p["id"]))
+        res["papers"].sort(key=lambda p: (order.get(p["exam"], 10), -(p.get("year") or 0), p["id"]))
         self.progress("")
         self.store.write("catalog.json", res)
         return self.get_catalog()

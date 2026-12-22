@@ -29,6 +29,12 @@ async function load(f) {
 }
 const diff = (a, b) => Object.keys(b).filter((k) => a[k] !== b[k]);
 
+// 學力檢測：選項「○」疊字母要合成「(A)」，6 份的第 16～35 題四個選項都要讀到
+for (const id of ['saa-113-7', 'saa-113-8', 'saa-114-7', 'saa-114-8', 'saa-115-7', 'saa-115-8']) {
+  const pos = parseOptionPositions(await load(path.join('..', '..', '..', 'data', 'papers', id, 'paper.pdf')), Array.from({ length: 20 }, (_, k) => k + 16));
+  check(`學力檢測 ${id}：20 題的選項都讀到`, Object.values(pos).filter((o) => Object.keys(o).sort().join('') === 'ABCD').length === 20);
+}
+
 // 會考
 {
   const key = parseCapAnswerKey(await load('cap_answer.pdf'));

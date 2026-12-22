@@ -5,7 +5,7 @@ from datetime import datetime
 from urllib.parse import quote
 
 YT_HEADERS = {"Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8", "Cookie": "CONSENT=YES+1; SOCS=CAI"}
-EXAM_WORDS = {"cap": "會考", "bctest": "基測", "gsat": "學測", "ast": "指考", "tvet": "統測", "police": "警專", "listen": "會考英聽"}
+EXAM_WORDS = {"cap": "會考", "bctest": "基測", "saa": "學力檢測", "gsat": "學測", "ast": "指考", "tvet": "統測", "police": "警專", "listen": "會考英聽"}
 
 
 def queries_for(meta):

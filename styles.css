@@ -138,6 +138,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .paper .tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--text-3)); }
 .paper[data-exam="cap"] { --dot: #4f8fe3; }
 .paper[data-exam="bctest"] { --dot: #2fa58a; }
+.paper[data-exam="saa"] { --dot: #7a78d6; }
 .paper[data-exam="gsat"] { --dot: #e08a2e; }
 .paper[data-exam="ast"] { --dot: #b45fb0; }
 .paper .year { font: 600 38px/46px var(--font-display); margin-top: 8px; }

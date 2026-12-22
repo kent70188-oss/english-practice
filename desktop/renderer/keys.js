@@ -36,6 +36,12 @@ export const KEYS = {
   'tvet-111': "AADDBCACBDBCAABADBADBDCABDBCCDADCDCCAAACBB",
   'police-40': "ACCBDBADAACBDBDACDABCBABDCDBCA(ABDE)(CD)(BD)(ACE)(ABCE)(DE)(AD)(BE)(ADE)(ABE)",
   'police-41': { from: 31, key: '(CDE)(BDE)(CD)(BC)(BCDE)', add: '官方答案檔第 31～35 題讀不到，這 5 題的答案是程式自己解的，僅供參考' },
+  'saa-115-8': { from: 16, key: 'CBACCDCABCDACADABDCD' },
+  'saa-115-7': { from: 16, key: 'DCCBAABDCDCCBDACDDCA' },
+  'saa-114-8': { from: 16, key: 'AABCBBCBADDCBACDBACD' },
+  'saa-114-7': { from: 16, key: 'AAABDBCABCDCCABBACDA' },
+  'saa-113-8': { from: 16, key: 'CACBACDBDABDABBCDBAA' },
+  'saa-113-7': { from: 16, key: 'BBCADCADCADBDBCDACBC' },
   'cap-103': { from: 21, key: 'CBBDCCABABADCCDADAABDCDABBDCBCDADDBCCBDA' },
   'cap-102-trial': { from: 21, key: 'ADBCDAACBDADBDACCABCDDCBDDBCADBABCCAABCD' },
   'bctest-90-1': "DCDADCBADBCDBACABDACDDBCDCCBCBACDBACBACBCAAD",
@@ -92,6 +98,12 @@ export function scanPos(id, pages) {
 
 // 大題標題或說明讀不出來（特殊字型、拆字）的考卷：[大題, 從第幾題, 到第幾題, 每題幾分, 選項到哪個字母]
 export const SECTIONS = {
+  'saa-115-8': [['單題', 16, 23, 1, 'D'], ['題組', 24, 35, 1, 'D']],
+  'saa-115-7': [['單題', 16, 23, 1, 'D'], ['題組', 24, 35, 1, 'D']],
+  'saa-114-8': [['單題', 16, 23, 1, 'D'], ['題組', 24, 35, 1, 'D']],
+  'saa-114-7': [['單題', 16, 23, 1, 'D'], ['題組', 24, 35, 1, 'D']],
+  'saa-113-8': [['單題', 16, 21, 1, 'D'], ['題組', 22, 35, 1, 'D']],
+  'saa-113-7': [['單題', 16, 23, 1, 'D'], ['題組', 24, 35, 1, 'D']],
   'gsat-83': [['詞彙', 1, 10, 1, 'D'], ['綜合測驗', 11, 30, 1, 'D'], ['閱讀測驗', 31, 40, 2, 'D'], ['文意閱讀選填', 41, 50, 1, 'O']],
   'gsat-84': [['對話', 1, 10, 1, 'D'], ['詞彙', 11, 20, 1, 'D'], ['綜合測驗', 21, 40, 1, 'D'], ['閱讀測驗', 41, 50, 2, 'D']],
   'gsat-85': [['詞彙', 1, 20, 1, 'D'], ['綜合測驗', 21, 40, 1, 'D'], ['閱讀測驗', 41, 50, 2, 'D']],

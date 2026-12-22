@@ -29,6 +29,7 @@ CEEC_LISTS = {
 EXAMS = {
     "cap": {"name": "國中教育會考", "short": "會考", "level": "junior", "minutes": 60},
     "bctest": {"name": "國中基本學力測驗", "short": "基測", "level": "junior", "minutes": 60},
+    "saa": {"name": "縣市學生學習能力檢測", "short": "學力檢測", "level": "junior", "minutes": 30},
     "gsat": {"name": "大學學科能力測驗", "short": "學測", "level": "senior", "minutes": 100},
     "ast": {"name": "大學指定科目考試", "short": "指考", "level": "senior", "minutes": 80},
     "tvet": {"name": "四技二專統一入學測驗", "short": "統測", "level": "senior", "minutes": 100},

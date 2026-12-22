@@ -242,12 +242,12 @@ $('#view-home').addEventListener('click', (e) => {
 
 // ---------- 題庫 ----------
 
-const EXAM_ORDER = ['cap', 'bctest', 'gsat', 'ast', 'tvet', 'police', 'cert'];
+const EXAM_ORDER = ['cap', 'bctest', 'saa', 'gsat', 'ast', 'tvet', 'police', 'cert'];
 const tabOf = (p) => (p.custom ? 'custom' : p.exam);
 
 function renderLibrary() {
   const papers = state.catalog.papers.filter((p) => !p.listen && p.exam !== 'cert'); // 檢定樣題已拿掉
-  // 上方分頁：依考試分類（會考、基測、學測、指考、統測、警專），沒有試題的分類不顯示
+  // 上方分頁：依考試分類（會考、基測、學力檢測、學測、指考、統測、警專），沒有試題的分類不顯示
   const tabs = [['all', '全部'], ...EXAM_ORDER.map((e) => [e, EXAMS[e].short]), ['custom', '自行匯入']];
   const count = (k) => papers.filter((p) => k === 'all' || tabOf(p) === k).length;
   if (state.level !== 'all' && !count(state.level)) state.level = 'all';
@@ -3425,8 +3425,8 @@ function renderHistory() {
     $('#history-list').innerHTML = '<div class="empty"><b>還沒有成績</b>寫完一份考卷並交卷後，分數會記錄在這裡。同一份考卷寫好幾次，就能看到有沒有進步。</div>';
     return;
   }
-  const names = { cap: '會考', bctest: '基測', gsat: '學測', ast: '指考', tvet: '統測', police: '警專', cert: '檢定', custom: '自行匯入' };
-  const exams = ['cap', 'bctest', 'gsat', 'ast', 'tvet', 'police', 'cert', 'custom'].filter((e) => h.some((r) => examOf(r) === e));
+  const names = { cap: '會考', bctest: '基測', saa: '學力檢測', gsat: '學測', ast: '指考', tvet: '統測', police: '警專', cert: '檢定', custom: '自行匯入' };
+  const exams = ['cap', 'bctest', 'saa', 'gsat', 'ast', 'tvet', 'police', 'cert', 'custom'].filter((e) => h.some((r) => examOf(r) === e));
   if (!exams.includes(state.hist.exam)) state.hist.exam = exams[0];
   const recs = h.filter((r) => examOf(r) === state.hist.exam);
   const byPaper = new Map();

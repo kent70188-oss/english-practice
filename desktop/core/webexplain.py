@@ -10,7 +10,7 @@ from datetime import datetime
 from html import unescape
 from urllib.parse import parse_qs, quote, unquote, urlparse
 
-EXAM_WORDS = {"cap": "會考", "bctest": "基測", "gsat": "學測", "ast": "指考", "tvet": "統測", "police": "警專", "listen": "會考英聽"}
+EXAM_WORDS = {"cap": "會考", "bctest": "基測", "saa": "學力檢測", "gsat": "學測", "ast": "指考", "tvet": "統測", "police": "警專", "listen": "會考英聽"}
 SKIP_DOMAINS = ("youtube.com", "youtu.be", "facebook.com", "instagram.com", "scribd.com", "slideshare.net",
                 "dcard.tw", "ptt.cc", "threads.net", "x.com", "twitter.com", "tiktok.com")
 GOOD = re.compile(r"解析|中譯|翻譯|故選|故答案|答案為|詳解|考點|【|解：|說明：")

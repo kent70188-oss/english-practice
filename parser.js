@@ -9,6 +9,17 @@ export function normalize(s) {
 }
 const LETTERS = 'ABCDEFGHIJKLMNO';
 
+// 學力檢測的選項是「○」疊一個字母：合成「(A)」，後面就跟別的考卷一樣讀
+function circled(items) {
+  const gone = new Set();
+  for (const c of items) {
+    if (c.str.trim() !== '○') continue;
+    const l = items.find((it) => /^[A-O]$/.test(it.str.trim()) && !gone.has(it) && it.x >= c.x && it.x + it.w <= c.x + c.w + 1 && Math.abs(it.y - c.y) < c.h * 0.4);
+    if (l) gone.add(l), Object.assign(c, { str: `(${l.str.trim()})`, raw: `(${l.str.trim()})`, y: l.y, h: l.h });
+  }
+  return gone.size ? items.filter((it) => !gone.has(it)) : items;
+}
+
 export async function extractPages(pdfDoc) {
   const pages = [];
   for (let i = 1; i <= pdfDoc.numPages; i++) {
@@ -25,7 +36,7 @@ export async function extractPages(pdfDoc) {
         w: it.width || 0,
         h: Math.abs(it.transform[3]) || it.height || 10,
       }));
-    pages.push({ index: i - 1, width: vp.width, height: vp.height, items });
+    pages.push({ index: i - 1, width: vp.width, height: vp.height, items: circled(items) });
   }
   return pages;
 }
@@ -759,7 +770,7 @@ export function parseCorpus(pages) {
   for (const line of lines) {
     const t = line.replace(/^[（(]\s*[A-L]\s*[）)]\s*(?=\d)/, '');
     const m = t.match(/^\(?(\d{1,3})\s*[.．、](?!\d)\s*(.*)$/);
-    if (m && +m[1] > cur && (+m[1] <= cur + 15 || (+m[1] === 21 && cur < 10) || (cur === 0 && (+m[1] === 1 || +m[1] % 50 === 1)))) {
+    if (m && +m[1] > cur && (+m[1] <= cur + 15 || (+m[1] === 21 && cur < 10) || (cur === 0 && (+m[1] === 1 || +m[1] % 50 === 1 || (+m[1] === 16 && /第二部分/.test(pending.join(''))))))) {
       flush();
       const n = +m[1];
       const text = pending.join(' ').replace(/\s+/g, ' ').trim();

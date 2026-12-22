@@ -18,6 +18,7 @@ export const state = {
 export const EXAMS = {
   cap: { name: '國中教育會考', short: '會考', level: 'junior', unit: '年', src: '心測中心' },
   bctest: { name: '國中基本學力測驗', short: '基測', level: 'junior', unit: '年', src: '心測中心' },
+  saa: { name: '學生學習能力檢測（七、八年級）', short: '學力檢測', level: 'junior', unit: '年', src: '臺中教育大學' },
   gsat: { name: '大學學科能力測驗', short: '學測', level: 'senior', unit: '學年度', src: '大考中心' },
   ast: { name: '大學指定科目考試', short: '指考', level: 'senior', unit: '學年度', src: '大考中心' },
   tvet: { name: '四技二專統一入學測驗（統測）', short: '統測', level: 'senior', unit: '學年度', src: '技專校院入學測驗中心' },

@@ -21,7 +21,7 @@ await Promise.all([1, 2, 3, 4].map(async () => {
     const r = await p.evaluate(async (id) => {
       const { openPaper } = await import('./app.js'), { state } = await import('./ui.js'), bad = [];
       const wait = (ms) => new Promise((f) => setTimeout(f, ms));
-      await openPaper(id); const x = state.cur;
+      await openPaper(id); await wait(400); const x = state.cur; // 等上方工具列量好高度
       if (!x || x.id !== id) return { bad: ['打不開：' + (document.querySelector('.toast, #toast, #status')?.textContent || '')] };
       const qs = x.exam.questions, by = Object.fromEntries(qs.map((q) => [q.q, q])), nums = qs.map((q) => q.q);
       const gap = []; for (let i = nums[0]; i < nums.at(-1); i++) if (!by[i]) gap.push(i);

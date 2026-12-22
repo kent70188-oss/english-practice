@@ -9,7 +9,7 @@ import { extractPages, parseCorpus } from '../renderer/parser.js';
 const data = new URL('../../data/', import.meta.url).pathname;
 const pdfRoot = path.dirname(createRequire(import.meta.url).resolve('pdfjs-dist/package.json'));
 const read = (f) => JSON.parse(fs.readFileSync(data + f, 'utf8'));
-const SHORT = { cap: '會考', bctest: '基測', gsat: '學測', ast: '指考', tvet: '統測', police: '警專' };
+const SHORT = { cap: '會考', bctest: '基測', saa: '學力檢測', gsat: '學測', ast: '指考', tvet: '統測', police: '警專' };
 const corpus = read('corpus.json'), ids = process.argv.slice(2);
 for (const p of read('catalog.json').papers) {
   if (p.listen || (ids.length ? !ids.includes(p.id) : corpus[p.id])) continue;

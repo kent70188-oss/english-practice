@@ -271,5 +271,6 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - 手動整理的官方考卷（基測、會考補考／試辦、大考中心參考試卷、115 會考）：清單在 `desktop/core/official.json`（`origin` 是官方來源），檔案在 `data/papers/`，爬蟲不會覆蓋。要再加：放好 paper.pdf／answer.pdf／meta.json，official.json 和 data/catalog.json（加 `"web": true`）各加一筆，再跑 `node tools/pdf_corpus.mjs` 補題庫索引；中文翻譯由每天的更新自動補。
 - 基測掃描卷（90～99、102）的 PDF 是頁面圖＋隱形文字層，選項位置逐題校正過；答案在 keys.js，照官方答案表的欄位座標讀出並抽查過。
 - 會考官網 115 年起把檔案放在 Google 雲端硬碟：閱讀卷會自動從年度頁抓；聽力是壓縮檔，要手動加。
+- 學力檢測（`saa-年-年級`）：題本、答案在 https://saaassessment.ntcu.edu.tw/ExamReleases ，只收閱讀那幾頁（使用者說聽力不用），答案寫在 `keys.js`；選項是「○」疊字母，由 `parser.js` 的 circled 合成「(A)」。
 - 新考卷的 PDF 超過 1 MB 先用 gs 壓（圖片 150dpi），壓完要比對文字和畫面、再跑 `_papers.mjs`；網站上限 1 GB。
 - 出版社、學校聯合模擬考（北模、全模、新詮達、妙妙卷…）有著作權，不放進網站，請使用者自己用「匯入 PDF」。
