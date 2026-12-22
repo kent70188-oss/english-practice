@@ -1702,4 +1702,36 @@ SCENES = [
 🏃|slippery|adj.|滑的
 🤽|dive|v.|跳水；潛水
 """),
+    ("bakery", "jobs", "麵包店打工", "🥐", "澳洲街角麵包店：早班、烤箱、肉派和香腸卷", """
+🍞|bread|n.|麵包
+🥖|loaf|n.|一條（麵包）
+🥐|croissant|n.|可頌
+🥧|pie|n.|派
+🌭|sausage roll|n.|香腸卷
+🍰|cake|n.|蛋糕
+🧁|muffin|n.|瑪芬
+🍪|biscuit|n.|餅乾
+🌾|flour|n.|麵粉
+🧂|salt|n.|鹽
+🧈|butter|n.|奶油
+🥚|egg|n.|蛋
+🍬|sugar|n.|糖
+🫓|dough|n.|麵團
+🌀|knead|v.|揉（麵團）
+⏲️|timer|n.|計時器
+🔥|oven|n.|烤箱
+🧤|oven mitt|n.|隔熱手套
+🍳|tray|n.|烤盤
+🔪|slice|v.|切片
+🎂|icing|n.|糖霜
+🗑️|leftover|n.|剩下的東西
+🥶|freezer|n.|冷凍庫
+📦|display|n.|展示櫃
+🛍️|paper bag|n.|紙袋
+🏷️|label|n.|標籤
+⚠️|allergy|n.|過敏
+🥜|nut|n.|堅果
+🌱|gluten-free|adj.|無麩質的
+🌅|early shift|n.|早班
+"""),
 ]

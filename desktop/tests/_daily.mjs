@@ -10,13 +10,14 @@ await ctx.route(/\.(mp3|mp4|m4a)(\?|$)/, (r) => r.request().url().startsWith('ht
 await ctx.route(/translate\.googleapis|mymemory|ytimg|youtube-nocookie|dictionaryapi/, (r) => r.fulfill({ status: 200, contentType: 'text/plain', body: '' }));
 const page = await ctx.newPage();
 const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+await page.addInitScript(() => { window.__lsPrep = async (id) => { const has = () => document.querySelector(`[data-ls="${id}"]`); if (has()) return; const n = document.querySelectorAll('[data-lscat]').length; for (let i = 0; i < n; i++) { const c = document.querySelectorAll('[data-lscat]')[i]; if (!c) break; if (c.getAttribute('aria-expanded') !== 'true') { c.click(); for (let k = 0; k < 20 && document.querySelectorAll('[data-lscat]')[i]?.getAttribute('aria-expanded') !== 'true'; k++) await new Promise((r) => setTimeout(r, 25)); } if (has()) return; } }; });  // 教學頁改成分類卡：要先打開課程所在的分類
 await page.goto('http://localhost:8871/'); await page.waitForTimeout(2500);
 const today = () => page.evaluate(() => [document.querySelector('.today-head span')?.textContent, [...document.querySelectorAll('.today-item')].map((x) => x.classList.contains('done'))]);
 console.log('1. 首頁今日任務：', await today());
 // 學完一課
 await page.evaluate(() => document.querySelector('[data-tab="lessons"]').click()); await page.waitForTimeout(1200);
 console.log('2. 句子複習（還沒學）：', await page.evaluate(() => document.querySelector('.ls-rv')?.innerText.replace(/\n/g, ' ')));
-await page.evaluate(() => document.querySelector('[data-ls="talk-order"]').click()); await page.waitForTimeout(300);
+await page.evaluate(() => window.__lsPrep('talk-order')); await page.evaluate(() => document.querySelector('[data-ls=\"talk-order\"]').click()); await page.waitForTimeout(300);
 const nq = await page.evaluate(() => document.querySelectorAll('.ls-q').length);
 for (let i = 0; i < nq; i++) { await page.evaluate((i) => document.querySelector(`.ls-opt[data-q="${i}"]`).click(), i); await page.waitForTimeout(60); }
 await page.evaluate(() => document.querySelector('[data-lsback]').click()); await page.waitForTimeout(300);

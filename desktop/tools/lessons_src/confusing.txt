@@ -733,3 +733,25 @@ TIP: 記法：been 的人「回來了」，gone 的人「不見了」。
 Q: 「我去過雪梨三次」 || *I've been to Sydney three times. || I've gone to Sydney three times. || I've went to Sydney three times. || 說經驗、次數用 been。
 Q: 同事問主管在哪，你說「他去銀行了（還沒回來）」 || *He's gone to the bank. || He's been to the bank. || He's go to the bank. || 人還不在用 gone。
 Q: Have you ever ___ to Tasmania? || *been || gone || go || 問經驗用 ever been。
+
+=== quiet-quite|quiet 和 quite|🤫|初級
+quiet 和 quite 只差字母順序，拼字很容易寫錯，唸法和意思也完全不同。
+
+## quiet：安靜的（兩個音節）
+quiet 唸 /ˈkwaɪ.ət/，有兩個音節，是形容詞。
+> The library is very quiet. || 圖書館很安靜。
+> Please be quiet. The baby is sleeping. || 請安靜，寶寶在睡覺。
+> I want a quiet room away from the street. || 我想要一間離馬路遠一點的安靜房間。
+
+## quite：相當、蠻（一個音節）
+quite 唸 /kwaɪt/，只有一個音節，是副詞，放在形容詞前面。
+> The rent is quite high. || 房租蠻貴的。
+> The test was quite easy. || 考試相當簡單。
+> I'm not quite sure. || 我不太確定。
+
+!: 英國、澳洲說 quite good 常常是「還可以、普普通通」，不一定是「很好」；美國人說 quite good 比較接近「很好」。聽澳洲主管說 Your work is quite good. 不代表他非常滿意。
+
+TIP: 記法：quiet 結尾是 -et，像 "it" 兩個音節；quite 結尾是 -te，跟 white 押韻。
+Q: 「圖書館很安靜」 || *The library is very quiet. || The library is very quite. || The library is quietly. || 安靜是 quiet。
+Q: 「房租蠻貴的」 || *The rent is quite expensive. || The rent is quiet expensive. || The rent is quit expensive. || 相當是 quite。
+Q: quite 有幾個音節？ || *一個 || 兩個 || 三個 || quite 跟 white 押韻，一個音節。

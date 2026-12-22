@@ -1,0 +1,30 @@
+bread|We bake fresh bread every morning at four. || 我們每天早上四點烤新鮮的麵包。
+loaf|Can I have a loaf of sourdough, please? || 請給我一條酸種麵包。
+croissant|The almond croissants sell out before nine. || 杏仁可頌九點前就賣完了。
+pie|A meat pie and a coffee is the classic tradie lunch. || 一個肉派配一杯咖啡是工人的經典午餐。
+sausage roll|Would you like sauce with your sausage roll? || 你的香腸卷要加醬嗎？
+cake|We need to finish the birthday cake by noon. || 我們要在中午前做好生日蛋糕。
+muffin|The blueberry muffins are still warm. || 藍莓瑪芬還是熱的。
+biscuit|Put the biscuits in a jar so they stay crunchy. || 把餅乾放進罐子裡才會保持酥脆。
+flour|We go through five bags of flour a day. || 我們一天用掉五袋麵粉。
+salt|Don't forget to add salt to the dough. || 別忘了在麵團裡加鹽。
+butter|Keep the butter cold for the pastry. || 做酥皮的奶油要保持冰冷。
+egg|Brush the top with egg before baking. || 烤之前在上面刷一層蛋液。
+sugar|This recipe uses less sugar than usual. || 這個食譜用的糖比平常少。
+dough|Let the dough rest for an hour. || 讓麵團靜置一小時。
+knead|Knead the dough for about ten minutes. || 把麵團揉大約十分鐘。
+timer|Set a timer so the bread doesn't burn. || 設個計時器，麵包才不會烤焦。
+oven|The oven is very hot, so be careful. || 烤箱很燙，要小心。
+oven mitt|Always use an oven mitt to take out the trays. || 拿烤盤一定要戴隔熱手套。
+tray|Line the tray with baking paper first. || 先在烤盤上鋪烘焙紙。
+slice|Could you slice the bread for me? || 可以幫我把麵包切片嗎？
+icing|Wait until the cake cools before adding the icing. || 等蛋糕涼了再抹糖霜。
+leftover|Staff can take the leftovers home at closing. || 打烊時員工可以把剩下的帶回家。
+freezer|Put the extra dough in the freezer. || 把多的麵團放進冷凍庫。
+display|Fill up the display before we open. || 開門前把展示櫃補滿。
+paper bag|Put each pie in a paper bag. || 每個派都裝進一個紙袋。
+label|Every item needs a label with the date. || 每樣東西都要貼有日期的標籤。
+allergy|Ask customers if they have a food allergy. || 要問客人有沒有食物過敏。
+nut|This cake contains nuts. || 這個蛋糕含有堅果。
+gluten-free|Do you have any gluten-free bread? || 你們有無麩質的麵包嗎？
+early shift|The early shift starts at 4 a.m. || 早班凌晨四點開始。

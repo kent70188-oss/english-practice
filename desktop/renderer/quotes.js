@@ -110,6 +110,9 @@ export const QUOTES = [
   { q: 'I keep six honest serving-men (They taught me all I knew).', who: 'Rudyard Kipling', src: '吉卜林《原來如此的故事》〈大象的孩子〉結尾的詩，1902', zh: '我有六個誠實的僕人（我知道的一切都是他們教的）。', bg: '詩的下一句說出這六個僕人的名字：What、Why、When、How、Where、Who。意思是會問問題的人才學得到東西，後來新聞寫作常用它提醒記者要問清楚「5W1H」。', w: [['serving-man', '（舊說法）男僕'], ['honest', '誠實的'], ['taught', 'teach 的過去式']] },
   { q: 'Truth is my light.', who: '首爾大學校訓', src: '拉丁文 Veritas lux mea，印在校徽上', zh: '真理是我的光。', bg: '韓國首爾大學 1946 年成立，校徽上用拉丁文寫著這句話，意思是追求真理就像有光指引方向。lux（光）是 lucid、illuminate 的字根，veritas（真理）是 verify 的字根。', w: [['truth', '真理、事實'], ['light', '光；指引']] },
   { q: 'Open covenants of peace, openly arrived at.', who: 'Woodrow Wilson', src: '威爾遜〈十四點和平原則〉第一點，1918 年 1 月 8 日', zh: '公開締結的和平條約，以公開的方式達成。', bg: '第一次世界大戰還沒結束時，美國總統威爾遜在國會演說提出戰後和平的十四個原則，第一點就是反對國家之間私下簽祕密條約。', w: [['covenant', '盟約、條約'], ['openly', '公開地'], ['arrive at', '達成（協議、結論）']] },
+  { q: 'Whereof one cannot speak, thereof one must be silent.', who: 'Ludwig Wittgenstein', src: '維根斯坦《邏輯哲學論》第 7 條（C. K. Ogden 英譯，1922）', zh: '凡不可說的，就應該保持沉默。', bg: '奧地利哲學家維根斯坦認為，語言只能清楚描述世界上的事實；倫理、人生意義這些超出語言界限的東西，硬要說只會變成胡話。這是全書最後一句，也是唯一只有一句話的一條。', w: [['whereof', '（古英文）關於那個……'], ['thereof', '（古英文）對於那個'], ['silent', '沉默的']] },
+  { q: 'Two things fill the mind with ever new and increasing admiration and awe: the starry heavens above and the moral law within.', who: 'Immanuel Kant', src: '康德《實踐理性批判》結論（1788；T. K. Abbott 英譯）', zh: '有兩樣東西，越常、越深入地思考，就越讓人心中充滿常新而且不斷增加的讚嘆和敬畏：頭上的星空，和心中的道德法則。', bg: '德國哲學家康德把無限的宇宙和人內在的良知並列：星空讓人覺得自己渺小，道德法則卻讓人看見自己的尊嚴。這句話後來刻在他的墓碑上。原文中間還有一句「越常、越深入地思考」，這裡為了好記省略了。', w: [['admiration', '讚嘆'], ['awe', '敬畏'], ['starry', '布滿星星的']] },
+  { q: 'Wisdom and virtue.', who: '香港大學校訓', src: '拉丁文 Sapientia et Virtus，中文校訓「明德格物」', zh: '智慧與德行。', bg: '香港大學 1911 年創校，拉丁文校訓的意思是學問和品德要同時追求。中文校訓「明德格物」取自《大學》的「明明德」和「格物致知」。', w: [['wisdom', '智慧'], ['virtue', '美德、德行']] },
 ];
 
 const todayIdx = (skip = 0) => {

@@ -1,4 +1,15 @@
 # 每日時事表達：每則一段。內容要查證過（寫來源和日期），說明和例句自己寫，不照抄新聞原文；立場中立。
+date 2026-12-21
+topic SpaceX 星艦第 16 次試飛延期
+src 美聯社（AP，轉載於 The Nightly），2026-12-21
+exp call off | 取消、喊停（原本計畫好的事）
+note call off 是把已經安排好的活動取消，常用在比賽、罷工、發射、婚禮。火箭發射臨時取消，新聞也常用 scrub（取消發射）。
+ex The match was {called off} because of heavy rain. | 比賽因為大雨取消了。
+s SpaceX called off the 16th test flight of its Starship rocket on Sunday. | SpaceX 星期天取消了星艦火箭的第 16 次試飛。
+s The countdown stopped automatically when ground equipment started leaking fuel. | 地面設備開始漏燃料時，倒數自動停了下來。
+s SpaceX hopes to catch both parts of the rocket with its launch tower on this flight. | SpaceX 希望這次試飛能用發射塔接住火箭的兩節。
+s The company said it would try again on another day. | 公司說會改天再試一次。
+
 date 2026-12-07
 topic 美國密西根州罕見的十二月龍捲風
 src 美國國家氣象局（NWS）底特律／龐蒂亞克辦公室、FOX 2 Detroit，2026-12-07

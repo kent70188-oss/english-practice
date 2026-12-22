@@ -1220,3 +1220,33 @@ TIP: 打電話前先寫好三句話：我是誰、為什麼打來、回電號碼
 Q: 留言一開始最好先說？ || *Hi, this is Wei from Room 3. || Hello? Hello? Anyone? || Call me now. || 先說自己是誰。
 Q: 「可以請你回電給我嗎？」 || *Could you please call me back? || Could you please call back me? || Could you please back call me? || call me back 是固定說法。
 Q: 聽到 double seven 是？ || *77 || 7 || 14 || double 就是兩個一樣的數字。
+
+=== ask-recommend|請人推薦：餐廳、景點、店家|👍|初中級
+剛到新城市，問當地人或同事推薦最快。學會怎麼問、怎麼追問，還有聽懂對方的推薦。
+
+## 開口請人推薦
+> Can you recommend a good place for breakfast? || 你可以推薦好吃的早餐店嗎？
+> Do you know any good Thai restaurants around here? || 你知道這附近有好吃的泰國餐廳嗎？
+> What's worth seeing in Melbourne? || 墨爾本有什麼值得看的？
+
+## 追問細節
+> Is it expensive? || 會很貴嗎？
+> How do I get there? || 我要怎麼去？
+> Do I need to book? || 需要訂位嗎？
+
+## 聽懂對方的推薦
+> You can't go wrong with... || ……一定不會錯。
+> It's a bit pricey, but worth it. || 有點貴，但很值得。
+> Give it a miss. || 不要去比較好。
+> It's a bit of a tourist trap. || 那裡有點坑觀光客。
+
+## 道謝和回報
+> Thanks, I'll check it out. || 謝謝，我會去看看。
+> I went to that café you recommended. It was great! || 我去了你推薦的那家咖啡店，超讚！
+
+!: recommend 後面不能直接接人再接東西：不要說 Can you recommend me a restaurant?（很多人這樣說，但正式寫作不建議），比較標準的是 Can you recommend a restaurant? 或 Can you recommend a restaurant to me?。
+
+TIP: 問完回去說 I went to the place you recommended，對方會很開心，也是很好的聊天開頭。
+Q: 「你可以推薦好的咖啡店嗎？」 || *Can you recommend a good café? || Can you recommend me to a good café? || Can you recommendation a café? || recommend + 東西。
+Q: 對方說 Give it a miss. 意思是？ || *不要去比較好 || 一定要去 || 去的時候要小心 || give it a miss＝別去。
+Q: 對方說 It's a bit of a tourist trap. 意思是？ || *那裡有點坑觀光客 || 那裡很多陷阱很危險 || 那裡只有觀光客能進去 || tourist trap 是專坑觀光客的地方。

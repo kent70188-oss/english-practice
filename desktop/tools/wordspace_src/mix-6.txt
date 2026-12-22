@@ -1,0 +1,321 @@
+@ relieved
+deck daily-talk
+pos adj.
+uk rɪˈliːvd
+us rɪˈliːvd
+zh 鬆了一口氣的；放心的
+en happy because something bad did not happen or has ended
+pre re- | 拉丁文 re-「再、回」
+root liev | 拉丁文 levare「舉起、減輕」（levis「輕的」）
+suf -ed | 形容詞字尾（過去分詞）
+ety 動詞 relieve 經古法文 relever 進入英文，源自拉丁文 relevare「再舉起、減輕負擔」。加 -ed 表示「被減輕了負擔的」＝鬆一口氣。
+mem 心裡的重擔被舉起（lev）來＝鬆一口氣。同根：relief、elevator、lever。
+col feel relieved | 感到鬆一口氣
+col relieved to hear | 聽到……就放心了
+col a relieved smile | 鬆了口氣的微笑
+syn reassured
+ant worried; anxious
+ex I was so {relieved} when I found my passport. | 找到護照的時候我真的鬆了一口氣。 | 日常：遺失物品
+ex We're {relieved} to hear that everyone is safe. | 聽到大家都平安，我們就放心了。 | 日常：關心
+
+@ thrilled
+deck daily-talk
+pos adj.
+uk θrɪld
+us θrɪld
+zh 非常興奮的；超開心的
+en extremely happy and excited
+pre —
+root —
+suf -ed | 形容詞字尾（過去分詞）
+ety thrill 來自中古英文 thirlen「刺穿」（古英文 þyrlian），日耳曼語系本土字；從「刺穿」引申為「一陣激動穿過全身」。不拆。
+mem 興奮到像有東西「刺穿」全身。比 happy 強很多。
+col be thrilled to | 非常開心能……
+col thrilled with | 對……非常滿意
+col absolutely thrilled | 超級開心
+syn delighted; excited
+ant disappointed
+ex I'm {thrilled} to be working here! | 能在這裡工作我超開心！ | 工作：新工作
+ex She was {thrilled} with her exam results. | 她對考試成績非常滿意。 | 日常：學校
+
+@ homesick
+deck daily-talk
+pos adj.
+uk ˈhəʊm.sɪk
+us ˈhoʊm.sɪk
+zh 想家的
+en sad because you are away from home and miss it
+pre —
+root —
+suf —
+ety 由 home＋sick 組成的複合字，18 世紀出現，一般認為是仿照德文 Heimweh「想家的痛」造的。複合字，不拆詞根。
+mem 想家想到「生病（sick）」。名詞 homesickness。
+col feel homesick | 想家
+col get homesick | 開始想家
+col a bit homesick | 有點想家
+syn —
+ant —
+ex I get {homesick} around Lunar New Year. | 每到農曆新年我就會想家。 | 日常：打工度假
+ex It's normal to feel {homesick} in your first month. | 第一個月會想家很正常。 | 日常：心情
+
+@ insist
+deck daily-talk
+pos v.
+uk ɪnˈsɪst
+us ɪnˈsɪst
+zh 堅持；一定要
+en to say firmly that something must happen or is true
+pre in- | 拉丁文 in-「在……上」
+root sist | 拉丁文 sistere「站」
+suf —
+ety 拉丁文 insistere「站在……上面、堅持不放」，16 世紀進入英文。
+mem 站（sist）在上面（in）不走＝堅持。同根：resist、consist、assist。
+col insist on | 堅持要……
+col if you insist | 如果你堅持的話
+col insist that | 堅持說……
+syn demand; maintain
+ant give up
+ex My host mum {insists} on cooking dinner for me. | 我的寄宿媽媽堅持要幫我煮晚餐。 | 日常：寄宿
+ex "Let me pay." "Well, if you {insist}." | 「讓我付吧。」「好吧，如果你堅持的話。」 | 日常：吃飯
+
+@ hint
+deck daily-talk
+pos n. / v.
+uk hɪnt
+us hɪnt
+zh 暗示；提示；（動）暗示
+en a small piece of information that helps you guess; to suggest something indirectly
+pre —
+root —
+suf —
+ety 17 世紀出現，來源不明；有一說跟古英文 hentan「抓住」有關，但沒有定論。不拆。
+mem 給一點點「提示」讓你自己猜。drop a hint＝放出暗示。
+col give a hint | 給提示
+col drop a hint | 暗示
+col take the hint | 聽懂暗示
+syn clue; suggest
+ant —
+ex Can you give me a {hint}? I can't guess. | 可以給我一點提示嗎？我猜不到。 | 日常：遊戲
+ex She looked at her watch, but he didn't take the {hint}. | 她看了看手錶，但他沒聽懂暗示。 | 日常：社交
+
+@ exaggerate
+deck daily-talk
+pos v.
+uk ɪɡˈzædʒ.ə.reɪt
+us ɪɡˈzædʒ.ə.reɪt
+zh 誇大；誇張
+en to make something seem bigger, better or worse than it really is
+pre ex- | 拉丁文 ex-「向外、徹底」
+root agger | 拉丁文 agger「堆」
+suf -ate | 動詞字尾
+ety 拉丁文 exaggerare「堆高」，來自 agger「土堆」，16 世紀進入英文，從「堆起來」引申成「說得比實際多」。
+mem 把事情越堆（agger）越高＝誇大。名詞 exaggeration。
+col don't exaggerate | 別誇張了
+col greatly exaggerated | 被大大誇大
+col a bit of an exaggeration | 有點誇張
+syn overstate
+ant understate
+ex I'm not {exaggerating} — it was 45 degrees today! | 我沒誇張，今天真的 45 度！ | 日常：天氣
+ex The ad {exaggerates} how big the room is. | 廣告把房間大小說得太誇張了。 | 日常：租屋
+
+@ approximate
+deck academic-method
+pos adj. / v.
+uk əˈprɒk.sɪ.mət（形）；əˈprɒk.sɪ.meɪt（動）
+us əˈprɑːk.sə.mət（形）；əˈprɑːk.sə.meɪt（動）
+zh 大約的；（動）接近
+en almost correct but not exact; to be close to something
+pre ap- | 拉丁文 ad-「靠近」（在 p 前變成 ap-）
+root proxim | 拉丁文 proximus「最近的」
+suf -ate | 形容詞或動詞字尾
+ety 晚期拉丁文 approximare「靠近」＝ad-＋proximare（proximus「最近的」），15 世紀進入英文。
+mem 靠近（ap）最近的（proxim）＝差不多。副詞 approximately 很常用在報告裡。
+col approximate number | 大約的數字
+col approximately 50% | 大約 50%
+col an approximate cost | 大概的費用
+syn rough; about
+ant exact; precise
+ex The {approximate} cost is $200 per week. | 大約的費用是每週 200 元。 | 日常：預算
+ex {Approximately} half of the participants were over 30. | 大約一半的參與者超過 30 歲。 | 學術：數據
+
+@ outline
+deck academic-method
+pos n. / v.
+uk ˈaʊt.laɪn
+us ˈaʊt.laɪn
+zh 大綱；輪廓；（動）概述
+en the main ideas of a plan or piece of writing; to describe the main points
+pre —
+root —
+suf —
+ety 由 out＋line 組成的複合字，17 世紀出現，原本指「外框線」，後來引申為文章、計畫的大綱。複合字，不拆。
+mem 外面（out）的線（line）＝輪廓、大綱。寫報告前先寫 outline。
+col write an outline | 寫大綱
+col outline the main points | 概述重點
+col in outline | 概略地
+syn summary; describe
+ant detail
+ex Write an {outline} before you start your essay. | 開始寫論文前先寫大綱。 | 學術：寫作
+ex The manager {outlined} the new safety rules. | 經理概述了新的安全規定。 | 工作：會議
+
+@ illustrate
+deck academic-argue
+pos v.
+uk ˈɪl.ə.streɪt
+us ˈɪl.ə.streɪt
+zh 說明；舉例說明；畫插圖
+en to explain something by giving examples; to draw pictures for a book
+pre il- | 拉丁文 in-「在……上」（在 l 前變成 il-）
+root lustr | 拉丁文 lustrare「照亮」
+suf -ate | 動詞字尾
+ety 拉丁文 illustrare「照亮、使清楚」，16 世紀進入英文。用例子把觀點「照亮」讓人看清楚。
+mem 把想法照亮（lustr）＝說明清楚。同根：illustrious、lustre。
+col illustrate a point | 說明一個論點
+col as illustrated in | 如……所示
+col illustrated book | 有插圖的書
+syn demonstrate; show
+ant —
+ex Let me {illustrate} this with an example. | 讓我用一個例子說明。 | 學術：論證
+ex This graph {illustrates} the rise in rent prices. | 這張圖顯示房租的上漲。 | 學術：數據
+
+@ dismiss
+deck academic-argue
+pos v.
+uk dɪˈsmɪs
+us dɪˈsmɪs
+zh 不予理會；駁回；解僱；讓……離開
+en to refuse to consider an idea; to send someone away; to fire someone
+pre dis- | 拉丁文 dis-「分開、離開」
+root miss | 拉丁文 mittere「送」（過去分詞 missus）
+suf —
+ety 來自中世紀拉丁文 dismissus（拉丁文 dimittere「送走」），15 世紀進入英文。
+mem 把它送（miss）走（dis）＝不理會、打發。同根：mission、transmit、submit。
+col dismiss an idea | 對某個想法不予理會
+col be dismissed from | 被……解僱
+col class dismissed | 下課
+syn reject; ignore
+ant consider; accept
+ex Don't {dismiss} the idea too quickly. | 不要太快否定這個想法。 | 學術：論證
+ex The teacher {dismissed} the class early. | 老師提早讓大家下課。 | 日常：學校
+
+@ reinforce
+deck academic-argue
+pos v.
+uk ˌriː.ɪnˈfɔːs
+us ˌriː.ɪnˈfɔːrs
+zh 加強；強化；鞏固
+en to make an idea, feeling or structure stronger
+pre re- | 拉丁文 re-「再」
+root force | 古法文 force「力量」（拉丁文 fortis「強壯的」）
+suf —
+ety 17 世紀由 re-＋enforce 構成，受法文 renforcer 影響；enforce＝en-「使」＋force「力量」。
+mem 再（re）加一次力量（force）＝加強。名詞 reinforcement。
+col reinforce a belief | 強化一種想法
+col reinforce learning | 鞏固學習
+col reinforced concrete | 鋼筋混凝土
+syn strengthen; support
+ant weaken; undermine
+ex The new study {reinforces} earlier findings. | 新研究強化了之前的發現。 | 學術：論證
+ex Reviewing words every day {reinforces} your memory. | 每天複習單字可以鞏固記憶。 | 學習方法
+
+@ distinguish
+deck academic-argue
+pos v.
+uk dɪˈstɪŋ.ɡwɪʃ
+us dɪˈstɪŋ.ɡwɪʃ
+zh 區分；辨別；使與眾不同
+en to see or show the difference between two things
+pre dis- | 拉丁文 dis-「分開」
+root sting | 拉丁文 *stinguere「刺、做記號」
+suf -ish | 動詞字尾（經法文 -iss-）
+ety 拉丁文 distinguere「用記號分開」，經法文進入英文，14 世紀出現。形容詞 distinct、名詞 distinction 同源。
+mem 刺（sting）記號把兩個分（dis）開＝區分。
+col distinguish between A and B | 區分 A 和 B
+col hard to distinguish | 很難分辨
+col distinguish yourself | 表現出色
+syn differentiate; tell apart
+ant confuse
+ex It's important to {distinguish} between facts and opinions. | 區分事實和意見很重要。 | 學術：論證
+ex I can't {distinguish} the twins. | 我分不出那對雙胞胎。 | 日常：朋友
+
+@ oppose
+deck academic-argue
+pos v.
+uk əˈpəʊz
+us əˈpoʊz
+zh 反對；對抗
+en to disagree with a plan or idea and try to stop it
+pre op- | 拉丁文 ob-「對著、反」（在 p 前變成 op-）
+root pos | 古法文 poser「放置」（受拉丁文 ponere「放」影響）
+suf —
+ety 古法文 opposer，對應拉丁文 opponere「放在對面」，14 世紀進入英文。as opposed to＝而不是。
+mem 放（pos）在對面（op）＝反對。同根：opposite、position、propose。
+col strongly oppose | 強烈反對
+col be opposed to | 反對……
+col as opposed to | 而不是……
+syn object to; resist
+ant support; favour
+ex Many residents {oppose} the new road. | 很多居民反對蓋新路。 | 新聞：社會
+ex I prefer trains, as {opposed} to buses. | 我比較喜歡搭火車，而不是公車。 | 日常：交通
+
+
+@ allocate
+deck academic-method
+pos v.
+uk ˈæl.ə.keɪt
+us ˈæl.ə.keɪt
+zh 分配；撥出
+en to give money, time or space to someone or something for a particular purpose
+pre al- | 拉丁文 ad-「向」（在 l 前變成 al-）
+root loc | 拉丁文 locus「地方」
+suf -ate | 動詞字尾
+ety 中世紀拉丁文 allocare「安置、分配」＝ad-＋locare「放置」（locus「地方」），17 世紀進入英文。
+mem 把東西放到（al）各自的位置（loc）＝分配。同根：local、location。
+col allocate time | 分配時間
+col allocate funds | 撥款
+col be allocated to | 被分配給……
+syn assign; distribute
+ant —
+ex Participants were randomly {allocated} to two groups. | 參與者被隨機分到兩組。 | 學術：研究方法
+ex The manager {allocated} me the morning shifts. | 經理把早班分配給我。 | 工作：排班
+
+@ constraint
+deck academic-method
+pos n.
+uk kənˈstreɪnt
+us kənˈstreɪnt
+zh 限制；約束
+en something that limits what you can do
+pre con- | 拉丁文 com-「一起、完全」
+root strain | 拉丁文 stringere「拉緊、綁緊」
+suf -t | 名詞字尾（經古法文）
+ety 經古法文 constrainte 進入英文，來自動詞 constrain，源自拉丁文 constringere「綁緊」。14 世紀出現。
+mem 完全（con）綁緊（strain）＝限制。研究報告常說 time constraints（時間限制）。同根：strict、restrict。
+col time constraints | 時間限制
+col budget constraints | 預算限制
+col under constraint | 受到限制
+syn limitation; restriction
+ant freedom
+ex Due to time {constraints}, we only interviewed 20 people. | 由於時間限制，我們只訪問了 20 人。 | 學術：研究限制
+ex Budget {constraints} mean we can't hire more staff. | 預算限制讓我們無法多請人。 | 工作：管理
+
+
+@ isolate
+deck academic-method
+pos v.
+uk ˈaɪ.sə.leɪt
+us ˈaɪ.sə.leɪt
+zh 隔離；分離出來；孤立
+en to separate something from other things so you can study or deal with it alone
+pre —
+root isol | 義大利文 isola「島」（拉丁文 insula）
+suf -ate | 動詞字尾
+ety 由 isolated 反推出來的動詞（18 世紀）；isolated 來自法文 isolé、義大利文 isolato「變成島的」，字根是 isola「島」。
+mem 讓它變成一座島（isol）＝隔離、分離出來。同根：insulate、peninsula。
+col isolate a variable | 把變數分離出來
+col feel isolated | 覺得孤立
+col isolate the problem | 找出問題所在
+syn separate
+ant combine; connect
+ex Scientists tried to {isolate} the effect of diet. | 科學家試著單獨找出飲食的影響。 | 學術：研究方法
+ex Living on a remote farm can feel {isolated}. | 住在偏遠的農場會覺得很孤立。 | 日常：打工度假

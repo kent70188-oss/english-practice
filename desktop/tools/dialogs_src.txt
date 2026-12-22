@@ -640,3 +640,18 @@ O: That's perfect. He might have an upset stomach. I'll give you some tablets an
 R: *Great. How often should I give him the tablets? || 好。藥要多久給一次？ || Tablets for me? || OK, no food then. || 拿藥一定要問次數和份量，免得給錯。
 O: One tablet twice a day with food, for five days. If he's not better by Friday, bring him back. || 一天兩次、每次一顆，跟食物一起給，連續五天。星期五還沒好就再帶來。
 R: *Got it. Could I get an invoice? My landlord will pay me back. || 了解。可以給我收據嗎？房東會把錢還我。 || Friday is far. || OK free? || 幫別人付錢時記得拿 invoice（收據、帳單），方便對方還你錢。
+=== trial-shift|咖啡店試工（trial shift）|☕|店長 Jess
+你應徵咖啡店的工作，店長請你先來試工兩小時，看看你適不適合。
+
+O: Hi, you must be here for the trial. I'm Jess. Ready to start? || 嗨，你是來試工的吧？我是 Jess，準備好開始了嗎？
+R: *Yes, I'm ready. Thanks for giving me a chance. Where would you like me to start? || 準備好了，謝謝給我機會。你希望我從哪裡開始？ || Yes. How much do you pay? || I'm a bit tired today, sorry. || 先道謝、表現積極，再主動問要做什麼；一開始就問薪水會讓人覺得只在意錢。
+O: Let's start with clearing tables and washing cups. Have you used a commercial dishwasher before? || 先從收桌子和洗杯子開始。你用過營業用洗碗機嗎？
+R: *Not this kind, but I learn fast. Could you show me once? || 沒用過這種，但我學很快。可以示範一次給我看嗎？ || Yes, of course. (其實沒用過) || No, I don't wash dishes. || 沒做過就老實說，再請對方示範；假裝會反而容易出錯。
+O: Sure. Load it like this, close the door and press the green button. || 好。像這樣放進去，關門，按綠色按鈕。
+R: *Got it. Load it, close the door, then the green button. || 了解。放進去、關門、按綠色按鈕。 || OK whatever. || Can you do it for me? || 把步驟重複一次，讓對方知道你聽懂了，也幫自己記住。
+O: Table six is waiting for their coffees. Can you take these out? A flat white and a long black. || 六號桌在等咖啡。你可以幫忙送過去嗎？一杯小白咖啡和一杯長黑咖啡。
+R: *Sure. Here you go — a flat white and a long black. Enjoy! || 好。您的小白咖啡和長黑咖啡，請慢用！ || Coffee. || Is this yours? I don't know. || 送餐時說出餐點名稱，客人比較好確認，也比較有禮貌。
+O: Nice work. We're getting busy. If you've finished the cups, what would you do next? || 做得不錯。現在開始忙了。杯子洗完的話，你下一步會做什麼？
+R: *I'd check the tables and wipe them down. Is there anything else you need? || 我會去看桌子、把桌子擦乾淨。還有其他需要幫忙的嗎？ || I'd take a break. || Wait for you to tell me. || 試工時主動找事做是加分重點；店長最想看你會不會自己看事情。
+O: That's the end of the trial. Thanks for your help today! || 試工結束了，謝謝你今天的幫忙！
+R: *Thank you for having me. I really enjoyed it. When do you think you'll let me know? || 謝謝讓我來試工，我很喜歡這裡。請問大概什麼時候會通知我？ || Bye. || So did I get the job or not? || 最後道謝，禮貌地問什麼時候會有結果；直接逼問「到底有沒有錄取」會讓對方有壓力。另外，澳洲的試工如果超過示範能力所需的合理時間，像正式員工一樣做好幾個小時，依規定要付薪水，不確定可以查 Fair Work Ombudsman。

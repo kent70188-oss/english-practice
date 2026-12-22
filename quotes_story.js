@@ -547,6 +547,23 @@ export const STORIES = {
     ['His first point said that countries should not make secret deals with each other.', '他的第一點說，國家之間不應該私下簽祕密協議。'],
     ['His last point called for an association of nations, which led to the League of Nations.', '他的最後一點主張成立國家之間的聯合組織，後來促成了國際聯盟。'],
   ] },
+  'Whereof one cannot speak': { book: 'tractatus', s: [
+    ['Ludwig Wittgenstein wrote most of the Tractatus while serving as a soldier in World War I.', '維根斯坦大部分的《邏輯哲學論》是在第一次世界大戰當兵時寫的。'],
+    ['The book is made of short numbered statements about language, logic and the world.', '這本書由一條條編號的短句組成，談語言、邏輯和世界。'],
+    ['He argued that language can only picture facts, so questions about ethics or the meaning of life lie beyond what it can say.', '他主張語言只能描繪事實，所以倫理和人生意義這類問題，超出了語言能說的範圍。'],
+    ['The book ends with this single sentence as statement number 7.', '全書就用這一句話當作第 7 條結束。'],
+  ] },
+  'Two things fill the mind': { s: [
+    ['Immanuel Kant was a German philosopher who spent his whole life in the city of Königsberg.', '康德是德國哲學家，一輩子幾乎都住在柯尼斯堡。'],
+    ['He wrote these words in the conclusion of the Critique of Practical Reason in 1788.', '他在 1788 年《實踐理性批判》的結論寫下這段話。'],
+    ['The stars remind us how small we are, but the moral law inside us shows our dignity.', '星空提醒我們自己有多渺小，但心中的道德法則讓我們看見自己的尊嚴。'],
+    ['Part of this sentence was later carved on his tomb.', '這句話的一部分後來刻在他的墓上。'],
+  ] },
+  'Wisdom and virtue.': { s: [
+    ['The University of Hong Kong opened in 1911 and is the oldest university in Hong Kong.', '香港大學在 1911 年成立，是香港最古老的大學。'],
+    ['Its Latin motto, Sapientia et Virtus, means "wisdom and virtue".', '它的拉丁文校訓 Sapientia et Virtus 意思是「智慧與德行」。'],
+    ['The Chinese motto comes from the Great Learning, one of the Confucian classics.', '中文校訓「明德格物」出自儒家經典《大學》。'],
+  ] },
 };
 
 export const storyOf = (q) => {

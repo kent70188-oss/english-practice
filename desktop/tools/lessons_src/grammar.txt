@@ -958,3 +958,26 @@ TIP: 公車、火車、飛機用 get on／get off；小汽車、計程車用 get
 Q: 「穿過公園」 || *walk through the park || walk across the park inside || walk into the park through || through 是從裡面穿過去。
 Q: 「下一站下火車」 || *Get off the train at the next stop. || Get out the train at the next stop. || Get down the train at the next stop. || 火車用 get off。
 Q: 「走過那條馬路（到對面）」 || *Walk across the road. || Walk along the road. || Walk into the road. || 從一邊到另一邊用 across。
+
+=== subject-questions|Who called you? 和 Who did you call?（主詞疑問句）|❓|初中級
+用 Who 或 What 問問題時，要看問的是「做事的人」還是「被做的人或事」。問做事的人，不加 do／did；問被做的對象，要加 do／does／did。
+
+## 問做事的人：不加 did
+> Who called you? — Tom called me. || 誰打電話給你？——湯姆打給我的。
+> What happened? || 發生什麼事了？
+> Who lives in Room 4? || 誰住在四號房？
+
+## 問被做的對象：要加 did
+> Who did you call? — I called Tom. || 你打電話給誰？——我打給湯姆。
+> What did you buy? || 你買了什麼？
+> Who do you live with? || 你跟誰住？
+
+## 怎麼分辨
+把答案放回去看：答案在主詞的位置（Tom called me），問句就不加 did；答案在動詞後面（I called Tom），問句就要加 did。
+
+!: What happened? 不能說成 What did happen?，後者聽起來像在強調或質疑，一般問「發生什麼事」只說 What happened?。
+
+TIP: 主詞疑問句的動詞要照第三人稱變化：Who lives here?（不是 Who live here?）。
+Q: 你想知道「誰拿了我的牛奶」 || *Who took my milk? || Who did take my milk? || Who did took my milk? || 問做事的人，不加 did。
+Q: 你想知道「你昨天見了誰」 || *Who did you see yesterday? || Who saw you yesterday? || Who you saw yesterday? || 問被見的人，要加 did。
+Q: ___ in that house? || *Who lives || Who does lives || Who live || 主詞疑問句動詞要加 s。

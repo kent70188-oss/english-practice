@@ -708,3 +708,33 @@ TIP: 這些句子在英文是翻譯過來的，前面加 There's a Korean saying
 Q: 「隔牆有耳」最接近哪一句韓國諺語？ || *Birds hear what you say by day, and mice hear what you say by night. || Kind words out, kind words back. || Starting is half the job. || 說話要小心被聽到。
 Q: Fixing the barn after losing the cow. 的語氣是？ || *事情發生了才補救，已經太晚 || 補救永遠不嫌晚 || 牛棚要常常整修 || 跟英文 lock the stable door after the horse has bolted 一樣是說太晚了。
 Q: 「人多好辦事」的英文可以說？ || *Many hands make light work. || Walls have ears. || Well begun is half done. || 一張紙兩個人抬也比較輕。
+
+=== clothing-idioms|跟衣服鞋帽有關的慣用語|👕|中級
+英文很多慣用語用衣服、鞋子、帽子來比喻。這些說法在澳洲日常聊天和職場都常聽到。
+
+## wear many hats：身兼數職
+意思是一個人同時負責很多種工作。由來一般認為是用不同的帽子代表不同的職業或身分（以前廚師、警察、軍人各有自己的帽子），說法不一。中文可以對照「身兼數職」「一人分飾多角」。
+> At a small café, you have to wear many hats: barista, cashier and cleaner. || 在小咖啡店工作要身兼數職：咖啡師、收銀員和清潔工。
+
+## in someone's shoes：站在某人的立場
+put yourself in someone's shoes 是「設身處地為別人想」。英文在 16 世紀已經有類似的比喻，說法不一。中文可以對照「將心比心」「設身處地」。
+> Put yourself in her shoes. She's alone in a new country. || 你站在她的立場想想，她一個人在陌生的國家。
+
+## tighten your belt：勒緊褲帶、節省開支
+意思是錢不夠用，要少花一點。由來一般認為是吃得少、變瘦了，皮帶就要拉緊一格。中文剛好也說「勒緊褲帶」。
+> Rent went up again, so we'll have to tighten our belts. || 房租又漲了，我們得勒緊褲帶。
+
+## at the drop of a hat：二話不說、馬上
+意思是一有機會或一被要求就立刻去做。由來一般認為跟 19 世紀美國用丟帽子當作比賽或打架開始的信號有關，說法不一。中文可以對照「二話不說」「說走就走」。
+> He'll help you move at the drop of a hat. || 你要搬家，他二話不說就會來幫忙。
+
+## keep your shirt on：別急、冷靜一點
+意思是叫對方不要生氣、不要急。由來一般認為是以前的人要打架前會先脫掉上衣，叫人「把上衣穿著」就是叫他別動手，說法不一。中文可以對照「稍安勿躁」。
+> Keep your shirt on! The bus will be here in two minutes. || 別急啦！公車兩分鐘後就到了。
+
+!: keep your shirt on 是口語，語氣有點不耐煩，對朋友說可以；對客人、主管或不熟的人說會顯得沒禮貌，建議改說 Please don't worry, it'll be just a minute.。
+
+TIP: 這些慣用語都不是真的在講衣服，聽到時先想「比喻什麼」。
+Q: 「身兼數職」怎麼說？ || *wear many hats || wear many shoes || tighten your hats || 帽子代表不同的身分。
+Q: 「將心比心，站在他的立場想」 || *Put yourself in his shoes. || Put yourself in his shirt. || Put on his hat. || in someone's shoes。
+Q: 對客人說 Keep your shirt on! 適合嗎？ || *不適合，語氣不耐煩 || 很適合，很有禮貌 || 是在稱讚他的衣服 || 對客人要改說 Please don't worry。

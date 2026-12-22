@@ -303,6 +303,11 @@ BOOKS = [
     ("west-africa", 66923, "West African Folk-Tales", "西非民間故事", "W. H. Barker、Cecilia Sinclair（1917）", "初級", "🇬🇭 聰明又愛耍詐的蜘蛛阿南西的故事，來自今天的迦納一帶，簡單好讀。"),
     ("sioux", 338, "Old Indian Legends", "美洲原住民傳說", "Zitkala-Sa（1901）", "初級", "🇺🇸 蘇族原住民作家紀錄的傳說，主角多是愛搗蛋的蜘蛛精伊克托米，很短、很簡單。"),
     ("treasure-island", 120, "Treasure Island", "金銀島", "Robert Louis Stevenson", "中高級", "少年吉姆拿到藏寶圖，跟一群海盜出海找寶藏。"),
+    ("huygens-light", 14725, "Treatise on Light", "光論", "Christiaan Huygens（Silvanus P. Thompson 英譯）", "高級", "荷蘭科學家惠更斯 1690 年的經典：用「光是波」解釋反射和折射，現代光學的起點之一。"),
+    ("gospel-buddha", 35895, "The Gospel of Buddha", "佛陀的福音", "Paul Carus（編）", "中級", "1894 年保羅・卡魯斯從多部佛經整理改寫的佛陀生平和教法，用平易的英文寫成，是很多西方人認識佛教的入門書。"),
+    ("kant-pure-reason", 4280, "The Critique of Pure Reason", "純粹理性批判", "Immanuel Kant（J. M. D. Meiklejohn 英譯）", "高級", "康德最重要的著作：人能知道什麼？知識有多少來自經驗、多少來自心靈本身的結構？西方哲學的分水嶺。"),
+    ("tractatus", 5740, "Tractatus Logico-Philosophicus", "邏輯哲學論", "Ludwig Wittgenstein（C. K. Ogden 英譯）", "高級", "維根斯坦用一條一條編號的短句談語言、邏輯和世界的界限，最後一句「凡不可說的，就應該保持沉默」很有名。"),
+    ("aston-shinto", 46038, "Shinto (The Way of the Gods)", "神道：諸神之道", "W. G. Aston", "中高級", "英國日本學家阿斯頓 1905 年介紹日本神道的神話、神祇、祭祀和淨化儀式，引用大量古事記、日本書紀的內容。"),
     ("just-so", 2781, "Just So Stories", "原來如此的故事", "Rudyard Kipling", "初中級", "吉卜林寫給女兒的床邊故事：大象的鼻子為什麼這麼長、豹的斑點從哪裡來、駱駝的駝峰怎麼來的。句子有節奏，很適合唸出聲。"),
     ("five-children", 778, "Five Children and It", "五個孩子和沙精", "E. Nesbit", "中級", "五個兄弟姊妹在沙坑挖到一隻脾氣古怪的沙精，每天可以許一個願望，但願望總是出包。英國兒童奇幻小說的經典。"),
     ("saki-beasts", 269, "Beasts and Super-Beasts", "薩基短篇集：野獸與超級野獸", "Saki（H. H. Munro）", "中高級", "英國短篇高手薩基的故事集，愛用動物和上流社會開玩笑，結局常常出人意料，篇篇很短。"),
@@ -355,6 +360,8 @@ KIND.update({"kalevala": "神話與史詩", "othello": "戲劇", "tempest": "戲
 REGION.update({"kalevala": "歐洲", "othello": "歐洲", "tempest": "歐洲", "scarlet-letter": "美洲", "oliver-twist": "歐洲", "heidi": "歐洲", "paradise-lost": "歐洲", "beowulf": "歐洲", "decameron": "歐洲", "gilgamesh": "非洲與中東", "wind-willows": "歐洲", "social-contract": "歐洲", "keller": "美洲", "souls-black-folk": "美洲", "sun-also-rises": "美洲", "winnie-pooh": "歐洲", "pooh-corner": "歐洲", "relativity": "歐洲", "russell-problems": "歐洲", "prophet": "非洲與中東", "mencius": "中國", "great-learning": "中國", "shinto": "日本・印度・亞洲", "anabasis": "歐洲", "livy": "歐洲", "tacitus-tiberius": "歐洲", "life-johnson": "歐洲", "mill-autobio": "歐洲", "rousseau-confessions": "歐洲", "twelve-caesars": "歐洲", "bronte-life": "歐洲", "mississippi": "美洲", "kjv-bible": "非洲與中東", "imitation-christ": "歐洲", "book-mormon": "美洲", "golden-bough": "歐洲", "gibbon-1": "歐洲", "federalist": "美洲", "democracy-america": "歐洲", "wealth-nations": "歐洲", "descent-man": "歐洲", "wuthering-heights": "歐洲", "dracula": "歐洲", "heart-darkness": "歐洲", "gulliver": "歐洲", "robinson-crusoe": "歐洲", "emma": "歐洲", "huck-finn": "美洲", "time-machine": "歐洲", "war-worlds": "歐洲", "jekyll-hyde": "歐洲", "candide": "歐洲", "notes-underground": "歐洲", "dubliners": "歐洲", "great-gatsby": "美洲", "kwaidan": "日本・印度・亞洲", "equiano": "非洲與中東", "faust": "歐洲", "oedipus": "歐洲", "walden": "美洲", "elia": "歐洲", "beagle": "歐洲", "symposium": "歐洲", "herodotus": "歐洲", "herodotus-2": "歐洲", "mabinogion": "歐洲", "moby-dick": "美洲", "leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
 KIND.update({'uncle-tom': '經典小說', 'baskervilles': '經典小說', 'dead-souls': '經典小說', 'rubaiyat': '經典詩歌', 'common-sense': '政治、經濟與社會'})
 REGION.update({'uncle-tom': '美洲', 'baskervilles': '歐洲', 'dead-souls': '歐洲', 'rubaiyat': '非洲與中東', 'common-sense': '美洲'})
+KIND.update({'huygens-light': '科學經典', 'gospel-buddha': '宗教經典', 'kant-pure-reason': '西方哲學', 'tractatus': '西方哲學', 'aston-shinto': '宗教經典'})
+REGION.update({'huygens-light': '歐洲', 'gospel-buddha': '日本・印度・亞洲', 'kant-pure-reason': '歐洲', 'tractatus': '歐洲', 'aston-shinto': '日本・印度・亞洲'})
 KIND.update({'just-so': '兒童文學與童話', 'five-children': '兒童文學與童話', 'saki-beasts': '短篇小說', 'fathers-sons': '經典小說', 'marco-polo': '歷史經典'})
 REGION.update({'just-so': '歐洲', 'five-children': '歐洲', 'saki-beasts': '歐洲', 'fathers-sons': '歐洲', 'marco-polo': '日本・印度・亞洲'})
 KIND['divine-comedy'] = '經典詩歌'
