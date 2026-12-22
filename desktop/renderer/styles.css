@@ -2003,3 +2003,10 @@ body.v7-open.np-video #view-video.hidden .vid-frame { visibility: hidden; }
 .lp-card small { font-size: 13.5px; color: var(--accent); }
 .lp-card small.lp-f { color: var(--text-2); }
 .lp-card i { flex: none; padding: 12px 14px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font: 600 15px/20px var(--font); }
+/* 閱讀：書名、網址、分隔線再長也要換行，整頁不能左右滑（會歪掉） */
+#view-read, #view-listen, #view-video, #view-home { overflow-x: hidden; }
+#listen-body, #video-body, .ws-newsp { overflow-wrap: anywhere; }
+#read-body { overflow-wrap: anywhere; }
+#read-body .bk-list { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+#read-body .bk-card > *, #read-body .vid-ep > *, #read-body .bk-resume > * { min-width: 0; }
+#read-body .bk-back { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -282,3 +282,4 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - **VOA 文章標題中文**：`desktop/tools/voa_titles_zh.txt`（人工翻，優先）＋`web_titles.py`（新文章機器翻）→ `data/podcast/titles-zh.json`。
 - **聽力一集的頁面**：逐字稿按鈕用 `trTool`（一排、左右滑、`L.trToolX` 記住滑到哪）；測試 `EP_WEB=… node tests/_eptools.mjs`。手機下方選單捲動：`tests/_navscroll.mjs`。
 - **正在播放列**：`renderer/nowplaying.js`（畫面）＋ app.js 的 `NOW`／`initNowPlaying`。影片播放器放在 `#vid-live`（在清單外面，重畫清單不會中斷），換頁時用 CSS（`body.np-video`）固定到播放列；YouTube 的 iframe 不可以搬動，一搬就重新載入。位置都存在 `LPOS.d.eps`（kind：沒有＝Podcast、video、yt）。YouTube 進度靠 `enablejsapi=1` 的 postMessage。測試：`EP_WEB=… node tests/_nowplay.mjs [截圖資料夾] [desk]`（YouTube 用假的播放器）。
+- 閱讀頁不可以左右滑：書的內容（尤其自己匯入的）常有超長的字，測試 `EP_WEB=… node tests/_readwide.mjs`。
