@@ -1274,12 +1274,19 @@ def main():
     idx = load(root / "index.json", {"books": []})
     have = {b["id"]: b for b in idx.get("books", [])}
     books = []
+    t_fetch = time.time()
+    budget = float(os.environ.get("FETCH_MIN", "14")) * 60  # 一次加很多新書時，抓書最多花這麼久，剩下的下次再抓（目錄才存得到）
     for bid, n, title, zh, author, level, desc in BOOKS:
         b = have.get(bid)
         ver = SPECIAL.get(bid, (None, 1))[1]
         if b and b.get("chapters"):
             fix_titles(root, b)
-        if bid in CN_ORIG:
+        over = time.time() - t_fetch > budget
+        if over and (not b or not b.get("chapters")):
+            continue  # 新書下次再抓
+        if over:
+            pass
+        elif bid in CN_ORIG:
             hsh = "cn1-" + local_hash(bid)
             if not b or b.get("src") != hsh:
                 try:
@@ -1287,6 +1294,7 @@ def main():
                     print(f"{zh}（中文原文＋自譯）：{len(b['chapters'])} 回，已英譯 {sum(1 for c in b['chapters'] if not c.get('orig'))} 回", flush=True)
                 except Exception as e:  # noqa: BLE001
                     print(f"{zh}：{e}", flush=True)
+                    b = b or {"chapters": []}
         elif bid in LOCAL:
             hsh = local_hash(bid)
             if not b or b.get("src") != hsh:
