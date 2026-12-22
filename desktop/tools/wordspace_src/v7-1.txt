@@ -2797,3 +2797,403 @@ syn middle; core
 ant edge
 ex The hostel is in the city {centre}. | 這間青年旅館在市中心。 | 日常：住宿
 ex Put the table in the {center} of the room. | 把桌子放在房間中央。 | 日常：搬家
+
+@ certain
+deck v7-1
+pos adj.
+uk ˈsɜː.tən
+us ˈsɝː.tən
+zh 確定的；某些的；某種
+en completely sure; particular but not named
+pre —
+root cert | 拉丁文 certus「確定的」（cernere「分辨」）
+suf -ain | 古法文形容詞字尾
+ety 古法文 certain，來自拉丁文 certus，13 世紀進入英文。副詞 certainly。
+mem 分辨（cert）清楚了就確定。同根：certificate（證書）、concert。
+col be certain about | 對……確定
+col for certain | 確定地
+col a certain amount | 一定的量
+syn sure; definite; particular
+ant uncertain; unsure
+ex Are you {certain} the shop opens at nine? | 你確定這家店九點開嗎？ | 日常：確認
+ex {Certain} jobs need a white card in Australia. | 在澳洲有些工作需要白卡。 | 工作：證照
+
+@ chair
+deck v7-1
+pos n. / v.
+uk tʃeər
+us tʃer
+zh 椅子；主席；（動）主持（會議）
+en a seat for one person; the person in charge of a meeting; to lead a meeting
+pre —
+root —
+suf —
+ety 古法文 chaiere，經拉丁文來自希臘文 kathedra「座位」（cathedral 同源）；不拆。
+mem 坐在大椅子上的人＝主席。chair a meeting＝主持會議。
+col sit on a chair | 坐椅子
+col chair a meeting | 主持會議
+col wheelchair | 輪椅
+syn seat; chairperson
+ant —
+ex Grab a {chair} and sit down. | 拉張椅子坐下吧。 | 日常：招呼
+ex She will {chair} the meeting today. | 她今天主持會議。 | 工作：開會
+
+@ chance
+deck v7-1
+pos n.
+uk tʃɑːns
+us tʃæns
+zh 機會；可能性；運氣
+en an opportunity; the possibility that something will happen
+pre —
+root —
+suf —
+ety 古法文 cheance「骰子落下的結果」，來自通俗拉丁文 *cadentia（拉丁文 cadere「落下」）；不拆。
+mem 骰子「落下」的結果＝運氣、機會。by chance＝碰巧。
+col have a chance | 有機會
+col by chance | 碰巧
+col no chance | 不可能
+syn opportunity; possibility
+ant certainty
+ex This is a great {chance} to practise English. | 這是練英文的好機會。 | 日常：學英文
+ex We met by {chance} at the airport. | 我們在機場巧遇。 | 日常：聊天
+
+@ change
+deck v7-1
+pos v. / n.
+uk tʃeɪndʒ
+us tʃeɪndʒ
+zh 改變；換；（名）零錢、變化
+en to become or make different; coins; money given back
+pre —
+root —
+suf —
+ety 古法文 changier，來自後期拉丁文 cambiare「交換」，可能源自高盧語；不拆。
+mem Keep the change＝不用找了。change trains＝換車。
+col change your mind | 改變主意
+col keep the change | 不用找了
+col small change | 零錢
+syn alter; switch; coins
+ant stay; keep
+ex Here's your {change}. | 這是找你的錢。 | 工作：收銀
+ex I {changed} my mind; I'll have tea. | 我改變主意了，我要茶。 | 日常：點餐
+
+@ cheap
+deck v7-1
+pos adj.
+uk tʃiːp
+us tʃiːp
+zh 便宜的；廉價的；小氣的
+en low in price; of poor quality; not willing to spend money
+pre —
+root —
+suf —
+ety 古英文 cēap「交易、市場」，原本是名詞（good cheap＝好價錢），後來變成形容詞；不拆。
+mem 說人 cheap 是「小氣」，不好聽；稱讚價格用 good value、affordable 比較好。
+col cheap flights | 便宜機票
+col dirt cheap | 超便宜
+col cheap and nasty | 便宜沒好貨
+syn inexpensive; affordable; stingy
+ant expensive
+ex Tuesday is {cheap} movie day here. | 這裡星期二是電影便宜日。 | 日常：娛樂
+ex Don't be so {cheap}, it's her birthday! | 別那麼小氣，今天是她生日！ | 日常：朋友
+
+@ check
+deck v7-1
+pos v. / n.
+uk tʃek
+us tʃek
+zh 檢查；確認；（名）帳單（美式）、支票（美式）
+en to look at something to make sure it is correct; a bill in a restaurant
+pre —
+root —
+suf —
+ety 古法文 eschec「將軍（西洋棋）」，經阿拉伯語來自波斯語 shāh「國王」；後來引申為「阻止、檢查」。不拆。
+mem 下棋喊 check（將軍）→ 停下來檢查。check in／check out（入住／退房）。英式支票拼 cheque。
+col check in | 辦理入住、報到
+col double-check | 再確認一次
+col Can I get the check? | 可以買單嗎？（美式）
+syn examine; confirm
+ant ignore
+ex Please {check} your shift on the roster. | 請在班表上確認你的班。 | 工作：排班
+ex What time can we {check} in? | 我們幾點可以入住？ | 日常：住宿
+
+@ cheese
+deck v7-1
+pos n.
+uk tʃiːz
+us tʃiːz
+zh 起司；乳酪
+en a solid food made from milk
+pre —
+root —
+suf —
+ety 古英文 cēse，來自拉丁文 caseus；不拆。
+mem 拍照時說 Say cheese!（笑一個）。
+col a slice of cheese | 一片起司
+col cheese toastie | 起司烤吐司（澳洲）
+col Say cheese! | 笑一個！
+syn —
+ant —
+ex I'd like a ham and {cheese} toastie, please. | 我要一份火腿起司烤吐司。 | 日常：點餐
+ex OK everyone, say {cheese}! | 好，大家笑一個！ | 日常：拍照
+
+@ chicken
+deck v7-1
+pos n. / adj.
+uk ˈtʃɪk.ɪn
+us ˈtʃɪk.ɪn
+zh 雞；雞肉；（口語）膽小鬼
+en a bird kept for eggs and meat; its meat; a coward
+pre —
+root —
+suf —
+ety 古英文 cicen「小雞」，屬日耳曼語系；不拆。
+mem 叫人 chicken＝膽小鬼。chicken out＝臨陣退縮。
+col roast chicken | 烤雞
+col chicken out | 臨陣退縮
+col chicken and egg | 雞生蛋蛋生雞
+syn coward（口語）
+ant brave（口語）
+ex Let's get a roast {chicken} for dinner. | 晚餐買一隻烤雞吧。 | 日常：吃
+ex He wanted to skydive but {chickened} out. | 他本來想跳傘，結果臨陣退縮了。 | 日常：口語
+
+@ child
+deck v7-1
+pos n.
+uk tʃaɪld
+us tʃaɪld
+zh 小孩；孩子
+en a young person; a son or daughter
+pre —
+root —
+suf —
+ety 古英文 cild，屬日耳曼語系的本土字；不拆。複數不規則：children。
+mem 複數 children 不加 s。childcare＝托兒。
+col childcare | 托兒服務
+col only child | 獨生子女
+col child-friendly | 適合小孩的
+syn kid
+ant adult
+ex I worked as a nanny, looking after two {children}. | 我當過保母，照顧兩個小孩。 | 工作：保母
+ex Is this restaurant {child}-friendly? | 這家餐廳適合帶小孩嗎？ | 日常：外出
+
+@ chocolate
+deck v7-1
+pos n.
+uk ˈtʃɒk.lət
+us ˈtʃɑːk.lət
+zh 巧克力
+en a sweet brown food made from cocoa beans
+pre —
+root —
+suf —
+ety 經西班牙文來自墨西哥納瓦特爾語 xocolatl（說法不一），17 世紀進入英文；不拆。
+mem 唸 CHOC-lit，中間的 o 常常不唸。hot chocolate＝熱可可。
+col a bar of chocolate | 一條巧克力
+col hot chocolate | 熱可可
+col dark chocolate | 黑巧克力
+syn —
+ant —
+ex Can I get a large hot {chocolate}? | 我要一杯大杯熱可可。 | 日常：咖啡店
+ex This {chocolate} is made in Tasmania. | 這個巧克力是塔斯馬尼亞做的。 | 日常：購物
+
+@ choice
+deck v7-1
+pos n.
+uk tʃɔɪs
+us tʃɔɪs
+zh 選擇；選項
+en the act of choosing; the options you can choose from
+pre —
+root —
+suf —
+ety 古法文 chois，來自動詞 choisir「選」（屬日耳曼語來源）；和 choose 同源。不拆。
+mem 動詞 choose，名詞 choice。have no choice＝別無選擇。
+col make a choice | 做選擇
+col have no choice | 別無選擇
+col a wide choice | 選擇很多
+syn option; selection
+ant —
+ex I had no {choice} but to take the night shift. | 我別無選擇，只能上夜班。 | 工作：排班
+ex There's a good {choice} of food at the market. | 市集裡有很多食物可以選。 | 日常：購物
+
+@ choose
+deck v7-1
+pos v.
+uk tʃuːz
+us tʃuːz
+zh 選擇；挑選；決定
+en to decide which one you want
+pre —
+root —
+suf —
+ety 古英文 cēosan，屬日耳曼語系的本土字；不拆。三態 choose → chose → chosen。
+mem choose（現在）／chose（過去）唸法不同：/tʃuːz/、/tʃoʊz/。
+col choose between | 在……之間選擇
+col choose to do | 決定做
+col pick and choose | 挑三揀四
+syn pick; select
+ant reject
+ex You can {choose} between beef and fish. | 你可以選牛肉或魚。 | 日常：點餐
+ex I {chose} Australia because of the weather. | 我選澳洲是因為天氣。 | 日常：自我介紹
+
+@ church
+deck v7-1
+pos n.
+uk tʃɜːtʃ
+us tʃɝːtʃ
+zh 教堂；教會
+en a building where Christians go to pray
+pre —
+root —
+suf —
+ety 古英文 cirice，經日耳曼語來自希臘文 kyriakon「主的（房子）」；不拆。
+mem go to church（上教堂做禮拜）不加 the。
+col go to church | 上教堂
+col church service | 禮拜
+col old church | 老教堂
+syn chapel
+ant —
+ex My host family goes to {church} on Sundays. | 我的寄宿家庭星期天會去教堂。 | 日常：文化
+ex The wedding is at a small {church} by the sea. | 婚禮在海邊一間小教堂舉行。 | 日常：活動
+
+@ circle
+deck v7-1
+pos n. / v.
+uk ˈsɜː.kəl
+us ˈsɝː.kəl
+zh 圓圈；圈子；（動）圈出、繞圈
+en a round shape; a group of people; to draw a circle around; to move around
+pre —
+root circ | 拉丁文 circus「圓圈」
+suf -le | 表示「小」的字尾（拉丁文 circulus）
+ety 拉丁文 circulus「小圓圈」，經古法文在 14 世紀進入英文。
+mem 同根：circus（馬戲團，圓形場地）、circulate（循環）。circle the answer＝圈出答案。
+col circle of friends | 朋友圈
+col in a circle | 圍成一圈
+col circle the answer | 圈出答案
+syn ring; round; group
+ant —
+ex Please {circle} the correct answer. | 請圈出正確答案。 | 日常：考試
+ex We sat in a {circle} around the campfire. | 我們圍著營火坐成一圈。 | 日常：露營
+
+@ city
+deck v7-1
+pos n.
+uk ˈsɪt.i
+us ˈsɪt̬.i
+zh 城市
+en a large town
+pre —
+root —
+suf —
+ety 古法文 cite，來自拉丁文 civitas「公民身分、城邦」（civis「公民」）；不拆。
+mem 同根：citizen（公民）、civil。澳洲人說 the city 常指市中心。
+col city centre | 市中心
+col big city | 大城市
+col city life | 城市生活
+syn town
+ant countryside
+ex I live 20 minutes from the {city}. | 我住在離市中心 20 分鐘的地方。 | 日常：居住
+ex Melbourne is a great {city} for coffee. | 墨爾本是喝咖啡的好城市。 | 日常：旅行
+
+@ class
+deck v7-1
+pos n.
+uk klɑːs
+us klæs
+zh 班級；課；階級；等級
+en a group of students; a lesson; a social group; a level of quality
+pre —
+root —
+suf —
+ety 拉丁文 classis「羅馬公民的等級」，17 世紀進入英文；不拆。
+mem 同根：classic（一流的）、classify（分類）。economy class＝經濟艙。
+col English class | 英文課
+col economy class | 經濟艙
+col working class | 勞工階級
+syn lesson; group; level
+ant —
+ex I take an English {class} twice a week. | 我一週上兩次英文課。 | 日常：學習
+ex We flew economy {class} to Sydney. | 我們搭經濟艙飛雪梨。 | 日常：旅行
+
+@ clean
+deck v7-1
+pos adj. / v.
+uk kliːn
+us kliːn
+zh 乾淨的；（動）清潔、打掃
+en not dirty; to remove dirt
+pre —
+root —
+suf —
+ety 古英文 clǣne，屬日耳曼語系的本土字；不拆。
+mem clean up（清理乾淨）；cleaner（清潔工，澳洲常見的打工）。
+col clean up | 清理
+col clean the room | 打掃房間
+col squeaky clean | 乾淨得發亮
+syn tidy; wash
+ant dirty
+ex I work as a {cleaner} at a hotel. | 我在飯店當清潔工。 | 工作：清潔
+ex Please {clean} the kitchen after you cook. | 煮完東西請把廚房清乾淨。 | 日常：室友
+
+@ clear
+deck v7-1
+pos adj. / v.
+uk klɪər
+us klɪr
+zh 清楚的；晴朗的；透明的；（動）清除
+en easy to understand or see; without clouds; to remove things from a place
+pre —
+root —
+suf —
+ety 古法文 cler，來自拉丁文 clarus「明亮的」；不拆。
+mem clear the table（收桌子）；Is that clear?（清楚嗎？）。
+col clear sky | 晴朗的天空
+col make it clear | 說清楚
+col clear the table | 收拾桌子
+syn obvious; bright; empty
+ant unclear; cloudy
+ex Could you {clear} table five, please? | 可以幫忙收五號桌嗎？ | 工作：餐廳
+ex The instructions weren't very {clear}. | 說明不太清楚。 | 工作：操作
+
+@ clerk
+deck v7-1
+pos n.
+uk klɑːk
+us klɝːk
+zh 職員；店員（美式）
+en a person who does office work or serves in a shop
+pre —
+root —
+suf —
+ety 古英文 cleric，經拉丁文來自希臘文 klērikos「神職人員」；中世紀識字的多是神職人員，後來指文書人員。不拆。
+mem 英式唸 /klɑːk/，美式唸 /klɝːk/。和 cleric（神職人員）同源。
+col bank clerk | 銀行行員
+col shop clerk | 店員
+col hotel clerk | 飯店櫃檯人員
+syn assistant; office worker
+ant —
+ex Ask the {clerk} at the counter for help. | 問櫃檯的職員幫忙。 | 日常：辦事
+ex She worked as a {clerk} at the post office. | 她在郵局當職員。 | 工作：職業
+
+@ climb
+deck v7-1
+pos v. / n.
+uk klaɪm
+us klaɪm
+zh 爬；攀登；上升
+en to go up using your hands and feet; to rise
+pre —
+root —
+suf —
+ety 古英文 climban，屬日耳曼語系；最後的 b 不發音。不拆。
+mem b 不發音：climb /klaɪm/。climbing＝攀岩。
+col climb a mountain | 爬山
+col climb up | 爬上去
+col prices climb | 價格上漲
+syn go up; rise
+ant descend; fall
+ex We {climbed} the Harbour Bridge at sunset. | 我們在黃昏時爬了雪梨港灣大橋。 | 日常：旅行
+ex Rent keeps {climbing} every year. | 房租每年一直漲。 | 新聞：生活
