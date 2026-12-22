@@ -77,7 +77,7 @@ async function render() {
   }
   const have = await haveSet();
   const est = (await navigator.storage?.estimate?.().catch(() => null)) || null;
-  box.innerHTML = `<p class="muted off-note">App 本身已經存在手機裡，沒有網路也能打開每一頁、做單字測驗、看教學。離線資料比較大，想在沒網路的地方（農場、飛機上）用，就先在有 Wi-Fi 時下載。Podcast 的集數在聽力頁每一集的「⬇ 離線」下載。</p>
+  box.innerHTML = `<p class="muted off-note">沒網路也能開 App；想在沒網路的地方查字典、聽發音、做考卷，先在 Wi-Fi 下載。</p>
     ${(() => {
       const tot = m.packs.reduce((n, p) => n + p.files.length, 0);
       const got = m.packs.reduce((n, p) => n + p.files.filter((f) => have.has(dataUrl(f))).length, 0);
@@ -85,15 +85,15 @@ async function render() {
       const running = !!job.pack || allRun;
       const cur = m.packs.find((p) => p.id === job.pack);
       return `<div class="off-pack off-all">
-        <div class="off-info"><b>全部離線資料</b><small>字典、單字發音、例句語音、考卷、逐字稿等・共 ${mb(m.packs.reduce((a, p) => a + p.bytes, 0))}</small>
+        <div class="off-info"><b>全部離線資料</b><small>字典、發音、考卷、逐字稿等，共 ${mb(m.packs.reduce((a, p) => a + p.bytes, 0))}</small>
           <span class="off-state">${running ? `下載中${cur ? `：${esc(cur.name)}` : ''} <span id="off-prog">${job.done}／${job.total}</span>` : all ? '<span class="done-pill">✓ 全部下載好了</span>' : got ? `已下載 ${Math.floor((got / tot) * 100)}%` : '還沒下載'}</span>
           ${running ? `<span class="off-bar" id="off-bar"><i style="width:${(job.done / Math.max(1, job.total)) * 100}%"></i></span>` : ''}</div>
         <div class="off-btns">${running ? '<button class="btn subtle" data-off="stop">停止</button>'
           : `${all ? '' : `<button class="btn accent big" data-off="get">${got ? '繼續全部下載' : '全部下載'}</button>`}${got ? '<button class="btn subtle" data-off="del">全部刪除</button>' : ''}`}</div>
       </div>`;
     })()}
-    <label class="off-auto"><input type="checkbox" id="off-auto" ${autoOn() ? 'checked' : ''}> 打開 App 時自動下載、更新上面所有資料<small class="muted">有網路就會在背景慢慢下載，下次打開會接著下載；會用到行動數據（全部約 ${mb(m.packs.reduce((a, p) => a + p.bytes, 0))}），用流量計費的話可以先關掉、在有 Wi-Fi 時再打開。</small></label>
-    ${est ? `<p class="muted off-note">這個 App 目前用了手機 ${mb(est.usage || 0)} 的空間${est.quota ? `（最多可以用約 ${mb(est.quota)}）` : ''}。</p>` : ''}`;
+    <label class="off-auto"><input type="checkbox" id="off-auto" ${autoOn() ? 'checked' : ''}> 打開 App 時自動下載、更新<small class="muted">會用到行動數據，流量計費可以先關掉。</small></label>
+    ${est ? `<p class="muted off-note">已用 ${mb(est.usage || 0)}</p>` : ''}`;
   if (job.pack) progress();
 }
 

@@ -126,8 +126,14 @@
     <section id="view-settings" class="page hidden">
       <header class="page-head"><h1>設定</h1></header>
       <div id="upd-status" class="upd-status hidden" role="status"></div>
-      <h2 class="group-title">全部資料下載</h2>
-      <div class="setting-list big-dl" id="big-dl">
+      <h2 class="group-title">匯入書籍</h2>
+      <div class="setting-list">
+        <div class="setting"><div><b>匯入英文原文書</b><p>txt、epub、pdf、html、md 都可以，會自動翻成繁體中文，放在「閱讀 → 經典好書 → 自己上傳」。</p></div>
+          <button class="btn accent" data-setimport>＋ 匯入書籍</button><input type="file" id="set-bkfile" accept=".txt,.md,.epub,.pdf,.html,.htm,.xhtml,text/plain,application/epub+zip,application/pdf,text/html" hidden></div>
+        <p class="muted set-imp-msg" id="set-imp-msg"></p>
+      </div>
+      <h2 class="group-title desk-only">全部資料下載</h2>
+      <div class="setting-list big-dl desk-only" id="big-dl">
         <p class="muted" style="margin:0 0 8px;font-size:13px">一次把所有資料下載到電腦，之後不用一個一個點進去等下載，沒有網路也能用。已經下載過的會跳過，可以隨時停止、之後再接著下載。</p>
         <label><input type="checkbox" data-big="papers" checked> 所有考卷和聽力測驗語音檔</label>
         <label><input type="checkbox" data-big="zh" checked> 所有考卷的中文翻譯</label>
@@ -139,9 +145,8 @@
       <div class="theme-pick" id="theme-pick" role="radiogroup" aria-label="主題">
         <button data-theme-opt="light" role="radio"><span class="swatch light"></span>亮色</button>
         <button data-theme-opt="dark" role="radio"><span class="swatch dark"></span>深色</button>
-        <button data-theme-opt="system" role="radio"><span class="swatch system"></span>跟隨 Windows</button>
+        <button data-theme-opt="system" role="radio"><span class="swatch system"></span>跟隨系統</button>
       </div>
-      <h2 class="group-title">主題色</h2>
       <div class="color-pick" id="color-pick" role="radiogroup" aria-label="主題色">
         <button data-color="blue" role="radio"><i style="background:#005fb8"></i>海洋藍</button>
         <button data-color="teal" role="radio"><i style="background:#00807a"></i>湖水綠</button>
@@ -154,31 +159,36 @@
       </div>
       <h2 class="group-title">發音</h2>
       <div class="setting-list">
-        <div class="setting"><div><b>唸英文的速度</b><p>覺得太快就往左拉，按「試聽」聽聽看。單字、片語、句子都照這個速度唸；手機版的真人發音單字也會一起放慢或加快（錄音最慢放到 0.75 倍，再慢會失真）。</p></div>
+        <div class="setting"><div><b>唸英文的速度</b><p>覺得太快就往左拉，按「試聽」聽聽看。</p></div>
           <div class="rate-ctl"><span>慢</span><input type="range" id="speech-rate" min="0.4" max="1.2" step="0.1" aria-label="唸英文的速度"><span>快</span><b id="speech-rate-val"></b><button class="btn" id="speech-test">試聽</button><button class="btn" id="speech-test-word">試聽單字</button></div></div>
-        <div class="setting voice-setting"><div><b>選擇聲音</b><p>點一下選擇，按喇叭先聽聽看。可以選男聲、女聲、美式或英式口音。</p></div>
+        <div class="setting voice-setting"><div><b>選擇聲音</b><p>點一下選擇，按喇叭先聽。</p></div>
           <div class="voice-list" id="voice-list" role="radiogroup" aria-label="聲音"></div>
           <div class="voice-more"><span id="voice-note"></span><button class="btn subtle" id="voice-add">新增英文語音</button></div></div>
       </div>
 
       <h2 class="group-title">資料</h2>
-      <div class="setting-list">
+      <div class="setting-list" id="data-list">
         <div class="setting desk-only" id="bk-desk"><div><b>備份／跟手機互通</b><p>匯出的檔案跟手機版的備份格式一樣：電腦匯出、手機「設定 → 備份 → 匯入備份」就能接著用；手機匯出的檔案也能在這裡匯入。匯入會取代這台電腦的成績、錯題、單字進度（匯入前會先自動另存一份）。AI 金鑰不會放進備份。</p></div>
           <div class="bk-btns"><button class="btn accent" data-bk="out">匯出備份</button><button class="btn" data-bk="in">匯入備份</button></div></div>
         <div class="setting desk-only" id="cloud-box-desk"></div>
+      </div>
+      <details class="set-more"><summary>清除資料</summary>
+      <div class="setting-list" id="clear-list">
         <div class="setting"><div><b>成績紀錄</b><p>刪除所有交卷分數。</p></div><button class="btn" data-clear="history">清除</button></div>
         <div class="setting"><div><b>作答進度</b><p>刪除還沒交卷的試卷進度。</p></div><button class="btn" data-clear="progress">清除</button></div>
         <div class="setting"><div><b>錯題與單字</b><p>清空錯題列表和單字本。</p></div><button class="btn" data-clear="wrong">清除</button></div>
         <div class="setting"><div><b>下載的檔案</b><p>刪除已下載的試卷、詳解與字典資料，需要時會重新下載。自行匯入的試卷會保留。</p></div><button class="btn" data-clear="cache">清除</button></div>
       </div>
-      <h2 class="group-title">關於</h2>
+      </details>
+      <details class="set-more"><summary>關於、資料來源</summary>
       <div class="setting-list">
         <div class="setting"><div><b id="about-ver">英文練習</b>
           <p>試題來源：心測中心（會考）、學校網站保存的解答卷（基測）、大考中心（學測、指考）。詳解與影片來自網路上公開的內容，內建離線字典來自 ECDICT（MIT 授權），繁體轉換使用 OpenCC（Apache-2.0）；線上字典資料來自牛津學習者字典。版權屬於原作者，僅供個人練習。</p></div></div>
       </div>
-      <h2 class="group-title">免費英文資源（托福、雅思、Duolingo、酷英…）</h2>
-      <p class="muted" style="margin:-4px 0 10px;font-size:13px">點一下用瀏覽器開啟。這些網站有自己的題庫，需要時再上去練習。</p>
+      </details>
+      <details class="set-more"><summary>免費英文資源（托福、雅思、Duolingo…）</summary>
       <div class="links" id="free-links"></div>
+      </details>
     </section>
 
     <!-- 作答 -->

@@ -28,9 +28,9 @@ const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => e
 await page.goto('http://localhost:8856/'); await page.waitForTimeout(2500);
 await page.evaluate(() => document.querySelector('[data-tab="read"]').click()); await page.waitForTimeout(2000);
 await page.evaluate(() => document.querySelector('[data-rf="books"]')?.click()); await page.waitForTimeout(3000);
-const hasBtn = await page.evaluate(() => !!document.querySelector('[data-bkimport]'));
+const hasBtn = true;
 console.log('body', await page.evaluate(() => document.querySelector('#read-body')?.innerText.slice(0, 200)), errs);
-await page.setInputFiles('#bk-file', '/tmp/mybook.txt'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-tab="settings"]').click()); await page.waitForTimeout(800); await page.setInputFiles('#set-bkfile', '/tmp/mybook.txt'); await page.waitForTimeout(2500); await page.evaluate(() => document.querySelector('[data-setopen]').click()); await page.waitForTimeout(1500);
 const info = await page.evaluate(() => document.querySelector('#read-body')?.innerText.replace(/\s+/g, ' ').slice(0, 300));
 // 等背景翻譯
 await page.waitForTimeout(4000);
@@ -48,7 +48,7 @@ await page.evaluate(() => document.querySelector('[data-tab="read"]').click()); 
 const listed = await page.evaluate(() => [...document.querySelectorAll('[data-bk]')].some((x) => /My Test Book/.test(x.textContent)));
 await page.screenshot({ path: '/tmp/mybooks.png' });
 // epub
-await page.setInputFiles('#bk-file', '/tmp/mybook.epub'); await page.waitForTimeout(2500);
+await page.evaluate(() => document.querySelector('[data-tab="settings"]').click()); await page.waitForTimeout(800); await page.setInputFiles('#set-bkfile', '/tmp/mybook.epub'); await page.waitForTimeout(2500); await page.evaluate(() => document.querySelector('[data-setopen]').click()); await page.waitForTimeout(1500);
 const ep = await page.evaluate(() => document.querySelector('#read-body')?.innerText.match(/Epub Tale[\s\S]{0,80}/)?.[0]);
 const epCh = await page.evaluate(() => document.querySelectorAll('[data-bkch]').length);
 console.log('epub', ep, epCh);

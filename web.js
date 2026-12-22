@@ -337,12 +337,12 @@ const cloud = makeCloud({
 });
 setTimeout(() => cloud.auto(), 6000);
 function addBackupUi() {
-  const list = $('[data-clear="history"]')?.closest('.setting-list');
+  const list = $('#data-list') || $('[data-clear="history"]')?.closest('.setting-list');
   if (!list || $('#bk-row')) return;
   const row = document.createElement('div');
   row.className = 'setting';
   row.id = 'bk-row';
-  row.innerHTML = `<div><b>備份／換手機</b><p>${(() => { try { return JSON.parse(localStorage.getItem('gh-backup') || '{}').token; } catch { return ''; } })() ? '紀錄存在這支手機，每天也會自動備份到下面的雲端（GitHub）。' : '紀錄只存在這支手機。'}<b>刪除主畫面的「英文練習」圖示會連紀錄一起刪掉</b>（要更新只要把 App 往上滑掉關閉再打開，不用刪圖示）。換手機、刪圖示或清除 Safari 資料前，先按「匯出備份」把檔案存到「檔案」App、LINE 或 AirDrop；之後按「匯入備份」選這個檔案就能接著用。</p></div>
+  row.innerHTML = `<div><b>備份／換手機</b><p>${(() => { try { return JSON.parse(localStorage.getItem('gh-backup') || '{}').token; } catch { return ''; } })() ? '每天會自動備份到雲端（GitHub）。' : '紀錄只存在這支手機。'}更新 App 只要往上滑掉再打開，<b>不要刪除主畫面圖示</b>（會連紀錄一起刪掉）。</p></div>
     <div class="bk-btns"><button class="btn accent" id="bk-out">匯出備份</button><label class="btn" for="bk-in">匯入備份</label><input type="file" id="bk-in" accept="application/json,.json" hidden></div>`;
   list.prepend(row);
   const cb = document.createElement('div');

@@ -948,7 +948,6 @@ function bkListHtml(books) {
   const chip = (attr, val, on, label) => `<button class="vid-chip" ${attr}="${esc(val)}" aria-pressed="${on}"><b>${label}</b></button>`;
   const favs = bkFavs().map((id) => books.find((b) => b.id === id)).filter(Boolean);
   return `${favs.length ? `<h3 class="bk-kind">我的書架<small>${favs.length} 本</small></h3><div class="vid-chips rd-strip bk-shelf">${favs.map((b) => `<button class="vid-chip" data-bk="${esc(b.id)}"><b>★ ${esc(b.zh)}</b><small>${pos[b.id]?.ch ? `讀了 ${bookRead(b, pos[b.id])}%` : '還沒開始'}</small></button>`).join('')}</div>` : ''}${recent.length ? `<h3 class="bk-kind">繼續閱讀</h3><div class="vid-chips rd-strip bk-recent">${recent.map((b) => `<button class="vid-chip" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><small>讀了 ${bookRead(b, pos[b.id])}%</small></button>`).join('')}</div>` : ''}
-    <div class="bk-import"><div><b>匯入自己的書</b><small>上傳英文原文（txt、epub、pdf、html、md），會自動翻成繁體中文，讀的時候可以自己改翻譯。書只存在這台裝置。</small></div><button class="btn accent" data-bkimport>＋ 匯入書籍</button><input type="file" id="bk-file" accept=".txt,.md,.epub,.pdf,.html,.htm,.xhtml,text/plain,application/epub+zip,application/pdf,text/html" hidden></div>
     <div class="bk-search"><input id="bk-q" type="search" placeholder="搜尋書名、作者（中英文都可以）" aria-label="搜尋書名或作者" value="${esc(BK.q || '')}" autocomplete="off"></div>
     <div class="vid-chips rd-strip bk-groups">${chip('data-bkgroup', '', !f.group, '全部')}${groups.map(([g, ks]) => chip('data-bkgroup', g, f.group === g, `${g}<span class="count">${books.filter((b) => ks.includes(bkKind(b))).length}</span>`)).join('')}</div>
     ${subs.length > 1 ? `<div class="vid-chips rd-strip bk-subs">${chip('data-bkkind', '', !f.kind, '全部')}${subs.map((k) => chip('data-bkkind', k, f.kind === k, `${k}<span class="count">${books.filter((b) => bkKind(b) === k).length}</span>`)).join('')}</div>` : ''}
@@ -1035,6 +1034,22 @@ async function renderBooks(box, chips) {
     if (at?.ch === BK.ch.n && at.line > 0) $(`#read-body [data-bs="${at.line}"]`)?.classList.add('bk-mark');
   }
 }
+// 設定頁「匯入書籍」：匯入後放進經典好書的「自己上傳」
+document.addEventListener('click', (e) => { if (e.target.closest('[data-setimport]')) $('#set-bkfile')?.click(); if (e.target.closest('[data-setopen]')) { const id = e.target.closest('[data-setopen]').dataset.setopen; showTab('read'); $('[data-rf="books"]')?.click(); BK.ch = null; BK.book = myCached().find((b) => b.id === id) || null; bkSetFilt({ group: '自己上傳', kind: '' }); renderRead(); bkTop(); } });
+document.addEventListener('change', async (e) => {
+  if (e.target.id !== 'set-bkfile') return;
+  const f = e.target.files?.[0];
+  e.target.value = '';
+  if (!f) return;
+  const btn = $('[data-setimport]'), msg = $('#set-imp-msg');
+  btn.disabled = true;
+  try {
+    const id = await importFile(f, (t) => { btn.textContent = t; });
+    const b = myCached().find((x) => x.id === id);
+    msg.innerHTML = `已匯入「${esc(b?.zh || f.name)}」，正在背景翻成中文。<button class="btn subtle sm" data-setopen="${esc(id)}">去讀這本書</button>`;
+  } catch (err) { msg.textContent = '匯入失敗：' + errMsg(err); }
+  btn.disabled = false; btn.textContent = '＋ 匯入書籍';
+});
 // 自己上傳的書翻譯有進度：書單或書的頁面上就更新（讀章節時不重畫，免得跳掉）
 let myTimer = 0;
 window.addEventListener('ep-mybooks', () => {
@@ -3427,7 +3442,7 @@ async function renderUpdStatus() {
     const when = `${t.toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' })} ${t.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false })}`;
     const ago = h < 1 ? `${Math.max(1, Math.round(h * 60))} 分鐘前` : `${Math.floor(h)} 小時前`;
     const late = h > 4;
-    box.className = `upd-status${late ? ' late' : ''}`;
+    box.className = late ? 'upd-status late' : 'upd-status hidden';  // 正常就不顯示，只有太久沒更新才提醒
     box.innerHTML = late
       ? `<b>⚠️ 內容自動更新已經 ${Math.floor(h)} 小時沒有跑了</b><span>最後一次是 ${when}。平常每 2 小時更新一次 Podcast、逐字稿、翻譯和經典好書；可能是 GitHub 那邊太忙跳過了。下一次例行檢查會處理，急的話可以跟 Claude 說「自動更新停了」。</span>`
       : `<b>✓ 內容自動更新正常</b><span>最後一次是 ${when}（${ago}），每 2 小時更新一次。</span>`;
