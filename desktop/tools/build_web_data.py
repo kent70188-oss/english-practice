@@ -6,6 +6,7 @@
 - Podcast 音檔不複製：VOA（美國政府作品）以外的都在手機上直接從原網站串流。
 """
 import json
+import os
 import shutil
 import sys
 import time
@@ -334,7 +335,7 @@ def main():
     if "--papers" in args or "--extra" in args:
         export_extra(b, out, log)
     if "--podcasts" in args:
-        build_podcasts(b, out, log)
+        build_podcasts(b, out, log, per_feed=int(os.environ.get("PER_FEED", "15")), minutes=int(os.environ.get("POD_MIN", "18")))
     if "--zh" in args:
         build_zh(b, out, log, int(next((a.split("=")[1] for a in args if a.startswith("--minutes=")), 40)))
 

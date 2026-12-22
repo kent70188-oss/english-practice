@@ -1,7 +1,7 @@
 name: 自動更新（Podcast、AI 逐字稿、考卷、翻譯、對時、單字發音）
 on:
   schedule:
-    - cron: '41 */2 * * *'   # 每 2 小時一次
+    - cron: '41 * * * *'   # 每小時（12/24 前加強；之後由下面的步驟改回每 2 小時）
   workflow_dispatch:
   push:
     paths: ['.github/run-now']   # 改這個檔案就會馬上跑一次
@@ -16,6 +16,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 200
     steps:
+      - name: 12/24 後恢復每 2 小時（奇數小時的排程直接結束）
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -gt 20261224 ] && [ $(( $(date -u +%-H) % 2 )) -eq 1 ]; then
+            gh run cancel ${{ github.run_id }} -R ${{ github.repository }}; sleep 60
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -72,7 +80,7 @@ jobs:
       - name: 閱讀的經典小說（公共領域，古騰堡計畫）：下載、切章節、慢慢翻中文
         run: |
           # 12/24 前翻譯交給「加速翻譯」（4 台機器同時翻），這裡只抓新書，避免兩邊改到同一章
-          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -le 20261224 ]; then M=0; else M=15; fi
+          M=0  # 12/23 使用者：「書的話先上架就好，翻譯先不用」，只抓新書上架、不翻譯（要恢復改回 M=15）
           timeout 22m python desktop/tools/web_books.py data $M || true
       - name: 7000 單字真人發音（維基共享資源，慢慢下載）
         run: python desktop/tools/web_words_audio.py data v7000.json 25 || true
