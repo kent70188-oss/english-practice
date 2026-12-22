@@ -797,3 +797,803 @@ syn every; whole; entire
 ant none; nothing
 ex I worked {all} day and I'm exhausted. | 我做了一整天，累壞了。 | 工作：打工
 ex "Thanks!" "Not at {all}." | 「謝謝！」「不客氣。」 | 日常：道謝
+
+@ art
+deck v7-1
+pos n.
+uk ɑːt
+us ɑːrt
+zh 藝術；美術；技巧
+en painting, music, writing and other creative work; a skill
+pre —
+root —
+suf —
+ety 拉丁文 ars（屬格 artis）「技術、技藝」，13 世紀經古法文進入英文；在英文裡不拆。
+mem art 原本是「技術」：the art of cooking＝烹飪的技巧。同族：artist、artificial（人工做出來的）。
+col art gallery | 美術館
+col modern art | 現代藝術
+col the art of | ……的技巧
+syn skill; craft
+ant —
+ex We spent the afternoon at the {art} gallery. | 我們下午都在美術館。 | 日常：週末
+ex Making good coffee is an {art}. | 煮好咖啡是一門技術。 | 工作：咖啡店
+
+@ ask
+deck v7-1
+pos v.
+uk ɑːsk
+us æsk
+zh 問；要求；邀請
+en to say something to get an answer; to request; to invite
+pre —
+root —
+suf —
+ety 古英文 ascian，屬日耳曼語系的本土字；不拆。
+mem ask for＝要求某物；ask sb out＝約某人出去。
+col ask a question | 問問題
+col ask for help | 求助
+col ask sb out | 約某人出去
+syn question; request; invite
+ant answer; reply
+ex Can I {ask} you a quick question? | 可以問你一個小問題嗎？ | 工作：同事
+ex Don't be shy to {ask} for help. | 不要不好意思求助。 | 日常：學習
+
+@ attack
+deck v7-1
+pos n. / v.
+uk əˈtæk
+us əˈtæk
+zh 攻擊；抨擊；（疾病）發作
+en to use violence against; to criticize strongly; a sudden illness
+pre —
+root —
+suf —
+ety 法文 attaquer，來自義大利文 attaccare「接上、開戰」，16 世紀進入英文；跟 attach 是同一個來源，但字根細節說法不一，所以不拆。
+mem heart attack＝心臟病發；panic attack＝恐慌發作。
+col heart attack | 心臟病發
+col attack on | 對……的攻擊
+col under attack | 受到攻擊
+syn assault; criticize
+ant defend; protect
+ex A shark {attack} closed the beach for a day. | 鯊魚攻擊事件讓海灘關閉一天。 | 新聞：澳洲
+ex He had a heart {attack} at work. | 他在上班時心臟病發。 | 日常：健康
+
+@ aunt
+deck v7-1
+pos n.
+uk ɑːnt
+us ænt
+zh 阿姨；姑姑；伯母；舅媽
+en the sister of your father or mother, or the wife of your uncle
+pre —
+root —
+suf —
+ety 盎格魯法文 aunte，來自拉丁文 amita「父親的姊妹」，13 世紀進入英文；不拆。
+mem 英文一個 aunt 就包含中文的姑姑、阿姨、伯母、嬸嬸、舅媽。美式唸法跟 ant（螞蟻）一樣。
+col my aunt and uncle | 我的阿姨和姨丈
+col Aunt Mary | 瑪麗阿姨
+col great-aunt | 姑婆、姨婆
+syn auntie（口語）
+ant uncle
+ex My {aunt} lives in Sydney, so I stayed with her. | 我阿姨住在雪梨，所以我住她家。 | 日常：家人
+ex Kids here often call family friends "{aunt}" too. | 這裡的小孩常常也叫家裡的朋友「阿姨」。 | 日常：文化
+
+@ away
+deck v7-1
+pos adv.
+uk əˈweɪ
+us əˈweɪ
+zh 離開；在遠處；不在
+en to or at a distance; not here
+pre —
+root way | 古英文 weg「路」
+suf —
+ety 古英文 onweg「在路上」，由 on＋weg（way）組成，意思是「出發、離開」。
+mem 上路（a + way）就離開了。go away、far away、throw away。
+col go away | 走開、離開
+col far away | 很遠
+col away from | 離……
+syn gone; absent; off
+ant here; near
+ex The beach is ten minutes {away} by car. | 海灘開車十分鐘就到。 | 日常：問路
+ex She's {away} on holiday this week. | 她這週去度假了，不在。 | 工作：請假
+
+@ baby
+deck v7-1
+pos n.
+uk ˈbeɪ.bi
+us ˈbeɪ.bi
+zh 嬰兒；（口語）寶貝
+en a very young child; a word for someone you love
+pre —
+root babe | 中古英文 babe，一般認為是模仿嬰兒「ba-ba」的聲音
+suf -y | 表示小、親暱的字尾
+ety 14 世紀由 babe 加 -y 組成；babe 的來源一般認為是模仿嬰兒說話的聲音，確切說法不一。
+mem 嬰兒說「ba-ba」，加上親暱的 -y。have a baby＝生小孩。
+col have a baby | 生小孩
+col baby shower | 迎嬰派對
+col a newborn baby | 新生兒
+syn infant; newborn
+ant adult
+ex My sister just had a {baby} girl. | 我姊姊剛生了一個女兒。 | 日常：家人
+ex Please be quiet, the {baby} is sleeping. | 請安靜，寶寶在睡覺。 | 日常：居家
+
+@ back
+deck v7-1
+pos n. / adv. / v. / adj.
+uk bæk
+us bæk
+zh 背部；後面；回來；（動）支持；倒車
+en the rear part of the body; to or toward the place you came from; to support
+pre —
+root —
+suf —
+ety 古英文 bæc，屬日耳曼語系的本土字；不拆。
+mem come back（回來）、back up（支持；倒車；備份）、at the back（在後面）。
+col come back | 回來
+col back up | 支持；倒車；備份
+col at the back | 在後面
+syn rear; return; support
+ant front
+ex I hurt my {back} lifting boxes at the warehouse. | 我在倉庫搬箱子傷到背。 | 工作：倉庫
+ex I'll be {back} in five minutes. | 我五分鐘後回來。 | 日常：離開一下
+
+@ bad
+deck v7-1
+pos adj.
+uk bæd
+us bæd
+zh 壞的；不好的；嚴重的
+en not good; serious; harmful
+pre —
+root —
+suf —
+ety 中古英文 badde，來源不明（有人推測和古英文 bæddel 有關，但沒有定論）；不拆。比較級不規則：worse、worst。
+mem 不規則變化：bad → worse → worst。not bad＝還不錯。
+col bad weather | 壞天氣
+col not bad | 還不錯
+col bad for | 對……不好
+syn poor; terrible; harmful
+ant good
+ex Smoking is {bad} for your health. | 抽菸對健康不好。 | 日常：健康
+ex "How was the interview?" "Not {bad}!" | 「面試怎麼樣？」「還不錯！」 | 工作：求職
+
+@ bag
+deck v7-1
+pos n.
+uk bæɡ
+us bæɡ
+zh 袋子；包包
+en a container made of cloth, paper or plastic for carrying things
+pre —
+root —
+suf —
+ety 中古英文 bagge，可能來自古諾斯語 baggi「包袱」，確切來源說法不一；不拆。
+mem 澳洲超市不給免費塑膠袋，要自己帶 reusable bag。
+col plastic bag | 塑膠袋
+col shopping bag | 購物袋
+col pack your bags | 收拾行李
+syn sack; handbag
+ant —
+ex Do you need a {bag}? It's 15 cents. | 你需要袋子嗎？一個 15 分。 | 日常：超市
+ex I left my {bag} on the train! | 我把包包忘在火車上了！ | 日常：失物
+
+@ ball
+deck v7-1
+pos n.
+uk bɔːl
+us bɑːl
+zh 球；舞會
+en a round object used in games; a large formal dance
+pre —
+root —
+suf —
+ety 兩個不同來源剛好同拼法：「球」是中古英文 bal（跟古諾斯語 böllr 有關）；「舞會」來自法文 bal（後期拉丁文 ballare「跳舞」）。都不拆。
+mem have a ball＝玩得很開心。ballet（芭蕾）是「舞會」那個來源。
+col kick the ball | 踢球
+col have a ball | 玩得很盡興
+col on the ball | 很機靈
+syn sphere
+ant —
+ex The kids are kicking a {ball} in the park. | 小孩在公園踢球。 | 日常：公園
+ex We had a {ball} at the party! | 我們在派對上玩得超開心！ | 日常：聊天
+
+@ banana
+deck v7-1
+pos n.
+uk bəˈnɑː.nə
+us bəˈnæn.ə
+zh 香蕉
+en a long curved fruit with yellow skin
+pre —
+root —
+suf —
+ety 經葡萄牙文或西班牙文進入英文（16 世紀末），一般認為源自西非的語言，確切是哪一種說法不一；不拆。
+mem 美式唸 bə-NAN-ə，英式、澳洲唸 bə-NAH-nə。go bananas＝抓狂。
+col a bunch of bananas | 一串香蕉
+col banana bread | 香蕉麵包
+col go bananas | 抓狂、興奮得要命
+syn —
+ant —
+ex I worked on a {banana} farm in Queensland. | 我在昆士蘭的香蕉農場工作過。 | 工作：農場
+ex The kids went {bananas} when they saw the puppy. | 小孩看到小狗興奮得不得了。 | 日常：家庭
+
+@ band
+deck v7-1
+pos n.
+uk bænd
+us bænd
+zh 樂團；一群人；帶子；（範圍）級距
+en a group of musicians; a thin strip of material; a range
+pre —
+root —
+suf —
+ety 兩個意思來源不同：「帶子」跟古諾斯語 band、bind（綁）有關；「一群人、樂團」來自法文 bande，再往前是日耳曼語。都不拆。
+mem 綁（bind）在一起的帶子（band）→ 綁在一起的一群人。rubber band＝橡皮筋。
+col rock band | 搖滾樂團
+col rubber band | 橡皮筋
+col age band | 年齡層
+syn group; strip
+ant —
+ex My housemate plays guitar in a {band}. | 我室友在一個樂團彈吉他。 | 日常：室友
+ex Can I borrow a rubber {band}? | 可以借我一條橡皮筋嗎？ | 日常：請託
+
+@ bank
+deck v7-1
+pos n. / v.
+uk bæŋk
+us bæŋk
+zh 銀行；河岸；（動）存錢
+en a business that keeps money; the land beside a river
+pre —
+root —
+suf —
+ety 兩個來源：「銀行」來自義大利文 banca「長凳」（以前放錢的人坐在長凳上做生意）；「河岸」來自古諾斯語，跟 bench 有關。都不拆。
+mem 銀行起源是長凳（bench）。bank on sb＝指望某人。
+col open a bank account | 開銀行帳戶
+col river bank | 河岸
+col bank on | 指望
+syn —
+ant —
+ex You need a {bank} account to get paid. | 你要有銀行帳戶才能領薪水。 | 工作：打工
+ex We had a picnic on the river {bank}. | 我們在河岸邊野餐。 | 日常：週末
+
+@ baseball
+deck v7-1
+pos n.
+uk ˈbeɪs.bɔːl
+us ˈbeɪs.bɑːl
+zh 棒球
+en a game played with a bat and ball by two teams of nine players
+pre —
+root —
+suf —
+ety 複合字：base「壘」＋ ball「球」，18 世紀出現。
+mem 跑壘（base）的球（ball）。在台灣很紅，在澳洲比較少人打，那邊多打 cricket（板球）。
+col play baseball | 打棒球
+col baseball cap | 棒球帽
+col baseball game | 棒球比賽
+syn —
+ant —
+ex {Baseball} is the most popular sport in Taiwan. | 棒球是台灣最受歡迎的運動。 | 日常：聊家鄉
+ex He always wears a {baseball} cap. | 他總是戴棒球帽。 | 日常：描述人
+
+@ basket
+deck v7-1
+pos n.
+uk ˈbɑː.skɪt
+us ˈbæs.kɪt
+zh 籃子
+en a container made of thin strips, used for carrying things
+pre —
+root —
+suf —
+ety 盎格魯法文 basket，13 世紀進入英文，再往前的來源不明；不拆。
+mem 網路購物的「購物車」英式常說 basket，美式說 cart。
+col shopping basket | 購物籃
+col laundry basket | 洗衣籃
+col put all your eggs in one basket | 孤注一擲
+syn —
+ant —
+ex Grab a {basket} if you're only buying a few things. | 只買幾樣東西的話拿個籃子就好。 | 日常：超市
+ex Don't put all your eggs in one {basket}. | 不要把雞蛋放在同一個籃子裡。 | 日常：建議
+
+@ basketball
+deck v7-1
+pos n.
+uk ˈbɑː.skɪt.bɔːl
+us ˈbæs.kɪt.bɑːl
+zh 籃球
+en a game where two teams try to throw a ball through a high ring
+pre —
+root —
+suf —
+ety 複合字：basket「籃子」＋ ball「球」；1891 年美國的 James Naismith 發明這項運動，當時真的用桃子籃當球框。
+mem 把球（ball）丟進籃子（basket）。shoot hoops＝打籃球（口語）。
+col play basketball | 打籃球
+col basketball court | 籃球場
+col basketball team | 籃球隊
+syn hoops（口語）
+ant —
+ex We play {basketball} every Thursday night. | 我們每個星期四晚上打籃球。 | 日常：運動
+ex Is there a {basketball} court near here? | 這附近有籃球場嗎？ | 日常：問路
+
+@ bat
+deck v7-1
+pos n. / v.
+uk bæt
+us bæt
+zh 蝙蝠；球棒；（動）擊球
+en a flying animal active at night; a stick used to hit a ball
+pre —
+root —
+suf —
+ety 兩個不同的字：「蝙蝠」來自中古英文 bakke（斯堪地那維亞語來源）；「球棒」來自古英文 batt「棍子」。都不拆。
+mem 澳洲很多大蝙蝠叫 fruit bat 或 flying fox（狐蝠）。not bat an eye＝眼睛都不眨一下。
+col cricket bat | 板球球拍
+col fruit bat | 果蝠
+col not bat an eye | 面不改色
+syn —
+ant —
+ex At sunset, hundreds of {bats} fly over the park. | 黃昏時有好幾百隻蝙蝠飛過公園。 | 日常：澳洲
+ex She didn't even {bat} an eye when she heard the price. | 她聽到價錢連眼睛都沒眨一下。 | 日常：聊天
+
+@ bath
+deck v7-1
+pos n.
+uk bɑːθ
+us bæθ
+zh 洗澡；浴缸
+en washing your body in a tub of water; the tub itself
+pre —
+root —
+suf —
+ety 古英文 bæþ，屬日耳曼語系的本土字；不拆。動詞「洗澡」英式是 bathe 或 have a bath。
+mem take a bath（美）／have a bath（英、澳）。shower 是淋浴。
+col have a bath | 泡澡
+col bath towel | 浴巾
+col run a bath | 放洗澡水
+syn tub
+ant —
+ex I'd love a hot {bath} after work. | 下班後好想泡個熱水澡。 | 日常：居家
+ex The flat has a shower but no {bath}. | 這間公寓有淋浴，沒有浴缸。 | 日常：找房
+
+@ bathroom
+deck v7-1
+pos n.
+uk ˈbɑːθ.ruːm
+us ˈbæθ.ruːm
+zh 浴室；（美式）廁所
+en a room with a toilet, sink and bath or shower
+pre —
+root —
+suf —
+ety 複合字：bath「洗澡」＋ room「房間」，18 世紀出現。
+mem 在澳洲問廁所常說 toilet 或 loo；美國說 bathroom 或 restroom。
+col share a bathroom | 共用浴室
+col ensuite bathroom | 套房內的衛浴
+col go to the bathroom | 上廁所（美式）
+syn toilet; loo; restroom
+ant —
+ex The room has its own {bathroom}. | 這間房間有自己的衛浴。 | 日常：找房
+ex Excuse me, where's the {bathroom}? | 不好意思，廁所在哪裡？ | 日常：問路
+
+@ beach
+deck v7-1
+pos n.
+uk biːtʃ
+us biːtʃ
+zh 海灘
+en an area of sand or small stones next to the sea
+pre —
+root —
+suf —
+ety 16 世紀出現，原意可能是「海邊的鵝卵石」，來源說法不一（有人推測和古英文 bæce「小溪」有關）；不拆。
+mem 小心發音：beach 是長音 /iː/，唸太短會變成粗話 bitch。
+col on the beach | 在海灘上
+col beach towel | 海灘巾
+col go to the beach | 去海邊
+syn shore; coast
+ant —
+ex Let's go to the {beach} this weekend. | 這個週末去海邊吧。 | 日常：約朋友
+ex Always swim between the flags at the {beach}. | 在海灘游泳一定要在旗子中間。 | 日常：安全
+
+@ bean
+deck v7-1
+pos n.
+uk biːn
+us biːn
+zh 豆子
+en a seed or pod of a plant that you can eat
+pre —
+root —
+suf —
+ety 古英文 bean，屬日耳曼語系的本土字；不拆。
+mem coffee beans（咖啡豆）也是 bean。spill the beans＝洩漏祕密。
+col coffee beans | 咖啡豆
+col baked beans | 茄汁焗豆
+col spill the beans | 洩漏祕密
+syn —
+ant —
+ex We grind the coffee {beans} fresh every morning. | 我們每天早上現磨咖啡豆。 | 工作：咖啡店
+ex Come on, spill the {beans}! | 快啦，從實招來！ | 日常：聊天
+
+@ bear
+deck v7-1
+pos n. / v.
+uk beər
+us ber
+zh 熊；（動）忍受、承受、生（小孩）
+en a large heavy animal with thick fur; to accept something unpleasant
+pre —
+root —
+suf —
+ety 兩個不同的字：動詞來自古英文 beran「攜帶、承受」；「熊」來自古英文 bera，一般認為原意是「棕色的動物」。都不拆。
+mem can't bear＝受不了。三態 bear → bore → born／borne。born（出生）就是從這裡來的。
+col can't bear | 受不了
+col bear in mind | 記住
+col polar bear | 北極熊
+syn tolerate; stand; carry
+ant —
+ex I can't {bear} this heat! | 我受不了這種熱！ | 日常：天氣
+ex {Bear} in mind that shops close early on Sundays. | 記得星期天店家很早關門。 | 日常：提醒
+
+@ beautiful
+deck v7-1
+pos adj.
+uk ˈbjuː.tɪ.fəl
+us ˈbjuː.t̬ə.fəl
+zh 美麗的；很棒的
+en very attractive; very pleasant
+pre —
+root beauty | 古法文 beaute，來自拉丁文 bellus「漂亮的」
+suf -ful | 「充滿……的」
+ety 15 世紀由 beauty 加 -ful 組成。
+mem 充滿（-ful）美（beauty）。也能形容天氣、食物：a beautiful day。
+col a beautiful day | 好天氣
+col absolutely beautiful | 美極了
+col beautiful view | 美麗的景色
+syn pretty; lovely; gorgeous
+ant ugly
+ex What a {beautiful} view from the lookout! | 從觀景台看出去好美！ | 日常：旅行
+ex It's a {beautiful} day for a swim. | 今天天氣很適合游泳。 | 日常：天氣
+
+@ because
+deck v7-1
+pos conj.
+uk bɪˈkɒz
+us bɪˈkɑːz
+zh 因為
+en for the reason that
+pre be- | 古英文 bī「由於、在旁」（同 by）
+root cause | 拉丁文 causa「原因」
+suf —
+ety 中古英文 by cause「由於這個原因」合成一個字。
+mem 因為（by）這個原因（cause）。口語常縮成 'cause 或 cos。because of＋名詞。
+col because of | 因為（＋名詞）
+col just because | 只因為
+col because I said so | 因為我說了算
+syn since; as
+ant —
+ex I was late {because} the train broke down. | 我遲到是因為火車故障。 | 工作：上班
+ex The beach is closed {because} of the storm. | 因為暴風雨，海灘關閉。 | 日常：天氣
+
+@ become
+deck v7-1
+pos v.
+uk bɪˈkʌm
+us bɪˈkʌm
+zh 變成；成為
+en to start to be something
+pre be- | 古英文 be-，加在動詞前面
+root come | 古英文 cuman「來」
+suf —
+ety 古英文 becuman「來到、發生」，後來意思變成「成為」。三態 become → became → become。
+mem 「來到」某個狀態＝變成。
+col become a teacher | 成為老師
+col become friends | 變成朋友
+col become clear | 變得清楚
+syn turn into; get; grow
+ant —
+ex We {became} friends on the first day of work. | 我們上班第一天就成了朋友。 | 工作：同事
+ex It's {becoming} more expensive to rent in the city. | 在市區租房越來越貴了。 | 新聞：生活
+
+@ bed
+deck v7-1
+pos n.
+uk bed
+us bed
+zh 床；（河、海的）底部
+en a piece of furniture for sleeping on
+pre —
+root —
+suf —
+ety 古英文 bedd，屬日耳曼語系的本土字；不拆。
+mem go to bed（去睡覺，不加 the）；make the bed（整理床鋪）。
+col go to bed | 去睡覺
+col make the bed | 鋪床
+col bed and breakfast | 民宿（附早餐）
+syn —
+ant —
+ex I usually go to {bed} around eleven. | 我通常十一點左右睡覺。 | 日常：作息
+ex Please make your {bed} before checkout. | 退房前請整理床鋪。 | 工作：清潔
+
+@ bedroom
+deck v7-1
+pos n.
+uk ˈbed.ruːm
+us ˈbed.ruːm
+zh 臥室
+en a room for sleeping in
+pre —
+root —
+suf —
+ety 複合字：bed「床」＋ room「房間」。
+mem 租房廣告：2-bedroom＝兩房。master bedroom＝主臥室。
+col master bedroom | 主臥室
+col a two-bedroom flat | 兩房公寓
+col bedroom window | 臥室窗戶
+syn room
+ant —
+ex I rent the small {bedroom} for $200 a week. | 我租小房間，一週 200 元。 | 日常：租屋
+ex The house has three {bedrooms} and two bathrooms. | 這間房子有三房兩衛浴。 | 日常：找房
+
+@ bee
+deck v7-1
+pos n.
+uk biː
+us biː
+zh 蜜蜂
+en a flying insect that makes honey and can sting
+pre —
+root —
+suf —
+ety 古英文 bēo，屬日耳曼語系的本土字；不拆。
+mem busy as a bee＝忙得像蜜蜂；spelling bee＝拼字比賽（這裡的 bee 是「一起做事的聚會」）。
+col bee sting | 蜂螫
+col busy as a bee | 非常忙
+col spelling bee | 拼字比賽
+syn —
+ant —
+ex I got stung by a {bee} in the garden. | 我在花園被蜜蜂螫了。 | 日常：戶外
+ex She's been as busy as a {bee} all week. | 她整個禮拜忙得團團轉。 | 工作：同事
+
+@ beef
+deck v7-1
+pos n.
+uk biːf
+us biːf
+zh 牛肉；（口語）不滿、過節
+en meat from a cow; a complaint or argument
+pre —
+root —
+suf —
+ety 盎格魯法文 boef，來自拉丁文 bos（屬格 bovis）「牛」。諾曼人統治英國後，餐桌上的肉多用法文來源的字（beef、pork），活的動物用英文本土字（cow、pig）。
+mem 活的是 cow，吃的是 beef。have beef with sb＝跟某人有過節。
+col beef burger | 牛肉漢堡
+col minced beef | 牛絞肉
+col have beef with | 跟……有過節
+syn —
+ant —
+ex Australian {beef} is famous around the world. | 澳洲牛肉全世界有名。 | 日常：吃
+ex What's your {beef} with him? | 你跟他有什麼過節？ | 日常：口語
+
+@ before
+deck v7-1
+pos prep. / conj. / adv.
+uk bɪˈfɔːr
+us bɪˈfɔːr
+zh 在……之前；以前
+en earlier than; in front of; at an earlier time
+pre be- | 古英文 be-（同 by）
+root fore | 古英文 foran「在前面」
+suf —
+ety 古英文 beforan，由 be＋foran 組成。
+mem 在前面（fore）。同族：forehead（額頭）、forecast（預報）。
+col before work | 上班前
+col the day before | 前一天
+col never before | 以前從沒有
+syn earlier; in front of
+ant after
+ex Wash your hands {before} you eat. | 吃東西前要洗手。 | 日常：家人
+ex Have we met {before}? | 我們以前見過嗎？ | 日常：認識人
+
+@ begin
+deck v7-1
+pos v.
+uk bɪˈɡɪn
+us bɪˈɡɪn
+zh 開始
+en to start
+pre be- | 古英文 be-
+root —
+suf —
+ety 古英文 beginnan；後半 ginnan 的來源不清楚，所以不拆字根。三態 begin → began → begun。
+mem 比 start 正式一點。To begin with＝首先。
+col begin with | 從……開始
+col to begin with | 首先
+col begin to do | 開始做
+syn start; commence
+ant end; finish
+ex The course {begins} next Monday. | 課程下星期一開始。 | 日常：學習
+ex To {begin} with, let me introduce myself. | 首先，讓我自我介紹。 | 工作：簡報
+
+@ behind
+deck v7-1
+pos prep. / adv.
+uk bɪˈhaɪnd
+us bɪˈhaɪnd
+zh 在……後面；落後
+en at the back of; not as fast or advanced
+pre be- | 古英文 be-
+root hind | 古英文 hindan「從後面」
+suf —
+ety 古英文 behindan，由 be＋hindan 組成。
+mem 在後面（hind）。fall behind＝落後；leave behind＝留下、忘了帶。
+col behind the counter | 在櫃檯後面
+col fall behind | 落後
+col leave behind | 留下；忘了帶
+syn at the back; late
+ant in front of; ahead
+ex The staff room is {behind} the kitchen. | 員工休息室在廚房後面。 | 工作：新人
+ex I'm a bit {behind} with my work this week. | 我這週工作有點落後。 | 工作：進度
+
+@ believe
+deck v7-1
+pos v.
+uk bɪˈliːv
+us bɪˈliːv
+zh 相信；認為
+en to think something is true; to have an opinion
+pre be- | 古英文 be-
+root lieve | 古英文 lēof「親愛的」（同 love、lief）
+suf —
+ety 古英文 gelȳfan，中古英文時字首換成 be-；字根和「親愛、珍惜」有關，原意大概是「珍惜、信賴」。
+mem 珍惜（lieve，和 love 同源）才會相信。名詞 belief；believe in＝信仰、信任。
+col believe in | 相信……的存在；信任
+col I can't believe | 真不敢相信
+col I believe so | 我想是吧
+syn trust; think
+ant doubt; disbelieve
+ex I can't {believe} it's already December! | 真不敢相信已經十二月了！ | 日常：聊天
+ex {Believe} in yourself. | 相信你自己。 | 日常：鼓勵
+
+@ bell
+deck v7-1
+pos n.
+uk bel
+us bel
+zh 鈴；鐘
+en a metal object that makes a ringing sound
+pre —
+root —
+suf —
+ety 古英文 belle，屬日耳曼語系的本土字；不拆。
+mem ring a bell＝聽起來耳熟。doorbell＝門鈴。
+col ring the bell | 按鈴、敲鐘
+col doorbell | 門鈴
+col ring a bell | 聽起來耳熟
+syn chime
+ant —
+ex Ring the {bell} if you need help. | 需要幫忙就按鈴。 | 工作：櫃檯
+ex His name rings a {bell}. | 他的名字聽起來有點耳熟。 | 日常：聊天
+
+@ belong
+deck v7-1
+pos v.
+uk bɪˈlɒŋ
+us bɪˈlɑːŋ
+zh 屬於；適合待在
+en to be owned by; to be in the right place or group
+pre be- | 古英文 be-（加強語氣）
+root long | 中古英文 longen「適合、屬於」
+suf —
+ety 中古英文由 be- 加 longen 組成；longen 和「長」的 long 不同字。名詞 belongings（隨身物品）。
+mem belong to sb＝是某人的。take your belongings＝帶好隨身物品。
+col belong to | 屬於
+col feel like you belong | 覺得有歸屬感
+col personal belongings | 個人物品
+syn be owned by; fit in
+ant —
+ex Does this jacket {belong} to you? | 這件外套是你的嗎？ | 日常：失物
+ex After a few months, I finally felt I {belonged} here. | 幾個月後，我終於覺得自己屬於這裡。 | 日常：打工度假
+
+@ below
+deck v7-1
+pos prep. / adv.
+uk bɪˈləʊ
+us bɪˈloʊ
+zh 在……下面；低於
+en at a lower position; less than
+pre be- | 古英文 be-（同 by）
+root low | 來自古諾斯語 lágr「低的」
+suf —
+ety 中古英文由 be＋low 組成，14 世紀出現。
+mem 在低（low）的地方。跟 above 相對。see below＝見下方。
+col below zero | 零度以下
+col below average | 低於平均
+col see below | 見下方
+syn under; beneath
+ant above
+ex Temperatures can drop {below} zero in Canberra. | 坎培拉的氣溫會降到零度以下。 | 日常：天氣
+ex Please read the instructions {below}. | 請看下方的說明。 | 工作：信件
+
+@ belt
+deck v7-1
+pos n.
+uk belt
+us belt
+zh 皮帶；安全帶；地帶
+en a strip of leather worn around the waist; a seat belt; an area
+pre —
+root —
+suf —
+ety 古英文 belt，來自拉丁文 balteus「腰帶」；不拆。
+mem seat belt＝安全帶；tighten your belt＝勒緊褲帶、省錢。
+col seat belt | 安全帶
+col tighten your belt | 勒緊褲帶
+col under your belt | 已經擁有（經驗）
+syn strap; band
+ant —
+ex Please fasten your seat {belt}. | 請繫好安全帶。 | 日常：交通
+ex With two years of experience under her {belt}, she got the job. | 有兩年經驗在身，她拿到了這份工作。 | 工作：求職
+
+@ bench
+deck v7-1
+pos n.
+uk bentʃ
+us bentʃ
+zh 長椅；工作檯；（澳洲）廚房檯面
+en a long seat for several people; a work table; (Australia) a kitchen counter
+pre —
+root —
+suf —
+ety 古英文 benc，屬日耳曼語系的本土字；bank（銀行）的來源 banca「長凳」也是同一族。不拆。
+mem 澳洲人說 kitchen bench＝廚房檯面（美國說 counter）。
+col park bench | 公園長椅
+col kitchen bench | 廚房檯面
+col on the bench | 在板凳上（候補）
+syn seat; counter
+ant —
+ex Please wipe the kitchen {bench} after cooking. | 煮完東西請擦廚房檯面。 | 日常：室友
+ex We sat on a {bench} and watched the sunset. | 我們坐在長椅上看夕陽。 | 日常：約會
+
+@ beside
+deck v7-1
+pos prep.
+uk bɪˈsaɪd
+us bɪˈsaɪd
+zh 在……旁邊
+en next to; at the side of
+pre be- | 古英文 be-（同 by）
+root side | 古英文 sīde「旁邊」
+suf —
+ety 古英文 be sīdan「在旁邊」合成一個字。注意 besides（此外）多一個 s，意思不同。
+mem by（在）＋ side（旁邊）。beside oneself＝氣瘋了、激動得不得了。
+col beside the window | 在窗邊
+col sit beside | 坐在旁邊
+col beside the point | 離題的
+syn next to; by
+ant —
+ex Can I sit {beside} you? | 我可以坐你旁邊嗎？ | 日常：搭車
+ex That's {beside} the point. | 那不是重點。 | 工作：開會
+
+@ best
+deck v7-1
+pos adj. / adv. / n.
+uk best
+us best
+zh 最好的；最好地；最好的人或事
+en better than all others; in the most excellent way
+pre —
+root —
+suf —
+ety 古英文 betst，是 good 的不規則最高級，屬日耳曼語系；不拆。good → better → best。
+mem All the best!＝祝一切順利（信件結尾）。do your best＝盡力。
+col do your best | 盡力
+col best friend | 最好的朋友
+col All the best | 祝一切順利
+syn finest; greatest; top
+ant worst
+ex This is the {best} coffee in town. | 這是全城最好喝的咖啡。 | 日常：推薦
+ex Just do your {best}; that's all we ask. | 盡力就好，我們只要求這樣。 | 工作：鼓勵
