@@ -256,3 +256,6 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 
 - 西遊記自譯進度（2026-12-22）：第 1～7、9 回已上架；第 8 回還有 5 條待查，稿子放在 books_src/journey-west/待查稿/8.txt（不會上架），查清楚移回資料夾才上架。下一輪從第 10 回接著翻，並處理第 8 回待查。
 - 道德經新譯進度（2026-12-22）：已翻到 7.txt（第五十五～六十三章），下一個 8.txt 第六十四～七十二章、9.txt 第七十三～八十一章。
+
+## 例句 AI 語音（ex-audio.yml）
+- 2026-12-17 起一直失敗：torch 2.16 拿掉 torch.jit.script，kokoro 用到的 curated-transformers 會打不開。12/22 固定 `torch<2.16`；要放寬之前，先確認 `import kokoro` 能成功。

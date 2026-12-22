@@ -22,8 +22,9 @@ jobs:
         id: chk
         run: |
           if python desktop/tools/web_ex_audio.py data --check; then echo todo=1 >> $GITHUB_OUTPUT; else echo todo=0 >> $GITHUB_OUTPUT; fi
+      # torch 2.16 拿掉 torch.jit.script，kokoro 用到的 curated-transformers 會打不開，先固定舊版
       - if: steps.chk.outputs.todo == '1'
-        run: sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg && pip install -q "kokoro>=0.9" soundfile numpy
+        run: sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg && pip install -q "kokoro>=0.9" "torch<2.16" soundfile numpy
       - if: steps.chk.outputs.todo == '1'
         run: python desktop/tools/web_ex_audio.py data --minutes 55
       - if: steps.chk.outputs.todo == '1'
