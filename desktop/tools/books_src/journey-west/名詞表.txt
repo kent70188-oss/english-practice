@@ -1,0 +1,16 @@
+# 西遊記名詞表（英文 || 中文 || 說明）；自譯時前後一致，新名詞翻到就補
+Sun Wukong (the Monkey King) || 孫悟空 || 第一次出現寫 Sun Wukong, the Monkey King，之後用 Sun Wukong 或 Monkey
+Great Sage Equal to Heaven || 齊天大聖 || 孫悟空的封號
+Handsome Monkey King || 美猴王 || 孫悟空在花果山的稱號
+Flower-Fruit Mountain || 花果山 ||
+Water-Curtain Cave || 水簾洞 ||
+Jade Emperor || 玉皇大帝 ||
+Tripitaka (Tang Sanzang) || 唐三藏 || 第一次出現寫 Tang Sanzang, known as Tripitaka
+Zhu Bajie (Pigsy) || 豬八戒 ||
+Sha Wujing (Sandy) || 沙悟淨 ||
+White Dragon Horse || 白龍馬 ||
+Guanyin, the Bodhisattva || 觀音菩薩 ||
+the Buddha || 如來佛祖 ||
+Patriarch Subhodi || 菩提祖師 ||
+Dragon King of the Eastern Sea || 東海龍王 ||
+the Western Paradise || 西天 ||
