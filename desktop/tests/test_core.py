@@ -47,8 +47,12 @@ def yt_watch_html(desc, chapters=()):
             f"<script>var ytInitialData = {json.dumps(data, ensure_ascii=False)};</script>")
 
 
+CAP_DRIVE_HTML = """<a href="https://drive.google.com/file/d/ANS/view?usp=drive_link">參考答案</a>
+<a href="https://drive.google.com/file/d/READ/view">英語（閱讀）</a><a href="https://drive.google.com/file/d/LIS/view">英語（聽力）</a>"""
+
+
 class FakeHttp:
-    """模擬網路：會考 110–114、基測 95 第一次與 98 第二次、學測、指考、YouTube"""
+    """模擬網路：會考 110–114、學測、指考、YouTube"""
 
     def __init__(self):
         self.calls = []
@@ -59,12 +63,10 @@ class FakeHttp:
         miss = Response(404, {"content-type": "text/html"}, b"not found")
         if m := re.search(r"/exam/(\d+)/\1P_(English|Answer)\.pdf$", url):
             return pdf if 110 <= int(m.group(1)) <= 114 else miss
-        if "basicexam" in url:
-            if url.endswith(quote("95年第一次基測英文解答.pdf")) or url.endswith(quote("98年第二次基測英文解答.pdf")):
-                return pdf
-            if url.endswith(quote("112年會考英文閱讀解析.pdf")):
-                return pdf
-            return miss
+        if url.endswith("/data/papers/bctest-95-1/paper.pdf"):
+            return pdf
+        if url.endswith("/116/116exam.html"):  # 115 年起官網檔案放在 Google 雲端硬碟
+            return Response(200, {}, CAP_DRIVE_HTML.encode())
         if "xsmsid=0J052424829869345634" in url:
             return Response(200, {}, (GSAT_HTML if url.endswith("page=1") else "<html>no</html>").encode())
         if "xsmsid=0J052427633128416650" in url:
@@ -102,14 +104,18 @@ def test_crawl_all():
     by = {}
     for p in res["papers"]:
         by.setdefault(p["exam"], []).append(p)
-    assert sorted(p["year"] for p in by["cap"]) == [110, 111, 112, 113, 114]
-    assert {p["id"] for p in by["bctest"]} == {"bctest-95-1", "bctest-98-2"}
-    assert all(p["inlineKey"] and p["level"] == "junior" for p in by["bctest"])
-    assert [p["year"] for p in by["gsat"]] == [115, 114]
-    assert [p["year"] for p in by["ast"]] == [110]
-    cap112 = next(p for p in by["cap"] if p["year"] == 112)
-    assert cap112["explainUrl"] and next(p for p in by["cap"] if p["year"] == 113)["explainUrl"] is None
+    official = {p["id"] for p in sources.official_papers()}
+    found = lambda e: [p["year"] for p in by[e] if p["id"] not in official]  # noqa: E731
+    assert sorted(found("cap")) == [110, 111, 112, 113, 114]
+    assert found("gsat") == [115, 114] and found("ast") == [110]
+    assert len(by["bctest"]) == 27 and official <= {p["id"] for p in res["papers"]}
+    assert len({p["id"] for p in res["papers"]}) == len(res["papers"])
     assert msgs
+
+
+def test_cap_drive_links():
+    p = sources.crawl_cap(FakeHttp(), from_year=116, to_year=116)[0]
+    assert "id=READ&" in p["paperUrl"] and "id=ANS&" in p["answerUrl"]
 
 
 def test_questions_in():
@@ -151,10 +157,10 @@ def test_backend(tmp_path):
     http = FakeHttp()
     b = Backend(http, Store(tmp_path))
     cat = b.refresh_catalog()
-    assert len(cat["papers"]) == 10
+    n0 = len(sources.official_papers()) + 8
+    assert len(cat["papers"]) == n0
     d = b.load_paper("cap-112")
     assert d["paper"] and d["answer"]
-    assert b.load_school_explain("cap-112")
     assert b.load_paper("bctest-95-1")["answer"] is None
     yt = b.find_youtube("cap-113")
     n = len(http.calls)
@@ -162,7 +168,7 @@ def test_backend(tmp_path):
     # 網路全斷時保留舊清單
     b.http = lambda *a, **k: (_ for _ in ()).throw(OSError("offline"))
     cat2 = b.refresh_catalog()
-    assert len(cat2["papers"]) == 10 and any("保留" in e for e in cat2["errors"])
+    assert len(cat2["papers"]) == n0 and any("保留" in e for e in cat2["errors"])
     # 設定與紀錄
     b.set_settings({"model": "claude-haiku-5-5", "apiKey": "sk-ant-test-123456"})
     s = b.get_settings()
@@ -241,15 +247,6 @@ def test_old_ceec_names():
     assert [p["year"] for p in sources.merge_ceec(sources.parse_ceec_list_html(GSAT_HTML, "gsat"), "gsat")] == [115, 114]
     assert [p["year"] for p in sources.merge_ceec(sources.parse_ceec_list_html(AST_HTML, "ast"), "ast")] == [110]
 
-
-def test_cap_school_fallback():
-    def http(url, method="GET", **kw):
-        pdf = Response(200, {"content-type": "application/pdf"}, b"%PDF")
-        if url.endswith("/108/108P_Answer.pdf") or url.endswith(quote("108年會考英語試題.pdf")):
-            return pdf
-        return Response(404, {"content-type": "text/html"}, b"")
-    res = sources.crawl_cap(http, from_year=108, to_year=108)
-    assert res and res[0]["paperUrl"].endswith(quote("108年會考英語試題.pdf")) and "學校" in res[0]["source"]
 
 
 def test_backup_roundtrip_with_phone_format(tmp_path):

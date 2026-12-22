@@ -28,7 +28,7 @@ class Backend:
     def get_catalog(self):
         c = self.store.read("catalog.json", {"papers": [], "errors": [], "updatedAt": None})
         custom = self.store.read("custom.json", [])
-        errors = [e for e in c.get("errors", []) if "基測" not in e]
+        errors = c.get("errors", [])
         papers = [p for p in c.get("papers", []) if p.get("exam") != "cert"]  # 檢定樣題已拿掉
         return {**c, "errors": errors, "papers": custom + papers}
 
@@ -38,11 +38,11 @@ class Backend:
         # 某一類這次抓不到（網路不穩），就保留上次的清單
         for exam, n in res["counts"].items():
             if n == 0:
-                kept = [p for p in old if p.get("exam") == exam]
+                have = {p["id"] for p in res["papers"]}
+                kept = [p for p in old if p.get("exam") == exam and p["id"] not in have]
                 if kept:
                     res["papers"] += kept
-                    if exam != "bctest":
-                        res["errors"].append(f"{sources.EXAMS[exam]['short']}這次沒有連上，先保留上次找到的 {len(kept)} 份。")
+                    res["errors"].append(f"{sources.EXAMS[exam]['short']}這次沒有連上，先保留上次找到的 {len(kept)} 份。")
         order = {"cap": 0, "bctest": 1, "gsat": 2, "ast": 3, "tvet": 4, "police": 5, "cert": 6, "listen": 7, "listen_hs": 8, "listen_toefl": 9}
         res["papers"] = [p for p in res["papers"] if p.get("exam") != "cert"]
         res["papers"].sort(key=lambda p: (order.get(p["exam"], 9), -(p.get("year") or 0), p["id"]))

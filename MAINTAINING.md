@@ -267,4 +267,7 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - renderer/answerrows.js：決定每一列放在哪裡（gaps）；空白不夠時 app.js 的 splitCanvas 把卷面切開往下推，選項、文字層、跳題都用 shiftOf 算位移。
 - renderer/keys.js：答案檔讀不到（掃描圖、特殊字型、多科合併）的答案、掃描卷選項座標、讀不出來的大題配分。`B|C`＝都給分，`*`＝一律給分。警專 41 第 31～35 題官方檔讀不到，是自己解的，畫面上有註明。
 - 新增考卷或改 parser.js 後一定要跑：`EP_WEB=<建置資料夾> node tests/_papers.mjs [desk] [id 開頭,…]`（照答案點完要滿分、選項不能被蓋住）。全部一次約 2～3 分鐘，分成 4 組平行跑約 1 分鐘。
+- 手動整理的官方考卷（基測、會考補考／試辦、大考中心參考試卷、115 會考）：清單在 `desktop/core/official.json`（`origin` 是官方來源），檔案在 `data/papers/`，爬蟲不會覆蓋。要再加：放好 paper.pdf／answer.pdf／meta.json，official.json 和 data/catalog.json（加 `"web": true`）各加一筆，再跑 `node tools/pdf_corpus.mjs` 補題庫索引；中文翻譯由每天的更新自動補。
+- 基測掃描卷（90～99、102）的 PDF 是頁面圖＋隱形文字層，選項位置逐題校正過；答案在 keys.js，照官方答案表的欄位座標讀出並抽查過。
+- 會考官網 115 年起把檔案放在 Google 雲端硬碟：閱讀卷會自動從年度頁抓；聽力是壓縮檔，要手動加。
 - 出版社、學校聯合模擬考（北模、全模、新詮達、妙妙卷…）有著作權，不放進網站，請使用者自己用「匯入 PDF」。

@@ -59,7 +59,7 @@ export function optionMarks(l) {
   for (const m of str.matchAll(/[(（]\s*([A-O])\s*[)）]/g)) {
     const before = str.slice(0, m.index);
     if (before && !/(?:\s|\d\s*[.．、]|[\u4e00-\u9fff])$/.test(before)) continue;
-    if (!before.trim() && /^\s*\d{1,2}\s*[.．、](?!\d)/.test(str.slice(m.index + m[0].length))) continue; // 「（Ｂ）1.」是印好的答案，不是選項
+    if (!before.trim() && /^\s*\d{1,2}\s*[.．、]\s*[^\d\s]/.test(str.slice(m.index + m[0].length))) continue; // 「（Ｂ）1.」是印好的答案，不是選項
     const [x, it] = at[m.index];
     const last = at[m.index + m[0].length - 1];
     const h = it.h || 10;
@@ -586,7 +586,7 @@ export function parseQuestionTexts(pages) {
   for (const line of lines) {
     const t = line.replace(/^[（(]\s*[A-L]\s*[）)]\s*(?=\d)/, '');
     const m = t.match(/^\(?(\d{1,3})\s*[.．、](?!\d)\s*(.*)$/);
-    if (m && +m[1] > cur && (+m[1] <= cur + 15 || (cur === 0 && +m[1] % 50 === 1))) {
+    if (m && +m[1] > cur && (+m[1] <= cur + 15 || (+m[1] === 21 && cur < 10) || (cur === 0 && +m[1] % 50 === 1))) {
       flush();
       cur = +m[1];
       buf = [m[2]];
@@ -759,7 +759,7 @@ export function parseCorpus(pages) {
   for (const line of lines) {
     const t = line.replace(/^[（(]\s*[A-L]\s*[）)]\s*(?=\d)/, '');
     const m = t.match(/^\(?(\d{1,3})\s*[.．、](?!\d)\s*(.*)$/);
-    if (m && +m[1] > cur && (+m[1] <= cur + 15 || (cur === 0 && (+m[1] === 1 || +m[1] % 50 === 1)))) {
+    if (m && +m[1] > cur && (+m[1] <= cur + 15 || (+m[1] === 21 && cur < 10) || (cur === 0 && (+m[1] === 1 || +m[1] % 50 === 1)))) {
       flush();
       const n = +m[1];
       const text = pending.join(' ').replace(/\s+/g, ' ').trim();

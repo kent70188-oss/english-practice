@@ -19,7 +19,7 @@ TPL = ROOT / "release-template"
 files = []
 for p in ["app.py", "icon.ico", "installer_gui.py", "requirements.txt", "README.md", ".gitignore", "data/dict.sqlite", "tools/build_dict.py"]:
     files.append(ROOT / p)
-files += sorted((ROOT / "core").glob("*.py"))
+files += sorted((ROOT / "core").glob("*.py")) + [ROOT / "core" / "official.json"]
 files += sorted(p for p in (ROOT / "renderer").iterdir() if p.is_file() and p.suffix in (".js", ".html", ".css", ".json"))
 files += sorted(p for p in (ROOT / "renderer" / "vendor").rglob("*") if p.is_file())
 

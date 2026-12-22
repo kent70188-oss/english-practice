@@ -2,9 +2,8 @@
 
 國中
   會考（103 年起）：心測中心 https://cap.rcpet.edu.tw/exam/{年}/{年}P_English.pdf、{年}P_Answer.pdf
-  基測（90～102 年）：官方網站已關閉，改用學校網站 mtjh.tp.edu.tw 保存的「基測英文解答」PDF
-                    （答案標在題號前面，作答時程式會遮住）
-  文字詳解：同一學校網站的「會考英文閱讀解析」「基測英文解析」PDF（有才附上）
+                    115 年起官網改放 Google 雲端硬碟，從年度頁 {年}exam.html 讀連結
+  基測（90～102 年）、會考補考與試辦、大考中心參考試卷：已整理好放在手機版網站，清單在 official.json
 高中
   學測：大考中心「學測歷屆試題」列表
   指考（91～110 年）：大考中心「分科測驗（110 前指考）」列表
@@ -13,13 +12,14 @@
         近年是「各科試題與答案」合併成一個 PDF，下載後再挑出英文科的頁面與答案
 """
 import datetime
+import json
 import re
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
-from urllib.parse import quote, unquote, urljoin
+from pathlib import Path
+from urllib.parse import unquote, urljoin
 
 CAP_BASE = "https://cap.rcpet.edu.tw/exam"
-SCHOOL_BASE = "https://www.mtjh.tp.edu.tw/wp-content/uploads/doc/basicexam"
 CEEC_ORIGIN = "https://www.ceec.edu.tw"
 CEEC_LISTS = {
     "gsat": f"{CEEC_ORIGIN}/xmfile?xsmsid=0J052424829869345634",
@@ -52,9 +52,6 @@ TPA_LIST = TPA_ORIGIN + "/p/403-1022-223-{page}.php?Lang=zh-tw"
 def current_roc_year(today=None):
     return (today or datetime.date.today()).year - 1911
 
-
-def school(name):
-    return f"{SCHOOL_BASE}/{quote(name)}"
 
 
 def url_exists(http, url):
@@ -95,32 +92,34 @@ def cap_candidates(year):
     return {
         "paper": [f"{CAP_BASE}/{year}/{year}P_English.pdf", f"{CAP_BASE}/{year}/{year}P_English150dpi.pdf",
                   f"{CAP_BASE}/{year}/{year}P_English_150dpi.pdf", f"{CAP_BASE}/{year}/{year}P_English(150dpi).pdf",
-                  f"{CAP_BASE}/{year}/{year}_English.pdf", school(f"{year}年會考英語試題.pdf"), school(f"{year}年會考英文試題.pdf"),
-                  school(f"{year}年會考英語閱讀試題.pdf"), school(f"{year}年會考英文閱讀試題.pdf")],
+                  f"{CAP_BASE}/{year}/{year}_English.pdf"],
         "answer": [f"{CAP_BASE}/{year}/{year}P_Answer.pdf", f"{CAP_BASE}/{year}/{year}_Answer.pdf"],
-        "explain": [school(f"{year}年會考英文閱讀解析.pdf"), school(f"{year}年會考英語閱讀解析.pdf"), school(f"{year}年會考英文解析.pdf")],
     }
 
 
-JR_NTNU = "https://jr.hs.ntnu.edu.tw/wp-content/uploads/2022/01"
+def drive_file(url):
+    """Google Drive 的檢視網址 → 可以直接下載的網址"""
+    m = re.search(r"drive\.google\.com/file/d/([\w-]+)", url)
+    return f"https://drive.usercontent.google.com/download?id={m.group(1)}&export=download&confirm=t" if m else url
 
 
-def crawl_cap_reference(http, progress=None):
-    """心測中心 111 年會考英語科閱讀參考試題本（心測中心同意非營利練習使用）"""
-    paper = first_existing(http, [
-        f"{CAP_BASE}/111c/" + quote("111年教育會考英語科閱讀參考試題本.pdf"),
-        f"{CAP_BASE}/111c/" + quote("111年教育會考英語科參考試題本.pdf"),
-        f"{JR_NTNU}/" + quote("05-111年教育會考英語科閱讀參考試題本.pdf"),
-    ])
-    answer = first_existing(http, [
-        f"{CAP_BASE}/111c/" + quote("111年教育會考參考試題本答案一覽表.pdf"),
-        f"{JR_NTNU}/" + quote("06-111年教育會考參考試題本答案一覽表10902修正公告版.pdf"),
-    ]) if paper else None
-    if not (paper and answer):
-        return []
-    p = make_paper("cap", 111, "111 年會考 英語閱讀參考試題本", paperUrl=paper, answerUrl=answer, source="心測中心參考試題本", round="參考題本")
-    p["id"] = "cap-111-ref"
-    return [p]
+def cap_page_links(http, year):
+    """年度頁上的（閱讀試題, 參考答案）：115 年起官網的檔案都放在 Google 雲端硬碟，檔名猜不到，要從網頁讀"""
+    page = f"{CAP_BASE}/{year}/{year}exam.html"
+    paper = answer = None
+    try:
+        r = http(page)
+    except Exception:
+        return None, None
+    if not r.ok:
+        return None, None
+    for href, label, _ in anchors(r.text, page):
+        label = re.sub(r"\s", "", label)
+        if re.match(r"英語[（(]閱讀", label) and "報讀" not in label:
+            paper = paper or drive_file(href)
+        elif label.startswith("參考答案"):
+            answer = answer or drive_file(href)
+    return paper, answer
 
 
 def crawl_cap(http, progress=None, from_year=103, to_year=None):
@@ -132,62 +131,23 @@ def crawl_cap(http, progress=None, from_year=103, to_year=None):
         c = cap_candidates(y)
         paper = first_existing(http, c["paper"])
         answer = first_existing(http, c["answer"]) if paper else None
-        explain = first_existing(http, c["explain"]) if paper and answer else None
+        if not (paper and answer):
+            paper, answer = cap_page_links(http, y)
         done[0] += 1
         progress and progress(f"會考：已檢查 {done[0]}/{len(years)} 個年度")
         if not (paper and answer):
             return None
-        src = "心測中心" if paper.startswith(CAP_BASE) else "心測中心答案＋學校網站保存的試題"
-        return make_paper("cap", y, f"{y} 年國中教育會考 英語（閱讀）", paperUrl=paper, answerUrl=answer, explainUrl=explain, source=src)
+        return make_paper("cap", y, f"{y} 年國中教育會考 英語（閱讀）", paperUrl=paper, answerUrl=answer, explainUrl=None, source="心測中心")
 
     with ThreadPoolExecutor(4) as ex:
-        res = [p for p in ex.map(job, years) if p]
-    try:
-        res += crawl_cap_reference(http, progress)
-    except Exception:
-        pass
-    return res
+        return [p for p in ex.map(job, years) if p]
 
 
-# ---------- 基測 ----------
-def bctest_candidates(year):
-    rounds = ["第一次", "第二次"] if year <= 100 else ["", "第一次"]
-    return [
-        {
-            "round": r,
-            "paper": [school(f"{year}年{r}基測{k}.pdf") for k in ("英文解答", "英語解答", "英文試題解答")],
-            "explain": [school(f"{year}年{r}基測{k}.pdf") for k in ("英文解析", "英語解析")],
-        }
-        for r in rounds
-    ]
-
-
-def crawl_bctest(http, progress=None, from_year=90, to_year=102):
-    jobs = [(y, c) for y in range(to_year, from_year - 1, -1) for c in bctest_candidates(y)]
-    done = [0]
-
-    def job(arg):
-        y, c = arg
-        paper = first_existing(http, c["paper"])
-        explain = first_existing(http, c["explain"]) if paper else None
-        done[0] += 1
-        progress and progress(f"基測：已檢查 {done[0]}/{len(jobs)} 份")
-        if not paper:
-            return None
-        rnd = c["round"] or "第一次"
-        p = make_paper("bctest", y, f"{y} 年{c['round']}國中基測 英語", paperUrl=paper, answerUrl=None, inlineKey=True,
-                       explainUrl=explain, source="學校網站保存（mtjh.tp.edu.tw）", round=c["round"])
-        p["id"] = f"bctest-{y}-{2 if rnd == '第二次' else 1}"
-        return p
-
-    with ThreadPoolExecutor(4) as ex:
-        res = [p for p in ex.map(job, jobs) if p]
-    out, seen = [], set()
-    for p in res:  # 101 年後「X年基測」與「X年第一次基測」可能是同一份
-        if p["id"] not in seen:
-            seen.add(p["id"])
-            out.append(p)
-    return out
+# ---------- 已經整理好、放在手機版網站的官方考卷 ----------
+def official_papers():
+    """基測、會考補考與試辦、大考中心參考試卷等：官方檔案是掃描圖或放在壓縮檔裡，
+    整理成可以點選的 PDF 後放在 data/papers/，清單在 core/official.json（origin 是官方來源）"""
+    return json.loads(Path(__file__).with_name("official.json").read_text("utf-8"))
 
 
 # ---------- 學測、指考 ----------
@@ -630,7 +590,6 @@ def crawl_all(http, progress=None):
     errors = []
     jobs = {
         "cap": lambda: crawl_cap(http, progress),
-        "bctest": lambda: crawl_bctest(http, progress),
         "gsat": lambda: crawl_ceec(http, "gsat", progress),
         "ast": lambda: crawl_ceec(http, "ast", progress),
         "tvet": lambda: crawl_tvet(http, progress),
@@ -649,6 +608,8 @@ def crawl_all(http, progress=None):
             except Exception as e:
                 results[k] = []
                 errors.append(f"{EXAMS[k]['short']}：{e}")
-    papers = [p for k in jobs for p in results[k]]
+    official = official_papers()
+    fixed = {p["id"] for p in official}
+    papers = [p for k in jobs for p in results[k] if p["id"] not in fixed] + official
     return {"papers": papers, "errors": errors, "counts": {k: len(v) for k, v in results.items()}, "sources": list(jobs),
             "updatedAt": datetime.datetime.now().isoformat()}
