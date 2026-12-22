@@ -16,7 +16,7 @@
 | `web.js`、`web.css` | 手機專用：下方選單自動隱藏、上方播放列、考卷縮放、逐字稿全螢幕、「上次打開之後的更新」提示。 |
 | `v7000.json` | 7000 單字（大考中心高中英文參考詞彙表 6 級，含 KK 音標）。 |
 | `data/catalog.json`、`data/papers/` | 歷屆考卷（PDF、翻譯 `zh.json`）。 |
-| `data/media/` | 考卷聽力音檔。 |
+| `data/media/` | 考卷聽力音檔（一律單聲道 32kbps，`desktop/tools/shrink_audio.sh`；要重轉請從官方原檔轉，不要對壓過的再壓）。 |
 | `data/podcast/*.json` | 每個 Podcast 節目的集數；`feeds.json` 節目清單；`updated.json` 最近更新時間和集數清單。 |
 | `data/podcast/tr/<sha1(音檔網址)前16碼>.json` | 每一集的逐字稿：`lines`（en、zh，`intro`／`outro` 是 AI 補的片頭片尾），`timing`（每句每個字的開始秒數），`timingBy: "whisper"` 表示 AI 對過時間，`engine: "whisper"` 表示整份是 AI 聽寫。 |
 | `data/papers/<考卷>/listen.json` | 聽力考卷的 AI 聽寫：`{"tracks": {"音檔名": {"lines": [{en, zh}], "timing": {...}}}}`，考卷音檔列的「原文」用。 |
