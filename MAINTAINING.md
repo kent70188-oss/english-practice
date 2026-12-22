@@ -271,7 +271,7 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - 手動整理的官方考卷（基測、會考補考／試辦、大考中心參考試卷、115 會考）：清單在 `desktop/core/official.json`（`origin` 是官方來源），檔案在 `data/papers/`，爬蟲不會覆蓋。要再加：放好 paper.pdf／answer.pdf／meta.json，official.json 和 data/catalog.json（加 `"web": true`）各加一筆，再跑 `node tools/pdf_corpus.mjs` 補題庫索引；中文翻譯由每天的更新自動補。
 - 基測掃描卷（90～99、102）的 PDF 是頁面圖＋隱形文字層，選項位置逐題校正過；答案在 keys.js，照官方答案表的欄位座標讀出並抽查過。
 - 會考官網 115 年起把檔案放在 Google 雲端硬碟：閱讀卷會自動從年度頁抓；聽力是壓縮檔，要手動加。
-- 學力檢測（`saa-年-年級`）：題本、答案在 https://saaassessment.ntcu.edu.tw/ExamReleases ，只收閱讀那幾頁（使用者說聽力不用），答案寫在 `keys.js`；選項是「○」疊字母，由 `parser.js` 的 circled 合成「(A)」。
+- 學力檢測（`saa-年-年級`）：已收 109～115 年七、八年級。109～111 年選項是①②③④，也由 parser.js 的 circled 轉成 (A)～(D)；109-8 題號字型讀不到，PDF 另外疊了看不見的題號。題本、答案在 https://saaassessment.ntcu.edu.tw/ExamReleases ，只收閱讀那幾頁（使用者說聽力不用），答案寫在 `keys.js`；選項是「○」疊字母，由 `parser.js` 的 circled 合成「(A)」。
 - 新考卷的 PDF 超過 1 MB 先用 gs 壓（圖片 150dpi），壓完要比對文字和畫面、再跑 `_papers.mjs`；網站上限 1 GB。
-- 出版社、學校聯合模擬考（北模、全模、新詮達、妙妙卷…）有著作權，不放進網站，請使用者自己用「匯入 PDF」。
+- 出版社、學校聯合模擬考（北模、全模、新詮達、妙妙卷…）不放進網站，請使用者自己用「匯入 PDF」。2026-12-22 使用者說可以放，查過的結果：近年北模是翰林自行命題的廠商出版品（新北市教育局 2025-09 說明），不能放；101～107 年學校輪流命題的北模、中模，找到的 31 個雲端連結都失效，其他網站要登入或已下架。使用者有檔案再處理。
 - **例句聲音與反白翻譯（全 App 都要有，使用者要求）**：新的英文例句旁邊一律放 `sayBtn(英文)`（ui.js，全域處理 `data-speak`，不用接事件）；反白翻譯在 `pop.js` 的 `inSelectArea`，預設整個 App 都可以，只有還沒作答的畫面由 `examLocked` 鎖住，新增測驗畫面要記得加。例句不要放在 `<button>` 裡（iPhone 選不起來），答完的選項改用 `div.opt-done`。新的蓋版畫面加進 `OVERLAYS`。改完跑 `EP_WEB=… node tests/_select.mjs [desk]`。

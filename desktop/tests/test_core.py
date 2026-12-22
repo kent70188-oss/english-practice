@@ -108,7 +108,7 @@ def test_crawl_all():
     found = lambda e: [p["year"] for p in by[e] if p["id"] not in official]  # noqa: E731
     assert sorted(found("cap")) == [110, 111, 112, 113, 114]
     assert found("gsat") == [115, 114] and found("ast") == [110]
-    assert len(by["bctest"]) == 27 and len(by["saa"]) == 6 and official <= {p["id"] for p in res["papers"]}
+    assert len(by["bctest"]) == 27 and len(by["saa"]) == 14 and official <= {p["id"] for p in res["papers"]}
     assert len({p["id"] for p in res["papers"]}) == len(res["papers"])
     assert msgs
 

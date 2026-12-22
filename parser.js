@@ -17,7 +17,12 @@ function circled(items) {
     const l = items.find((it) => /^[A-O]$/.test(it.str.trim()) && !gone.has(it) && it.x >= c.x && it.x + it.w <= c.x + c.w + 1 && Math.abs(it.y - c.y) < c.h * 0.4);
     if (l) gone.add(l), Object.assign(c, { str: `(${l.str.trim()})`, raw: `(${l.str.trim()})`, y: l.y, h: l.h });
   }
-  return gone.size ? items.filter((it) => !gone.has(it)) : items;
+  if (gone.size) return items.filter((it) => !gone.has(it));
+  // 109～111 年是①②③④：整頁四個都有、又沒有「(A)」時，才當成 (A)(B)(C)(D)（別的考卷的①是註解）
+  const at = (n) => items.some((it) => it.raw.trim() === n);
+  if ([...'①②③④'].every(at) && !items.some((it) => /\(A\)/.test(it.str)))
+    for (const it of items) if (/^[①②③④]$/.test(it.raw.trim())) it.str = it.raw = `(${LETTERS['①②③④'.indexOf(it.raw.trim())]})`;
+  return items;
 }
 
 export async function extractPages(pdfDoc) {
