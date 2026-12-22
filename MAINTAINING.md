@@ -236,3 +236,6 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - renderer/mybooks.js：匯入 txt／md／html／epub（用內建 DecompressionStream 解 zip）／pdf（pdf.js），切章（CHAPTER、羅馬數字等標題；每章最多 400 句）、切句，存在 IndexedDB「ep-mybooks」，不上傳。背景用 api.translateMany 一次 30 句翻成繁中（機器翻譯）。
 - 校正：讀書時打開中文按「修改翻譯」；自己上傳的書直接改在書裡（fixed），內建書的校正存在 kv「bkfix」（key：書:章:句），會跟著備份。
 - 翻譯品質：App 裡只能用機器翻譯；公共領域的書使用者可以叫我加進書庫，才會有審稿過的翻譯。測試：desktop/tests/_mybooks.mjs。
+
+## 翻譯準確度（2026-12-22 使用者選 1、3）
+- core/translate.py：translate_context（同段最多 6 句合起來翻，用 split_zh 切回；句數對不上那段改逐句）、suspicious（沒翻、沒中文、中文裡留一大段英文、長度比例不合理）。web_books.py 翻譯用 translate_context；每次留 QC_SHARE（預設 15%）時間檢查已翻好的章，可疑句重翻，查過的章在章檔和目錄記 qc:1；使用者校正過（fixed）的句子不動。自己上傳的書在 mybooks.js 用同樣做法（每段最多 520 字元）。

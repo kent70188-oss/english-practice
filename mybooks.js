@@ -225,6 +225,47 @@ export async function importFile(file, onStep = () => {}) {
 }
 
 // ---------- 自動翻譯（在背景一章一章翻） ----------
+// 整段一起翻（看得到上下文，he/she、時態比較不會錯），再切回一句一句；對不上的那段、可疑的句子再一句一句翻
+const key = (t) => t.replace(/\s+/g, ' ').trim().slice(0, 600);
+export function splitZh(t) {
+  return (t || '').split(/(?<=[。！？!?…])(?![」』”’）)"'。！？!?…])|(?<=[。！？!?…][」』”’）)"'])(?=[「『“‘("']|\s|$)/).map((x) => x.trim()).filter(Boolean);
+}
+export function suspicious(en, zh) {
+  en = (en || '').trim(); zh = (zh || '').trim();
+  if (!/[A-Za-z]{2}/.test(en)) return false;
+  if (!zh) return true;
+  const n = (zh.match(/[\u4e00-\u9fff]/g) || []).length;
+  if (!n) return true;
+  const latin = (zh.match(/[A-Za-z]/g) || []).length, letters = (en.match(/[A-Za-z]/g) || []).length;
+  if (latin > Math.max(12, n)) return true;
+  if (letters >= 40 && n < letters * 0.12) return true;
+  if (letters >= 8 && n > letters * 1.6 + 10) return true;
+  return false;
+}
+async function translateCtx(lines) {
+  const groups = [];
+  let cur = [];
+  lines.forEach((l, i) => { if (cur.length && cur.reduce((a, x) => a + x.en.length + 1, 0) + l.en.length > 520) { groups.push(cur); cur = []; } cur.push(l); if (l.para || cur.length >= 6 || i === lines.length - 1) { groups.push(cur); cur = []; } });
+  const joined = groups.map((g) => g.map((l) => l.en).join(' '));
+  const z = await api.translateMany(joined);
+  const single = [];
+  groups.forEach((g, k) => {
+    const t = z?.[key(joined[k])];
+    if (!t) { single.push(...g); return; }
+    if (g.length === 1) { g[0].zh = t; return; }
+    const parts = splitZh(t);
+    if (parts.length === g.length) g.forEach((l, i) => (l.zh = parts[i]));
+    else single.push(...g);
+  });
+  const redo = [...single, ...lines.filter((l) => l.zh && suspicious(l.en, l.zh) && !single.includes(l))];
+  if (redo.length) {
+    try {
+      const z2 = await api.translateMany(redo.map((l) => l.en));
+      for (const l of redo) { const t = z2?.[key(l.en)]; if (t && (!l.zh || !suspicious(l.en, t))) l.zh = t; }
+    } catch {}
+  }
+  return lines.filter((l) => l.zh).length;
+}
 let running = false;
 export async function translateLoop() {
   if (running || !api?.translateMany) return;
@@ -241,10 +282,8 @@ export async function translateLoop() {
       const todo = d.lines.filter((l) => !l.zh);
       if (!todo.length) { c.done = 1; await idbPutBook(b); continue; }
       const part = todo.slice(0, 30);
-      let z;
-      try { z = await api.translateMany(part.map((l) => l.en)); } catch { break; }
       let got = 0;
-      for (const l of part) { const t = z?.[l.en.replace(/\s+/g, ' ').trim().slice(0, 600)] || z?.[l.en]; if (t) { l.zh = t; got++; } }
+      try { got = await translateCtx(part); } catch { break; }
       if (!got) break;
       await idbPutCh(k, d);
       c.done = Math.round((d.lines.filter((l) => l.zh).length / d.lines.length) * 100) / 100;

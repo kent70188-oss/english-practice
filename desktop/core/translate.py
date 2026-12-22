@@ -213,3 +213,82 @@ def word_zh(http, word):
         except Exception:
             pass
     return res
+
+
+# ---------- 整段一起翻（看得到上下文），再對回每一句 ----------
+_ZH_SPLIT = re.compile(r"(?<=[。！？!?…])(?![」』”’）)\"'。！？!?…])|(?<=[。！？!?…][」』”’）)\"'])(?=[「『“‘(\"']|\s|$)")
+
+
+def split_zh(text):
+    """把一段中文切回一句一句（句號、問號、驚嘆號、刪節號後面；引號跟著前一句）"""
+    parts = [p.strip() for p in _ZH_SPLIT.split(text or "") if p and p.strip()]
+    return parts
+
+
+def _cjk(s):
+    return len(re.findall(r"[一-鿿]", s or ""))
+
+
+def suspicious(en, zh):
+    """自動找可疑的翻譯：沒翻、沒有中文、留一大段英文、長度差太多"""
+    en = (en or "").strip()
+    zh = (zh or "").strip()
+    if not en or not re.search(r"[A-Za-z]{2}", en):
+        return False
+    if not zh:
+        return True
+    n = _cjk(zh)
+    if n == 0:
+        return True
+    latin = len(re.findall(r"[A-Za-z]", zh))
+    if latin > max(12, n):  # 中文裡留了一大段英文沒翻
+        return True
+    letters = len(re.findall(r"[A-Za-z]", en))
+    if letters >= 40 and n < letters * 0.12:  # 中文短到不合理（漏翻半句）
+        return True
+    if letters >= 8 and n > letters * 1.6 + 10:  # 中文長到不合理（多翻或重複）
+        return True
+    return False
+
+
+def translate_context(http, lines, para_end=None, raise_error=False, max_group=6):
+    """lines：英文句子；para_end[i] 為 True 表示第 i 句是段落最後一句。
+    同一段（最多 max_group 句）合起來一起翻，切回句子數一樣就用；對不上的那段改回一句一句翻。
+    回傳同樣長度的中文。"""
+    lines = [re.sub(r"\s+", " ", l or "").strip() for l in lines]
+    para_end = para_end or [False] * len(lines)
+    groups, cur = [], []
+    for i, l in enumerate(lines):
+        cur.append(i)
+        if para_end[i] or len(cur) >= max_group or i == len(lines) - 1:
+            groups.append(cur)
+            cur = []
+    out = ["" for _ in lines]
+    joined = [" ".join(lines[i] for i in g) for g in groups]
+    res = translate_lines(http, joined, raise_error=raise_error)
+    single = []
+    for g, z in zip(groups, res):
+        if len(g) == 1:
+            out[g[0]] = (z or "").strip()
+            continue
+        parts = split_zh(z)
+        if len(parts) == len(g):
+            for i, p in zip(g, parts):
+                out[i] = p
+        else:
+            single.extend(g)
+    if single:
+        z = translate_lines(http, [lines[i] for i in single], raise_error=raise_error)
+        for i, t in zip(single, z):
+            out[i] = (t or "").strip()
+    # 可疑的句子單獨再翻一次
+    redo = [i for i in range(len(lines)) if suspicious(lines[i], out[i])]
+    if redo:
+        try:
+            z = translate_lines(http, [lines[i] for i in redo], raise_error=False)
+            for i, t in zip(redo, z):
+                if t and (not out[i] or not suspicious(lines[i], t)):
+                    out[i] = t.strip()
+        except Exception:  # noqa: BLE001
+            pass
+    return out

@@ -891,6 +891,7 @@ LOCAL_DIR = Path(__file__).resolve().parent / "books_src"
 LOCAL = {"white-snake", "tao-te-ching-new"}
 # 先放中文原文、一回一回自譯的長篇（使用者 2026-12-22 要求「先放中文原文，自譯提前」）：
 # 原文來自古騰堡中文版（公共領域）；books_src/<書>/<回>.txt 翻好的回自動換成中英對照，沒翻的回只放中文原文
+QC_SHARE = float(os.environ.get("QC_SHARE", "0.15"))  # 每次翻譯時間留 15% 檢查已翻好的章
 CN_ORIG = {"journey-west": 23962, "water-margin": 23863, "fengshen": 23910, "rulin": 24032,
            "soushenji": 25362, "fusheng": 25192, "shanhaijing": 25288, "haoqiu": 27414,
            "hongloumeng-cn": 24264, "sanguo-cn": 23950, "liaozhai-cn": 51828, "shiji-cn": 24226, "jingshi": 24141, "zibuyu": 25245, "jingu": 24230, "shijing-cn": 23873, "jinghuayuan": 23818, "laocan": 23850, "xingshi": 24239, "yushi": 27582, "suitang": 23835, "yuewei": 23817, "dongzhou": 25349, "xuxiake": 23876, "shishuo": 24047, "guwen": 25225, "paian1": 57248, "ershinian": 24099, "sanxia": 25376, "ernv": 25327, "tiangong": 25273, "caigentan": 24050, "mudanting": 23849, "xixiang": 23906, "libai": 24169, "renjian": 24112, "mengxi": 27292, "taoan": 25401, "shuotang": 23824, "doupeng": 25328, "yijing-cn": 25501, "nahan": 27166, "zhaohua": 25271, "panghuang": 24042, "yecao": 25242, "jinpingmei": 52200, "roupu": 52205}
@@ -1334,7 +1335,7 @@ def main():
         todo = [t for i, t in enumerate(todo) if i % n == k]
         print(f"第 {k + 1}／{n} 台：要翻 {len(todo)} 章", flush=True)
     for bk, c in todo:
-        if blocked or time.time() - start > minutes * 60:
+        if blocked or time.time() - start > minutes * 60 * (1 - QC_SHARE):
             break
         f = root / bk["id"] / f"{c['n']}.json"
         ch = load(f, None)
@@ -1348,10 +1349,11 @@ def main():
             if not ch.get("zh_title"):
                 ch["zh_title"] = (translate.translate_lines(b0.http, [ch["title"]], raise_error=True) or [""])[0]
             for i in range(0, len(miss), 20):
-                if time.time() - start > minutes * 60:
+                if time.time() - start > minutes * 60 * (1 - QC_SHARE):
                     break
                 part = miss[i:i + 20]
-                res = translate.translate_lines(b0.http, [l["en"] for l in part], raise_error=True)
+                # 整段一起翻（看得到上下文），再對回每一句；對不上或可疑的句子會再單獨翻
+                res = translate.translate_context(b0.http, [l["en"] for l in part], [bool(l.get("para")) for l in part], raise_error=True)
                 for l, z in zip(part, res):
                     if z and re.search(r"[一-鿿]", z):
                         l["zh"] = z.strip()
@@ -1369,6 +1371,42 @@ def main():
         f.write_text(json.dumps(ch, ensure_ascii=False, separators=(",", ":")), "utf-8")
         c["zh_title"] = ch.get("zh_title", "")
         c["done"] = round(sum(1 for l in ch["lines"] if l.get("zh")) / max(1, len(ch["lines"])), 2)
+    # 檢查已經翻好的章：自動找可疑的句子（沒翻、留英文、長度差太多）重翻；每章查過一次就記 qc
+    if not blocked and minutes > 0:
+        qc_todo = [(bk, c) for bk in books for c in bk["chapters"] if c.get("done", 0) >= 1 and not c.get("orig") and not c.get("qc")]
+        if re.fullmatch(r"\d+/\d+", sh):
+            k, n = map(int, sh.split("/"))
+            qc_todo = [t for i, t in enumerate(qc_todo) if i % n == k]
+        fixed = checked = 0
+        for bk, c in qc_todo:
+            if time.time() - start > minutes * 60:
+                break
+            f = root / bk["id"] / f"{c['n']}.json"
+            ch = load(f, None)
+            if not ch:
+                continue
+            if ch.get("qc"):
+                c["qc"] = 1
+                continue
+            bad = [l for l in ch["lines"] if l.get("en") and not l.get("fixed") and translate.suspicious(l["en"], l.get("zh"))]
+            try:
+                for i in range(0, len(bad), 20):
+                    part = bad[i:i + 20]
+                    res = translate.translate_lines(b0.http, [l["en"] for l in part], raise_error=True)
+                    for l, z in zip(part, res):
+                        if z and not translate.suspicious(l["en"], z):
+                            l["zh"] = z.strip()
+                            fixed += 1
+                    time.sleep(0.8)
+            except Exception as e:  # noqa: BLE001
+                print(f"  檢查翻譯時被擋：{e}", flush=True)
+                break
+            ch["qc"] = 1
+            c["qc"] = 1
+            checked += 1
+            f.write_text(json.dumps(ch, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        if checked:
+            print(f"檢查翻譯：查了 {checked} 章，重翻 {fixed} 句可疑的翻譯", flush=True)
     recount = bool(os.environ.get("RECOUNT"))  # 合併好幾台機器翻好的章之後，重算每章翻了多少
     for bk in books:
         tidy_zh(root, bk)
@@ -1377,6 +1415,8 @@ def main():
                 ch = load(root / bk["id"] / f"{c['n']}.json", {"lines": []})
                 c["done"] = round(sum(1 for l in ch["lines"] if l.get("zh")) / max(1, len(ch["lines"])), 2)
                 c["zh_title"] = ch.get("zh_title", "")
+                if ch.get("qc"):
+                    c["qc"] = 1
     (root / "index.json").write_text(json.dumps({"books": books}, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"小說：{len(books)} 本；這次翻了 {got} 句", flush=True)
 
