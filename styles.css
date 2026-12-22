@@ -1877,3 +1877,13 @@ body { font-size: 16.5px; line-height: 1.75; }
   background: linear-gradient(140deg, hsl(var(--bh) 50% 38%), hsl(calc(var(--bh) + 40) 55% 22%)); }
 .rd-txt b { color: #fff; font-size: 17px; line-height: 1.15; letter-spacing: .01em; overflow-wrap: anywhere; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .rd-cn { font-size: 1.05em; line-height: 1.9; letter-spacing: .02em; }
+/* 經典好書：匯入自己的書、改翻譯 */
+.bk-import { display: flex; align-items: center; gap: 14px; justify-content: space-between; background: var(--card); border: 1px solid var(--stroke); border-radius: 16px; padding: 14px 16px; margin: 0 0 14px; }
+.bk-import > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bk-import small { color: var(--muted); line-height: 1.5; }
+.bk-import .btn { flex: none; }
+@media (max-width: 520px) { .bk-import { flex-direction: column; align-items: stretch; } }
+.bk-edit-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.bk-editor { display: flex; flex-direction: column; gap: 6px; }
+.bk-editor textarea { width: 100%; font: inherit; font-size: 16px; padding: 10px; border-radius: 10px; border: 1px solid var(--stroke); background: var(--bg); color: var(--text); resize: vertical; }
+.bk-fixed { color: var(--accent); margin-left: 6px; }

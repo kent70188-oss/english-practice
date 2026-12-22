@@ -231,3 +231,8 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 
 - 穿裘皮的維納斯（Venus in Furs，古騰堡 #6852）：Fernanda Savage 英譯 1921 年出版，譯者生平查不到（可能是筆名）。美國已是公共領域；台灣著作權法第 32 條，別名或不具名著作保護到公開發表後 50 年（1971 年已過），使用者 2026-12-22 要求加入。如果之後查到譯者真名且 1976 年後才過世，要拿掉。
 - 不放：Fanny Hill（女主角 15 歲就有性情節）、The Romance of Lust、Laura Middleton、The Convent School、Josefine Mutzenbacher 等牽涉未成年人或亂倫性內容的書，使用者要求也不放。
+
+## 自己上傳的書（2026-12-22 使用者要求）
+- renderer/mybooks.js：匯入 txt／md／html／epub（用內建 DecompressionStream 解 zip）／pdf（pdf.js），切章（CHAPTER、羅馬數字等標題；每章最多 400 句）、切句，存在 IndexedDB「ep-mybooks」，不上傳。背景用 api.translateMany 一次 30 句翻成繁中（機器翻譯）。
+- 校正：讀書時打開中文按「修改翻譯」；自己上傳的書直接改在書裡（fixed），內建書的校正存在 kv「bkfix」（key：書:章:句），會跟著備份。
+- 翻譯品質：App 裡只能用機器翻譯；公共領域的書使用者可以叫我加進書庫，才會有審稿過的翻譯。測試：desktop/tests/_mybooks.mjs。

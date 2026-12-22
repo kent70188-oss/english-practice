@@ -26,6 +26,7 @@ import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
 import { weekReport } from './v7000.js';
 import { renderSpace, homeNewsCard, wsToday, wsStart } from './wordspace.js';
+import { initMyBooks, isMy, listMy, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate } from './mybooks.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
 const PDF_OPTS = {
@@ -904,6 +905,7 @@ function bookRead(b, at = bookPos()[b.id]) {
 }
 // 經典好書的分類：大類 → 小分類（沒有書的分類不會顯示）
 const BK_GROUPS = [
+  ['自己上傳', ['我上傳的書']],
   ['文學', ['經典小說', '短篇小說', '兒童文學與童話', '經典詩歌', '戲劇', '散文與隨筆']],
   ['神話與民間故事', ['神話與史詩', '民間故事與奇譚']],
   ['哲學與思想', ['東方經典與思想', '西方哲學', '宗教經典', '政治、經濟與社會', '科學經典']],
@@ -914,7 +916,7 @@ const BK_KINDS = BK_GROUPS.flatMap(([, ks]) => ks);
 const BK_REGIONS = ['中國', '日本・印度・亞洲', '歐洲', '美洲', '澳洲', '非洲與中東'];
 const BK_LEVELS = ['初級', '初中級', '中級', '中高級', '高級'];
 const bkKind = (b) => (BK_KINDS.includes(b.kind) ? b.kind : '經典小說');
-function bkGroupOf(kind) { return (BK_GROUPS.find(([, ks]) => ks.includes(kind)) || BK_GROUPS[0])[0]; }
+function bkGroupOf(kind) { return (BK_GROUPS.find(([, ks]) => ks.includes(kind)) || BK_GROUPS[1])[0]; }
 function bkFilt() { try { return JSON.parse(localStorage.getItem('ep-bk-filter') || '{}'); } catch { return {}; } }
 function bkSetFilt(o) { const f = { ...bkFilt(), ...o }; try { localStorage.setItem('ep-bk-filter', JSON.stringify(f)); } catch {} return f; }
 function bkMatch(b, f, q) {
@@ -946,6 +948,7 @@ function bkListHtml(books) {
   const chip = (attr, val, on, label) => `<button class="vid-chip" ${attr}="${esc(val)}" aria-pressed="${on}"><b>${label}</b></button>`;
   const favs = bkFavs().map((id) => books.find((b) => b.id === id)).filter(Boolean);
   return `${favs.length ? `<h3 class="bk-kind">我的書架<small>${favs.length} 本</small></h3><div class="vid-chips rd-strip bk-shelf">${favs.map((b) => `<button class="vid-chip" data-bk="${esc(b.id)}"><b>★ ${esc(b.zh)}</b><small>${pos[b.id]?.ch ? `讀了 ${bookRead(b, pos[b.id])}%` : '還沒開始'}</small></button>`).join('')}</div>` : ''}${recent.length ? `<h3 class="bk-kind">繼續閱讀</h3><div class="vid-chips rd-strip bk-recent">${recent.map((b) => `<button class="vid-chip" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><small>讀了 ${bookRead(b, pos[b.id])}%</small></button>`).join('')}</div>` : ''}
+    <div class="bk-import"><div><b>匯入自己的書</b><small>上傳英文原文（txt、epub、pdf、html、md），會自動翻成繁體中文，讀的時候可以自己改翻譯。書只存在這台裝置。</small></div><button class="btn accent" data-bkimport>＋ 匯入書籍</button><input type="file" id="bk-file" accept=".txt,.md,.epub,.pdf,.html,.htm,.xhtml,text/plain,application/epub+zip,application/pdf,text/html" hidden></div>
     <div class="bk-search"><input id="bk-q" type="search" placeholder="搜尋書名、作者（中英文都可以）" aria-label="搜尋書名或作者" value="${esc(BK.q || '')}" autocomplete="off"></div>
     <div class="vid-chips rd-strip bk-groups">${chip('data-bkgroup', '', !f.group, '全部')}${groups.map(([g, ks]) => chip('data-bkgroup', g, f.group === g, `${g}<span class="count">${books.filter((b) => ks.includes(bkKind(b))).length}</span>`)).join('')}</div>
     ${subs.length > 1 ? `<div class="vid-chips rd-strip bk-subs">${chip('data-bkkind', '', !f.kind, '全部')}${subs.map((k) => chip('data-bkkind', k, f.kind === k, `${k}<span class="count">${books.filter((b) => bkKind(b) === k).length}</span>`)).join('')}</div>` : ''}
@@ -954,7 +957,7 @@ function bkListHtml(books) {
       <label class="rd-pick">程度<select class="pick" id="bk-level" aria-label="程度"><option value="">全部程度</option>${BK_LEVELS.filter((l) => books.some((b) => b.level === l)).map((l) => `<option ${f.level === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <button class="btn subtle sm${bkSortZh() ? ' on' : ''}" data-bksort aria-pressed="${bkSortZh()}">${bkSortZh() ? '✓ ' : ''}中文翻得多的排前面</button></div>
     <div id="bk-results">${bkResults(books)}</div>
-    <p class="muted bk-note">這些都是版權已經過期（公共領域）的經典作品，可以合法免費閱讀；還有版權的書不能放進來。點句子看中文，反白單字查字典。</p>`;
+    <p class="muted bk-note">書庫裡的書都是版權已經過期（公共領域）的經典作品，可以合法免費閱讀；「自己上傳」的書只存在你的裝置裡，請只匯入你有權使用的檔案。點句子看中文，反白單字查字典。</p>`;
 }
 function bkChapterPick(b, n) {
   const at = bookPos()[b.id];
@@ -976,7 +979,7 @@ async function renderBooks(box, chips) {
     if (R.feed === 'books' && !$('#view-read').classList.contains('hidden')) renderRead();
     return;
   }
-  const books = BK.idx?.books || [];
+  const books = [...myCached(), ...(BK.idx?.books || [])];
   const pos = bookPos();
   let html;
   if (!BK.book) {
@@ -985,6 +988,7 @@ async function renderBooks(box, chips) {
     const b = BK.book;
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← 回到書單</button></div>
       <h2 class="bk-h">${esc(b.zh)}<small>${esc(b.title)}｜${esc(b.author)}</small></h2><p class="muted">${esc(b.desc)}</p>
+      ${b.my ? `<div class="infobar"><span class="ic">📥</span>自動翻譯進度 ${bookZh(b)}%${bookZh(b) < 100 ? (navigator.onLine ? '（打開 App 時會在背景繼續翻）' : '（沒有網路，連上網路後會繼續翻）') : ''}。中文是機器翻譯，點句子打開中文後，可以按「修改翻譯」自己校正。</div><button class="btn subtle sm" data-bkdel>🗑 刪除這本書</button>` : ''}
       <button class="btn subtle sm bk-fav${bkFavs().includes(b.id) ? ' on' : ''}" data-bkfav aria-pressed="${bkFavs().includes(b.id)}">${bkFavs().includes(b.id) ? '★ 已放進我的書架' : '☆ 放進我的書架'}</button>
       ${(() => {
         const at = pos[b.id], c = at?.ch && b.chapters.find((x) => x.n === at.ch);
@@ -997,7 +1001,7 @@ async function renderBooks(box, chips) {
   } else {
     const b = BK.book, c = BK.ch, d = BK.data;
     const body = !d ? '<p class="muted">載入章節中…</p>' : d.error ? `<p class="muted">${esc(d.error)}</p>`
-      : d.lines.map((l, i) => !l.en ? `<span class="rd-s rd-cn" data-bs="${i}">${esc(l.zh)}</span>${l.para ? '<span class="rd-pb"></span>' : ''}` : `<span class="rd-s" data-bs="${i}">${esc(l.en)} </span>${BK.open[i] ? `<span class="rd-zh">${esc(l.zh || '（這句還沒翻譯）')}${l.bh ? `<span class="rd-bh">白話：${esc(l.bh)}</span>` : ''}</span>` : ''}${l.para ? '<span class="rd-pb"></span>' : ''}`).join('');
+      : d.lines.map((l, i) => !l.en ? `<span class="rd-s rd-cn" data-bs="${i}">${esc(l.zh)}</span>${l.para ? '<span class="rd-pb"></span>' : ''}` : `<span class="rd-s" data-bs="${i}">${esc(l.en)} </span>${BK.open[i] ? bkZhHtml(l, i) : ''}${l.para ? '<span class="rd-pb"></span>' : ''}`).join('');
     const prev = b.chapters.find((x) => x.n === c.n - 1), next = b.chapters.find((x) => x.n === c.n + 1);
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← ${esc(b.zh)}的章節</button></div>
       ${bkChapterPick(b, c.n)}
@@ -1013,6 +1017,17 @@ async function renderBooks(box, chips) {
   $('#bk-region') && ($('#bk-region').onchange = (e) => (bkSetFilt({ region: e.target.value }), renderRead()));
   $('#bk-level') && ($('#bk-level').onchange = (e) => (bkSetFilt({ level: e.target.value }), renderRead()));
   ['.bk-groups', '.bk-subs'].forEach((sel) => { const on = $(`${sel} [aria-pressed="true"]`); if (on && on.offsetLeft + on.offsetWidth > on.parentElement.clientWidth) on.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+  $('#bk-file') && ($('#bk-file').onchange = async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    const btn = $('[data-bkimport]');
+    try {
+      const id = await importFile(f, (t) => { if (btn) { btn.disabled = true; btn.textContent = t; } });
+      BK.book = myCached().find((b) => b.id === id) || null;
+      bkSetFilt({ group: '自己上傳', kind: '' });
+      renderRead(); bkTop();
+    } catch (err) { toastError('匯入失敗：' + errMsg(err)); if (btn) { btn.disabled = false; btn.textContent = '＋ 匯入書籍'; } }
+  });
   $('#bk-q') && ($('#bk-q').oninput = (e) => { BK.q = e.target.value; const r = $('#bk-results'); if (r) r.innerHTML = bkResults(books); });
   $('#bk-chpick') && ($('#bk-chpick').onchange = (e) => e.target.value && bookOpen(+e.target.value));
   if (BK.ch && BK.data?.lines && !BK.reading) {
@@ -1020,16 +1035,31 @@ async function renderBooks(box, chips) {
     if (at?.ch === BK.ch.n && at.line > 0) $(`#read-body [data-bs="${at.line}"]`)?.classList.add('bk-mark');
   }
 }
+// 自己上傳的書翻譯有進度：書單或書的頁面上就更新（讀章節時不重畫，免得跳掉）
+let myTimer = 0;
+window.addEventListener('ep-mybooks', () => {
+  clearTimeout(myTimer);
+  myTimer = setTimeout(() => {
+    if (BK.book?.my) BK.book = myCached().find((b) => b.id === BK.book.id) || BK.book;
+    if (R.feed === 'books' && !BK.ch && !$('#view-read').classList.contains('hidden')) renderRead();
+  }, 1500);
+});
 // 今日名言「讀全文」：打開經典好書裡的那本書
 window.addEventListener('ep-open-book', async (e) => {
   showTab('read');
   R.feed = 'books';
   BK.ch = null;
   if (!BK.idx) { try { BK.idx = await bookJSON('index.json'); } catch { BK.err = '讀不到書單，請確認有網路。'; } }
-  BK.book = (BK.idx?.books || []).find((b) => b.id === e.detail) || null;
+  BK.book = [...myCached(), ...(BK.idx?.books || [])].find((b) => b.id === e.detail) || null;
   renderRead();
   bkTop();
 });
+// 中文翻譯（可以自己改）：內建書的校正存在 kv bkfix，自己上傳的書直接改在書裡
+function bkZhHtml(l, i) {
+  const fx = fixOf(BK.book.id, BK.ch.n, i);
+  const zh = fx || l.zh;
+  return `<span class="rd-zh">${esc(zh || '（這句還沒翻譯）')}${l.bh ? `<span class="rd-bh">白話：${esc(l.bh)}</span>` : ''}${fx || l.fixed ? '<small class="bk-fixed">（你校正過）</small>' : ''}<span class="bk-edit-row"><button class="btn subtle sm" data-bkedit="${i}">✏️ 修改翻譯</button></span></span>`;
+}
 function bookStop() {
   BK.reading = false;
   try { speechSynthesis.cancel(); } catch {}
@@ -1044,7 +1074,7 @@ async function bookOpen(n) {
   if (prevAt?.ch !== n) bookSave(b.id, { ch: n, line: 0, para: 0, pct: 0, text: '' });
   renderRead();
   bkTop();
-  try { BK.data = await bookJSON(`${b.id}/${n}.json`); } catch (e) { BK.data = { error: `讀不到這一章（${errMsg(e)}），請確認有網路，或先在「設定 → 離線使用」下載經典小說。` }; }
+  try { BK.data = isMy(b.id) ? await getMyChapter(b.id, n) : await bookJSON(`${b.id}/${n}.json`); } catch (e) { BK.data = { error: `讀不到這一章（${errMsg(e)}），請確認有網路，或先在「設定 → 離線使用」下載經典小說。` }; }
   if (BK.ch?.n === n) renderRead();
   const at = bookPos()[b.id];
   if (at?.ch === n && at.line > 0) {
@@ -1075,9 +1105,9 @@ async function bookReadFrom(i) {
   }
   if (BK.ch === ch) { BK.reading = false; const b = $('[data-bkread]'); if (b) b.textContent = '🔊 從這裡朗讀'; }
 }
-function bookClick(e) {
+async function bookClick(e) {
   const card = e.target.closest('[data-bk]');
-  if (card) { BK.book = (BK.idx?.books || []).find((b) => b.id === card.dataset.bk); BK.ch = null; renderRead(); return bkTop(); }
+  if (card) { BK.book = [...myCached(), ...(BK.idx?.books || [])].find((b) => b.id === card.dataset.bk); BK.ch = null; renderRead(); return bkTop(); }
   if (e.target.closest('[data-rdfull]')) { try { localStorage.setItem('ep-rd-full', rdFullPref() ? '0' : '1'); } catch {} renderRead(); return; }
   if (e.target.closest('[data-bkfav]')) { bkFavToggle(BK.book.id); renderRead(); return; }
   const gb = e.target.closest('[data-bkgroup]');
@@ -1087,6 +1117,39 @@ function bookClick(e) {
   if (e.target.closest('[data-bkclear]')) { BK.q = ''; bkSetFilt({ group: '', kind: '', region: '', level: '' }); renderRead(); return; }
   if (e.target.closest('[data-bksort]')) { try { localStorage.setItem('ep-bk-sort', bkSortZh() ? '' : 'zh'); } catch {} renderRead(); return; }
   if (e.target.closest('[data-bkback]')) { bookStop(); if (BK.ch) BK.ch = null; else BK.book = null; renderRead(); return bkTop(); }
+  const ed = e.target.closest('[data-bkedit]');
+  if (ed) {
+    const i = +ed.dataset.bkedit, l = BK.data.lines[i], box = ed.closest('.rd-zh');
+    const cur = fixOf(BK.book.id, BK.ch.n, i) || l.zh || '';
+    box.innerHTML = `<span class="bk-editor"><small class="muted">${esc(l.en)}</small><textarea rows="3" data-bkta="${i}" aria-label="修改中文翻譯">${esc(cur)}</textarea><span class="bk-edit-row"><button class="btn accent sm" data-bksave="${i}">儲存</button><button class="btn subtle sm" data-bkretr="${i}">重新自動翻譯</button><button class="btn subtle sm" data-bkcancel="${i}">取消</button></span></span>`;
+    box.querySelector('textarea').focus();
+    return;
+  }
+  const sv = e.target.closest('[data-bksave]');
+  if (sv) {
+    const i = +sv.dataset.bksave, ta = $(`[data-bkta="${i}"]`);
+    const d = await saveLine(BK.book.id, BK.ch.n, i, ta.value);
+    if (d) BK.data = d;
+    else if (!ta.value.trim()) { /* 清空＝還原成原本的翻譯 */ }
+    sv.closest('.rd-zh').outerHTML = bkZhHtml(BK.data.lines[i], i);
+    return;
+  }
+  const rt = e.target.closest('[data-bkretr]');
+  if (rt) {
+    const i = +rt.dataset.bkretr, ta = $(`[data-bkta="${i}"]`);
+    rt.disabled = true; rt.textContent = '翻譯中…';
+    try { ta.value = (await retranslate(BK.data.lines[i].en)) || ta.value; } catch { toastError('翻譯失敗，請確認有網路'); }
+    rt.disabled = false; rt.textContent = '重新自動翻譯';
+    return;
+  }
+  const cc = e.target.closest('[data-bkcancel]');
+  if (cc) { const i = +cc.dataset.bkcancel; cc.closest('.rd-zh').outerHTML = bkZhHtml(BK.data.lines[i], i); return; }
+  if (e.target.closest('[data-bkimport]')) { $('#bk-file')?.click(); return; }
+  const del = e.target.closest('[data-bkdel]');
+  if (del) {
+    if (!confirm(`要刪掉「${BK.book.zh}」嗎？這台裝置裡的原文和翻譯都會刪除。`)) return;
+    await deleteMy(BK.book.id); BK.book = null; renderRead(); return bkTop();
+  }
   const jb = e.target.closest('[data-bkjump]');
   if (jb) return bookOpen(+jb.dataset.bkjump);
   const chb = e.target.closest('[data-bkch]');
@@ -1118,7 +1181,7 @@ function bookClick(e) {
     BK.open[i] = !BK.open[i];
     const zh = s.nextElementSibling?.classList.contains('rd-zh') ? s.nextElementSibling : null;
     if (zh) zh.remove();
-    else { const l = BK.data.lines[i]; s.insertAdjacentHTML('afterend', `<span class="rd-zh">${esc(l.zh || '（這句還沒翻譯）')}${l.bh ? `<span class="rd-bh">白話：${esc(l.bh)}</span>` : ''}</span>`); }
+    else s.insertAdjacentHTML('afterend', bkZhHtml(BK.data.lines[i], i));
   }
 }
 // YouTube 官方頻道：用 YouTube 官方嵌入播放器在 App 裡播放（清單由自動更新從頻道的官方 RSS 抓）
@@ -3477,6 +3540,8 @@ document.addEventListener('keydown', (e) => {
 (async function init() {
   fillIcons();
   api = ctx.api = await ready;
+  initMyBooks(api, pdfjsLib);
+  listMy().then(() => { loadFixes(); setTimeout(translateLoop, 8000); }).catch(() => {});
   initDeskCloud();
   api.onProgress(setStatus);
   [state.catalog, state.history, state.settings, state.allProgress, state.book, state.vocab] = await Promise.all([
