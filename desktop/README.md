@@ -19,6 +19,7 @@
 - 手機上分頁、選項、記憶方式按鈕至少 44px 高；左右滑的選項列（試卷的考試分類等）不會再上下晃。
 - 設定的離線下載改成一個「全部下載」（顯示總大小、進度、可停止、全部刪除）。
 - 閱讀：文章列表改成跟影片一樣有預覽圖（自動更新從文章網頁讀圖片網址）；經典好書加上依分類配色的書封。
+- 聽力新增「深夜節目（18+）」分類：Sex With Emily、Sex and Psychology、Savage Lovecast、Where Should We Begin?、Modern Love、Laid Bare。
 - 聽力新增「母語人士節目」分類：NPR Up First、BBC Global News Podcast、Planet Money、Hidden Brain、Freakonomics Radio，TED Talks Daily 移到這裡。
 - 新書：湯姆叔叔的小屋、巴斯克維爾的獵犬、死魂靈、魯拜集、常識。
 - 版面第三版（使用者：Python 從零開始的版面最符合）：字大一點、按鈕變大、今日任務改成大勾勾清單；教學頁上面兩張卡改成整條大按鈕。

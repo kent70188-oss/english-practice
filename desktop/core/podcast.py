@@ -61,6 +61,12 @@ FEEDS = [
     {"id": "bbc-vocab", "group": "bbc", "name": "BBC Learning English Vocabulary（單字片語短課）", "level": "初中級", "url": "itunes-search:Learning English Vocabulary BBC|vocabulary"},
     {"id": "bbc-conv", "group": "bbc", "name": "BBC Learning English Conversations（日常會話）", "level": "中級", "url": "itunes-search:Learning English Conversations BBC|conversations"},
     {"id": "bbc-easy", "group": "bbc", "name": "BBC Learning Easy English（短、簡單）", "level": "初級", "url": "itunes-search:Learning Easy English BBC|easy english"},
+    {"id": "night-emily", "group": "night", "name": "Sex With Emily（性學家 Emily Morse 回答聽眾的性與感情問題）", "level": "18+", "url": "itunes-search:Sex With Emily|sex with emily"},
+    {"id": "night-lehmiller", "group": "night", "name": "Sex and Psychology Podcast（金賽研究所學者 Justin Lehmiller，用研究談性）", "level": "18+", "url": "itunes-search:Sex and Psychology Podcast Justin Lehmiller|sex and psychology"},
+    {"id": "night-savage", "group": "night", "name": "Savage Lovecast（Dan Savage 的老牌性與感情 call-in 節目）", "level": "18+", "url": "itunes-search:Savage Lovecast Dan Savage|savage lovecast"},
+    {"id": "night-perel", "group": "night", "name": "Where Should We Begin?（伴侶治療師 Esther Perel 的真實諮商錄音）", "level": "18+", "url": "itunes-search:Where Should We Begin Esther Perel|where should we begin"},
+    {"id": "night-modernlove", "group": "night", "name": "Modern Love（紐約時報：愛情與感情故事）", "level": "母語", "url": "itunes-search:Modern Love New York Times|modern love"},
+    {"id": "night-laidbare", "group": "night", "name": "Laid Bare（英國主持人 Oloni 聊性與感情，英式口語）", "level": "18+", "url": "itunes-search:Laid Bare Oloni|laid bare"},
     {"id": "nat-upfirst", "group": "native", "name": "NPR Up First（美國每日新聞重點，約 15 分鐘）", "level": "母語", "url": "itunes-search:Up First NPR|up first"},
     {"id": "nat-globalnews", "group": "native", "name": "BBC Global News Podcast（國際新聞，約 30 分鐘）", "level": "母語", "url": "itunes-search:Global News Podcast BBC World Service|global news podcast"},
     {"id": "nat-planetmoney", "group": "native", "name": "NPR Planet Money（用故事講經濟）", "level": "母語", "url": "itunes-search:Planet Money NPR|planet money"},
@@ -93,7 +99,7 @@ FEEDS = [
     {"id": "tofluency", "group": "general", "name": "To Fluency Podcast: English with Jack", "level": "中級", "url": "itunes:1561068311|To Fluency|fluency"},
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
 ]
-GROUPS = {"general": "英語 Podcast", "native": "母語人士節目", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}
+GROUPS = {"general": "英語 Podcast", "native": "母語人士節目", "night": "深夜節目（18+）", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}
 
 
 def resolve_url(http, spec):

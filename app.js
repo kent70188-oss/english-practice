@@ -448,11 +448,12 @@ const LISTEN_DESC = {
   general: '英語學習 Podcast。可以看逐字稿和中文翻譯、一字一字跟著反白；「全部下載這個節目」之後點開就能直接用。',
   au: '澳洲各方面：生活（醫療、租屋、工作、法律）、新聞、文化、原住民、澳洲口音和俚語。沒有逐字稿的集數，AI 會自動聽寫並對好每個字的時間。',
   native: '英語母語人士平常在聽的節目：新聞、經濟、心理學、演講，語速是正常速度、沒有特別放慢，適合中高級。沒有逐字稿的集數，AI 會自動聽寫並對好每個字的時間。',
+  night: '18 歲以上：母語人士聊兩性、感情、性的節目，內容直接、常有粗話和性相關用語，正常語速。聽到不懂的俚語可以反白查字典，粗話會有紅框提醒。',
   whv: '澳洲打工度假：簽證、找工作、88 天農場二簽、租屋、背包客和移居澳洲的真實經驗。沒有逐字稿的集數，AI 會自動聽寫並對好每個字的時間。',
   bbc: 'BBC Learning English 的節目，大部分有官方逐字稿。',
   voa: 'VOA Learning English（美國之音）：用較慢的語速和基本單字，內容屬於公共領域，大部分有官方逐字稿。',
 };
-const LISTEN_TITLE = { exam: '聽力測驗', general: '英語 Podcast', native: '母語人士節目', au: '澳洲 Podcast', whv: '澳洲打工度假', bbc: 'BBC Learning English', voa: 'VOA Learning English' };
+const LISTEN_TITLE = { exam: '聽力測驗', general: '英語 Podcast', native: '母語人士節目', night: '深夜節目（18+）', au: '澳洲 Podcast', whv: '澳洲打工度假', bbc: 'BBC Learning English', voa: 'VOA Learning English' };
 
 // ---------- 回到最上面（任何可以捲動的地方捲下去後，右下角出現按鈕） ----------
 let scrolled = null;
