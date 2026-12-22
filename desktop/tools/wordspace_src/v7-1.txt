@@ -1,0 +1,799 @@
+@ ability
+deck v7-1
+pos n.
+uk əˈbɪl.ə.ti
+us əˈbɪl.ə.t̬i
+zh 能力；才能
+en the power or skill to do something
+pre —
+root abil | 來自拉丁文 habilis「方便拿的、合適的」（habere「拿、有」）
+suf -ity | 名詞字尾，表示性質、狀態
+ety 拉丁文 habilitas → 古法文 ableté，14 世紀進入英文；拼字後來照拉丁文改回 ability。
+mem able（能夠的）＋ -ity（名詞）＝能力。同族：disability（失能）、enable（使能夠）。
+col the ability to do | 做……的能力
+col natural ability | 天生的才能
+col to the best of my ability | 盡我所能
+syn skill; capability; talent
+ant inability
+ex She has the {ability} to stay calm under pressure. | 她有在壓力下保持冷靜的能力。 | 工作：面試
+ex I'll do it to the best of my {ability}. | 我會盡我所能把它做好。 | 日常：承諾
+
+@ able
+deck v7-1
+pos adj.
+uk ˈeɪ.bəl
+us ˈeɪ.bəl
+zh 能夠的；有能力的
+en having the skill, power or chance to do something
+pre —
+root —
+suf —
+ety 古法文 (h)able，來自拉丁文 habilis「方便拿的、合適的」，14 世紀進入英文；在英文裡是一個完整的字，不拆。
+mem be able to＝can。字尾 -able（可以……的）就是從這個字變來的，例如 readable、washable。
+col be able to | 能夠
+col an able student | 能幹的學生
+col more than able | 綽綽有餘
+syn capable; competent
+ant unable
+ex Will you be {able} to come to the meeting tomorrow? | 你明天能來開會嗎？ | 工作：安排
+ex After three months, I was {able} to understand the locals. | 三個月後我就聽得懂當地人說話了。 | 日常：學英文
+
+@ about
+deck v7-1
+pos prep. / adv.
+uk əˈbaʊt
+us əˈbaʊt
+zh 關於；大約；到處
+en on the subject of; a little more or less than; in many places
+pre —
+root —
+suf —
+ety 古英文 onbutan，由 on「在」和 butan「在外面」組成，原意「在外圍」，後來發展出「關於、大約」。現代英文不拆。
+mem 繞在外圍（about）→ 在一件事周圍打轉＝關於；在數字周圍＝大約。
+col talk about | 談論
+col about ten minutes | 大約十分鐘
+col be about to | 正要……
+syn regarding; around; approximately
+ant exactly（大約↔剛好）
+ex What's the movie {about}? | 這部電影在講什麼？ | 日常：聊天
+ex The bus comes {about} every fifteen minutes. | 公車大約每十五分鐘一班。 | 日常：交通
+
+@ above
+deck v7-1
+pos prep. / adv. / adj.
+uk əˈbʌv
+us əˈbʌv
+zh 在……上方；超過；上述的
+en in or to a higher position; more than; mentioned earlier
+pre —
+root —
+suf —
+ety 古英文 abufan，由 a-（on）和 bufan「在上面」組成；屬日耳曼語系，現代英文不拆。
+mem 跟 below 相對。寫信或報告時 the above＝上面提到的。
+col above average | 高於平均
+col above all | 最重要的是
+col the above address | 上述地址
+syn over; higher than; beyond
+ant below; under
+ex Temperatures will be {above} 35 degrees this weekend. | 這個週末氣溫會超過 35 度。 | 日常：天氣
+ex Please send the form to the address {above}. | 請把表格寄到上述地址。 | 工作：信件
+
+@ abroad
+deck v7-1
+pos adv.
+uk əˈbrɔːd
+us əˈbrɑːd
+zh 在國外；到國外
+en in or to a foreign country
+pre —
+root —
+suf —
+ety 中古英文 a-（on）加 broad「寬廣的」，原意「到處散開」，15 世紀起才指「在國外」。
+mem 跑到寬廣（broad）的外面去＝出國。注意 go abroad 不加 to。
+col study abroad | 出國留學
+col go abroad | 出國
+col live abroad | 住在國外
+syn overseas
+ant at home; domestically
+ex Many Taiwanese students go {abroad} on a working holiday. | 很多台灣學生出國打工度假。 | 日常：留學
+ex It's my first time living {abroad}. | 這是我第一次住在國外。 | 日常：自我介紹
+
+@ across
+deck v7-1
+pos prep. / adv.
+uk əˈkrɒs
+us əˈkrɑːs
+zh 橫越；在對面；遍及
+en from one side to the other; on the other side of
+pre —
+root cross | 十字、交叉；經古諾斯語、古愛爾蘭語來自拉丁文 crux
+suf —
+ety 中古英文 a-（on）加 cross，原意「呈十字交叉」，後來指「橫越」。
+mem 像十字（cross）一樣橫過去。同族：crossroad（十字路口）。
+col across the road | 在馬路對面
+col walk across | 走過去
+col across Australia | 遍及全澳洲
+syn over; through; opposite
+ant along（沿著↔橫越）
+ex The supermarket is just {across} the street. | 超市就在對街。 | 日常：問路
+ex We drove {across} the country in two weeks. | 我們花兩週開車橫越這個國家。 | 日常：旅行
+
+@ act
+deck v7-1
+pos n. / v.
+uk ækt
+us ækt
+zh 行為；（戲劇的）幕；法案；行動；表演
+en something you do; to do something; to perform in a play or film
+pre —
+root act | 拉丁文 agere「做、推動」的過去分詞 actus
+suf —
+ety 拉丁文 actus「做出的事」，14 世紀經法文進入英文。
+mem act 同根字很多：action、active、actor、react（反應）、exact。
+col act quickly | 快速行動
+col an act of kindness | 善舉
+col act like | 表現得像……
+syn do; behave; perform
+ant —
+ex We need to {act} now before it's too late. | 我們必須現在行動，免得太遲。 | 日常：討論
+ex Stop {acting} like a child! | 別再表現得像小孩子了！ | 日常：家人
+
+@ action
+deck v7-1
+pos n.
+uk ˈæk.ʃən
+us ˈæk.ʃən
+zh 行動；動作；作用
+en the process of doing something; something done
+pre —
+root act | 拉丁文 agere「做」（actus）
+suf -ion | 名詞字尾，表示動作或結果
+ety 拉丁文 actio，14 世紀經古法文進入英文。
+mem act（做）＋ -ion（名詞）＝行動。電影導演喊的 Action! 就是「開始演」。
+col take action | 採取行動
+col an action movie | 動作片
+col in action | 在運作中、在行動中
+syn act; step; activity
+ant inaction
+ex The council promised to take {action} on the noise problem. | 市議會承諾會針對噪音問題採取行動。 | 新聞：地方
+ex I love {action} movies with car chases. | 我很愛有飛車追逐的動作片。 | 日常：聊電影
+
+@ actor
+deck v7-1
+pos n.
+uk ˈæk.tər
+us ˈæk.tɚ
+zh 演員
+en a person who performs in plays, films or TV shows
+pre —
+root act | 拉丁文 agere「做」（actus）
+suf -or | 拉丁文名詞字尾，表示「做……的人」
+ety 拉丁文 actor「做事的人」，16 世紀後專指演員。現在不分男女常都說 actor，actress 是女演員的舊說法。
+mem act（演）＋ -or（人）。同樣字尾：doctor、visitor。
+col a famous actor | 知名演員
+col a supporting actor | 配角
+col actor and director | 演員兼導演
+syn performer
+ant audience（演的人↔看的人）
+ex She wants to be an {actor} when she grows up. | 她長大想當演員。 | 日常：夢想
+ex The {actor} was born in Melbourne. | 這位演員在墨爾本出生。 | 日常：聊名人
+
+@ add
+deck v7-1
+pos v.
+uk æd
+us æd
+zh 加；增加；補充說
+en to put something with something else; to say more
+pre ad- | 拉丁文 ad-「朝向、加上」
+root d | 拉丁文 dare「給、放」
+suf —
+ety 拉丁文 addere「放上去、加上」，14 世紀進入英文。
+mem 把東西放（d）上去（ad）。名詞 addition、形容詞 additional。
+col add salt | 加鹽
+col add up | 加起來；說得通
+col add to | 增添
+syn include; put in; increase
+ant subtract; remove
+ex {Add} a pinch of salt and stir. | 加一小撮鹽再攪拌。 | 日常：做菜
+ex Is there anything you'd like to {add}? | 你還有什麼要補充的嗎？ | 工作：開會
+
+@ afraid
+deck v7-1
+pos adj.
+uk əˈfreɪd
+us əˈfreɪd
+zh 害怕的；恐怕（客氣地說壞消息）
+en feeling fear; used to say politely that something is bad news
+pre —
+root —
+suf —
+ety 原是動詞 affray「使驚嚇」的過去分詞（盎格魯法文 afrayer），一般認為和法蘭克語「和平」有關（意思是「打破平靜」），來源細節說法不一，所以不拆。
+mem I'm afraid... 不一定是害怕，常是客氣地說「恐怕……」。
+col be afraid of | 害怕……
+col I'm afraid not | 恐怕不行
+col afraid to do | 不敢做
+syn scared; frightened
+ant brave; unafraid
+ex Don't be {afraid} to ask questions. | 不要怕問問題。 | 日常：學習
+ex I'm {afraid} we're fully booked tonight. | 恐怕我們今晚都訂滿了。 | 工作：餐廳
+
+@ after
+deck v7-1
+pos prep. / conj. / adv.
+uk ˈɑːf.tər
+us ˈæf.tɚ
+zh 在……之後；追趕；以……命名
+en later than; following; because of
+pre —
+root —
+suf —
+ety 古英文 æfter，原本是 of（離開）的比較級，屬日耳曼語系；現代英文不拆。
+mem 時間上「之後」，名字上 named after＝以……命名。
+col after work | 下班後
+col look after | 照顧
+col named after | 以……命名
+syn later; following; behind
+ant before
+ex Let's grab a drink {after} work. | 下班後去喝一杯吧。 | 日常：同事
+ex Can you look {after} my dog this weekend? | 這個週末你能幫我照顧狗嗎？ | 日常：請託
+
+@ afternoon
+deck v7-1
+pos n.
+uk ˌɑːf.təˈnuːn
+us ˌæf.tɚˈnuːn
+zh 下午
+en the time between midday and evening
+pre —
+root —
+suf —
+ety 複合字：after「之後」＋ noon「中午」。noon 來自拉丁文 nona hora「第九個小時」，原指下午三點左右，後來才移到中午。
+mem 中午（noon）之後（after）。澳洲口語常說 arvo（下午）。
+col this afternoon | 今天下午
+col in the afternoon | 在下午
+col afternoon tea | 下午茶
+syn arvo（澳洲口語）
+ant morning
+ex I've got a job interview this {afternoon}. | 我今天下午有一個工作面試。 | 工作：求職
+ex The shop closes at four in the {afternoon}. | 這家店下午四點關門。 | 日常：購物
+
+@ again
+deck v7-1
+pos adv.
+uk əˈɡen
+us əˈɡen
+zh 再一次；又
+en one more time; back to how it was before
+pre —
+root —
+suf —
+ety 古英文 ongean「對著、回來」，屬日耳曼語系；against 也是同一個來源。現代英文不拆。
+mem 回來（again）再做一次。Sorry, could you say that again? 是最好用的一句。
+col once again | 再一次
+col again and again | 一再地
+col never again | 再也不
+syn once more
+ant —
+ex Sorry, could you say that {again}? | 抱歉，可以再說一次嗎？ | 日常：沒聽懂
+ex It's raining {again}! | 又下雨了！ | 日常：天氣
+
+@ age
+deck v7-1
+pos n. / v.
+uk eɪdʒ
+us eɪdʒ
+zh 年齡；時代；（動）變老
+en how old someone or something is; a period of history; to grow old
+pre —
+root —
+suf —
+ety 古法文 aage，來自通俗拉丁文 *aetaticum（拉丁文 aetas「年紀、一生」），13 世紀進入英文；在英文裡不拆。
+mem Stone Age（石器時代）的 age 是「時代」；What's your age? 太直接，問年紀常說 How old are you?
+col at the age of | 在……歲時
+col the same age | 同年紀
+col for ages | 好久
+syn era; period; grow old
+ant youth（老↔年輕）
+ex She started surfing at the {age} of six. | 她六歲開始衝浪。 | 日常：聊經歷
+ex I haven't seen you for {ages}! | 好久不見！ | 日常：打招呼
+
+@ ago
+deck v7-1
+pos adv.
+uk əˈɡəʊ
+us əˈɡoʊ
+zh 以前
+en before now
+pre —
+root go | 中古英文 agon「過去了」，是 go 的過去分詞
+suf —
+ety 中古英文 agon，由 a- 和 gon（go 的過去分詞）組成，意思是「已經過去了」。
+mem 時間「走掉了」（gone）。ago 放在時間後面：two years ago。
+col two years ago | 兩年前
+col a long time ago | 很久以前
+col not long ago | 不久前
+syn before; earlier
+ant later; from now
+ex I moved to Brisbane three months {ago}. | 我三個月前搬到布里斯本。 | 日常：自我介紹
+ex Not long {ago}, this area was a farm. | 不久以前，這一區還是農場。 | 日常：聊城市
+
+@ agree
+deck v7-1
+pos v.
+uk əˈɡriː
+us əˈɡriː
+zh 同意；意見一致；（食物）適合
+en to have the same opinion; to say yes to something
+pre a- | 來自拉丁文 ad-「朝向」
+root gree | 古法文 gré「喜好」，來自拉丁文 gratum「令人高興的」
+suf —
+ety 古法文 agreer「使高興、接受」（à gré「合意」），14 世紀進入英文。名詞 agreement（協議、同意）。
+mem 合（a）你的心意（gree）。同族：grateful、gratitude。
+col agree with | 同意（某人、某看法）
+col agree to | 同意（某提議）
+col agree on | 對……達成共識
+syn accept; consent
+ant disagree; refuse
+ex I totally {agree} with you. | 我完全同意你。 | 日常：討論
+ex Both sides {agreed} to sign the contract. | 雙方同意簽約。 | 工作：合約
+
+@ air
+deck v7-1
+pos n. / v.
+uk eər
+us er
+zh 空氣；天空；氣氛；（動）讓……通風
+en the gas we breathe; to let fresh air into a room
+pre —
+root —
+suf —
+ety 古法文 air，來自拉丁文 aer、希臘文 aēr，13 世紀進入英文；不拆。
+mem air 也能當動詞：air the room（讓房間通風）。
+col fresh air | 新鮮空氣
+col by air | 搭飛機
+col air conditioning | 冷氣
+syn atmosphere; sky
+ant —
+ex Let's open the window and get some fresh {air}. | 開窗戶透透氣吧。 | 日常：居家
+ex The package will be sent by {air}. | 包裹會用空運寄出。 | 日常：郵局
+
+@ airplane
+deck v7-1
+pos n.
+uk ˈeə.pleɪn
+us ˈer.pleɪn
+zh 飛機（美式；英式、澳洲多說 aeroplane 或 plane）
+en a vehicle with wings and engines that flies
+pre —
+root —
+suf —
+ety 複合字：air「空氣」＋ plane（來自法文 planer「滑翔」）。20 世紀初美國開始用 airplane，英國用 aeroplane。
+mem 在空中（air）滑翔的東西（plane）。日常最常直接說 plane。
+col get on a plane | 上飛機
+col by plane | 搭飛機
+col a paper airplane | 紙飛機
+syn aircraft; plane
+ant —
+ex The {plane} was delayed because of the storm. | 飛機因為暴風雨延誤了。 | 日常：機場
+ex The kids threw paper {airplanes} across the room. | 小孩在房間裡丟紙飛機。 | 日常：家庭
+
+@ airport
+deck v7-1
+pos n.
+uk ˈeə.pɔːt
+us ˈer.pɔːrt
+zh 機場
+en a place where planes take off and land
+pre —
+root —
+suf —
+ety 複合字：air「空氣」＋ port「港口」（拉丁文 portus），1919 年左右出現。
+mem 飛機的港口。同族：passport（通過港口的證件）、seaport。
+col at the airport | 在機場
+col airport shuttle | 機場接駁車
+col pick someone up from the airport | 去機場接人
+syn airfield
+ant —
+ex Can you pick me up from the {airport}? | 你可以來機場接我嗎？ | 日常：請託
+ex The {airport} shuttle leaves every 30 minutes. | 機場接駁車每 30 分鐘一班。 | 日常：交通
+
+@ allow
+deck v7-1
+pos v.
+uk əˈlaʊ
+us əˈlaʊ
+zh 允許；讓；預留（時間、錢）
+en to let someone do something; to make time or money available
+pre —
+root —
+suf —
+ety 古法文 alouer 有兩個來源混在一起：拉丁文 allocare「分配」和 allaudare「稱讚」，所以不照字面拆。
+mem allow sb to do＝讓某人做。allow time＝預留時間。名詞 allowance（零用錢、津貼）。
+col allow sb to do | 允許某人做
+col be not allowed | 不准
+col allow time for | 為……預留時間
+syn let; permit
+ant forbid; ban
+ex Dogs are not {allowed} on this beach. | 這個海灘禁止帶狗。 | 日常：規定
+ex {Allow} at least an hour to get to the airport. | 去機場至少要預留一個小時。 | 日常：交通
+
+@ almost
+deck v7-1
+pos adv.
+uk ˈɔːl.məʊst
+us ˈɑːl.moʊst
+zh 幾乎；差一點
+en nearly, but not completely
+pre —
+root —
+suf —
+ety 古英文 eallmæst，由 all「全部」＋ most「最多」組成，原意「大部分」。
+mem 幾乎全部（all + most），就是還差一點。
+col almost always | 幾乎總是
+col almost every day | 幾乎每天
+col almost finished | 快做完了
+syn nearly; practically
+ant completely; fully
+ex I'm {almost} finished. Give me five minutes. | 我快好了，再給我五分鐘。 | 工作：進度
+ex I {almost} missed the last train. | 我差一點錯過末班車。 | 日常：交通
+
+@ along
+deck v7-1
+pos prep. / adv.
+uk əˈlɒŋ
+us əˈlɑːŋ
+zh 沿著；一起；向前
+en following the length of something; with someone
+pre —
+root —
+suf —
+ety 古英文 andlang，由 and-「對著」＋ lang「長的」組成，意思是「順著長度方向」；現代英文不拆。
+mem 順著長長的（long）方向走。get along＝相處。
+col along the beach | 沿著海灘
+col come along | 一起來
+col get along with | 跟……相處
+syn beside; with
+ant across
+ex We walked {along} the beach at sunset. | 我們在夕陽下沿著海灘散步。 | 日常：旅行
+ex Do you get {along} with your housemates? | 你跟室友處得好嗎？ | 日常：室友
+
+@ already
+deck v7-1
+pos adv.
+uk ɔːlˈred.i
+us ɑːlˈred.i
+zh 已經；早就
+en before now or before a particular time
+pre —
+root —
+suf —
+ety 中古英文 all ready「完全準備好」，後來合成一個字，意思變成「已經」。
+mem 都（all）準備好了（ready）→ 已經。常和現在完成式一起用。
+col already done | 已經做好了
+col have already | 已經……了
+col It's already ten | 已經十點了
+syn by now; before
+ant not yet
+ex I've {already} paid the rent. | 我已經付房租了。 | 日常：租屋
+ex It's {already} dark at six. | 六點天就已經黑了。 | 日常：天氣
+
+@ also
+deck v7-1
+pos adv.
+uk ˈɔːl.səʊ
+us ˈɑːl.soʊ
+zh 也；而且
+en in addition; too
+pre —
+root —
+suf —
+ety 古英文 ealswa「完全這樣」，由 all＋so 組成；as 也是從這個字縮短來的。
+mem also 放在動詞前面、be 動詞後面：I also like... ／ She is also...
+col also known as | 又叫做
+col and also | 而且
+col not only... but also | 不但……而且
+syn too; as well; in addition
+ant —
+ex I speak Chinese and {also} a little Japanese. | 我會說中文，也會一點日文。 | 工作：面試
+ex The café is {also} open on Sundays. | 這家咖啡店星期天也有開。 | 日常：店家
+
+@ although
+deck v7-1
+pos conj.
+uk ɔːlˈðəʊ
+us ɑːlˈðoʊ
+zh 雖然；儘管
+en despite the fact that
+pre —
+root —
+suf —
+ety 中古英文由 all＋though 組成，加強 though「雖然」的語氣。
+mem 中文說「雖然……但是」，英文用 although 就不要再加 but。
+col although it was late | 雖然很晚了
+col although I tried | 雖然我試過
+col although true | 雖然沒錯
+syn though; even though
+ant —
+ex {Although} it was raining, we still went hiking. | 雖然在下雨，我們還是去健行了。 | 日常：週末
+ex {Although} the job is hard, the pay is good. | 雖然工作很辛苦，薪水很好。 | 工作：打工
+
+@ always
+deck v7-1
+pos adv.
+uk ˈɔːl.weɪz
+us ˈɑːl.weɪz
+zh 總是；一直
+en at all times; every time
+pre —
+root —
+suf -s | 古英文的副詞字尾（屬格），跟 sometimes、nowadays 的 -s 一樣
+ety 中古英文由 all＋way＋副詞字尾 -s 組成，原意「整條路上」→「一直」。
+mem 頻率副詞：always＞usually＞often＞sometimes＞never。
+col always on time | 總是準時
+col as always | 跟平常一樣
+col not always | 不一定
+syn every time; forever
+ant never
+ex He's {always} late for work. | 他上班總是遲到。 | 工作：同事
+ex I'll {always} remember this trip. | 我會一直記得這趟旅行。 | 日常：回憶
+
+@ angry
+deck v7-1
+pos adj.
+uk ˈæŋ.ɡri
+us ˈæŋ.ɡri
+zh 生氣的
+en feeling strong annoyance
+pre —
+root anger | 來自古諾斯語 angr「悲傷、苦惱」
+suf -y | 形容詞字尾
+ety 中古英文由 anger 加 -y 組成，原本意思是「令人苦惱的」，後來變成「生氣的」。
+mem be angry with sb（對人）、be angry about sth（對事）。
+col angry with | 對某人生氣
+col angry about | 對某事生氣
+col get angry | 生氣起來
+syn mad; annoyed; furious
+ant calm; pleased
+ex My boss got {angry} because I was late again. | 我又遲到，老闆生氣了。 | 工作：上班
+ex Customers are {angry} about the price rise. | 顧客對漲價很不滿。 | 新聞：消費
+
+@ animal
+deck v7-1
+pos n.
+uk ˈæn.ɪ.məl
+us ˈæn.ə.məl
+zh 動物
+en a living creature that is not a plant or a person
+pre —
+root anim | 拉丁文 anima「呼吸、生命、靈魂」
+suf -al | 名詞或形容詞字尾
+ety 拉丁文 animal「有呼吸的生物」，14 世紀進入英文。
+mem 有呼吸（anim）的東西。同根：animation（動畫，讓東西「活」起來）。
+col wild animals | 野生動物
+col animal lover | 愛護動物的人
+col farm animals | 家畜
+syn creature; beast
+ant plant
+ex Kangaroos are the most famous {animals} in Australia. | 袋鼠是澳洲最有名的動物。 | 日常：旅行
+ex Don't feed the wild {animals}. | 不要餵食野生動物。 | 日常：規定
+
+@ another
+deck v7-1
+pos adj. / pron.
+uk əˈnʌð.ər
+us əˈnʌð.ɚ
+zh 另一個；再一個
+en one more; a different one
+pre —
+root —
+suf —
+ety 中古英文 an other「一個別的」合成一個字。
+mem 單數用 another（an + other），複數用 other。another 後面接單數名詞。
+col another day | 改天
+col one another | 彼此
+col another one | 再一個
+syn one more; a different
+ant the same
+ex Could I have {another} coffee, please? | 可以再給我一杯咖啡嗎？ | 日常：點餐
+ex Let's talk about it {another} time. | 我們改天再聊這件事吧。 | 日常：聊天
+
+@ answer
+deck v7-1
+pos n. / v.
+uk ˈɑːn.sər
+us ˈæn.sɚ
+zh 答案；回答；（動）回答、接（電話）
+en a reply; to reply to a question, call or letter
+pre and- | 古英文 and-「對著、回應」
+root swer | 古英文 swerian「發誓、鄭重地說」（同 swear）
+suf —
+ety 古英文 andswaru「回話、答辯」，原本指法庭上對控告的回應；字裡的 w 後來不唸了。
+mem 對著（and-）說話（swer＝swear）就是回答。
+col answer the phone | 接電話
+col the right answer | 正確答案
+col answer a question | 回答問題
+syn reply; response
+ant question; ask
+ex Nobody {answered} when I called the office. | 我打去辦公室，沒有人接。 | 工作：電話
+ex I don't know the {answer} to that question. | 我不知道那個問題的答案。 | 日常：學習
+
+@ ant
+deck v7-1
+pos n.
+uk ænt
+us ænt
+zh 螞蟻
+en a very small insect that lives in large groups
+pre —
+root —
+suf —
+ety 古英文 æmette，屬日耳曼語系的本土字，後來縮短成 ant（方言還有 emmet）；不拆。
+mem 跟 aunt（阿姨）在美式英文唸法一樣，靠上下文分。
+col an ant nest | 蟻窩
+col bull ants | 鬥牛犬蟻（澳洲很兇的螞蟻）
+col ants in your pants | 坐立不安
+syn —
+ant —
+ex There are {ants} all over the kitchen bench. | 廚房檯面上到處都是螞蟻。 | 日常：居家
+ex Watch out for bull {ants}; they bite! | 小心鬥牛犬蟻，牠們會咬人！ | 日常：戶外
+
+@ apartment
+deck v7-1
+pos n.
+uk əˈpɑːt.mənt
+us əˈpɑːrt.mənt
+zh 公寓（美式；英式說 flat，澳洲常說 unit 或 apartment）
+en a set of rooms for living in, in a larger building
+pre a- | 來自拉丁文 ad-「朝向」
+root part | 拉丁文 pars「部分」
+suf -ment | 名詞字尾
+ety 法文 appartement，來自義大利文 appartamento（appartare「分開」），17 世紀進入英文；意思是「隔出來的一部分房間」。
+mem 從大樓分開（part）出來的一部分。澳洲廣告常寫 unit。
+col rent an apartment | 租公寓
+col a two-bedroom apartment | 兩房公寓
+col apartment building | 公寓大樓
+syn flat; unit
+ant house
+ex We share a two-bedroom {apartment} in the city. | 我們在市區合租一間兩房公寓。 | 日常：租屋
+ex The {apartment} is close to the train station. | 這間公寓離火車站很近。 | 日常：找房
+
+@ appear
+deck v7-1
+pos v.
+uk əˈpɪər
+us əˈpɪr
+zh 出現；似乎；出場
+en to start to be seen; to seem
+pre ap- | 拉丁文 ad-「朝向」（在 p 前變成 ap-）
+root pear | 拉丁文 parere「看得見、出現」
+suf —
+ety 拉丁文 apparere，經古法文 aparoir 在 13 世紀進入英文。
+mem 走向（ap）看得見（pear）的地方＝出現。名詞 appearance（外表、出現）。
+col appear on TV | 上電視
+col it appears that | 看來……
+col suddenly appear | 突然出現
+syn show up; seem
+ant disappear
+ex A kangaroo suddenly {appeared} on the road. | 一隻袋鼠突然出現在路上。 | 日常：開車
+ex It {appears} that the store is closed today. | 看來這家店今天沒開。 | 日常：購物
+
+@ apple
+deck v7-1
+pos n.
+uk ˈæp.əl
+us ˈæp.əl
+zh 蘋果
+en a round fruit with red, green or yellow skin
+pre —
+root —
+suf —
+ety 古英文 æppel，屬日耳曼語系的本土字，古時候泛指各種水果；不拆。
+mem the apple of my eye＝掌上明珠。Big Apple＝紐約。
+col an apple a day | 一天一蘋果
+col apple juice | 蘋果汁
+col the apple of sb's eye | 某人最疼愛的人
+syn —
+ant —
+ex We picked {apples} at an orchard in Tasmania. | 我們在塔斯馬尼亞的果園採蘋果。 | 工作：農場
+ex Her daughter is the {apple} of her eye. | 女兒是她的掌上明珠。 | 日常：家人
+
+@ area
+deck v7-1
+pos n.
+uk ˈeə.ri.ə
+us ˈer.i.ə
+zh 地區；面積；領域
+en a part of a place; the size of a surface; a subject
+pre —
+root —
+suf —
+ety 拉丁文 area「空地、平地」，16 世紀進入英文；不拆。
+mem area code＝區碼。in the area of＝在……領域。
+col in this area | 在這一區
+col area code | 區碼
+col a large area | 很大的面積
+syn region; zone; field
+ant —
+ex Are there any good cafés in this {area}? | 這一區有好的咖啡店嗎？ | 日常：問路
+ex My main {area} of interest is marketing. | 我主要感興趣的領域是行銷。 | 工作：面試
+
+@ arm
+deck v7-1
+pos n. / v.
+uk ɑːm
+us ɑːrm
+zh 手臂；（動）武裝
+en the part of the body from the shoulder to the hand; to give weapons to
+pre —
+root —
+suf —
+ety 「手臂」是古英文 earm，屬日耳曼語系；「武裝」來自拉丁文 arma「武器」，是另一個來源，剛好拼法一樣。兩者都不拆。
+mem arm in arm＝手挽著手；armed＝帶武器的。army（軍隊）是「武器」那一個。
+col arm in arm | 手挽著手
+col break an arm | 手臂骨折
+col armed police | 武裝警察
+syn limb; equip
+ant disarm（武裝↔解除武裝）
+ex I hurt my {arm} lifting heavy boxes. | 我搬重箱子傷到手臂。 | 工作：倉庫
+ex They walked {arm} in arm along the river. | 他們手挽著手沿著河散步。 | 日常：約會
+
+@ around
+deck v7-1
+pos prep. / adv.
+uk əˈraʊnd
+us əˈraʊnd
+zh 在……周圍；大約；到處
+en surrounding; approximately; in many places
+pre —
+root round | 古法文 ront，來自拉丁文 rotundus「圓的」
+suf —
+ety 中古英文 a-（on）加 round「圓」，原意「在一圈上」。
+mem 繞一圈（round）＝周圍；數字周圍＝大約。
+col around the world | 世界各地
+col around ten | 大約十點
+col look around | 四處看看
+syn about; approximately; nearby
+ant exactly（大約↔剛好）
+ex We travelled {around} Australia for a year. | 我們在澳洲各地旅行了一年。 | 日常：旅行
+ex I'll be there {around} six. | 我大概六點到。 | 日常：約時間
+
+@ arrive
+deck v7-1
+pos v.
+uk əˈraɪv
+us əˈraɪv
+zh 到達；（時刻）來臨
+en to reach a place; to come
+pre ar- | 拉丁文 ad-「朝向」（在 r 前變成 ar-）
+root rive | 拉丁文 ripa「河岸」
+suf —
+ety 通俗拉丁文 *arripare「靠岸」，經古法文 ariver 在 13 世紀進入英文；原意是船到了岸邊。
+mem 船靠到岸邊（ripa）就是到了。arrive at（小地方）、arrive in（城市、國家）。
+col arrive at the station | 到車站
+col arrive in Sydney | 到雪梨
+col arrive on time | 準時到
+syn reach; get to; come
+ant leave; depart
+ex What time does your flight {arrive}? | 你的班機幾點到？ | 日常：機場
+ex I {arrived} in Perth with only two hundred dollars. | 我到伯斯的時候身上只有兩百元。 | 日常：打工度假
+
+@ all
+deck v7-1
+pos adj. / pron. / adv.
+uk ɔːl
+us ɑːl
+zh 全部；所有的；完全
+en the whole amount; every one; completely
+pre —
+root —
+suf —
+ety 古英文 eall，屬日耳曼語系的本土字；也是 almost、also、always、already 的來源。不拆。
+mem all 開頭的字很多都是「all＋另一個字」：almost、also、always、although、already。
+col all day | 一整天
+col all right | 好、沒事
+col not at all | 一點也不；不客氣
+syn every; whole; entire
+ant none; nothing
+ex I worked {all} day and I'm exhausted. | 我做了一整天，累壞了。 | 工作：打工
+ex "Thanks!" "Not at {all}." | 「謝謝！」「不客氣。」 | 日常：道謝
