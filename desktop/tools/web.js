@@ -1,5 +1,6 @@
 // 手機版的小調整（不改電腦版程式）
 import { makeCloud } from './cloud.js';
+import { logAuto } from './updates.js';
 import './web_offline.js';
 const $ = (s, r = document) => r.querySelector(s);
 const mobile = () => matchMedia('(max-width: 760px)').matches;
@@ -368,10 +369,11 @@ function addBackupUi() {
 new MutationObserver(addBackupUi).observe(document.body, { childList: true, subtree: true });
 addBackupUi();
 
-// ---------- 「有更新」提示：每次打開 App，跟上次看過的比，列出這次新增／更新了哪些 ----------
+// ---------- 每次打開 App，跟上次比，把自動更新新增的東西記進首頁「最近更新」 ----------
 (async () => {
   const get = async (p) => { try { const r = await fetch(p, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch { return null; } };
   const [ai, words, upd, cat] = await Promise.all([get('data/podcast/ai.json'), get('data/words/index.json'), get('data/podcast/updated.json'), get('data/catalog.json')]);
+  if (!ai || !words || !upd || !cat) return; // 沒網路：不要把空的記下來
   const now = {
     sync: Object.keys(ai || {}).filter((k) => ai[k] === 'sync'),
     ai: Object.keys(ai || {}).filter((k) => ai[k] === 'ai'),
@@ -382,8 +384,7 @@ addBackupUi();
   let seen = null;
   try { seen = JSON.parse(localStorage.getItem('upd-seen2') || 'null'); } catch {}
   const save = () => { try { localStorage.setItem('upd-seen2', JSON.stringify(now)); } catch {} };
-  // 第一次打開：集數、考卷先記下來（不然會說「新增 300 集」），AI 對時和單字發音照實際數量告訴你
-  if (!seen) seen = { sync: [], ai: [], words: 0, eps: now.eps, papers: now.papers };
+  if (!seen) seen = now; // 第一次打開：先記下來，不然會說「新增 300 集」
   const fresh = (a, b) => { const s = new Set(b || []); return a.filter((x) => !s.has(x)); };
   const news = [];
   const newEps = fresh(now.eps, seen.eps);
@@ -400,15 +401,8 @@ addBackupUi();
   if (nSync) news.push(`${nSync} 集逐字稿用 AI 對好每個字的時間、補上片頭片尾`);
   if (nAi) news.push(`${nAi} 集原本沒有逐字稿的節目，AI 聽寫好了（有中文翻譯）`);
   if (now.words > seen.words) news.push(`${now.words - seen.words} 個單字新增真人發音（目前共 ${now.words} 個）`);
-  if (!news.length) return save();
-  const d = upd?.at ? new Date(upd.at) : null;
-  const ago = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000)); return m < 1 ? '剛剛' : m < 60 ? `${m} 分鐘前` : m < 1440 ? `${Math.round(m / 60)} 小時前` : `${Math.round(m / 1440)} 天前`; };
-  const when = d && !isNaN(d) ? `（最近一次自動更新：${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}）` : '';
-  const el = document.createElement('div');
-  el.className = 'upd-note';
-  el.innerHTML = `<div><b>最近更新</b>${upd?.at ? `<span class="muted upd-ago">自動更新 ${ago(upd.at)}有跑</span>` : ''}<ul>${news.map((n) => `<li>${n}</li>`).join('')}</ul><span class="muted">Podcast 清單上，對好時間的集數會標「逐字稿＋AI 對時」或「AI 逐字稿＋對時」。</span></div><button class="btn small">知道了</button>`;
-  el.querySelector('button').onclick = () => { save(); el.remove(); };
-  document.querySelector('#view-home')?.prepend(el);
+  save();
+  logAuto(upd?.at, news);
 })();
 
 // ---------- 保護資料：請瀏覽器永久保存；在 Safari 分頁裡打開時，提醒加到主畫面 ----------

@@ -246,6 +246,8 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - 測試：desktop/tests/_mybooks.mjs、_mybooks2.mjs、_aibook.mjs（AI 頁，用假的 Claude）、_safety.mjs（備份退回、慢網路）。
 
 ## 畫面規則（2026-12-22 使用者要求檢查冗餘）
+- 手機下方選單要大、可以左右滑（2026-12-22 使用者要求），不要再縮小塞成一排。
+- 首頁「最近更新」：renderer/updates.js。**每次改版或加內容，在 renderer/updates.json 最上面加一條**（`t` 用 UTC 時間、`text` 一句話，留最近 12 條）；新集數、考卷、單字發音由 web.js 比對後自動加，不用寫。
 - 選單 8 項；併在一起的頁面由 renderer/titletabs.js 在標題列切換（TAB_IN 記每一頁屬於哪個選單項）。新功能先放進現有頁面，不要多加選單項，也不要同一個入口放很多頁。
 - tests/_crawl.mjs：`EP_WEB=<建置資料夾> node tests/_crawl.mjs [desk] [分頁,…]`，每種按鈕點一次再往下一層，檢查錯誤、超出畫面、undefined、重複選項、太小的按鈕。
 - 時事 news.txt 每則以 `date ` 開頭切段，內容要 3～5 句，build_wordspace.py 會檢查。

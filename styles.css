@@ -1568,10 +1568,6 @@ mark { background: color-mix(in srgb, var(--accent) 16%, transparent); color: in
 .hm-next-desc { margin: 0 0 18px; color: var(--text-2); font-size: 15px; line-height: 1.7; }
 .hm-next .hm-go { width: 100%; height: 54px; font-size: 18px; border-radius: 18px; justify-content: center; }
 #hm-upd:empty { display: none; }
-#hm-upd .upd-note { margin: 0 0 16px; padding: 18px 22px; border-radius: 26px; border: 1px solid color-mix(in srgb, #f5b301 40%, var(--stroke)); background: radial-gradient(130% 150% at 0% 0%, rgba(245, 179, 1, .14), transparent 60%), var(--card); box-shadow: var(--lift); display: flex; gap: 12px; align-items: flex-start; }
-#hm-upd .upd-note b { color: #f5b301; font-size: 18px; font-weight: 800; }
-[data-theme="light"] #hm-upd .upd-note b, :root:not([data-theme="dark"]) #hm-upd .upd-note b { color: #9a6a00; }
-#hm-upd .upd-note ul { margin: 10px 0 6px; padding-left: 18px; line-height: 1.7; }
 @media (max-width: 760px) {
   .hm-hero { padding: 18px; border-radius: 24px; }
   .hm-big b { font-size: 54px; }
@@ -1620,7 +1616,14 @@ mark { background: color-mix(in srgb, var(--accent) 16%, transparent); color: in
   --bar-bg: rgba(24, 24, 27, .86);
   --grad: linear-gradient(180deg, #7dd8ff, #3fb2f2); --glow: 0 6px 16px rgba(63, 178, 242, .25);
 }
+/* 換主題色時，主要按鈕、進度卡、左上角圖示一起換（海洋藍用上面原本的漸層） */
+:root[data-color]:not([data-color="blue"]) {
+  --grad: linear-gradient(180deg, color-mix(in srgb, var(--accent) 86%, #fff), var(--accent)); --glow: 0 6px 16px color-mix(in srgb, var(--accent) 28%, transparent);
+  --hero-bg: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--accent) 18%, var(--card)) 0%, color-mix(in srgb, var(--accent) 7%, var(--card)) 45%, var(--card) 100%);
+  --logo: linear-gradient(145deg, color-mix(in srgb, var(--accent) 65%, #fff), var(--accent)); --on-logo: var(--on-accent);
+}
 body { font: 16px/1.7 var(--font); letter-spacing: .01em; }
+.setting a { color: var(--accent); }
 .main { background: var(--layer); border-color: var(--stroke); }
 .page-head h1, .ws-head h1 { font: 800 30px/1.3 var(--font-display); letter-spacing: .02em; }
 .hm-eyebrow { font-weight: 800; letter-spacing: .08em; }
@@ -1638,9 +1641,17 @@ body { font: 16px/1.7 var(--font); letter-spacing: .01em; }
 .hm-hero { background: var(--hero-bg); border-color: color-mix(in srgb, var(--accent) 22%, transparent); }
 .hm-big b { font-weight: 900; }
 .hm-ring-bg { stroke: var(--ring-track); }
-#hm-upd .upd-note { background: var(--upd-bg); border-color: color-mix(in srgb, var(--upd-c) 35%, transparent); }
-#hm-upd .upd-note b { color: var(--upd-c); letter-spacing: .04em; }
-#hm-upd .upd-ago { margin-left: 10px; font-size: 14px; }
+.upd-card { margin: 0 0 16px; padding: 20px; border: 1px solid color-mix(in srgb, var(--upd-c) 45%, transparent); border-radius: 22px; background: var(--upd-bg); box-shadow: var(--lift); }
+.upd-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.upd-h h2 { margin: 0; font: 800 21px/1.4 var(--font-display); letter-spacing: .04em; color: var(--upd-c); }
+.upd-h span, .upd-card small { font-size: 14px; color: var(--text-2); }
+.upd-card ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.upd-card li { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-top: 1px solid var(--stroke); font-size: 16px; line-height: 1.6; }
+.upd-card li:first-child { border-top: 0; }
+.upd-card li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.upd-card li small { flex: none; }
+.upd-card i { margin-right: 6px; padding: 1px 7px; border-radius: 99px; background: #d92d20; color: #fff; font: 700 12px/18px var(--font); }
+.upd-btn { min-height: 44px; margin-top: 4px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--card2); color: var(--accent); font: 600 16px var(--font); cursor: pointer; }
 .cat-bar { background: var(--ring-track); }
 .cat-card:active { transform: scale(.98); }
 /* 頻道、節目名稱不要被切掉 */
@@ -1654,7 +1665,7 @@ body { font: 16px/1.7 var(--font); letter-spacing: .01em; }
 /* 手機上方標題列、下方選單：毛玻璃；選到的選單圖示加圓角底色 */
 @media (max-width: 760px) {
   .appbar { background: var(--bar-bg); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); z-index: 20; }
-  .appbar-logo { background: linear-gradient(145deg, #7dd8ff, #1a8cf0); color: #fff; box-shadow: 0 4px 12px rgba(26, 140, 240, .4); }
+  .appbar-logo { background: var(--logo, linear-gradient(145deg, #7dd8ff, #1a8cf0)); color: var(--on-logo, #fff); box-shadow: var(--glow); }
   .nav { background: var(--bar-bg); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid var(--stroke); }
   .nav button { height: 62px; margin: 0; gap: 1px; border-radius: 0; font-size: 11.5px !important; color: var(--text-3); background: transparent !important; }
   .nav button .ic { width: 22px; height: 22px; padding: 4px 13px; border-radius: 14px; box-sizing: content-box; transition: background .2s; }

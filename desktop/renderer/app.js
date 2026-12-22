@@ -22,6 +22,7 @@ import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
 import { renderLessons } from './lessons.js';
 import { TAB_IN, titleTabs } from './titletabs.js';
+import { drawUpdates } from './updates.js';
 import { quoteHtml, quoteClick } from './quotes.js';
 import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
@@ -62,6 +63,9 @@ export function showTab(tab, { fromBack = false } = {}) {
     if (b.dataset.tab === (TAB_IN[tab] || tab)) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   }
+  // 手機下方選單可以左右滑：把目前這一項移到中間
+  const nav = $('#nav'), cur = $('#nav > [aria-current="page"]');
+  if (cur && nav.scrollWidth > nav.clientWidth) { const n = nav.getBoundingClientRect(), c = cur.getBoundingClientRect(); nav.scrollBy({ left: c.left + c.width / 2 - n.left - n.width / 2, behavior: 'smooth' }); }
   // 「查字典」和「背單字」共用同一個畫面
   const view = tab === 'dict' ? 'words' : tab;
   if (tab === 'dict') state.words.tab = 'dict';
@@ -111,7 +115,7 @@ function confirmLeave() {
 // ---------- 首頁「今日任務」：單字複習、聽一集或看一支影片、一課教學或句子複習 ----------
 const TASKS = [
   ['words', '背單字', '完成今天的複習和新字', 'space'],
-  ['listen', '聽一集或看一支影片', 'Podcast、邊聽邊讀、影片都算（聽滿 1 分鐘）', 'listen'],
+  ['listen', '聽一集或看一支影片', 'Podcast、閱讀、影片都算（聽滿 1 分鐘）', 'listen'],
   ['lesson', '一課教學或句子複習', '做完一課的小測驗，或複習到期的句子', 'lessons'],
 ];
 function todayHtml() {
@@ -152,7 +156,6 @@ function renderHome() {
   const nDone = TASKS.filter(([k]) => d[k]).length;
   const pct = Math.round((nDone / TASKS.length) * 100);
   const R = 52, C = 2 * Math.PI * R;
-  const upd = document.querySelector('.upd-note'); // 「上次打開之後的更新」放進首頁的「最近更新」
   $('#home-body').innerHTML = `
     <section class="hm-hero">
       <div class="hm-hero-txt"><span class="hm-eyebrow">今日進度</span>
@@ -161,13 +164,13 @@ function renderHome() {
       <svg class="hm-ring" viewBox="0 0 120 120" aria-label="今日任務完成 ${pct}%"><circle cx="60" cy="60" r="${R}" class="hm-ring-bg"/><circle cx="60" cy="60" r="${R}" class="hm-ring-fg" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle">${pct}%</text></svg>
     </section>
     <section class="hm-next" id="hm-next">${nextStepHtml(prog, papers, d, null)}</section>
+    <div id="hm-upd"></div>
     <div id="today-box">${todayHtml()}</div>
     <section class="hm-card hm-words hidden" id="hm-words"><div class="hm-sec-h"><h2>單字練習</h2><button class="hm-link" data-go="words">單字本</button></div><div class="hm-wnums"><div><b id="hmw-due">–</b><span>今天要複習</span></div><div><b id="hmw-new">–</b><span>今天的新字</span></div><div><b id="hmw-st">–</b><span>連續打卡</span></div></div><button class="btn accent big hm-go" data-hmws="0" id="hmw-go">開始背單字</button></section>
     <div id="hm-news"></div>
-    <div id="hm-upd"></div>
     <div id="home-quote">${quoteHtml()}</div>
     <details class="hm-week"><summary>這 7 天的學習報告</summary><div id="home-week"></div></details>`;
-  if (upd) $('#hm-upd').append(upd);
+  drawUpdates();
   wsToday().then((w) => {
     if (curTab !== 'home') return;
     const st = $('#hm-streak-txt');
@@ -333,6 +336,7 @@ $('#view-library').addEventListener('click', async (e) => {
       if (b) box.appendChild(b);
     }
   } catch {}
+  if (matchMedia('(pointer: coarse)').matches) return; // 手機的選單要左右滑，不能拖動
   let drag = null;
   for (const b of box.querySelectorAll('button[data-tab]')) {
     b.draggable = true;

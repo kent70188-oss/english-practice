@@ -18,8 +18,6 @@ html.web [data-trauto] { display: none !important; }
   .nav button[aria-current="page"]::before { left: 18px; right: 18px; top: 0; bottom: auto; width: auto; height: 3px; }
   .nav button .badge { display: block !important; position: absolute; top: 4px; right: 10px; font-size: 10px; }
   .nav .caret { display: none; }
-  .nav-sub { position: fixed; left: 8px; right: 8px; bottom: calc(66px + env(safe-area-inset-bottom)); margin: 0; flex-direction: row; flex-wrap: wrap; gap: 6px; padding: 10px; border: 1px solid var(--stroke); border-radius: 12px; background: var(--card); box-shadow: 0 8px 30px rgba(0,0,0,.18); z-index: 60; }
-  .nav-sub button { padding: 10px 14px !important; font-size: 15px !important; background: var(--layer); border-radius: 8px; flex: 1 0 auto; }
   .page { padding: 16px 14px 40px; }
   .page-head { flex-wrap: wrap; gap: 8px; }
   .page-head .actions { flex-wrap: wrap; }
@@ -27,8 +25,6 @@ html.web [data-trauto] { display: none !important; }
   input, select, textarea { font-size: 16px; } /* iPhone 點輸入框不會自動放大 */
 }
 @media (max-width: 760px) {
-  .nav-items button { flex: 1 1 0; min-width: 0; padding: 4px 0; font-size: 10.5px !important; letter-spacing: -.2px; }
-  .nav-items.bottom button { flex: 0 0 52px; }
   /* 單字、字典 */
   .words-page { position: relative; }
   .wl { width: 100% !important; max-width: none; min-width: 0; }
@@ -72,10 +68,6 @@ html.web #btn-full { display: none !important; }
 }
 html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty { display: none !important; }
 @media (max-width: 760px) {
-  .nav-sub { display: grid !important; grid-template-columns: repeat(3, 1fr); }
-  .nav-sub.hidden { display: none !important; }
-  .nav-sub button { all: unset; display: block; text-align: center; padding: 12px 4px !important; font-size: 15px !important; background: var(--layer); border-radius: 8px; cursor: pointer; }
-  .nav-sub button[aria-current="page"] { color: var(--accent); font-weight: 600; }
   .pod-info p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .pod-player { padding: 8px 10px; }
   .pod-player audio { min-width: 0; width: 100%; }
@@ -86,20 +78,21 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
 #nav-fab { display: none; }
 @media (max-width: 760px) {
   .nav { position: fixed; left: 0; right: 0; bottom: 0; transition: transform .25s ease, opacity .25s; }
-  .main { padding-bottom: calc(60px + env(safe-area-inset-bottom)); transition: padding .25s; }
+  .main { padding-bottom: calc(74px + env(safe-area-inset-bottom)); transition: padding .25s; }
   body.nav-hidden .nav { transform: translateY(110%); opacity: 0; pointer-events: none; }
   body.nav-hidden .main { padding-bottom: 0; }
-  body.nav-hidden .nav-sub { display: none !important; }
   #nav-fab { display: flex; flex-direction: column; align-items: center; justify-content: center; position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 49; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--accent); color: #fff; font: 600 11px/14px var(--font); box-shadow: 0 6px 18px rgba(0,0,0,.25); transform: scale(0); transition: transform .2s; }
   #nav-fab span { font-size: 20px; line-height: 20px; }
   body.nav-hidden #nav-fab { transform: scale(1); }
   body:has(#view-exam:not(.hidden)) #nav-fab, body:has(.v7-run:not(.hidden)) #nav-fab { display: none; }
-  .to-top { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .to-top { bottom: calc(94px + env(safe-area-inset-bottom)); }
   body.nav-hidden .to-top { bottom: calc(84px + env(safe-area-inset-bottom)); }
-  /* 下方選單：八項平均排滿，一次看得到全部，不用左右滑 */
-  .nav-items button { flex: 1 1 0 !important; min-width: 0 !important; padding: 6px 0 !important; font-size: 12px !important; }
-  .nav button .ic { width: 26px; height: 26px; }
-  .nav-items.bottom { flex: 0 0 12.5%; }
+  /* 下方選單：圖示和字放大，左右滑；最右邊露出半個，看得出後面還有 */
+  #nav { flex: 1 1 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+  #nav::-webkit-scrollbar { display: none; }
+  .nav-items.bottom { flex: 0 0 auto; border-left: 1px solid var(--stroke); } /* 設定固定在右邊 */
+  .nav-items button, .nav-items.bottom button { flex: 0 0 18vw !important; height: 72px; padding: 6px 0 !important; font-size: 15px !important; letter-spacing: 0; }
+  .nav button .ic { width: 36px; height: 36px; padding: 2px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .nav, #nav-fab { transition: none !important; } }
 @media (max-width: 760px) {
@@ -214,7 +207,7 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
 }
 /* 手機上不能自己跑語音辨識（由每 3 小時的自動更新用 AI 產生），不顯示那個按鈕和說明 */
 .tr-box p:has([data-trgen]), .tr-box p:has([data-trgen]) + p { display: none; }
-/* 首頁「有更新」提示 */
+/* 首頁上方的提醒（加到主畫面、備份） */
 .upd-note { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; border-radius: 10px;
   background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); font-size: 14px; }
 .upd-note > div { flex: 1; min-width: 0; }
