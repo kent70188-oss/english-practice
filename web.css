@@ -90,6 +90,7 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
   /* 下方選單：圖示和字放大，左右滑；最右邊露出半個，看得出後面還有 */
   #nav { flex: 1 1 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
   #nav::-webkit-scrollbar { display: none; }
+  #nav { overscroll-behavior-x: none; } /* 不要拉過頭 */
   .nav-items.bottom { flex: 0 0 auto; border-left: 1px solid var(--stroke); } /* 設定固定在右邊 */
   .nav-items button, .nav-items.bottom button { flex: 0 0 18vw !important; height: 72px; padding: 6px 0 !important; font-size: 15px !important; letter-spacing: 0; }
   .nav button .ic { width: 36px; height: 36px; padding: 2px 12px; }

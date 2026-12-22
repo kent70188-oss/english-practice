@@ -69,7 +69,14 @@ export function showTab(tab, { fromBack = false } = {}) {
   }
   // 手機下方選單可以左右滑：把目前這一項移到中間
   const nav = $('#nav'), cur = $('#nav > [aria-current="page"]');
-  if (cur && nav.scrollWidth > nav.clientWidth) { const n = nav.getBoundingClientRect(), c = cur.getBoundingClientRect(); nav.scrollBy({ left: c.left + c.width / 2 - n.left - n.width / 2, behavior: 'smooth' }); }
+  if (cur && nav.scrollWidth > nav.clientWidth) {
+    // 目標要夾在頭尾之間：iPhone 捲到負的位置會停在那裡，選單左邊空一塊
+    const n = nav.getBoundingClientRect(), c = cur.getBoundingClientRect(), max = nav.scrollWidth - nav.clientWidth;
+    const to = Math.min(max, Math.max(0, nav.scrollLeft + c.left + c.width / 2 - n.left - n.width / 2));
+    nav.scrollTo({ left: to, behavior: 'smooth' });
+    clearTimeout(nav._fix);
+    nav._fix = setTimeout(() => { if (nav.scrollLeft < 0 || nav.scrollLeft > max) nav.scrollLeft = to; }, 600);
+  }
   // 「查字典」和「背單字」共用同一個畫面
   const view = tab === 'dict' ? 'words' : tab;
   if (tab === 'dict') state.words.tab = 'dict';
