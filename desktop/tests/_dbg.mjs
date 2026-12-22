@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8823, r));
+const b = await chromium.launch();
+const page = await (await b.newContext()).newPage();
+await page.goto('http://localhost:8823/'); await page.waitForTimeout(4000);
+console.log(await page.evaluate(async () => { const { state } = await import('/ui.js'); return [state.corpus?.['cap-114']?.questions?.[7]?.slice(0, 60), Object.keys(JSON.parse(localStorage.getItem('ep-corpus-extra') || '{}'))]; }));
+const html = await page.evaluate(() => window.__occHtml('pocket'));
+console.log(html.match(/會考 114[\s\S]{0,400}/)?.[0].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').slice(0, 300));
+await b.close(); server.close();
