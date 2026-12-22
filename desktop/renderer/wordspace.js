@@ -1,7 +1,7 @@
 // 詞彙空間：日常用語和論文常見詞彙。每個字有英美音標、中英釋義、詞根詞綴、搭配、同反義、例句（tools/wordspace_src → wordspace.json）。
 // 記憶模式可以在同一輪裡隨時切換；照艾賓浩斯遺忘曲線排複習（當天、1、2、4、7、15、30 天）；完成每天的目標自動打卡。
 import { titleTabs } from './titletabs.js';
-import { ctx, $, esc, speak, markDaily } from './ui.js';
+import { ctx, $, esc, speak, sayBtn as mini, markDaily } from './ui.js';
 import { v7Data, setProgressSource, openScene } from './v7000.js';
 
 const DAYS = [0, 1, 2, 4, 7, 15, 30, 60]; // 升到第 k 階段後，隔幾天再複習（第 0 階段＝當天）
@@ -147,7 +147,7 @@ function voiceFor(accent) {
   } catch { return null; }
 }
 function say(text, accent) {
-  const v = accent ? voiceFor(accent) : null;
+  const v = accent === 'uk' ? voiceFor(accent) : null; // 美式：speak() 會先播真人或 AI 錄音，沒有錄音才用手機語音
   if (v) speak(text, { voice: v });
   else speak(text);
 }
@@ -193,7 +193,7 @@ function entryHtml(x, { hideDef = false } = {}) {
       <p class="ws-ety"><b>詞源</b>${esc(x.ety)}</p>
       <p class="ws-mem"><b>聯想記憶</b>${esc(x.mem)}</p>
     </section>
-    <section class="ws-sec"><h3>常見搭配</h3><ul class="ws-col">${x.col.map((c) => `<li><span>${esc(c[0])}</span><small>${esc(c[1])}</small></li>`).join('')}</ul></section>
+    <section class="ws-sec"><h3>常見搭配</h3><ul class="ws-col">${x.col.map((c) => `<li><span>${esc(c[0])} ${sayBtn(c[0])}</span><small>${esc(c[1])}</small></li>`).join('')}</ul></section>
     <section class="ws-sec ws-nyms">
       <div><h3>同義詞</h3><p>${x.syn.map((w) => `<span class="ws-chip">${esc(w)}</span>`).join('') || '—'}</p></div>
       <div><h3>反義詞</h3><p>${x.ant.map((w) => `<span class="ws-chip">${esc(w)}</span>`).join('') || '—'}</p></div>
@@ -490,7 +490,7 @@ function draw() {
 function cardHtml(it, x, mode) {
   const ipa = x.basic ? `<div class="ws-ipa center">${x.kk ? `<span>KK ${esc(x.kk)}</span>` : ''}<span>英式 ${sayBtn(x.h, '🔊', 'uk')}</span><span>美式 ${sayBtn(x.h, '🔊', 'us')}</span></div>`
     : `<div class="ws-ipa center"><span>英 /${esc(x.uk)}/ ${sayBtn(x.w, '🔊', 'uk')}</span><span>美 /${esc(x.us)}/ ${sayBtn(x.w, '🔊', 'us')}</span></div>`;
-  const answer = `<div class="ws-answer"><p class="ws-zh">${esc(x.zh)}</p>${x.en ? `<p class="ws-en">${esc(x.en)}</p>` : ''}${x.ex[0] ? `<p class="ws-ex-en">${exHtml(x.ex[0][0])}</p><p class="ws-ex-zh">${esc(x.ex[0][1])}</p>` : ''}</div>`;
+  const answer = `<div class="ws-answer"><p class="ws-zh">${esc(x.zh)}</p>${x.en ? `<p class="ws-en">${esc(x.en)}</p>` : ''}${x.ex[0] ? `<p class="ws-ex-en">${exHtml(x.ex[0][0])} ${sayBtn(exPlain(x.ex[0][0]))}</p><p class="ws-ex-zh">${esc(x.ex[0][1])}</p>` : ''}</div>`;
   if (mode === 'learn') return `<p class="ws-hint">新字：先讀一遍詞條，跟著唸，再看詞根怎麼組成。等一下會再考一次。</p>${entryHtml(x)}`;
   if (mode === 'flip') return `<div class="ws-flip${it.revealed ? ' back' : ''}" data-wsr="reveal" role="button" tabindex="0" aria-label="${it.revealed ? '' : '點一下翻面'}">
       <div class="ws-flip-front"><h2 class="ws-big">${esc(x.w)}</h2><span class="ws-pos">${esc(posText(x.pos))}</span>${ipa}${it.revealed ? '' : '<p class="ws-tap">點卡片翻面（或按空白鍵）</p>'}</div>
@@ -503,12 +503,12 @@ function cardHtml(it, x, mode) {
       ${it.revealed ? `${it.typed != null && it.typed !== '' ? `<p class="ws-typed ${it.typedOk ? 'ok' : 'bad'}">${it.typedOk ? '拼對了！' : `你拼的是 <s>${esc(it.typed)}</s>`}</p>` : ''}<h2 class="ws-big">${esc(x.w)}</h2>${ipa}${x.en ? `<p class="ws-en center">${esc(x.en)}</p>` : ''}` : ''}`;
   if (mode === 'listen') return `<button class="ws-listen" data-say="${esc(x.w)}" data-acc="${S.accent}" aria-label="再聽一次">🔊</button><p class="ws-q">聽發音，選出你聽到的字（可以再按喇叭）</p>${optsHtml(it, x)}${it.revealed ? answer : ''}`;
   if (mode === 'context' && it.exi < 0) return `<p class="ws-hint">這個字還沒有可以挖空的例句，先用「英→中」的方式。</p><h2 class="ws-big">${esc(x.w)}</h2>${ipa}${it.revealed ? answer : ''}`;
-  if (mode === 'context') { const e = x.ex[it.exi]; return `<p class="ws-cloze">${exHtml(e[0], !it.revealed)}</p><p class="ws-ex-zh center">${esc(e[1])}</p><p class="ws-q">根據上下文，空格要填哪個字？（可能要換成適當的形式）</p>${optsHtml(it, x)}${it.revealed ? answer : ''}`; }
+  if (mode === 'context') { const e = x.ex[it.exi]; return `<p class="ws-cloze">${exHtml(e[0], !it.revealed)}${it.revealed ? ` ${sayBtn(exPlain(e[0]))}` : ''}</p><p class="ws-ex-zh center">${esc(e[1])}</p><p class="ws-q">根據上下文，空格要填哪個字？（可能要換成適當的形式）</p>${optsHtml(it, x)}${it.revealed ? answer : ''}`; }
   if (mode === 'cover') return `<p class="ws-hint">釋義先遮起來：看單字和例句，主動回想意思，再點遮住的地方對答案。</p>${entryHtml(x, { hideDef: !it.revealed })}`;
   return '';
 }
 function optsHtml(it, x) {
-  return `<div class="ws-opts">${it.opts.map((w) => { let c = ''; if (it.revealed) c = w === x.w ? 'ok' : w === it.picked ? 'bad' : 'dim'; return `<button class="ws-opt ${c}" data-wsopt="${esc(w)}" ${it.revealed ? 'disabled' : ''}>${esc(w)}</button>`; }).join('')}</div>`;
+  return `<div class="ws-opts">${it.opts.map((w) => { let c = ''; if (it.revealed) c = w === x.w ? 'ok' : w === it.picked ? 'bad' : 'dim'; return it.revealed ? `<div class="ws-opt opt-done ${c}">${esc(w)}</div>` : `<button class="ws-opt" data-wsopt="${esc(w)}">${esc(w)}</button>`; }).join('')}</div>`;
 }
 function footHtml(it, mode) {
   if (mode === 'learn') return '<button class="btn accent big" data-wsr="learned">記住了，下一個</button>';
@@ -622,7 +622,7 @@ function onRunClick(e) {
   if (a === 'learned') return learned();
 }
 document.addEventListener('keydown', (e) => {
-  if (!run || $('#ws-run')?.classList.contains('hidden') || drawerWord) return;
+  if (!run || $('#ws-run')?.classList.contains('hidden') || $('#ws-run')?.style.display === 'none' || drawerWord) return;
   if (e.target.closest?.('input, textarea, select')) return;
   const it = curItem();
   if (!it) return;
@@ -647,8 +647,8 @@ export async function homeNewsCard(box) {
   box.innerHTML = `<section class="hm-card hm-news" data-wsnews="${D.news.indexOf(n)}" role="button" tabindex="0">
     <div class="hm-card-h"><h2>今日時事</h2><span class="hm-src">${esc(n.date.slice(5).replace('-', '/'))}</span></div>
     <p class="hm-news-title">${esc(n.topic)}</p>
-    ${n.story?.[0] ? `<p class="hm-news-lead">${esc(n.story[0][0])}</p>` : ''}
-    <p class="hm-news-key"><span>今天的表達</span><b>${esc(n.exp)}</b>${esc(n.zh)}</p>
+    ${n.story?.[0] ? `<p class="hm-news-lead">${esc(n.story[0][0])} ${mini(n.story[0][0])}</p>` : ''}
+    <p class="hm-news-key"><span>今天的表達</span><b>${esc(n.exp)} ${mini(n.exp.split(' / ')[0])}</b>${esc(n.zh)}</p>
     <button class="btn gray hm-go" data-wsnews="${D.news.indexOf(n)}">看內容（中英對照）</button>
   </section>`;
 }
@@ -676,7 +676,7 @@ function openNews(i) {
 }
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-wsnews]');
-  if (!b || e.target.closest('[data-say]')) return;
+  if (!b || e.target.closest('[data-say]') || (!e.target.closest('button') && getSelection().toString().trim())) return; // 正在反白查字，不要打開
   await load();
   openNews(+b.dataset.wsnews);
 });

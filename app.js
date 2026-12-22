@@ -20,7 +20,7 @@ import {
 import { keyNote, keyOf, scanPos, SECTIONS } from './keys.js';
 import { planAnswerRows, shiftOf } from './answerrows.js';
 import { GRAMMAR } from './grammar.js';
-import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, setStatus, toastError, fmtTime, pct, icon, fillIcons, applyTheme, applyColor, speak, englishVoices, dailyGet, markDaily, isSeen, markSeen, trackDone, statAdd } from './ui.js';
+import { sayBtn, nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, setStatus, toastError, fmtTime, pct, icon, fillIcons, applyTheme, applyColor, speak, englishVoices, dailyGet, markDaily, isSeen, markSeen, trackDone, statAdd } from './ui.js';
 import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wordTimes, alignWords, extraLines } from './align.js';
 import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
@@ -741,7 +741,7 @@ function renderArticle(box, f) {
   const ep = R.ep;
   const t = R.tr;
   const body = !t ? '<p class="muted">載入文章中…</p>' : t.error ? `<p class="muted">${esc(t.error)}</p>`
-    : t.lines.map((l, i) => l.ad ? '' : `<span class="rd-s" data-rs="${i}">${esc(l.en)} </span>${R.open[i] ? `<span class="rd-zh">${esc(l.zh || '（還沒有翻譯）')}</span>` : ''}${l.para || (i + 1) % 4 === 0 ? '<span class="rd-pb"></span>' : ''}`).join('');
+    : t.lines.map((l, i) => l.ad ? '' : `<span class="rd-s" data-rs="${i}">${esc(l.en)} </span>${R.open[i] ? `<span class="rd-zh">${sayBtn(l.en)} ${esc(l.zh || '（還沒有翻譯）')}</span>` : ''}${l.para || (i + 1) % 4 === 0 ? '<span class="rd-pb"></span>' : ''}`).join('');
   const eps = R.data[R.feed]?.episodes || [];
   const cur = eps.findIndex((x) => x.audio === ep.audio);
   box.innerHTML = `<div class="ls-top"><button class="btn subtle bk-back" data-rback>← 回到文章列表</button></div>
@@ -802,7 +802,7 @@ async function readClick(e) {
     R.open[i] = !R.open[i];
     const zh = s.nextElementSibling?.classList.contains('rd-zh') ? s.nextElementSibling : null;
     if (zh) zh.remove();
-    else s.insertAdjacentHTML('afterend', `<span class="rd-zh">${esc(R.tr.lines[i].zh || '（還沒有翻譯）')}</span>`);
+    else s.insertAdjacentHTML('afterend', `<span class="rd-zh">${sayBtn(R.tr.lines[i].en)} ${esc(R.tr.lines[i].zh || '（還沒有翻譯）')}</span>`);
     return;
   }
   const epb = e.target.closest('[data-rep]');
@@ -1050,7 +1050,7 @@ window.addEventListener('ep-open-book', async (e) => {
 function bkZhHtml(l, i) {
   const fx = fixOf(BK.book.id, BK.ch.n, i);
   const zh = fx || l.zh;
-  return `<span class="rd-zh"${zh ? '' : ' data-wait="1"'}>${esc(zh || '（這句還沒翻譯）')}${l.bh ? `<span class="rd-bh">白話：${esc(l.bh)}</span>` : ''}${fx || l.fixed ? '<small class="bk-fixed">（你校正過）</small>' : ''}<span class="bk-edit-row"><button class="btn subtle sm" data-bkedit="${i}">✏️ 修改翻譯</button></span></span>`;
+  return `<span class="rd-zh"${zh ? '' : ' data-wait="1"'}>${l.en ? sayBtn(l.en) + ' ' : ''}${esc(zh || '（這句還沒翻譯）')}${l.bh ? `<span class="rd-bh">白話：${esc(l.bh)}</span>` : ''}${fx || l.fixed ? '<small class="bk-fixed">（你校正過）</small>' : ''}<span class="bk-edit-row"><button class="btn subtle sm" data-bkedit="${i}">✏️ 修改翻譯</button></span></span>`;
 }
 function bookStop() {
   BK.reading = false;

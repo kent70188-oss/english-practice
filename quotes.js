@@ -167,7 +167,7 @@ function sheetHtml() {
     <p class="qt-src">— ${esc(x.who)}，${esc(x.src)}</p>
     <div class="qt-act"><button class="btn subtle sm" data-qsay>🔊 聽這句</button>${st?.book ? `<button class="btn subtle sm" data-qbook="${esc(st.book)}">📖 讀全文</button>` : ''}</div>
     <h3 class="qs-h">由來 The Story<button class="btn subtle sm" data-qzh>${sheetZh ? '只看英文' : '顯示中文'}</button></h3>
-    ${st ? `<div class="qs-story">${st.s.map(([en, zh]) => `<p><span class="qs-en" data-qsent="${esc(en)}">${esc(en)}</span>${sheetZh ? `<span class="qs-zh">${esc(zh)}</span>` : ''}</p>`).join('')}</div>` : ''}
+    ${st ? `<div class="qs-story">${st.s.map(([en, zh]) => `<p><span class="qs-en" data-qsent="${esc(en)}">${esc(en)} <button class="say-mini" data-speak="${esc(en)}" aria-label="聽這句">🔊</button></span>${sheetZh ? `<span class="qs-zh">${esc(zh)}</span>` : ''}</p>`).join('')}</div>` : ''}
     <h3 class="qs-h">小知識</h3><p class="qs-bg">${esc(x.bg)}</p>
     <h3 class="qs-h">重點字</h3><div class="qt-words">${x.w.map(([a, b]) => `<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('')}</div>
     ${sameBook.length ? `<h3 class="qs-h">${st?.book && sameBook.some(([y]) => storyOf(y.q)?.book === st.book) ? '同一本書的其他名言' : `${esc(x.who)}的其他名言`}</h3><div class="qs-list qs-same qs-book">${sameBook.map(([y, i]) => qsItem(y, i)).join('')}</div>` : ''}

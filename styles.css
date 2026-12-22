@@ -374,7 +374,7 @@ dialog input, dialog select, dialog textarea { font-weight: 400; padding: 7px 10
 .coach .demo.ok { background: var(--ok); color: #fff; } .coach .demo.bad { background: var(--bad); color: #fff; }
 
 /* ---------- 長按／反白翻譯 ---------- */
-.pop { position: fixed; z-index: 300; width: 380px; max-height: 70vh; overflow: auto; background: var(--card); color: var(--text); border: 1px solid var(--stroke); border-radius: 12px; box-shadow: 0 16px 48px rgba(0, 0, 0, .3); padding: 16px 18px; font-size: 15px; line-height: 24px; }
+.pop { position: fixed; z-index: 1100; width: 380px; max-height: 70vh; overflow: auto; background: var(--card); color: var(--text); border: 1px solid var(--stroke); border-radius: 12px; box-shadow: 0 16px 48px rgba(0, 0, 0, .3); padding: 16px 18px; font-size: 15px; line-height: 24px; }
 .pop .pw { display: flex; align-items: center; gap: 8px; }
 .pop .pw b { font: 600 26px/34px var(--font-display); }
 .pop .pph { color: var(--text-2); font-size: 13px; }
@@ -1351,7 +1351,7 @@ mark { background: color-mix(in srgb, var(--accent) 16%, transparent); color: in
 .ws-opt.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
 .ws-opt.bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
 .ws-opt.dim { opacity: .45; }
-.ws-run-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; position: sticky; bottom: 0; padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 30%); }
+.ws-run-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; position: sticky; bottom: 0; padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 10px); }
 .ws-run-foot > .btn { min-width: 240px; justify-content: center; }
 .ws-run-foot .btn small { font-weight: 400; font-size: 12px; opacity: .75; }
 .ws-rate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
@@ -1855,3 +1855,15 @@ details.set-more > .setting-list, details.set-more > .links { margin: 0 12px 12p
 .off-auto input { width: 20px; height: 20px; accent-color: var(--accent); }
 @media (max-width: 760px) { select.pick { min-height: 40px; } }
 @media (max-width: 760px) { .ep-desc summary { min-height: 44px; display: flex; align-items: center; } }
+
+/* 例句旁邊的小喇叭（ui.js 的 sayBtn）；手機上看起來小，但可以點的範圍有 44px */
+.say-mini { position: relative; border: 0; background: transparent; color: inherit; cursor: pointer; padding: 2px 4px; font-size: 15px; line-height: 1; border-radius: 4px; vertical-align: middle; }
+.say-mini::after, .ws-say::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+.ws-say { position: relative; }
+.say-mini:hover { background: var(--subtle-2); }
+/* 答完的選項、教學例句：可以反白查字 */
+.opt-done, .ls-ex { user-select: text; -webkit-user-select: text; }
+.opt-done { cursor: auto; }
+.ws-opt.opt-done { display: flex; align-items: center; justify-content: center; text-align: center; }
+.dr-opt.opt-done { text-align: center; }
+.v7-opt.opt-done { display: flex; align-items: center; }

@@ -265,6 +265,16 @@ function speakTts(t, { voice } = {}, rate) {
   } catch {}
 }
 
+// 例句旁邊的小喇叭：任何頁面放 sayBtn(英文) 就能聽，不用另外接事件（capture：不會順便觸發外面的卡片）
+export const sayBtn = (text) => `<button class="say-mini" data-speak="${esc(String(text ?? '').replace(/_{2,}|＿+/g, ' … '))}" aria-label="聽這句">🔊</button>`;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('[data-speak]');
+  if (!b) return;
+  e.stopPropagation();
+  e.preventDefault();
+  speak(b.dataset.speak);
+}, true);
+
 // 點到 data-open 的連結就用瀏覽器開啟
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-open]');

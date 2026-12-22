@@ -1,6 +1,6 @@
 // 單字／片語：左邊列表（分單字、片語兩頁），右邊像字典一樣的詞條（內建離線字典立即顯示＋牛津用法）
 import { titleTabs } from './titletabs.js';
-import { ctx, state, $, esc, icon, speak, errMsg, paperLabel, navPush, navBack, nav } from './ui.js';
+import { sayBtn, ctx, state, $, esc, icon, speak, errMsg, paperLabel, navPush, navBack, nav } from './ui.js';
 import { occurrences, scan, missing, scannable, scanAll } from './corpus.js';
 import { slangHtml } from './slang_warn.js';
 import { startWords } from './wordspace.js';
@@ -268,7 +268,7 @@ function entryHtml(v) {
     if (isPhrase(v.word) && offZh) zh = offZh + (g.length ? `<div class="pos-block" style="margin-top:-6px"><span class="muted" style="font-size:13px">Google 翻譯：${esc(g.map((x) => x.terms.slice(0, 3).join('、')).join('；'))}</span></div>` : '');
     else if (g.length) zh = g.map((x) => `<div class="pos-block"><span class="pos">${esc(x.pos)}</span><div class="zh-def">${esc(x.terms.join('、'))}</div></div>`).join('');
     else if (y.length) zh = y.map((x) => `<div class="pos-block"><span class="pos">${esc(x.pos)}</span><ol class="senses">${x.meanings.map((m) => `<li><div class="zh-def">${esc(m)}</div></li>`).join('')}</ol></div>`).join('');
-    else if (cam.length) zh = cam.map((c) => `<div class="pos-block"><span class="pos">${esc(c.pos)}</span><ol class="senses">${limit(c.senses, 3).map((x) => `<li><div class="zh-def">${esc(x.zh || x.def)}</div>${x.examples?.length ? `<ul class="exs">${x.examples.map((e) => `<li>${esc(e.en)}<span class="zh">${esc(e.zh)}</span></li>`).join('')}</ul>` : ''}</li>`).join('')}</ol></div>`).join('');
+    else if (cam.length) zh = cam.map((c) => `<div class="pos-block"><span class="pos">${esc(c.pos)}</span><ol class="senses">${limit(c.senses, 3).map((x) => `<li><div class="zh-def">${esc(x.zh || x.def)}</div>${x.examples?.length ? `<ul class="exs">${x.examples.map((e) => `<li>${esc(e.en)} ${sayBtn(e.en)}<span class="zh">${esc(e.zh)}</span></li>`).join('')}</ul>` : ''}</li>`).join('')}</ol></div>`).join('');
     else if (offZh) zh = offZh;
     else if (d.zh?.short) zh = `<div class="zh-def">${esc(d.zh.short)}</div>`;
     if (offZh && zh !== offZh) zh += `<details class="off-more"><summary>內建字典的解釋</summary>${offZh}</details>`;
@@ -279,7 +279,7 @@ function entryHtml(v) {
           .map(
             (s) => `<li>${s.grammar || s.label ? `<span class="gram">${esc([s.grammar, s.label].filter(Boolean).join(' '))}</span>` : ''}${s.patterns?.map((p) => `<span class="pattern">${esc(p)}</span>`).join('') || ''}
             <div class="zh-def" style="font-size:16px">${esc(s.def_zh || s.def)}</div>${s.def_zh ? `<div class="en-def">${esc(s.def)}</div>` : ''}
-            ${s.examples?.length ? `<ul class="exs">${s.examples.slice(0, 2).map((x, i) => `<li>${esc(x)}${s.examples_zh?.[i] ? `<span class="zh">${esc(s.examples_zh[i])}</span>` : ''}</li>`).join('')}</ul>` : ''}</li>`
+            ${s.examples?.length ? `<ul class="exs">${s.examples.slice(0, 2).map((x, i) => `<li>${esc(x)} ${sayBtn(x)}${s.examples_zh?.[i] ? `<span class="zh">${esc(s.examples_zh[i])}</span>` : ''}</li>`).join('')}</ul>` : ''}</li>`
           )
           .join('')}</ol></div>`
       )
@@ -302,7 +302,7 @@ function entryHtml(v) {
     <div class="hint-line"><span class="ic">${icon('info')}</span>按住任何英文字可以查意思，反白一句話可以看翻譯。</div>
     ${body}
     ${occHtml(v)}
-    ${v.seen.length ? `<div class="section-title">你在錯題中看到</div><ul class="seen" style="padding-left:18px">${v.seen.map((s) => `<li>${highlight(s.stem, v.word)} <span class="muted">（${esc(s.src)}，<a href="#" data-paper="${esc(s.paperId)}" data-q="${s.q}">看原卷</a>）</span></li>`).join('')}</ul>` : ''}
+    ${v.seen.length ? `<div class="section-title">你在錯題中看到</div><ul class="seen" style="padding-left:18px">${v.seen.map((s) => `<li>${highlight(s.stem, v.word)} ${sayBtn(s.stem)} <span class="muted">（${esc(s.src)}，<a href="#" data-paper="${esc(s.paperId)}" data-q="${s.q}">看原卷</a>）</span></li>`).join('')}</ul>` : ''}
     ${v.confused.size ? `<div class="section-title">容易搞混的字</div><div class="confused">${[...v.confused].map((c) => `<button class="chip" data-word="${esc(key(c))}">${esc(c)}</button>`).join('')}</div>` : ''}
     <div class="dict-src">字典資料：${[...links, wikLink].join('、')}、Free Dictionary API、Datamuse、內建 ECDICT${d?.fetchedAt ? `　${new Date(d.fetchedAt * 1000).toLocaleDateString('zh-TW')} 更新，每 30 天自動重新查一次` : ''}　<a href="#" data-act="refresh">現在重新查詢</a></div>
   </div>`;
@@ -328,7 +328,7 @@ function openDictHtml(d) {
     h += `<div class="section-title">維基詞典 Wiktionary（開放授權）</div>${wk
       .map((b) => `<div class="pos-block"><span class="pos">${esc(b.pos)}</span><ol class="senses">${b.defs
         .slice(0, 5)
-        .map((x) => `<li><div class="zh-def" style="font-size:16px">${esc(x.def_zh || x.def)}</div>${x.def_zh ? `<div class="en-def">${esc(x.def)}</div>` : ''}${x.examples?.length ? `<ul class="exs">${x.examples.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}</li>`)
+        .map((x) => `<li><div class="zh-def" style="font-size:16px">${esc(x.def_zh || x.def)}</div>${x.def_zh ? `<div class="en-def">${esc(x.def)}</div>` : ''}${x.examples?.length ? `<ul class="exs">${x.examples.map((e) => `<li>${esc(e)} ${sayBtn(e)}</li>`).join('')}</ul>` : ''}</li>`)
         .join('')}</ol></div>`)
       .join('')}`;
   const chips = (arr) => arr.map((x) => `<button class="chip" data-word="${esc(x)}" data-adhoc="1">${esc(x)}</button>`).join('');
@@ -359,7 +359,7 @@ function occHtml(v) {
       .map((o) => {
         const q = o.kind === '題目' ? questionText(o) : null;
         return `<li><div class="occ-head"><b>${esc(o.label)}</b><span>${o.kind === '文章' ? `第 ${o.qs?.length > 1 ? `${o.qs[0]}～${o.qs[o.qs.length - 1]}` : o.q} 題的閱讀文章` : `第 ${o.q} 題`}</span></div>
-          ${q ? `${q.cloze ? `<div class="occ-kind">${q.stem ? '克漏字／文意選填（文章裡的空格）' : '克漏字／文意選填（考卷檔案裡讀不到空格那一句，只列選項）'}</div>` : ''}${q.stem ? `<div class="occ-text">${markHit(around(q.stem, o.hit), o.hit)}</div>` : ''}${optsHtml(q.opts, o.hit)}` : `<div class="occ-text">${markHit(around(o.text, o.hit), o.hit)}</div>`}</li>`;
+          ${q ? `${q.cloze ? `<div class="occ-kind">${q.stem ? '克漏字／文意選填（文章裡的空格）' : '克漏字／文意選填（考卷檔案裡讀不到空格那一句，只列選項）'}</div>` : ''}${q.stem ? `<div class="occ-text">${markHit(around(q.stem, o.hit), o.hit)} ${sayBtn(around(q.stem, o.hit))}</div>` : ''}${optsHtml(q.opts, o.hit)}` : `<div class="occ-text">${markHit(around(o.text, o.hit), o.hit)} ${sayBtn(around(o.text, o.hit))}</div>`}</li>`;
       })
       .join('')}</ul>
     ${occ.length > 12 ? `<button class="more-btn" data-act="occ-all">${w.occAll ? '只看前 12 筆' : `顯示全部 ${occ.length} 筆`}</button>` : ''}`;
@@ -509,7 +509,7 @@ function renderFlash(list) {
     <div class="flash"><div class="fw">${esc(v.word)}</div><button class="icon-btn" style="margin:6px auto 0" data-act="say" aria-label="聽發音">${icon('speaker')}</button>
       ${
         f.reveal
-          ? `<div class="fz">${zh.map(esc).join('<br>') || esc(d?.oxford?.[0]?.senses?.[0]?.def || '沒有字典資料')}</div>${ex ? `<div class="fe">${esc(ex.en)}${ex.zh ? '<br>' + esc(ex.zh) : ''}</div>` : ''}
+          ? `<div class="fz">${zh.map(esc).join('<br>') || esc(d?.oxford?.[0]?.senses?.[0]?.def || '沒有字典資料')}</div>${ex ? `<div class="fe">${esc(ex.en)} ${sayBtn(ex.en)}${ex.zh ? '<br>' + esc(ex.zh) : ''}</div>` : ''}
              <div class="row"><button class="btn big" data-act="flash-no">還不熟</button><button class="btn accent big" data-act="flash-yes">記住了</button></div>`
           : `<p class="muted" style="margin-top:14px">先想想這個字是什麼意思，再按下面的按鈕。</p><div class="row"><button class="btn accent big" data-act="flash-show">看意思</button></div>`
       }</div></div>`;

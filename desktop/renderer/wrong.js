@@ -1,7 +1,7 @@
 // 錯題：一個列表＋練習。連續答對 2 次就算學會。
 import { GRAMMAR } from './grammar.js';
 import { CATEGORIES } from './parser.js';
-import { ctx, state, $, esc, icon, paperLabel } from './ui.js';
+import { sayBtn, ctx, state, $, esc, icon, paperLabel } from './ui.js';
 
 let deps = { openPaper: () => {}, updateBadges: () => {} };
 export function initWrong(d) {
@@ -104,7 +104,7 @@ document.addEventListener('click', (e) => {
 function stemHtml(it) {
   const { stem } = textOf(it);
   if (!stem) return `<p class="wstem muted">這題是文章裡的填空題，沒有獨立的題目句子。</p>`;
-  return `<p class="wstem">${esc(stem)}</p>`;
+  return `<p class="wstem">${esc(stem)} ${sayBtn(stem)}</p>`;
 }
 
 export function renderWrong() {

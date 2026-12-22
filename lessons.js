@@ -31,7 +31,7 @@ function reviewHtml() {
   rv.opts ||= shuffle([c.en, ...shuffle(Object.keys(P.cards).filter((e) => e !== c.en)).slice(0, 3)]);
   return `<div class="ls-top"><button class="btn subtle sm" data-rvend>← 結束複習</button><span class="muted">第 ${rv.i + 1}／${rv.queue.length} 句</span></div>
     <article class="ls-lesson"><p class="muted">這句中文的英文是？</p><h2 class="rv-zh">${esc(c.zh)}</h2>
-    <div class="ls-opts">${rv.opts.map((o) => `<button class="ls-opt${rv.ans == null ? '' : o === c.en ? ' right' : o === rv.ans ? ' wrong' : ''}" data-rv="${esc(o)}" ${rv.ans == null ? '' : 'disabled'}>${esc(o)}</button>`).join('')}</div>
+    <div class="ls-opts">${rv.opts.map((o) => (rv.ans == null ? `<button class="ls-opt" data-rv="${esc(o)}">${esc(o)}</button>` : `<div class="ls-opt opt-done${o === c.en ? ' right' : o === rv.ans ? ' wrong' : ''}">${esc(o)}</div>`)).join('')}</div>
     ${rv.ans == null ? '' : `<p class="ls-why ${rv.ans === c.en ? 'ok' : 'bad'}">${rv.ans === c.en ? '答對了！' : '答錯了，正確的是上面綠色那句。'}<button class="btn subtle sm" data-say="${esc(c.en)}">🔊 再聽一次</button></p><button class="btn accent" data-rvnext>下一句</button>`}</article>`;
 }
 
@@ -131,7 +131,7 @@ function drillHtml() {
   return `<div class="ls-top"><button class="btn subtle sm" data-drend>← 結束</button><span class="muted">${name}　第 ${drill.i + 1}／${drill.queue.length} 題</span></div>
     <article class="ls-lesson dr"><button class="dr-play" data-say="${esc(q.say)}" aria-label="再聽一次">🔊</button>
       <p class="muted dr-hint">${drill.type === 'num' ? '聽一段話，選出你聽到的數字（可以重複聽）' : '聽一個字，選出你聽到的是哪一個（可以重複聽）'}</p>
-      <div class="dr-opts">${q.opts.map((o) => `<button class="dr-opt ${done ? (o === q.ans ? 'right' : o === drill.ans ? 'wrong' : 'dim') : ''}" data-drpick="${esc(o)}" ${done ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+      <div class="dr-opts">${q.opts.map((o) => (done ? `<div class="dr-opt opt-done ${o === q.ans ? 'right' : o === drill.ans ? 'wrong' : 'dim'}">${esc(o)}</div>` : `<button class="dr-opt" data-drpick="${esc(o)}">${esc(o)}</button>`)).join('')}</div>
       ${done ? `<div class="dg-fb ${drill.ans === q.ans ? 'ok' : 'bad'}"><b>${drill.ans === q.ans ? '✓ 答對了！' : `✗ 正確答案是「${esc(q.ans)}」`}</b><span>${drill.type === 'num' ? `剛剛說的是：${esc(q.say)}` : `${esc(q.tip)}。可以按下面兩個字比較看看。`}</span>
         ${drill.type === 'pair' ? `<span class="dr-cmp">${q.opts.map((o) => `<button class="btn subtle sm" data-say="${esc(o)}">🔊 ${esc(o)}</button>`).join('')}</span>` : ''}</div>
         <button class="btn accent" data-drnext>${drill.i + 1 < drill.queue.length ? '下一題' : '看結果'}</button>` : ''}
@@ -221,7 +221,7 @@ function renderLesson(box) {
   const l = allLessons().find((x) => x.id === open);
   if (!l) return (open = null), renderLessons();
   order[l.id] ||= l.quiz.map((q) => shuffle(q.opts.map((_, i) => i)));
-  const ex = (e) => `<button class="ls-ex" data-say="${esc(e[0])}"><span class="ls-en">${esc(e[0])}</span><span class="ls-zh">${esc(e[1])}</span><span class="ls-spk" aria-hidden="true">🔊</span></button>`;
+  const ex = (e) => `<div class="ls-ex" role="button" tabindex="0" data-say="${esc(e[0])}"><span class="ls-en">${esc(e[0])}</span><span class="ls-zh">${esc(e[1])}</span><span class="ls-spk" aria-hidden="true">🔊</span></div>`;
   const answered = Object.keys(quiz).length;
   const right = l.quiz.filter((q, i) => quiz[i] === q.ans).length;
   const all = allLessons();
@@ -233,7 +233,7 @@ function renderLesson(box) {
     ${l.tip ? `<p class="ls-tip">💡 ${esc(l.tip)}</p>` : ''}
     <section class="ls-quiz"><h3>小測驗</h3>${l.quiz.map((q, i) => {
       const a = quiz[i];
-      return `<div class="ls-q"><p><b>${i + 1}.</b> ${esc(q.q)}</p><div class="ls-opts">${order[l.id][i].map((k) => `<button class="ls-opt${a == null ? '' : k === q.ans ? ' right' : k === a ? ' wrong' : ''}" data-q="${i}" data-o="${k}" ${a == null ? '' : 'disabled'}>${esc(q.opts[k])}</button>`).join('')}</div>${a == null ? '' : `<p class="ls-why ${a === q.ans ? 'ok' : 'bad'}">${a === q.ans ? '答對了！' : '答錯了。'}${esc(q.why)}</p>`}</div>`;
+      return `<div class="ls-q"><p><b>${i + 1}.</b> ${esc(q.q)}</p><div class="ls-opts">${order[l.id][i].map((k) => (a == null ? `<button class="ls-opt" data-q="${i}" data-o="${k}">${esc(q.opts[k])}</button>` : `<div class="ls-opt opt-done${k === q.ans ? ' right' : k === a ? ' wrong' : ''}">${esc(q.opts[k])}</div>`)).join('')}</div>${a == null ? '' : `<p class="ls-why ${a === q.ans ? 'ok' : 'bad'}">${a === q.ans ? '答對了！' : '答錯了。'}${esc(q.why)}</p>`}</div>`;
     }).join('')}
     ${answered === l.quiz.length ? `<p class="ls-result">這課答對 ${right}／${l.quiz.length} 題。${right === l.quiz.length ? '全部答對，太棒了！' : '答錯的地方可以回去看說明再練一次。'}</p><div class="ls-nav"><button class="btn sm" data-lsretry>再練一次</button>${all[idx + 1] ? `<button class="btn accent sm" data-ls="${esc(all[idx + 1].id)}">下一課：${esc(all[idx + 1].title)}</button>` : ''}</div>` : ''}
     </section></article>`;
@@ -242,7 +242,7 @@ function renderLesson(box) {
 document.addEventListener('click', (e) => {
   if (!e.target.closest('#lessons-body')) return;
   const s = e.target.closest('[data-say]');
-  if (s) return speak(s.dataset.say);
+  if (s) return s.matches('.ls-ex') && getSelection().toString().trim() ? undefined : speak(s.dataset.say); // 正在反白查字，不要唸
   const dr = e.target.closest('[data-drill]');
   if (dr) return startDrill(dr.dataset.drill, dr.dataset.drcat || '');
   if (e.target.closest('[data-drend]')) return (drill = null), renderLessons();
@@ -330,4 +330,8 @@ document.addEventListener('click', (e) => {
     renderLessons();
     window.scrollTo(0, y);
   }
+});
+// 例句整塊可以點來聽，用鍵盤也可以
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.ls-ex')) e.preventDefault(), speak(e.target.dataset.say);
 });

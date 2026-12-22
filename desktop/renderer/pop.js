@@ -1,10 +1,10 @@
 // 按住英文字不放 → 單字卡（中文、用法、例句）；用滑鼠反白一段話 → 整段翻譯
-import { ctx, state, $, esc, icon, speak, errMsg, navPush, navBack } from './ui.js';
+import { ctx, state, $, esc, icon, sayBtn, speak, errMsg, navPush, navBack } from './ui.js';
 import { slangHtml } from './slang_warn.js';
 
-const AREAS = '#view-wrong, #view-words .entry, #result-pane, #wrong-body, #pdf-pages .textLayer, #view-listen .tr-lines, #view-listen .pod-info, #flyout .zh-pass, #flyout .zh-q, #flyout .essay-card';
-// 反白翻譯：整個內容區都可以（輸入框除外）
-const SELECT_AREAS = '.quote-sheet, main, .main, #pdf-pages, #result-pane, .page, .entry, #v7-run';
+const AREAS = '#view-wrong, #view-words .entry, #result-pane, #wrong-body, #pdf-pages .textLayer, #view-listen .tr-lines, #view-listen .pod-info, #flyout .zh-pass, #flyout .zh-q, #flyout .essay-card, #view-home, #view-space, #view-lessons, #view-read, #v7-run, #ws-run, #ws-drawer, #quote-sheet';
+// 蓋在頁面上面的畫面（背單字、完整詞條、名言由來）：跳去看完整解釋時要先收起來
+const OVERLAYS = '#v7-run, #ws-run:not(.hidden), #ws-drawer.open, #quote-sheet';
 const pop = () => $('#pop');
 let timer = null;
 let start = null;
@@ -14,15 +14,17 @@ let pressedWord = null;
 // 寫考卷時（還沒交卷）不給任何翻譯或查字提示，跟真的考試一樣；交卷後才開放
 function examLocked(el) {
   if (el.closest('#view-exam') && state.cur && !state.cur.submitted) return true;
-  // 單字測驗：還沒作答前不給翻譯（不然等於直接看答案），答完才開放
+  // 單字測驗、背單字：還沒作答前不給翻譯（不然等於直接看答案），答完才開放
+  if (el.closest('#ws-run')?.querySelector('.ws-run-foot [data-wsr="reveal"]')) return true;
   const ov = el.closest('#v7-run');
   return !!(ov && ov.querySelector('.v7-q') && !ov.querySelector('[data-v7="next"]'));
 }
 function inArea(el) {
-  return el && el.closest && el.closest(AREAS) && !el.closest('#pop') && !examLocked(el);
+  return el && el.closest && el.closest(AREAS) && !el.closest('#pop, button, input, textarea, select') && !examLocked(el);
 }
+// 反白翻譯：App 裡每個地方都可以（輸入框、選單除外）
 function inSelectArea(el) {
-  return el && el.closest && el.closest(SELECT_AREAS) && !el.closest('#pop, input, textarea, select, .nav') && !examLocked(el);
+  return el && el.closest && !el.closest('#pop, input, textarea, select, .nav') && !examLocked(el);
 }
 
 function wordAt(x, y) {
@@ -112,7 +114,7 @@ function card(word, w, off, d, loading) {
     ${senses
       .map(
         (s) => `<div class="pdef">${s.patterns?.[0] ? `<b>${esc(s.patterns[0])}</b><br>` : ''}<span class="en">${esc(s.def)}</span>${s.def_zh ? `<br>${esc(s.def_zh)}` : ''}
-        ${s.examples?.[0] ? `<div class="pex">${esc(s.examples[0])}${s.examples_zh?.[0] ? `<span>${esc(s.examples_zh[0])}</span>` : ''}</div>` : ''}</div>`
+        ${s.examples?.[0] ? `<div class="pex">${esc(s.examples[0])} ${sayBtn(s.examples[0])}${s.examples_zh?.[0] ? `<span>${esc(s.examples_zh[0])}</span>` : ''}</div>` : ''}</div>`
       )
       .join('')}
     ${loading ? `<p class="muted" style="font-size:12px">${zh ? '正在找例句…' : '查字典中…'}</p>` : ''}
@@ -331,10 +333,11 @@ $('#pop').addEventListener('click', async (e) => {
   if (open) {
     const w = open.dataset.openword;
     // 記住現在在哪裡（哪一頁、捲到哪、上面有沒有開著單字測驗），看完解釋可以按「回到剛才的頁面」回來
-    const ov = [...document.querySelectorAll('#v7-run')].find((el) => el.offsetParent !== null || getComputedStyle(el).display !== 'none');
-    const back = { ov, ovTop: ov?.scrollTop || 0, scrolls: [...document.querySelectorAll('main, .main, .page, .view:not(.hidden)')].map((el) => [el, el.scrollTop]), win: window.scrollY };
+    const ov = [...document.querySelectorAll(OVERLAYS)].filter((el) => getComputedStyle(el).display !== 'none');
+    const back = { ov: ov.map((el) => [el, el.scrollTop]), lock: ['v7-open', 'qs-lock'].filter((c) => document.body.classList.contains(c)), scrolls: [...document.querySelectorAll('main, .main, .page, .view:not(.hidden)')].map((el) => [el, el.scrollTop]), win: window.scrollY };
     navPush();
-    if (ov) ov.style.display = 'none';
+    ov.forEach((el) => (el.style.display = 'none'));
+    document.body.classList.remove(...back.lock);
     Object.assign(state.words, { selected: w, adhoc: true, tab: /\s/.test(w) ? 'phrase' : 'word', query: '', dictHits: [], flash: null });
     close();
     document.querySelector('.nav [data-tab=words]').click();
@@ -350,20 +353,21 @@ function showReturn(back) {
   b.className = 'ret-fab';
   b.textContent = '← 回到剛才的頁面';
   document.body.appendChild(b);
+  const show = () => {
+    back.ov.forEach(([el, top]) => ((el.style.display = ''), (el.scrollTop = top)));
+    document.body.classList.add(...back.lock);
+  };
   const done = () => {
     b.remove();
     document.removeEventListener('click', onNav, true);
   };
   // 自己點了別的頁面：就不用回去了
-  const onNav = (e) => { if (e.isTrusted && e.target.closest('.nav [data-tab]')) { done(); if (back.ov) back.ov.style.display = ''; } };
+  const onNav = (e) => { if (e.isTrusted && e.target.closest('.nav [data-tab]')) { done(); show(); } };
   setTimeout(() => document.addEventListener('click', onNav, true), 0);
   b.addEventListener('click', async () => {
     done();
     await navBack();
-    if (back.ov) {
-      back.ov.style.display = '';
-      back.ov.scrollTop = back.ovTop;
-    }
+    show();
     setTimeout(() => {
       back.scrolls.forEach(([el, t]) => el.isConnected && (el.scrollTop = t));
       window.scrollTo(0, back.win);

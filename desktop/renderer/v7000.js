@@ -403,7 +403,7 @@ function draw() {
       : `<div class="v7-opts">${q.opts.map((o, i) => {
         let cls = '';
         if (done) cls = o.x === q.x ? 'ok' : i === q.answered ? 'bad' : 'dim';
-        return `<button class="v7-opt ${cls}" data-v7opt="${i}" ${done ? 'disabled' : ''}>${esc(o.text)}</button>`;
+        return done ? `<div class="v7-opt opt-done ${cls}">${esc(o.text)}</div>` : `<button class="v7-opt" data-v7opt="${i}">${esc(o.text)}</button>`;
       }).join('')}</div>`}
     ${done ? `<div class="v7-fb ${q.right ? 'ok' : 'bad'}"><b>${q.right ? '答對了！' : run.practice ? '答錯了' : '答錯了，明天會再考這個字'}</b>
       <div class="v7-ans"><button class="v7-word sm" data-v7="say">${esc(q.x.w)} 🔊</button>${q.x.k ? `<span class="v7-kk">${esc(q.x.k)}</span>` : ''}</div><div class="v7-pos sm">${esc(posText(q.x.p))}</div><div class="v7-zhans">${esc(q.x.z)}</div>

@@ -45,6 +45,11 @@ def sentences(data):
         out.update(x['say'] for x in json.loads((ren / 'drills.json').read_text('utf-8'))['num']['items'])
     except FileNotFoundError:
         pass
+    try:
+        for x in json.loads((ren / 'wordspace.json').read_text('utf-8'))['words']:
+            out.update(e[0].replace('{', '').replace('}', '') for e in x.get('ex', []) if e and e[0].strip())
+    except FileNotFoundError:
+        pass
     # 今日名言和它的由來（quotes.js、quotes_story.js 是 JS 模組，用 node 讀出句子）
     try:
         import subprocess as sp
