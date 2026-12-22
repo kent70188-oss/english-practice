@@ -85,5 +85,6 @@ jobs:
           git add data/podcast data/papers data/catalog.json data/media data/words data/corpus.json "data/v7000_*" data/videos-yt.json data/offline.json data/books data/status.json desktop/tools/books_src
           git diff --cached --quiet && exit 0
           git commit -q -m "自動更新（$(date +%F)）"
+          git stash -u -q || true  # 沒加進去的暫存檔先收起來，免得 pull --rebase 失敗
           for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
           exit 1

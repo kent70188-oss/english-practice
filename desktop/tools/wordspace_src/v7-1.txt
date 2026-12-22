@@ -3597,3 +3597,403 @@ syn right; accurate; fix
 ant wrong; incorrect
 ex Please check that your bank details are {correct}. | 請確認你的銀行資料正確。 | 工作：薪資
 ex Could you {correct} my English if I make mistakes? | 我說錯的話可以幫我糾正英文嗎？ | 日常：學英文
+
+@ cost
+deck v7-1
+pos n. / v.
+uk kɒst
+us kɑːst
+zh 費用；成本；（動）花費
+en the amount of money needed to buy or do something; to need a certain amount of money
+pre co- | 拉丁文 com-「一起」（在 st 前變成 con-，法文再簡化）
+root st | 拉丁文 stare「站立」
+suf —
+ety 經古法文 coster 進入中古英文，源自拉丁文 constare「站得穩、價值是……」＝com-＋stare「站」。現代英文已經看不出結構。
+mem 價格「站定（st）」在那裡＝要花多少錢。同根：constant、stand（同源）。
+col cost of living | 生活費
+col cost a lot | 很貴
+col at all costs | 不惜一切代價
+syn price; charge
+ant —
+ex How much does it {cost} to rent a room in Sydney? | 在雪梨租一間房間要多少錢？ | 日常：租屋
+ex The {cost} of living in Australia is quite high. | 澳洲的生活費相當高。 | 日常：打工度假
+
+@ couch
+deck v7-1
+pos n.
+uk kaʊtʃ
+us kaʊtʃ
+zh 沙發；長椅
+en a long comfortable seat for two or more people
+pre —
+root —
+suf —
+ety 古法文 couche「床」，來自動詞 coucher「躺下」，再往前是拉丁文 collocare「放在一起、安置」。現代英文不拆。
+mem 可以躺（coucher）下來的長椅。couch potato＝整天窩在沙發看電視的人。
+col sit on the couch | 坐在沙發上
+col sleep on the couch | 睡沙發
+col couch potato | 懶骨頭、沙發馬鈴薯
+syn sofa
+ant —
+ex You can sleep on our {couch} for a few nights. | 你可以在我們家沙發睡幾晚。 | 日常：借住
+ex He spent the whole weekend on the {couch}. | 他整個週末都窩在沙發上。 | 日常：休閒
+
+@ count
+deck v7-1
+pos v. / n.
+uk kaʊnt
+us kaʊnt
+zh 數；計算；算數、重要
+en to say numbers in order or find the total; to be important
+pre —
+root —
+suf —
+ety 古法文 conter「數、說故事」，源自拉丁文 computare「計算」＝com-＋putare「估算」。跟 compute 同源，但現代英文不拆。另一個 count（伯爵）來自不同的字。
+mem 跟 compute（計算）是親戚。Every vote counts.＝每一票都算數。
+col count to ten | 數到十
+col count on someone | 依靠某人
+col every minute counts | 每一分鐘都很重要
+syn add up; matter
+ant —
+ex Can you {count} the boxes before the truck leaves? | 卡車開走前你可以數一下箱子嗎？ | 工作：倉庫
+ex You can {count} on me. | 你可以靠我。 | 日常：朋友
+
+@ country
+deck v7-1
+pos n.
+uk ˈkʌn.tri
+us ˈkʌn.tri
+zh 國家；鄉下
+en an area of land with its own government; land outside towns and cities
+pre —
+root contr | 拉丁文 contra「對面」
+suf -y | 名詞字尾（來自中世紀拉丁文 -ata）
+ety 經古法文 cuntree 進入英文，來自中世紀拉丁文 contrata「對面的土地、眼前展開的土地」，字根是 contra「對面」。
+mem 站在城外看到「對面（contra）」展開的土地＝鄉下；後來也指國家。
+col in the country | 在鄉下
+col country town | 鄉間小鎮
+col home country | 祖國
+syn nation; countryside
+ant city; town
+ex Which {country} are you from? | 你從哪個國家來？ | 日常：自我介紹
+ex Many backpackers work on farms in the {country}. | 很多背包客在鄉下的農場工作。 | 日常：打工度假
+
+@ course
+deck v7-1
+pos n.
+uk kɔːs
+us kɔːrs
+zh 課程；路線；一道菜
+en a series of lessons; the direction something moves in; one part of a meal
+pre —
+root cours | 拉丁文 cursus「奔跑、路線」（currere「跑」）
+suf —
+ety 經古法文 cours 進入英文，源自拉丁文 cursus「跑、路線」。of course 原意是「照常理的路線」＝當然。
+mem 跑（cur）的路線＝課程的進度、路線。同根：current、cursor、occur。
+col take a course | 修課
+col of course | 當然
+col main course | 主菜
+syn class; route
+ant —
+ex I'm doing a barista {course} next week. | 我下週要上咖啡師課程。 | 工作：咖啡店
+ex "Can I sit here?" "Of {course}." | 「我可以坐這裡嗎？」「當然。」 | 日常：禮貌
+
+@ cousin
+deck v7-1
+pos n.
+uk ˈkʌz.ən
+us ˈkʌz.ən
+zh 堂（表）兄弟姊妹
+en a child of your aunt or uncle
+pre —
+root —
+suf —
+ety 古法文 cosin，源自拉丁文 consobrinus「姨表兄弟姊妹」＝com-＋sobrinus（跟 soror「姊妹」有關）。英文一個字包含中文的堂、表兄弟姊妹，不分男女。現代英文不拆。
+mem 英文不分堂表、不分男女，都叫 cousin。
+col first cousin | 堂（表）兄弟姊妹（父母的兄弟姊妹的孩子）
+col my cousin's wedding | 我堂（表）親的婚禮
+col distant cousin | 遠房親戚
+syn relative
+ant —
+ex My {cousin} lives in Brisbane. | 我的表哥住在布里斯本。 | 日常：家人
+ex She's my {cousin} on my mum's side. | 她是我媽媽那邊的表姊妹。 | 日常：家人
+
+@ cover
+deck v7-1
+pos v. / n.
+uk ˈkʌv.ər
+us ˈkʌv.ɚ
+zh 蓋住；包含；代班；（名）蓋子、封面
+en to put something over something else; to include; to do someone's work for them
+pre —
+root —
+suf —
+ety 古法文 covrir，源自拉丁文 cooperire「完全蓋住」＝co-（加強）＋operire「關上、蓋上」。現代英文不拆。
+mem 蓋（cover）起來。工作上 cover for someone＝幫某人代班。同家族：discover（把蓋子拿掉＝發現）。
+col cover your mouth | 遮住嘴巴
+col cover a shift | 代班
+col cover the cost | 支付費用
+syn hide; include
+ant uncover; reveal
+ex Can you {cover} my shift on Saturday? | 你星期六可以幫我代班嗎？ | 工作：排班
+ex {Cover} the food so the flies don't get in. | 把食物蓋起來，蒼蠅才不會飛進去。 | 日常：廚房
+
+@ cow
+deck v7-1
+pos n.
+uk kaʊ
+us kaʊ
+zh 母牛；乳牛
+en a large female farm animal kept for milk or meat
+pre —
+root —
+suf —
+ety 古英文 cū，日耳曼語系本土字，不拆。複數 cows（古英文 kine 已經很少用）。
+mem cow 是母牛，公牛是 bull，牛群一般說 cattle。
+col milk a cow | 擠牛奶
+col dairy cow | 乳牛
+col holy cow | （驚訝）天啊
+syn cattle
+ant bull
+ex We milked the {cows} at five every morning. | 我們每天早上五點擠牛奶。 | 工作：農場
+ex Watch out, there are {cows} on the road! | 小心，路上有牛！ | 日常：開車
+
+@ crazy
+deck v7-1
+pos adj.
+uk ˈkreɪ.zi
+us ˈkreɪ.zi
+zh 瘋狂的；著迷的；離譜的
+en very strange or silly; very excited about something
+pre —
+root craze | 中古英文 crasen「打碎、弄出裂痕」
+suf -y | 形容詞字尾
+ety craze 原意是「打碎、出現裂紋」，一般認為來自北歐語；16 世紀出現 crazy，原意是「有裂痕的、破損的」，後來指「腦袋壞掉的」。
+mem 東西有裂痕（craze）＝人腦袋「秀逗」了。小心：對朋友開玩笑可以，但拿來形容有精神疾病的人會冒犯人，正式場合也不要用。
+col go crazy | 抓狂
+col be crazy about | 非常迷……
+col drive someone crazy | 把某人逼瘋
+syn mad; wild
+ant sensible; calm
+ex The traffic was {crazy} this morning. | 今天早上交通超亂。 | 日常：交通
+ex She's {crazy} about surfing. | 她超迷衝浪。 | 日常：興趣
+
+@ cross
+deck v7-1
+pos v. / n. / adj.
+uk krɒs
+us krɑːs
+zh 越過；交叉；（名）十字；（形，英澳口語）生氣的
+en to go from one side to the other; a mark like + or ×; (informal) angry
+pre —
+root —
+suf —
+ety 古英文 cros 來自古愛爾蘭語 cros，再往前是拉丁文 crux「十字架」。現代英文不拆。
+mem 十字（crux）形狀＝交叉、越過。同根：crucial（十字路口般關鍵的）。
+col cross the road | 過馬路
+col cross your fingers | 祈求好運
+col be cross with someone | 對某人生氣
+syn go across; angry
+ant —
+ex Look both ways before you {cross} the road. | 過馬路前要先看左右兩邊。 | 日常：安全
+ex Mum was {cross} with me for coming home late. | 媽媽因為我晚回家而生氣。 | 日常：家人
+
+@ cry
+deck v7-1
+pos v. / n.
+uk kraɪ
+us kraɪ
+zh 哭；喊叫；（名）哭聲、叫聲
+en to produce tears because you are sad or hurt; to shout loudly
+pre —
+root —
+suf —
+ety 古法文 crier「大叫」，再往前的來源說法不一（一說來自拉丁文 quiritare「大聲呼救」）。英文原本主要指「喊叫」，後來才多指「哭」。不拆。
+mem cry 可以是哭，也可以是大喊：cry for help＝大聲求救。
+col cry for help | 大聲求救
+col start to cry | 開始哭
+col a far cry from | 跟……差得遠
+syn weep; shout
+ant laugh
+ex The baby {cried} all night. | 寶寶哭了一整晚。 | 日常：家庭
+ex We heard someone {cry} for help in the water. | 我們聽到有人在水裡大喊救命。 | 日常：海邊
+
+@ cup
+deck v7-1
+pos n.
+uk kʌp
+us kʌp
+zh 杯子；一杯
+en a small container for drinking from, usually with a handle
+pre —
+root —
+suf —
+ety 古英文 cuppe，來自晚期拉丁文 cuppa「杯子」（拉丁文 cupa「桶」）。不拆。
+mem a cup of tea / coffee。澳洲人說 a cuppa＝一杯茶或咖啡。
+col a cup of tea | 一杯茶
+col World Cup | 世界盃
+col not my cup of tea | 不是我喜歡的
+syn mug
+ant —
+ex Would you like a {cup} of tea? | 你要不要來杯茶？ | 日常：招待
+ex Horror movies aren't my {cup} of tea. | 恐怖片不是我的菜。 | 日常：聊天
+
+@ cut
+deck v7-1
+pos v. / n.
+uk kʌt
+us kʌt
+zh 切；剪；減少；（名）傷口、削減
+en to divide or make something shorter with a knife or scissors; to reduce
+pre —
+root —
+suf —
+ety 中古英文 cutten，一般認為來自北歐語，但確切來源不明。動詞三態都是 cut。不拆。
+mem 三態 cut-cut-cut。cut down on＝減少。
+col cut the vegetables | 切菜
+col get a haircut | 剪頭髮
+col cut down on sugar | 少吃糖
+syn slice; reduce
+ant increase
+ex Please {cut} the onions into small pieces. | 請把洋蔥切成小塊。 | 工作：廚房
+ex The company {cut} my hours this week. | 公司這週減少了我的工時。 | 工作：排班
+
+@ cute
+deck v7-1
+pos adj.
+uk kjuːt
+us kjuːt
+zh 可愛的；（美式口語）有魅力的
+en attractive in a way that makes you feel love or interest
+pre —
+root —
+suf —
+ety acute「敏銳的」在 18 世紀被縮短成 cute，原意是「聰明、精明」；19 世紀美式英文開始指「可愛的」。
+mem 原本是 acute 的縮寫，後來變成「可愛」。
+col so cute | 好可愛
+col a cute puppy | 可愛的小狗
+col cute little café | 可愛的小咖啡店
+syn sweet; adorable
+ant ugly
+ex Look at that {cute} koala! | 你看那隻可愛的無尾熊！ | 日常：動物園
+ex There's a {cute} little café near the station. | 車站附近有一家可愛的小咖啡店。 | 日常：逛街
+
+@ dance
+deck v7-1
+pos v. / n.
+uk dɑːns
+us dæns
+zh 跳舞；（名）舞蹈、舞會
+en to move your body to music
+pre —
+root —
+suf —
+ety 古法文 dancier，再往前的來源不明（可能來自法蘭克語）。不拆。英式唸 dɑːns，美式唸 dæns，澳洲兩種都會聽到。
+mem 英式和美式的母音不同，聽到兩種都是 dance。
+col dance to music | 隨音樂跳舞
+col dance class | 舞蹈課
+col go dancing | 去跳舞
+syn move
+ant —
+ex Do you want to {dance}? | 你想跳舞嗎？ | 日常：派對
+ex I'm taking a salsa {dance} class. | 我在上騷莎舞課。 | 日常：興趣
+
+@ dangerous
+deck v7-1
+pos adj.
+uk ˈdeɪn.dʒər.əs
+us ˈdeɪn.dʒɚ.əs
+zh 危險的
+en likely to cause harm or injury
+pre —
+root danger | 古法文 dangier「權力、支配」
+suf -ous | 形容詞字尾「充滿……的」
+ety danger 原意是「（主人的）權力、控制」，來自通俗拉丁文 *dominiarium，跟 dominus「主人」有關；後來從「受人支配」引申為「危險」。加 -ous 成形容詞。
+mem danger（危險）＋-ous（充滿）＝危險的。
+col dangerous driving | 危險駕駛
+col it's dangerous to | ……很危險
+col a dangerous animal | 危險的動物
+syn unsafe; risky
+ant safe
+ex It's {dangerous} to swim at night. | 晚上游泳很危險。 | 日常：海邊
+ex Some spiders in Australia are {dangerous}. | 澳洲有些蜘蛛很危險。 | 日常：澳洲生活
+
+@ dark
+deck v7-1
+pos adj. / n.
+uk dɑːk
+us dɑːrk
+zh 黑暗的；深色的；（名）黑暗
+en with little or no light; close to black in colour
+pre —
+root —
+suf —
+ety 古英文 deorc，日耳曼語系本土字，不拆。
+mem dark blue＝深藍色；after dark＝天黑以後。
+col get dark | 天黑
+col dark blue | 深藍色
+col after dark | 天黑以後
+syn dim; black
+ant light; bright
+ex It gets {dark} at five in winter. | 冬天五點就天黑了。 | 日常：天氣
+ex Don't walk alone in the park after {dark}. | 天黑後不要一個人在公園走。 | 日常：安全
+
+@ date
+deck v7-1
+pos n. / v.
+uk deɪt
+us deɪt
+zh 日期；約會；（動）跟……約會
+en a particular day of the month or year; a romantic meeting
+pre —
+root —
+suf —
+ety 古法文 date，來自拉丁文 data「給出的」：古羅馬信件結尾寫 data Romae「寫於（交於）羅馬」，後面接日期，所以變成「日期」。水果「椰棗」也叫 date，是另一個字（來自希臘文 daktylos「手指」）。
+mem 信件「交出（data）」的那一天＝日期。
+col today's date | 今天的日期
+col go on a date | 去約會
+col expiry date | 有效期限
+syn day; appointment
+ant —
+ex What's the {date} today? | 今天幾月幾號？ | 日常：時間
+ex Check the expiry {date} on your visa. | 查一下你簽證的到期日。 | 日常：打工度假
+
+@ daughter
+deck v7-1
+pos n.
+uk ˈdɔː.tər
+us ˈdɑː.t̬ɚ
+zh 女兒
+en your female child
+pre —
+root —
+suf —
+ety 古英文 dohtor，日耳曼語系本土字，跟德文 Tochter 同源。gh 不發音。不拆。
+mem gh 不發音，跟 caught 的母音一樣。
+col only daughter | 獨生女
+col eldest daughter | 長女
+col daughter-in-law | 媳婦
+syn —
+ant son
+ex They have two {daughters} and a son. | 他們有兩個女兒和一個兒子。 | 日常：家人
+ex My host family's {daughter} goes to the same gym as me. | 我寄宿家庭的女兒跟我去同一間健身房。 | 日常：寄宿
+
+@ day
+deck v7-1
+pos n.
+uk deɪ
+us deɪ
+zh 天；白天；日子
+en a period of 24 hours; the time when it is light
+pre —
+root —
+suf —
+ety 古英文 dæg，日耳曼語系本土字，跟德文 Tag 同源；跟拉丁文 dies 看起來像，但不是同一個來源。不拆。
+mem 常用：every day、the other day（前幾天）、day off（休假）。
+col day off | 休假日
+col the other day | 前幾天
+col have a nice day | 祝你有美好的一天
+syn —
+ant night
+ex I've got a {day} off tomorrow. | 我明天休假。 | 工作：排班
+ex Have a nice {day}! | 祝你有美好的一天！ | 日常：寒暄

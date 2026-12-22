@@ -20,8 +20,8 @@
 註: 曹溪：禪宗六祖慧能傳法的地方，代表禪宗。鷲嶺：靈鷲山，佛陀說法的地方；書中的「靈山」就是它的簡稱（敘述文字裡譯 Spirit Mountain，這首詞照「鷲嶺」字面譯 Vulture Peak）。
 (Poem) On a cliff of ice a thousand fathoms high, a five-petaled lotus opens; in the ancient hall the curtains hang low and incense curls upward. || 千丈冰崖，五葉蓮開，古殿簾垂香裊。 || 千丈高的冰崖上，五瓣蓮花盛開；古老的殿堂裡簾幕低垂，香煙裊裊。
 註: 五葉：禪宗有「一花開五葉」的說法，指禪宗後來分成的五個宗派。
-(Poem) At that time, when you see through to the source and its streams, you will behold the Dragon King's Three Treasures. || 那時節，識破源流，便見龍王三寶。 || 到那時候，看透了事物的根源和流變，就能見到龍王的三寶。
-註: 龍王三寶：確切所指不明，可能指佛、法、僧三寶（佛經中龍王守護佛法），這裡照字面翻。待查
+(Poem) At that time, when you see through to the source and its streams, you will behold the Three Jewels kept by the Dragon King. || 那時節，識破源流，便見龍王三寶。 || 到那時候，看透了事物的根源和流變，就能見到龍王守護的三寶（佛、法、僧）。
+註: 龍王三寶：說法不一。一般解釋為佛寶、法寶、僧寶三寶：龍王是佛教的護法，相傳龍樹菩薩曾在龍宮取得《華嚴經》（見中文《西遊記》解讀文章）。這首詞改自道士的作品，所以也有人從道教內丹的角度解為精、氣、神三寶。這裡依佛教的說法翻。
 
 This lyric is set to the tune "Su Wu's Slow Song." || 這一篇詞，名《蘇武慢》。 || 這首詞的詞牌叫《蘇武慢》。
 註: 《蘇武慢》：詞牌名，不是內容和蘇武有關。
@@ -32,8 +32,8 @@ The Buddha halted his auspicious cloud and said to them all, "With the deepest p
 註: 般若：梵語 prajñā，指能看透一切的智慧。三界：欲界、色界、無色界。
 The root and source of all nature is, in the end, stillness and extinction. || 根本性原，畢竟寂滅。 || 萬物本性的根源，終究是寂靜、空無。
 It shares the form of empty space; there is nothing at all. || 同虛空相，一無所有。 || 和虛空的樣子相同，什麼也沒有。
-The subduing of that wayward monkey—this is something no one can understand. || 殄伏乖猴，是事莫識。 || 降伏那隻頑劣的猴子，這件事（的道理）是一般人看不透的。
-註: 這幾句是偈語，意思隱晦。前文說萬物本性終歸空寂，這句大概是說：連降伏妖猴這件事，從究竟的道理看也無從執著、無法以常識去認知。照字面最可能的意思翻。待查
+I have subdued that wayward monkey, yet no one in the Three Realms can fathom this deed. || 殄伏乖猴，是事莫識。 || 我降伏了那隻頑劣的猴子，這件事（的道理）三界裡沒有人看得透。
+註: 是事：佛經常用語，就是「這件事」。莫識：沒有人認得出、看得透。一般解釋為「我降伏乖猴這件事，三界中沒有人識得其中的道理」（見中文《西遊記》解讀文章）。
 It is called the beginning of life and death; such is the form of the Dharma." || 名生死始，法相如是。」 || 這就叫做生死的開端，佛法的相狀就是這樣。
 When he had finished, he released the light of his sarira, and forty-two white rainbows filled the sky, linking north and south. || 說罷，放舍利之光，滿空有白虹四十二道，南北通連。
 註: 舍利：原指佛的遺骨，這裡指佛身放出的靈光。
@@ -182,7 +182,7 @@ There is a poem to prove it. || 有詩為證。
 The poem says: || 詩曰：
 
 (Poem) She searches ten thousand miles and says nothing of it herself; yet who, she asks, can ever have all that he wishes? || 萬里相尋自不言，卻云誰得意難全。 || 萬里尋人，自己不說辛苦；卻說誰能事事稱心如意呢？
-註: 這首詩意思比較隱晦，照最可能的意思翻。待查
+註: 這首詩是說書人「有詩為證」引的詩，但用觀音的口吻寫（第二聯的「是我」就是觀音自稱），寫她萬里尋找取經人的心情。找不到通行的注解，「卻云誰得意難全」「求人忽若渾如此」各家理解不一，這裡依上下文翻：尋人不容易，但這趟尋訪是命中注定（呼應最後一句「料想前頭必有緣」）。
 
 (Poem) If seeking the right person is truly like this, how could my life's purpose be mere chance? || 求人忽若渾如此，是我平生豈偶然。 || 如果尋找一個人真是這樣，那我這一生所做的豈是偶然？
 
@@ -226,8 +226,8 @@ The fierce fight the two of them had beside the Flowing Sands River was truly fr
 (Poem) One churned the waves and leaped through the surf; the other breathed out mist and blew out wind. || 那一個翻波躍浪，這一個吐霧噴風。
 (Poem) Churning the waves, he darkened heaven and earth; breathing mist and wind, he dimmed the sun and moon. || 翻波躍浪乾坤暗，吐霧噴風日月昏。
 (Poem) That Demon-Subduing Staff was like a white tiger coming out of the mountains; this solid iron staff was like a yellow dragon lying across the road. || 那個降妖杖，好便似出山的白虎﹔這個渾鐵棒，卻就如臥道的黃龍。
-(Poem) When one swung, it was like beating the grass to find snakes; when the other struck, it was like swooping on a hawk and parting the pines. || 那個使將來，尋蛇撥草﹔這個丟開去，撲鷂分松。 || 一個使起杖來，像撥開草叢找蛇；一個打出棒去，像撲打鷂鷹、分開松枝。
-註: 「尋蛇撥草」即「撥草尋蛇」，原指撥開草叢找蛇，這裡形容兵器貼地橫掃、四處搜打。「撲鷂分松」應也是形容招式（像撲打鷂鷹、撥開松枝），確切所指不明，照字面翻。待查
+(Poem) When one swung, it was like beating the grass to find snakes; when the other struck, it was like a hawk swooping down and parting the pines. || 那個使將來，尋蛇撥草﹔這個丟開去，撲鷂分松。 || 一個使起杖來，像撥開草叢找蛇；一個打出棒去，像鷂鷹撲下來、分開松枝。
+註: 「尋蛇撥草」即「撥草尋蛇」，原指撥開草叢找蛇，這裡形容兵器貼地橫掃、四處搜打。「撲鷂分松」也是這類用畫面來命名的武術招式（研究《西遊記》武術的中文文章稱為「意象化的招勢名稱」，明清小說和兵書裡常見），書中沒有說明是什麼動作。說法不一：可解為像鷂鷹一樣撲下、穿開松枝，也可解為撲打鷂鷹。這裡依前者翻，形容由上往下猛撲的打法。
 (Poem) They fought until the sky grew dark and gloomy and the stars shone bright; mist billowed up, and heaven and earth were blurred. || 只殺得昏漠漠，星辰燦爛﹔霧騰騰，天地朦朧。 || 一直打到天色昏暗、星星都出來了；霧氣翻騰，天地一片朦朧。
 (Poem) One had long lived in the Weak Water and was the fiercest there; the other had just left Spirit Mountain to win his first great merit. || 那個久住弱水惟他狠，這個初出靈山第一功。 || 一個在弱水住了很久，只有他最兇狠；一個剛從靈山出來，要立第一件大功。
 
@@ -271,8 +271,8 @@ After traveling a long time, they saw another high mountain, so covered with evi
 Just as they were about to ride their cloud over the mountain, a wild wind suddenly rose, and another monster leaped out. || 正欲駕雲過山，不覺狂風起處，又閃上一個妖魔。
 He looked even more ferocious. This is what they saw: || 他生得又甚兇險，但見他：
 
-(Poem) A curled-up snout like a lotus pod, a drooping, dangling mouth; ears like palm-leaf fans, and gleaming golden eyes. || 捲臟蓮蓬吊搭嘴，耳如蒲扇顯金睛。 || 捲起的鼻子像蓮蓬，嘴巴往下垂；耳朵像蒲扇，露出金色的眼睛。
-註: 「捲臟」一詞確切意思不明，依上下文理解為捲起的豬鼻子。待查
+(Poem) A curled, grimy snout like a lotus pod, drooping and dangling; ears like palm-leaf fans, and gleaming golden eyes. || 捲臟蓮蓬吊搭嘴，耳如蒲扇顯金睛。 || 又捲又髒、像蓮蓬一樣往下垂的長嘴；耳朵像蒲扇，露出金色的眼睛。
+註: 「蓮蓬吊搭嘴」是八戒的招牌長相：豬嘴前端有鼻孔，看起來像蓮蓬，又往下垂（書中後面也寫他「扭動蓮蓬吊搭唇」、把「蓮蓬嘴」揣在懷裡）。「捲臟」沒有找到注解，說法不一：「捲」是捲曲；「臟」這個版本常拿來當「髒」用（例如後文的「醃臟」就是骯髒），所以多半理解為「又捲又髒」。這裡依此翻。
 
 (Poem) His fangs were as sharp as steel files; his long mouth gaped open like a fire basin. || 獠牙鋒利如鋼剉，長嘴張開似火盆。
 
