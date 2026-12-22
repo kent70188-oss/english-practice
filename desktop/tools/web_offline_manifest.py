@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 PACKS = [
-    ("core", "基本資料", "單字例句、題庫索引、節目清單等小檔案（建議一定要下載）", ["catalog.json", "corpus.json", "s2t.json", "v7000_ex.json*", "videos-yt.json", "news.json", "words/index.json", "exsay/index.json", "podcast/*.json"]),
+    ("core", "基本資料", "單字例句、題庫索引、節目清單等小檔案（建議一定要下載）", ["catalog.json", "corpus.json", "s2t.json", "v7000_ex.json*", "videos-yt.json", "news.json", "words/index.json", "exsay/index.json", "podcast/*.json", "podcast/titles/*.json"]),
     ("dict", "字典", "查單字、反白看解釋（沒網路也能查）", ["dict/*.json.gz"]),
     ("words", "單字真人發音", "單字測驗、字典的真人發音", ["words/*.mp3", "words/*.ogg", "words/*.m4a"]),
     ("exsay", "例句 AI 語音", "考古題例句、教學例句、場景例句的整句發音", ["exsay/*.mp3"]),

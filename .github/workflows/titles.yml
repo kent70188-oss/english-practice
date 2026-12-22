@@ -1,0 +1,37 @@
+name: 標題翻中文（改翻譯規則時整批重跑；平常新的集數由「自動更新」翻）
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/titles.yml', 'desktop/tools/web_titles.py', 'desktop/tools/voa_titles_zh.txt']
+permissions:
+  contents: write
+concurrency:
+  group: titles
+  cancel-in-progress: false
+jobs:
+  titles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /desktop/core/
+            /desktop/tools/
+            /data/podcast/*.json
+            /data/podcast/titles/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests truststore
+      - run: timeout 20m python desktop/tools/web_titles.py data || true
+      - name: 存回網站
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse data/podcast/titles data/podcast/titles-zh.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "聽力、影片標題的中文（$(TZ=Asia/Taipei date +%F)）"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          exit 1
