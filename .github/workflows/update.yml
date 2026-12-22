@@ -63,7 +63,7 @@ jobs:
           find data/media -name "*.mp3" -print0 | xargs -0 -r -n 8 sh desktop/tools/shrink_audio.sh || true
           python desktop/tools/build_v7_examples.py data v7000.json || true
       - name: AI 語音辨識（Whisper）：每個字對到聲音的時間、補上片頭片尾；沒有逐字稿的集數直接聽寫
-        run: timeout 70m python desktop/tools/web_asr.py data 60 15 || true
+        run: timeout 70m python desktop/tools/web_asr.py data 60 30 || true
       - name: 先存一次（AI 對時、聽寫好的先上線）
         run: |
           git config user.name "github-actions[bot]"
@@ -74,6 +74,7 @@ jobs:
           # 跟別人剛推上去的資料衝突時，以這次新產生的為準；推不上去就重試
           for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 5; done || true
       - name: 翻譯考卷和逐字稿
+        if: false  # 12/23 使用者：「抓節目一樣上去，但先不用翻譯中文」（也省網站空間）；要恢復就刪掉這行
         run: timeout 35m python desktop/tools/build_web_data.py data --zh --minutes=30 || true
       - name: 自譯用的中文原文（古騰堡公共領域；已經有的不會重抓）
         run: timeout 5m python desktop/tools/fetch_originals.py || true
