@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>AI 書籍翻譯</title>
+<meta name="claude:search" content="把自己的英文原文書（txt、md、html、epub、pdf）逐句翻成台灣繁體中文的工具。由看頁面的人自己的 Claude 帳號翻譯，不用金鑰。點一句可以提出問題、讓 Claude 說明並改正，也能統一人名、設定翻譯規則，再匯出給英文練習 App 讀。白底、紅筆批改的樣子，像雙語書校稿。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141112);--ink:light-dark(#1b1718,#f1ebea);--soft:light-dark(#6a6062,#b0a4a5);--line:light-dark(#e2dcdc,#3a3233);--field:light-dark(#f6f2f1,#211c1d);--red:light-dark(#c4122f,#ff6f7f);--onred:light-dark(#fff,#1d0508);--wash:light-dark(#fdebec,#3a171c);--en:"Source Serif 4",Georgia,serif;--zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--zh);overflow-x:clip}
+main,.bar>div{width:min(100%,820px);margin:auto;padding-inline:16px}
+h1{font:900 clamp(32px,7vw,48px)/1.1 var(--zh);margin:0}
+h2{font:700 20px/1.35 var(--zh);margin:36px 0 10px}
+p{margin:0 0 10px}
+.soft{color:var(--soft);font-size:14px}
+button,select,input,textarea{font:500 16px/1.4 var(--zh);color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+button:hover{border-color:var(--red)}
+button.main{background:var(--red);border-color:var(--red);color:var(--onred);font-weight:700}
+button.plain{border-color:transparent;background:none;color:var(--red);padding-inline:8px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select,input[type=text],textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+textarea{resize:vertical;min-height:84px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>.grow{flex:1 1 180px}
+/* 首頁 */
+#home{padding-block:clamp(28px,6vw,56px) 60px}
+#home .lead{margin:14px 0 24px;max-width:34em;font-size:17px}
+#drop{display:block;padding:clamp(20px,5vw,36px);border-radius:14px;background:var(--red);color:var(--onred);cursor:pointer}
+#drop.on{outline:4px dashed var(--ink);outline-offset:-10px}
+#drop:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+#drop b{display:block;font:900 clamp(24px,5.5vw,34px)/1.2 var(--zh)}
+#drop input{position:absolute;opacity:0;width:1px;height:1px}
+.proof{margin:0;padding:clamp(18px,4vw,28px) 4px 0}
+.proof p{margin:0}
+.proof .e{font:400 clamp(20px,4.4vw,27px)/1.45 var(--en)}
+.proof .z{font-size:clamp(17px,3.6vw,20px);margin-top:8px}
+.proof s{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--soft)}
+.proof ins{color:var(--red);font-weight:700;text-decoration:none}
+.proof figcaption{margin-top:8px;font-size:14px;color:var(--soft)}
+.book{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.book .open{all:unset;cursor:pointer;display:block;min-height:44px}
+.book .open:focus-visible{outline:3px solid var(--red)}
+.book b{display:block;font-size:18px;overflow-wrap:anywhere}
+.track{grid-column:1/-1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--red)}
+/* 讀書 */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px}
+.bar .t{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#work{margin-top:8px}
+#say{margin:8px 0 0;font-size:14px;color:var(--soft)}
+#say.bad{color:var(--red);font-weight:500}
+#text{padding-block:24px 80px}
+#text h2{font-size:26px;margin:0 0 20px}
+#text h2 small{display:block;font:400 17px/1.4 var(--en);color:var(--soft)}
+.para{margin-bottom:26px}
+.s{display:block;width:calc(100% + 16px);margin:0 -8px;padding:7px 8px;border-radius:8px;cursor:pointer}
+.s:hover{background:var(--field)}
+.s .e{display:block;font:400 18px/1.55 var(--en)}
+.s .z{display:block;font-size:17px;line-height:1.75}
+.s .z:empty{display:none}
+.s.fixed .z::after{content:"已改正";margin-left:8px;font-size:13px;color:var(--red)}
+.s.odd .z{text-decoration:underline wavy var(--red);text-underline-offset:6px;text-decoration-thickness:1px}
+.s.now{background:var(--wash)}
+.zhonly .s .e{display:none}.zhonly .s:not(.has) .e{display:block;color:var(--soft)}
+.next{display:flex;justify-content:space-between;gap:8px;margin-top:30px}
+/* 視窗 */
+dialog{width:min(100%,640px);max-width:none;max-height:92dvh;margin:auto auto 0;padding:18px 16px 22px;border:0;border-top:5px solid var(--red);background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+@media(min-width:700px){dialog{margin:auto;padding:24px}}
+dialog h2{margin:0 0 12px}
+#q-en{font:400 19px/1.5 var(--en);margin-bottom:6px}
+#q-zh{font-size:18px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;cursor:pointer}
+.chips input:checked+span{background:var(--wash);border-color:var(--red);color:var(--red);font-weight:700}
+.chips input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.turn{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.turn.me{color:var(--soft)}
+.offer{margin-top:8px;padding:12px;background:var(--wash);border-radius:8px}
+.offer b{display:block;font-size:18px;margin-bottom:8px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;min-height:44px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--red);flex:none}
+.name{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
+.name button{padding:0}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50%;z-index:20;max-width:calc(100% - 32px);padding:12px 18px;border-radius:8px;background:var(--ink);color:var(--bg)}
+</style>
+</head>
+<body>
+<main id="home">
+  <h1>AI 書籍翻譯</h1>
+  <p class="lead">匯入英文原文書，由你的 Claude 帳號逐句翻成繁體中文，不用金鑰。覺得哪一句不對，點它，問清楚再改。</p>
+  <label id="drop"><b>選一本原文書</b><span id="drop-say">txt、md、html、epub、pdf，或從 App 匯出的 .epbook.json</span><input id="file" type="file" disabled></label>
+  <p class="soft" id="note" role="status" style="margin-top:10px">連線中…</p>
+  <section id="shelf" hidden><h2>我的書</h2><div id="books"></div></section>
+  <figure class="proof" id="demo"><p class="e" lang="en">“You must be pulling my leg,” said Alice.</p><p class="z">「你一定在<s>拉我的腿</s><ins>開我玩笑</ins>吧。」愛麗絲說。</p><figcaption>示意：點一句提出問題，Claude 說明原因、給新的譯文，你決定要不要採用。</figcaption></figure>
+</main>
+
+<div id="read" hidden>
+  <div class="bar"><div>
+    <div class="row" style="flex-wrap:nowrap"><button class="plain" id="back">書單</button><span class="t" id="title"></span><button id="more">設定</button></div>
+    <div class="row" id="work"><select id="ch" class="grow" aria-label="章節"></select><button class="main" id="go">翻這一章</button><button id="goall">從這裡一直翻</button><button class="main" id="stop" hidden>停止</button></div>
+    <p id="say" role="status"></p>
+  </div></div>
+  <main id="text"></main>
+</div>
+
+<dialog id="ask" aria-labelledby="q-h">
+  <div class="row" style="justify-content:space-between"><h2 id="q-h">這一句</h2><button class="plain" data-close>關閉</button></div>
+  <p id="q-en" lang="en"></p><p id="q-zh"></p><p id="q-note" class="soft"></p>
+  <div id="turns" aria-live="polite"></div>
+  <div id="q-form">
+    <div class="chips" id="kinds"></div>
+    <textarea id="q-text" aria-label="你的問題" placeholder="想問什麼？例如：這裡的 he 是指誰？（可以不填）"></textarea>
+    <div class="row" style="margin-top:10px"><button class="main" id="q-send">問 Claude</button><button id="q-edit">自己改</button><button id="q-undo">換回上一版</button></div>
+  </div>
+  <div id="e-form" hidden><textarea id="e-text" aria-label="修改譯文" rows="4"></textarea><div class="row" style="margin-top:10px"><button class="main" id="e-save">存起來</button><button id="e-cancel">取消</button></div></div>
+</dialog>
+
+<dialog id="opt" aria-labelledby="o-h">
+  <div class="row" style="justify-content:space-between"><h2 id="o-h">這本書的設定</h2><button class="plain" data-close>關閉</button></div>
+  <label class="check"><input type="checkbox" id="o-zh"><span>只看中文</span></label>
+  <label class="check"><input type="checkbox" id="o-check"><span>翻完再校對一遍<br><span class="soft">Claude 會重讀譯文、改掉錯的。比較準，用量約兩倍。</span></span></label>
+  <label class="check"><input type="checkbox" id="o-best"><span>用最仔細的模型<br><span class="soft">適合難懂的書；比較慢，用量也比較多。</span></span></label>
+  <h2 style="margin-top:20px">人名、地名</h2>
+  <p class="soft">改了譯名，整本已經翻好的地方會一起換。</p>
+  <div id="names"></div>
+  <button id="n-add">加一個名字</button>
+  <h2 style="margin-top:20px">翻譯規則</h2>
+  <p class="soft">一行一條，之後的翻譯都會照做。例如：對話口語一點。</p>
+  <textarea id="rules" aria-label="翻譯規則"></textarea>
+  <div class="row" style="margin-top:14px"><button class="main" id="o-save">存起來</button><button id="o-export">匯出給 App</button></div>
+</dialog>
+
+<dialog id="yes"><p id="y-text" style="font-size:18px"></p><div class="row"><button class="main" id="y-ok"></button><button data-close>取消</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

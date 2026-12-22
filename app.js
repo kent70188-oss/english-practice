@@ -20,13 +20,14 @@ import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, s
 import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wordTimes, alignWords, extraLines } from './align.js';
 import { renderWrong, initWrong } from './wrong.js';
 import { renderWords } from './words.js';
-import { renderLessons, openLesson, lessonTitles, lessonCats, catGridHtml, openCat } from './lessons.js';
+import { renderLessons } from './lessons.js';
+import { TAB_IN, titleTabs } from './titletabs.js';
 import { quoteHtml, quoteClick } from './quotes.js';
 import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
 import { weekReport } from './v7000.js';
 import { renderSpace, homeNewsCard, wsToday, wsStart } from './wordspace.js';
-import { initMyBooks, isMy, listMy, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate } from './mybooks.js';
+import { initMyBooks, isMy, listMy, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate, translateFirst, redoChapter, bookNames, saveNames, myBusy, exportBook } from './mybooks.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
 const PDF_OPTS = {
@@ -58,7 +59,7 @@ export function showTab(tab, { fromBack = false } = {}) {
   if (!fromBack && curTab && curTab !== tab) navPush();
   curTab = tab;
   for (const b of $$('#nav button, .nav-items.bottom button')) {
-    if (b.dataset.tab === tab || (tab === 'history' && b.dataset.tab === 'library')) b.setAttribute('aria-current', 'page'); // 詞彙空間算在「單字」底下
+    if (b.dataset.tab === (TAB_IN[tab] || tab)) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   }
   // 「查字典」和「背單字」共用同一個畫面
@@ -86,14 +87,13 @@ export function showTab(tab, { fromBack = false } = {}) {
   updateBadges();
 }
 export function updateBadges() {
-  const items = Object.values(state.book || {}).filter((i) => !i.mastered);
-  $('#nav-wrong').textContent = items.length || '';
-  $('#nav-words').textContent = Object.values(state.vocab || {}).filter((v) => v.custom).length || ''; // 單字本：自己加的字
+  const wrong = Object.values(state.book || {}).filter((i) => !i.mastered).length; // 還沒背熟的錯題
+  for (const t of ['library', 'wrong', 'history']) $(`#ttl-${t}`).innerHTML = titleTabs(t, { wrong });
 }
-// 頁面裡的「到某一頁」按鈕（例如單字頁的「詞彙空間」）
+// 頁面裡的「到某一頁」按鈕（標題列的切換）
 document.addEventListener('click', (e) => {
   const g = e.target.closest('[data-gotab]');
-  if (g && confirmLeave()) showTab(g.dataset.gotab);
+  if (g && g.dataset.gotab !== curTab && confirmLeave()) showTab(g.dataset.gotab);
 });
 $$('.nav button[data-tab]').forEach((b) =>
   b.addEventListener('click', () => {
@@ -108,14 +108,9 @@ function confirmLeave() {
 }
 
 // ---------- 首頁 ----------
-function wordCount() {
-  const set = new Set();
-  for (const [w, v] of Object.entries(state.vocab || {})) if (v.custom) set.add(w);
-  return set.size;
-}
 // ---------- 首頁「今日任務」：單字複習、聽一集或看一支影片、一課教學或句子複習 ----------
 const TASKS = [
-  ['words', '背單字', '在詞彙空間完成今天的複習和新字', 'space'],
+  ['words', '背單字', '完成今天的複習和新字', 'space'],
   ['listen', '聽一集或看一支影片', 'Podcast、邊聽邊讀、影片都算（聽滿 1 分鐘）', 'listen'],
   ['lesson', '一課教學或句子複習', '做完一課的小測驗，或複習到期的句子', 'lessons'],
 ];
@@ -147,40 +142,6 @@ document.addEventListener('click', (e) => {
 });
 // YouTube 影片在別的網域播放，抓不到播放時間：點開播放就算
 document.addEventListener('click', (e) => { if (e.target.closest('[data-yt]')) setTimeout(() => markDaily('listen'), 60000); });
-// ---------- 你的弱點：錯題裡最常錯的考點，推薦對應的教學課 ----------
-const WEAK_LESSONS = {
-  時態: ['grammar-present', 'grammar-past', 'grammar-progressive', 'grammar-future', 'grammar-present-perfect'],
-  介係詞: ['grammar-prep-time', 'grammar-prep-place'],
-  助動詞: ['grammar-can-could', 'grammar-have-to'],
-  比較級: ['grammar-compare'],
-  代名詞: ['grammar-pronouns'],
-  片語: ['phrasal-daily-pv', 'phrasal-look-pv', 'phrasal-make-do', 'phrasal-take-have', 'phrasal-work-pv'],
-  單字: ['confusing-job-work', 'confusing-bring-take', 'confusing-lose-miss', 'confusing-say-tell', 'confusing-see-look-watch'],
-  '7000 單字': ['confusing-job-work', 'confusing-bring-take', 'confusing-lose-miss', 'confusing-say-tell', 'confusing-see-look-watch'],
-  其他: ['grammar-articles', 'grammar-countable', 'grammar-questions'],
-};
-async function weakCard(box) {
-  if (!box) return;
-  const items = Object.values(state.book || {}).filter((i) => !i.mastered);
-  const score = {};
-  for (const i of items) score[i.category] = (score[i.category] || 0) + (i.wrongCount || 1);
-  const top = Object.entries(score).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  if (!top.length) return (box.innerHTML = '');
-  const T = await lessonTitles().catch(() => ({}));
-  const rows = top.map(([c, n]) => {
-    const ls = (WEAK_LESSONS[c] || []).filter((id) => T[id]);
-    const pick = ls.find((id) => !T[id].done) || ls[0];
-    return `<div class="weak-row"><div><b>${esc(c)}</b><small>還沒背熟的錯題 ${items.filter((i) => i.category === c).length} 題，累計錯 ${n} 次</small></div>
-      <div class="weak-btns"><button class="btn sm" data-weak-cat="${esc(c)}">練這類錯題</button>${pick ? `<button class="btn accent sm" data-weak-ls="${esc(pick)}">${T[pick].done ? '複習' : '看教學'}：${esc(T[pick].title)}</button>` : ''}</div></div>`;
-  });
-  box.innerHTML = `<section class="weak"><div class="weak-h"><b>你的弱點</b><span class="muted">從錯題練習裡最常錯的考點算出來</span></div>${rows.join('')}</section>`;
-}
-document.addEventListener('click', (e) => {
-  const c = e.target.closest('[data-weak-cat]');
-  if (c) return Object.assign(state.wrong, { cat: c.dataset.weakCat, paper: 'all', practice: null }), showTab('wrong');
-  const l = e.target.closest('[data-weak-ls]');
-  if (l) return openLesson(l.dataset.weakLs), showTab('lessons');
-});
 function renderHome() {
   const papers = state.catalog.papers.length;
   const prog = Object.entries(state.allProgress || {}).filter(([id, p]) => p && Object.values(p.answers || {}).some(Boolean) && state.catalog.papers.some((x) => x.id === id))
@@ -201,7 +162,7 @@ function renderHome() {
     </section>
     <section class="hm-next" id="hm-next">${nextStepHtml(prog, papers, d, null)}</section>
     <div id="today-box">${todayHtml()}</div>
-    <section class="hm-card hm-words" id="hm-words"><div class="hm-sec-h"><h2>單字練習</h2><button class="hm-link" data-go="words">單字清單</button></div><div class="hm-wnums"><div><b id="hmw-due">–</b><span>今天要複習</span></div><div><b id="hmw-new">–</b><span>今天的新字</span></div><div><b id="hmw-st">–</b><span>連續打卡</span></div></div><button class="btn accent big hm-go" data-hmws="0" id="hmw-go">開始背單字</button></section>
+    <section class="hm-card hm-words hidden" id="hm-words"><div class="hm-sec-h"><h2>單字練習</h2><button class="hm-link" data-go="words">單字本</button></div><div class="hm-wnums"><div><b id="hmw-due">–</b><span>今天要複習</span></div><div><b id="hmw-new">–</b><span>今天的新字</span></div><div><b id="hmw-st">–</b><span>連續打卡</span></div></div><button class="btn accent big hm-go" data-hmws="0" id="hmw-go">開始背單字</button></section>
     <div id="hm-news"></div>
     <div id="hm-upd"></div>
     <div id="home-quote">${quoteHtml()}</div>
@@ -213,6 +174,7 @@ function renderHome() {
     if (st && w.streak) st.textContent = `已經連續打卡 ${w.streak} 天，繼續保持。`;
     const nx = $('#hm-next');
     if (nx) nx.innerHTML = nextStepHtml(prog, papers, dailyGet(), w);
+    $('#hm-words')?.classList.toggle('hidden', !!nx?.querySelector('[data-hmws]')); // 「下一步」已經是背單字，就不再放一張一樣的卡
     const set = (id, v) => { const e = $(id); if (e) e.textContent = v; };
     set('#hmw-due', w.due); set('#hmw-new', w.nNew); set('#hmw-st', `${w.streak || 0} 天`);
     const g = $('#hmw-go');
@@ -245,8 +207,6 @@ function nextStepHtml(prog, papers, d, w) {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-hmws]');
   if (b) wsStart(+b.dataset.hmws);
-  const c = e.target.closest('#home-body [data-lscat]');
-  if (c) { openCat(c.dataset.lscat); showTab('lessons'); }
 });
 // 官方或公益的免費英文學習網站（在瀏覽器開啟）
 const FREE_LINKS = [
@@ -330,9 +290,9 @@ function cardHtml(p) {
   return `<div class="paper${last && !answered ? ' done' : ''}" role="button" tabindex="0" data-id="${esc(p.id)}" data-exam="${p.custom ? 'other' : p.exam}" aria-label="${esc(p.title)}">
     ${more}
     <span class="tag"><i></i>${esc(p.custom ? '自行匯入' : ex.short)}</span>
-    <span class="year">${p.custom ? esc(p.title) : esc(p.label || p.year)}</span>
-    <span class="unit">${p.custom ? '' : (ex.unit ? ex.unit + (p.round ? '　' : '') : '') + esc(p.round || '')}</span>
-    <span class="foot">${answered ? `<span class="progress-pill">作答中，已填 ${answered} 題</span>` : last ? `<span class="done-pill">✓ 已完成</span> ${new Date(last.date).toLocaleDateString('zh-TW')}` : '還沒做過'}
+    <span class="year">${p.custom ? esc(p.title) : `${esc(p.label || p.year)}${ex.unit ? `<small>${ex.unit}</small>` : ''}`}</span>
+    ${!p.custom && p.round ? `<span class="unit">${esc(p.round)}</span>` : ''}
+    <span class="foot">${answered ? `<span class="progress-pill">作答中，已填 ${answered} 題</span>` : last ? `<span class="done-pill">✓ 已完成</span> ${new Date(last.date).toLocaleDateString('zh-TW')}` : ''}
       ${last && !answered ? `<span class="score-pill ${last.percent >= 80 ? 'good' : ''}">${last.percent}%</span>` : ''}</span>
   </div>`;
 }
@@ -756,6 +716,7 @@ async function renderRead0() {
   rThumbsLoad(); podCoversLoad();
   R.feed ||= 'books'; // 預設先看經典好書（排在最前面，不會被擠出畫面）
   const f = feeds.find((x) => x.id === R.feed);
+  $('#view-read').classList.toggle('in-book', !!R.ep);
   if (R.ep) return renderArticle(box, f);
   const d = R.data[R.feed];
   const chips = `<div class="vid-chips rd-strip"><button class="vid-chip" data-rf="books" aria-pressed="${R.feed === 'books'}"><b>經典好書</b><small>小說、神話、傳記、名篇</small></button>${feeds.map((x) => `<button class="vid-chip" data-rf="${esc(x.id)}" aria-pressed="${x.id === R.feed}"><b>${esc(x.name.replace(/^VOA /, '').replace(/（.*）/, ''))}</b><small>${esc(x.level)}</small></button>`).join('')}</div>`;
@@ -887,7 +848,8 @@ document.addEventListener('scroll', (ev) => {
     if (first) bookSave(BK.book.id, { ch: BK.ch.n, line: +first.dataset.bs });
   }, 600);
 }, { passive: true, capture: true });
-const bookJSON = async (p) => { const r = await fetch(BOOK_BASE + p, { cache: 'no-cache' }); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
+// 以前翻好的中文裡有幾個沒轉乾淨的字，讀進來時順手換掉
+const bookJSON = async (p) => { const r = await fetch(BOOK_BASE + p, { cache: 'no-cache' }); if (!r.ok) throw new Error(String(r.status)); return JSON.parse((await r.text()).replace(/要么/g, '要嘛').replace(/答复/g, '答覆').replace(/反复/g, '反覆')); };
 // 整本書中文翻好幾 %（照每章句數加權）
 function bookZh(b) {
   if (b.chapters.some((c) => c.orig)) return Math.round(100 * b.chapters.filter((c) => !c.orig).length / Math.max(1, b.chapters.length));  // 中文原文書：算英譯了幾回
@@ -987,7 +949,7 @@ async function renderBooks(box, chips) {
     const b = BK.book;
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← 回到書單</button></div>
       <h2 class="bk-h">${esc(b.zh)}<small>${esc(b.title)}｜${esc(b.author)}</small></h2><p class="muted">${esc(b.desc)}</p>
-      ${b.my ? `<div class="infobar"><span class="ic">📥</span>自動翻譯進度 ${bookZh(b)}%${bookZh(b) < 100 ? (navigator.onLine ? '（打開 App 時會在背景繼續翻）' : '（沒有網路，連上網路後會繼續翻）') : ''}。中文是機器翻譯，點句子打開中文後，可以按「修改翻譯」自己校正。</div><button class="btn subtle sm" data-bkdel>🗑 刪除這本書</button>` : ''}
+      ${b.my ? `<div class="infobar"><span class="ic">📥</span>自動翻譯進度 ${bookZh(b)}%${bookZh(b) < 100 ? (!navigator.onLine ? '（沒有網路，連上網路後會繼續翻）' : myBusy() ? '（翻譯服務忙碌中，等一下會自動再試）' : '（打開 App 時會在背景繼續翻，正在讀的那一章先翻）') : ''}。中文是機器翻譯，點句子打開中文後，可以按「修改翻譯」自己校正。</div><button class="btn subtle sm" data-bknames>👤 人名對照（統一譯名）</button> ${window.EP_WEB ? '<button class="btn subtle sm" data-bkexport>⬇ 匯出這本書</button> ' : ''}<button class="btn subtle sm" data-bkdel>🗑 刪除這本書</button><div id="bk-names"></div>` : ''}
       <button class="btn subtle sm bk-fav${bkFavs().includes(b.id) ? ' on' : ''}" data-bkfav aria-pressed="${bkFavs().includes(b.id)}">${bkFavs().includes(b.id) ? '★ 已放進我的書架' : '☆ 放進我的書架'}</button>
       ${(() => {
         const at = pos[b.id], c = at?.ch && b.chapters.find((x) => x.n === at.ch);
@@ -995,7 +957,7 @@ async function renderBooks(box, chips) {
         const when = at.t ? new Date(at.t).toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' }) : '';
         return `<div class="bk-resume"><div><b>上次讀到這裡</b><small>${esc(c.title)}${c.zh_title ? `（${esc(c.zh_title)}）` : ''}</small><small>全書讀了約 ${bookRead(b, at)}%${at.pct != null ? `，這一章讀到 ${at.pct}%` : ''}${when ? `　${when}` : ''}</small>${at.text ? `<span class="bk-snip">${esc(at.text)}</span>` : ''}</div><button class="btn primary" data-bkjump="${c.n}">跳到這裡</button></div>`;
       })()}
-      ${bkChapterPick(b)}
+      ${b.chapters.length > 15 ? bkChapterPick(b) : ''}
       <div class="vid-eps">${b.chapters.map((c) => `<button class="vid-ep${isSeen(`bk:${b.id}:${c.n}`) ? ' seen' : ''}" data-bkch="${c.n}"><span class="vid-play">${isSeen(`bk:${b.id}:${c.n}`) ? '✓' : c.n}</span><span><b>${esc(c.title)}</b>${c.zh_title ? `<small>${esc(c.zh_title)}</small>` : ''}<small>${c.orig ? `中文原文 ${c.lines} 句　英譯準備中` : `約 ${c.words} 字　${c.done >= 0.99 ? '中文翻好了' : c.done > 0 ? `中文翻好 ${Math.round(c.done * 100)}%` : '中文翻譯中'}`}</small></span></button>`).join('')}</div>`;
   } else {
     const b = BK.book, c = BK.ch, d = BK.data;
@@ -1005,28 +967,18 @@ async function renderBooks(box, chips) {
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← ${esc(b.zh)}的章節</button></div>
       ${bkChapterPick(b, c.n)}
       <article class="rd-art"><h2>${esc(c.title)}</h2>${c.zh_title ? `<p class="muted">${esc(c.zh_title)}</p>` : ''}
-      <div class="rd-bar"><div class="vid-ctl">${rdFullBtns('data-bkback')}<button class="btn subtle sm" data-bkzh>${BK.allZh ? '收起全部中文' : '顯示全部中文'}</button><button class="btn subtle sm" data-bkread>${BK.reading ? '■ 停止朗讀' : '🔊 從這裡朗讀'}</button></div></div>
+      <div class="rd-bar"><div class="vid-ctl">${rdFullBtns('data-bkback')}<button class="btn subtle sm" data-bkzh>${BK.allZh ? '收起全部中文' : '顯示全部中文'}</button>${b.my ? '<button class="btn subtle sm" data-bkredo>↻ 重翻這章</button>' : ''}<button class="btn subtle sm" data-bkread>${BK.reading ? '■ 停止朗讀' : '🔊 從這裡朗讀'}</button></div></div>
       ${d?.cast?.length ? `<details class="rd-cast" open><summary>本段人物</summary><ul>${d.cast.map((p) => `<li><b>${esc(p.zh)}</b><span lang="en">${esc(p.en)}</span>${p.note ? `<small>${esc(p.note)}</small>` : ''}</li>`).join('')}</ul></details>` : ''}
       ${d?.orig ? '<div class="infobar"><span class="ic">ℹ️</span>這一回還沒英譯，先放中文原文；App 自譯翻好這一回，就會自動換成中英對照。</div>' : ''}
       <div class="rd-text">${body}</div>
       <div class="bk-nav">${prev ? `<button class="btn subtle" data-bkch="${prev.n}">← 上一章</button>` : '<span></span>'}<button class="btn primary" data-bkdone>${next ? '讀完了，下一章 →' : '讀完了 ✓'}</button></div></article>`;
   }
-  box.innerHTML = chips + html;
+  $('#view-read').classList.toggle('in-book', !!BK.book); // 打開一本書後，不再顯示上面的來源和說明
+  box.innerHTML = (BK.book ? '' : chips) + html;
   box.onclick = readClick;
   $('#bk-region') && ($('#bk-region').onchange = (e) => (bkSetFilt({ region: e.target.value }), renderRead()));
   $('#bk-level') && ($('#bk-level').onchange = (e) => (bkSetFilt({ level: e.target.value }), renderRead()));
   ['.bk-groups', '.bk-subs'].forEach((sel) => { const on = $(`${sel} [aria-pressed="true"]`); if (on && on.offsetLeft + on.offsetWidth > on.parentElement.clientWidth) on.scrollIntoView({ block: 'nearest', inline: 'center' }); });
-  $('#bk-file') && ($('#bk-file').onchange = async (e) => {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    const btn = $('[data-bkimport]');
-    try {
-      const id = await importFile(f, (t) => { if (btn) { btn.disabled = true; btn.textContent = t; } });
-      BK.book = myCached().find((b) => b.id === id) || null;
-      bkSetFilt({ group: '自己上傳', kind: '' });
-      renderRead(); bkTop();
-    } catch (err) { toastError('匯入失敗：' + errMsg(err)); if (btn) { btn.disabled = false; btn.textContent = '＋ 匯入書籍'; } }
-  });
   $('#bk-q') && ($('#bk-q').oninput = (e) => { BK.q = e.target.value; const r = $('#bk-results'); if (r) r.innerHTML = bkResults(books); });
   $('#bk-chpick') && ($('#bk-chpick').onchange = (e) => e.target.value && bookOpen(+e.target.value));
   if (BK.ch && BK.data?.lines && !BK.reading) {
@@ -1046,19 +998,36 @@ document.addEventListener('change', async (e) => {
   try {
     const id = await importFile(f, (t) => { btn.textContent = t; });
     const b = myCached().find((x) => x.id === id);
-    msg.innerHTML = `已匯入「${esc(b?.zh || f.name)}」，正在背景翻成中文。<button class="btn subtle sm" data-setopen="${esc(id)}">去讀這本書</button>`;
+    msg.innerHTML = `已匯入「${esc(b?.zh || f.name)}」，${b?.chapters.every((c) => c.done === 1) ? '中文已經翻好。' : '正在背景翻成中文。'}<button class="btn subtle sm" data-setopen="${esc(id)}">去讀這本書</button>`;
   } catch (err) { msg.textContent = '匯入失敗：' + errMsg(err); }
   btn.disabled = false; btn.textContent = '＋ 匯入書籍';
 });
 // 自己上傳的書翻譯有進度：書單或書的頁面上就更新（讀章節時不重畫，免得跳掉）
 let myTimer = 0;
-window.addEventListener('ep-mybooks', () => {
+window.addEventListener('ep-mybooks', (e) => {
+  if (e.detail?.n && BK.ch?.n === e.detail.n && BK.book?.id === e.detail.id) bkLive(e.detail.id, e.detail.n);
   clearTimeout(myTimer);
   myTimer = setTimeout(() => {
     if (BK.book?.my) BK.book = myCached().find((b) => b.id === BK.book.id) || BK.book;
-    if (R.feed === 'books' && !BK.ch && !$('#view-read').classList.contains('hidden')) renderRead();
+    if (R.feed === 'books' && !BK.ch && !$('#bk-names')?.childElementCount && !$('#view-read').classList.contains('hidden')) renderRead();
   }, 1500);
 });
+// 正在讀的這一章翻好了幾句：只換掉已經打開的中文，不重畫整頁（正在修改的那句不動）
+async function bkLive(id, n) {
+  const d = await getMyChapter(id, n).catch(() => null);
+  if (!d || BK.ch?.n !== n || BK.book?.id !== id) return;
+  BK.data = d;
+  document.querySelectorAll('#read-body [data-bs]').forEach((s) => {
+    const z = s.nextElementSibling, i = +s.dataset.bs;
+    if (z?.classList.contains('rd-zh') && z.dataset.wait && d.lines[i]?.zh && !z.querySelector('textarea')) z.outerHTML = bkZhHtml(d.lines[i], i);
+  });
+}
+// 人名對照表：找出書裡常出現的名字，填上要用的譯名，整本書一起換
+function bkNamesHtml(list) {
+  return `<div class="bk-names"><b>人名、專有名詞對照</b><p class="muted">在「統一用」填上你要的譯名，按儲存後，整本書（包括還沒翻的）都會用這個譯名。「要換掉的寫法」是翻譯裡會出現的其他寫法，可以自己加，用「、」分開。你自己校正過的句子不會動。</p>
+    ${list.length ? list.map((x) => `<div class="bk-name" data-n="${x.n || 0}"><b lang="en">${esc(x.en)}</b><small>${x.n ? `約 ${x.n} 次` : ''}</small><label>統一用<input data-nzh value="${esc(x.zh || '')}" placeholder="${esc(x.alt?.[0] || '')}" autocomplete="off"></label><label>要換掉的寫法<input data-nalt value="${esc((x.alt || []).join('、'))}" autocomplete="off"></label></div>`).join('') : '<p class="muted">這本書沒有找到常出現的名字。</p>'}
+    <div class="bk-edit-row">${list.length ? '<button class="btn accent sm" data-bknamesave>儲存並套用到整本書</button>' : ''}<button class="btn subtle sm" data-bknameclose>關閉</button></div></div>`;
+}
 // 今日名言「讀全文」：打開經典好書裡的那本書
 window.addEventListener('ep-open-book', async (e) => {
   showTab('read');
@@ -1073,7 +1042,7 @@ window.addEventListener('ep-open-book', async (e) => {
 function bkZhHtml(l, i) {
   const fx = fixOf(BK.book.id, BK.ch.n, i);
   const zh = fx || l.zh;
-  return `<span class="rd-zh">${esc(zh || '（這句還沒翻譯）')}${l.bh ? `<span class="rd-bh">白話：${esc(l.bh)}</span>` : ''}${fx || l.fixed ? '<small class="bk-fixed">（你校正過）</small>' : ''}<span class="bk-edit-row"><button class="btn subtle sm" data-bkedit="${i}">✏️ 修改翻譯</button></span></span>`;
+  return `<span class="rd-zh"${zh ? '' : ' data-wait="1"'}>${esc(zh || '（這句還沒翻譯）')}${l.bh ? `<span class="rd-bh">白話：${esc(l.bh)}</span>` : ''}${fx || l.fixed ? '<small class="bk-fixed">（你校正過）</small>' : ''}<span class="bk-edit-row"><button class="btn subtle sm" data-bkedit="${i}">✏️ 修改翻譯</button></span></span>`;
 }
 function bookStop() {
   BK.reading = false;
@@ -1085,6 +1054,7 @@ async function bookOpen(n) {
   const b = BK.book;
   BK.ch = b.chapters.find((x) => x.n === n);
   BK.data = null; BK.open = {}; BK.allZh = false;
+  if (isMy(b.id)) translateFirst(b.id, n);
   const prevAt = bookPos()[b.id];
   if (prevAt?.ch !== n) bookSave(b.id, { ch: n, line: 0, para: 0, pct: 0, text: '' });
   renderRead();
@@ -1153,13 +1123,43 @@ async function bookClick(e) {
   if (rt) {
     const i = +rt.dataset.bkretr, ta = $(`[data-bkta="${i}"]`);
     rt.disabled = true; rt.textContent = '翻譯中…';
-    try { ta.value = (await retranslate(BK.data.lines[i].en)) || ta.value; } catch { toastError('翻譯失敗，請確認有網路'); }
+    try { ta.value = (await retranslate(BK.data.lines[i].en, BK.book.id)) || ta.value; } catch { toastError('翻譯失敗，請確認有網路'); }
     rt.disabled = false; rt.textContent = '重新自動翻譯';
     return;
   }
   const cc = e.target.closest('[data-bkcancel]');
   if (cc) { const i = +cc.dataset.bkcancel; cc.closest('.rd-zh').outerHTML = bkZhHtml(BK.data.lines[i], i); return; }
-  if (e.target.closest('[data-bkimport]')) { $('#bk-file')?.click(); return; }
+  if (e.target.closest('[data-bkexport]')) {
+    try { await window.EP_SAVE_FILE(await exportBook(BK.book.id)); } catch (err) { toastError('匯出失敗：' + errMsg(err)); }
+    return;
+  }
+  const nb = e.target.closest('[data-bknames]');
+  if (nb) {
+    const box = $('#bk-names'), id = BK.book.id;
+    if (box.childElementCount) { box.innerHTML = ''; return; }
+    box.innerHTML = '<p class="muted">找書裡的人名中…</p>';
+    const list = await bookNames(id).catch(() => []);
+    if (BK.book?.id === id && $('#bk-names')) $('#bk-names').innerHTML = bkNamesHtml(list);
+    return;
+  }
+  if (e.target.closest('[data-bknameclose]')) { $('#bk-names').innerHTML = ''; renderRead(); return; }
+  const ns = e.target.closest('[data-bknamesave]');
+  if (ns) {
+    const list = [...document.querySelectorAll('#bk-names .bk-name')].map((r) => ({ en: r.querySelector('b').textContent, n: +r.dataset.n, zh: r.querySelector('[data-nzh]').value.trim(), alt: r.querySelector('[data-nalt]').value.split(/[、,，]/).map((x) => x.trim()).filter(Boolean) }));
+    ns.disabled = true; ns.textContent = '套用中…';
+    try {
+      const k = await saveNames(BK.book.id, list);
+      $('#bk-names').innerHTML = `<p class="muted">存好了，改了 ${k} 句。之後翻的句子也會用這些譯名。</p>`;
+    } catch (err) { toastError('儲存失敗：' + errMsg(err)); ns.disabled = false; ns.textContent = '儲存並套用到整本書'; }
+    return;
+  }
+  if (e.target.closest('[data-bkredo]')) {
+    if (!navigator.onLine) { toastError('沒有網路，現在沒辦法重翻'); return; }
+    if (!confirm('要把這一章的中文清掉、重新翻譯嗎？你自己校正過的句子會保留。')) return;
+    const id = BK.book.id, n = BK.ch.n, d = await redoChapter(id, n);
+    if (d && BK.ch?.n === n && BK.book?.id === id) { BK.data = d; const v = $('#view-read'), y = v.scrollTop; renderRead(); v.scrollTop = y; }
+    return;
+  }
   const del = e.target.closest('[data-bkdel]');
   if (del) {
     if (!confirm(`要刪掉「${BK.book.zh}」嗎？這台裝置裡的原文和翻譯都會刪除。`)) return;

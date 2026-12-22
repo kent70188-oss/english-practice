@@ -136,7 +136,8 @@ function autoOn() {
   try { return localStorage.getItem(AUTO_KEY) !== '0'; } catch { return true; }
 }
 async function autoSync() {
-  if (auto.running || auto.off || !autoOn() || navigator.onLine === false) return;
+  const net = navigator.connection; // iPhone 沒有這個資訊，照設定的開關
+  if (auto.running || auto.off || !autoOn() || navigator.onLine === false || net?.saveData || net?.type === 'cellular') return;
   auto.running = true;
   try {
     manifest = null; // 每次打開都拿最新的清單

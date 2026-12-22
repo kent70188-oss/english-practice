@@ -4,7 +4,6 @@
 用法：python tools/web_words_audio.py <data 資料夾> <v7000.json> [最多幾分鐘]"""
 import json
 import re
-import subprocess
 import sys
 import tempfile
 import time

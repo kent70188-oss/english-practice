@@ -1,7 +1,7 @@
 // 錯題：一個列表＋練習。連續答對 2 次就算學會。
 import { GRAMMAR } from './grammar.js';
 import { CATEGORIES } from './parser.js';
-import { ctx, state, EXAMS, $, esc, icon, paperLabel } from './ui.js';
+import { ctx, state, $, esc, icon, paperLabel } from './ui.js';
 
 let deps = { openPaper: () => {}, updateBadges: () => {} };
 export function initWrong(d) {

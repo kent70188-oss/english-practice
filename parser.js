@@ -71,10 +71,6 @@ export function buildLines(items) {
   return lines;
 }
 
-export function pagesToText(pages) {
-  return pages.map((p) => buildLines(p.items).map((l) => l.text).join('\n')).join('\n');
-}
-
 // ---------- 會考答案表：依欄位位置取出「英語閱讀」欄 ----------
 export function parseCapAnswerKey(pages, col = '閱') {
   const key = {};

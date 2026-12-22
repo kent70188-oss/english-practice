@@ -48,18 +48,18 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (url.origin !== location.origin) return;
-  e.respondWith(
-    fetch(req, { cache: 'no-cache' }) // 每次都問一下網站有沒有新版（沒變就很快），更新後馬上看得到
-      .then((res) => {
-        if (res.ok && url.pathname.includes('/data/')) {
-          const copy = res.clone();
-          caches.open(DATA).then((c) => c.put(req, copy));
-        } else if (res.ok) {
-          const copy = res.clone();
-          caches.open(APP).then((c) => c.put(req, copy));
-        }
-        return res;
-      })
-      .catch(async () => (await caches.match(req)) || (await caches.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' && (await caches.match('index.html', { ignoreSearch: true }))) || Response.error()),
-  );
+  const isData = url.pathname.includes('/data/');
+  const saved = async () => (await caches.match(req)) || (await caches.match(req, { ignoreSearch: true }));
+  const net = fetch(req, { cache: 'no-cache' }) // 每次都問一下網站有沒有新版（沒變就很快），更新後馬上看得到
+    .then((res) => {
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(isData ? DATA : APP).then((c) => c.put(req, copy)).catch(() => {}); // 空間滿了就不存
+      }
+      return res;
+    });
+  const answer = net.catch(async () => (await saved()) || (req.mode === 'navigate' && (await caches.match('index.html', { ignoreSearch: true }))) || Response.error());
+  // 網路很慢：資料等 5 秒還沒來，手機裡存過的先拿出來用（程式檔不這樣做，免得新舊版混在一起）
+  const slow = () => new Promise((ok) => setTimeout(async () => { const r = await saved().catch(() => null); if (r) ok(r); }, 5000));
+  e.respondWith(isData ? Promise.race([answer, slow()]) : answer);
 });

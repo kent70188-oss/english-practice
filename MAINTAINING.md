@@ -95,7 +95,7 @@ git pull --rebase && git push origin main
 Actions 也會推資料上來，推之前先 `pull --rebase`。
 
 ## 詞彙空間（2026-12-22 使用者要求）
-- 單字頁上方、首頁都有入口；畫面在 desktop/renderer/wordspace.js，資料是 desktop/tools/wordspace_src/*.txt → `python3 desktop/tools/build_wordspace.py` → desktop/renderer/wordspace.json（格式寫在 build_wordspace.py 開頭）。進度存在 kv「wordspace」（會跟著雲端備份）。
+- 選單「單字」就是詞彙空間（背單字），標題列切換單字本、字典；畫面在 desktop/renderer/wordspace.js，資料是 desktop/tools/wordspace_src/*.txt → `python3 desktop/tools/build_wordspace.py` → desktop/renderer/wordspace.json（格式寫在 build_wordspace.py 開頭）。進度存在 kv「wordspace」（會跟著雲端備份）。
 - 使用者要求：每個字都要有英美音標、中英釋義、詞性、前綴／詞根／後綴、詞源、詞根聯想記憶、搭配、同反義詞、至少兩個例句（有中文翻譯，單字用 {} 標出，加語境說明）。**詞根詞綴一定要有語言學根據，不能為了好記硬拆**：複合字寫明是複合字；來源不明或民間字源（例如 sincere＝sine cera）要寫清楚「說法不一／民間字源」，不拆。說明、例句全部自己寫，不照抄字典。
 - 六個階段（DECKS 的順序就是學習計畫）：日常溝通與情緒、工作與生活、研究與方法、論證與觀點、數據變化與因果、時事新聞常用字。例行檢查每次加 15～20 個字（輪流補各階段，學術字優先挑 Academic Word List 常見字），不能跟已有的重複（build 會檢查）。
 - 每日時事表達在 wordspace_src/news.txt：每次例行檢查加 1～2 則，要先上網查證新聞（寫來源和日期），立場中立，說明和例句自己寫。
@@ -238,7 +238,18 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 ## 自己上傳的書（2026-12-22 使用者要求）
 - renderer/mybooks.js：匯入 txt／md／html／epub（用內建 DecompressionStream 解 zip）／pdf（pdf.js），切章（CHAPTER、羅馬數字等標題；每章最多 400 句）、切句，存在 IndexedDB「ep-mybooks」，不上傳。背景用 api.translateMany 一次 30 句翻成繁中（機器翻譯）。
 - 校正：讀書時打開中文按「修改翻譯」；自己上傳的書直接改在書裡（fixed），內建書的校正存在 kv「bkfix」（key：書:章:句），會跟著備份。
-- 翻譯品質：App 裡只能用機器翻譯；公共領域的書使用者可以叫我加進書庫，才會有審稿過的翻譯。測試：desktop/tests/_mybooks.mjs。
+- renderer/bookfile.js：讀檔、切章切句、譯名替換（applyNames）、檢查譯文（suspicious）、整理標點（tidyZh）。純計算，App 和下面的 AI 頁共用，不可以 import 其他模組。
+- 寫入一律用 mybooks.js 的 modify()（同一個交易裡讀、改、寫），不然背景翻譯和使用者的修改會互相蓋掉。
+- 匯出入格式 .epbook.json：`{format:'ep-book', src, title, author, names:[{en,zh,alt}], chapters:[{title,zh_title,lines:[{en,zh,para?,fixed?}]}]}`。src 相同就是同一本：再匯入會更新，並留住 fixed 的句子。書不在雲端備份裡，要靠匯出。
+- 翻譯品質：App 裡是機器翻譯；要更準就用 AI 頁，或把公共領域的書加進書庫（有審稿）。
+- 「AI 書籍翻譯」頁：原始碼 desktop/tools/ai_book/（index.html、app.js），加上 renderer/bookfile.js 三個檔案一起發布到 https://claude.ai/artifact/2DrH3sN7hnGBRoePPRAQnU （使用者的 claude.ai artifact，不在 GitHub Pages 上；改了要重新發布）。用看頁面的人的 Claude 帳號翻譯，不用金鑰；遇到用量上限就停，不可以自動重試。書存在頁面資料庫的私人區 data/users/<id>/lists/books、text（每 40 句一份）。
+- 測試：desktop/tests/_mybooks.mjs、_mybooks2.mjs、_aibook.mjs（AI 頁，用假的 Claude）、_safety.mjs（備份退回、慢網路）。
+
+## 畫面規則（2026-12-22 使用者要求檢查冗餘）
+- 選單 8 項；併在一起的頁面由 renderer/titletabs.js 在標題列切換（TAB_IN 記每一頁屬於哪個選單項）。新功能先放進現有頁面，不要多加選單項，也不要同一個入口放很多頁。
+- tests/_crawl.mjs：`EP_WEB=<建置資料夾> node tests/_crawl.mjs [desk] [分頁,…]`，每種按鈕點一次再往下一層，檢查錯誤、超出畫面、undefined、重複選項、太小的按鈕。
+- 時事 news.txt 每則以 `date ` 開頭切段，內容要 3～5 句，build_wordspace.py 會檢查。
+- **網站大小**：GitHub Pages 上限 1 GB，2026-12-22 約 915 MB；data_audit.py 超過 940 MB 會警告。加書、加例句音檔前先看。
 
 ## 翻譯準確度（2026-12-22 使用者選 1、3）
 - core/translate.py：translate_context（同段最多 6 句合起來翻，用 split_zh 切回；句數對不上那段改逐句）、suspicious（沒翻、沒中文、中文裡留一大段英文、長度比例不合理）。web_books.py 翻譯用 translate_context；每次留 QC_SHARE（預設 15%）時間檢查已翻好的章，可疑句重翻，查過的章在章檔和目錄記 qc:1；使用者校正過（fixed）的句子不動。自己上傳的書在 mybooks.js 用同樣做法（每段最多 520 字元）。

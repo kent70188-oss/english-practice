@@ -124,7 +124,7 @@ def parse_news():
     out, errs = [], []
     if not f.exists():
         return out, errs
-    for block in re.split(r"\n\s*\n", f.read_text("utf-8")):
+    for block in re.split(r"(?m)^(?=date )", f.read_text("utf-8")):  # 每則從 date 那行開始；中間少了空行也不會黏在一起
         lines = [l.rstrip() for l in block.strip().splitlines() if l.strip() and not l.startswith("#")]
         if not lines:
             continue
@@ -144,6 +144,8 @@ def parse_news():
         e, _, z = n["ex"].partition("|")
         if not re.search(r"\{[^{}]+\}", e):
             errs.append(f"時事 {a}：例句沒有用 {{}} 標出表達")
+        if not 3 <= len(story) <= 5:
+            errs.append(f"時事 {n['date']} {a.strip()}：內容要 3～5 句，現在 {len(story)} 句")
         out.append({"date": n["date"], "topic": n["topic"], "src": n["src"], "exp": a.strip(), "zh": b.strip(), "note": n["note"], "ex": [e.strip(), z.strip()], "story": story})
     out.sort(key=lambda x: x["date"])
     return out, errs

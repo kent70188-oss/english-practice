@@ -12,7 +12,6 @@
   Q: 題目 || *正確答案 || 錯的選項 || 錯的選項 || 解說
 """
 import json
-import re
 import sys
 from pathlib import Path
 

@@ -739,12 +739,12 @@ CAPS = r"^[A-Z][A-Z'’\"“” ,.!?&-]{3,60}$"  # 全大寫的篇名（短篇�
 SPECIAL = {"tao-te-ching": ("PARA:numseq", 3), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 5), "red-chamber-2": (None, 5), "koran": (None, 2), "russian-fairy": (None, 2), "mencius": (None, 2), "great-learning": (None, 2), "golden-bough": (None, 2), "leaves-grass": (None, 3), "cellini": (None, 4), "hamlet": (None, 2), "macbeth": (None, 2), "romeo-juliet": (None, 2), "king-lear": (None, 2), "midsummer": (None, 2), "merchant-venice": (None, 2), "julius-caesar": (None, 2),
            "treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-million": (CAPS, 1), "apology": (CAPS, 1),
            # 第一次用純文字切錯的，改用 HTML 版重抓（版本 2）
-           "happy-prince": (None, 2), "jungle-book": (None, 2), "meditations": (None, 2), "tolstoy": (None, 2), "chekhov": (None, 2),
-           "bushido": (None, 2), "analects": (None, 2), "aesop": (None, 2), "franklin": (None, 2), "paterson": (None, 2),
+           "happy-prince": (None, 2), "jungle-book": (None, 2),
+           "bushido": (None, 2), "analects": (None, 2), "paterson": (None, 2),
            "douglass": (None, 2), "dot-kangaroo": (None, 2), "gitanjali": ("PARTS", 2),
            "speeches": (None, 5), "speeches-world": (None, 5),
            # 2026-12-15：改了選章節那層的規則（神話集切太細、富蘭克林／黑神駒／伊索切太粗），重抓（翻好的句子會保留）
-           "norse": (None, 3), "china-myths": (None, 3), "black-beauty": (None, 2), "aesop": (None, 3), "franklin": ("PARTS", 3),
+           "norse": (None, 3), "black-beauty": (None, 2), "aesop": (None, 3), "franklin": ("PARTS", 3),
            # 2026-12-15 晚上：去掉目錄／索引章、只有編號的章名加故事名、太長的章切開、名篇來源修正
            "little-women": (None, 2), "tolstoy": (None, 4), "chekhov": (None, 4), "meditations": (None, 3),
            # 2026-12-16：中國神話章名在 h1、托爾斯泰小節前面加故事名、契訶夫小節不當副標題

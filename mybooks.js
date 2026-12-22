@@ -1,6 +1,8 @@
-// 經典好書「自己上傳」：匯入原文書（txt、md、html、epub、pdf），切章切句，在手機裡慢慢自動翻成繁體中文，
+// 經典好書「自己上傳」：匯入原文書（讀檔、切章切句在 bookfile.js），在手機裡慢慢自動翻成繁體中文，
 // 讀的時候可以自己改翻譯。書只存在這台裝置（IndexedDB），不會上傳到網站。
 // 另外：所有書（包括內建的經典好書）的翻譯都可以自己校正，校正存在 kv「bkfix」（會跟著備份）。
+
+import { readBook, titleParts, applyNames, suspicious, tidyZh, BAD, norm, cjk } from './bookfile.js';
 
 let api = null, pdfjs = null;
 export function initMyBooks(a, p) { api = a; pdfjs = p; }
@@ -29,7 +31,23 @@ async function tx(store, mode, fn) {
 const idbAll = () => tx('books', 'readonly', (s) => s.getAll());
 const idbPutBook = (b) => tx('books', 'readwrite', (s) => s.put(b));
 const idbGetCh = (k) => tx('ch', 'readonly', (s) => s.get(k));
-const idbPutCh = (k, v) => tx('ch', 'readwrite', (s) => s.put(v, k));
+
+// 讀出來、改、存回去放在同一個交易：背景翻譯和自己改的翻譯不會互相蓋掉；已經刪掉的書也不會又存回來
+function modify(store, k, fn) {
+  return db().then((d) => new Promise((ok, no) => {
+    const t = d.transaction(store, 'readwrite'), s = t.objectStore(store), r = s.get(k);
+    let out;
+    r.onsuccess = () => {
+      if (!r.result) return;
+      out = r.result;
+      fn(out);
+      if (store === 'books') s.put(out); else s.put(out, k);
+    };
+    t.oncomplete = () => ok(out);
+    t.onerror = () => no(t.error);
+    t.onabort = () => no(t.error);
+  }));
+}
 
 export const isMy = (id) => typeof id === 'string' && id.startsWith('my-');
 let CACHE = null;
@@ -51,250 +69,288 @@ export async function deleteMy(id) {
   await listMy();
   fire();
 }
-const fire = () => window.dispatchEvent(new CustomEvent('ep-mybooks'));
-
-// ---------- 讀檔 ----------
-const ABBR = /\b(Mr|Mrs|Ms|Dr|St|Jr|Sr|Prof|Capt|Col|Gen|Lt|Rev|Hon|Mt|vs|etc|No|Vol|Ch|e\.g|i\.e|U\.S|U\.K)\./g;
-export function sentences(p) {
-  const t = p.replace(/\s+/g, ' ').trim().replace(ABBR, (m) => m.replace(/\./g, '∯'));
-  const out = t.split(/(?<=[.!?…]["”’»)\]]*)\s+(?=["“‘«(\[]?[A-Z0-9])/).map((s) => s.replace(/∯/g, '.').trim()).filter(Boolean);
-  // 太長的句子（詩、清單）再用分號切
-  return out.flatMap((s) => (s.length > 420 ? s.split(/(?<=[;:])\s+/) : [s]));
-}
-const HEAD = /^\s*((chapter|book|part|section|canto|act|scene|letter|volume)\s+([0-9ivxlcdm]+|[a-z-]+)\b.{0,70}|(prologue|epilogue|preface|introduction|contents)\b.{0,60}|[ivxlcdm]{1,7}\.?|\d{1,3}\.?)\s*$/i;
-
-function textToChapters(text, fallbackTitle) {
-  text = text.replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ');
-  // 古騰堡的書頭書尾
-  const s = text.search(/\*\*\*\s*START OF (THE|THIS) PROJECT GUTENBERG[^\n]*\n/i);
-  if (s >= 0) text = text.slice(text.indexOf('\n', s) + 1);
-  const e = text.search(/\*\*\*\s*END OF (THE|THIS) PROJECT GUTENBERG/i);
-  if (e >= 0) text = text.slice(0, e);
-  const paras = text.split(/\n\s*\n+/).map((p) => p.trim()).filter(Boolean);
-  const chs = [];
-  let cur = null;
-  for (const p of paras) {
-    const one = p.split('\n').length === 1 && p.length < 90;
-    if (one && HEAD.test(p) && !/^contents$/i.test(p.trim())) {
-      cur = { title: p.replace(/\s+/g, ' ').trim(), paras: [] };
-      chs.push(cur);
-      continue;
-    }
-    if (!cur) { cur = { title: fallbackTitle, paras: [] }; chs.push(cur); }
-    cur.paras.push(p);
-  }
-  return chs.filter((c) => c.paras.length);
-}
-function htmlToChapters(html, fallbackTitle) {
-  const doc = new DOMParser().parseFromString(html, 'text/html');
-  doc.querySelectorAll('script,style,nav').forEach((x) => x.remove());
-  const chs = [];
-  let cur = null;
-  const walk = (el) => {
-    for (const n of el.children) {
-      const tag = n.tagName.toLowerCase();
-      if (/^h[1-3]$/.test(tag)) {
-        const t = n.textContent.replace(/\s+/g, ' ').trim();
-        if (t) { cur = { title: t.slice(0, 120), paras: [] }; chs.push(cur); }
-      } else if (/^(p|blockquote|li|pre|h[4-6])$/.test(tag)) {
-        const t = n.textContent.replace(/\s+/g, ' ').trim();
-        if (t) { if (!cur) { cur = { title: fallbackTitle, paras: [] }; chs.push(cur); } cur.paras.push(t); }
-      } else walk(n);
-    }
-  };
-  walk(doc.body || doc.documentElement);
-  return { title: doc.querySelector('title')?.textContent.trim() || '', chapters: chs.filter((c) => c.paras.length) };
-}
-// 最簡單的 zip 讀取（epub）：用瀏覽器內建的 DecompressionStream 解壓
-async function unzip(buf) {
-  const v = new DataView(buf), u8 = new Uint8Array(buf);
-  let eocd = -1;
-  for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-  if (eocd < 0) throw new Error('不是有效的 epub（zip）檔');
-  const n = v.getUint16(eocd + 10, true);
-  let p = v.getUint32(eocd + 16, true);
-  const files = {};
-  const dec = new TextDecoder();
-  for (let k = 0; k < n; k++) {
-    const method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true);
-    const nl = v.getUint16(p + 28, true), el = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true);
-    const off = v.getUint32(p + 42, true);
-    const name = dec.decode(u8.subarray(p + 46, p + 46 + nl));
-    files[name] = { method, size, off };
-    p += 46 + nl + el + cl;
-  }
-  return async (name) => {
-    const f = files[name] || files[decodeURIComponent(name)];
-    if (!f) return null;
-    const lnl = v.getUint16(f.off + 26, true), lel = v.getUint16(f.off + 28, true);
-    const data = u8.subarray(f.off + 30 + lnl + lel, f.off + 30 + lnl + lel + f.size);
-    if (f.method === 0) return dec.decode(data);
-    const ds = new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')));
-    return await ds.text();
-  };
-}
-async function epubToChapters(buf) {
-  const get = await unzip(buf);
-  const cont = await get('META-INF/container.xml');
-  const opfPath = cont?.match(/full-path="([^"]+)"/)?.[1];
-  if (!opfPath) throw new Error('讀不到 epub 的目錄');
-  const opf = new DOMParser().parseFromString(await get(opfPath), 'application/xml');
-  const base = opfPath.includes('/') ? opfPath.slice(0, opfPath.lastIndexOf('/') + 1) : '';
-  const items = Object.fromEntries([...opf.getElementsByTagName('item')].map((i) => [i.getAttribute('id'), i.getAttribute('href')]));
-  const title = opf.getElementsByTagName('dc:title')[0]?.textContent?.trim() || '';
-  const author = opf.getElementsByTagName('dc:creator')[0]?.textContent?.trim() || '';
-  const chs = [];
-  for (const ref of opf.getElementsByTagName('itemref')) {
-    const href = items[ref.getAttribute('idref')];
-    if (!href) continue;
-    const html = await get(base + href.split('#')[0]);
-    if (!html) continue;
-    const r = htmlToChapters(html, '');
-    const paras = r.chapters.flatMap((c) => (c.title ? [] : []).concat(c.paras));
-    if (paras.join(' ').length < 200) continue; // 封面、版權頁、目錄
-    chs.push({ title: r.chapters.find((c) => c.title)?.title || r.title || `Part ${chs.length + 1}`, paras: r.chapters.flatMap((c) => c.paras) });
-  }
-  return { title, author, chapters: chs };
-}
-async function pdfToText(buf) {
-  if (!pdfjs) throw new Error('這個版本不支援 PDF');
-  const doc = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
-  const pages = [];
-  for (let i = 1; i <= doc.numPages; i++) {
-    const c = await (await doc.getPage(i)).getTextContent();
-    let last = null, txt = '';
-    for (const it of c.items) {
-      const y = it.transform?.[5];
-      if (last != null && Math.abs(y - last) > 18) txt += '\n\n';
-      else if (last != null && Math.abs(y - last) > 2) txt += '\n';
-      txt += it.str;
-      last = y;
-    }
-    pages.push(txt);
-  }
-  // PDF 每行都會斷：單一換行接起來，空行才分段
-  return pages.join('\n\n').replace(/-\n(?=[a-z])/g, '').replace(/([^\n])\n(?!\n)/g, '$1 ');
-}
+const fire = (detail) => window.dispatchEvent(new CustomEvent('ep-mybooks', { detail }));
 
 export async function importFile(file, onStep = () => {}) {
-  const name = file.name.replace(/\.[^.]+$/, '');
-  const ext = (file.name.match(/\.([^.]+)$/)?.[1] || '').toLowerCase();
-  onStep('讀檔中…');
-  let title = name, author = '', chs;
-  if (ext === 'epub') {
-    const r = await epubToChapters(await file.arrayBuffer());
-    title = r.title || name; author = r.author; chs = r.chapters;
-  } else if (ext === 'pdf') {
-    chs = textToChapters(await pdfToText(await file.arrayBuffer()), name);
-  } else if (ext === 'html' || ext === 'htm' || ext === 'xhtml') {
-    const r = htmlToChapters(await file.text(), name);
-    title = r.title || name; chs = r.chapters;
-  } else if (ext === 'txt' || ext === 'md' || ext === '') {
-    const t = await file.text();
-    const m = t.match(/^Title:\s*(.+)$/m), a = t.match(/^Author:\s*(.+)$/m);
-    if (m) title = m[1].trim();
-    if (a) author = a[1].trim();
-    chs = textToChapters(t.replace(/^(Title|Author|Translator|Release [Dd]ate|Language|Credits|Produced by|Character set encoding|Most recently updated):.*$/gm, '').replace(/^#+\s*/gm, ''), name);
-  } else throw new Error('目前支援 txt、md、html、epub、pdf 檔');
-  onStep('切章、切句中…');
-  // 每章不要太長：超過 400 句就再分段
-  const out = [];
-  for (const c of chs) {
-    const lines = [];
-    for (const p of c.paras) {
-      const ss = sentences(p);
-      ss.forEach((s, k) => lines.push({ en: s, zh: '', ...(k === ss.length - 1 ? { para: true } : {}) }));
-    }
-    for (let k = 0; k < lines.length; k += 400) out.push({ title: lines.length > 400 ? `${c.title}（${k / 400 + 1}）` : c.title, lines: lines.slice(k, k + 400) });
-  }
-  if (!out.length) throw new Error('檔案裡找不到文字（如果是掃描的 PDF，裡面只有圖片，沒辦法匯入）');
-  const words = out.reduce((a, c) => a + c.lines.reduce((x, l) => x + l.en.split(' ').length, 0), 0);
-  if (/[\u4e00-\u9fff]/.test(out[0].lines.slice(0, 20).map((l) => l.en).join('')) && !/[a-z]{3}/i.test(out[0].lines[0].en)) throw new Error('看起來不是英文書；目前只能匯入英文原文，翻成繁體中文');
+  if (/\.json$/i.test(file.name)) return importTranslated(file);
+  const { title, author, chapters: out, words } = await readBook(file, { pdfjs, onStep });
   const id = 'my-' + Date.now().toString(36);
-  const book = {
-    id, my: true, added: Date.now(), title, zh: title, author: author || '自己上傳', level: '', region: '', kind: '我上傳的書',
-    desc: `自己上傳的書（${file.name}，約 ${words.toLocaleString()} 字）。只存在這台裝置；中文是自動翻譯，讀的時候點句子可以自己修改。`,
-    chapters: out.map((c, i) => ({ n: i + 1, title: c.title, zh_title: '', words: c.lines.reduce((x, l) => x + l.en.split(' ').length, 0), lines: c.lines.length, done: 0 })),
-  };
-  for (let i = 0; i < out.length; i++) await idbPutCh(`${id}/${i + 1}`, { title: out[i].title, zh_title: '', lines: out[i].lines });
-  await idbPutBook(book);
+  onStep('存進這台裝置…');
+  await saveBook({ id, title, author, desc: `自己上傳的書（${file.name}，約 ${words.toLocaleString()} 字）。只存在這台裝置；中文是自動翻譯，讀的時候點句子可以自己修改。` }, out);
+  return id;
+}
+async function saveBook(meta, chs) {
+  const { id } = meta;
+  const wc = (c) => c.lines.reduce((x, l) => x + l.en.split(' ').length, 0);
+  try {
+    await tx('ch', 'readwrite', (s) => chs.forEach((c, i) => s.put({ title: c.title, zh_title: c.zh_title || '', lines: c.lines }, `${id}/${i + 1}`)));
+    await idbPutBook({
+      my: true, qc: QC, added: Date.now(), zh: meta.title, level: '', region: '', kind: '我上傳的書', ...meta, author: meta.author || '自己上傳',
+      chapters: chs.map((c, i) => ({ n: i + 1, title: c.title, zh_title: c.zh_title || '', words: wc(c), lines: c.lines.length, done: doneOf(c.lines) })),
+    });
+  } catch { throw new Error('存不下這本書，請先清出一些裝置空間'); }
   await listMy();
   fire();
   translateLoop();
+}
+// 匯出成檔案：原文、翻譯、自己的校正、人名對照都在裡面，在別台裝置「匯入書籍」選它就能接著讀
+export async function exportBook(id) {
+  const b = (await listMy()).find((x) => x.id === id);
+  if (!b) throw new Error('找不到這本書');
+  const chapters = [];
+  for (const c of b.chapters) {
+    const d = await getMyChapter(id, c.n);
+    chapters.push({ title: c.title, zh_title: c.zh_title || '', lines: d.lines.map(({ en, zh, para, fixed }) => ({ en, zh, ...(para ? { para } : {}), ...(fixed ? { fixed } : {}) })) });
+  }
+  const j = { format: 'ep-book', src: id.replace(/^my-(ai-)?/, ''), title: b.title, author: b.author === '自己上傳' ? '' : b.author, names: b.names || [], chapters };
+  return new File([JSON.stringify(j)], `${b.title.replace(/[\\/:*?"<>|]/g, '_').slice(0, 60)}.epbook.json`, { type: 'application/json' });
+}
+// 「AI 書籍翻譯」頁匯出的檔案：{ format: 'ep-book', src, title, author, names, chapters: [{ title, zh_title, lines }] }
+// 同一本再匯入一次＝更新；在 App 裡自己校正過的句子保留。還沒翻的句子由背景翻譯補上
+async function importTranslated(file) {
+  let j;
+  try { j = JSON.parse(await file.text()); } catch { throw new Error('讀不懂這個檔案'); }
+  if (j?.format !== 'ep-book' || !Array.isArray(j.chapters) || !j.chapters.length) throw new Error('這不是「AI 書籍翻譯」匯出的檔案');
+  const str = (x) => (typeof x === 'string' ? x : '');
+  const src = str(j.src).replace(/[^\w-]/g, '') || Date.now().toString(36);
+  const old = (await listMy()).find((b) => b.id === 'my-' + src || b.id === 'my-ai-' + src);
+  const id = old?.id || 'my-ai-' + src;
+  const chs = [];
+  for (const [i, c] of j.chapters.entries()) {
+    const was = old && (await idbGetCh(`${id}/${i + 1}`))?.lines;
+    chs.push({
+      title: str(c.title), zh_title: str(c.zh_title),
+      lines: (c.lines || []).map((l, k) => {
+        const w = was?.[k]?.en === l.en && was[k].fixed ? was[k] : null;
+        return { en: str(l.en), zh: w ? w.zh : str(l.zh), ...(l.para ? { para: true } : {}), ...(w || l.fixed ? { fixed: true } : {}) };
+      }),
+    });
+  }
+  const names = (Array.isArray(j.names) ? j.names : []).filter((n) => str(n?.en) && str(n.zh)).map((n) => ({ en: n.en, zh: n.zh, n: 0, alt: (Array.isArray(n.alt) ? n.alt : []).filter(str) }));
+  await saveBook({ id, title: str(j.title) || file.name, author: str(j.author), names, titled: chs.every((c) => c.zh_title), desc: '從翻譯檔匯入的書。只存在這台裝置；讀的時候點句子可以自己修改。' }, chs);
   return id;
 }
 
 // ---------- 自動翻譯（在背景一章一章翻） ----------
 // 整段一起翻（看得到上下文，he/she、時態比較不會錯），再切回一句一句；對不上的那段、可疑的句子再一句一句翻
-const key = (t) => t.replace(/\s+/g, ' ').trim().slice(0, 600);
+const QC = 2; // 翻譯規則的版本：以前匯入的書會照新規則檢查一次，有問題的句子重翻
+const MAX_FAIL = 3; // 一句試幾次還是翻不出來就先跳過，不要卡住整本書
+const PIECE = 500; // 一次送出的一段最多幾個字元（翻譯介面超過 600 會被截斷）
 export function splitZh(t) {
   return (t || '').split(/(?<=[。！？!?…])(?![」』”’）)"'。！？!?…])|(?<=[。！？!?…][」』”’）)"'])(?=[「『“‘("']|\s|$)/).map((x) => x.trim()).filter(Boolean);
 }
-export function suspicious(en, zh) {
-  en = (en || '').trim(); zh = (zh || '').trim();
-  if (!/[A-Za-z]{2}/.test(en)) return false;
-  if (!zh) return true;
-  const n = (zh.match(/[\u4e00-\u9fff]/g) || []).length;
-  if (!n) return true;
-  const latin = (zh.match(/[A-Za-z]/g) || []).length, letters = (en.match(/[A-Za-z]/g) || []).length;
-  if (latin > Math.max(12, n)) return true;
-  if (letters >= 40 && n < letters * 0.12) return true;
-  if (letters >= 8 && n > letters * 1.6 + 10) return true;
-  return false;
-}
-async function translateCtx(lines) {
-  const groups = [];
-  let cur = [];
-  lines.forEach((l, i) => { if (cur.length && cur.reduce((a, x) => a + x.en.length + 1, 0) + l.en.length > 520) { groups.push(cur); cur = []; } cur.push(l); if (l.para || cur.length >= 6 || i === lines.length - 1) { groups.push(cur); cur = []; } });
-  const joined = groups.map((g) => g.map((l) => l.en).join(' '));
-  const z = await api.translateMany(joined);
-  const single = [];
-  groups.forEach((g, k) => {
-    const t = z?.[key(joined[k])];
-    if (!t) { single.push(...g); return; }
-    if (g.length === 1) { g[0].zh = t; return; }
-    const parts = splitZh(t);
-    if (parts.length === g.length) g.forEach((l, i) => (l.zh = parts[i]));
-    else single.push(...g);
+// 切回來的句數一樣，不代表每句都對得上（可能一句被拆開、另外兩句被併起來）：再看問號和長度比例
+export function aligned(en, zh) {
+  if (en.length !== zh.length) return false;
+  const len = (a) => a.reduce((x, t) => x + t.length, 0);
+  const avg = len(zh) / Math.max(1, len(en));
+  return en.every((e, i) => {
+    if (suspicious(e, zh[i])) return false;
+    if (/\?["”’')\]]*$/.test(e) !== /[？?]/.test(zh[i]) && !/\?/.test(e.slice(0, -3))) return false;
+    const r = zh[i].length / e.length / avg;
+    return e.length < 25 || (r > 0.45 && r < 2.2);
   });
-  const redo = [...single, ...lines.filter((l) => l.zh && suspicious(l.en, l.zh) && !single.includes(l))];
-  if (redo.length) {
-    try {
-      const z2 = await api.translateMany(redo.map((l) => l.en));
-      for (const l of redo) { const t = z2?.[key(l.en)]; if (t && (!l.zh || !suspicious(l.en, t))) l.zh = t; }
-    } catch {}
-  }
-  return lines.filter((l) => l.zh).length;
 }
-let running = false;
+// 長句切成幾小段：先在標點，沒有標點就在空格
+export function pieces(t) {
+  t = norm(t);
+  const out = [];
+  while (t.length > PIECE) {
+    const w = t.slice(0, PIECE);
+    let k = Math.max(...['. ', '; ', ': ', '! ', '? '].map((x) => w.lastIndexOf(x)));
+    if (k < PIECE * 0.3) k = w.lastIndexOf(', ');
+    if (k < PIECE * 0.3) k = w.lastIndexOf(' ');
+    if (k < 1) k = PIECE - 1;
+    out.push(t.slice(0, k + 1).trim());
+    t = t.slice(k + 1).trim();
+  }
+  if (t) out.push(t);
+  return out;
+}
+async function trLong(texts, opt) {
+  const ps = texts.map(pieces);
+  const all = ps.flat();
+  if (!all.length) return texts.map(() => '');
+  const z = (await api.translateMany(all, opt)) || {};
+  // 有一小段沒翻到，整句就當成沒翻到，不要存半句（undefined：還沒連上，下次再翻；空字串：連上了但沒有結果）
+  return ps.map((p) => (p.some((x) => z[x] === undefined) ? undefined : p.every((x) => z[x]) ? p.map((x) => z[x].trim()).join('') : ''));
+}
+const BOOK = { book: true }; // 整本書的翻譯不放進共用的翻譯快取，也不用品質差、額度很少的備用翻譯
+// lines：[{ i, en, para }]；回傳每一句的中文（翻不出來的是空字串，還沒連上的是 undefined）
+export async function translateCtx(lines) {
+  const zh = lines.map(() => undefined);
+  const groups = [];
+  let cur = [], len = 0;
+  const cutGroup = () => { if (cur.length) groups.push(cur); cur = []; len = 0; };
+  lines.forEach((l, k) => {
+    if (!/[A-Za-z]/.test(l.en)) { zh[k] = l.en; cutGroup(); return; } // * * *、數字：不用翻
+    if (cur.length && (len + l.en.length > PIECE || l.i !== lines[k - 1].i + 1)) cutGroup();
+    cur.push(k); len += l.en.length + 1;
+    if (l.para || cur.length >= 6) cutGroup();
+  });
+  cutGroup();
+  if (!groups.length) return zh;
+  const res = await trLong(groups.map((g) => g.map((k) => lines[k].en).join(' ')), BOOK);
+  const redo = [];
+  groups.forEach((g, n) => {
+    if (res[n] === undefined) return;
+    const parts = g.length === 1 ? [res[n]] : splitZh(res[n]);
+    if (g.length === 1 ? !suspicious(lines[g[0]].en, parts[0]) : aligned(g.map((k) => lines[k].en), parts)) g.forEach((k, i) => (zh[k] = parts[i]));
+    else redo.push(...g);
+  });
+  if (redo.length) {
+    // 逐句重翻時連不上：已經翻好的先存，這幾句下次再翻
+    let z = [];
+    try { z = await trLong(redo.map((k) => lines[k].en), BOOK); } catch {}
+    redo.forEach((k, i) => { if (z[i] !== undefined) zh[k] = BAD.test(z[i]) ? '' : z[i]; });
+  }
+  return zh.map((t) => t && tidyZh(t));
+}
+
+// ---------- 人名、專有名詞：整本書用同一個譯名 ----------
+const NOTNAME = new Set(('I I\'m I\'ll I\'ve I\'d The A An And But Or If He She It They We You His Her Their My Our Your This That These Those There Then When What Who Why How Where Yes No Oh Ah Well Not Now So As At In On Of To For From With By '
+  + 'Mr Mrs Ms Miss Dr Sir Madam Lady Lord Captain Colonel Uncle Aunt God Lord Christmas Easter Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July August September October November December '
+  + 'English French German American British Chinese Japanese Chapter Book Part CHAPTER').split(' '));
+export function findNames(lines) {
+  const cnt = new Map();
+  for (const l of lines) {
+    // 句首和引號後面的大寫不算，只看句子中間的
+    for (const m of l.matchAll(/(?<=[a-z,;]\s|\b(?:Mr|Mrs|Ms|Miss|Dr)\.?\s)[A-Z][a-zà-ÿ]+(?:[’'-][A-Z][a-zà-ÿ]+)?(?:\s[A-Z][a-zà-ÿ]+){0,2}/g)) {
+      const w = m[0].split(' ');
+      while (w.length && NOTNAME.has(w[0])) w.shift();
+      while (w.length && NOTNAME.has(w[w.length - 1])) w.pop();
+      if (w.length && w.every((x) => x.length > 1)) cnt.set(w.join(' '), (cnt.get(w.join(' ')) || 0) + 1);
+    }
+  }
+  // New York 的 York 不要另外列；Elizabeth Bennet 的 Elizabeth 常常單獨出現，要列
+  for (const [k, n] of cnt) if (k.includes(' ')) for (const w of k.split(' ')) if (cnt.has(w) && cnt.get(w) < n) cnt.delete(w);
+  return [...cnt].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).slice(0, 60).map(([en, n]) => ({ en, n }));
+}
+// 打開對照表：找出常出現的名字，附上機器翻譯的譯名
+export async function bookNames(id) {
+  const b = (await listMy()).find((x) => x.id === id);
+  if (!b) return [];
+  const saved = b.names || [];
+  const lines = [];
+  for (const c of b.chapters) lines.push(...((await idbGetCh(`${id}/${c.n}`))?.lines || []).map((l) => l.en));
+  const found = findNames(lines).filter((x) => !saved.some((s) => s.en === x.en));
+  let z = {};
+  try { z = (await api.translateMany(found.map((x) => x.en), BOOK)) || {}; } catch {}
+  return [...saved.map((s) => ({ ...s })), ...found.map((x) => ({ ...x, zh: '', alt: z[x.en] && cjk(z[x.en]) && !BAD.test(z[x.en]) ? [z[x.en].trim()] : [] }))];
+}
+// 存對照表，並套用到已經翻好的句子（自己校正過的不動）；回傳改了幾句
+export async function saveNames(id, list) {
+  const old = Object.fromEntries((((await listMy()).find((x) => x.id === id) || {}).names || []).map((n) => [n.en, n]));
+  const names = list.filter((n) => n.en && n.zh).map((n) => {
+    const o = old[n.en];
+    const alt = [...new Set([...(n.alt || []), ...(o?.alt || []), ...(o && o.zh !== n.zh ? [o.zh] : [])])].filter((a) => a && a !== n.zh);
+    return { en: n.en, zh: n.zh, n: n.n || 0, alt };
+  });
+  const b = await modify('books', id, (x) => { x.names = names; });
+  let changed = 0;
+  for (const c of b?.chapters || []) {
+    await modify('ch', `${id}/${c.n}`, (d) => d.lines.forEach((l) => {
+      if (l.fixed || !l.zh) return;
+      const t = applyNames(l.en, l.zh, names);
+      if (t !== l.zh) { l.zh = t; changed++; }
+    }));
+  }
+  await listMy();
+  return changed;
+}
+
+async function translateTitles(b) {
+  const parts = b.chapters.map((c) => titleParts(c.title));
+  const z = await trLong(parts.map((p) => p[1]), BOOK);
+  await modify('books', b.id, (x) => {
+    x.titled = true;
+    x.chapters.forEach((c, i) => {
+      const t = cjk(z[i] || '') && !BAD.test(z[i]) ? applyNames(parts[i][1], tidyZh(z[i]), x.names).replace(/[。.]$/, '') : '';
+      if (t || (parts[i][0] && !parts[i][1])) c.zh_title = [parts[i][0], t].filter(Boolean).join('　') + (c.title.match(/（\d+）$/)?.[0] || '');
+    });
+  });
+}
+
+// ---------- 背景翻譯 ----------
+const pending = (l) => !l.zh && !l.fixed && !(l.fail >= MAX_FAIL);
+function doneOf(lines) {
+  const left = lines.filter(pending).length;
+  return left ? Math.min(0.99, Math.floor((1 - left / lines.length) * 100) / 100) : 1;
+}
+function setDone(id, n, d) {
+  return modify('books', id, (b) => {
+    const c = b.chapters.find((x) => x.n === n);
+    if (c) c.done = doneOf(d.lines);
+  });
+}
+// 以前匯入的書：備用翻譯的警告文字、沒翻到的、被截斷的長句清掉重翻
+async function recheck(b) {
+  for (const c of b.chapters) {
+    let dirty = false;
+    const d = await modify('ch', `${b.id}/${c.n}`, (x) => x.lines.forEach((l) => {
+      if (l.fixed || !l.zh) return;
+      if (l.en.length > 600 || suspicious(l.en, l.zh)) { l.zh = ''; delete l.fail; dirty = true; }
+    }));
+    if (d && dirty) await setDone(b.id, c.n, d);
+  }
+  await modify('books', b.id, (x) => { x.qc = QC; });
+}
+let running = false, wake = null, first = null, busyUntil = 0;
+export const myBusy = () => busyUntil > Date.now(); // 翻譯服務暫時不讓連，正在等
+const sleep = (ms) => new Promise((r) => { const t = setTimeout(done, ms); function done() { clearTimeout(t); wake = null; r(); } wake = done; });
+// 正在讀的那一章先翻
+export function translateFirst(id, n) { first = isMy(id) ? { id, n } : null; if (first) translateLoop(); }
+// 整章重翻（自己校正過的不動）
+export async function redoChapter(id, n) {
+  const d = await modify('ch', `${id}/${n}`, (x) => x.lines.forEach((l) => { if (!l.fixed) { l.zh = ''; delete l.fail; } }));
+  if (d) await setDone(id, n, d);
+  translateFirst(id, n);
+  return d;
+}
 export async function translateLoop() {
-  if (running || !api?.translateMany) return;
+  if (!api?.translateMany) return;
+  if (running) return;
   running = true;
+  let bad = 0;
   try {
     for (;;) {
       if (!navigator.onLine) break;
       const books = await listMy();
-      const b = books.find((x) => x.chapters.some((c) => c.done < 1));
+      const old = books.find((x) => x.qc !== QC);
+      if (old) { await recheck(old); continue; }
+      const open = (x) => x.chapters.some((c) => c.done < 1);
+      const b = books.find((x) => x.id === first?.id && open(x)) || books.find((x) => open(x) || !x.titled);
       if (!b) break;
-      const c = b.chapters.find((x) => x.done < 1);
-      const k = `${b.id}/${c.n}`;
-      const d = await idbGetCh(k);
-      const todo = d.lines.filter((l) => !l.zh);
-      if (!todo.length) { c.done = 1; await idbPutBook(b); continue; }
-      const part = todo.slice(0, 30);
-      let got = 0;
-      try { got = await translateCtx(part); } catch { break; }
-      if (!got) break;
-      await idbPutCh(k, d);
-      c.done = Math.round((d.lines.filter((l) => l.zh).length / d.lines.length) * 100) / 100;
-      if (c.done >= 0.999) c.done = 1;
-      await idbPutBook(b);
-      fire();
-      await new Promise((r) => setTimeout(r, 800));
+      let saved = false;
+      try {
+        const c = b.chapters.find((x) => b.id === first?.id && x.n === first.n && x.done < 1) || (b.titled && b.chapters.find((x) => x.done < 1));
+        if (!c) { await translateTitles(b); saved = true; } else {
+          const k = `${b.id}/${c.n}`;
+          const d = await idbGetCh(k);
+          const part = (d?.lines || []).map((l, i) => ({ i, en: l.en, para: l.para, l })).filter((x) => pending(x.l)).slice(0, 30);
+          if (!part.length) { await modify('books', b.id, (x) => { x.chapters.find((y) => y.n === c.n).done = 1; }); continue; }
+          const zh = await translateCtx(part);
+          // 翻的時候使用者可能改過同一章：重新讀、只填還空著的句子
+          const now = await modify('ch', k, (x) => part.forEach((p, j) => {
+            const l = x.lines[p.i];
+            if (!l || !pending(l) || l.en !== p.en) return;
+            if (zh[j]) { l.zh = applyNames(l.en, zh[j], b.names); delete l.fail; saved = true; } else if (zh[j] === '') { l.fail = (l.fail || 0) + 1; saved = true; }
+          }));
+          if (now) await setDone(b.id, c.n, now);
+          await listMy();
+          fire({ id: b.id, n: c.n });
+        }
+      } catch { saved = false; }
+      if (saved) { bad = 0; busyUntil = 0; await sleep(800); continue; }
+      // 翻譯服務暫時不讓連（一次翻太多）：等一下再試，越等越久，最多 10 分鐘
+      const wait = Math.min(600000, 20000 * 2 ** bad++);
+      busyUntil = Date.now() + wait;
+      fire({});
+      await sleep(wait);
     }
-  } finally { running = false; }
+  } finally { running = false; busyUntil = 0; }
 }
-window.addEventListener('online', () => translateLoop());
+window.addEventListener('online', () => { wake?.(); translateLoop(); });
 
 // ---------- 自己改翻譯 ----------
 let FIX = null;
@@ -308,9 +364,15 @@ export const fixOf = (book, ch, i) => FIX?.[`${book}:${ch}:${i}`];
 export async function saveLine(book, ch, i, zh) {
   zh = (zh || '').trim();
   if (isMy(book)) {
-    const k = `${book}/${ch}`;
-    const d = await idbGetCh(k);
-    if (d?.lines?.[i]) { d.lines[i].zh = zh; d.lines[i].fixed = true; await idbPutCh(k, d); }
+    // 清空＝不要自己的翻譯，交給自動翻譯重翻
+    const d = await modify('ch', `${book}/${ch}`, (c) => {
+      const l = c.lines[i];
+      if (!l) return;
+      l.zh = zh; delete l.fail;
+      if (zh) l.fixed = true; else delete l.fixed;
+    });
+    if (d) await setDone(book, ch, d);
+    if (!zh) translateLoop();
     return d;
   }
   const f = await fixes();
@@ -318,7 +380,9 @@ export async function saveLine(book, ch, i, zh) {
   try { await api?.kvSet?.('bkfix', f); } catch {}
   return null;
 }
-export async function retranslate(text) {
-  const z = await api.translateMany([text]);
-  return z?.[text.replace(/\s+/g, ' ').trim().slice(0, 600)] || z?.[text] || '';
+export async function retranslate(text, book) {
+  const [t] = await trLong([text]);
+  if (!t || BAD.test(t)) throw new Error('翻譯失敗');
+  const b = isMy(book) && myCached().find((x) => x.id === book);
+  return applyNames(text, tidyZh(t), b?.names);
 }

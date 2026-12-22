@@ -205,7 +205,7 @@ const CJK = /[\u3400-\u9fff]/;
 const TW_TERMS = [
   [/(\d)\s*平方米/g, '$1平方公尺'], [/(\d)\s*立方米/g, '$1立方公尺'], [/(\d)\s*厘米/g, '$1公分'], [/(\d)\s*毫米/g, '$1公釐'],
   [/(\d)\s*千米/g, '$1公里'], [/(\d)\s*米(?![飯粉糕酒])/g, '$1公尺'],
-  ...[['視頻', '影片'], ['軟件', '軟體'], ['硬件', '硬體'], ['網絡', '網路'], ['互聯網', '網際網路'], ['數據庫', '資料庫'], ['鼠標', '滑鼠'], ['短信', '簡訊'], ['打印', '列印'], ['屏幕', '螢幕'], ['激光', '雷射'], ['服務器', '伺服器'], ['智能手機', '智慧型手機'], ['數碼', '數位'], ['博客', '部落格'], ['鏈接', '連結'], ['默認', '預設'], ['出租車', '計程車'], ['自行車', '腳踏車'], ['西紅柿', '番茄'], ['菠蘿', '鳳梨'], ['酸奶', '優格'], ['方便面', '泡麵'], ['土豆泥', '馬鈴薯泥'], ['U盤', '隨身碟'], ['充電寶', '行動電源'], ['播客', 'Podcast'], ['澳大利亞', '澳洲'], ['印度尼西亞', '印尼'], ['新西蘭', '紐西蘭'], ['悉尼', '雪梨'], ['堪培拉', '坎培拉'], ['珀斯', '伯斯'], ['繫統', '系統'], ['信息', '訊息'], ['托託', '托托'], ['質量', '品質'], ['登錄', '登入'], ['賬戶', '帳戶']].map(([a, b]) => [new RegExp(a, 'g'), b]),
+  ...[['要么', '要嘛'], ['答复', '答覆'], ['反复', '反覆'], ['視頻', '影片'], ['軟件', '軟體'], ['硬件', '硬體'], ['網絡', '網路'], ['互聯網', '網際網路'], ['數據庫', '資料庫'], ['鼠標', '滑鼠'], ['短信', '簡訊'], ['打印', '列印'], ['屏幕', '螢幕'], ['激光', '雷射'], ['服務器', '伺服器'], ['智能手機', '智慧型手機'], ['數碼', '數位'], ['博客', '部落格'], ['鏈接', '連結'], ['默認', '預設'], ['出租車', '計程車'], ['自行車', '腳踏車'], ['西紅柿', '番茄'], ['菠蘿', '鳳梨'], ['酸奶', '優格'], ['方便面', '泡麵'], ['土豆泥', '馬鈴薯泥'], ['U盤', '隨身碟'], ['充電寶', '行動電源'], ['播客', 'Podcast'], ['澳大利亞', '澳洲'], ['印度尼西亞', '印尼'], ['新西蘭', '紐西蘭'], ['悉尼', '雪梨'], ['堪培拉', '坎培拉'], ['珀斯', '伯斯'], ['繫統', '系統'], ['信息', '訊息'], ['托託', '托托'], ['質量', '品質'], ['登錄', '登入'], ['賬戶', '帳戶']].map(([a, b]) => [new RegExp(a, 'g'), b]),
 ];
 const twTerms = (t) => TW_TERMS.reduce((x, [r, b]) => x.replace(r, b), t);
 function tw(text) {
@@ -279,33 +279,44 @@ async function offlineSentence(t) {
   return null;
 }
 
-async function liveTranslate(lines) {
+// MyMemory 免費額度用完時，會把警告文字放在「譯文」欄位，不能當成翻譯
+const BAD_ZH = /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID (SOURCE|TARGET) LANGUAGE|YOU USED ALL AVAILABLE FREE/i;
+// book：在背景翻整本書。多等一下 Google，連不上就回傳 null（之後再試），不用額度很少的備用翻譯
+async function liveTranslate(lines, book) {
   const q = lines.join('\n');
   try {
     const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q=' + encodeURIComponent(q);
     // 4 秒沒回應就改用備用翻譯，不要一直等
-    const r = await fetch(u, { signal: AbortSignal.timeout?.(4000) });
+    const r = await fetch(u, { signal: AbortSignal.timeout?.(book ? 15000 : 4000) });
     if (r.ok) {
       const j = await r.json();
       const zh = j[0].map((x) => x[0]).join('');
       const parts = zh.split('\n');
       if (parts.length === lines.length) return parts.map((s) => s.trim());
       if (lines.length === 1) return [zh.trim()];
+      if (book) {
+        // 行數對不上：一句一句翻
+        const one = [];
+        for (const l of lines) one.push((await liveTranslate([l], true))?.[0]);
+        return one;
+      }
     }
   } catch {}
+  if (book) return null;
   // 備用：MyMemory（一次一句）
   const out = [];
   for (const t of lines) {
     try {
       const r = await fetch('https://api.mymemory.translated.net/get?langpair=en|zh-TW&q=' + encodeURIComponent(t.slice(0, 480)), { signal: AbortSignal.timeout?.(6000) });
-      out.push(r.ok ? (await r.json()).responseData?.translatedText || '' : '');
+      const z = r.ok ? (await r.json()).responseData?.translatedText || '' : '';
+      out.push(BAD_ZH.test(z) ? '' : z);
     } catch {
       out.push('');
     }
   }
   return out;
 }
-async function translateMany(texts) {
+async function translateMany(texts, { book = false } = {}) {
   await s2tReady;
   texts = (texts || []).map((t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 600));
   const cache = tcache();
@@ -314,7 +325,8 @@ async function translateMany(texts) {
   const todo = [];
   for (const t of texts) {
     if (!t) continue;
-    if (cache[t] || pre[t]) out[t] = tw(cache[t] || pre[t]);
+    const had = BAD_ZH.test(cache[t] || '') ? pre[t] : cache[t] || pre[t];
+    if (had) out[t] = tw(had);
     else if (!todo.includes(t)) todo.push(t);
   }
   const fresh = {};
@@ -328,10 +340,12 @@ async function translateMany(texts) {
   }
   if (cur.length) batches.push(cur);
   for (const part of batches) {
-    const zh = await liveTranslate(part);
-    part.forEach((t, k) => zh[k] && (fresh[t] = tw(zh[k])));
+    const zh = await liveTranslate(part, book);
+    if (!zh) break; // 被擋了就先停，不要一直連
+    part.forEach((t, k) => (zh[k] || (book && zh[k] === '')) && (fresh[t] = tw(zh[k])));
   }
-  if (Object.keys(fresh).length) {
+  // 整本書的翻譯已經存在書裡，不放進共用快取（會把其他翻譯擠掉）
+  if (!book && Object.keys(fresh).length) {
     const all = { ...cache, ...fresh };
     const keys = Object.keys(all);
     write('translations', keys.length > 3000 ? Object.fromEntries(keys.slice(-2000).map((k) => [k, all[k]])) : all);
@@ -495,7 +509,7 @@ const api = {
     }
     return inflight.get(t);
   },
-  translateMany: (ts) => translateMany(ts),
+  translateMany: (ts, opt) => translateMany(ts, opt),
   offlineSentence: (t) => offlineSentence(t),
   getCorpus: async () => {
     // 網站上已經整理好的考卷用網站的（文字有修正過）；手機自己掃描的只補網站上沒有的考卷（例如自己匯入的）

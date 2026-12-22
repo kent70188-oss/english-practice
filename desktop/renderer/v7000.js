@@ -455,7 +455,7 @@ function answer(i, typed) {
     for (const k of Object.keys(S.hist)) if (k < addDays(-30)) delete S.hist[k];
   }
   saveRun();
-  toWrongbook(q); // 答錯的字自動進「錯題練習」（單字本不會自動加，要自己按「加入單字本」）
+  toWrongbook(q); // 答錯的字自動進「錯題」（單字本不會自動加，要自己按「加入單字本」）
   save();
   draw();
   showFeedback();
@@ -518,7 +518,7 @@ function onClick(e) {
   if (a === 'sceneback') return openScene(sceneOpen);
 }
 
-// ---------- 答錯的字收進「錯題練習」（考點：7000 單字），答對 3 次算學會 ----------
+// ---------- 答錯的字收進「錯題」（考點：7000 單字），答對 3 次算學會 ----------
 function toWrongbook(q) {
   if (q.retry) return;
   const L = 'ABCD';

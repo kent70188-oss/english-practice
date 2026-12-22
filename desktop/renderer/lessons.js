@@ -160,28 +160,20 @@ const save = () => ctx.api.kvSet?.('lessons', P).catch(() => {});
 const allLessons = () => DATA.cats.flatMap((c) => c.lessons.map((l) => ({ ...l, cat: c })));
 const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-// 從別的頁面（首頁「你的弱點」）直接打開某一課
-export function openLesson(id) {
-  open = id;
-  dlg = null;
-  drill = null;
-  rv = null;
-  for (const k of Object.keys(quiz)) delete quiz[k];
-}
-export async function lessonTitles() {
-  await load();
-  return Object.fromEntries([...allLessons().map((l) => [l.id, { title: l.title, done: !!P.done[l.id] }]), ...DLG.dialogs.map((d) => ['dlg:' + d.id, { title: d.title, done: !!P.done['dlg:' + d.id] }])]);
-}
-// 教學分類卡片（首頁、教學頁最上面）：每類一張，上面一條顏色、進度條
+// 教學分類卡片（教學頁）：每類一張，上面一條顏色、進度條
 const CAT_COLORS = ['#4cc2ff', '#3ccf6e', '#f5a524', '#ff5c7a', '#b57cff', '#2fd0b8', '#f5d03b', '#ff8a4c'];
-export async function lessonCats() {
-  await load();
-  return DATA.cats.map((c, i) => ({ id: c.id, name: c.name, icon: c.icon, total: c.lessons.length, done: c.lessons.filter((l) => P.done[l.id]).length, color: CAT_COLORS[i % CAT_COLORS.length] }));
+function catGridHtml(cats) {
+  return `<div class="cat-grid">${cats.map((c, i) => `<button class="cat-card" style="--cc:${c.color}" data-lscat="${esc(c.id)}" aria-expanded="${c.id === cat}"><span class="cat-no">第 ${i + 1} 類</span><b class="cat-name">${esc(c.name)}</b><span class="cat-bar"><i style="width:${c.total ? (c.done / c.total) * 100 : 0}%"></i></span><span class="cat-n">${c.done} / ${c.total} 課</span></button>`).join('')}</div>`;
 }
-export function catGridHtml(cats) {
-  return `<div class="cat-grid">${cats.map((c, i) => `<button class="cat-card" style="--cc:${c.color}" data-lscat="${esc(c.id)}"><span class="cat-no">第 ${i + 1} 類</span><b class="cat-name">${esc(c.name)}</b><span class="cat-bar"><i style="width:${c.total ? (c.done / c.total) * 100 : 0}%"></i></span><span class="cat-n">${c.done} / ${c.total} 課</span></button>`).join('')}</div>`;
+// 點一張分類卡，課程清單就列在卡片下面（記住上次打開的分類）
+let cat = null;
+try { cat = localStorage.getItem('ep-lscat'); } catch {}
+function catListHtml() {
+  const c = DATA.cats.find((x) => x.id === cat);
+  if (!c) return '';
+  return `<section class="ls-catlist" id="ls-catlist"><h3>${c.icon} ${esc(c.name)}</h3><p class="muted ls-cdesc">${esc(c.desc)}</p>
+    <div class="ls-list">${c.lessons.map((l) => { const d = P.done[l.id]; return `<button class="ls-item${d ? ' done' : ''}" data-ls="${esc(l.id)}"><span class="ls-icon">${d ? '✅' : l.icon}</span><span><b>${esc(l.title)}</b><small>${d ? `<span class="done-pill">✓ 已完成</span> 測驗 ${d.score}／${d.total}　` : ''}${esc(l.level)}</small></span></button>`; }).join('')}</div></section>`;
 }
-let catJump = null;
 // 教學頁各區塊做成下拉式（預設收起，記住打開的區塊）
 const FOLD = new Set();
 try { for (const k of JSON.parse(localStorage.getItem('ep-lsfold') || '[]')) FOLD.add(k); } catch {}
@@ -194,12 +186,12 @@ document.addEventListener('toggle', (e) => {
   d.open ? FOLD.add(d.dataset.fold) : FOLD.delete(d.dataset.fold);
   try { localStorage.setItem('ep-lsfold', JSON.stringify([...FOLD])); } catch {}
 }, true);
-export function openCat(id) { open = null; dlg = null; drill = null; rv = null; catJump = id; }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('#lessons-body [data-lscat]');
   if (!b) return;
-  const el = document.getElementById('ls-cat-' + b.dataset.lscat);
-  if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  cat = cat === b.dataset.lscat ? null : b.dataset.lscat;
+  try { localStorage.setItem('ep-lscat', cat || ''); } catch {}
+  renderLessons().then(() => document.getElementById('ls-catlist')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 });
 setWriteRender(() => renderLessons());
 export async function renderLessons() {
@@ -215,14 +207,14 @@ export async function renderLessons() {
   if (rv) return (box.innerHTML = reviewHtml());
   const nDue = dueCards().length;
   const nCards = Object.keys(P.cards).length;
-  box.innerHTML = `<div class="ls-sum ls-rv"><b>句子複習</b>${nDue ? `<span>今天有 ${nDue} 句要複習</span><button class="btn accent big ls-go" data-rvstart>開始複習</button>` : nCards ? `<span>今天的句子都複習完了，學過 ${nCards} 句。</span>` : '<span>學完一課（做完小測驗）後，那課的重點句子會照遺忘曲線回來考你。</span>'}</div><div class="ls-sum"><b>已經學完 ${doneN}／${all.length} 課</b>${next ? `<span>下一課：${esc(next.title)}</span><button class="btn accent big ls-go" data-ls="${esc(next.id)}">繼續上課</button>` : '<span>全部學完了！可以隨時回來複習。</span>'}</div>
-    <section class="shelf"><h2>教學分類</h2>${catGridHtml(DATA.cats.map((c, i) => ({ id: c.id, name: c.name, total: c.lessons.length, done: c.lessons.filter((l) => P.done[l.id]).length, color: CAT_COLORS[i % CAT_COLORS.length] })))}</section>
+  const review = `<div class="ls-sum ls-rv"><b>句子複習</b>${nDue ? `<span>今天有 ${nDue} 句要複習</span><button class="btn accent big ls-go" data-rvstart>開始複習</button>` : nCards ? `<span>今天的句子都複習完了，學過 ${nCards} 句。</span>` : '<span>學完一課（做完小測驗）後，那課的重點句子會照遺忘曲線回來考你。</span>'}</div>`;
+  const progress = `<div class="ls-sum"><b>已經學完 ${doneN}／${all.length} 課</b>${next ? `<span>下一課：${esc(next.title)}</span><button class="btn accent big ls-go" data-ls="${esc(next.id)}">繼續上課</button>` : '<span>全部學完了！可以隨時回來複習。</span>'}</div>`;
+  box.innerHTML = `${nDue ? review + progress : progress + review}
+    <section class="shelf"><h2>教學分類</h2>${catGridHtml(DATA.cats.map((c, i) => ({ id: c.id, name: c.name, total: c.lessons.length, done: c.lessons.filter((l) => P.done[l.id]).length, color: CAT_COLORS[i % CAT_COLORS.length] })))}${catListHtml()}</section>
+    <h2 class="group-title">練習</h2>
     ${writeShelf()}
     ${dialogShelf()}
-    ${drillShelf()}
-    ${DATA.cats.map((c) => fold(c.id, `${c.icon} ${esc(c.name)}`, `${c.lessons.filter((l) => P.done[l.id]).length}／${c.lessons.length} 課`, `<p class="muted ls-cdesc">${esc(c.desc)}</p>
-      <div class="ls-list">${c.lessons.map((l) => { const d = P.done[l.id]; return `<button class="ls-item${d ? ' done' : ''}" data-ls="${esc(l.id)}"><span class="ls-icon">${d ? '✅' : l.icon}</span><span><b>${esc(l.title)}</b><small>${d ? `<span class="done-pill">✓ 已完成</span> 測驗 ${d.score}／${d.total}　` : ''}${esc(l.level)}</small></span></button>`; }).join('')}</div>`)).join('')}`;
-  if (catJump) { const id = catJump; catJump = null; setTimeout(() => { const el = document.getElementById('ls-cat-' + id); if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); } }, 30); }
+    ${drillShelf()}`;
 }
 
 function renderLesson(box) {

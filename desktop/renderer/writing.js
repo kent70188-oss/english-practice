@@ -38,8 +38,7 @@ export const setWriteRender = (fn) => (rerender = fn);
 export const writeOpen = () => W.open;
 
 export function writeShelf() {
-  return `<section class="shelf ls-cat"><h2>✍️ 句子／作文批改</h2><p class="muted ls-cdesc">自己用英文寫句子或短文，幫你抓出文法、時態、拼字、標點的錯誤，附建議改法和中文說明。</p>
-    <div class="ls-list"><button class="ls-item" data-wropen><span class="ls-icon">✍️</span><span><b>開始寫</b><small>${W.text.trim() ? '有上次寫到一半的草稿' : '寫完按「檢查」'}</small></span></button></div></section>`;
+  return `<button class="ls-fold ls-openrow" data-wropen><span class="ls-fh">✍️ 句子／作文批改</span><span class="ls-fsub">${W.text.trim() ? '有草稿' : '抓文法、拼字錯誤'}</span><span class="ls-fcaret" aria-hidden="true">›</span></button>`;
 }
 
 const label = (m) => CAT[m.rule?.category?.id] || (m.rule?.issueType === 'misspelling' ? '拼字' : '其他');

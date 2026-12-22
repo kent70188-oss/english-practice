@@ -115,3 +115,7 @@ if bad:
 # 字典
 d = glob.glob(f"{data}/dict/*.json")
 print(f"字典檔：{len(d)} 個")
+
+# 網站大小：GitHub Pages 上限 1 GB，超過就不能更新網站
+size = sum(os.path.getsize(os.path.join(r, f)) for r, ds, fs in os.walk(repo) if ".git" not in r.split(os.sep) and "node_modules" not in r.split(os.sep) for f in fs)
+print(f"網站大小：{size / 1e6:.0f} MB（上限 1000 MB）" + ("　⚠ 快滿了，要先清出空間再加新內容" if size > 940e6 else ""))

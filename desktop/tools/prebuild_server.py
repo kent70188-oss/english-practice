@@ -1,6 +1,5 @@
 """準備手機版資料用：在本機開一個網頁伺服器，介面（renderer）照常執行，api 呼叫轉給真正的 Python 後端。
 用法：python tools/prebuild_server.py <資料快取資料夾> [port]"""
-import base64
 import json
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer

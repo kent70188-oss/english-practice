@@ -34,13 +34,14 @@ echo "=== 3. 重新建置手機版並測試 ==="
 cd $SRC && python3 tools/build_web.py $WEB > /dev/null && echo "建置 OK"
 [ -L $WEB/data ] || { rm -rf $WEB/data; ln -s $REPO/data $WEB/data; }
 # 網站上的檔案跟原始碼建出來的一樣嗎（避免有改了沒上傳）
-for f in app.js bridge.js web.js web.css styles.css words.js v7000.js wrong.js ui.js pop.js corpus.js align.js index.html; do
+for f in app.js bridge.js web.js web.css styles.css words.js v7000.js wrong.js ui.js pop.js corpus.js align.js mybooks.js bookfile.js titletabs.js lessons.js wordspace.js index.html; do
   # bridge.js 裡有建置時間，比對時忽略那一行
   diff -q <(grep -v "手機版 .* 更新" $WEB/$f) <(grep -v "手機版 .* 更新" $REPO/$f) >/dev/null || echo "  ⚠ 網站上的 $f 跟原始碼不同（要上傳）"
 done
 cd $SRC/tests
 timeout 1500 node _crawl.mjs > $OUT/crawl.json 2>/dev/null
-node -e "const d=require('$OUT/crawl.json');console.log('手機全頁點擊：錯誤',d.errs.length,d.errs.slice(0,5),'console錯誤',d.cerr.filter(x=>!/英文語音/.test(x)).slice(0,5),'缺檔',d.missing);const o=Object.keys(d.report).filter(k=>k.startsWith('overflow')&&!JSON.stringify(d.report[k]).includes('警專'));console.log('超出畫面',o.slice(0,6));const t=Object.keys(d.report).filter(k=>k.startsWith('text:'));console.log('畫面出現 undefined/NaN',t.map(k=>k+' '+d.report[k][0]))" 2>&1 || echo "  ⚠ 全頁測試沒跑完"
+[ -s $OUT/crawl.json ] && cat $OUT/crawl.json || echo "  ⚠ 全頁測試沒跑完"
+for f in _mybooks2 _aibook _safety; do echo "$f：$(timeout 200 node $f.mjs 2>&1 | grep -E '✗|^OK' | head -5)"; done
 timeout 120 node _big.mjs 2>&1 | grep -v ^404 | head -3
 
 echo "=== 4. 電腦版測試 ==="

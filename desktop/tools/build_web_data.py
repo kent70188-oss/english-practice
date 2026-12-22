@@ -238,6 +238,18 @@ def ex_zh(b, out: Path, log, minutes=15):
     log(f"例句翻譯：這次 {got} 句，還剩 {len(todo) - got} 句")
 
 
+def untranslated(l):
+    """這一句還要翻嗎：沒有中文，或「中文」其實是英文原句（人名、縮寫這種短句不算；試過兩次還是英文就不再試）"""
+    import re
+
+    en, zh = l.get("en") or "", l.get("zh") or ""
+    if not en:
+        return False
+    if not zh:
+        return True
+    return not re.search(r"[\u4e00-\u9fff]", zh) and len(re.findall(r"[a-z]{2,}", en)) >= 3 and l.get("zhTry", 0) < 2
+
+
 def build_zh(b, out: Path, log, minutes=40):
     """整份考卷的中文翻譯（用題庫索引裡的文章和題目），還有逐字稿缺的中文。
     翻譯網站有次數限制：每次最多跑 minutes 分鐘，被擋就先停，下次接著翻。"""
@@ -285,7 +297,7 @@ def build_zh(b, out: Path, log, minutes=40):
             break
         tr = load(f, None)
         lines = [l for t in (tr or {}).get("tracks", {}).values() for l in t.get("lines", [])] if "tracks" in (tr or {}) else (tr or {}).get("lines", [])
-        miss = [l for l in lines if l.get("en") and not l.get("zh")]
+        miss = [l for l in lines if untranslated(l)]
         if not miss:
             continue
         try:
@@ -297,7 +309,11 @@ def build_zh(b, out: Path, log, minutes=40):
             log(f"  逐字稿翻譯被擋：{e}")
             break
         for l, z in zip(miss, zh):
-            l["zh"] = z
+            if z and not re.search(r"[\u4e00-\u9fff]", z):
+                l["zhTry"] = l.get("zhTry", 0) + 1
+            else:
+                l.pop("zhTry", None)
+            l["zh"] = z or l.get("zh", "")
         dump(f, tr)
         fixed += 1
     log(f"逐字稿補中文：{fixed} 集")

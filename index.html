@@ -21,10 +21,10 @@
     <div class="nav-items" id="nav">
       <button data-tab="home" aria-current="page"><span class="ic" data-icon="home"></span>首頁</button>
       <button data-tab="library"><span class="ic" data-icon="book"></span>試卷</button>
-      <button data-tab="wrong"><span class="ic" data-icon="wrong"></span>錯題練習<span class="badge" id="nav-wrong"></span></button>
-      <button data-tab="words"><span class="ic" data-icon="words"></span>單字<span class="badge" id="nav-words"></span></button>
-      <button data-tab="space"><span class="ic" data-icon="star"></span>背單字</button>
-      <button data-tab="dict"><span class="ic" data-icon="search"></span>字典</button>
+      <button data-tab="wrong" hidden>錯題</button>
+      <button data-tab="space"><span class="ic" data-icon="words"></span>單字</button>
+      <button data-tab="words" hidden>單字本</button>
+      <button data-tab="dict" hidden>字典</button>
       <button data-tab="listen" aria-expanded="false"><span class="ic" data-icon="headphones"></span>聽力<span class="caret" aria-hidden="true">▾</span></button>
       <div class="nav-sub hidden" id="listen-sub" role="group" aria-label="聽力分類">
         <button data-lsub="exam">測驗</button>
@@ -57,8 +57,7 @@
     <!-- 題庫 -->
     <section id="view-library" class="page hidden">
       <header class="page-head">
-        <h1>試卷</h1>
-        <div class="seg lib-seg" role="tablist"><button role="tab" aria-selected="true">試卷</button><button role="tab" aria-selected="false" data-gotab="history">我的成績</button></div>
+        <div id="ttl-library"></div>
         <div class="actions">
           <button class="btn" id="btn-zh-all" title="把所有考卷的文章和題目翻成中文存起來，交卷後按「全卷中文翻譯」就能馬上看">全部考卷翻成中文</button>
           <button class="btn" id="btn-import"><span class="ic" data-icon="import"></span>匯入 PDF</button>
@@ -76,7 +75,7 @@
     <!-- 錯題 -->
     <section id="view-wrong" class="page hidden">
       <header class="page-head">
-        <h1>錯題練習</h1>
+        <div id="ttl-wrong"></div>
         <div class="actions"><button class="btn accent big" id="btn-practice">開始練習</button></div>
       </header>
       <p class="page-sub" id="wrong-sub"></p>
@@ -96,8 +95,7 @@
     <!-- 成績 -->
     <section id="view-history" class="page hidden">
       <header class="page-head">
-        <h1>試卷</h1>
-        <div class="seg lib-seg" role="tablist"><button role="tab" aria-selected="false" data-gotab="library">試卷</button><button role="tab" aria-selected="true">我的成績</button></div>
+        <div id="ttl-history"></div>
         <div class="actions"><button class="btn" id="btn-clear-history"><span class="ic" data-icon="trash"></span>清除全部紀錄</button></div>
       </header>
       <p class="page-sub" id="hist-sub"></p>
@@ -107,19 +105,19 @@
     <!-- 聽力 -->
     <section id="view-lessons" class="page hidden">
       <header class="page-head"><h1>教學</h1></header>
-      <p class="page-sub">用繁體中文講解的英文教學：日常會話句型、基礎文法、片語動詞、易混淆字，還有別人怎麼學英文的方法。點例句可以聽發音，每課最後有小測驗。</p>
+      <p class="page-sub">用繁體中文講解。點例句可以聽發音，每課最後有小測驗。</p>
       <div id="lessons-body"></div>
     </section>
 
     <section id="view-read" class="page hidden">
-      <header class="page-head"><h1>邊聽邊讀</h1></header>
-      <p class="page-sub">VOA 慢速英語的短文章（一邊聽朗讀一邊看文字，正在唸的句子會反白），還有經典英文小說。點句子看中文，反白單字可以查字典。</p>
+      <header class="page-head"><h1>閱讀</h1></header>
+      <p class="page-sub">經典好書和 VOA 慢速英語短文。點句子看中文，反白單字查字典；VOA 文章可以邊聽邊讀。</p>
       <div id="read-body"></div>
     </section>
 
     <section id="view-video" class="page hidden">
-      <header class="page-head"><h1>英語影片</h1></header>
-      <p class="page-sub">都可以直接在 App 裡看。VOA 影片有 AI 語音辨識的雙語字幕（可以切換雙語／英文／中文／關閉）；各地區的官方 YouTube 頻道用 YouTube 播放器播放，可以開英文字幕或自動翻譯成中文。</p>
+      <header class="page-head"><h1>影片</h1></header>
+      <p class="page-sub">都在 App 裡播放。VOA 影片有中英雙語字幕；YouTube 影片可以開英文字幕或自動翻譯。</p>
       <div id="video-body"></div>
     </section>
 
@@ -135,8 +133,8 @@
       <div id="upd-status" class="upd-status hidden" role="status"></div>
       <h2 class="group-title">匯入書籍</h2>
       <div class="setting-list">
-        <div class="setting"><div><b>匯入英文原文書</b><p>txt、epub、pdf、html、md 都可以，會自動翻成繁體中文，放在「閱讀 → 經典好書 → 自己上傳」。</p></div>
-          <button class="btn accent" data-setimport>＋ 匯入書籍</button><input type="file" id="set-bkfile" accept=".txt,.md,.epub,.pdf,.html,.htm,.xhtml,text/plain,application/epub+zip,application/pdf,text/html" hidden></div>
+        <div class="setting"><div><b>匯入英文原文書</b><p>txt、epub、pdf、html、md 都可以，會自動翻成繁體中文，放在「閱讀 → 經典好書 → 自己上傳」。想要更準，用 <a href="https://claude.ai/artifact/2DrH3sN7hnGBRoePPRAQnU" target="_blank" rel="noopener">AI 書籍翻譯</a>（自己的 Claude 帳號）翻好、匯出，再從這裡匯入。</p></div>
+          <button class="btn accent" data-setimport>＋ 匯入書籍</button><input type="file" id="set-bkfile" accept=".txt,.md,.epub,.pdf,.html,.htm,.xhtml,.json,application/json,text/plain,application/epub+zip,application/pdf,text/html" hidden></div>
         <p class="muted set-imp-msg" id="set-imp-msg"></p>
       </div>
       <h2 class="group-title desk-only">全部資料下載</h2>

@@ -1,5 +1,6 @@
 // 單字／片語：左邊列表（分單字、片語兩頁），右邊像字典一樣的詞條（內建離線字典立即顯示＋牛津用法）
-import { ctx, state, EXAMS, $, esc, icon, speak, errMsg, paperLabel, navPush, navBack, nav } from './ui.js';
+import { titleTabs } from './titletabs.js';
+import { ctx, state, $, esc, icon, speak, errMsg, paperLabel, navPush, navBack, nav } from './ui.js';
 import { occurrences, scan, missing, scannable, scanAll } from './corpus.js';
 import { slangHtml } from './slang_warn.js';
 import { startWords } from './wordspace.js';
@@ -143,8 +144,7 @@ export function renderWords(opts = {}) {
   }
   $('#words-body').innerHTML = `<div style="display:flex;flex:1;min-width:0;height:100%">
     <div class="wl">
-      <div class="wl-head"><h1>${dict ? '字典' : '單字'}</h1>
-        ${dict ? '' : '<button class="ws-entrybtn" data-gotab="space"><b>詞彙空間</b><small>所有單字一起背：7 種記憶方式隨時切換、遺忘曲線複習、每日打卡</small></button>'}
+      <div class="wl-head">${titleTabs(dict ? 'dict' : 'words')}
         ${dict ? '' : `<div class="seg" role="tablist" aria-label="單字或片語">
           <button role="tab" data-tab="word" aria-selected="${w.tab === 'word'}">單字<span class="count">${nWord}</span></button>
           <button role="tab" data-tab="phrase" aria-selected="${w.tab === 'phrase'}">片語<span class="count">${all.length - nWord}</span></button>
@@ -153,10 +153,10 @@ export function renderWords(opts = {}) {
         ${paperSel}${dict ? '' : scanStatusHtml()}</div>
       ${dict ? '' : `<div class="wl-tools" id="wl-tools">${toolsHtml}</div>`}
       <div class="wl-list" id="wl-list" role="listbox" aria-label="${label}列表">${listHtml}</div>
-      ${dict ? '' : `<div style="padding:10px 16px;border-top:1px solid var(--stroke)"><button class="btn accent big" style="width:100%;justify-content:center" data-act="flash" ${list.length ? '' : 'disabled'}>背這些${label}</button></div>`}
+      ${dict || !list.length ? '' : `<div class="wl-foot"><button class="btn accent big" data-act="flash">背這些${label}</button></div>`}
     </div>
     <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="拖動調整寬度" tabindex="0"></div>
-    <div class="entry" id="entry">${cur ? entryHtml(cur) : `<div class="entry-inner"><div class="empty"><b>${dict ? '字典' : `還沒有${label}`}</b>${dict ? '在左邊輸入要查的英文字或中文。查到的字可以按「加入單字本」收進來背。' : w.tab === 'phrase' ? '在左上角輸入英文或中文，就能查內建片語字典。' : '在「錯題練習」裡按住一個英文字，也可以把它加進來。'}</div></div>`}</div>
+    <div class="entry" id="entry">${cur ? entryHtml(cur) : `<div class="entry-inner"><div class="empty"><b>${dict ? '字典' : `還沒有${label}`}</b>${dict ? '在左邊輸入要查的英文字或中文。查到的字可以按「加入單字本」收進來背。' : w.tab === 'phrase' ? '在左上角輸入英文或中文，就能查內建片語字典。' : '在「錯題」裡按住一個英文字，也可以把它加進來。'}</div></div>`}</div>
   </div>`;
   const sel = $('#word-paper');
   if (sel) sel.onchange = () => {

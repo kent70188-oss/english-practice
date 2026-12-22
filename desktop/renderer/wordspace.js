@@ -1,5 +1,6 @@
 // 詞彙空間：日常用語和論文常見詞彙。每個字有英美音標、中英釋義、詞根詞綴、搭配、同反義、例句（tools/wordspace_src → wordspace.json）。
 // 記憶模式可以在同一輪裡隨時切換；照艾賓浩斯遺忘曲線排複習（當天、1、2、4、7、15、30 天）；完成每天的目標自動打卡。
+import { titleTabs } from './titletabs.js';
 import { ctx, $, esc, speak, markDaily } from './ui.js';
 import { v7Data, setProgressSource, openScene } from './v7000.js';
 
@@ -207,7 +208,7 @@ export async function renderSpace() {
   await load();
   const tabs = [['today', '今天'], ['lib', '詞庫'], ['scene', '場景'], ['plan', '計畫']];
   box.innerHTML = `<header class="ws-head">
-      <div><h1>詞彙空間</h1><p class="page-sub">日常用語、論文詞彙、7000 單字、場景單字和你的單字本都在這裡用同一套方式背：記憶方式隨時切換、照遺忘曲線複習、每天完成目標就打卡。共 ${ALL.length} 個字，其中 ${D.words.length} 個有完整詞條（詞根詞綴、搭配、例句）。</p></div>
+      <div>${titleTabs('space')}<p class="page-sub">共 ${ALL.length} 個字，照遺忘曲線複習，每天完成目標就打卡。</p></div>
       <div class="seg ws-tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" data-wstab="${k}" aria-selected="${tab === k}">${n}</button>`).join('')}</div>
     </header>
     <div class="ws-body">${tab === 'today' ? todayHtml() : tab === 'lib' ? libHtml() : tab === 'scene' ? sceneHtml() : planHtml()}</div>`;
@@ -306,7 +307,7 @@ function sceneHtml() {
   if (!SCN?.scenes?.length) return '<p class="ws-empty">讀不到場景單字。</p>';
   const stat = (sc) => ({ got: sc.items.filter((x) => S.w[x.w]).length, all: sc.items.length });
   const next = SCN.scenes.find((sc) => stat(sc).got < sc.items.length);
-  return `<p class="ws-muted">依生活場景記單字：同一個場景的字一起學比較好記。點一個場景先看整頁、聽發音，再按「開始學」用詞彙空間的方式背，學過的字一樣照遺忘曲線回來複習。</p>
+  return `<p class="ws-muted">依生活場景記單字：同一個場景的字一起學比較好記。點一個場景先看整頁、聽發音，再按「開始學」用同一套記憶方式背，學過的字一樣照遺忘曲線回來複習。</p>
     ${SCN.groups.map((g) => { const list = SCN.scenes.filter((sc) => sc.group === g.id); return list.length ? `<section class="ws-sgroup"><h3>${esc(g.name)}</h3><div class="ws-scenes">${list.map((sc) => { const st = stat(sc); return `<button class="ws-scene${st.got === st.all ? ' done' : ''}${sc === next ? ' next' : ''}" data-wsscene="${esc(sc.id)}"><span class="ws-sicon" aria-hidden="true">${sc.icon}</span><span><b>${esc(sc.name)}</b><small>${st.got === st.all ? '已學完' : st.got ? `學了 ${st.got}／${st.all}` : `${st.all} 個字`}${sc === next ? '・建議下一個' : ''}</small></span></button>`; }).join('')}</div></section>` : ''; }).join('')}`;
 }
 function planHtml() {
@@ -586,7 +587,7 @@ function finish() {
     ${justChecked ? `<p class="ws-finish-streak"><b>${sk}</b> 天連續打卡</p>` : ''}
     <div class="ws-nums"><div><b>${run.done}</b><span>這一輪做了幾題</span></div><div><b>${run.ok}</b><span>按「記得」</span></div><div><b>${D.words.filter((x) => S.w[x.w] && S.w[x.w][1] < dayStart(2) && S.w[x.w][1] >= dayStart(1)).length}</b><span>明天要複習</span></div></div>
     <p class="ws-muted center">${goalDone() ? '今天的目標都完成了。' : dueTodayList().length ? `今天還有 ${dueTodayList().length} 個字等一下要複習（新字學完 ${SAME_DAY_MIN} 分鐘後會再出現）。` : ''}</p>
-    <button class="btn accent big" data-wsr="close">回到詞彙空間</button>
+    <button class="btn accent big" data-wsr="close">回到背單字</button>
   </div>`;
 }
 
@@ -638,21 +639,6 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ---------- 首頁 ----------
-export async function homeWordsCard(box) {
-  if (!box) return;
-  try { await load(); } catch { return; }
-  const due = dueTodayList().length;
-  const nNew = newLeft();
-  const done = (S.log[today()]?.n || 0) + (S.log[today()]?.r || 0);
-  const checked = !!S.check[today()];
-  box.innerHTML = `<section class="hm-card hm-wordcard${checked ? ' done' : ''}">
-    <div class="hm-card-h"><h2>背單字</h2><button class="hm-link" data-go="space">詞彙空間</button></div>
-    <div class="hm-nums"><div><b>${due}</b><span>要複習</span></div><div><b>${nNew}</b><span>新字</span></div><div><b>${done}</b><span>今天做了</span></div></div>
-    ${due || nNew ? `<button class="btn accent big hm-go" data-wshome="start">開始背單字</button>` : `<p class="hm-ok">${checked ? '今天已打卡，明天見。' : '今天沒有要背的字了。'}</p>`}
-    <p class="hm-foot">日常、論文、7000 單字、場景單字和單字本一起照遺忘曲線複習</p>
-  </section>`;
-  box.onclick = (e) => { if (e.target.closest('[data-wshome="start"]')) start(0); };
-}
 export async function homeNewsCard(box) {
   if (!box) return;
   try { await load(); } catch { return; }
@@ -699,12 +685,6 @@ export async function wsToday() {
   return { due: dueTodayList().length, nNew: newLeft(), checked: !!S.check[today()], streak: streak(), fresh: freshList().length };
 }
 export async function wsStart(extra = 0) { await load(); start(extra); }
-export async function wsStreak(box) {
-  if (!box) return;
-  try { await load(); } catch { return; }
-  const sk = streak();
-  box.innerHTML = `<button class="hm-streak${S.check[today()] ? ' on' : ''}" data-go="space" aria-label="連續打卡 ${sk} 天"><b>${sk}</b><small>天連續打卡</small></button>`;
-}
 
 // 場景單字「開始學」、單字頁「用卡片背」都交給這裡
 document.addEventListener('ws-start', async (e) => {

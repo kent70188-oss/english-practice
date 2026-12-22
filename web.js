@@ -257,7 +257,7 @@ setInterval(() => {
 
 // ---------- 學習紀錄備份／換手機（設定 → 資料） ----------
 // 匯出：這支手機的所有紀錄（錯題、單字進度、成績、設定、匯入的試卷）存成一個檔案；匯入：在另一支手機選這個檔案就接著用
-const KEEP = (k) => /^(ep-|tr-timing:|tr-anchor:|tr-size|nav-order|kid-|wl-width)/.test(k);
+const KEEP = (k) => /^(ep-|tr-timing:|tr-anchor:|tr-size|nav-order|kid-|wl-width)/.test(k) && !/^(ep-translations|ep-dict-online|ep-zh-)/.test(k); // 翻譯、字典快取可以重抓，不放進備份
 const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); };
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 function idbAll() {
@@ -298,8 +298,16 @@ async function buildBackup() {
   return { app: 'english-practice', version: 1, at: new Date().toISOString(), ls, files: await idbAll() };
 }
 async function applyBackup(data) {
-  for (const k of Object.keys(localStorage).filter(KEEP)) localStorage.removeItem(k);
-  for (const [k, v] of Object.entries(data.ls)) try { localStorage.setItem(k, v); } catch {}
+  const before = Object.fromEntries(Object.keys(localStorage).map((k) => [k, localStorage.getItem(k)]));
+  try {
+    for (const k of Object.keys(localStorage)) if (KEEP(k) || /^(ep-translations|ep-dict-online|ep-zh-)/.test(k)) localStorage.removeItem(k);
+    for (const [k, v] of Object.entries(data.ls)) if (KEEP(k)) localStorage.setItem(k, v);
+  } catch {
+    // 存不下：退回原本的紀錄，不要留下只還原一半的資料
+    localStorage.clear();
+    for (const [k, v] of Object.entries(before)) try { localStorage.setItem(k, v); } catch {}
+    throw new Error('手機空間不夠，沒有還原；原本的紀錄都還在。');
+  }
   for (const [k, v] of data.files || []) await idbPut(k, v);
   alert('還原好了，畫面會重新整理。');
   location.reload();
@@ -308,24 +316,28 @@ async function exportBackup() {
   const data = await buildBackup();
   const d = new Date();
   const name = `英文練習備份_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
-  const file = new File([JSON.stringify(data)], name, { type: 'application/json' });
+  await saveFile(new File([JSON.stringify(data)], name, { type: 'application/json' }));
+}
+// 手機：跳出分享選單（存到檔案、LINE、AirDrop）；不支援的瀏覽器直接下載
+async function saveFile(file) {
   if (navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: '英文練習備份' }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.share({ files: [file], title: file.name }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(file);
-  a.download = name;
+  a.download = file.name;
   document.body.append(a);
   a.click();
   setTimeout(() => (URL.revokeObjectURL(a.href), a.remove()), 3000);
 }
+window.EP_SAVE_FILE = saveFile;
 async function importBackup(f) {
   let data;
   try { data = JSON.parse(await f.text()); } catch { return alert('這不是英文練習的備份檔'); }
   if (data?.app !== 'english-practice' || !data.ls) return alert('這不是英文練習的備份檔');
   const when = new Date(data.at).toLocaleString('zh-TW');
   if (!confirm(`要用 ${when} 的備份取代這支手機現在的紀錄嗎？（錯題、單字進度、成績、設定都會換成備份裡的）`)) return;
-  await applyBackup(data);
+  try { await applyBackup(data); } catch (e) { alert(e.message); }
 }
 // 雲端備份（GitHub 私人倉庫）：設定存在 gh-backup（不會放進備份檔）
 const cloud = makeCloud({
@@ -372,7 +384,7 @@ addBackupUi();
   const save = () => { try { localStorage.setItem('upd-seen2', JSON.stringify(now)); } catch {} };
   // 第一次打開：集數、考卷先記下來（不然會說「新增 300 集」），AI 對時和單字發音照實際數量告訴你
   if (!seen) seen = { sync: [], ai: [], words: 0, eps: now.eps, papers: now.papers };
-  const fresh = (a, b) => a.filter((x) => !new Set(b || []).has(x));
+  const fresh = (a, b) => { const s = new Set(b || []); return a.filter((x) => !s.has(x)); };
   const news = [];
   const newEps = fresh(now.eps, seen.eps);
   if (newEps.length) {
@@ -380,7 +392,8 @@ addBackupUi();
     for (const k of newEps) by[upd.eps[k]] = (by[upd.eps[k]] || 0) + 1;
     news.push(`Podcast 新的集數 ${newEps.length} 集：${Object.entries(by).map(([n, c]) => `${n} ${c} 集`).join('、')}`);
   }
-  const newPapers = (cat?.papers || []).filter((p) => fresh(now.papers, seen.papers).includes(p.id));
+  const newIds = new Set(fresh(now.papers, seen.papers));
+  const newPapers = (cat?.papers || []).filter((p) => newIds.has(p.id));
   if (newPapers.length) news.push(`新的考卷 ${newPapers.length} 份：${newPapers.slice(0, 4).map((p) => p.title).join('、')}${newPapers.length > 4 ? ' 等' : ''}`);
   const nSync = fresh(now.sync, seen.sync).length;
   const nAi = fresh(now.ai, seen.ai).length;
