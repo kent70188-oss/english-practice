@@ -1597,3 +1597,803 @@ syn finest; greatest; top
 ant worst
 ex This is the {best} coffee in town. | 這是全城最好喝的咖啡。 | 日常：推薦
 ex Just do your {best}; that's all we ask. | 盡力就好，我們只要求這樣。 | 工作：鼓勵
+
+@ between
+deck v7-1
+pos prep. / adv.
+uk bɪˈtwiːn
+us bɪˈtwiːn
+zh 在……之間
+en in the space or time that separates two things
+pre be- | 古英文 be-（同 by）
+root tween | 跟古英文 twā「二」有關
+suf —
+ety 古英文 betwēonum「在兩者之間」，由 be＋和「二」有關的字組成。
+mem 字裡藏著 two：在兩個（tw-）之間。三個以上常用 among。
+col between A and B | 在 A 和 B 之間
+col between you and me | 這是我們之間的祕密
+col in between | 在中間
+syn among; in the middle of
+ant —
+ex The shop is {between} the bank and the post office. | 這家店在銀行和郵局中間。 | 日常：問路
+ex I work {between} 9 and 5. | 我九點到五點上班。 | 工作：時間
+
+@ bicycle
+deck v7-1
+pos n.
+uk ˈbaɪ.sɪ.kəl
+us ˈbaɪ.sɪ.kəl
+zh 腳踏車（口語 bike）
+en a vehicle with two wheels that you ride by pushing pedals
+pre bi- | 拉丁文 bi-「二」
+root cycl | 希臘文 kyklos「圓、輪子」
+suf —
+ety 1860 年代從法文進入英文，由 bi-「兩個」＋ cycle「輪子」組成；口語縮短成 bike。
+mem 兩個（bi）輪子（cycle）。同族：tricycle（三輪車）、recycle（回收，再循環）。
+col ride a bicycle | 騎腳踏車
+col bike lane | 腳踏車道
+col by bike | 騎腳踏車
+syn bike; cycle
+ant —
+ex In Australia you must wear a helmet when you ride a {bike}. | 在澳洲騎腳踏車一定要戴安全帽。 | 日常：規定
+ex I go to work by {bicycle} every day. | 我每天騎腳踏車上班。 | 日常：通勤
+
+@ big
+deck v7-1
+pos adj.
+uk bɪɡ
+us bɪɡ
+zh 大的；重要的
+en large in size or amount; important
+pre —
+root —
+suf —
+ety 中古英文 big，原意「強壯的」，來源不明（有人推測來自斯堪地那維亞語）；不拆。
+mem 比 large 口語。a big deal＝大事；No big deal＝沒什麼。
+col a big deal | 大事
+col big city | 大城市
+col think big | 有遠大的想法
+syn large; huge; important
+ant small; little
+ex It's no {big} deal, don't worry. | 沒什麼大不了的，別擔心。 | 日常：安慰
+ex Sydney is the {biggest} city in Australia. | 雪梨是澳洲最大的城市。 | 日常：旅行
+
+@ bird
+deck v7-1
+pos n.
+uk bɜːd
+us bɝːd
+zh 鳥
+en an animal with feathers and wings that usually can fly
+pre —
+root —
+suf —
+ety 古英文 bridd「雛鳥」，字母順序後來換成 bird，原意專指小鳥；再往前的來源不明。不拆。
+mem kill two birds with one stone＝一石二鳥。early bird＝早起的人。
+col early bird | 早起的人；早鳥
+col bird watching | 賞鳥
+col kill two birds with one stone | 一石二鳥
+syn —
+ant —
+ex The {birds} here are so loud in the morning! | 這裡的鳥早上好吵！ | 日常：澳洲
+ex Book early to get the early {bird} price. | 早點訂就有早鳥價。 | 日常：購物
+
+@ bite
+deck v7-1
+pos n. / v.
+uk baɪt
+us baɪt
+zh 咬；一口；叮
+en to cut into something with your teeth; a small amount of food
+pre —
+root —
+suf —
+ety 古英文 bītan，屬日耳曼語系的本土字；不拆。三態 bite → bit → bitten。
+mem grab a bite＝隨便吃點東西。bitter（苦的）跟 bite 同源，原意是「咬人的」。
+col grab a bite | 吃點東西
+col mosquito bite | 蚊子叮的包
+col bite your nails | 咬指甲
+syn chew; nibble
+ant —
+ex Let's grab a {bite} before the movie. | 看電影前先吃點東西吧。 | 日常：約朋友
+ex Does your dog {bite}? | 你的狗會咬人嗎？ | 日常：鄰居
+
+@ black
+deck v7-1
+pos adj. / n.
+uk blæk
+us blæk
+zh 黑色的；（咖啡）不加奶的
+en of the darkest color; (coffee) without milk
+pre —
+root —
+suf —
+ety 古英文 blæc，屬日耳曼語系的本土字；不拆。
+mem 點咖啡：long black（澳洲常見的美式黑咖啡）。描述人的膚色時說 Black person，要大寫、注意禮貌。
+col black coffee | 黑咖啡
+col long black | 澳洲的黑咖啡
+col black and white | 黑白的；是非分明
+syn dark
+ant white
+ex Can I get a long {black}, please? | 我要一杯黑咖啡，謝謝。 | 日常：咖啡店
+ex Wear {black} pants and a white shirt to the interview. | 面試穿黑褲子配白襯衫。 | 工作：面試
+
+@ blind
+deck v7-1
+pos adj. / n. / v.
+uk blaɪnd
+us blaɪnd
+zh 失明的；盲目的；（名）百葉窗；（動）使看不見
+en unable to see; a cover for a window
+pre —
+root —
+suf —
+ety 古英文 blind，屬日耳曼語系的本土字；不拆。
+mem blind date＝相親、跟沒見過的人約會；window blinds＝百葉窗、捲簾。
+col blind date | 相親
+col turn a blind eye | 睜一隻眼閉一隻眼
+col roller blinds | 捲簾
+syn sightless; shade（窗簾）
+ant sighted
+ex Close the {blinds}, the sun's too strong. | 把窗簾拉下來，太陽太大了。 | 日常：居家
+ex The manager turned a {blind} eye to it. | 經理對這件事睜一隻眼閉一隻眼。 | 工作：職場
+
+@ block
+deck v7-1
+pos n. / v.
+uk blɒk
+us blɑːk
+zh 街區；大塊；（動）擋住
+en a large solid piece; the area between streets; to stop something from moving
+pre —
+root —
+suf —
+ety 中古英文從中古荷蘭文 blok 或古法文 bloc 進入，屬日耳曼語系；不拆。
+mem 美國說 two blocks away（兩個路口外）；澳洲 a block of land＝一塊地。
+col around the block | 在附近繞一圈
+col block the road | 擋住道路
+col a block of flats | 一棟公寓
+syn obstruct; chunk
+ant unblock; open
+ex A fallen tree is {blocking} the road. | 一棵倒下的樹擋住了路。 | 日常：交通
+ex She lives just around the {block}. | 她就住在這附近。 | 日常：鄰居
+
+@ blow
+deck v7-1
+pos v. / n.
+uk bləʊ
+us bloʊ
+zh 吹；（風）颳；（名）打擊
+en to send out air from your mouth; (wind) to move; a hard hit
+pre —
+root —
+suf —
+ety 「吹」來自古英文 blāwan，屬日耳曼語系；「打擊」是另一個字，來源不明。都不拆。三態 blow → blew → blown。
+mem blow out the candles（吹蠟燭）；blow up＝爆炸、充氣、大發脾氣。
+col blow out the candles | 吹蠟燭
+col blow up | 爆炸；充氣
+col a big blow | 很大的打擊
+syn puff; hit
+ant —
+ex Make a wish and {blow} out the candles! | 許個願，然後吹蠟燭！ | 日常：生日
+ex Losing the job was a big {blow} for him. | 失去工作對他是很大的打擊。 | 日常：聊天
+
+@ blue
+deck v7-1
+pos adj. / n.
+uk bluː
+us bluː
+zh 藍色的；憂鬱的
+en of the color of a clear sky; sad
+pre —
+root —
+suf —
+ety 古法文 bleu，來自日耳曼語；13 世紀進入英文。不拆。
+mem feel blue＝心情不好。澳洲口語 a blue＝吵架，紅頭髮的人反而叫 Bluey。
+col feel blue | 心情低落
+col out of the blue | 突然
+col navy blue | 深藍色
+syn sad; down
+ant happy（心情）
+ex She called me out of the {blue} after five years. | 五年沒聯絡，她突然打給我。 | 日常：聊天
+ex I've been feeling a bit {blue} lately. | 我最近心情有點低落。 | 日常：心情
+
+@ boat
+deck v7-1
+pos n.
+uk bəʊt
+us boʊt
+zh 船；小船
+en a small vehicle for travelling on water
+pre —
+root —
+suf —
+ety 古英文 bāt，屬日耳曼語系的本土字；不拆。
+mem in the same boat＝處境相同；miss the boat＝錯過機會。
+col by boat | 搭船
+col in the same boat | 同病相憐
+col miss the boat | 錯過機會
+syn ship; ferry
+ant —
+ex We took a {boat} out to the reef. | 我們搭船出海去看珊瑚礁。 | 日常：旅行
+ex We're all in the same {boat}, so let's help each other. | 我們處境都一樣，互相幫忙吧。 | 工作：同事
+
+@ body
+deck v7-1
+pos n.
+uk ˈbɒd.i
+us ˈbɑː.di
+zh 身體；主體；團體
+en the whole physical form of a person or animal; the main part
+pre —
+root —
+suf —
+ety 古英文 bodig，來源不明；不拆。
+mem everybody＝每個人（每個身體）。body of the email＝信件內文。
+col body language | 肢體語言
+col a healthy body | 健康的身體
+col government body | 政府機構
+syn figure; physique
+ant mind（身↔心）
+ex Your {body} needs time to get used to the heat. | 你的身體需要時間適應炎熱。 | 日常：健康
+ex {Body} language is important in an interview. | 面試時肢體語言很重要。 | 工作：面試
+
+@ book
+deck v7-1
+pos n. / v.
+uk bʊk
+us bʊk
+zh 書；（動）預訂
+en a set of printed pages; to arrange to have a seat, room or ticket
+pre —
+root —
+suf —
+ety 古英文 bōc，屬日耳曼語系；一般認為跟山毛櫸（beech）有關，因為古代可能在這種木板上刻字，但說法不一。不拆。
+mem book 當動詞＝預訂：book a table、fully booked（訂滿了）。
+col book a table | 訂位
+col fully booked | 全部訂滿
+col read a book | 看書
+syn reserve（動詞）
+ant cancel（動詞）
+ex I'd like to {book} a table for two at seven. | 我想訂七點兩個人的位子。 | 日常：餐廳
+ex Sorry, we're fully {booked} tonight. | 抱歉，我們今晚都訂滿了。 | 工作：餐廳
+
+@ bored
+deck v7-1
+pos adj.
+uk bɔːd
+us bɔːrd
+zh 感到無聊的
+en feeling tired and unhappy because something is not interesting
+pre —
+root bore | 動詞「使厭煩」，18 世紀出現，來源不明
+suf -ed | 形容詞字尾，表示「感到……的」
+ety 由 bore（使厭煩）加 -ed 組成；bore 這個意思的來源不明。
+mem 人「感到」無聊用 bored；事情「讓人」無聊用 boring。I'm boring 是「我很無趣」！
+col bored with | 對……感到厭煩
+col bored to death | 無聊死了
+col get bored | 覺得無聊
+syn fed up; uninterested
+ant interested; excited
+ex I'm so {bored}. Let's go out! | 我好無聊，我們出去吧！ | 日常：朋友
+ex Kids get {bored} on long car trips. | 小孩長途坐車很容易無聊。 | 日常：家庭
+
+@ boring
+deck v7-1
+pos adj.
+uk ˈbɔː.rɪŋ
+us ˈbɔːr.ɪŋ
+zh 令人無聊的
+en not interesting or exciting
+pre —
+root bore | 動詞「使厭煩」，來源不明
+suf -ing | 形容詞字尾，表示「令人……的」
+ety 由 bore 加 -ing 組成，19 世紀出現。
+mem 事情讓人無聊（boring），人感到無聊（bored）。
+col a boring job | 無聊的工作
+col so boring | 好無聊
+col boring meeting | 無聊的會議
+syn dull; tedious
+ant interesting; exciting
+ex The job is a bit {boring}, but the pay is good. | 這份工作有點無聊，但薪水不錯。 | 工作：打工
+ex That movie was so {boring} that I fell asleep. | 那部電影無聊到我睡著了。 | 日常：聊電影
+
+@ born
+deck v7-1
+pos adj. / v.（過去分詞）
+uk bɔːn
+us bɔːrn
+zh 出生的；天生的
+en (be born) to come into the world; having a natural ability
+pre —
+root —
+suf —
+ety 古英文 boren，是動詞 bear（生、承受）的過去分詞；屬日耳曼語系，不拆。
+mem 出生一定說 be born：I was born in 1998。a born leader＝天生的領導者。
+col be born in | 出生於
+col a born leader | 天生的領導者
+col born and raised | 土生土長
+syn natural
+ant dead（出生↔死亡）
+ex I was {born} in Kaohsiung. | 我在高雄出生。 | 日常：自我介紹
+ex She's a {born} teacher. | 她天生就是當老師的料。 | 日常：描述人
+
+@ borrow
+deck v7-1
+pos v.
+uk ˈbɒr.əʊ
+us ˈbɑːr.oʊ
+zh 借（入）
+en to take and use something that you will give back
+pre —
+root —
+suf —
+ety 古英文 borgian「借、擔保」，屬日耳曼語系的本土字；不拆。
+mem borrow 是「跟別人借」，lend 是「借給別人」：Can I borrow your pen? ＝ Can you lend me your pen?
+col borrow money | 借錢
+col borrow from | 跟……借
+col borrowed word | 外來字
+syn take on loan
+ant lend
+ex Can I {borrow} your charger? | 可以借我你的充電器嗎？ | 日常：室友
+ex English {borrowed} many words from French. | 英文從法文借了很多字。 | 日常：學英文
+
+@ boss
+deck v7-1
+pos n. / v.
+uk bɒs
+us bɑːs
+zh 老闆；上司；（動）指使
+en a person in charge of workers; to tell people what to do
+pre —
+root —
+suf —
+ety 來自荷蘭文 baas「主人」，19 世紀在美國英文中流行，用來避免說 master；不拆。
+mem boss sb around＝對人頤指氣使；bossy＝愛指使人的。
+col my boss | 我的老闆
+col boss around | 對人呼來喚去
+col be your own boss | 自己當老闆
+syn manager; supervisor
+ant employee; worker
+ex I need to ask my {boss} for Friday off. | 我要跟老闆請星期五的假。 | 工作：請假
+ex Stop {bossing} me around! | 別再對我呼來喚去！ | 日常：家人
+
+@ bottle
+deck v7-1
+pos n. / v.
+uk ˈbɒt.əl
+us ˈbɑː.t̬əl
+zh 瓶子；（動）裝瓶
+en a container for liquids with a narrow neck
+pre —
+root bott | 中世紀拉丁文 buttis「木桶」
+suf -le | 表示「小的」字尾（古法文 -eille）
+ety 古法文 bouteille，來自中世紀拉丁文 butticula「小桶」，14 世紀進入英文。
+mem 小（-le）桶（bott）。澳洲的 bottle shop（bottle-o）＝賣酒的店。
+col a bottle of water | 一瓶水
+col bottle shop | 酒類專賣店（澳洲）
+col water bottle | 水壺
+syn flask
+ant —
+ex Bring your own water {bottle} to the hike. | 健行請自己帶水壺。 | 日常：戶外
+ex You can buy beer at the {bottle} shop. | 你可以在酒類專賣店買啤酒。 | 日常：澳洲
+
+@ bottom
+deck v7-1
+pos n. / adj.
+uk ˈbɒt.əm
+us ˈbɑː.t̬əm
+zh 底部；最下面的
+en the lowest part of something
+pre —
+root —
+suf —
+ety 古英文 botm，屬日耳曼語系的本土字；不拆。
+mem from the bottom of my heart＝打從心底。bottoms up＝乾杯。
+col at the bottom of | 在……的底部
+col from the bottom of my heart | 由衷地
+col bottom line | 底線、重點
+syn base; foot
+ant top
+ex Sign your name at the {bottom} of the page. | 在這頁最下面簽名。 | 工作：文件
+ex Thank you from the {bottom} of my heart. | 由衷感謝你。 | 日常：道謝
+
+@ bow
+deck v7-1
+pos v. / n.
+uk baʊ（鞠躬）；bəʊ（弓、蝴蝶結）
+us baʊ（鞠躬）；boʊ（弓、蝴蝶結）
+zh 鞠躬；（名）弓、蝴蝶結
+en to bend your head or body forward; a weapon for shooting arrows; a knot with loops
+pre —
+root —
+suf —
+ety 「鞠躬」來自古英文 būgan「彎曲」；「弓」來自古英文 boga，也是「彎的東西」。同一個「彎」的字族，但唸法不同；不拆。
+mem 唸 /baʊ/ 是鞠躬，唸 /boʊ/ 是弓或蝴蝶結（bow tie＝領結）。
+col bow to | 向……鞠躬
+col bow tie | 領結
+col bow and arrow | 弓箭
+syn bend
+ant —
+ex In Japan people often {bow} to say hello. | 在日本人們常鞠躬打招呼。 | 日常：文化
+ex She tied a {bow} on the present. | 她在禮物上綁了一個蝴蝶結。 | 日常：送禮
+
+@ bowl
+deck v7-1
+pos n. / v.
+uk bəʊl
+us boʊl
+zh 碗；（動）投球（板球）、打保齡球
+en a round deep dish; to throw a ball in cricket or bowling
+pre —
+root —
+suf —
+ety 「碗」來自古英文 bolle；「投球」來自古法文 boule「球」（拉丁文 bulla）。兩個不同來源，都不拆。
+mem a bowl of rice＝一碗飯。澳洲看板球會聽到 bowler（投手）。
+col a bowl of | 一碗……
+col salad bowl | 沙拉碗
+col go bowling | 去打保齡球
+syn dish
+ant —
+ex I'll have a {bowl} of noodle soup, please. | 我要一碗湯麵，謝謝。 | 日常：點餐
+ex Put the dirty {bowls} in the dishwasher. | 把髒碗放進洗碗機。 | 工作：廚房
+
+@ box
+deck v7-1
+pos n. / v.
+uk bɒks
+us bɑːks
+zh 盒子；箱子；（動）裝箱；拳擊
+en a container with flat sides; to fight with fists as a sport
+pre —
+root —
+suf —
+ety 「箱子」來自古英文 box，原指黃楊木（拉丁文 buxus），因為盒子常用這種木頭做；「拳擊」的 box 來源不明。都不拆。
+mem think outside the box＝跳脫框架思考。Boxing Day＝12 月 26 日節禮日，澳洲大特價。
+col a box of | 一盒……
+col think outside the box | 跳脫框架
+col Boxing Day | 節禮日
+syn case; carton
+ant —
+ex Can you help me carry these {boxes} upstairs? | 可以幫我把這些箱子搬上樓嗎？ | 日常：搬家
+ex We need someone who can think outside the {box}. | 我們需要能跳脫框架思考的人。 | 工作：面試
+
+@ boy
+deck v7-1
+pos n.
+uk bɔɪ
+us bɔɪ
+zh 男孩；（口語）兒子
+en a male child or young man
+pre —
+root —
+suf —
+ety 中古英文 boi，原意「男僕」，來源說法不一；不拆。
+mem Oh boy!＝天啊！（驚訝）。boyfriend＝男朋友。
+col little boy | 小男孩
+col Oh boy! | 天啊！
+col the boys | 一群男生朋友
+syn lad; son
+ant girl
+ex They have two {boys} and a girl. | 他們有兩個兒子、一個女兒。 | 日常：家人
+ex Oh {boy}, it's hot today! | 天啊，今天好熱！ | 日常：天氣
+
+@ brave
+deck v7-1
+pos adj. / v.
+uk breɪv
+us breɪv
+zh 勇敢的；（動）勇敢面對
+en showing no fear in a dangerous situation; to face something difficult
+pre —
+root —
+suf —
+ety 法文 brave，來自義大利文 bravo「勇敢、狂野」，16 世紀進入英文；更早的來源說法不一。不拆。
+mem 名詞 bravery。brave the weather＝冒著壞天氣。
+col be brave | 勇敢一點
+col a brave decision | 勇敢的決定
+col brave the storm | 冒著暴風雨
+syn courageous; bold
+ant afraid; cowardly
+ex It was {brave} of you to move overseas alone. | 你一個人出國生活真的很勇敢。 | 日常：鼓勵
+ex We {braved} the rain to see the fireworks. | 我們冒雨去看煙火。 | 日常：節日
+
+@ bread
+deck v7-1
+pos n.
+uk bred
+us bred
+zh 麵包
+en food made from flour, water and yeast, baked in an oven
+pre —
+root —
+suf —
+ety 古英文 brēad，屬日耳曼語系的本土字；不拆。
+mem 不可數：a loaf of bread（一條麵包）、a slice of bread（一片）。breadwinner＝養家的人。
+col a loaf of bread | 一條麵包
+col bread and butter | 謀生的工作、基本
+col fresh bread | 新鮮麵包
+syn loaf
+ant —
+ex I bought a loaf of {bread} at the bakery. | 我在麵包店買了一條麵包。 | 日常：購物
+ex Coffee is our {bread} and butter. | 咖啡是我們的主要收入。 | 工作：咖啡店
+
+@ break
+deck v7-1
+pos v. / n.
+uk breɪk
+us breɪk
+zh 打破；弄壞；（名）休息
+en to separate into pieces; to stop working; a short rest
+pre —
+root —
+suf —
+ety 古英文 brecan，屬日耳曼語系的本土字；不拆。三態 break → broke → broken。
+mem take a break＝休息一下；lunch break＝午休；break up＝分手。
+col take a break | 休息一下
+col break down | 故障；崩潰
+col break up | 分手
+syn smash; rest; pause
+ant fix; repair
+ex Let's take a ten-minute {break}. | 休息十分鐘吧。 | 工作：開會
+ex My phone screen is {broken}. | 我的手機螢幕破了。 | 日常：修理
+
+@ breakfast
+deck v7-1
+pos n. / v.
+uk ˈbrek.fəst
+us ˈbrek.fəst
+zh 早餐
+en the first meal of the day
+pre —
+root —
+suf —
+ety 15 世紀出現的複合字：break「打破」＋ fast「禁食」，意思是打破一整晚沒吃東西的狀態。注意唸 /brek/，不是 /breɪk/。
+mem 打破（break）整晚的禁食（fast）。brunch＝breakfast＋lunch。
+col have breakfast | 吃早餐
+col bed and breakfast | 附早餐的民宿
+col breakfast included | 含早餐
+syn brekkie（澳洲口語）
+ant dinner
+ex What do you usually have for {breakfast}? | 你早餐通常吃什麼？ | 日常：聊天
+ex Is {breakfast} included in the price? | 價錢有含早餐嗎？ | 日常：住宿
+
+@ bridge
+deck v7-1
+pos n. / v.
+uk brɪdʒ
+us brɪdʒ
+zh 橋；（動）縮小差距
+en a structure built over a river or road; to connect
+pre —
+root —
+suf —
+ety 古英文 brycg，屬日耳曼語系的本土字；不拆。
+mem bridge the gap＝縮小差距。雪梨的 Harbour Bridge 澳洲人叫 the Coathanger（衣架）。
+col cross the bridge | 過橋
+col bridge the gap | 縮小差距
+col burn your bridges | 自斷後路
+syn crossing; link
+ant —
+ex We walked across the Harbour {Bridge}. | 我們走路過了雪梨港灣大橋。 | 日常：旅行
+ex Don't burn your {bridges} when you leave a job. | 離職的時候不要撕破臉。 | 工作：建議
+
+@ bright
+deck v7-1
+pos adj.
+uk braɪt
+us braɪt
+zh 明亮的；聰明的；鮮豔的
+en full of light; intelligent; strong in color
+pre —
+root —
+suf —
+ety 古英文 beorht，屬日耳曼語系的本土字；不拆。
+mem look on the bright side＝往好處想。a bright student＝聰明的學生。
+col bright light | 明亮的光
+col look on the bright side | 往好處想
+col a bright future | 光明的未來
+syn light; clever; vivid
+ant dark; dull
+ex The sun is so {bright} here; wear sunglasses. | 這裡太陽很強，要戴太陽眼鏡。 | 日常：天氣
+ex Look on the {bright} side: you learned a lot. | 往好處想，你學到了很多。 | 日常：安慰
+
+@ bring
+deck v7-1
+pos v.
+uk brɪŋ
+us brɪŋ
+zh 帶來；拿來
+en to take someone or something with you to a place
+pre —
+root —
+suf —
+ety 古英文 bringan，屬日耳曼語系的本土字；不拆。三態 bring → brought → brought。
+mem 帶「過來」用 bring，帶「過去」用 take。BYO＝Bring Your Own（自備酒水）。
+col bring sth to | 把……帶到
+col bring up | 提起；養育
+col BYO | 自備酒水
+syn take; carry; fetch
+ant take away
+ex Can you {bring} some drinks to the party? | 你可以帶些飲料來派對嗎？ | 日常：派對
+ex This restaurant is BYO, so {bring} your own wine. | 這家餐廳可以自備酒水，自己帶酒來。 | 日常：餐廳
+
+@ brother
+deck v7-1
+pos n.
+uk ˈbrʌð.ər
+us ˈbrʌð.ɚ
+zh 兄弟；哥哥；弟弟
+en a boy or man with the same parents as you
+pre —
+root —
+suf —
+ety 古英文 brōþor，屬日耳曼語系，和拉丁文 frater、梵文 bhrātar 同源，是很古老的印歐語字；不拆。
+mem 英文不分哥哥弟弟：older brother／younger brother。口語 bro。
+col older brother | 哥哥
+col younger brother | 弟弟
+col brothers and sisters | 兄弟姊妹
+syn sibling; bro
+ant sister
+ex My older {brother} also did a working holiday. | 我哥也打工度假過。 | 日常：家人
+ex Do you have any {brothers} or sisters? | 你有兄弟姊妹嗎？ | 日常：聊天
+
+@ brown
+deck v7-1
+pos adj. / n.
+uk braʊn
+us braʊn
+zh 棕色的；褐色的
+en of the color of earth or coffee
+pre —
+root —
+suf —
+ety 古英文 brūn，屬日耳曼語系的本土字；不拆。
+mem brown rice＝糙米；brown bread＝全麥麵包。
+col brown rice | 糙米
+col dark brown | 深棕色
+col brown paper bag | 牛皮紙袋
+syn tan
+ant —
+ex She has long {brown} hair. | 她有一頭棕色長髮。 | 日常：描述人
+ex Can I have {brown} bread instead of white? | 可以把白麵包換成全麥的嗎？ | 日常：點餐
+
+@ bug
+deck v7-1
+pos n. / v.
+uk bʌɡ
+us bʌɡ
+zh 蟲子；（電腦）程式錯誤；（口語）小病毒；（動）煩擾
+en a small insect; a problem in software; an illness; to annoy
+pre —
+root —
+suf —
+ety 來源說法不一，有人推測和中古英文 bugge「嚇人的東西」有關；不拆。
+mem catch a bug＝感冒、小病；Stop bugging me!＝別煩我！
+col catch a bug | 生個小病
+col fix a bug | 修程式錯誤
+col stop bugging me | 別煩我
+syn insect; virus; annoy
+ant —
+ex I caught a {bug} and stayed home from work. | 我生了點小病，請假沒去上班。 | 工作：請假
+ex Stop {bugging} me, I'm busy! | 別煩我，我很忙！ | 日常：家人
+
+@ build
+deck v7-1
+pos v.
+uk bɪld
+us bɪld
+zh 建造；建立
+en to make something by putting parts together; to develop
+pre —
+root —
+suf —
+ety 古英文 byldan，和 bold「住所」有關，屬日耳曼語系；不拆。三態 build → built → built。名詞 building。
+mem build a house（蓋房子）；build confidence（建立自信）。
+col build a house | 蓋房子
+col build up | 逐漸增加
+col build confidence | 建立自信
+syn construct; create
+ant destroy; knock down
+ex They're {building} new apartments near the station. | 他們在車站附近蓋新公寓。 | 新聞：地方
+ex Working abroad helped me {build} confidence. | 在國外工作幫我建立了自信。 | 日常：心得
+
+@ bus
+deck v7-1
+pos n.
+uk bʌs
+us bʌs
+zh 公車；巴士
+en a large vehicle that carries passengers along a fixed route
+pre —
+root —
+suf —
+ety 19 世紀由 omnibus 縮短而來；omnibus 是拉丁文「給所有人的」（omnis「全部」的與格複數）。
+mem 給大家（omni-）坐的車。澳洲搭公車要刷 Opal、Myki 等交通卡。
+col catch the bus | 搭公車
+col bus stop | 公車站
+col miss the bus | 錯過公車
+syn coach
+ant —
+ex Which {bus} goes to the city? | 哪一班公車到市區？ | 日常：交通
+ex I missed the last {bus} and had to walk home. | 我錯過末班公車，只好走路回家。 | 日常：通勤
+
+@ business
+deck v7-1
+pos n.
+uk ˈbɪz.nɪs
+us ˈbɪz.nɪs
+zh 生意；企業；事情
+en buying and selling; a company; something that concerns you
+pre —
+root busy | 古英文 bisig「忙碌的」
+suf -ness | 名詞字尾
+ety 古英文 bisignes「忙碌、焦慮」，由 busy＋-ness 組成，後來才指「生意、事務」。
+mem 忙碌（busy）的事＝生意。None of your business＝不關你的事。
+col run a business | 經營事業
+col business trip | 出差
+col none of your business | 不關你的事
+syn trade; company; matter
+ant —
+ex She runs a small cleaning {business}. | 她經營一家小清潔公司。 | 工作：創業
+ex He's away on a {business} trip. | 他出差去了。 | 工作：請假
+
+@ busy
+deck v7-1
+pos adj.
+uk ˈbɪz.i
+us ˈbɪz.i
+zh 忙碌的；熱鬧的；（電話）佔線
+en having a lot to do; full of people; (phone) in use
+pre —
+root —
+suf —
+ety 古英文 bisig，屬日耳曼語系，更早的來源不明；不拆。拼法是 u，唸法卻像 i，是中古英文拼字習慣留下來的。
+mem 拼 u 唸 /ɪ/：busy、business。The line is busy＝電話佔線。
+col busy with | 忙著……
+col a busy street | 熱鬧的街
+col keep busy | 讓自己忙碌
+syn occupied; crowded
+ant free; quiet
+ex Sorry, I'm {busy} this weekend. | 抱歉，我這週末很忙。 | 日常：婉拒
+ex The café gets really {busy} at lunchtime. | 咖啡店中午超忙。 | 工作：咖啡店
+
+@ butter
+deck v7-1
+pos n. / v.
+uk ˈbʌt.ər
+us ˈbʌt̬.ɚ
+zh 奶油；（動）塗奶油
+en a yellow fat made from cream; to spread butter on
+pre —
+root —
+suf —
+ety 古英文 butere，經拉丁文 butyrum 來自希臘文 boutyron；希臘文一般認為由「牛」和「乳酪」組成，但說法不一。在英文裡不拆。
+mem butter sb up＝拍馬屁。peanut butter＝花生醬。
+col bread and butter | 奶油麵包；謀生之道
+col peanut butter | 花生醬
+col butter sb up | 拍某人馬屁
+syn —
+ant —
+ex Could I have some {butter} for my toast? | 可以給我一點奶油抹吐司嗎？ | 日常：早餐
+ex Stop {buttering} up the boss! | 別再拍老闆馬屁了！ | 工作：同事
+
+@ butterfly
+deck v7-1
+pos n.
+uk ˈbʌt.ə.flaɪ
+us ˈbʌt̬.ɚ.flaɪ
+zh 蝴蝶；（游泳）蝶式
+en an insect with large colorful wings
+pre —
+root —
+suf —
+ety 古英文 buttorflēoge，複合字：butter「奶油」＋ fly「飛蟲」；為什麼叫「奶油」說法不一（可能是黃色的蝴蝶，或民間傳說）。
+mem have butterflies in your stomach＝緊張得心裡七上八下。
+col butterflies in my stomach | 緊張不安
+col social butterfly | 交際花、很會社交的人
+col swim butterfly | 游蝶式
+syn —
+ant —
+ex I always get {butterflies} before a job interview. | 我每次面試前都很緊張。 | 工作：求職
+ex She's a real social {butterfly}. | 她超會社交的。 | 日常：描述人
