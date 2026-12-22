@@ -1,4 +1,4 @@
-name: 加速翻譯經典好書（到 2026-12-24 為止，同時 4 台機器、跑完自動接下一輪）
+name: 加速翻譯經典好書（到 2026-12-24 為止，同時 8 台機器、跑完自動接下一輪）
 on:
   schedule:
     - cron: '11 * * * *'   # 備用：萬一接力斷掉，每小時會再叫醒一次
@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,7 +61,7 @@ jobs:
       - run: pip install -q requests truststore
       - name: 翻中文 45 分鐘（每台翻不同的章）
         env:
-          SHARD: ${{ matrix.shard }}/4
+          SHARD: ${{ matrix.shard }}/8
         run: timeout 52m python desktop/tools/web_books.py data 45 || true
       - name: 打包翻好的章
         run: |
@@ -90,7 +90,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: parts
-      - name: 合併 4 台翻好的章、重算進度
+      - name: 合併 8 台翻好的章、重算進度
         run: |
           for f in parts/*/part.tgz; do tar xzf "$f" || true; done
           RECOUNT=1 timeout 20m python desktop/tools/web_books.py data 0 || true

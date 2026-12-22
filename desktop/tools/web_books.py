@@ -213,6 +213,69 @@ BOOKS = [
     ("lady-chatterley", 73144, "Lady Chatterley's Lover", "查泰萊夫人的情人（18+）", "D. H. Lawrence（1928）", "中高級", "英國貴族夫人和獵場看守人的愛情，1928 年出版後因為露骨的性描寫在英美被禁了三十年；也寫階級和工業社會。成人讀物。"),
     ("kama-sutra", 27827, "The Kama Sutra of Vatsyayana", "愛經（18+）", "Vatsyayana（Richard Burton 等英譯，1883）", "高級", "古印度談愛情、婚姻、性與生活藝術的經典，19 世紀 Burton 的英譯讓它在西方出名。成人讀物。"),
     ("bijoux-indiscrets", 54672, "The Indiscreet Jewels", "八卦珠寶（18+）", "Denis Diderot（1748，18 世紀英譯）", "高級", "法國啟蒙思想家狄德羅的諷刺小說：蘇丹得到一枚能讓女人「說出祕密」的魔戒，藉此諷刺路易十五的宮廷。成人讀物。"),
+    ('middlemarch', 145, 'Middlemarch', '米德鎮的春天', 'George Eliot（1871）', '高級', '英國小鎮裡幾段婚姻和理想的故事，常被選為最偉大的英文小說之一。'),
+    ('room-view', 2641, 'A Room with a View', '窗外有藍天', 'E. M. Forster（1908）', '中級', '英國女孩到義大利旅行，在保守禮教和真心之間做選擇。'),
+    ('tom-jones', 6593, 'The History of Tom Jones, a Foundling', '湯姆・瓊斯', 'Henry Fielding（1749）', '高級', '棄嬰湯姆在 18 世紀英國一路闖蕩的幽默長篇，英國小說的開山之作。'),
+    ('ulysses', 4300, 'Ulysses', '尤利西斯', 'James Joyce（1922）', '高級', '都柏林一天裡的三個人，用意識流寫成的現代主義代表作，很難讀但很有名。'),
+    ('blue-castle', 67979, 'The Blue Castle', '藍色城堡', 'L. M. Montgomery（1926）', '中級', '《清秀佳人》作者寫給大人的小說：29 歲被家人管得死死的女孩，決定活出自己。'),
+    ('enchanted-april', 16389, 'The Enchanted April', '迷人的四月', 'Elizabeth von Arnim（1922）', '中級', '四個英國女人租下義大利海邊的城堡度假，一個月改變了她們。'),
+    ('cranford', 394, 'Cranford', '克蘭弗德', 'Elizabeth Gaskell（1853）', '中級', '英國小鎮上一群單身女士的日常，溫馨又好笑。'),
+    ('twenty-years', 1259, 'Twenty Years After', '二十年後', 'Alexandre Dumas（1845）', '中高級', '《三劍客》續集：二十年後四個火槍手再度聯手。'),
+    ('yellow-wallpaper', 1952, 'The Yellow Wallpaper', '黃色壁紙', 'Charlotte Perkins Gilman（1892）', '中級', '被要求「休養」關在房間裡的女人，慢慢被壁紙逼瘋；女性主義經典短篇。'),
+    ('humphry-clinker', 2160, 'The Expedition of Humphry Clinker', '漢弗萊・克林克', 'Tobias Smollett（1771）', '高級', '一家人遊英國的書信體小說，諷刺 18 世紀社會。'),
+    ('modest-proposal', 1080, 'A Modest Proposal', '一個小小的建議', 'Jonathan Swift（1729）', '中高級', '用正經口吻「建議」窮人把小孩賣去當食物，史上最有名的諷刺文章。'),
+    ('chekhov-stories', 57333, 'Short Stories by Chekhov', '契訶夫短篇集', 'Anton Chekhov（Constance Garnett 等英譯）', '中高級', '俄國短篇小說大師的作品合集，寫小人物的悲喜。'),
+    ('zarathustra', 1998, 'Thus Spake Zarathustra', '查拉圖斯特拉如是說', 'Friedrich Nietzsche（Thomas Common 英譯）', '高級', '尼采用寓言和詩的形式談「超人」和價值重估。'),
+    ('sense-sensibility', 161, 'Sense and Sensibility', '理性與感性', 'Jane Austen（1811）', '中高級', '理性的姊姊和感性的妹妹，各自面對愛情和現實。'),
+    ('gift-magi', 7256, 'The Gift of the Magi', '聖誕禮物', 'O. Henry（1905）', '初中級', '窮夫妻各自賣掉最珍貴的東西，為對方買聖誕禮物；結局出人意料。'),
+    ('persuasion', 105, 'Persuasion', '勸導', 'Jane Austen（1817）', '中高級', '八年前被勸退婚的安妮，再遇當年的戀人。奧斯汀最後一部完成的小說。'),
+    ('king-yellow', 8492, 'The King in Yellow', '黃衣之王', 'Robert W. Chambers（1895）', '中高級', '圍繞一部讀了會發瘋的劇本的怪奇短篇集，影響了後來的恐怖小說。'),
+    ('bleak-house', 1023, 'Bleak House', '荒涼山莊', 'Charles Dickens（1853）', '高級', '一樁拖了幾十年的遺產官司，牽動倫敦各階層的人；狄更斯諷刺司法的巨作。'),
+    ('white-nights', 36034, 'White Nights and Other Stories', '白夜及其他故事', 'Fyodor Dostoyevsky（Constance Garnett 英譯）', '中高級', '聖彼得堡白夜裡，孤獨的夢想家遇見一個女孩；杜斯妥也夫斯基的短篇合集。'),
+    ('study-scarlet', 244, 'A Study in Scarlet', '血字的研究', 'Arthur Conan Doyle（1887）', '中級', '福爾摩斯第一次登場、和華生相識的案子。'),
+    ('copperfield', 766, 'David Copperfield', '塊肉餘生記', 'Charles Dickens（1850）', '中高級', '狄更斯最有自傳色彩的小說，孤兒大衛的成長故事。'),
+    ('josephus-antiquities', 2848, 'Antiquities of the Jews', '猶太古史', 'Flavius Josephus（William Whiston 英譯）', '高級', '一世紀猶太史家寫的猶太民族歷史，從創世寫到羅馬時代。'),
+    ('poe-works-2', 2148, 'The Works of Edgar Allan Poe, Volume 2', '愛倫・坡作品集（二）', 'Edgar Allan Poe', '中高級', '收錄〈黑貓〉〈厄舍府的崩塌〉等恐怖與推理短篇。'),
+    ('hongloumeng-cn', 0, 'Dream of the Red Chamber (Chinese)', '紅樓夢（中文原文）', '曹雪芹、高鶚（清代）', '高級', '賈寶玉、林黛玉和賈府的興衰。英文前 56 回可讀 Joly 譯本，這裡是 120 回中文原文，57 回之後由 App 自譯。'),
+    ('sanguo-cn', 0, 'Romance of the Three Kingdoms (Chinese)', '三國演義（中文原文）', '羅貫中（明代）', '中高級', '桃園結義到三國歸晉。前半部有 Brewitt-Taylor 英譯，這裡是 120 回中文原文。'),
+    ('liaozhai-cn', 0, 'Strange Tales from a Chinese Studio (Chinese)', '聊齋志異（中文原文）', '蒲松齡（清代）', '高級', '狐仙、鬼魂、書生的文言短篇，倩女幽魂就出自這裡。'),
+    ('shiji-cn', 0, 'Records of the Grand Historian', '史記（中文原文）', '司馬遷（漢代）', '高級', '中國第一部紀傳體通史，項羽本紀、刺客列傳都在這裡。'),
+    ('jingshi', 0, 'Stories to Caution the World', '警世通言（中文原文）', '馮夢龍（明代）', '中高級', '明代白話短篇小說集，白蛇傳最早的版本就在這裡。'),
+    ('zibuyu', 0, 'What the Master Would Not Discuss', '子不語（中文原文）', '袁枚（清代）', '中高級', '清代志怪筆記，書名取自「子不語怪力亂神」。'),
+    ('jingu', 0, 'Wonders Old and New', '今古奇觀（中文原文）', '抱甕老人（明代）', '中高級', '從三言二拍精選的四十篇白話小說。'),
+    ('shijing-cn', 0, 'Book of Songs (Chinese)', '詩經（中文原文）', '先秦', '高級', '中國最早的詩歌總集，關關雎鳩就是第一首。'),
+    ('jinghuayuan', 0, 'Flowers in the Mirror', '鏡花緣（中文原文）', '李汝珍（清代）', '中高級', '遊歷君子國、女兒國等奇異國度的小說。'),
+    ('laocan', 0, 'The Travels of Lao Can', '老殘遊記（中文原文）', '劉鶚（清末）', '中高級', '走方郎中老殘遊歷山東，寫清末官場和社會。'),
+    ('xingshi', 0, 'Stories to Awaken the World', '醒世恆言（中文原文）', '馮夢龍（明代）', '中高級', '三言之一，明代白話短篇小說集。'),
+    ('yushi', 0, 'Stories Old and New', '喻世明言（中文原文）', '馮夢龍（明代）', '中高級', '三言之一，明代白話短篇小說集。'),
+    ('suitang', 0, 'Romance of Sui and Tang', '隋唐演義（中文原文）', '褚人穫（清代）', '中高級', '從隋朝到唐玄宗的英雄傳奇，秦瓊、程咬金都在這裡。'),
+    ('yuewei', 0, 'Notes from the Thatched Hut', '閱微草堂筆記（中文原文）', '紀昀（清代）', '高級', '紀曉嵐寫的志怪筆記。'),
+    ('dongzhou', 0, 'Chronicles of the Eastern Zhou Kingdoms', '東周列國志（中文原文）', '馮夢龍、蔡元放（明清）', '中高級', '春秋戰國五百年的歷史演義。'),
+    ('xuxiake', 0, 'Travel Diaries of Xu Xiake', '徐霞客遊記（中文原文）', '徐霞客（明代）', '高級', '明代旅行家走遍中國的遊記。'),
+    ('shishuo', 0, 'A New Account of Tales of the World', '世說新語（中文原文）', '劉義慶（南朝宋）', '高級', '魏晉名士的言行軼事，很多成語出自這裡。'),
+    ('guwen', 0, 'Finest Ancient Prose', '古文觀止（中文原文）', '吳楚材、吳調侯編（清代）', '高級', '從先秦到明代的古文名篇選，出師表、桃花源記都在這裡。'),
+    ('paian1', 0, 'Slapping the Table in Amazement', '初刻拍案驚奇（中文原文）', '凌濛初（明代）', '中高級', '二拍之一，明代白話短篇小說集。'),
+    ('ershinian', 0, 'Strange Events Witnessed in Twenty Years', '二十年目睹之怪現狀（中文原文）', '吳趼人（清末）', '中高級', '清末四大譴責小說之一。'),
+    ('sanxia', 0, 'The Three Heroes and Five Gallants', '三俠五義（中文原文）', '石玉崑（清代）', '中級', '包公和俠客們的故事，七俠五義的原型。'),
+    ('ernv', 0, 'Tale of Heroic Sons and Daughters', '兒女英雄傳（中文原文）', '文康（清代）', '中級', '俠女十三妹的故事，用北京話寫成。'),
+    ('tiangong', 0, 'The Exploitation of the Works of Nature', '天工開物（中文原文）', '宋應星（明代）', '高級', '明代的農業、手工業技術百科。'),
+    ('caigentan', 0, 'Vegetable Roots Discourse', '菜根譚（中文原文）', '洪應明（明代）', '中高級', '談修身處世的格言集。'),
+    ('mudanting', 0, 'The Peony Pavilion', '牡丹亭（中文原文）', '湯顯祖（明代）', '高級', '杜麗娘為情而死、又為情復生的崑曲名劇。'),
+    ('xixiang', 0, 'Romance of the Western Chamber', '西廂記（中文原文）', '王實甫（元代）', '高級', '張生和崔鶯鶯的愛情，元雜劇代表作。'),
+    ('libai', 0, 'Collected Works of Li Bai', '李太白集（中文原文）', '李白（唐代）', '高級', '詩仙李白的詩文集。'),
+    ('renjian', 0, 'Poetic Remarks in the Human World', '人間詞話（中文原文）', '王國維（清末民初）', '高級', '談詞的境界，「人生三境界」就出自這裡。'),
+    ('mengxi', 0, 'Dream Pool Essays', '夢溪筆談（中文原文）', '沈括（宋代）', '高級', '宋代科學家的筆記，記載活字印刷、指南針等。'),
+    ('taoan', 0, "Dream Memories of Tao'an", '陶庵夢憶（中文原文）', '張岱（明末清初）', '高級', '明末文人回憶繁華往事的小品文。'),
+    ('shuotang', 0, 'Tales of the Tang', '說唐（中文原文）', '鴛湖漁叟（清代）', '中級', '隋末瓦崗寨英雄和唐朝開國的故事。'),
+    ('doupeng', 0, 'Idle Talk Under the Bean Arbor', '豆棚閒話（中文原文）', '艾衲居士（清代）', '中高級', '夏天在豆棚下輪流講故事的短篇集。'),
+    ('yijing-cn', 0, 'Book of Changes (Chinese)', '易經（中文原文）', '先秦', '高級', '六十四卦的占卜和哲學經典。'),
+    ('nahan', 0, 'Call to Arms', '吶喊（中文原文）', '魯迅（1923）', '中高級', '狂人日記、孔乙己、阿Q正傳都收在這本小說集。'),
+    ('zhaohua', 0, 'Dawn Blossoms Plucked at Dusk', '朝花夕拾（中文原文）', '魯迅（1928）', '中高級', '魯迅回憶童年和青年的散文集。'),
+    ('panghuang', 0, 'Wandering', '徬徨（中文原文）', '魯迅（1926）', '中高級', '魯迅第二本小說集，收祝福、孔乙己之後的作品。'),
+    ('yecao', 0, 'Wild Grass', '野草（中文原文）', '魯迅（1927）', '高級', '魯迅的散文詩集。'),
+    ('jinpingmei', 0, 'The Plum in the Golden Vase', '金瓶梅（中文原文，18+）', '蘭陵笑笑生（明代）', '高級', '從水滸傳西門慶、潘金蓮的故事延伸，寫明代市井和家族的腐敗；有大量露骨的性描寫。只放中文原文，不自譯。'),
+    ('roupu', 0, 'The Carnal Prayer Mat', '肉蒲團（中文原文，18+）', '李漁（清代）', '高級', '明清艷情小說的代表作，有大量露骨的性描寫，最後以勸戒作結。只放中文原文，不自譯。'),
+    ("venus-furs", 6852, "Venus in Furs", "穿裘皮的維納斯（18+）", "Leopold von Sacher-Masoch（1870；Fernanda Savage 英譯 1921）", "中高級", "男主角甘願成為女人的奴隸，「受虐狂」（masochism）一詞就是從作者的名字來的。成人讀物。"),
     ("white-snake", 0, "Lady White Is Sealed Forever Under Leifeng Pagoda", "白蛇傳：白娘子永鎮雷峰塔（App 自譯）", "馮夢龍《警世通言》卷二十八（明代）；英文由本 App 自譯", "中高級", "白蛇傳最早的完整版本。英文是本 App 自己從原文翻的（沒有參考有版權的現代譯本），中文欄就是馮夢龍的原文，可以中英對照讀。"),
     ('plutarch', 674, "Plutarch's Lives", '希臘羅馬名人傳', '普魯塔克（Dryden 譯本，A. H. Clough 修訂）', '高級', '把希臘和羅馬的名人兩兩配對比較：亞歷山大對凱撒、狄摩西尼對西塞羅。莎士比亞寫《凱撒大帝》就是參考這本。'),
     ('gallic-war', 10657, '"De Bello Gallico" and Other Commentaries (The Gallic Wars)', '高盧戰記', '凱撒（W. A. McDevitte、W. S. Bohn 英譯）', '高級', '凱撒自己寫的征戰紀錄，用第三人稱稱呼自己，開頭「全高盧分成三部分」是拉丁文課最有名的句子。'),
@@ -269,6 +332,10 @@ REGION['candle'] = '歐洲'
 KIND["white-snake"] = "民間故事與奇譚"
 KIND["journey-west"] = KIND["water-margin"] = KIND["fengshen"] = KIND["rulin"] = KIND["haoqiu"] = "經典小說"
 KIND["soushenji"] = "民間故事與奇譚"
+KIND.update({'middlemarch': '經典小說', 'room-view': '經典小說', 'tom-jones': '經典小說', 'ulysses': '經典小說', 'blue-castle': '經典小說', 'enchanted-april': '經典小說', 'cranford': '經典小說', 'twenty-years': '經典小說', 'yellow-wallpaper': '短篇小說', 'humphry-clinker': '經典小說', 'modest-proposal': '散文與隨筆', 'chekhov-stories': '短篇小說', 'zarathustra': '西方哲學', 'sense-sensibility': '經典小說', 'gift-magi': '短篇小說', 'persuasion': '經典小說', 'king-yellow': '短篇小說', 'bleak-house': '經典小說', 'white-nights': '短篇小說', 'study-scarlet': '經典小說', 'copperfield': '經典小說', 'josephus-antiquities': '歷史經典', 'poe-works-2': '短篇小說', 'hongloumeng-cn': '經典小說', 'sanguo-cn': '經典小說', 'liaozhai-cn': '民間故事與奇譚', 'shiji-cn': '歷史經典', 'jingshi': '短篇小說', 'zibuyu': '民間故事與奇譚', 'jingu': '短篇小說', 'shijing-cn': '經典詩歌', 'jinghuayuan': '經典小說', 'laocan': '經典小說', 'xingshi': '短篇小說', 'yushi': '短篇小說', 'suitang': '經典小說', 'yuewei': '民間故事與奇譚', 'dongzhou': '經典小說', 'xuxiake': '散文與隨筆', 'shishuo': '散文與隨筆', 'guwen': '散文與隨筆', 'paian1': '短篇小說', 'ershinian': '經典小說', 'sanxia': '經典小說', 'ernv': '經典小說', 'tiangong': '科學經典', 'caigentan': '東方經典與思想', 'mudanting': '戲劇', 'xixiang': '戲劇', 'libai': '經典詩歌', 'renjian': '經典詩歌', 'mengxi': '科學經典', 'taoan': '散文與隨筆', 'shuotang': '經典小說', 'doupeng': '短篇小說', 'yijing-cn': '東方經典與思想', 'nahan': '短篇小說', 'zhaohua': '散文與隨筆', 'panghuang': '短篇小說', 'yecao': '經典詩歌', 'jinpingmei': '成人文學（18+）', 'roupu': '成人文學（18+）'})
+REGION.update({'middlemarch': '歐洲', 'room-view': '歐洲', 'tom-jones': '歐洲', 'ulysses': '歐洲', 'blue-castle': '美洲', 'enchanted-april': '歐洲', 'cranford': '歐洲', 'twenty-years': '歐洲', 'yellow-wallpaper': '美洲', 'humphry-clinker': '歐洲', 'modest-proposal': '歐洲', 'chekhov-stories': '歐洲', 'zarathustra': '歐洲', 'sense-sensibility': '歐洲', 'gift-magi': '美洲', 'persuasion': '歐洲', 'king-yellow': '美洲', 'bleak-house': '歐洲', 'white-nights': '歐洲', 'study-scarlet': '歐洲', 'copperfield': '歐洲', 'josephus-antiquities': '非洲與中東', 'poe-works-2': '美洲', 'hongloumeng-cn': '中國', 'sanguo-cn': '中國', 'liaozhai-cn': '中國', 'shiji-cn': '中國', 'jingshi': '中國', 'zibuyu': '中國', 'jingu': '中國', 'shijing-cn': '中國', 'jinghuayuan': '中國', 'laocan': '中國', 'xingshi': '中國', 'yushi': '中國', 'suitang': '中國', 'yuewei': '中國', 'dongzhou': '中國', 'xuxiake': '中國', 'shishuo': '中國', 'guwen': '中國', 'paian1': '中國', 'ershinian': '中國', 'sanxia': '中國', 'ernv': '中國', 'tiangong': '中國', 'caigentan': '中國', 'mudanting': '中國', 'xixiang': '中國', 'libai': '中國', 'renjian': '中國', 'mengxi': '中國', 'taoan': '中國', 'shuotang': '中國', 'doupeng': '中國', 'yijing-cn': '中國', 'nahan': '中國', 'zhaohua': '中國', 'panghuang': '中國', 'yecao': '中國', 'jinpingmei': '中國', 'roupu': '中國'})
+KIND["venus-furs"] = "成人文學（18+）"
+REGION["venus-furs"] = "歐洲"
 KIND.update({"lady-chatterley": "成人文學（18+）", "kama-sutra": "成人文學（18+）", "bijoux-indiscrets": "成人文學（18+）"})
 REGION.update({"lady-chatterley": "歐洲", "kama-sutra": "日本・印度・亞洲", "bijoux-indiscrets": "歐洲"})
 KIND["shanhaijing"] = "神話與史詩"
@@ -825,7 +892,8 @@ LOCAL = {"white-snake", "tao-te-ching-new"}
 # 先放中文原文、一回一回自譯的長篇（使用者 2026-12-22 要求「先放中文原文，自譯提前」）：
 # 原文來自古騰堡中文版（公共領域）；books_src/<書>/<回>.txt 翻好的回自動換成中英對照，沒翻的回只放中文原文
 CN_ORIG = {"journey-west": 23962, "water-margin": 23863, "fengshen": 23910, "rulin": 24032,
-           "soushenji": 25362, "fusheng": 25192, "shanhaijing": 25288, "haoqiu": 27414}
+           "soushenji": 25362, "fusheng": 25192, "shanhaijing": 25288, "haoqiu": 27414,
+           "hongloumeng-cn": 24264, "sanguo-cn": 23950, "liaozhai-cn": 51828, "shiji-cn": 24226, "jingshi": 24141, "zibuyu": 25245, "jingu": 24230, "shijing-cn": 23873, "jinghuayuan": 23818, "laocan": 23850, "xingshi": 24239, "yushi": 27582, "suitang": 23835, "yuewei": 23817, "dongzhou": 25349, "xuxiake": 23876, "shishuo": 24047, "guwen": 25225, "paian1": 57248, "ershinian": 24099, "sanxia": 25376, "ernv": 25327, "tiangong": 25273, "caigentan": 24050, "mudanting": 23849, "xixiang": 23906, "libai": 24169, "renjian": 24112, "mengxi": 27292, "taoan": 25401, "shuotang": 23824, "doupeng": 25328, "yijing-cn": 25501, "nahan": 27166, "zhaohua": 25271, "panghuang": 24042, "yecao": 25242, "jinpingmei": 52200, "roupu": 52205}
 # 簡體字太多就不放（App 規定繁體）：常見簡體字
 SIMP = set("这们说为国会时来对个过还发样东车见门间长马鸟鱼书语话请让认识应该现经头脸觉听问题关")
 CN_NUM = "〇零一二三四五六七八九十百"
