@@ -65,7 +65,6 @@ FEEDS = [
     {"id": "night-lehmiller", "group": "night", "name": "Sex and Psychology Podcast（金賽研究所學者 Justin Lehmiller，用研究談性）", "level": "18+", "url": "itunes-search:Sex and Psychology Podcast Justin Lehmiller|sex and psychology"},
     {"id": "night-savage", "group": "night", "name": "Savage Lovecast（Dan Savage 的老牌性與感情 call-in 節目）", "level": "18+", "url": "itunes-search:Savage Lovecast Dan Savage|savage lovecast"},
     {"id": "night-perel", "group": "night", "name": "Where Should We Begin?（伴侶治療師 Esther Perel 的真實諮商錄音）", "level": "18+", "url": "itunes-search:Where Should We Begin Esther Perel|where should we begin"},
-    {"id": "night-modernlove", "group": "night", "name": "Modern Love（紐約時報：愛情與感情故事）", "level": "母語", "url": "itunes-search:Modern Love New York Times|modern love"},
     {"id": "night-laidbare", "group": "night", "name": "Laid Bare（英國主持人 Oloni 聊性與感情，英式口語）", "level": "18+", "url": "itunes-search:Laid Bare Oloni|laid bare"},
     {"id": "nat-upfirst", "group": "native", "name": "NPR Up First（美國每日新聞重點，約 15 分鐘）", "level": "母語", "url": "itunes-search:Up First NPR|up first"},
     {"id": "nat-globalnews", "group": "native", "name": "BBC Global News Podcast（國際新聞，約 30 分鐘）", "level": "母語", "url": "itunes-search:Global News Podcast BBC World Service|global news podcast"},

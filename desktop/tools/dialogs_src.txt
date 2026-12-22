@@ -609,3 +609,19 @@ O: Should be ready by about four, if we've got the parts. || 有零件的話，�
 R: *Great. And is the car still safe to drive in the meantime? || 太好了。那在這之前車子還能安全開嗎？ || Four is late. || OK whatever. || 煞車有問題時問清楚安不安全很重要；in the meantime＝在這段期間。
 O: I wouldn't drive it far until we've fixed the brakes, to be honest. || 老實說，煞車修好之前我不建議開遠。
 R: *Good to know. Thanks, Dave. I'll wait for your call. || 了解，謝謝你 Dave，我等你電話。 || You're lying. || Bye bye car. || 收到建議後道謝並確認下一步，對話就完整了。
+
+=== tax-return|找會計師報稅|🧾|稅務代理 Priya
+打工度假一年後要報稅（tax return），你去找會計師（tax agent）幫忙。
+
+O: Hi, come on in. What can I help you with today? || 嗨，請進。今天有什麼可以幫你的？
+R: *Hi, I'd like to lodge my tax return. I was on a working holiday visa this year. || 嗨，我想報稅。我今年是拿打工度假簽證。 || Money back please. || I want tax. || 說清楚要做什麼（lodge a tax return）和你的簽證身分，會計師才知道適用的稅率。
+O: Sure. Did you bring your income statements from your employers? || 好的。你有帶雇主給的收入明細嗎？
+R: *Yes, I've got them here. I worked at a farm and a café. || 有，在這裡。我在農場和咖啡店工作過。 || What is income statement? I don't care. || No. || 把資料準備好、說明工作過的地方，可以加快流程。
+O: Great. Did you have any work-related expenses, like boots or uniforms? || 很好。你有和工作相關的花費嗎？例如工作靴或制服？
+R: *I bought steel-capped boots for the farm. I kept the receipt. || 我買了農場要穿的鋼頭鞋，有留收據。 || I buy many things. || Boots are shoes. || 有收據的工作花費可以申報扣除（deduction），記得保留收據。
+O: Perfect, we can claim that. Our fee is $120, taken from your refund. Is that OK? || 很好，那可以申報。我們的費用是 120 元，從你的退稅裡扣。可以嗎？
+R: *That's fine. Roughly how long until I get the refund? || 可以。大概多久會拿到退稅？ || Too expensive, bye. || Free please. || 接受費用後問時間，是很自然的下一步。
+O: Usually about two weeks after we lodge it. || 通常我們送出後大約兩週。
+R: *Great, thanks. Should I update my bank details if I'm leaving Australia? || 太好了，謝謝。如果我要離開澳洲，要更新銀行資料嗎？ || OK bye bye. || Two weeks is long. || 要離開澳洲前，確認退稅會匯到哪個帳戶很重要。
+O: Good question. Keep your Australian account open until the refund arrives. || 好問題。退稅入帳前先不要關掉澳洲的帳戶。
+R: *Good to know. Thanks for your help, Priya. || 了解，謝謝你的幫忙，Priya。 || Whatever. || I close it today. || 確認收到建議後道謝，對話就完整了。

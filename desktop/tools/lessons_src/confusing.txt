@@ -686,3 +686,27 @@ TIP: 問自己：後面有沒有「被提高的東西」？有就用 raise，沒
 Q: 「房租漲了」 || *The rent has risen. || The rent has raised. || The rent has rose. || 房租自己漲，用 rise，完成式 risen。
 Q: 「請舉手」 || *Please raise your hand. || Please rise your hand. || Please rose your hand. || 把手舉起來，用 raise。
 Q: 在澳洲說「加薪」比較道地的是？ || *a pay rise || a pay raise up || a salary rising || 澳洲、英國說 pay rise。
+
+
+=== hard-hardly|hard 和 hardly|💪|初中級
+hardly 看起來像 hard 加 -ly，但意思完全不一樣：hard 是「努力地、用力地」，hardly 是「幾乎不」。
+
+## hard：努力地、用力地（副詞和形容詞同形）
+> She works really hard. || 她工作很認真。
+> It's raining hard. || 雨下得很大。
+> This job is hard. || 這份工作很辛苦。
+
+## hardly：幾乎不、幾乎沒有
+> I hardly know him. || 我跟他幾乎不熟。
+> There's hardly any milk left. || 牛奶幾乎沒剩了。
+> I could hardly hear you. || 我幾乎聽不到你說話。
+
+## hardly 本身就是否定
+所以不要再加 not：I can hardly wait.（我等不及了），不是 I can't hardly wait。
+
+!: She hardly works. 是「她幾乎不做事」，跟 She works hard.（她很認真）意思相反，在職場說錯會很尷尬。
+
+TIP: 看到 -ly 不要直接當成 hard 的副詞；hard 自己就能當副詞。同樣的字：late（晚）／lately（最近）。
+Q: 「他很認真工作」 || *He works hard. || He works hardly. || He hardly works. || hard 本身就是副詞。
+Q: 「我幾乎沒睡」 || *I hardly slept. || I slept hard not. || I didn't hardly sleep. || hardly＝幾乎不。
+Q: She hardly works. 的意思是？ || *她幾乎不做事 || 她很努力工作 || 她工作很辛苦 || hardly 是否定的意思。

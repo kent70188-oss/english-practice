@@ -1,0 +1,359 @@
+@ comfort
+deck daily-talk
+pos n. / v.
+uk ˈkʌm.fət
+us ˈkʌm.fɚt
+zh 安慰；舒適；（動）安慰
+en a feeling of being relaxed; to make someone feel less sad
+pre com- | 拉丁文 com-（加強語氣）
+root fort | 拉丁文 fortis「強壯的」
+suf —
+ety 後期拉丁文 confortare「使堅強」，經古法文在 13 世紀進入英文，原意是「給人力量」。
+mem 讓人變強（fort）＝安慰、給力量。同根：effort、fortress。形容詞 comfortable。
+col comfort food | 療癒食物
+col comfort zone | 舒適圈
+col a great comfort | 很大的安慰
+syn console; ease
+ant discomfort; upset
+ex Moving abroad pushed me out of my {comfort} zone. | 出國生活把我推出了舒適圈。 | 日常：打工度假
+ex She hugged her friend to {comfort} her. | 她抱抱朋友安慰她。 | 日常：朋友
+
+@ gossip
+deck daily-talk
+pos n. / v.
+uk ˈɡɒs.ɪp
+us ˈɡɑː.səp
+zh 八卦；閒話；（動）說人閒話
+en talk about other people's private lives
+pre —
+root —
+suf —
+ety 古英文 godsibb「教父母」，由 god＋sibb「親戚」組成；後來指「熟朋友」，再變成「愛聊別人的人、閒話」。複合字，現代英文不拆。
+mem 原本是很熟的「乾親」，熟人聚在一起就愛說八卦。
+col office gossip | 辦公室八卦
+col spread gossip | 散播閒話
+col gossip about | 說……的閒話
+syn rumour; chit-chat
+ant —
+ex Try not to get involved in office {gossip}. | 盡量別捲入辦公室八卦。 | 工作：職場
+ex They spent the whole lunch {gossiping} about the new manager. | 他們整個午餐都在聊新經理的八卦。 | 工作：同事
+
+@ mood
+deck daily-talk
+pos n.
+uk muːd
+us muːd
+zh 心情；氣氛
+en the way you feel at a particular time
+pre —
+root —
+suf —
+ety 古英文 mōd「心、精神、勇氣」，屬日耳曼語系的本土字；不拆。形容詞 moody（喜怒無常的）。
+mem in a good mood（心情好）、not in the mood（沒心情）。
+col in a good mood | 心情好
+col not in the mood | 沒心情
+col mood swings | 情緒起伏
+syn feeling; spirit
+ant —
+ex Sorry, I'm not in the {mood} to go out tonight. | 抱歉，我今晚沒心情出去。 | 日常：婉拒
+ex The boss is in a good {mood} today. | 老闆今天心情很好。 | 工作：同事
+
+@ landlord
+deck daily-life
+pos n.
+uk ˈlænd.lɔːd
+us ˈlænd.lɔːrd
+zh 房東
+en a person who rents a house or room to other people
+pre —
+root —
+suf —
+ety 複合字：land「土地」＋ lord「主人」。lord 來自古英文 hlāford，原意「守麵包的人」（hlāf「麵包」＋ weard「守護者」）。
+mem 土地（land）的主人（lord）。女房東 landlady；澳洲租屋常透過 property manager（房屋仲介）。
+col contact the landlord | 聯絡房東
+col landlord and tenant | 房東和房客
+col a strict landlord | 嚴格的房東
+syn owner; property manager
+ant tenant
+ex Ask the {landlord} to fix the leaking tap. | 請房東修漏水的水龍頭。 | 日常：租屋
+ex My {landlord} returned my bond in full. | 房東把押金全數退給我。 | 日常：退租
+
+@ invoice
+deck daily-life
+pos n. / v.
+uk ˈɪn.vɔɪs
+us ˈɪn.vɔɪs
+zh 發票；請款單；（動）開請款單
+en a document asking for payment for goods or work
+pre —
+root —
+suf —
+ety 16 世紀來自法文 envois「寄出的東西」（envoyer「寄」）的複數，英文把它當成單數名詞；拼法和字形都變了，不拆。
+mem 寄出（envoy）的單子。接案或 ABN 工作要自己開 invoice 給老闆。
+col send an invoice | 寄請款單
+col pay an invoice | 付款
+col invoice number | 發票號碼
+syn bill
+ant receipt（請款↔收據）
+ex Please send me an {invoice} for the work. | 請把這份工作的請款單寄給我。 | 工作：接案
+ex I {invoiced} the client on Monday. | 我星期一跟客戶請款了。 | 工作：自僱
+
+@ laundry
+deck daily-life
+pos n.
+uk ˈlɔːn.dri
+us ˈlɑːn.dri
+zh 待洗的衣服；洗衣（間）
+en clothes that need washing or have been washed; a room for washing clothes
+pre —
+root laund | 來自拉丁文 lavare「洗」（lavanda「要洗的東西」）
+suf -ry | 名詞字尾，表示地方或行為
+ety 古法文 lavanderie，來自拉丁文 lavanda，中古英文進入；lavender（薰衣草）也是同一個字根，因為古人洗衣服用它。
+mem 同根：lavatory（洗手間）、lava（熔岩，原意「沖刷」）。do the laundry＝洗衣服。
+col do the laundry | 洗衣服
+col laundry basket | 洗衣籃
+col laundry room | 洗衣間
+syn washing
+ant —
+ex I do my {laundry} at the laundromat on Sundays. | 我星期天去自助洗衣店洗衣服。 | 日常：家事
+ex The hostel has a shared {laundry}. | 這間青年旅館有共用的洗衣間。 | 日常：住宿
+
+@ precise
+deck academic-method
+pos adj.
+uk prɪˈsaɪs
+us prɪˈsaɪs
+zh 精確的；明確的
+en exact and accurate
+pre pre- | 拉丁文 prae-「在前」
+root cis | 拉丁文 caedere「切」（在字中變成 cis）
+suf —
+ety 拉丁文 praecisus「切得整齊、簡短的」，經法文在 15 世紀進入英文。名詞 precision。
+mem 先（pre）切（cis）得很整齊＝精確。同根：scissors、decide（切斷猶豫）。
+col precise measurement | 精確的測量
+col to be precise | 精確地說
+col precise instructions | 明確的指示
+syn exact; accurate
+ant vague; approximate
+ex The instrument gives {precise} readings to 0.01 grams. | 這台儀器能精確到 0.01 公克。 | 論文：研究方法
+ex To be {precise}, we arrived at 9:07. | 精確地說，我們是 9 點 07 分到的。 | 日常：聊天
+
+@ sequence
+deck academic-method
+pos n.
+uk ˈsiː.kwəns
+us ˈsiː.kwəns
+zh 順序；一連串
+en the order in which things happen; a series
+pre —
+root sequ | 拉丁文 sequi「跟隨」
+suf -ence | 名詞字尾
+ety 後期拉丁文 sequentia，14 世紀經古法文進入英文。
+mem 一個跟著（sequ）一個。同根：consequence（結果）、sequel（續集）。
+col in sequence | 依序
+col a sequence of events | 一連串事件
+col DNA sequence | DNA 序列
+syn order; series
+ant —
+ex Participants completed the tasks in a random {sequence}. | 參與者以隨機的順序完成任務。 | 論文：研究設計
+ex Follow the steps in {sequence}. | 照順序進行每個步驟。 | 工作：操作說明
+
+@ category
+deck academic-method
+pos n.
+uk ˈkæt.ə.ɡər.i
+us ˈkæt̬.ə.ɡɔːr.i
+zh 類別；範疇
+en a group of things with similar features
+pre cata- | 希臘文 kata-「向下、徹底」
+root egor | 希臘文 agoreuein「在集會中說話」（agora「市集」）
+suf -y | 名詞字尾
+ety 希臘文 katēgoria 原意「指控、斷言」，亞里斯多德用來指「對事物的基本分類」，經拉丁文在 16 世紀進入英文。
+mem 在市集（agora）上公開「說出」事物是什麼＝分類。動詞 categorize。
+col fall into a category | 屬於某一類
+col age category | 年齡組
+col broad category | 大類
+syn class; group; type
+ant —
+ex Responses were sorted into three {categories}. | 回答被分成三類。 | 論文：資料分析
+ex She won in the under-25 {category}. | 她在 25 歲以下組獲勝。 | 日常：比賽
+
+@ rational
+deck academic-argue
+pos adj.
+uk ˈræʃ.ən.əl
+us ˈræʃ.ən.əl
+zh 理性的；合理的
+en based on clear thinking and reason
+pre —
+root ration | 拉丁文 ratio「計算、理性」（reri「想、算」）
+suf -al | 形容詞字尾
+ety 拉丁文 rationalis，14 世紀進入英文。同根的 ratio（比例）、reason（理由）。
+mem 會計算（ratio）的＝理性的。反義 irrational。
+col a rational decision | 理性的決定
+col rational argument | 合理的論證
+col rational explanation | 合理的解釋
+syn logical; reasonable
+ant irrational; emotional
+ex There must be a {rational} explanation for these results. | 這些結果一定有合理的解釋。 | 論文：討論
+ex Try to stay {rational} when you're upset. | 心情不好時盡量保持理性。 | 日常：建議
+
+@ objection
+deck academic-argue
+pos n.
+uk əbˈdʒek.ʃən
+us əbˈdʒek.ʃən
+zh 反對；異議
+en a reason for disagreeing
+pre ob- | 拉丁文 ob-「對著、反對」
+root ject | 拉丁文 iacere「丟」
+suf -ion | 名詞字尾
+ety 拉丁文 obiectio「丟到對面的東西」，14 世紀經古法文進入英文。動詞 object（反對）。
+mem 對著（ob）丟（ject）過去＝反對。同根：reject、project、inject。
+col raise an objection | 提出異議
+col a strong objection | 強烈反對
+col have no objection to | 不反對
+syn protest; disagreement
+ant approval; agreement
+ex One possible {objection} to this view is the small sample size. | 對這個觀點可能的異議是樣本太小。 | 論文：論證
+ex I have no {objection} to working on Sunday. | 我不反對星期天上班。 | 工作：排班
+
+@ generalize
+deck academic-argue
+pos v.
+uk ˈdʒen.ər.əl.aɪz
+us ˈdʒen.ɚ.ə.laɪz
+zh 概括；推論到一般；以偏概全
+en to say something is true in general from a few examples
+pre —
+root general | 拉丁文 generalis「整個種類的」（genus「種類」）
+suf -ize | 動詞字尾
+ety 由 general 加 -ize 組成，18 世紀出現。名詞 generalization。
+mem 推到整個種類（genus）。同根：gene（基因）、generate（產生）。
+col generalize from | 從……推論出
+col hard to generalize | 很難一概而論
+col generalize the findings | 推廣研究結果
+syn conclude; stereotype
+ant specify
+ex We cannot {generalize} these findings to all age groups. | 我們不能把這些結果推論到所有年齡層。 | 論文：研究限制
+ex It's unfair to {generalize} about people from one country. | 把同一個國家的人一概而論是不公平的。 | 日常：文化
+
+@ margin
+deck academic-data
+pos n.
+uk ˈmɑː.dʒɪn
+us ˈmɑːr.dʒɪn
+zh 差距；頁邊空白；利潤率
+en the amount by which one thing is more than another; the empty space at the edge of a page
+pre —
+root —
+suf —
+ety 拉丁文 margo「邊緣」，14 世紀進入英文；不拆。
+mem 在邊（margin）上的空間＝差距。by a wide margin＝大幅領先。
+col by a narrow margin | 以些微差距
+col margin of error | 誤差範圍
+col profit margin | 利潤率
+syn gap; difference; edge
+ant —
+ex The survey has a {margin} of error of 3%. | 這份調查的誤差範圍是 3%。 | 論文：統計
+ex She won the election by a narrow {margin}. | 她以些微差距贏得選舉。 | 新聞：政治
+
+@ average
+deck academic-data
+pos n. / adj. / v.
+uk ˈæv.ər.ɪdʒ
+us ˈæv.ɚ.ɪdʒ
+zh 平均；一般的；（動）平均達到
+en the number you get by adding amounts and dividing; usual or ordinary
+pre —
+root —
+suf —
+ety 原指海上貨物受損時大家分攤的損失，經法文 avarie、義大利文 avaria 進入英文，再往前可能來自阿拉伯語，說法不一；不拆。
+mem 大家「分攤」→ 平均。on average＝平均來說。
+col on average | 平均來說
+col above average | 高於平均
+col average income | 平均收入
+syn mean; typical
+ant —
+ex {On average}, participants slept 6.5 hours a night. | 參與者平均每晚睡 6.5 小時。 | 論文：結果
+ex I work an {average} of 38 hours a week. | 我平均一週工作 38 小時。 | 工作：工時
+
+@ threshold
+deck academic-data
+pos n.
+uk ˈθreʃ.həʊld
+us ˈθreʃ.hoʊld
+zh 門檻；臨界值
+en the level at which something starts to happen; the floor under a doorway
+pre —
+root —
+suf —
+ety 古英文 þrescold，前半一般認為跟 thresh（踩、打穀）有關，後半的來源說法不一；不拆。注意只有一個 h 在中間。
+mem 跨過門檻（threshold）就進入新階段。拼字是 thresh＋old，不是 hold。
+col reach a threshold | 達到門檻
+col pain threshold | 痛覺閾值
+col income threshold | 收入門檻
+syn limit; level; doorway
+ant —
+ex Scores above the {threshold} were counted as high risk. | 高於臨界值的分數算高風險。 | 論文：研究方法
+ex You start paying tax once you pass the income {threshold}. | 收入超過門檻後就開始要繳稅。 | 工作：稅務
+
+@ drought
+deck news
+pos n.
+uk draʊt
+us draʊt
+zh 乾旱
+en a long period with little or no rain
+pre —
+root dry | 古英文 drūgian「變乾」（同 dry）
+suf -th | 古英文名詞字尾（drūgaþ），現代拼成 -ght
+ety 古英文 drūgaþ「乾燥」，由 dry 的字根加名詞字尾組成。
+mem 乾（dry）的狀態。注意唸 /draʊt/，不唸 /drɔːt/。
+col severe drought | 嚴重乾旱
+col drought-stricken | 受旱災的
+col break the drought | 解除旱情
+syn dry spell
+ant flood
+ex Farmers are struggling after three years of {drought}. | 經過三年乾旱，農民生活很辛苦。 | 新聞：澳洲
+ex The rain finally broke the {drought}. | 終於下雨解除了旱情。 | 新聞：天氣
+
+@ referendum
+deck news
+pos n.
+uk ˌref.əˈren.dəm
+us ˌref.əˈren.dəm
+zh 公民投票；公投
+en a vote by all the people on one important question
+pre re- | 拉丁文 re-「回」
+root fer | 拉丁文 ferre「帶、拿」
+suf -endum | 拉丁文動形容詞字尾「應該被……的」
+ety 拉丁文 referendum「應該拿回去（給人民決定）的事」，19 世紀從瑞士政治用語進入英文。
+mem 把問題拿回（re-fer）給人民決定。同根：refer、transfer。
+col hold a referendum | 舉行公投
+col vote in a referendum | 在公投中投票
+col referendum result | 公投結果
+syn public vote; plebiscite
+ant —
+ex Australia held a {referendum} on the Voice in 2023. | 澳洲在 2023 年舉行了原住民之聲公投。 | 新聞：澳洲
+ex The {referendum} result was very close. | 公投結果非常接近。 | 新聞：政治
+
+@ evacuate
+deck news
+pos v.
+uk ɪˈvæk.ju.eɪt
+us ɪˈvæk.ju.eɪt
+zh 撤離；疏散
+en to move people from a dangerous place to a safe one
+pre e- | 拉丁文 ex-「出去」
+root vacu | 拉丁文 vacuus「空的」
+suf -ate | 動詞字尾
+ety 拉丁文 evacuare「清空」，16 世紀進入英文，原意是「把東西清空」。名詞 evacuation。
+mem 把地方弄空（vacu）＝撤離。同根：vacuum（真空）、vacant（空著的）。
+col evacuate the building | 疏散大樓
+col be evacuated from | 從……撤離
+col evacuation order | 撤離令
+syn clear; leave
+ant stay; return
+ex Thousands of people were {evacuated} because of the bushfire. | 上千人因為森林大火被撤離。 | 新聞：澳洲
+ex Please {evacuate} the building when the alarm sounds. | 警報響起時請疏散大樓。 | 工作：安全

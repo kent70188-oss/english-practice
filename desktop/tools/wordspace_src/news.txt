@@ -148,3 +148,23 @@ s Heavy flooding linked to El Niño has hit Paraguay. | 跟聖嬰現象有關的
 s The government says more than 32,000 families have been forced from their homes. | 政府表示超過三萬兩千戶人家被迫離開家園。
 s In the town of Nanawa, almost every street is under water. | 在 Nanawa 這個城鎮，幾乎每條街都泡在水裡。
 s The country has declared a 30-day state of emergency to speed up aid. | 這個國家宣布為期 30 天的緊急狀態，加快救援。
+
+date 2026-12-16
+topic 摩洛哥央行利率維持不變
+src 新華社（Xinhua），2026-12-15
+exp keep interest rates unchanged / hold rates | 利率維持不變
+note 央行沒有升息也沒有降息，新聞常說 keep rates unchanged、hold rates 或 leave rates on hold；升息是 raise rates，降息是 cut rates。
+ex The central bank decided to {keep interest rates unchanged} this month. | 央行決定這個月利率維持不變。
+s Morocco's central bank held its final policy meeting of 2026 on Tuesday. | 摩洛哥央行星期二召開 2026 年最後一次貨幣政策會議。
+s It decided to keep its benchmark interest rate unchanged at 2.25 percent. | 它決定把基準利率維持在 2.25% 不變。
+s Central banks often hold rates when they want to watch how prices change first. | 央行想先觀察物價怎麼變化時，常會讓利率維持不變。
+
+date 2026-12-16
+topic 奧地利航空將開維也納直飛伯斯航線
+src 新華社（Xinhua），2026-12-15
+exp launch non-stop flights | 開航直飛班機
+note 航空公司開新航線說 launch a route 或 launch flights；直飛是 non-stop 或 direct（direct 有時中途會停但不用換機）。
+ex The airline will {launch non-stop flights} to Perth next year. | 這家航空公司明年要開直飛伯斯的班機。
+s Austrian Airlines says it will start flying between Vienna and Perth. | 奧地利航空表示要開維也納和伯斯之間的航線。
+s The non-stop flights are planned to begin in December 2027. | 這條直飛航線預計 2027 年 12 月開始。
+s Perth is the closest major Australian city to Europe. | 伯斯是澳洲離歐洲最近的大城市。

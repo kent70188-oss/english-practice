@@ -654,3 +654,27 @@ TIP: 這些諺語在英文是「引用」別的文化，用之前加 There's an 
 Q: 「盡人事，聽天命」最接近哪一句？ || *Trust in God, but tie your camel. || The dogs bark, but the caravan moves on. || He who has health has hope. || 相信也要做好準備。
 Q: 「親兄弟，明算帳」可以說？ || *Live together like brothers, do business like strangers. || Trust in God, but tie your camel. || The dogs bark, but the caravan moves on. || 感情歸感情，錢要算清楚。
 Q: The dogs bark, but the caravan moves on. 意思是？ || *不管別人怎麼說，照樣做下去 || 狗會保護商隊 || 要小心危險的狗 || 批評不會讓事情停下來。
+
+=== africa-proverbs|非洲諺語的英文說法|🌍|中級
+非洲各地的諺語常用動物和村莊生活比喻做人做事的道理，英文世界也很常引用。很多句子流傳太廣，確切出自哪個民族說法不一，下面會標出來。
+
+## If you want to go fast, go alone; if you want to go far, go together.：想走得快就一個人走，想走得遠就一起走
+常被說是非洲諺語，確切出自哪裡說法不一。意思是團隊合作比較慢，但能走得更長遠。中文可以對照「眾人拾柴火焰高」。
+> I know group projects are slow, but if you want to go far, go together. || 我知道小組報告很慢，但想走得遠就要一起走。
+
+## It takes a village to raise a child.：養一個孩子需要整個村莊
+常被說是非洲（例如奈及利亞約魯巴、伊博族）的說法，來源說法不一。意思是孩子的成長需要家人以外很多人的幫忙。
+> My neighbours help with the kids all the time. It really takes a village. || 鄰居常常幫忙帶小孩，養孩子真的需要大家一起。
+
+## When elephants fight, it is the grass that suffers.：大象打架，遭殃的是草
+一般認為是東非（斯瓦希里語地區）的諺語。意思是大人物或強國起衝突，受害的是底下的小人物。中文可以對照「城門失火，殃及池魚」。
+> The two managers keep arguing, and we're the ones doing extra work. When elephants fight, the grass suffers. || 兩個經理一直吵，結果多做事的是我們。大象打架，遭殃的是草。
+
+## Until the lion learns to write, tales of the hunt will glorify the hunter.：在獅子學會寫字之前，狩獵的故事永遠只會歌頌獵人
+常被說是西非（伊博、埃維族）的諺語，奈及利亞作家阿契貝在訪談中引用過而出名，確切來源說法不一。意思是歷史都是由贏的一方寫的。
+> We only read the colonists' side. Until the lion learns to write, the hunter is always the hero. || 我們只讀到殖民者的說法。在獅子學會寫字前，獵人永遠是英雄。
+
+TIP: 引用時可以說 As an African proverb says... 但因為來源常常不確定，比較嚴謹的寫作可以用 There's a saying often attributed to...（有句常被說是……的話）。
+Q: 「城門失火，殃及池魚」最接近？ || *When elephants fight, it is the grass that suffers. || It takes a village to raise a child. || If you want to go fast, go alone. || 強者衝突，小人物受害。
+Q: It takes a village to raise a child. 的意思是？ || *養育孩子需要很多人一起幫忙 || 小孩要住在鄉下 || 村莊裡的小孩很多 || 強調社群的力量。
+Q: 不確定來源時，比較嚴謹的引用說法是？ || *a saying often attributed to Africa || an exact African law || a sentence from a movie || 用 often attributed to 表示「常被說是」。
