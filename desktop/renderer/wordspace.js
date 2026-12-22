@@ -1,7 +1,7 @@
 // 詞彙空間：日常用語和論文常見詞彙。每個字有英美音標、中英釋義、詞根詞綴、搭配、同反義、例句（tools/wordspace_src → wordspace.json）。
 // 記憶模式可以在同一輪裡隨時切換；照艾賓浩斯遺忘曲線排複習（當天、1、2、4、7、15、30 天）；完成每天的目標自動打卡。
 import { titleTabs } from './titletabs.js';
-import { ctx, $, esc, speak, sayBtn as mini, markDaily } from './ui.js';
+import { ctx, $, esc, speak, sayBtn as mini, markDaily, icon } from './ui.js';
 import { v7Data, setProgressSource, openScene } from './v7000.js';
 
 const DAYS = [0, 1, 2, 4, 7, 15, 30, 60]; // 升到第 k 階段後，隔幾天再複習（第 0 階段＝當天）
@@ -701,53 +701,80 @@ export async function homeNewsCard(box) {
     ${lead ? `<p class="hm-news-lead">${esc(lead)} ${mini(lead)}</p>` : ''}
     ${key ? `<p class="hm-news-key"><span>今天的表達</span><b>${esc(key.exp)} ${mini(key.exp.split(' / ')[0])}</b>${esc(key.zh)}</p>` : ''}
     <button class="btn gray hm-go" data-wsnews="0">${n.full ? `看整篇（中英對照，約 ${n.words} 字）` : '看內容（中英對照）'}</button>
+    <button class="btn subtle hm-go hm-newsall" data-wsnewsall>全部新聞（${list.length} 篇）</button>
   </section>`;
 }
-const storyS = (en, zh) => `<div class="ws-story-s"><p class="ws-ex-en">${esc(en)} ${sayBtn(en)}</p>${zh && newsZh ? `<p class="ws-ex-zh">${esc(zh)}</p>` : ''}</div>`;
-// 整篇：一段一塊，段落裡一句英文、一句中文
+// 內文一段一段連著排（不做格子）：上面整段英文、下面整段中文；點一句唸那一句，段落後面的喇叭唸整段
+const newsPara = (ls) => {
+  const zh = ls.map((l) => l.zh).join('');
+  return `<div class="ws-np"><p class="ws-np-en">${ls.map((l) => `<span data-newsay>${esc(l.en)}</span>`).join(' ')} ${sayBtn(ls.map((l) => l.en).join(' '))}</p>${zh && newsZh ? `<p class="ws-np-zh">${esc(zh)}</p>` : ''}</div>`;
+};
 function fullHtml(n) {
-  const paras = [];
+  const out = [];
   let cur = [];
+  const flush = () => { if (cur.length) out.push(newsPara(cur)); cur = []; };
   for (const l of n.lines) {
-    if (l.h) { paras.push(`<h3 class="ws-news-sub">${esc(l.en)}${l.zh && newsZh ? `<small>${esc(l.zh)}</small>` : ''}</h3>`); continue; }
-    cur.push(`<p class="ws-ex-en">${esc(l.en)} ${sayBtn(l.en)}</p>${l.zh && newsZh ? `<p class="ws-ex-zh">${esc(l.zh)}</p>` : ''}`);
-    if (l.p) paras.push(`<div class="ws-story-s">${cur.join('')}</div>`), (cur = []);
+    if (l.h) { flush(); out.push(`<h3 class="ws-news-sub">${esc(l.en)}${l.zh && newsZh ? `<small>${esc(l.zh)}</small>` : ''}</h3>`); continue; }
+    cur.push(l);
+    if (l.p) flush();
   }
-  if (cur.length) paras.push(`<div class="ws-story-s">${cur.join('')}</div>`);
+  flush();
   return `<p class="ws-news-en">${esc(n.title)} ${sayBtn(n.title)}</p>
-    <p class="ws-muted">作者 ${esc(n.by)}・Global Voices・全文約 ${n.words} 字</p>
-    <button class="btn subtle ws-news-zh" data-wsnewszh>${newsZh ? '只看英文' : '顯示中文'}</button>
-    <div class="ws-story">${paras.join('')}</div>
-    <p class="ws-muted">文章來自 <a href="#" data-open="${esc(n.url)}">Global Voices 原文</a>，作者 ${esc(n.by)}，依 <a href="#" data-open="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> 授權轉載；圖片和連結沒有放，中文是自動翻譯。</p>`;
+    <p class="ws-news-by">${esc(n.by)}・Global Voices・約 ${n.words} 字</p>
+    <div class="ws-newsbody">${out.join('')}</div>
+    <p class="ws-news-src">文章來自 <a href="#" data-open="${esc(n.url)}">Global Voices 原文</a>，作者 ${esc(n.by)}，依 <a href="#" data-open="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> 授權轉載；圖片和連結沒有放，中文是自動翻譯。</p>`;
 }
-const shortHtml = (n) => `<div class="ws-story">${(n.story || []).map((x) => storyS(x[0], x[1])).join('')}</div>
+const shortHtml = (n) => `<div class="ws-newsbody">${newsPara((n.story || []).map((x) => ({ en: x[0], zh: x[1] })))}</div>
     <section class="ws-keybox"><span class="hm-eyebrow">今天的表達</span><p class="ws-key-exp">${esc(n.exp)} ${sayBtn(n.exp.split(' / ')[0])}</p><p class="ws-key-zh">${esc(n.zh)}</p><p>${esc(n.note)}</p>
       <p class="ws-ex-en">${exHtml(n.ex[0])} ${sayBtn(exPlain(n.ex[0]))}</p><p class="ws-ex-zh">${esc(n.ex[1])}</p></section>
-    <p class="ws-muted">這則是 App 參考新聞報導、用自己的話寫的短文；新聞來源：${esc(n.src)}。</p>`;
-let newsAt = 0;
+    <p class="ws-news-src">這則是 App 參考新聞報導、用自己的話寫的短文；新聞來源：${esc(n.src)}。</p>`;
+// 上面固定一排：全部新聞／上一篇／下一篇／中文開關／關閉
+const newsTool = (attr, ic, text, cls = '') => `<button class="rd-tool ${cls}" ${attr}><span class="ic">${icon(ic)}</span><span>${text}</span></button>`;
+function newsBar(i) {
+  const list = i < 0;
+  return `<div class="ws-newsbar">${list ? '<b class="ws-newsbar-t">全部新聞</b>' : `${newsTool('data-wsnewsall', 'list', '全部新聞')}
+    ${newsTool(i > 0 ? `data-wsnews="${i - 1}"` : 'disabled', 'back', '上一篇')}${newsTool(i < NEWS.length - 1 ? `data-wsnews="${i + 1}"` : 'disabled', 'back', '下一篇', 'flip')}
+    ${newsTool(`data-wsnewszh aria-pressed="${newsZh}"`, 'words', newsZh ? '只看英文' : '顯示中文', newsZh ? '' : 'on')}`}${newsTool('data-wsclose', 'x', '關閉')}</div>`;
+}
+function newsRows() {
+  let day = '';
+  return NEWS.map((x, k) => {
+    const head = x.date !== day ? `<h3 class="ws-news-day">${x.date === today() ? '今天' : esc(newsDay(x.date))}</h3>` : '';
+    day = x.date;
+    return `${head}<button class="ws-newsrow${k === newsAt ? ' on' : ''}" data-wsnews="${k}"><b>${esc(newsTitle(x))}</b>${x.full ? `<span lang="en">${esc(x.title)}</span>` : ''}<small>${x.full ? `整篇・約 ${x.words} 字` : `短文・學 ${esc(x.exp)}`}</small></button>`;
+  }).join('');
+}
+let newsAt = -1;
+function newsDrawer(html, top = 0) {
+  let dr = $('#ws-drawer');
+  if (!dr) { openDrawer(D.words[0].w); dr = $('#ws-drawer'); }
+  drawerWord = 'news';
+  dr.innerHTML = `<div class="ws-drawer-panel ws-newsp">${html}</div>`;
+  dr.classList.add('open');
+  dr.querySelector('.ws-drawer-panel').scrollTop = top;
+}
+const openNewsList = () => newsDrawer(`${newsBar(-1)}<p class="ws-news-by">保留最近 ${NEWS_DAYS} 天，共 ${NEWS.length} 篇</p>${newsRows()}`);
 function openNews(i, keep) {
   const n = NEWS?.[i];
   if (!n) return;
   newsAt = i;
-  drawerWord = 'news';
-  let dr = $('#ws-drawer');
-  if (!dr) { openDrawer(D.words[0].w); dr = $('#ws-drawer'); drawerWord = 'news'; }
-  const top = keep ? dr.querySelector('.ws-drawer-panel')?.scrollTop || 0 : 0;
-  dr.innerHTML = `<div class="ws-drawer-panel ws-newsp"><button class="btn subtle ws-drawer-x" data-wsclose aria-label="關閉">關閉</button>
-    <span class="hm-eyebrow hm-accent">今日時事・${esc(newsDay(n.date))}</span>
+  const next = NEWS[i + 1];
+  newsDrawer(`${newsBar(i)}
+    <span class="ws-news-date">${esc(newsDay(n.date))}　第 ${i + 1}／${NEWS.length} 篇</span>
     <h2 class="ws-news-h">${esc(newsTitle(n))}</h2>
     ${n.full ? fullHtml(n) : shortHtml(n)}
-    <h3 class="ws-more-h">最近 ${NEWS_DAYS} 天的時事</h3>
-    <div class="ws-newslist">${NEWS.map((x, k) => (k === i ? '' : `<button class="ws-newsrow" data-wsnews="${k}"><span>${esc(newsDay(x.date))}</span><b>${esc(newsTitle(x))}</b><small>${x.full ? `整篇・約 ${x.words} 字` : esc(x.exp)}</small></button>`)).join('')}</div>
-  </div>`;
-  dr.classList.add('open');
-  dr.querySelector('.ws-drawer-panel').scrollTop = top;
+    ${next ? `<button class="ws-newsnext" data-wsnews="${i + 1}"><small>下一篇</small><b>${esc(newsTitle(next))}</b></button>` : ''}
+    <button class="btn subtle ws-newsall" data-wsnewsall>看全部新聞</button>`, keep ? $('.ws-newsp')?.scrollTop || 0 : 0);
 }
 document.addEventListener('click', async (e) => {
+  const s = e.target.closest('[data-newsay]');
+  if (s && !getSelection().toString().trim()) return say(s.textContent, S.accent);
   if (e.target.closest('[data-wsnewszh]')) return (newsZh = !newsZh), openNews(newsAt, true);
+  const all = e.target.closest('[data-wsnewsall]');
   const b = e.target.closest('[data-wsnews]');
-  if (!b || e.target.closest('[data-say]') || (!e.target.closest('button') && getSelection().toString().trim())) return; // 正在反白查字，不要打開
+  if (!all && (!b || e.target.closest('[data-say], [data-speak]') || (!e.target.closest('button') && getSelection().toString().trim()))) return; // 正在反白查字，不要打開
   NEWS ||= await loadNews();
+  if (all) return openNewsList();
   openNews(+b.dataset.wsnews);
 });
 export async function wsToday() {

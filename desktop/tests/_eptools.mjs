@@ -1,0 +1,19 @@
+// 聽力一集的頁面：按鈕夠大、逐字稿的按鈕可以左右滑、換模式後停在原位；VOA 文章標題有中文。用法：EP_WEB=<手機版> node tests/_eptools.mjs [截圖資料夾]
+import { chromium } from 'playwright'; import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = process.env.EP_WEB, dir = process.argv[2]; const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const sv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), p = path.join(root, u.endsWith('/') ? u + 'index.html' : u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return r.writeHead(404).end(); r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }); await new Promise((r) => sv.listen(0, r));
+const b = await chromium.launch(), c = await b.newContext({ serviceWorkers: 'block', colorScheme: 'dark', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); await c.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
+const p = await c.newPage(), errs = [], bad = []; p.on('pageerror', (e) => errs.push(e.message)); const ck = (n, ok, x = '') => { console.log(ok ? '✓' : '✗', n, x); ok || bad.push(n); };
+const click = async (s, w = 500) => { await p.evaluate((s) => [...document.querySelectorAll(s)].find((e) => e.getClientRects().length)?.click(), s); await p.waitForTimeout(w); };
+const shot = (n) => dir && p.screenshot({ path: `${dir}/${n}.png` });
+await p.goto(`http://localhost:${sv.address().port}/`); await p.waitForTimeout(1500);
+await click('.nav [data-tab=listen]', 900); await click('[data-lsub="general"]', 2000); await shot('e0'); await click('.pod-info[data-tr]', 2500); await shot('e1');
+const m = await p.evaluate(() => { const t = document.querySelector('.tr-tools'); return { small: [...document.querySelectorAll('.ep-back, .ep-actions .btn, .tr-tools button')].filter((e) => e.getClientRects().length && e.getBoundingClientRect().height < 48).map((e) => e.innerText), n: t.querySelectorAll('.rd-tool').length, slide: t.scrollWidth > t.clientWidth, wide: document.documentElement.scrollWidth > innerWidth + 1, cut: [...t.querySelectorAll('.rd-tool')].filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.innerText) }; });
+ck('按鈕夠大、可以滑', !m.small.length && m.n === 7 && m.slide && !m.wide && !m.cut.length, JSON.stringify(m));
+await p.evaluate(() => { document.querySelector('.tr-tools').scrollLeft = 150; }); await p.waitForTimeout(200); await click('[data-trmode=hide]');
+const k = await p.evaluate(() => ({ x: document.querySelector('.tr-tools').scrollLeft, on: document.querySelector('.tr-tools .on').innerText })); ck('換模式停在原位', k.x === 150 && /遮住英文/.test(k.on), JSON.stringify(k)); await shot('e2');
+await click('[data-trmode=both]'); await click('.ep-actions [data-ep]', 1500); await shot('e3'); const au = await p.evaluate(() => Math.round(document.querySelector('#pod-audio').getBoundingClientRect().width)); await click('[data-trbig]', 700); await shot('e4'); ck('全螢幕、看得到縮小', await p.evaluate(() => document.querySelector('.tr-box.big [data-trbig]')?.getBoundingClientRect().left >= 0)); ck('進度條夠寬', au > 250, au); await click('[data-trbig]');
+await click('.nav [data-tab=read]', 900); await click('.rd-seg [data-rf]:nth-child(2)', 1200); await shot('e5');
+for (let i = 1; i <= 4; i++) { await click(`.rd-strip [data-rf]:nth-child(${i})`, 700); const z = await p.evaluate(() => [document.querySelectorAll('[data-rep]').length, document.querySelectorAll('[data-rep] .rd-tzh').length]); ck('標題中文 ' + i, z[0] > 0 && z[0] === z[1], z.join('/')); }
+await click('[data-rep]', 1500); await shot('e6'); ck('文章裡的標題中文', await p.evaluate(() => /[一-龥]/.test(document.querySelector('.rd-art > .muted')?.textContent || '')));
+console.log(bad.length || errs.length ? '有問題 ' + [...bad, ...errs] : 'OK'); await b.close(); sv.close(); process.exit(bad.length || errs.length ? 1 : 0);

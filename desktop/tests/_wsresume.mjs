@@ -29,10 +29,13 @@ await p.evaluate(async () => (await import('./wordspace.js')).wsStart(5)); await
 // 今日時事
 await click('.nav [data-tab=home]'); await p.waitForTimeout(700); await p.evaluate(() => document.querySelector('#hm-news').scrollIntoView()); if (dir) await p.screenshot({ path: dir + '/r2.png' });
 await click('.hm-news .hm-go'); await p.waitForTimeout(400);
-const nw = () => p.evaluate(() => { const d = document.querySelector('.ws-newsp'); return { en: [...d.querySelectorAll('.ws-story .ws-ex-en')].map((e) => e.innerText).join(' ').split(/\s+/).length, zh: d.querySelectorAll('.ws-story .ws-ex-zh').length, say: d.querySelectorAll('.ws-story .ws-say').length, wide: d.scrollWidth > d.clientWidth + 1, days: [...d.querySelectorAll('.ws-newsrow span')].map((e) => e.textContent), odd: /undefined|NaN/.test(d.innerText) }; });
-let n = await nw(); ck('整篇文章', n.en > 400 && n.zh > 15 && n.say > 15 && !n.wide && !n.odd, JSON.stringify(n)); if (dir) await p.screenshot({ path: dir + '/r3.png' });
-await click('[data-wsnewszh]'); n = await nw(); ck('只看英文', n.zh === 0 && n.en > 400); await click('[data-wsnewszh]');
-await click('.ws-newsrow'); ck('看別天的', await p.evaluate(() => !!document.querySelector('.ws-newsp .ws-story-s')));
-for (let i = 0; i < 14; i++) { await click(`.ws-newsrow:nth-child(${i + 1})`); const o = await nw(); if (o.odd || o.wide || o.en < 20) ck('第 ' + i + ' 則', false, JSON.stringify(o)); }
-if (dir) { await p.evaluate(() => { document.querySelector('.ws-newsp').scrollTop = 1e6; }); await p.screenshot({ path: dir + '/r4.png' }); }
+const nw = () => p.evaluate(() => { const d = document.querySelector('.ws-newsp'); return { en: [...d.querySelectorAll('.ws-np-en')].map((e) => e.innerText).join(' ').split(/\s+/).length, zh: d.querySelectorAll('.ws-np-zh').length, say: d.querySelectorAll('.ws-np .ws-say').length, wide: d.scrollWidth > d.clientWidth + 1, cut: [...d.querySelectorAll('.rd-tool')].some((e) => e.scrollWidth > e.clientWidth), odd: /undefined|NaN/.test(d.innerText) }; });
+let n = await nw(); ck('整篇文章', n.en > 400 && n.zh > 8 && n.say > 8 && !n.wide && !n.cut && !n.odd, JSON.stringify(n)); if (dir) await p.screenshot({ path: dir + '/r3.png' });
+const h1 = await p.evaluate(() => document.querySelector('.ws-news-h').textContent);
+await click('.ws-newsbar [data-wsnewszh]'); n = await nw(); ck('只看英文', n.zh === 0 && n.en > 400); await click('.ws-newsbar [data-wsnewszh]');
+await p.evaluate(() => { document.querySelector('.ws-newsp').scrollTop = 900; }); await p.waitForTimeout(200); if (dir) await p.screenshot({ path: dir + '/r4.png' }); ck('按鈕固定在上面', await p.evaluate(() => Math.abs(document.querySelector('.ws-newsbar').getBoundingClientRect().top) < 2));
+await click('.ws-newsbar .flip'); const h2 = await p.evaluate(() => [document.querySelector('.ws-news-h').textContent, document.querySelector('.ws-newsp').scrollTop]); ck('下一篇', h2[0] !== h1 && h2[1] === 0);
+await click('.ws-newsbar [data-wsnewsall]'); const rows = await p.evaluate(() => document.querySelectorAll('.ws-newsrow').length); ck('全部新聞', rows >= 5, rows); if (dir) await p.screenshot({ path: dir + '/r5.png' });
+for (let i = 0; i < rows; i++) { await click('[data-wsnewsall]'); await click(`.ws-newsrow[data-wsnews="${i}"]`); const o = await nw(); if (o.odd || o.wide || o.en < 20) ck('第 ' + i + ' 則', false, JSON.stringify(o)); }
+await click('.ws-newsbar [data-wsclose]'); ck('關閉', await p.evaluate(() => !document.querySelector('#ws-drawer.open')));
 console.log(bad.length || errs.length ? '有問題 ' + [...bad, ...errs] : 'OK'); await b.close(); sv.close(); process.exit(bad.length || errs.length ? 1 : 0);

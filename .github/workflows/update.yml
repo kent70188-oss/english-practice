@@ -38,6 +38,8 @@ jobs:
         run: timeout 25m python desktop/tools/build_web_data.py data --podcasts || true
       - name: 英語影片：官方 YouTube 頻道的最新影片清單（App 用官方嵌入播放器播放）
         run: timeout 5m python desktop/tools/web_youtube.py data || true
+      - name: 閱讀文章的標題翻成中文
+        run: timeout 4m python desktop/tools/web_titles.py data || true
       - name: 影片頁的預覽圖（VOA 影片從影片截一張小圖）
         run: timeout 8m python desktop/tools/web_video_thumbs.py data 60 || true
       - name: 清掉舊的網站部署暫存檔（每次更新網站 GitHub 會留一份約 200 MB 的副本，只留最新 2 份）

@@ -1,7 +1,7 @@
 // 閱讀頁：上方選項可以左右滑動、書單大類／小分類／地區／搜尋、跳到章節的下拉選單、返回鍵夠大、閱讀進度百分比
 import { chromium } from 'playwright';
 import http from 'http'; import fs from 'fs'; import path from 'path';
-const root = '/home/claude/ep-web';
+const root = process.env.EP_WEB || '/home/claude/ep-web'; // data/books 會被暫時改寫：請用一份自己的複製，不要連到真的 data
 const bd = path.join(root, 'data/books');
 fs.mkdirSync(path.join(bd, 'zz-test'), { recursive: true });  // 測試用的書（data 是真資料的連結，不要動到真的書）
 const bak = fs.existsSync(path.join(bd, 'index.json')) ? fs.readFileSync(path.join(bd, 'index.json')) : null;
@@ -28,6 +28,7 @@ for (const w of [390, 320]) {
   await page.evaluate(() => [...document.querySelectorAll('[data-bkgroup]')].find((x) => x.dataset.bkgroup === '神話與民間故事').click()); await page.waitForTimeout(300);
   const kindOnly = await page.evaluate(() => [...document.querySelectorAll('.bk-card b')].map((x) => x.textContent));
   await page.evaluate(() => document.querySelector('[data-bkgroup=""]').click()); await page.waitForTimeout(300);
+  await page.evaluate(() => document.querySelector('[data-bkfilt][aria-expanded="false"]')?.click()); await page.waitForTimeout(300);
   await page.selectOption('#bk-region', '美洲'); await page.waitForTimeout(300);
   const regionOnly = await page.evaluate(() => [...document.querySelectorAll('.bk-card b')].map((x) => x.textContent));
   await page.selectOption('#bk-region', ''); await page.waitForTimeout(300);
@@ -39,18 +40,18 @@ for (const w of [390, 320]) {
   await page.evaluate(() => document.querySelector('[data-bkfav]').click()); await page.waitForTimeout(300);
   const favOn = await page.evaluate(() => document.querySelector('[data-bkfav]').getAttribute('aria-pressed'));
   const back = await page.evaluate(() => { const r = document.querySelector('.bk-back').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
-  await page.selectOption('#bk-chpick', '1'); await page.waitForTimeout(800);
+  await page.evaluate(() => document.querySelector('[data-bkch="1"]').click()); await page.waitForTimeout(800);
   await page.evaluate(() => document.querySelector('[data-bs="0"]').click()); await page.waitForTimeout(300);
   const bh = await page.evaluate(() => document.querySelector('.rd-bh')?.textContent);
   const cast = await page.evaluate(() => document.querySelector('.rd-cast li b')?.textContent);
   await page.evaluate(() => document.querySelector('.rd-bar [data-bkback]').click()); await page.waitForTimeout(400);
-  await page.selectOption('#bk-chpick', '2'); await page.waitForTimeout(800);
+  await page.evaluate(() => document.querySelector('[data-bkch="2"]').click()); await page.waitForTimeout(800);
   const ch = await page.evaluate(() => document.querySelector('.rd-art h2')?.textContent);
   // 打開章節 → 全螢幕：選單、上面的選項都藏起來，返回和縮小按鈕在文章上方
-  const full = await page.evaluate(() => ({ on: document.body.classList.contains('rd-full'), nav: getComputedStyle(document.querySelector('.nav')).display, strip: getComputedStyle(document.querySelector('.rd-strip')).display, back: !!document.querySelector('.rd-bar .rd-fullonly[data-bkback]')?.offsetParent, gap: (() => { const pb = document.querySelector('.rd-pb'); return pb ? Math.round(pb.getBoundingClientRect().height) : -1; })(), lh: getComputedStyle(document.querySelector('.rd-text')).lineHeight }));
+  const full = await page.evaluate(() => ({ on: document.body.classList.contains('rd-full'), nav: getComputedStyle(document.querySelector('.nav')).display, strip: getComputedStyle(document.querySelector('.ls-top')).display, back: !!document.querySelector('.rd-bar .rd-fullonly[data-bkback]')?.offsetParent, gap: (() => { const pb = document.querySelector('.rd-pb'); return pb ? Math.round(pb.getBoundingClientRect().height) : -1; })(), lh: getComputedStyle(document.querySelector('.rd-text')).lineHeight }));
   await page.screenshot({ path: `/tmp/readfull-${w}.png` });
   await page.evaluate(() => document.querySelector('[data-rdfull]').click()); await page.waitForTimeout(300);
-  const small = await page.evaluate(() => ({ on: document.body.classList.contains('rd-full'), strip: getComputedStyle(document.querySelector('.rd-strip')).display }));
+  const small = await page.evaluate(() => ({ on: document.body.classList.contains('rd-full'), strip: getComputedStyle(document.querySelector('.ls-top')).display }));
   await page.evaluate(() => document.querySelector('[data-rdfull]').click()); await page.waitForTimeout(300);
   // 捲到一半 → 書單顯示百分比
   await page.evaluate(() => { const el = document.querySelector('[data-bs="20"]'); el.scrollIntoView({ block: 'start' }); document.querySelector('#view-read').dispatchEvent(new Event('scroll')); }); await page.waitForTimeout(1500);
@@ -59,7 +60,7 @@ for (const w of [390, 320]) {
   const resume = await page.evaluate(() => document.querySelector('.bk-resume')?.innerText.replace(/\s+/g, ' '));
   await page.evaluate(() => document.querySelector('[data-bkback]').click()); await page.waitForTimeout(400);
   const card = await page.evaluate(() => [...document.querySelectorAll('.bk-card')].find((c) => c.dataset.bk === 'zz-test')?.querySelector('.bk-tags').textContent);
-  const recent = await page.evaluate(() => [...document.querySelectorAll('.bk-recent [data-bk]')].map((x) => x.dataset.bk));
+  const recent = await page.evaluate(() => [...document.querySelectorAll('.bk-last')].map((x) => x.dataset.bk));
   const shelf = await page.evaluate(() => [...document.querySelectorAll('.bk-shelf [data-bk]')].map((x) => x.dataset.bk));
   const over = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
   out[w] = { strip, kindOnly, regionOnly, searched, recent, shelf, favOn, bh, cast, inBook, back, ch, full, small, notFull, resume, card, over, errs };

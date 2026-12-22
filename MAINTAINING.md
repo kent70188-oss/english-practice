@@ -278,3 +278,6 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - **今日時事整篇**（2026-12-22 使用者要求看整篇、最少留 5 天、超過自動刪除）：`desktop/tools/web_news.py` → `data/news.json`，由 `.github/workflows/news.yml` 每 4 小時跑。只收 Global Voices 自己寫的文章（CC BY 3.0，頁尾要標作者、原文、授權、中文是自動翻譯），合作媒體轉載的跳過。路透、法新這類有著作權，不能整篇放。自己寫的短篇仍寫在 news.txt，build_wordspace.py 只輸出最新 8 則，App 再濾成最近 5 天。
 - **背單字進度**：`wordspace.js` 的 saveRun／loadRun（localStorage `ep-wsrun`），每畫一題就存。測試：`EP_WEB=… node tests/_wsresume.mjs`。
 - 閱讀頁工具列用 `rdBtn`（app.js）做大按鈕，不要再用 `btn sm`；使用者要大、要明顯。
+- **閱讀首頁要精簡**（2026-12-22 使用者說太亂）：不要再加說明文字、標籤或新的一排按鈕；新的篩選條件放進「篩選」裡。
+- **VOA 文章標題中文**：`desktop/tools/voa_titles_zh.txt`（人工翻，優先）＋`web_titles.py`（新文章機器翻）→ `data/podcast/titles-zh.json`。
+- **聽力一集的頁面**：逐字稿按鈕用 `trTool`（一排、左右滑、`L.trToolX` 記住滑到哪）；測試 `EP_WEB=… node tests/_eptools.mjs`。手機下方選單捲動：`tests/_navscroll.mjs`。
