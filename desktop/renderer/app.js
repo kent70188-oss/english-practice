@@ -27,6 +27,7 @@ import { renderWords } from './words.js';
 import { renderLessons } from './lessons.js';
 import { TAB_IN, titleTabs } from './titletabs.js';
 import { drawUpdates } from './updates.js';
+import { initNowPlaying } from './nowplaying.js';
 import { quoteHtml, quoteClick } from './quotes.js';
 import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
@@ -175,6 +176,7 @@ function renderHome() {
       <svg class="hm-ring" viewBox="0 0 120 120" aria-label="今日任務完成 ${pct}%"><circle cx="60" cy="60" r="${R}" class="hm-ring-bg"/><circle cx="60" cy="60" r="${R}" class="hm-ring-fg" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle">${pct}%</text></svg>
     </section>
     <section class="hm-next" id="hm-next">${nextStepHtml(prog, papers, d, null)}</section>
+    ${prog ? lresumeHtml() : ''}
     <div id="hm-upd"></div>
     <div id="today-box">${todayHtml()}</div>
     <section class="hm-card hm-words hidden" id="hm-words"><div class="hm-sec-h"><h2>單字練習</h2><button class="hm-link" data-go="words">單字本</button></div><div class="hm-wnums"><div><b id="hmw-due">–</b><span>今天要複習</span></div><div><b id="hmw-new">–</b><span>今天的新字</span></div><div><b id="hmw-st">–</b><span>連續打卡</span></div></div><button class="btn accent big hm-go" data-hmws="0" id="hmw-go">開始背單字</button></section>
@@ -210,7 +212,7 @@ function nextStepHtml(prog, papers, d, w) {
   }
   const k = LPOS.d?.last;
   const lp = k && LPOS.d.eps[k];
-  if (lp && !lp.done && resumeAt(lp) && L.playing?.audio !== k) return card('下一步・繼續收聽', esc(lp.title), `${esc(lp.feed || '')}　上次聽到 ${mmss(lp.t)}${lp.dur ? '／' + mmss(lp.dur) : ''}`, '繼續聽', 'data-lresume');
+  if (lp && !lp.done && resumeAt(lp) && !posLoaded(k)) { const v = isVid(lp); return card(v ? '下一步・繼續看影片' : '下一步・繼續收聽', esc(lp.title), `${esc(lp.feed || '')}　上次${v ? '看' : '聽'}到 ${mmss(lp.t)}${lp.dur ? '／' + mmss(lp.dur) : ''}`, v ? '繼續看' : '繼續聽', `data-lresume="${esc(k)}"`); }
   if (!d.words) {
     if (w?.half) return card('下一步・背單字', `接著上次：第 ${w.half.i}／${w.half.n} 題`, '上次背到一半的題目都還在，從同一題接著做。', '繼續背單字', 'data-hmws="0"');
     const t = w ? (w.due || w.nNew ? `今天 ${w.due} 個複習、${w.nNew} 個新字` : '今天的單字都背完了') : '今天的單字';
@@ -469,6 +471,7 @@ function renderListen() {
   const list = (state.catalog?.papers || []).filter((p) => p.listen);
   const pa = $('#pod-audio');
   if (pa && pa.readyState > 0 && isFinite(pa.currentTime)) L.playPos = pa.currentTime;
+  if (pa) $('#media-park').append(pa); // 切到「測驗」也不要中斷
   $('#listen-body').innerHTML = list.length
     ? ['listen', 'listen_hs', 'listen_toefl']
         .map((ex) => [ex, list.filter((p) => p.exam === ex)])
@@ -552,6 +555,7 @@ async function renderVideos() {
   }
   ytCached();
   vThumbsLoad();
+  if (!LPOS.d) await lposLoad();
   if (!V.ytWait) { V.ytWait = true; ytLoad().then((changed) => { ytZh(); changed && !$('#view-video').classList.contains('hidden') && renderVideos(); }); }
   if (!L.feeds) { try { L.feeds = await api.podcastFeeds(); } catch { L.feeds = []; } }
   if (window.EP_OFFLINE && !L.offSet) L.offSet = await window.EP_OFFLINE.list().catch(() => new Set());
@@ -563,8 +567,6 @@ async function renderVideos() {
   }
   const cur = srcs.find((x) => x.key === V.src);
   V.feed = cur?.feed || null;
-  const old = $('#vid-player');
-  if (old && V.playing) V.pos = old.currentTime;
   const strip = `<div class="vid-strip" role="tablist" aria-label="選擇影片來源（可以左右滑）">${srcs.map((x) => `<button class="vid-src" role="tab" data-vsrc="${esc(x.key)}" aria-selected="${x.key === V.src}"><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></button>`).join('')}</div>`;
   let body = '';
   if (!cur) body = '<div class="vid-skel"><span></span><span></span><span></span></div>';
@@ -573,38 +575,24 @@ async function renderVideos() {
     const n = ytOpen[c.id] || 10;
     body = `<article class="vid-card yt-card" data-ytc="${esc(c.id)}"><div class="vid-head"><h2>${esc(c.name)}</h2><span class="yt-badge">在 App 裡播放</span></div>
       <p class="vid-meta"><span>YouTube 官方頻道</span><span>${esc(c.level)}</span><span>英文字幕（CC）</span></p><p class="vid-desc">${esc(c.desc)}</p>
-      <div class="yt-player hidden"></div>
-      <div class="vid-list">${c.videos.slice(0, n).map((v) => `<button class="vid-item yt-item${isSeen('yt:' + v.id) ? ' seen' : ''}" data-yt="${esc(v.id)}"><span class="vid-thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg">${isSeen('yt:' + v.id) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(v.title)}</b>${v.zh || YT.zh?.[v.title] ? `<small class="yt-zh">${esc(v.zh || YT.zh[v.title])}</small>` : ''}<small>${esc(v.date)}</small></span></button>`).join('')}</div>
+      <div class="vid-list">${c.videos.slice(0, n).map((v) => `<button class="vid-item yt-item${isSeen('yt:' + v.id) ? ' seen' : ''}" data-yt="${esc(v.id)}"><span class="vid-thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg">${isSeen('yt:' + v.id) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(v.title)}</b>${v.zh || YT.zh?.[v.title] ? `<small class="yt-zh">${esc(v.zh || YT.zh[v.title])}</small>` : ''}<small>${esc(v.date)}${vPosBadge('yt:' + v.id)}</small></span></button>`).join('')}</div>
       ${c.videos.length > n ? `<button class="btn subtle sm vid-more" data-ytmore="${esc(c.id)}">再看 ${Math.min(10, c.videos.length - n)} 支</button>` : ''}</article>`;
   } else {
     const f = L.feeds.find((x) => x.id === cur.feed);
     const d = V.data[cur.feed];
     body = `<article class="vid-card"><div class="vid-head"><h2>${esc(cur.name)}</h2><span class="yt-badge">AI 雙語字幕</span></div>
       <p class="vid-meta"><span>VOA Learning English</span><span>${esc(cur.level)}</span><span>${esc(cur.len || '')}</span></p><p class="vid-desc">${esc(cur.desc)}</p>
-      <div class="vid-stage ${V.playing ? '' : 'hidden'}">${V.playing ? `<b class="vid-now">${esc(V.playing.title)}</b>
-        <video id="vid-player" class="pod-video" controls playsinline preload="metadata" data-key="${esc(V.playing.audio)}" src="${esc(V.playing.audio)}"></video>
-        <div class="vid-ctl"><label class="au-rate">字幕<select class="pick" id="vid-submode">${SUB_MODES.map(([k, nm]) => `<option value="${k}" ${k === subMode() ? 'selected' : ''}>${nm}</option>`).join('')}</select></label>
-        <span class="muted" id="vid-subnote">${V.tr?.loading ? '載入字幕中…' : V.tr?.lines ? '' : V.tr?.error ? esc(V.tr.error) : ''}</span></div>` : ''}</div>
-      ${!f ? '' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-list">${d.episodes.slice(0, V.n).map((ep, i) => `<button class="vid-item vid-ep${V.playing?.audio === ep.audio ? ' on' : ''}${isSeen('v:' + ep.audio) ? ' seen' : ''}" data-vep="${i}"><span class="vid-thumb">${vThumb(ep)}${ep.duration ? `<i class="vid-dur">${esc(fmtDur(ep.duration))}</i>` : ''}${isSeen('v:' + ep.audio) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(ep.title.replace(/^[^:]+:\s*/, ''))}</b><small>${esc(fmtDate(ep.date))}${badges(ep)}</small>${vOffBtn(ep, i)}</span></button>`).join('')}</div>
+      ${!f ? '' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-list">${d.episodes.slice(0, V.n).map((ep, i) => `<button class="vid-item vid-ep${V.playing?.audio === ep.audio ? ' on' : ''}${isSeen('v:' + ep.audio) ? ' seen' : ''}" data-vep="${i}"><span class="vid-thumb">${vThumb(ep)}${ep.duration ? `<i class="vid-dur">${esc(fmtDur(ep.duration))}</i>` : ''}${isSeen('v:' + ep.audio) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(ep.title.replace(/^[^:]+:\s*/, ''))}</b><small>${esc(fmtDate(ep.date))}${badges(ep)}${vPosBadge(ep.audio)}</small>${vOffBtn(ep, i)}</span></button>`).join('')}</div>
         ${d.episodes.length > V.n ? '<button class="btn subtle sm vid-more" data-vmore>看更多集</button>' : ''}` : '<div class="vid-skel"><span></span><span></span><span></span></div>'}
     </article>`;
   }
-  box.innerHTML = strip + body;
+  box.innerHTML = strip + lresumeHtml(cur && (cur.ch ? cur.ch.id : cur.feed), true) + body;
   const st = box.querySelector('.vid-strip');
   if (st) {
     if (strip0 != null) st.scrollLeft = strip0;
     const on = st.querySelector('[aria-selected="true"]');
     // 選到的來源在畫面外才捲過去（不要把第一個擠出畫面）
     if (on && (on.offsetLeft < st.scrollLeft || on.offsetLeft + on.offsetWidth > st.scrollLeft + st.clientWidth)) st.scrollLeft = Math.max(0, on.offsetLeft - 12);
-  }
-  const v = $('#vid-player');
-  if (v) {
-    if (V.pos) { const p = V.pos; v.addEventListener('loadedmetadata', () => (v.currentTime = p), { once: true }); }
-    v.addEventListener('loadedmetadata', () => vidSubs());
-    trackDone(v, 'v:' + v.dataset.key);
-    v.playbackRate = 1;
-    $('#vid-submode').onchange = (e) => { try { localStorage.setItem('ep-submode', e.target.value); } catch {} vidSubs(); };
-    if (v.readyState > 0) vidSubs();
   }
   box.onclick = vidClick;
   const f = cur?.feed && L.feeds.find((x) => x.id === cur.feed);
@@ -649,32 +637,97 @@ async function vidClick(e) {
   if (e.target.closest('[data-vmore]')) return (V.n += 12), renderVideos();
   const epb = e.target.closest('[data-vep]');
   if (epb) {
-    const f = L.feeds.find((x) => x.id === V.feed);
-    const ep = V.data[V.feed].episodes[+epb.dataset.vep];
-    document.querySelectorAll('audio, video').forEach((m) => !m.paused && m.pause());
-    $$('#video-body .yt-player').forEach((p) => ((p.innerHTML = ''), p.classList.add('hidden')));
-    V.playing = ep;
-    V.pos = 0;
-    V.tr = { audio: ep.audio, loading: true };
-    await renderVideos();
-    $('#vid-player')?.play().catch(() => {});
-    $('.vid-stage')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    try {
-      const res = await api.getTranscript(ep.link, false, { link: ep.link, audio: ep.audio, title: ep.title, date: ep.date, pages: ep.pages || [], feed: f.url });
-      if (V.playing?.audio === ep.audio) V.tr = { audio: ep.audio, lines: res.lines, timing: res.timing };
-    } catch (err) {
-      if (V.playing?.audio === ep.audio) V.tr = { audio: ep.audio, error: `這一集還沒有字幕（${errMsg(err)}）` };
-    }
-    if (V.tr.lines && V.tr.lines.some((l) => l.en && !l.zh)) {
-      try { const z = await api.translateMany(V.tr.lines.filter((l) => !l.zh).map((l) => l.en)); V.tr.lines.forEach((l) => (l.zh ||= z?.[l.en] || '')); } catch {}
-    }
-    const note = $('#vid-subnote');
-    if (note) note.textContent = V.tr.lines ? (timingOf(V.tr) ? '' : '這一集的時間軸還沒對好，字幕時間可能不準。') : V.tr.error || '';
-    vidSubs();
-    return;
+    return playVoa(V.data[V.feed].episodes[+epb.dataset.vep], V.feed);
   }
   ytClick(e);
 }
+// 播放器放在清單外面的 #vid-live：換來源、重畫清單都不會中斷；換到別的頁面時縮到最上面的播放列裡繼續播（見 nowplaying.js）
+function drawStage(inner, ctl) {
+  $('#vid-live').innerHTML = `<div class="vid-stage"><div class="vid-now-row"><b class="vid-now">${esc(V.playing.title)}</b><button class="btn subtle sm" data-vclose>關閉</button></div>${inner}${ctl}</div>`;
+  $('#view-video').scrollTop = 0;
+}
+function closeStage() {
+  const v = $('#vid-player');
+  if (v) v.pause();
+  $('#vid-live').innerHTML = '';
+  V.playing = null;
+  V.yt = null;
+  if (NOW.kind !== 'pod') NOW.kind = null;
+  if (curTab === 'video') renderVideos();
+}
+$('#vid-live').addEventListener('click', (e) => e.target.closest('[data-vclose]') && closeStage());
+async function playVoa(ep, feedId) {
+  document.querySelectorAll('audio, video').forEach((m) => !m.paused && m.pause());
+  await lposLoad();
+  const f = (L.feeds || []).find((x) => x.id === feedId);
+  V.playing = { ...ep, kind: 'video', feedId, feed: (f?.name || 'VOA').replace(/（.*?）/g, '') };
+  V.yt = null;
+  V.tr = { audio: ep.audio, loading: true };
+  drawStage(`<div class="vid-frame"><video id="vid-player" class="pod-video" controls playsinline preload="metadata" data-key="${esc(ep.audio)}" src="${esc(ep.audio)}"></video></div>`,
+    `<div class="vid-ctl"><label class="au-rate">字幕<select class="pick" id="vid-submode">${SUB_MODES.map(([k, nm]) => `<option value="${k}" ${k === subMode() ? 'selected' : ''}>${nm}</option>`).join('')}</select></label><span class="muted" id="vid-subnote">載入字幕中…</span></div>`);
+  const v = $('#vid-player'), pos = resumeAt(LPOS.d.eps[ep.audio]);
+  if (pos) resumeSeek(v, pos);
+  v.addEventListener('loadedmetadata', () => vidSubs());
+  trackDone(v, 'v:' + ep.audio);
+  bindEpPos(v, () => V.playing);
+  $('#vid-submode').onchange = (e) => { try { localStorage.setItem('ep-submode', e.target.value); } catch {} vidSubs(); };
+  v.play().catch(() => {});
+  if (curTab === 'video') renderVideos();
+  const tr = V.tr;
+  try {
+    const res = await api.getTranscript(ep.link, false, { link: ep.link, audio: ep.audio, title: ep.title, date: ep.date, pages: ep.pages || [], feed: f?.url });
+    Object.assign(tr, { loading: false, lines: res.lines, timing: res.timing });
+  } catch (err) { Object.assign(tr, { loading: false, error: `這一集還沒有字幕（${errMsg(err)}）` }); }
+  if (tr.lines?.some((l) => l.en && !l.zh)) {
+    try { const z = await api.translateMany(tr.lines.filter((l) => !l.zh).map((l) => l.en)); tr.lines.forEach((l) => (l.zh ||= z?.[l.en] || '')); } catch {}
+  }
+  if (V.tr !== tr) return; // 等字幕時已經換了一支
+  const note = $('#vid-subnote');
+  if (note) note.textContent = tr.lines ? (timingOf(tr) ? '' : '這一集的時間軸還沒對好，字幕時間可能不準。') : tr.error || '';
+  vidSubs();
+}
+// YouTube：用官方嵌入播放器的訊息知道播到哪、暫停和繼續（不用另外載入程式）
+async function playYt(v, ch) {
+  document.querySelectorAll('audio, video').forEach((m) => !m.paused && m.pause());
+  await lposLoad();
+  const key = 'yt:' + v.id, pos = resumeAt(LPOS.d.eps[key]);
+  V.playing = { audio: key, id: v.id, kind: 'yt', title: v.title, feedId: ch.id, feed: ch.name };
+  V.yt = { t: pos, dur: 0, paused: false, got: false };
+  NOW.kind = 'yt'; NOW.closed = false;
+  const origin = /^http/.test(location.origin) ? `&origin=${encodeURIComponent(location.origin)}` : '';
+  drawStage(`<div class="vid-frame yt-frame"><iframe id="yt-if" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?playsinline=1&rel=0&cc_load_policy=1&cc_lang_pref=en&hl=zh-TW&autoplay=1&enablejsapi=1${origin}${pos ? `&start=${Math.floor(pos)}` : ''}" title="YouTube 影片" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`,
+    `<details class="yt-tip"><summary>怎麼開中文字幕？</summary><p class="muted">按播放器的「CC」開英文字幕；想看中文，按齒輪 → 字幕 → 自動翻譯 → 中文（繁體）。<a href="#" data-open="https://www.youtube.com/watch?v=${esc(v.id)}">到 YouTube 看</a></p></details>`);
+  markSeen(key);
+  const my = V.yt;
+  let n = 0;
+  const hello = () => { if (V.yt !== my || my.got || n++ > 40) return; ytSend({ event: 'listening', id: 1, channel: 'widget' }); setTimeout(hello, 500); };
+  $('#yt-if').addEventListener('load', hello, { once: true });
+  if (curTab === 'video') renderVideos();
+}
+const ytSend = (m) => $('#yt-if')?.contentWindow?.postMessage(JSON.stringify(m), '*');
+const ytCmd = (func, args = []) => ytSend({ event: 'command', func, args });
+addEventListener('message', (e) => {
+  if (!V.yt || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin) || e.source !== $('#yt-if')?.contentWindow) return;
+  let m;
+  try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+  const i = m?.info;
+  if (!i || typeof i !== 'object') return;
+  const y = V.yt;
+  y.got = true;
+  if (i.duration > 0) y.dur = i.duration;
+  if (typeof i.currentTime === 'number') y.t = i.currentTime;
+  if (typeof i.playerState === 'number') {
+    const was = y.paused;
+    y.paused = i.playerState !== 1 && i.playerState !== 3;
+    if (i.playerState === 1) {
+      NOW.kind = 'yt'; NOW.closed = false;
+      document.querySelectorAll('audio, video').forEach((x) => !x.paused && x.pause());
+    }
+    if (y.paused && !was) posRec(V.playing, y.t, y.dur, true);
+  }
+  if (!y.paused) posRec(V.playing, y.t, y.dur, false);
+});
+const vPosBadge = (key) => { const b = epPosBadge({ audio: key }); return b ? '　' + b.replace('聽到', '看到').replace('已聽完', '看完') : ''; };
 // ---------- 邊聽邊讀：VOA 慢速英語短文，朗讀時反白正在唸的句子，點句子看中文 ----------
 const READ_FEEDS = ['voa-asitis', 'voa-science', 'voa-words', 'voa-teacher'];
 // 閱讀文章的預覽圖：GitHub 自動更新從文章網頁讀 og:image（data/podcast/read-thumbs.json），沒有就用節目封面
@@ -1297,30 +1350,21 @@ function ytClick(e) {
   if (more) return (ytOpen[more.dataset.ytmore] = (ytOpen[more.dataset.ytmore] || 10) + 10), renderVideos();
   const it = e.target.closest('[data-yt]');
   if (!it) return;
-  const card = it.closest('.yt-card');
-  if (!card) return;
-  // 同一時間只放一個 YouTube 播放器；App 裡其他聲音先停
-  $$('#video-body .yt-player').forEach((p) => p !== card.querySelector('.yt-player') && (p.innerHTML = '', p.classList.add('hidden')));
-  document.querySelectorAll('audio, video').forEach((m) => !m.paused && m.pause());
-  markSeen('yt:' + it.dataset.yt);
-  it.classList.add('seen');
-  const sm = it.querySelector('small:last-of-type');
-  if (sm && !sm.querySelector('.done-pill')) sm.insertAdjacentHTML('afterbegin', '<span class="done-pill">✓ 看過</span> ');
-  const box = card.querySelector('.yt-player');
-  box.classList.remove('hidden');
-  box.innerHTML = `<div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(it.dataset.yt)}?playsinline=1&rel=0&cc_load_policy=1&cc_lang_pref=en&hl=zh-TW&autoplay=1" title="YouTube 影片" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <p class="muted yt-tip">字幕：按播放器的「CC」開英文字幕；想看中文，按齒輪 → 字幕 → 自動翻譯 → 中文（繁體）。<a href="#" data-open="https://www.youtube.com/watch?v=${esc(it.dataset.yt)}">到 YouTube 看</a></p>`;
-  box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  const ch = YT?.channels.find((c) => c.id === it.closest('.yt-card')?.dataset.ytc), v = ch?.videos.find((x) => x.id === it.dataset.yt);
+  if (v) playYt(v, ch);
 }
 // ---------- 聽到哪裡：每一集、每份聽力考卷都記住，下次接著聽（存在 kv-listen，會一起備份） ----------
 const LPOS = { d: null, t: 0, rec: 0 };
-async function lposLoad() {
-  if (!LPOS.d) {
-    try { LPOS.d = (await api.kvGet?.('listen')) || {}; } catch { LPOS.d = {}; }
-    LPOS.d.eps ||= {};
-    LPOS.d.exams ||= {};
-  }
-  return LPOS.d;
+let lposWait = null; // 同時有好幾個地方要讀時只讀一次，免得後讀到的蓋掉剛記下的位置
+function lposLoad() {
+  return (lposWait ||= (async () => {
+    let d = null;
+    try { d = await api.kvGet?.('listen'); } catch {}
+    d ||= {};
+    d.eps ||= {};
+    d.exams ||= {};
+    return (LPOS.d = d);
+  })());
 }
 function lposSave(now) {
   clearTimeout(LPOS.t);
@@ -1331,25 +1375,24 @@ function lposSave(now) {
 addEventListener('pagehide', () => LPOS.d && lposSave(true));
 document.addEventListener('visibilitychange', () => document.hidden && LPOS.d && lposSave(true));
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-// Podcast 播放器：每 5 秒、暫停、播完時記下來
-function bindEpPos(au) {
+// 每 5 秒、暫停、播完時記下來（Podcast、VOA 影片、YouTube 共用；kind：沒有＝Podcast、video、yt）
+function posRec(p, t, dur, force) {
+  if (!LPOS.d || !p || !isFinite(dur) || !dur) return;
+  if (!force && Date.now() - LPOS.rec < 5000) return;
+  LPOS.rec = Date.now();
+  const done = dur - t < (p.kind ? 5 : 20);
+  LPOS.d.eps[p.audio] = { t: done ? 0 : Math.round(t), dur: Math.round(dur), done, at: Date.now(), title: p.title, feed: p.feed, feedId: p.feedId, link: p.link, ...(p.kind ? { kind: p.kind } : {}) };
+  if (!done && t > 5) LPOS.d.last = p.audio;
+  else if (done && LPOS.d.last === p.audio) delete LPOS.d.last;
+  const ks = Object.keys(LPOS.d.eps);
+  if (ks.length > 300) ks.sort((x, y) => LPOS.d.eps[x].at - LPOS.d.eps[y].at).slice(0, ks.length - 300).forEach((k) => delete LPOS.d.eps[k]);
+  lposSave(force);
+}
+function bindEpPos(au, getP = () => L.playing) {
   if (!au || au.dataset.pos) return;
   au.dataset.pos = '1';
-  const rec = (force) => {
-    const p = L.playing;
-    if (!LPOS.d || !p || au.dataset.key !== p.audio || !isFinite(au.duration) || !au.duration) return;
-    if (!force && Date.now() - LPOS.rec < 5000) return;
-    LPOS.rec = Date.now();
-    const t = au.currentTime, dur = au.duration;
-    const done = dur - t < 20;
-    LPOS.d.eps[p.audio] = { t: done ? 0 : Math.round(t), dur: Math.round(dur), done, at: Date.now(), title: p.title, feed: p.feed, feedId: p.feedId, link: p.link };
-    if (!done && t > 5) LPOS.d.last = p.audio;
-    else if (done && LPOS.d.last === p.audio) delete LPOS.d.last;
-    const ks = Object.keys(LPOS.d.eps);
-    if (ks.length > 300) ks.sort((x, y) => LPOS.d.eps[x].at - LPOS.d.eps[y].at).slice(0, ks.length - 300).forEach((k) => delete LPOS.d.eps[k]);
-    lposSave(force);
-  };
-  au.addEventListener('timeupdate', () => rec(false));
+  const rec = (force) => { const p = getP(); if (p && au.dataset.key === p.audio) posRec(p, au.currentTime, au.duration, force); };
+  au.addEventListener('timeupdate', () => !au.paused && rec(false));
   au.addEventListener('pause', () => rec(true));
   au.addEventListener('ended', () => rec(true));
 }
@@ -1419,27 +1462,88 @@ function epPosBadge(ep) {
   if (!p) return '';
   return p.done || !resumeAt(p) && p.t > 10 ? '<span class="done-pill">✓ 已聽完</span>' : p.t > 5 ? `<span class="pod-badge">聽到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</span>` : '';
 }
-// 「繼續收聽」卡片（首頁、聽力頁上方）
-function lresumeHtml() {
-  const k = LPOS.d?.last;
-  const p = k && LPOS.d.eps[k];
-  if (!p || p.done || !resumeAt(p) || L.playing?.audio === k) return '';
-  return `<div class="first-step lresume"><span class="ic" style="width:32px;height:32px;color:var(--accent)">${icon('headphones')}</span><div><b>繼續收聽：${esc(p.title)}</b><span class="muted">${esc(p.feed || '')}　上次聽到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</span></div><span class="spacer"></span><button class="btn accent big" data-lresume>繼續聽</button></div>`;
+// 「上次聽到哪」卡片：先放這個節目最近沒聽完的那一集，沒有的話放整個 App 最近的那一個
+const isVid = (p) => p.kind === 'video' || p.kind === 'yt';
+const posLoaded = (k) => (L.playing?.audio === k && !!$('#pod-audio')) || V.playing?.audio === k; // 已經在播放列或播放器裡
+function lresumeHtml(feedId, video) {
+  const eps = LPOS.d?.eps || {};
+  const best = Object.keys(eps).filter((k) => eps[k].feedId === feedId && resumeAt(eps[k])).sort((a, b) => eps[b].at - eps[a].at)[0];
+  const k = best || LPOS.d?.last;
+  const p = k && eps[k];
+  if (!p || !resumeAt(p) || posLoaded(k) || (!best && video != null && isVid(p) !== video)) return '';
+  return `<button class="lp-card lresume" data-lresume="${esc(k)}"><span class="ic">${icon(isVid(p) ? 'video' : 'headphones')}</span><span><small>${best ? '這個節目上次' : '上次'}${isVid(p) ? '看' : '聽'}到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</small><b>${esc(p.title)}</b>${best ? '' : `<small class="lp-f">${esc(p.feed || '')}</small>`}</span><i>${isVid(p) ? '繼續看' : '繼續聽'}</i></button>`;
 }
-async function resumeListening() {
-  const k = LPOS.d?.last;
+async function resumeListening(key) {
+  await lposLoad();
+  const k = key || LPOS.d.last;
   const p = k && LPOS.d.eps[k];
   if (!p) return;
   if (!L.feeds) { try { L.feeds = await api.podcastFeeds(); } catch {} }
+  if (p.kind === 'yt') {
+    V.src = 'yt:' + p.feedId;
+    const go = playYt({ id: k.slice(3), title: p.title }, { id: p.feedId, name: p.feed });
+    return showTab('video'), go;
+  }
+  if (p.kind === 'video') {
+    V.src = 'voa:' + p.feedId;
+    const go = playVoa({ audio: k, title: p.title, link: p.link }, p.feedId);
+    return showTab('video'), go;
+  }
+  L.playing = { audio: k, title: p.title, feed: p.feed, feedId: p.feedId, link: p.link };
+  L.playPos = resumeAt(p);
+  return openPlaying(true);
+}
+// 回到正在聽的那一集（節目、逐字稿都打開）
+async function openPlaying(play) {
+  const p = L.playing;
+  if (!p) return;
   const f = (L.feeds || []).find((x) => x.id === p.feedId);
   L.tab = 'pod';
   if (f) (L.group = f.group || 'general'), (L.feed = f.id);
-  L.playing = { audio: k, title: p.title, feed: p.feed, feedId: p.feedId, link: p.link };
-  L.playPos = resumeAt(p);
+  if (L.tr?.audio !== p.audio) L.tr = null;
   showTab('listen');
+  const go = () => { const au = $('#pod-audio'); if (play && au?.paused) au.play().catch(() => {}); };
+  go();
+  if (!f) return;
+  if (!L.data[f.id]) { try { L.data[f.id] = await api.getPodcast(f.url); } catch { return; } }
+  const i = L.data[f.id].episodes?.findIndex((x) => x.audio === p.audio) ?? -1;
+  if (i >= 0 && L.tr?.audio !== p.audio && L.feed === f.id) openTr(i);
+  go();
 }
 document.addEventListener('click', (e) => {
-  if (e.target.closest('[data-lresume]')) resumeListening();
+  const b = e.target.closest('[data-lresume]');
+  if (b) resumeListening(b.dataset.lresume);
+  if (e.target.closest('[data-podnow]') && !$('#view-listen').classList.contains('ep-mode')) openPlaying();
+});
+// 正在播什麼：給最上面的播放列用
+const NOW = { kind: null, closed: false };
+document.addEventListener('play', (e) => {
+  const id = e.target.id;
+  if (V.yt && !V.yt.paused) ytCmd('pauseVideo');
+  if (id === 'pod-audio' || id === 'vid-player') (NOW.kind = id === 'pod-audio' ? 'pod' : 'video'), (NOW.closed = false);
+}, true);
+initNowPlaying({
+  info() {
+    const pod = NOW.kind === 'pod';
+    const p = pod ? L.playing : V.playing;
+    if (!NOW.kind || NOW.closed || !p) return null;
+    if (NOW.kind === 'yt') return { p, video: true, t: V.yt.t, dur: V.yt.dur, paused: V.yt.paused, here: curTab === 'video' };
+    const m = $(pod ? '#pod-audio' : '#vid-player');
+    if (!m || m.ended || (m.paused && !m.currentTime)) return null;
+    return { p, video: !pod, t: m.currentTime, dur: m.duration, paused: m.paused, here: pod ? curTab === 'listen' && L.tab === 'pod' : curTab === 'video' };
+  },
+  toggle() {
+    if (NOW.kind === 'yt') return ytCmd(V.yt.paused ? 'playVideo' : 'pauseVideo');
+    const m = $(NOW.kind === 'pod' ? '#pod-audio' : '#vid-player');
+    if (m) m.paused ? m.play().catch(() => {}) : m.pause();
+  },
+  close() {
+    if (NOW.kind === 'yt') posRec(V.playing, V.yt.t, V.yt.dur, true);
+    if (NOW.kind === 'pod') $('#pod-audio')?.pause();
+    else closeStage();
+    NOW.closed = true;
+  },
+  back() { if (NOW.kind === 'pod') openPlaying(); else showTab('video'), ($('#view-video').scrollTop = 0); },
 });
 
 // 英語 Podcast：讀公開的 RSS，直接串流播放
@@ -1494,7 +1598,7 @@ async function renderPodcasts() {
       ${transcriptHtml(L.tr)}
       <div class="pod-player ep-sticky ${L.playing ? '' : 'hidden'}" id="pod-player">${L.playing ? playerHtml() : ''}</div>`;
     trToolsKeep();
-  } else body.innerHTML = `${lresumeHtml()}<div class="vid-strip pod-strip" role="tablist" aria-label="選擇節目（可以左右滑）">${feeds.map((x) => `<button class="vid-src pod-src" role="tab" data-podf="${esc(x.id)}" aria-selected="${x.id === f.id}">${podCover(x.id, 'pod-src-img')}<span><b>${esc(x.name.replace(/（.*?）/g, ''))}</b><small>${esc(x.level)}</small></span></button>`).join('')}</div>
+  } else body.innerHTML = `${lresumeHtml(f.id, false)}<div class="vid-strip pod-strip" role="tablist" aria-label="選擇節目（可以左右滑）">${feeds.map((x) => `<button class="vid-src pod-src" role="tab" data-podf="${esc(x.id)}" aria-selected="${x.id === f.id}">${podCover(x.id, 'pod-src-img')}<span><b>${esc(x.name.replace(/（.*?）/g, ''))}</b><small>${esc(x.level)}</small></span></button>`).join('')}</div>
     <section class="pod-head">${podCover(f.id, 'pod-head-img')}<div class="pod-head-txt"><h2>${esc(f.name)}</h2><p class="vid-meta"><span>${esc(f.level)}</span>${d && !d.error ? `<span>${d.episodes.length} 集</span>` : ''}</p></div>
       <div class="pod-head-act"><button class="btn subtle sm" data-pod="refresh">重新整理</button><button class="btn subtle sm" data-pod="add">加入其他 Podcast</button></div></section>
     <details class="pod-dlbox"><summary>下載整個節目、語音辨識對時</summary><div class="pod-dl">${L.dl ? `<span class="spin"></span><span id="pod-dl-msg">${L.dl.done}/${L.dl.total}　${esc(L.dl.msg)}</span><button class="btn subtle sm" data-pod="dlstop">停止</button>`
@@ -1511,6 +1615,7 @@ async function renderPodcasts() {
   const nu = $('#pod-audio');
   bindEpPos(nu);
   if (oldAu && nu && oldAu.dataset.key === nu.dataset.key) nu.replaceWith(oldAu);
+  else if (oldAu && oldAu !== nu) oldAu.remove();
   else if (nu && L.playPos) resumeSeek(nu, L.playPos); // 回到上次聽到的地方，但不自動播放
   const pst = body.querySelector('.pod-strip');
   if (pst) {
@@ -2127,7 +2232,7 @@ $('#big-dl-go')?.addEventListener('click', () => {
 });
 function playerHtml() {
   const p = L.playing;
-  return `<div class="pod-now"><b>${esc(p.title)}</b><span class="muted">${esc(p.feed)}</span></div>
+  return `<div class="pod-now" data-podnow><b>${esc(p.title)}</b><span class="muted">${esc(p.feed)}</span></div>
     ${isVideo(p.audio)
       ? `<video id="pod-audio" class="pod-video" controls playsinline preload="metadata" data-key="${esc(p.audio)}" data-title="${esc(p.title)}" src="${esc(L.cache?.[p.audio]?.local || p.audio.replace('/proto/http/', '/proto/https/'))}"></video>`
       : `<audio id="pod-audio" controls preload="auto" data-key="${esc(p.audio)}" data-title="${esc(p.title)}" src="${esc(L.cache?.[p.audio]?.local || p.audio.replace('/proto/http/', '/proto/https/'))}"></audio>`}
@@ -2194,6 +2299,24 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && L.trBig) (L.trBig = false), renderTranscript();
 });
 
+// 打開（或收起）這個節目第 i 集的逐字稿
+async function openTr(i) {
+  const f = L.feeds.find((x) => x.id === L.feed) || L.feeds[0];
+  const it = L.data[f.id].episodes[i];
+  if (L.tr?.audio === it.audio && !L.tr.loading) return (L.tr = null), renderPodcasts();
+  const epInfo = { link: it.link, audio: it.audio, title: it.title, date: it.date, pages: it.pages || [], feed: f.url };
+  L.tr = { audio: it.audio, link: it.link, loading: true };
+  renderPodcasts();
+  ($('.main') || document.scrollingElement)?.scrollTo?.({ top: 0 });
+  window.scrollTo?.(0, 0);
+  try {
+    const res = await api.getTranscript(it.link, false, epInfo);
+    if (L.tr?.audio === it.audio) L.tr = { audio: it.audio, link: res.url || it.link, lines: res.lines, ep: epInfo, source: res.source, engine: res.engine, timing: res.timing };
+  } catch (err) {
+    if (L.tr?.audio === it.audio) L.tr = { audio: it.audio, link: it.link, ep: epInfo, error: `讀不到逐字稿：${errMsg(err)}` };
+  }
+  return renderPodcasts();
+}
 $('#view-listen').addEventListener('change', (e) => {
   if (e.target.id === 'pod-dl-asr') L.dlAsr = e.target.checked;
 });
@@ -2305,23 +2428,7 @@ $('#view-listen').addEventListener('click', async (e) => {
   }
   const trb = e.target.closest('[data-tr]');
   if (trb && trb.classList.contains('pod-info') && getSelection().toString().trim()) return; // 正在反白查字，不要開關逐字稿
-  if (trb) {
-    const f = L.feeds.find((x) => x.id === L.feed) || L.feeds[0];
-    const it = L.data[f.id].episodes[+trb.dataset.tr];
-    if (L.tr?.audio === it.audio && !L.tr.loading) return (L.tr = null), renderPodcasts();
-    const epInfo = { link: it.link, audio: it.audio, title: it.title, date: it.date, pages: it.pages || [], feed: f.url };
-    L.tr = { audio: it.audio, link: it.link, loading: true };
-    renderPodcasts();
-    ($('.main') || document.scrollingElement)?.scrollTo?.({ top: 0 });
-    window.scrollTo?.(0, 0);
-    try {
-      const res = await api.getTranscript(it.link, false, epInfo);
-      if (L.tr?.audio === it.audio) L.tr = { audio: it.audio, link: res.url || it.link, lines: res.lines, ep: epInfo, source: res.source, engine: res.engine, timing: res.timing };
-    } catch (err) {
-      if (L.tr?.audio === it.audio) L.tr = { audio: it.audio, link: it.link, ep: epInfo, error: `讀不到逐字稿：${errMsg(err)}` };
-    }
-    return renderPodcasts();
-  }
+  if (trb) return openTr(+trb.dataset.tr);
   const pod = e.target.closest('[data-pod]')?.dataset.pod;
   if (pod === 'back10') {
     const au = $('#pod-audio');

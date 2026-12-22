@@ -109,6 +109,8 @@ const P = {
   x: '<path d="M5 5l10 10M15 5L5 15"/>',
   info: '<circle cx="10" cy="10" r="7"/><path d="M10 9v4.5M10 6.5v.2"/>',
   open: '<path d="M11 4h5v5M16 4l-7 7M14 11.5V16H4V6h4.5"/>',
+  play: '<path d="M7 4.8v10.4c0 .6.7 1 1.2.7l8-5.2c.5-.3.5-1.1 0-1.4l-8-5.2c-.5-.3-1.2 0-1.2.7Z" fill="currentColor"/>',
+  pause: '<path d="M7 5v10M13 5v10" stroke-width="2.6"/>',
   minus: '<path d="M5 10h10"/>',
   plus: '<path d="M10 5v10M5 10h10"/>',
   list: '<path d="M7 5.5h9M7 10h9M7 14.5h9M3.8 5.5h.2M3.8 10h.2M3.8 14.5h.2"/>',

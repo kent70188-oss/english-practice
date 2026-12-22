@@ -68,70 +68,6 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('.nav button[data-tab]')) showNav(true);
 }, true);
 
-// 正在聽的 Podcast：換到別的頁面時，最上面留一條播放列（暫停／繼續、回到聽力）
-const mp = document.createElement('div');
-mp.id = 'mini-player';
-mp.className = 'hidden';
-mp.innerHTML = '<button class="mp-play" aria-label="暫停">❚❚</button><div class="mp-t"><b></b><span></span></div><button class="mp-back">回到聽力</button><button class="mp-close" aria-label="關閉播放列">✕</button>';
-document.body.append(mp);
-const fmt = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '');
-let lastAudio = null;
-let closed = null; // 按了 ✕ 的那個播放器：停止播放、收起來，再播放時才出現
-let curGroup = 'bbc', playingGroup = 'bbc'; // 正在聽的節目在哪一個分類
-document.addEventListener('click', (e) => {
-  const g = e.target.closest('[data-lsub]')?.dataset.lsub;
-  if (g && g !== 'exam') curGroup = g;
-}, true);
-document.addEventListener('play', (e) => {
-  if (e.target.id === 'pod-audio') playingGroup = curGroup;
-  if (lastAudio && lastAudio !== e.target && !lastAudio.isConnected && !lastAudio.paused) lastAudio.pause(); // 不在畫面上的舊播放器也要停
-}, true);
-function tickMini() {
-  const au = $('#pod-audio') || (lastAudio?.isConnected ? lastAudio : null);
-  if (au) lastAudio = au;
-  const onListen = !$('#view-listen')?.classList.contains('hidden');
-  if (closed && au && !au.paused) closed = null;
-  const show = !!au && mobile() && !onListen && au.currentTime > 0 && !au.ended && closed !== au;
-  mp.classList.toggle('hidden', !show);
-  document.body.classList.toggle('has-mini', show);
-  if (!show) return;
-  const title = au.dataset.title || $('#pod-player b, .pod-now b')?.textContent || '正在聽'; // 用音檔本身記的標題，不會跟畫面上別的節目搞混
-  mp.querySelector('b').textContent = title;
-  mp.querySelector('span').textContent = `${fmt(au.currentTime)} / ${fmt(au.duration)}${au.paused ? '　已暫停' : ''}`;
-  const pb = mp.querySelector('.mp-play');
-  pb.textContent = au.paused ? '▶' : '❚❚';
-  pb.setAttribute('aria-label', au.paused ? '繼續播放' : '暫停');
-}
-setInterval(tickMini, 500);
-mp.addEventListener('click', (e) => {
-  const au = lastAudio;
-  if (e.target.closest('.mp-play') && au) au.paused ? au.play() : au.pause();
-  if (e.target.closest('.mp-close') && au) (au.pause(), (closed = au));
-  if (e.target.closest('.mp-back')) {
-    ($(`#listen-sub [data-lsub="${playingGroup}"]`) || $('#listen-sub [data-lsub="bbc"]'))?.click();
-    setTimeout(() => {
-      $('#listen-sub')?.classList.add('hidden');
-      $('#pod-player')?.scrollIntoView({ block: 'start' });
-    }, 80);
-  }
-  tickMini();
-});
-// 播放列往上滑：關閉（停止播放、收起來）
-let sy = null;
-mp.addEventListener('touchstart', (e) => (sy = e.touches[0].clientY), { passive: true });
-mp.addEventListener('touchmove', (e) => {
-  if (sy == null) return;
-  const dy = e.touches[0].clientY - sy;
-  mp.style.transform = dy < 0 ? `translateY(${dy}px)` : '';
-  mp.style.opacity = dy < 0 ? String(Math.max(0.2, 1 + dy / 80)) : '';
-}, { passive: true });
-mp.addEventListener('touchend', (e) => {
-  const dy = (e.changedTouches[0]?.clientY ?? sy) - sy;
-  sy = null;
-  mp.style.transform = '';
-  mp.style.opacity = '';
-  if (dy < -40 && lastAudio) (lastAudio.pause(), (closed = lastAudio), tickMini());
-});
 
 // 手機上一打開不要先跳出聽力分類小選單
 if (mobile()) setTimeout(() => $('#listen-sub')?.classList.add('hidden'), 0);
@@ -253,6 +189,7 @@ lbar.addEventListener('click', (e) => {
 });
 setInterval(() => {
   if ($('#view-listen')?.classList.contains('hidden')) return;
+  lastGroup = $('#listen-sub [data-lsub][aria-current="page"]')?.dataset.lsub || lastGroup; // 從播放列、首頁跳回來時也要對得上
   for (const b of lbar.querySelectorAll('[data-mlg]')) b.setAttribute('aria-pressed', b.dataset.mlg === lastGroup);
 }, 400);
 
