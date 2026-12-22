@@ -10,7 +10,7 @@ const page = await (await b.newContext({ viewport: { width: 390, height: 844 }, 
 const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => d.accept());
 await page.addInitScript(() => { window.__said = []; window.speechSynthesis.speak = (u) => window.__said.push(u.text); HTMLMediaElement.prototype.play = function () { window.__said.push(this.src.includes("/exsay/") ? "AI:" + this.src : this.src); return Promise.resolve(); }; });
 await page.goto('http://localhost:8844/'); await page.waitForTimeout(2500);
-await page.evaluate(() => document.querySelector('[data-v7="per"]') || document.querySelector('.v7-more summary').click());
+await page.evaluate(() => document.querySelector('[data-v7="per"]') || document.querySelector('.v7-more summary')?.click());
 await page.evaluate(() => document.querySelector('.nav [data-tab=lessons]').click()); await page.waitForTimeout(1500);
 const res = {};
 for (const sel of ['[data-drill="num"]:not([data-drcat])', '[data-drill="num"][data-drcat="phone"]', '[data-drill="pair"]']) {

@@ -628,3 +628,29 @@ Q: 「智者千慮，必有一失」最接近哪一句？ || *Even monkeys fall 
 Q: 「百折不撓」可以說？ || *Fall down seven times, get up eight. || The nail that sticks out gets hammered down. || Three years on a stone. || 一直重新站起來。
 Q: 「槍打出頭鳥」是哪一句？ || *The nail that sticks out gets hammered down. || Even monkeys fall from trees. || Dumplings over flowers. || 凸出來的釘子會被敲。
 Q: 「井底之蛙」原本出自？ || *中國的《莊子》 || 日本的《古事記》 || 伊索寓言 || 出自《莊子・秋水》。
+
+=== arab-proverbs|阿拉伯與中東諺語的英文說法|🐪|中級
+中東地區有很多流傳很久的諺語，翻成英文後在英語世界也很常被引用。下面幾句有的出處清楚，有的只是「常被說是阿拉伯諺語」，來源說法不一，會分開標示。
+
+## Trust in God, but tie your camel.：相信神，但也要把駱駝綁好
+出處比較清楚：伊斯蘭聖訓集《提爾密濟聖訓集》記載，有人問先知要把駱駝放著、相信神會保護，還是綁起來再相信神，先知回答「綁好，然後信靠」。意思是信心很重要，但該做的準備也要做。中文可以對照「盡人事，聽天命」。
+> I believe the interview will go well, but trust in God and tie your camel: I'm still practising. || 我相信面試會順利，但盡人事聽天命，我還是在練習。
+
+## The dogs bark, but the caravan moves on.：狗在吠，商隊照樣前進
+常被說是阿拉伯或土耳其的諺語，確切來源說法不一。意思是不管別人怎麼批評，該做的事照樣做下去。中文可以對照「走自己的路，讓別人去說吧」。
+> People laughed at her plan, but the dogs bark and the caravan moves on. || 大家笑她的計畫，但狗吠歸狗吠，商隊照樣前進。
+
+## Live together like brothers, do business like strangers.：住在一起像兄弟，做生意像陌生人
+常被說是阿拉伯諺語，來源說法不一。意思是感情再好，談到錢和生意也要把話說清楚。中文可以對照「親兄弟，明算帳」。
+> We're best friends, but let's write it down. Live like brothers, do business like strangers. || 我們是好朋友，但還是寫下來吧，親兄弟明算帳。
+
+## He who has health has hope.：有健康就有希望
+常被說是阿拉伯諺語，完整說法是 He who has health has hope, and he who has hope has everything，來源說法不一。意思是健康最重要。中文可以對照「留得青山在，不怕沒柴燒」。
+> Don't worry about the job for now. He who has health has hope. || 先別擔心工作的事，有健康就有希望。
+
+!: tie your camel 在現代英文裡只用在這句諺語，平常不會說「去綁駱駝」。直接引用時可以加一句 As the saying goes...（就像俗話說的……）。
+
+TIP: 這些諺語在英文是「引用」別的文化，用之前加 There's an old saying... 或 As they say in the Middle East... 會比較自然。
+Q: 「盡人事，聽天命」最接近哪一句？ || *Trust in God, but tie your camel. || The dogs bark, but the caravan moves on. || He who has health has hope. || 相信也要做好準備。
+Q: 「親兄弟，明算帳」可以說？ || *Live together like brothers, do business like strangers. || Trust in God, but tie your camel. || The dogs bark, but the caravan moves on. || 感情歸感情，錢要算清楚。
+Q: The dogs bark, but the caravan moves on. 意思是？ || *不管別人怎麼說，照樣做下去 || 狗會保護商隊 || 要小心危險的狗 || 批評不會讓事情停下來。

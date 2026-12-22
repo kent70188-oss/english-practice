@@ -57,7 +57,7 @@ export function showTab(tab, { fromBack = false } = {}) {
   if (!fromBack && curTab && curTab !== tab) navPush();
   curTab = tab;
   for (const b of $$('#nav button, .nav-items.bottom button')) {
-    if (b.dataset.tab === tab || (tab === 'space' && b.dataset.tab === 'words') || (tab === 'history' && b.dataset.tab === 'library')) b.setAttribute('aria-current', 'page'); // 詞彙空間算在「單字」底下
+    if (b.dataset.tab === tab || (tab === 'history' && b.dataset.tab === 'library')) b.setAttribute('aria-current', 'page'); // 詞彙空間算在「單字」底下
     else b.removeAttribute('aria-current');
   }
   // 「查字典」和「背單字」共用同一個畫面
@@ -200,11 +200,10 @@ function renderHome() {
     </section>
     <section class="hm-next" id="hm-next">${nextStepHtml(prog, papers, d, null)}</section>
     <div id="today-box">${todayHtml()}</div>
+    <section class="hm-card hm-words" id="hm-words"><div class="hm-sec-h"><h2>單字練習</h2><button class="hm-link" data-go="words">單字清單</button></div><div class="hm-wnums"><div><b id="hmw-due">–</b><span>今天要複習</span></div><div><b id="hmw-new">–</b><span>今天的新字</span></div><div><b id="hmw-st">–</b><span>連續打卡</span></div></div><button class="btn accent big hm-go" data-hmws="0" id="hmw-go">開始背單字</button></section>
     <div id="hm-news"></div>
     <div id="hm-upd"></div>
-    <section class="hm-cats"><div class="hm-sec-h"><h2>教學分類</h2><button class="hm-link" data-go="lessons">全部教學</button></div><div id="hm-catgrid"></div></section>
     <div id="home-quote">${quoteHtml()}</div>
-    <div id="home-weak"></div>
     <details class="hm-week"><summary>這 7 天的學習報告</summary><div id="home-week"></div></details>`;
   if (upd) $('#hm-upd').append(upd);
   wsToday().then((w) => {
@@ -213,10 +212,12 @@ function renderHome() {
     if (st && w.streak) st.textContent = `已經連續打卡 ${w.streak} 天，繼續保持。`;
     const nx = $('#hm-next');
     if (nx) nx.innerHTML = nextStepHtml(prog, papers, dailyGet(), w);
+    const set = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+    set('#hmw-due', w.due); set('#hmw-new', w.nNew); set('#hmw-st', `${w.streak || 0} 天`);
+    const g = $('#hmw-go');
+    if (g && !w.due && !w.nNew) { g.textContent = '今天背完了，再背 5 個新字'; g.dataset.hmws = 5; }
   }).catch(() => {});
   homeNewsCard($('#hm-news'));
-  lessonCats().then((c) => { const g = $('#hm-catgrid'); if (g) g.innerHTML = catGridHtml(c); }).catch(() => {});
-  weakCard($('#home-weak'));
   const wk = $('.hm-week');
   wk.addEventListener('toggle', () => wk.open && !wk.dataset.done && ((wk.dataset.done = 1), weekReport($('#home-week'))));
   if (!LPOS.d) lposLoad().then(() => LPOS.d.last && curTab === 'home' && renderHome());
@@ -446,11 +447,12 @@ const LISTEN_DESC = {
   exam: '國中教育會考英語聽力、大考中心高中英聽試題示例、托福官方練習卷聽力（試題、語音檔和答案）。打開後上方有播放器，可以調整速度、重聽每一段。',
   general: '英語學習 Podcast。可以看逐字稿和中文翻譯、一字一字跟著反白；「全部下載這個節目」之後點開就能直接用。',
   au: '澳洲各方面：生活（醫療、租屋、工作、法律）、新聞、文化、原住民、澳洲口音和俚語。沒有逐字稿的集數可以用語音辨識產生。',
+  native: '英語母語人士平常在聽的節目：新聞、經濟、心理學、演講，語速是正常速度、沒有特別放慢，適合中高級。沒有逐字稿的集數可以用語音辨識產生。',
   whv: '澳洲打工度假：簽證、找工作、88 天農場二簽、租屋、背包客和移居澳洲的真實經驗。沒有逐字稿的集數可以用語音辨識產生。',
   bbc: 'BBC Learning English 的節目，大部分有官方逐字稿。',
   voa: 'VOA Learning English（美國之音）：用較慢的語速和基本單字，內容屬於公共領域，大部分有官方逐字稿。',
 };
-const LISTEN_TITLE = { exam: '聽力測驗', general: '英語 Podcast', au: '澳洲 Podcast', whv: '澳洲打工度假', bbc: 'BBC Learning English', voa: 'VOA Learning English' };
+const LISTEN_TITLE = { exam: '聽力測驗', general: '英語 Podcast', native: '母語人士節目', au: '澳洲 Podcast', whv: '澳洲打工度假', bbc: 'BBC Learning English', voa: 'VOA Learning English' };
 
 // ---------- 回到最上面（任何可以捲動的地方捲下去後，右下角出現按鈕） ----------
 let scrolled = null;
@@ -696,6 +698,27 @@ async function vidClick(e) {
 }
 // ---------- 邊聽邊讀：VOA 慢速英語短文，朗讀時反白正在唸的句子，點句子看中文 ----------
 const READ_FEEDS = ['voa-asitis', 'voa-science', 'voa-words', 'voa-teacher'];
+// 閱讀文章的預覽圖：GitHub 自動更新從文章網頁讀 og:image（data/podcast/read-thumbs.json），沒有就用節目封面
+let RTHUMB = null;
+function rThumbsLoad() {
+  if (RTHUMB) return;
+  try { RTHUMB = JSON.parse(localStorage.getItem('ep-rthumb') || 'null'); } catch {}
+  RTHUMB ||= {};
+  fetch(DATA_BASE + 'podcast/read-thumbs.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d || JSON.stringify(d) === JSON.stringify(RTHUMB)) return;
+    RTHUMB = d;
+    try { localStorage.setItem('ep-rthumb', JSON.stringify(d)); } catch {}
+    if (!$('#view-read').classList.contains('hidden') && R.feed !== 'books' && !R.ep) renderRead();
+  }).catch(() => {});
+}
+const rThumb = (ep, f) => RTHUMB?.[ep.audio] ? `<img loading="lazy" alt="" src="${esc(RTHUMB[ep.audio])}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'vid-noimg',textContent:'📖'}))">` : (PCOV?.[f.id]?.f ? `<img class="rd-cov" loading="lazy" alt="" src="${DATA_BASE}podcast/covers/${esc(PCOV[f.id].f)}">` : '<span class="vid-noimg" aria-hidden="true">📖</span>');
+// 經典好書的封面：沒有版權問題的做法——依分類配色、用書名第一個字做成書封
+const BK_HUE = { '經典小說': 210, '短篇小說': 195, '兒童文學與童話': 45, '經典詩歌': 280, '戲劇': 340, '散文與隨筆': 160, '神話與史詩': 20, '民間故事與奇譚': 30, '東方經典與思想': 0, '西方哲學': 230, '宗教經典': 50, '政治、經濟與社會': 260, '科學經典': 175, '歷史經典': 25, '傳記與自傳': 140, '名言與名篇': 300 };
+function bkCover(b) {
+  const h = BK_HUE[bkKind(b)] ?? ([...(b.id || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 360);
+  const ch = [...(b.zh || b.title || '書').replace(/^[《〈「（(]/, '')][0];
+  return `<span class="bk-cover" style="--bh:${h}" aria-hidden="true"><i>${esc(ch)}</i><small>${esc(bkKind(b))}</small></span>`;
+}
 const R = { feed: null, data: {}, ep: null, tr: null, n: 15, open: {} };
 async function renderRead() {
   await renderRead0();
@@ -708,6 +731,7 @@ async function renderRead0() {
   const box = $('#read-body');
   if (!L.feeds) { try { L.feeds = await api.podcastFeeds(); } catch { L.feeds = []; } }
   const feeds = READ_FEEDS.map((id) => L.feeds.find((f) => f.id === id)).filter(Boolean);
+  rThumbsLoad(); podCoversLoad();
   R.feed ||= 'books'; // 預設先看經典好書（排在最前面，不會被擠出畫面）
   const f = feeds.find((x) => x.id === R.feed);
   if (R.ep) return renderArticle(box, f);
@@ -715,7 +739,7 @@ async function renderRead0() {
   const chips = `<div class="vid-chips rd-strip"><button class="vid-chip" data-rf="books" aria-pressed="${R.feed === 'books'}"><b>經典好書</b><small>小說、神話、傳記、名篇</small></button>${feeds.map((x) => `<button class="vid-chip" data-rf="${esc(x.id)}" aria-pressed="${x.id === R.feed}"><b>${esc(x.name.replace(/^VOA /, '').replace(/（.*）/, ''))}</b><small>${esc(x.level)}</small></button>`).join('')}</div>`;
   if (R.feed === 'books') return renderBooks(box, chips);
   box.innerHTML = `${chips}
-    ${!f ? '<p class="muted">讀不到節目清單。</p>' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-eps">${d.episodes.slice(0, R.n).map((ep, i) => `<button class="vid-ep${isSeen('r:' + ep.audio) ? ' seen' : ''}" data-rep="${i}"><span class="vid-play">${isSeen('r:' + ep.audio) ? '✓' : '📖'}</span><span><b>${esc(ep.title)}</b><small>${isSeen('r:' + ep.audio) ? '<span class="done-pill">✓ 已讀完</span> ' : ''}${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}</small></span></button>`).join('')}</div>${d.episodes.length > R.n ? '<button class="btn subtle sm" data-rmore>看更多篇</button>' : ''}` : '<p class="muted">讀取文章中…</p>'}`;
+    ${!f ? '<p class="muted">讀不到節目清單。</p>' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-list rd-list">${d.episodes.slice(0, R.n).map((ep, i) => `<button class="vid-item${isSeen('r:' + ep.audio) ? ' seen' : ''}" data-rep="${i}"><span class="vid-thumb">${rThumb(ep, f)}${ep.duration ? `<i class="vid-dur">${esc(fmtDur(ep.duration))}</i>` : ''}${isSeen('r:' + ep.audio) ? '<i class="vid-seen">✓ 讀過</i>' : ''}</span><span class="vid-txt"><b>${esc(ep.title)}</b><small>${esc(fmtDate(ep.date))}${badges(ep)}</small></span></button>`).join('')}</div>${d.episodes.length > R.n ? '<button class="btn subtle" data-rmore>看更多篇</button>' : ''}` : '<p class="muted">讀取文章中…</p>'}`;
   box.onclick = readClick;
   if (f && !d) {
     try { R.data[f.id] = await api.getPodcast(f.url); } catch (e) { R.data[f.id] = { error: `讀不到「${f.name}」：${errMsg(e)}`, episodes: [] }; }
@@ -880,7 +904,7 @@ function bkMatch(b, f, q) {
 }
 function bkCard(b) {
   const done = bookRead(b), zh = bookZh(b);
-  return `<button class="bk-card" data-bk="${esc(b.id)}"><b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><span class="bk-tags"><span class="bk-tag">${esc(b.level)}</span>${b.region ? `<span class="bk-tag">${esc(b.region)}</span>` : ''}<span class="bk-tag">${b.chapters.length} 章</span><span class="bk-tag">中文 ${zh}%</span>${done ? `<span class="bk-tag on">讀了 ${done}%</span>` : ''}</span><span class="bk-desc">${esc(b.desc)}</span></button>`;
+  return `<button class="bk-card" data-bk="${esc(b.id)}">${bkCover(b)}<b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><span class="bk-tags"><span class="bk-tag">${esc(b.level)}</span>${b.region ? `<span class="bk-tag">${esc(b.region)}</span>` : ''}<span class="bk-tag">${b.chapters.length} 章</span><span class="bk-tag">中文 ${zh}%</span>${done ? `<span class="bk-tag on">讀了 ${done}%</span>` : ''}</span><span class="bk-desc">${esc(b.desc)}</span></button>`;
 }
 function bkResults(books) {
   const f = bkFilt(), q = (BK.q || '').trim();

@@ -138,3 +138,13 @@ ex The company will {join the index} later this month. | 這家公司本月稍�
 s The Nasdaq-100 stock index changes its member companies once a year in December. | 那斯達克 100 指數每年 12 月調整一次成分公司。
 s Companies that have grown large enough are added, and smaller ones are removed. | 規模夠大的公司會被納入，比較小的會被剔除。
 s Being added often brings more investors, because funds that follow the index must buy the new members. | 被納入後常常會吸引更多投資人，因為追蹤指數的基金必須買進新成員。
+date 2026-12-22
+topic 聖嬰現象帶來洪水，巴拉圭超過三萬戶被迫離家
+src AFP（法新社），2026-12-18／19
+exp be forced from their homes / be displaced | 被迫離開家園
+note 天災或戰爭讓人不得不離家，新聞常說 be forced from their homes 或 be displaced（流離失所）；被撤離是 be evacuated。
+ex Thousands of families {were forced from their homes} by the floods. | 數千戶人家因洪水被迫離家。
+s Heavy flooding linked to El Niño has hit Paraguay. | 跟聖嬰現象有關的嚴重洪水侵襲巴拉圭。
+s The government says more than 32,000 families have been forced from their homes. | 政府表示超過三萬兩千戶人家被迫離開家園。
+s In the town of Nanawa, almost every street is under water. | 在 Nanawa 這個城鎮，幾乎每條街都泡在水裡。
+s The country has declared a 30-day state of emergency to speed up aid. | 這個國家宣布為期 30 天的緊急狀態，加快救援。

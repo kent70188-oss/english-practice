@@ -1,0 +1,359 @@
+@ reassure
+deck daily-talk
+pos v.
+uk ˌriː.əˈʃɔː
+us ˌriː.əˈʃʊr
+zh 使安心；讓……放心
+en to say or do something that makes someone feel less worried
+pre re- | 拉丁文 re-「再、重新」
+root assure | assure「保證」，經古法文來自後期拉丁文 *assecurare，含 securus「安全的」
+suf —
+ety 14 世紀由 re- 加上 assure 組成，原意「再次保證」，後來指「讓人放心」。
+mem 再（re）保證一次（assure），對方就安心了。同根：sure、secure、insurance。名詞 reassurance。
+col reassure someone that | 向某人保證……讓他放心
+col try to reassure | 試著安撫
+col feel reassured | 覺得安心
+syn comfort; calm; encourage
+ant worry; alarm; frighten
+ex The nurse {reassured} me that the test wouldn't hurt. | 護理師跟我保證檢查不會痛，讓我放心。 | 日常：看醫生
+ex I called my mum to {reassure} her that I'd arrived safely. | 我打給媽媽，讓她知道我平安抵達、不用擔心。 | 日常：家人
+
+@ disappoint
+deck daily-talk
+pos v.
+uk ˌdɪs.əˈpɔɪnt
+us ˌdɪs.əˈpɔɪnt
+zh 使失望
+en to make someone sad because something was not as good as they hoped
+pre dis- | 拉丁文 dis-「相反、去除」
+root appoint | appoint「任命、約定」
+suf —
+ety 古法文 desappointer 原意「撤職」（去掉任命），15 世紀進入英文；17 世紀起指「讓期望落空」。
+mem 原本約好的（appoint）被取消（dis），當然失望。形容詞 disappointed（感到失望）、disappointing（令人失望的）。
+col be disappointed with | 對……失望
+col deeply disappointed | 非常失望
+col I hate to disappoint you, but | 不想讓你失望，但……
+syn let down; dissatisfy
+ant satisfy; please; impress
+ex The film {disappointed} me; the ending was too rushed. | 這部電影讓我失望，結局太倉促了。 | 日常：聊電影
+ex I don't want to {disappoint} my team, so I'll stay late. | 我不想讓團隊失望，所以會留晚一點。 | 工作：團隊
+
+@ cheerful
+deck daily-talk
+pos adj.
+uk ˈtʃɪə.fəl
+us ˈtʃɪr.fəl
+zh 開朗的；令人愉快的
+en happy and positive in a way that others notice; bright and pleasant
+pre —
+root cheer | 古法文 chiere「臉、表情」，來自後期拉丁文 cara「臉」
+suf -ful | 英文 -ful「充滿……的」
+ety cheer 原指「臉色、心情」，後來專指好心情；cheerful 在 14 世紀出現。
+mem 臉上（cheer）充滿（-ful）笑容。同族：cheer up（打起精神）、Cheers!（乾杯；澳洲、英國也當「謝啦」）。
+col a cheerful person | 開朗的人
+col cheerful colours | 明亮愉快的顏色
+col stay cheerful | 保持好心情
+syn happy; bright; upbeat
+ant gloomy; miserable
+ex Our manager is always {cheerful}, even on busy Mondays. | 我們經理總是很開朗，連忙碌的星期一也是。 | 工作：同事
+ex They painted the kids' room a {cheerful} yellow. | 他們把小孩房漆成明亮的黃色。 | 日常：居家
+
+@ errand
+deck daily-life
+pos n.
+uk ˈer.ənd
+us ˈer.ənd
+zh 差事；跑腿（去辦的小事）
+en a short trip to do a small job, such as buying something or posting a letter
+pre —
+root —
+suf —
+ety 古英文 ǣrende「消息、任務」，屬日耳曼語系，是一個完整的字，不拆。
+mem 想成「出門辦一件小事」。常說 run errands（跑腿辦事）。
+col run errands | 跑腿辦事
+col do an errand | 辦一件事
+col a quick errand | 一件很快的小事
+syn task; job; chore
+ant —
+ex I have to {run a few errands} before work: the bank and the post office. | 上班前我要去辦幾件事：銀行和郵局。 | 日常：週末
+ex Can you wait? I'm just doing a quick {errand}. | 你可以等一下嗎？我去辦個小事就回來。 | 日常：朋友
+
+@ punctual
+deck daily-life
+pos adj.
+uk ˈpʌŋk.tʃu.əl
+us ˈpʌŋk.tʃu.əl
+zh 準時的；守時的
+en arriving or doing something at the expected time, not late
+pre —
+root punct | 拉丁文 punctum「點」（動詞 pungere「刺」）
+suf -al | 形容詞字尾「與……有關的」
+ety 中世紀拉丁文 punctualis，原意「精確到一個點的」，17 世紀起指「準時」。
+mem 剛好在那個時間點（punct）到。同根：punctuation（標點）、point。名詞 punctuality。
+col be punctual for | 準時參加……
+col punctual payment | 準時付款
+col always punctual | 總是很準時
+syn on time; prompt
+ant late; unpunctual
+ex Australian employers expect you to be {punctual} for every shift. | 澳洲的雇主希望你每一班都準時。 | 工作：打工
+ex The trains here are usually {punctual}. | 這裡的火車通常很準時。 | 日常：交通
+
+@ chore
+deck daily-life
+pos n.
+uk tʃɔː
+us tʃɔːr
+zh 家事；例行雜務；討厭的差事
+en a regular job at home, like cleaning or washing up; a boring task
+pre —
+root —
+suf —
+ety 從英國方言 chare（古英文 cierr「一回、一件事」）變來，18 世紀美式英文開始寫成 chore，不拆。
+mem housework 的一件一件就是 chores。分租時常討論 a chore roster（家事輪值表）。
+col household chores | 家事
+col do the chores | 做家事
+col a chore roster | 家事輪值表
+syn task; housework; duty
+ant —
+ex In our share house, everyone takes turns doing the {chores}. | 我們的分租房每個人輪流做家事。 | 日常：室友
+ex Filling in forms feels like a {chore}, but it's important. | 填表格感覺很煩，但很重要。 | 日常：辦事
+
+@ component
+deck academic-method
+pos n.
+uk kəmˈpəʊ.nənt
+us kəmˈpoʊ.nənt
+zh 成分；組成部分；零件
+en one of the parts that something is made of
+pre com- | 拉丁文 com-「一起」
+root pon | 拉丁文 ponere「放」
+suf -ent | 拉丁文現在分詞字尾，表示「做……的（人或物）」
+ety 拉丁文 componere「放在一起、組成」的現在分詞 componens，17 世紀進入英文。
+mem 放（pon）在一起（com）的東西。同根：compose、opponent、postpone（往後放）。
+col a key component | 關鍵成分
+col component parts | 零件
+col consist of three components | 由三個部分組成
+syn part; element; ingredient
+ant whole
+ex The survey has two {components}: a questionnaire and an interview. | 這項調查有兩個部分：問卷和訪談。 | 論文：研究設計
+ex The factory makes electronic {components} for cars. | 這家工廠生產汽車用的電子零件。 | 工作：產業
+
+@ consult
+deck academic-method
+pos v.
+uk kənˈsʌlt
+us kənˈsʌlt
+zh 諮詢；請教；查閱（資料）
+en to ask an expert for advice; to look at a book or source for information
+pre con- | 拉丁文 con-「一起」
+root —
+suf —
+ety 拉丁文 consultare，來自 consulere「商議、徵求意見」；consulere 後半的來源說法不一，所以字根不拆。
+mem 跟人一起（con）商量。名詞 consultation、consultant（顧問）。
+col consult a doctor | 看醫生、請教醫生
+col consult the literature | 查閱文獻
+col consult with colleagues | 跟同事商量
+syn ask; refer to; seek advice
+ant ignore
+ex We {consulted} previous studies before designing the survey. | 設計問卷前我們查閱了先前的研究。 | 論文：文獻回顧
+ex You should {consult} a pharmacist before taking two medicines together. | 同時吃兩種藥之前應該先問藥師。 | 日常：健康
+
+@ verify
+deck academic-method
+pos v.
+uk ˈver.ɪ.faɪ
+us ˈver.ə.faɪ
+zh 證實；核對；驗證
+en to check or prove that something is true or correct
+pre —
+root ver | 拉丁文 verus「真的」
+suf -ify | 來自拉丁文 -ficare「使成為」
+ety 中世紀拉丁文 verificare「使成為真的」，經古法文在 14 世紀進入英文。
+mem 讓它變成（-ify）真的（ver）。同根：very（原意「真正地」）、verdict（說出真話→判決）。名詞 verification。
+col verify the results | 驗證結果
+col verify your identity | 驗證身分
+col independently verified | 經獨立查證的
+syn confirm; check; prove
+ant disprove
+ex The findings were {verified} by a second research team. | 這些結果經過第二個研究團隊驗證。 | 論文：研究方法
+ex The bank sent a code to {verify} my phone number. | 銀行傳了驗證碼來核對我的電話號碼。 | 日常：銀行
+
+@ contrast
+deck academic-argue
+pos n. / v.
+uk ˈkɒn.trɑːst（名）；kənˈtrɑːst（動）
+us ˈkɑːn.træst（名）；kənˈtræst（動）
+zh 對比；差異；（動）對照、形成對比
+en a clear difference between two things; to compare things to show differences
+pre contra- | 拉丁文 contra「相對、反對」
+root st | 拉丁文 stare「站」
+suf —
+ety 中世紀拉丁文 contrastare「站在對面」，經義大利文、法文在 17 世紀進入英文，先用在藝術上。
+mem 站（st）在對面（contra），差別一目了然。名詞重音在前，動詞重音在後。
+col in contrast to | 與……相比
+col by contrast | 相較之下
+col a sharp contrast | 強烈對比
+syn difference; comparison
+ant similarity
+ex {In contrast} to earlier studies, we found no effect of age. | 與先前的研究相反，我們沒有發現年齡的影響。 | 論文：討論
+ex The cold mornings {contrast} with the hot afternoons here. | 這裡寒冷的早上和炎熱的下午形成對比。 | 日常：天氣
+
+@ dispute
+deck academic-argue
+pos n. / v.
+uk dɪˈspjuːt
+us dɪˈspjuːt
+zh 爭論；糾紛；（動）質疑、反駁
+en a disagreement; to say that something is not true or correct
+pre dis- | 拉丁文 dis-「分開」
+root put | 拉丁文 putare「計算、思考」
+suf —
+ety 拉丁文 disputare「討論、仔細辯論」，13 世紀經古法文進入英文。
+mem 把想法（put）分開（dis）來辯。同根：compute（一起算）、reputation。
+col in dispute | 有爭議的
+col a pay dispute | 薪資糾紛
+col dispute a claim | 反駁一個說法
+syn argument; disagreement; challenge
+ant agreement; accept
+ex Few scholars {dispute} the main findings of this study. | 很少學者質疑這項研究的主要結果。 | 論文：論證
+ex She had a {dispute} with her landlord over the bond. | 她跟房東因為押金起了糾紛。 | 日常：租屋
+
+@ perceive
+deck academic-argue
+pos v.
+uk pəˈsiːv
+us pɚˈsiːv
+zh 察覺；認為；看待
+en to notice something; to understand or think of something in a particular way
+pre per- | 拉丁文 per-「徹底、完全」
+root ceive | 來自拉丁文 capere「拿、抓」（在字中變成 cip、ceive）
+suf —
+ety 拉丁文 percipere「完全抓住、理解」，經古北法文 perceivre 在 13 世紀進入英文。
+mem 完全（per）抓住（ceive）意思。同根：receive、deceive、conceive。名詞 perception。
+col be perceived as | 被看作……
+col perceive a difference | 察覺差異
+col widely perceived | 普遍被認為
+syn notice; see; regard
+ant overlook; miss
+ex Students {perceived} the new system as unfair. | 學生認為新制度不公平。 | 論文：調查結果
+ex Dogs can {perceive} sounds that we can't hear. | 狗能察覺我們聽不到的聲音。 | 日常：動物
+
+@ constant
+deck academic-data
+pos adj. / n.
+uk ˈkɒn.stənt
+us ˈkɑːn.stənt
+zh 持續的；不變的；（名）常數
+en happening all the time; staying the same; (n.) a number that does not change
+pre con- | 拉丁文 con-（加強語氣）
+root st | 拉丁文 stare「站」
+suf -ant | 形容詞字尾
+ety 拉丁文 constans「站得穩的、不變的」（constare），14 世紀經古法文進入英文。
+mem 一直穩穩站著（st）不動，就是不變。副詞 constantly（不斷地）。
+col remain constant | 保持不變
+col constant temperature | 恆溫
+col hold other variables constant | 讓其他變因保持不變
+syn steady; stable; continuous
+ant variable; changing
+ex The temperature was kept {constant} during the experiment. | 實驗期間溫度保持不變。 | 論文：研究方法
+ex The {constant} noise from the road kept me awake. | 馬路上不停的噪音讓我睡不著。 | 日常：居住
+
+@ minimal
+deck academic-data
+pos adj.
+uk ˈmɪn.ɪ.məl
+us ˈmɪn.ə.məl
+zh 極少的；最低限度的
+en very small in amount or degree
+pre —
+root min | 拉丁文 minimus「最小的」（minor「較小的」）
+suf -al | 形容詞字尾
+ety 由 minimum（拉丁文 minimus）加 -al，19 世紀出現。
+mem min 是「小」：minute（極小的）、minor、minimum。
+col minimal effect | 極小的影響
+col minimal cost | 最低成本
+col keep ... to a minimum | 減到最少
+syn slight; negligible; very small
+ant maximal; considerable
+ex The new rule had a {minimal} effect on prices. | 新規定對價格的影響極小。 | 論文：結果
+ex The job needs {minimal} experience, so it's good for backpackers. | 這份工作幾乎不需要經驗，很適合背包客。 | 工作：求職
+
+@ annual
+deck academic-data
+pos adj.
+uk ˈæn.ju.əl
+us ˈæn.ju.əl
+zh 每年的；年度的
+en happening once every year; for a period of one year
+pre —
+root ann | 拉丁文 annus「年」
+suf -al | 形容詞字尾
+ety 後期拉丁文 annualis，14 世紀經古法文進入英文。
+mem ann＝年：anniversary（週年）、annually（每年）。
+col annual growth | 年成長
+col annual report | 年度報告
+col annual leave | 年假（澳洲常用）
+syn yearly
+ant —
+ex {Annual} rainfall in the region has dropped by 10%. | 這個地區的年雨量下降了 10%。 | 論文：數據描述
+ex Full-time workers in Australia get four weeks of {annual} leave. | 澳洲全職員工有四週年假。 | 工作：福利
+
+@ veto
+deck news
+pos n. / v.
+uk ˈviː.təʊ
+us ˈviː.toʊ
+zh 否決；否決權
+en an official right to refuse a decision or law; to refuse to allow something
+pre —
+root —
+suf —
+ety 拉丁文 veto 就是一句話「我禁止」（動詞 vetare），古羅馬護民官用來否決提案；17 世紀進入英文，整個字不拆。
+mem 記成一句拉丁話「我反對！」複數 vetoes。
+col veto a bill | 否決法案
+col use a veto | 行使否決權
+col the power of veto | 否決權
+syn reject; block; ban
+ant approve; pass
+ex The president {vetoed} the bill passed by Congress. | 總統否決了國會通過的法案。 | 新聞：政治
+ex One member's {veto} stopped the UN resolution. | 一個成員國的否決擋下了聯合國決議。 | 新聞：國際
+
+@ coalition
+deck news
+pos n.
+uk ˌkəʊ.əˈlɪʃ.ən
+us ˌkoʊ.əˈlɪʃ.ən
+zh 聯盟；聯合政府
+en a group of parties or countries that agree to work together
+pre co- | 拉丁文 co-「一起」
+root al | 拉丁文 alere「養育、使成長」（alescere「成長」）
+suf -ition | 名詞字尾
+ety 中世紀拉丁文 coalitio，來自 coalescere「一起長成一體」，17 世紀進入英文。
+mem 一起（co）長（al）成一體。同根：coalesce（合併）。澳洲的 the Coalition 指自由黨和國家黨的聯盟。
+col form a coalition | 組成聯盟
+col coalition government | 聯合政府
+col a broad coalition | 廣泛的聯盟
+syn alliance; union; bloc
+ant —
+ex The two parties agreed to form a {coalition} government. | 兩黨同意組成聯合政府。 | 新聞：政治
+ex A {coalition} of charities is asking for more housing support. | 一群慈善團體聯合要求更多住屋補助。 | 新聞：社會
+
+@ deficit
+deck news
+pos n.
+uk ˈdef.ɪ.sɪt
+us ˈdef.ə.sɪt
+zh 赤字；逆差；不足
+en the amount by which money spent is more than money received; a shortage
+pre de- | 拉丁文 de-「離開、減少」
+root fic | 拉丁文 facere「做」（在字中變成 fic）
+suf —
+ety 拉丁文 deficit 原是一句話「它不夠」（deficere「缺少」），18 世紀英文借來當會計用語。
+mem 做（fic）出來的不夠（de）→缺口。同根：deficient、efficient、factory。
+col budget deficit | 預算赤字
+col trade deficit | 貿易逆差
+col reduce the deficit | 減少赤字
+syn shortfall; gap
+ant surplus
+ex The government plans to cut the budget {deficit} next year. | 政府計畫明年減少預算赤字。 | 新聞：經濟
+ex Lack of sleep can cause an attention {deficit} in class. | 睡眠不足會讓上課注意力不足。 | 日常：健康

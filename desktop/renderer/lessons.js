@@ -104,8 +104,9 @@ function pickDialog(k, o) {
 }
 function dialogShelf() {
   if (!DLG?.dialogs.length) return '';
-  return `<section class="shelf ls-cat"><h2>💬 情境對話練習</h2><p class="muted ls-cdesc">一句一句聽對方說什麼，選出最合適的回答，選完會解釋為什麼。練習打電話、面試、請假這些真的會遇到的對話。</p>
-    <div class="ls-list">${DLG.dialogs.map((d) => { const r = P.done['dlg:' + d.id]; return `<button class="ls-item${r ? ' done' : ''}" data-dlg="${esc(d.id)}"><span class="ls-icon">${r ? '✅' : d.icon}</span><span><b>${esc(d.title)}</b><small>${r ? `<span class="done-pill">✓ 已完成</span> 選對 ${r.score}／${r.total}　` : ''}對象：${esc(d.who)}</small></span></button>`; }).join('')}</div></section>`;
+  const nd = DLG.dialogs.filter((d) => P.done['dlg:' + d.id]).length;
+  return fold('dialogs', '💬 情境對話練習', `${nd}／${DLG.dialogs.length} 個`, `<p class="muted ls-cdesc">一句一句聽對方說什麼，選出最合適的回答，選完會解釋為什麼。練習打電話、面試、請假這些真的會遇到的對話。</p>
+    <div class="ls-list">${DLG.dialogs.map((d) => { const r = P.done['dlg:' + d.id]; return `<button class="ls-item${r ? ' done' : ''}" data-dlg="${esc(d.id)}"><span class="ls-icon">${r ? '✅' : d.icon}</span><span><b>${esc(d.title)}</b><small>${r ? `<span class="done-pill">✓ 已完成</span> 選對 ${r.score}／${r.total}　` : ''}對象：${esc(d.who)}</small></span></button>`; }).join('')}</div>`);
 }
 
 // ---------- 聽力小練習：數字聽力、發音分辨（內容在 drills.json，tools/build_drills.py 產生）----------
@@ -139,10 +140,10 @@ function drillHtml() {
 function drillShelf() {
   if (!DRL) return '';
   const r1 = P.done['drill:num'], r2 = P.done['drill:pair'];
-  return `<section class="shelf ls-cat"><h2>🎧 聽力小練習</h2><p class="muted ls-cdesc">到超市、看房子、約時間最常聽錯的就是數字；台灣人也常分不出 ship 和 sheep 這類字。每次 10 題，聽完選答案。</p>
+  return fold('drills', '🎧 聽力小練習', '數字、發音分辨', `<p class="muted ls-cdesc">到超市、看房子、約時間最常聽錯的就是數字；台灣人也常分不出 ship 和 sheep 這類字。每次 10 題，聽完選答案。</p>
     <div class="ls-list"><button class="ls-item${r1 ? ' done' : ''}" data-drill="num"><span class="ls-icon">🔢</span><span><b>數字聽力（全部）</b><small>${r1 ? `<span class="done-pill">✓ 練過</span> 最好 ${r1.score}／10　` : ''}價錢、電話、時間、日期、地址</small></span></button>
     ${DRL.num.cats.map((c) => `<button class="ls-item" data-drill="num" data-drcat="${c.k}"><span class="ls-icon">🔢</span><span><b>只練${esc(c.name)}</b><small>10 題</small></span></button>`).join('')}
-    <button class="ls-item${r2 ? ' done' : ''}" data-drill="pair"><span class="ls-icon">👂</span><span><b>發音分辨</b><small>${r2 ? `<span class="done-pill">✓ 練過</span> 最好 ${r2.score}／10　` : ''}ship／sheep、light／right、think／sink…</small></span></button></div></section>`;
+    <button class="ls-item${r2 ? ' done' : ''}" data-drill="pair"><span class="ls-icon">👂</span><span><b>發音分辨</b><small>${r2 ? `<span class="done-pill">✓ 練過</span> 最好 ${r2.score}／10　` : ''}ship／sheep、light／right、think／sink…</small></span></button></div>`);
 }
 
 async function load() {
@@ -181,11 +182,24 @@ export function catGridHtml(cats) {
   return `<div class="cat-grid">${cats.map((c, i) => `<button class="cat-card" style="--cc:${c.color}" data-lscat="${esc(c.id)}"><span class="cat-no">第 ${i + 1} 類</span><b class="cat-name">${esc(c.name)}</b><span class="cat-bar"><i style="width:${c.total ? (c.done / c.total) * 100 : 0}%"></i></span><span class="cat-n">${c.done} / ${c.total} 課</span></button>`).join('')}</div>`;
 }
 let catJump = null;
+// 教學頁各區塊做成下拉式（預設收起，記住打開的區塊）
+const FOLD = new Set();
+try { for (const k of JSON.parse(localStorage.getItem('ep-lsfold') || '[]')) FOLD.add(k); } catch {}
+function fold(key, head, sub, body) {
+  return `<details class="shelf ls-cat ls-fold" id="ls-cat-${esc(key)}" data-fold="${esc(key)}"${FOLD.has(key) ? ' open' : ''}><summary><span class="ls-fh">${head}</span><span class="ls-fsub">${sub}</span><span class="ls-fcaret" aria-hidden="true">▾</span></summary><div class="ls-fbody">${body}</div></details>`;
+}
+document.addEventListener('toggle', (e) => {
+  const d = e.target;
+  if (!d.matches?.('details[data-fold]')) return;
+  d.open ? FOLD.add(d.dataset.fold) : FOLD.delete(d.dataset.fold);
+  try { localStorage.setItem('ep-lsfold', JSON.stringify([...FOLD])); } catch {}
+}, true);
 export function openCat(id) { open = null; dlg = null; drill = null; rv = null; catJump = id; }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('#lessons-body [data-lscat]');
   if (!b) return;
-  document.getElementById('ls-cat-' + b.dataset.lscat)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const el = document.getElementById('ls-cat-' + b.dataset.lscat);
+  if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 });
 setWriteRender(() => renderLessons());
 export async function renderLessons() {
@@ -206,9 +220,9 @@ export async function renderLessons() {
     ${writeShelf()}
     ${dialogShelf()}
     ${drillShelf()}
-    ${DATA.cats.map((c) => `<section class="shelf ls-cat" id="ls-cat-${esc(c.id)}"><h2>${c.icon} ${esc(c.name)}</h2><p class="muted ls-cdesc">${esc(c.desc)}</p>
-      <div class="ls-list">${c.lessons.map((l) => { const d = P.done[l.id]; return `<button class="ls-item${d ? ' done' : ''}" data-ls="${esc(l.id)}"><span class="ls-icon">${d ? '✅' : l.icon}</span><span><b>${esc(l.title)}</b><small>${d ? `<span class="done-pill">✓ 已完成</span> 測驗 ${d.score}／${d.total}　` : ''}${esc(l.level)}</small></span></button>`; }).join('')}</div></section>`).join('')}`;
-  if (catJump) { const id = catJump; catJump = null; setTimeout(() => document.getElementById('ls-cat-' + id)?.scrollIntoView({ block: 'start' }), 30); }
+    ${DATA.cats.map((c) => fold(c.id, `${c.icon} ${esc(c.name)}`, `${c.lessons.filter((l) => P.done[l.id]).length}／${c.lessons.length} 課`, `<p class="muted ls-cdesc">${esc(c.desc)}</p>
+      <div class="ls-list">${c.lessons.map((l) => { const d = P.done[l.id]; return `<button class="ls-item${d ? ' done' : ''}" data-ls="${esc(l.id)}"><span class="ls-icon">${d ? '✅' : l.icon}</span><span><b>${esc(l.title)}</b><small>${d ? `<span class="done-pill">✓ 已完成</span> 測驗 ${d.score}／${d.total}　` : ''}${esc(l.level)}</small></span></button>`; }).join('')}</div>`)).join('')}`;
+  if (catJump) { const id = catJump; catJump = null; setTimeout(() => { const el = document.getElementById('ls-cat-' + id); if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); } }, 30); }
 }
 
 function renderLesson(box) {

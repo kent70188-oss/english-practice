@@ -104,6 +104,9 @@ export const QUOTES = [
   { q: 'Man is born free; and everywhere he is in chains.', who: 'Jean-Jacques Rousseau', src: '盧梭《社會契約論》第一卷第一章，1762（G. D. H. Cole 英譯）', zh: '人生而自由，卻無處不在枷鎖之中。', bg: '這是《社會契約論》開頭第一句。盧梭想問的是：既然人天生自由，什麼樣的社會規則才算正當？他的答案是人民共同同意的規則。這本書影響了後來的法國大革命。', w: [['born', '出生'], ['everywhere', '到處'], ['chains', '鎖鏈、枷鎖']] },
   { q: 'It is not from the benevolence of the butcher, the brewer, or the baker, that we expect our dinner, but from their regard to their own interest.', who: 'Adam Smith', src: '亞當・斯密《國富論》第一卷第二章，1776', zh: '我們能吃到晚餐，不是因為肉販、釀酒師或麵包師傅心地好，而是因為他們在乎自己的利益。', bg: '亞當・斯密用這個例子說明市場怎麼運作：每個人為了自己賺錢去做別人需要的東西，結果大家都得到好處。這是經濟學最常被引用的句子之一。', w: [['benevolence', '仁慈、善心'], ['butcher', '肉販'], ['interest', '利益']] },
   { q: 'We must cultivate our garden.', who: 'Voltaire', src: '伏爾泰《憨第德》最後一句，1759', zh: '我們得好好耕種自己的園子。', bg: '主角憨第德一路被教導「這是所有可能世界中最好的一個」，卻遇到戰爭、地震和各種災難。最後他不再空談大道理，只說要好好照顧自己的園子，意思是腳踏實地做好眼前的事。', w: [['cultivate', '耕種、培養'], ['garden', '花園、菜園'], ['must', '必須']] },
+  { q: 'We have it in our power to begin the world over again.', who: 'Thomas Paine', src: '潘恩《常識》附錄，1776', zh: '我們有能力讓世界重新開始。', bg: '潘恩主張北美殖民地不必再聽英國國王的，可以自己建立新的國家和制度。這句話鼓勵讀者：歷史不是只能照舊，一般人也能動手改變。', w: [['power', '力量、能力'], ['begin over again', '從頭再來'], ['have it in one\'s power', '有能力做到']] },
+  { q: 'These are the times that try men\'s souls.', who: 'Thomas Paine', src: '潘恩〈美國危機〉第一篇，1776 年 12 月', zh: '這是考驗人心的時刻。', bg: '1776 年冬天，美國獨立軍連吃敗仗、士氣低落。潘恩寫了這篇文章，華盛頓下令讀給士兵聽，鼓勵大家撐過最難的時候。現在英文常用這句形容艱難的時期。', w: [['try', '考驗（這裡不是「嘗試」）'], ['soul', '靈魂、內心'], ['times', '時期、時代']] },
+  { q: 'The world is full of obvious things which nobody by any chance ever observes.', who: 'Arthur Conan Doyle', src: '柯南・道爾《巴斯克維爾的獵犬》第三章，1902', zh: '這世界充滿明顯的事，卻偏偏沒有人注意到。', bg: '福爾摩斯在書裡說這句話，提醒華生：破案靠的常常不是神祕的線索，而是大家都看得到、卻沒仔細看的小地方。', w: [['obvious', '明顯的'], ['by any chance', '碰巧、偶然'], ['observe', '觀察、注意到']] },
 ];
 
 const todayIdx = (skip = 0) => {

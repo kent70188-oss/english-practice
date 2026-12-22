@@ -1830,3 +1830,46 @@ body { font-size: 16.5px; line-height: 1.75; }
 #home-body #home-quote { margin-bottom: 16px; }
 #home-body #home-quote .quote-card { border-radius: 22px; padding: 20px; }
 #hm-news .hm-news { margin-bottom: 16px; border-radius: 22px; padding: 20px; }
+/* 首頁「單字練習」卡 */
+.hm-words .hm-sec-h { margin: 0 0 12px; }
+.hm-wnums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.hm-wnums div { background: var(--bg-soft, rgba(255,255,255,.04)); border-radius: 14px; padding: 12px 8px; text-align: center; }
+.hm-wnums b { display: block; font-size: 26px; line-height: 1.2; color: var(--accent); }
+.hm-wnums span { font-size: 13px; color: var(--muted); }
+.hm-words .hm-go { width: 100%; }
+/* 左右滑的選項列不能上下晃（iOS 會把 overflow-y 當成 auto，底線多 1px 就能上下拖） */
+.pivot, .chips.scroll, .vid-strip, .pod-strip, .ws-tabs, .lib-seg { overflow-y: hidden; overscroll-behavior: contain; }
+.pivot { overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+.pivot::-webkit-scrollbar { display: none; }
+.pivot button { flex: none; white-space: nowrap; }
+.pivot button[aria-selected="true"]::after { bottom: 0; }
+/* 教學頁下拉式區塊 */
+.ls-fold { background: var(--card, #202023); border: 1px solid var(--stroke); border-radius: 18px; padding: 0; margin: 0 0 12px; overflow: hidden; }
+.ls-fold > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 14px 18px; cursor: pointer; }
+.ls-fold > summary::-webkit-details-marker { display: none; }
+.ls-fh { font-size: 18px; font-weight: 700; flex: 1; }
+.ls-fsub { color: var(--text-3, var(--muted)); font-size: 14px; white-space: nowrap; }
+.ls-fcaret { color: var(--muted); transition: transform .2s; }
+.ls-fold[open] .ls-fcaret { transform: rotate(180deg); }
+.ls-fbody { padding: 0 14px 14px; }
+.ls-fold .ls-cdesc { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .ls-fcaret { transition: none; } }
+/* 手機上所有分頁、選項按鈕至少 44px 高，好按 */
+@media (max-width: 760px) {
+  .seg button, .pivot button, .lsub button, .chip, [data-lsub], .pod-strip button, .vid-strip button { min-height: 44px; }
+  .hm-link { min-height: 44px; padding: 0 6px; display: inline-flex; align-items: center; }
+}
+/* 閱讀：文章預覽圖、經典好書書封 */
+.rd-list .vid-thumb img.rd-cov { object-fit: cover; filter: saturate(.9); }
+.bk-card { display: grid; grid-template-columns: 76px 1fr; column-gap: 14px; row-gap: 4px; align-content: start; }
+.bk-card > :not(.bk-cover) { grid-column: 2; }
+.bk-cover { grid-column: 1; grid-row: 1 / span 4; align-self: start; width: 76px; aspect-ratio: 3 / 4.2; border-radius: 6px 10px 10px 6px; position: relative; overflow: hidden;
+  background: linear-gradient(155deg, hsl(var(--bh) 45% 42%), hsl(calc(var(--bh) + 25) 50% 24%)); box-shadow: inset 5px 0 0 rgba(0,0,0,.22), 0 4px 12px rgba(0,0,0,.28);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+.bk-cover i { font-style: normal; font-size: 32px; font-weight: 700; line-height: 1; font-family: "Noto Serif TC", "Songti TC", serif; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.bk-cover small { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: 9px !important; opacity: .85 !important; padding: 0 4px; line-height: 1.2; }
+@media (max-width: 760px) {
+  .ws-run-modes { flex-wrap: wrap; overflow: visible; justify-content: center; }
+  .ws-mode { height: auto; min-height: 44px; padding: 0 16px; border-radius: 22px; font-size: 15px; }
+  .m-lgroups button { min-height: 44px; }
+}

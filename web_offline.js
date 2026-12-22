@@ -58,13 +58,6 @@ async function downloadPack(p, { quiet = false, refresh = false } = {}) {
   if (quiet) return !stopped;
   if (!stopped && job.fail) alert(`「${p.name}」有 ${job.fail} 個檔案沒下載成功，可以再按一次「繼續下載」補齊。`);
 }
-async function removePack(p) {
-  if (!confirm(`要刪掉手機裡的「${p.name}」嗎？刪掉後沒網路就不能用，有網路時一樣可以正常使用。`)) return;
-  const c = await caches.open(OFF);
-  await Promise.all(p.files.map((f) => c.delete(dataUrl(f))));
-  haveCache = null;
-  render();
-}
 function progress() {
   const el = $('#off-prog');
   if (el) el.textContent = `${job.done}／${job.total}${job.fail ? `（${job.fail} 個失敗）` : ''}`;
@@ -84,37 +77,56 @@ async function render() {
   }
   const have = await haveSet();
   const est = (await navigator.storage?.estimate?.().catch(() => null)) || null;
-  box.innerHTML = `<p class="muted off-note">App 本身已經存在手機裡，沒有網路也能打開每一頁、做單字測驗、看教學。下面這些資料比較大，想在沒網路的地方（農場、飛機上）用，就先在有 Wi-Fi 時下載。Podcast 的集數在聽力頁每一集的「⬇ 離線」下載。</p>
-    ${m.packs.map((p) => {
-      const got = p.files.filter((f) => have.has(dataUrl(f))).length;
-      const all = got === p.files.length;
-      const running = job.pack === p.id;
-      return `<div class="off-pack" data-pack="${p.id}">
-        <div class="off-info"><b>${esc(p.name)}</b><small>${esc(p.desc)}・${mb(p.bytes)}</small>
-          <span class="off-state">${running ? `下載中 <span id="off-prog">${job.done}／${job.total}</span>` : all ? '<span class="done-pill">✓ 已下載</span>' : got ? `已下載 ${got}／${p.files.length}` : '還沒下載'}</span>
+  box.innerHTML = `<p class="muted off-note">App 本身已經存在手機裡，沒有網路也能打開每一頁、做單字測驗、看教學。離線資料比較大，想在沒網路的地方（農場、飛機上）用，就先在有 Wi-Fi 時下載。Podcast 的集數在聽力頁每一集的「⬇ 離線」下載。</p>
+    ${(() => {
+      const tot = m.packs.reduce((n, p) => n + p.files.length, 0);
+      const got = m.packs.reduce((n, p) => n + p.files.filter((f) => have.has(dataUrl(f))).length, 0);
+      const all = got === tot;
+      const running = !!job.pack || allRun;
+      const cur = m.packs.find((p) => p.id === job.pack);
+      return `<div class="off-pack off-all">
+        <div class="off-info"><b>全部離線資料</b><small>字典、單字發音、例句語音、考卷、逐字稿等・共 ${mb(m.packs.reduce((a, p) => a + p.bytes, 0))}</small>
+          <span class="off-state">${running ? `下載中${cur ? `：${esc(cur.name)}` : ''} <span id="off-prog">${job.done}／${job.total}</span>` : all ? '<span class="done-pill">✓ 全部下載好了</span>' : got ? `已下載 ${Math.floor((got / tot) * 100)}%` : '還沒下載'}</span>
           ${running ? `<span class="off-bar" id="off-bar"><i style="width:${(job.done / Math.max(1, job.total)) * 100}%"></i></span>` : ''}</div>
-        <div class="off-btns">${running ? '<button class="btn subtle sm" data-off="stop">停止</button>'
-          : `${all ? '' : `<button class="btn ${got ? '' : 'accent'} sm" data-off="get" ${job.pack ? 'disabled' : ''}>${got ? '繼續下載' : '下載'}</button>`}${got ? '<button class="btn subtle sm" data-off="del">刪除</button>' : ''}`}</div>
+        <div class="off-btns">${running ? '<button class="btn subtle" data-off="stop">停止</button>'
+          : `${all ? '' : `<button class="btn accent big" data-off="get">${got ? '繼續全部下載' : '全部下載'}</button>`}${got ? '<button class="btn subtle" data-off="del">全部刪除</button>' : ''}`}</div>
       </div>`;
-    }).join('')}
+    })()}
     <label class="off-auto"><input type="checkbox" id="off-auto" ${autoOn() ? 'checked' : ''}> 打開 App 時自動下載、更新上面所有資料<small class="muted">有網路就會在背景慢慢下載，下次打開會接著下載；會用到行動數據（全部約 ${mb(m.packs.reduce((a, p) => a + p.bytes, 0))}），用流量計費的話可以先關掉、在有 Wi-Fi 時再打開。</small></label>
     ${est ? `<p class="muted off-note">這個 App 目前用了手機 ${mb(est.usage || 0)} 的空間${est.quota ? `（最多可以用約 ${mb(est.quota)}）` : ''}。</p>` : ''}`;
   if (job.pack) progress();
 }
 
+let allRun = false;
+async function downloadAll() {
+  allRun = true; job.stop = false;
+  let fail = 0;
+  try {
+    for (const p of manifest.packs) {
+      if (job.stop) break;
+      await downloadPack(p, { quiet: true });
+      fail += job.fail || 0;
+    }
+  } finally { allRun = false; await render(); }
+  if (!job.stop && fail) alert(`有 ${fail} 個檔案沒下載成功，可以再按一次「繼續全部下載」補齊。`);
+}
+async function removeAll() {
+  if (!confirm('要刪掉手機裡所有離線資料嗎？刪掉後沒網路就不能用，有網路時一樣可以正常使用。')) return;
+  const c = await caches.open(OFF);
+  await Promise.all(manifest.packs.flatMap((p) => p.files.map((f) => c.delete(dataUrl(f)))));
+  haveCache = null;
+  render();
+}
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-off]');
-  if (!b || !b.closest('#off-box')) return;
-  const p = manifest?.packs.find((x) => x.id === b.closest('[data-pack]').dataset.pack);
-  if (!p) return;
+  if (!b || !b.closest('#off-box') || !manifest) return;
   if (b.dataset.off === 'get') {
-    // 先讓按鈕馬上有反應，iPhone 讀已存清單要幾秒
     b.disabled = true;
     b.textContent = '準備中…';
-    downloadPack(p).catch((err) => ((job.pack = null), render(), alert('下載失敗：' + (err?.message || err))));
+    downloadAll().catch((err) => ((job.pack = null), (allRun = false), render(), alert('下載失敗：' + (err?.message || err))));
   }
   if (b.dataset.off === 'stop') (job.stop = true), (b.disabled = true);
-  if (b.dataset.off === 'del') removePack(p);
+  if (b.dataset.off === 'del') removeAll();
 });
 
 // ---------- 打開 App 自動下載（預設開啟，設定頁可以關） ----------

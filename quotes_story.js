@@ -515,6 +515,21 @@ export const STORIES = {
     ['He wrote Candide partly after the great Lisbon earthquake of 1755, which killed tens of thousands of people.', '他寫《憨第德》的原因之一，是 1755 年里斯本大地震，那次地震死了好幾萬人。'],
     ['The book laughs at people who say that everything that happens is for the best.', '這本書嘲笑那些說「發生的一切都是最好的安排」的人。'],
   ] },
+  'We have it in our power to begin the world over again': { book: 'common-sense', s: [
+    ['Thomas Paine was born in England and moved to America in 1774.', '潘恩在英國出生，1774 年搬到美洲。'],
+    ['In January 1776 he published Common Sense, a short book written in plain language.', '1776 年 1 月，他出版了用淺白文字寫的小書《常識》。'],
+    ['It was read aloud in homes and taverns and helped many colonists support independence.', '這本書在家裡和酒館被大聲朗讀，讓許多殖民地居民轉而支持獨立。'],
+  ] },
+  'These are the times that try men': { s: [
+    ['In December 1776 the American army had lost several battles and many soldiers wanted to go home.', '1776 年 12 月，美國軍隊打了好幾場敗仗，很多士兵想回家。'],
+    ['Thomas Paine wrote The American Crisis to give them hope.', '潘恩寫了〈美國危機〉來給他們希望。'],
+    ['George Washington had it read to his troops shortly before they crossed the Delaware River and won at Trenton.', '華盛頓在部隊渡過德拉瓦河、打贏特倫頓之戰前不久，讓人把這篇文章讀給士兵聽。'],
+  ] },
+  'The world is full of obvious things': { book: 'baskervilles', s: [
+    ['Arthur Conan Doyle was a Scottish doctor who became famous for his Sherlock Holmes stories.', '柯南・道爾是蘇格蘭醫生，因為福爾摩斯系列故事而成名。'],
+    ['He brought Holmes back in The Hound of the Baskervilles, which first appeared in a magazine in 1901 and 1902.', '他在《巴斯克維爾的獵犬》裡讓福爾摩斯回歸，這部小說在 1901 到 1902 年先在雜誌連載。'],
+    ['Holmes says this line to show that careful looking matters more than clever guessing.', '福爾摩斯說這句話，是要說明仔細觀察比聰明的猜測更重要。'],
+  ] },
 };
 
 export const storyOf = (q) => {

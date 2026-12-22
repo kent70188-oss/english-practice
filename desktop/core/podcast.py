@@ -61,7 +61,12 @@ FEEDS = [
     {"id": "bbc-vocab", "group": "bbc", "name": "BBC Learning English Vocabulary（單字片語短課）", "level": "初中級", "url": "itunes-search:Learning English Vocabulary BBC|vocabulary"},
     {"id": "bbc-conv", "group": "bbc", "name": "BBC Learning English Conversations（日常會話）", "level": "中級", "url": "itunes-search:Learning English Conversations BBC|conversations"},
     {"id": "bbc-easy", "group": "bbc", "name": "BBC Learning Easy English（短、簡單）", "level": "初級", "url": "itunes-search:Learning Easy English BBC|easy english"},
-    {"id": "ted-daily", "group": "general", "name": "TED Talks Daily（TED 演講，每個平日一則）", "level": "中高級", "url": "itunes:160904630|TED Talks Daily|ted talks daily"},
+    {"id": "nat-upfirst", "group": "native", "name": "NPR Up First（美國每日新聞重點，約 15 分鐘）", "level": "母語", "url": "itunes-search:Up First NPR|up first"},
+    {"id": "nat-globalnews", "group": "native", "name": "BBC Global News Podcast（國際新聞，約 30 分鐘）", "level": "母語", "url": "itunes-search:Global News Podcast BBC World Service|global news podcast"},
+    {"id": "nat-planetmoney", "group": "native", "name": "NPR Planet Money（用故事講經濟）", "level": "母語", "url": "itunes-search:Planet Money NPR|planet money"},
+    {"id": "nat-hiddenbrain", "group": "native", "name": "Hidden Brain（心理學、人的行為）", "level": "母語", "url": "itunes-search:Hidden Brain Shankar Vedantam|hidden brain"},
+    {"id": "nat-freakonomics", "group": "native", "name": "Freakonomics Radio（經濟學看日常生活）", "level": "母語", "url": "itunes-search:Freakonomics Radio|freakonomics radio"},
+    {"id": "ted-daily", "group": "native", "name": "TED Talks Daily（TED 演講，每個平日一則）", "level": "中高級", "url": "itunes:160904630|TED Talks Daily|ted talks daily"},
     {"id": "curious", "group": "general", "name": "English Learning for Curious Minds（有趣的世界知識）", "level": "中高級", "url": "itunes:1489301603|English Learning for Curious Minds|curious minds"},
     {"id": "send7", "group": "general", "name": "Simple English News Daily（7 分鐘簡易英文新聞）", "level": "中級", "url": "itunes-search:Simple English News Daily SEND7|simple english news"},
     {"id": "allears", "group": "general", "name": "All Ears English（美式日常會話）", "level": "中高級", "url": "itunes-search:All Ears English Podcast|all ears english"},
@@ -88,7 +93,7 @@ FEEDS = [
     {"id": "tofluency", "group": "general", "name": "To Fluency Podcast: English with Jack", "level": "中級", "url": "itunes:1561068311|To Fluency|fluency"},
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
 ]
-GROUPS = {"general": "英語 Podcast", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}
+GROUPS = {"general": "英語 Podcast", "native": "母語人士節目", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}
 
 
 def resolve_url(http, spec):

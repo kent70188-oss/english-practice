@@ -1,0 +1,32 @@
+ski|I'd never been on skis before I came to Thredbo. || 來 Thredbo 之前我從來沒穿過滑雪板。
+snowboard|Most of my workmates prefer a snowboard to skis. || 我大部分同事比較喜歡單板，不喜歡雙板。
+boot|Your boots should feel tight but not painful. || 雪靴應該要感覺緊緊的，但不會痛。
+helmet|Everyone in the kids' lesson must wear a helmet. || 兒童課的每個人都一定要戴安全帽。
+goggles|My goggles fogged up, so I couldn't see a thing. || 我的護目鏡起霧了，什麼都看不到。
+glove|I lost one glove on the lift this morning. || 今天早上我在纜車上掉了一隻手套。
+lift|The lift opens at 8:30, so get there early. || 纜車八點半開，早點去。
+pass|Staff get a free season pass for the whole mountain. || 員工可以免費拿到整座山的季票。
+slope|Stay on the easy slope until you can stop properly. || 在你能好好停下來之前，先待在簡單的雪道。
+beginner|This area is for beginners only. || 這一區只給初學者用。
+summit|On a clear day you can see for miles from the summit. || 天氣晴朗的時候，從山頂可以看得很遠。
+snow|We got thirty centimetres of fresh snow last night. || 昨晚下了三十公分的新雪。
+blizzard|All the lifts stopped because of the blizzard. || 因為暴風雪，所有纜車都停了。
+visibility|Visibility is poor today, so ski slowly. || 今天能見度很差，滑慢一點。
+icy|The path to the staff carpark is icy in the morning. || 早上往員工停車場的路很滑。
+freezing|It was freezing at the top, about minus ten. || 山頂冷到不行，大概零下十度。
+rental|I work at the rental counter, fitting skis and boots. || 我在租借櫃檯工作，幫客人配雪板和雪靴。
+size|What size shoe do you usually wear? || 你平常穿幾號的鞋子？
+adjust|Let me adjust your bindings so they release safely. || 我幫你調整固定器，讓它能安全鬆開。
+instructor|Our instructor taught us how to stop on day one. || 我們的教練第一天就教我們怎麼停下來。
+lesson|The group lesson starts at ten near the lodge. || 團體課十點在山屋旁邊開始。
+patrol|Call ski patrol if you see someone who's hurt. || 看到有人受傷就打給雪場巡邏隊。
+injury|A knee injury ended her season early. || 膝蓋受傷讓她的雪季提早結束。
+knee|Bend your knees and keep your weight forward. || 膝蓋彎曲，重心往前。
+closed|The top run is closed because of strong winds. || 最上面的雪道因為強風關閉了。
+trail|Follow the green signs to stay on the easy trail. || 跟著綠色標示走，就會留在簡單的路線上。
+lodge|We had hot chips at the lodge during our break. || 休息時間我們在山屋吃熱薯條。
+fireplace|Guests love sitting by the fireplace after skiing. || 客人很喜歡滑完雪坐在壁爐旁邊。
+accommodation|The job comes with cheap staff accommodation. || 這份工作附便宜的員工宿舍。
+shuttle|The first shuttle up the mountain leaves at seven. || 第一班上山接駁車七點出發。
+shift|My shift finishes when the last lift closes. || 最後一班纜車關了我才下班。
+uniform|Your uniform jacket is warm, so wear it outside. || 制服外套很保暖，出去外面要穿。

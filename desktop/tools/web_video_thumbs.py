@@ -8,6 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+READ = ["voa-asitis", "voa-science", "voa-words", "voa-teacher"]  # 要跟 app.js 的 READ_FEEDS 一樣
 FEEDS = ["voa-minute", "voa-movies", "voa-grammar-tv", "voa-pron"]  # 要跟 app.js 的 VIDEO_FEEDS 一樣
 
 
@@ -35,6 +36,39 @@ def covers(root):
             print(f"{fid}：封面縮圖失敗（{e.__class__.__name__}）")
     cf.write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"節目封面：新做 {n} 張，共 {len(idx)} 張")
+
+
+def read_thumbs(root, limit=80):
+    """閱讀頁文章的預覽圖：RSS 每篇只有節目封面，所以去文章網頁讀 og:image 的網址（只記網址、不存圖檔）"""
+    import re
+    import urllib.request
+    f = root / "podcast" / "read-thumbs.json"
+    idx = json.loads(f.read_text("utf-8")) if f.exists() else {}
+    n = tried = 0
+    for fid in READ:
+        p = root / "podcast" / f"{fid}.json"
+        if not p.exists():
+            continue
+        for ep in json.loads(p.read_text("utf-8")).get("episodes", [])[:30]:
+            url, link = ep.get("audio") or "", ep.get("link") or ""
+            if not url or not link.startswith("https://learningenglish.voanews.com/") or url in idx:
+                continue
+            if tried >= limit:
+                break
+            tried += 1
+            try:
+                req = urllib.request.Request(link, headers={"User-Agent": "Mozilla/5.0 english-practice"})
+                html = urllib.request.urlopen(req, timeout=20).read(300000).decode("utf-8", "replace")
+                m = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', html) or re.search(r'<meta[^>]+content="([^"]+)"[^>]+property="og:image"', html)
+                img = m.group(1) if m else ""
+                # VOA 圖片網址可以指定寬度：改成 w320 比較省流量
+                img = re.sub(r"_w\d+(_r\d+)?(_\w+)?\.(jpg|png)$", r"_w320_r1.\3", img)
+                idx[url] = img
+                n += 1
+            except Exception as e:  # noqa: BLE001
+                print(f"{fid}：讀不到文章圖片 {link[-30:]}（{e.__class__.__name__}）")
+    f.write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    print(f"閱讀預覽圖：新找到 {n} 張，共 {len(idx)} 張")
 
 
 def main():
@@ -72,6 +106,7 @@ def main():
                 print(f"{fid}：截圖失敗 {url[-40:]}（{e.__class__.__name__}）")
     idx_f.write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), "utf-8")
     covers(root)
+    read_thumbs(root)
     print(f"影片預覽圖：新做 {done} 張，失敗 {fail} 張，共 {len(idx)} 張")
 
 

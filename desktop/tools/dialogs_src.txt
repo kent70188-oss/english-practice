@@ -593,3 +593,19 @@ O: Yes, please. People leave all sorts in there. Anything valuable, bring it to 
 R: *Will do. What time is morning tea? || 好的。早茶時間是幾點？ || When I eat? || I'm hungry now. || morning tea 是澳洲上午十點左右的休息時間，問這個很正常。
 O: Around ten thirty. There's tea and biscuits in the kitchen. Help yourself. || 大概十點半，廚房有茶和餅乾，自己拿。
 R: *Lovely, thank you. I'll get started then. || 太好了，謝謝。那我開始囉。 || OK bye. || Finally. || Lovely 是澳洲和英國常用的「太好了」，很適合這種場合。
+
+=== car-service|把車開去保養廠|🚗|技師 Dave
+你買的二手車開起來有怪聲，開去附近的保養廠請技師看看。
+
+O: G'day, what can I do for you? || 你好，有什麼需要幫忙的？
+R: *Hi, my car's making a strange noise when I brake. Could you have a look? || 嗨，我的車煞車時有怪聲，可以幫我看看嗎？ || Car broken. Fix. || My car is sick. || 清楚說出問題在什麼時候發生（煞車時），技師比較好判斷。
+O: Sure. Is it a squeak or more of a grinding sound? || 好啊。是吱吱聲，還是比較像磨擦的聲音？
+R: *More like grinding, and it's getting louder. || 比較像磨擦聲，而且越來越大聲。 || It is a sound. || I don't know, you listen. || 盡量描述聲音的種類和變化，對方問選擇題就挑一個回答。
+O: Sounds like your brake pads might be worn out. I'll need to check. Can you leave it with us today? || 聽起來可能是煞車來令片磨光了，我要檢查一下。今天可以把車留在這裡嗎？
+R: *Yes, that's fine. Could you give me a quote before you do any work? || 可以。動工之前可以先給我報價嗎？ || Do everything, I pay. || No, I need my car. || 先要報價（quote）再決定修不修，可以避免帳單嚇到你。
+O: No worries. I'll call you once I've had a look. What's the best number? || 沒問題，我看完會打給你。打哪個號碼最好？
+R: *It's 0412 345 678. Roughly how long will it take? || 0412 345 678。大概要多久？ || My number is secret. || Phone. || 留電話，順便問時間，才能安排行程。
+O: Should be ready by about four, if we've got the parts. || 有零件的話，大概四點可以好。
+R: *Great. And is the car still safe to drive in the meantime? || 太好了。那在這之前車子還能安全開嗎？ || Four is late. || OK whatever. || 煞車有問題時問清楚安不安全很重要；in the meantime＝在這段期間。
+O: I wouldn't drive it far until we've fixed the brakes, to be honest. || 老實說，煞車修好之前我不建議開遠。
+R: *Good to know. Thanks, Dave. I'll wait for your call. || 了解，謝謝你 Dave，我等你電話。 || You're lying. || Bye bye car. || 收到建議後道謝並確認下一步，對話就完整了。

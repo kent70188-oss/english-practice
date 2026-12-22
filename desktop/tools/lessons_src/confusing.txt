@@ -661,3 +661,28 @@ TIP: 問自己：是在說「旁邊有沒有人」（alone），還是「心裡�
 Q: 「我一個人去看電影」 || *I went to the movies alone. || I went to the movies lonely. || I went to the movies lonelily. || 單獨用 alone。
 Q: 「剛搬來時我覺得很寂寞」 || *I felt lonely when I first moved here. || I felt alone person when I first moved here. || I felt lone when I first moved here. || 寂寞用 lonely。
 Q: 想委婉說需要自己的空間？ || *I need some time to myself. || Leave me alone! || Go away! || Leave me alone 語氣很強。
+
+=== rise-raise|rise 和 raise|📈|初中級
+兩個字都跟「上升」有關，但用法不一樣：rise 是自己上升（後面不接受詞），raise 是把某個東西提高、舉起（後面一定要接受詞）。
+
+## rise：自己升起、上漲（不及物）
+三態：rise → rose → risen。
+> The sun rises at 6 a.m. in summer. || 夏天太陽早上六點升起。
+> Prices have risen a lot this year. || 今年物價漲了很多。
+
+## raise：提高、舉起、養育（及物）
+三態：raise → raised → raised。
+> Please raise your hand if you have a question. || 有問題請舉手。
+> The landlord wants to raise the rent. || 房東想漲房租。
+> She was raised in Taichung. || 她在台中長大。
+
+## 名詞也不同
+a pay rise（英式、澳洲：加薪）／a raise（美式：加薪）；a rise in prices（物價上漲）。
+> I asked my boss for a pay rise. || 我向老闆要求加薪。
+
+!: 澳洲和英國說 pay rise，美國說 raise。兩種都聽得懂，但在澳洲工作用 pay rise 比較道地。
+
+TIP: 問自己：後面有沒有「被提高的東西」？有就用 raise，沒有就用 rise。
+Q: 「房租漲了」 || *The rent has risen. || The rent has raised. || The rent has rose. || 房租自己漲，用 rise，完成式 risen。
+Q: 「請舉手」 || *Please raise your hand. || Please rise your hand. || Please rose your hand. || 把手舉起來，用 raise。
+Q: 在澳洲說「加薪」比較道地的是？ || *a pay rise || a pay raise up || a salary rising || 澳洲、英國說 pay rise。
