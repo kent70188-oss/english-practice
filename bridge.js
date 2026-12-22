@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.9.0（手機版 12/23 00:51 更新）';
+const VERSION = '3.9.0（手機版 12/23 05:16 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -39,9 +39,77 @@ const write = (k, v) => {
 };
 const NO = (what) => Promise.reject(new Error(`手機版沒有「${what}」，請用電腦版。`));
 const cacheJ = new Map();
-async function getJSON(path, fallback) {
+// 壓縮過的資料（字典、單字例句：path.gz）。舊手機（iOS 16.4 以前）沒有內建解壓縮，用下面的 inflate
+async function getGz(url) {
+  const r = await fetch(url + '.gz').catch(() => null);
+  if (!r?.ok) return fetch(url); // 還沒換成壓縮檔，或沒網路時手機裡存的是以前那份
+  const b = new Uint8Array(await r.arrayBuffer());
+  if (b[0] !== 0x1f || b[1] !== 0x8b) return new Response(b); // 伺服器已經先解開了
+  if (window.DecompressionStream) return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip')));
+  return new Response(inflate(b.subarray(10), new DataView(b.buffer).getUint32(b.length - 4, true)));
+}
+// 最簡單的 deflate 解壓縮（RFC 1951）；size＝解開後的大小
+function inflate(src, size) {
+  const out = new Uint8Array(size);
+  let pos = 0, bit = 0, o = 0;
+  const bits = (n) => { let v = 0; for (let i = 0; i < n; i++) { v |= ((src[pos] >> bit) & 1) << i; if (++bit === 8) (bit = 0), pos++; } return v; };
+  const table = (lens) => { // 每種長度有幾個碼、依序是哪些符號
+    const count = new Uint16Array(16), offs = new Uint16Array(16), sym = new Uint16Array(lens.length);
+    for (const l of lens) count[l]++;
+    count[0] = 0;
+    for (let i = 1; i < 16; i++) offs[i] = offs[i - 1] + count[i - 1];
+    lens.forEach((l, i) => { if (l) sym[offs[l]++] = i; });
+    return { count, sym };
+  };
+  const decode = ({ count, sym }) => {
+    let code = 0, first = 0, index = 0;
+    for (let l = 1; l < 16; l++) {
+      code |= bits(1);
+      if (code - count[l] < first) return sym[index + code - first];
+      index += count[l]; first = (first + count[l]) << 1; code <<= 1;
+    }
+    throw new Error('壓縮檔壞了');
+  };
+  const LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+  const LX = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  const DB = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+  for (let last = 0; !last;) {
+    last = bits(1);
+    const type = bits(2);
+    if (type === 0) {
+      if (bit) (bit = 0), pos++;
+      const n = src[pos] | (src[pos + 1] << 8);
+      out.set(src.subarray(pos + 4, pos + 4 + n), o); pos += 4 + n; o += n;
+      continue;
+    }
+    let lit, dist;
+    if (type === 1) {
+      lit = table(Array.from({ length: 288 }, (_, i) => (i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8)));
+      dist = table(Array(30).fill(5));
+    } else {
+      const nl = bits(5) + 257, nd = bits(5) + 1, nc = bits(4) + 4, cl = Array(19).fill(0), lens = [];
+      for (let i = 0; i < nc; i++) cl[[16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15][i]] = bits(3);
+      const ct = table(cl);
+      while (lens.length < nl + nd) {
+        const s = decode(ct);
+        if (s < 16) { lens.push(s); continue; }
+        const v = s === 16 ? lens[lens.length - 1] : 0;
+        for (let n = s === 16 ? 3 + bits(2) : s === 17 ? 3 + bits(3) : 11 + bits(7); n > 0; n--) lens.push(v);
+      }
+      lit = table(lens.slice(0, nl)); dist = table(lens.slice(nl));
+    }
+    for (let s = decode(lit); s !== 256; s = decode(lit)) {
+      if (s < 256) { out[o++] = s; continue; }
+      const n = LB[s - 257] + bits(LX[s - 257]), d = decode(dist), back = DB[d] + bits(d < 4 ? 0 : (d >> 1) - 1);
+      for (let i = 0; i < n; i++, o++) out[o] = out[o - back];
+    }
+  }
+  return out;
+}
+window.EP_GZ = getGz;
+async function getJSON(path, fallback, get = fetch) {
   if (cacheJ.has(path)) return cacheJ.get(path);
-  const p = fetch(DATA + path)
+  const p = get(DATA + path)
     .then((r) => (r.ok ? r.json() : fallback === undefined ? Promise.reject(new Error('找不到資料')) : fallback))
     .catch((e) => {
       cacheJ.delete(path);
@@ -63,7 +131,7 @@ async function sha16(s) {
 
 // ---------- 離線字典（依前兩個字母分檔） ----------
 const dkey = (w) => (w.slice(0, 2) + '__').slice(0, 2).replace(/[^a-z]/g, '_');
-const shard = (kind, w) => getJSON(`dict/${kind}-${dkey(w)}.json`, {});
+const shard = (kind, w) => getJSON(`dict/${kind}-${dkey(w)}.json`, {}, getGz);
 const glossText = (zh) => {
   if (!zh?.length) return '';
   return zh[0].text.split(/[;；,，]/).map((x) => x.trim()).filter(Boolean).slice(0, 2).join('、').slice(0, 40);
@@ -158,7 +226,7 @@ async function onlineLookup(w) {
   write('dict-online', ks.length > 600 ? Object.fromEntries(ks.slice(-400).map((k) => [k, all[k]])) : all);
   return entry;
 }
-const index = () => getJSON('dict/index.json', []); // [字, 簡短中文, kind, 有級數, 中文]
+const index = () => getJSON('dict/index.json', [], getGz); // [字, 簡短中文, kind, 有級數, 中文]
 async function searchWords(q, limit = 60) {
   q = (q || '').trim().toLowerCase();
   if (!q) return [];
@@ -254,7 +322,7 @@ function loadKnownBase() {
       await s2tReady;
       const app = ['lessons.json', 'dialogs.json', 'scenes.json'];
       for (const f of app) walkKnown(await fetch(f).then((r) => r.json()).catch(() => null));
-      walkKnown(await getJSON('v7000_ex.json', {}).catch(() => ({})));
+      walkKnown(await getJSON('v7000_ex.json', {}, getGz).catch(() => ({})));
       // 下載到手機（或看過）的逐字稿
       try {
         for (const name of await caches.keys()) {

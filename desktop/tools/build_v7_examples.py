@@ -5,6 +5,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from core import gzjson  # noqa: E402
+
 data = Path(sys.argv[1])
 words = json.loads(Path(sys.argv[2]).read_text("utf-8"))
 corpus = json.loads((data / "corpus.json").read_text("utf-8"))
@@ -77,10 +80,10 @@ for x in words:
     if got:
         out[x["w"]] = got
 # 已經翻好的中文（build_web_data.py --zh 慢慢翻）放在第 3 欄
-zh = json.loads((data / "v7000_zh.json").read_text("utf-8")) if (data / "v7000_zh.json").exists() else {}
+zh = gzjson.read(data / "v7000_zh.json", {})
 for v in out.values():
     for e in v:
         if e[1] in zh:
             e.append(zh[e[1]])
-(data / "v7000_ex.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), "utf-8")
-print(f"有考古題例句的字：{len(out)}／{len(words)}，檔案 {(data / 'v7000_ex.json').stat().st_size // 1024} KB")
+gzjson.write(data / "v7000_ex.json", out)
+print(f"有考古題例句的字：{len(out)}／{len(words)}，檔案 {(data / 'v7000_ex.json.gz').stat().st_size // 1024} KB")

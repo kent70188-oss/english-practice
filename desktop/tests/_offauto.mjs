@@ -16,7 +16,7 @@ await page.evaluate(() => navigator.serviceWorker.ready); await page.reload();
 let st = [];
 for (let i = 0; i < 60; i++) {
   await page.waitForTimeout(1000);
-  st = await page.evaluate(async () => { const c = await caches.open('ep-offline'); const k = (await c.keys()).map((r) => r.url); return [k.filter((u) => /\/data\/(catalog|corpus|v7000_ex)\.json/.test(u)).length, k.filter((u) => /\/data\/dict\//.test(u)).length]; });
+  st = await page.evaluate(async () => { const c = await caches.open('ep-offline'); const k = (await c.keys()).map((r) => r.url); return [k.filter((u) => /\/data\/(catalog|corpus|v7000_ex)\.json(\.gz)?$/.test(u)).length, k.filter((u) => /\/data\/dict\//.test(u)).length]; });
   if (st[0] >= 3 && st[1] > 100) break;
 }
 console.log('自動下載：基本資料', st[0], '字典檔', st[1]);

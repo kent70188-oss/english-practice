@@ -207,11 +207,11 @@ def ex_zh(b, out: Path, log, minutes=15):
     再寫進 v7000_ex.json 每一句的第 3 欄。"""
     import re
 
-    from core import translate
+    from core import gzjson, s2t, translate
 
     start = time.time()
     exf, zf = out / "v7000_ex.json", out / "v7000_zh.json"
-    ex, zh = load(exf, {}), load(zf, {})
+    ex, zh = gzjson.read(exf, {}), gzjson.read(zf, {})
     todo = sorted({e[1] for v in ex.values() for e in v if len(e) > 1 and e[1] not in zh})
     got = 0
     for i in range(0, len(todo), 20):
@@ -228,13 +228,13 @@ def ex_zh(b, out: Path, log, minutes=15):
                 zh[en] = z.strip()
                 got += 1
         time.sleep(2)
-    if got:
-        dump(zf, zh)
+    if got or zf.exists():
+        gzjson.write(zf, s2t.deep(zh))
     for v in ex.values():
         for e in v:
             if len(e) > 1 and e[1] in zh:
                 e[2:] = [zh[e[1]]]
-    dump(exf, ex)
+    gzjson.write(exf, s2t.deep(ex))
     log(f"例句翻譯：這次 {got} 句，還剩 {len(todo) - got} 句")
 
 

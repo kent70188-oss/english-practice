@@ -24,7 +24,8 @@
 | `data/corpus.json` 裡的 `ocr: true` | 掃描版考卷用 tesseract 文字辨識產生的題庫（`desktop/tools/ocr_corpus.mjs`），電腦版也會下載這幾筆。 |
 | `data/podcast/ai.json` | 哪些集數 AI 對好時間（sync）／AI 聽寫（ai）。 |
 | `data/words/` | 單字真人發音（維基共享資源），`index.json` 是索引。 |
-| `data/dict/` | 字典。 |
+| `data/dict/*.json.gz` | 字典（`desktop/tools/build_web_dict.py` 產生）。 |
+| `data/v7000_ex.json.gz`、`v7000_zh.json.gz` | 7000 單字的考古題例句和中文。壓縮檔用 `desktop/core/gzjson.py` 讀寫，App 用 `bridge_web.js` 的 getGz 解開（舊手機用自己寫的 inflate）。 |
 | `data/s2t.json` | 簡轉繁對照表（手機上顯示前會再轉一次）。 |
 | `desktop/` | **電腦版原始碼**：`app.py`、`core/`（後端）、`renderer/`（畫面，手機版也用）、`tools/`（手機版建置、自動更新、打包）、`tests/`。`desktop/README.md` 最上面的「下一版（尚未發布）」記錄還沒打包的改動。 |
 | `desktop/core/podcast.py` | **Podcast 節目清單（FEEDS）**，group：`au` 澳洲生活／新聞／文化／澳洲英語，`whv` 澳洲打工度假，`general` 一般英語，`bbc`，`voa`。 |
@@ -270,4 +271,5 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - 手動整理的官方考卷（基測、會考補考／試辦、大考中心參考試卷、115 會考）：清單在 `desktop/core/official.json`（`origin` 是官方來源），檔案在 `data/papers/`，爬蟲不會覆蓋。要再加：放好 paper.pdf／answer.pdf／meta.json，official.json 和 data/catalog.json（加 `"web": true`）各加一筆，再跑 `node tools/pdf_corpus.mjs` 補題庫索引；中文翻譯由每天的更新自動補。
 - 基測掃描卷（90～99、102）的 PDF 是頁面圖＋隱形文字層，選項位置逐題校正過；答案在 keys.js，照官方答案表的欄位座標讀出並抽查過。
 - 會考官網 115 年起把檔案放在 Google 雲端硬碟：閱讀卷會自動從年度頁抓；聽力是壓縮檔，要手動加。
+- 新考卷的 PDF 超過 1 MB 先用 gs 壓（圖片 150dpi），壓完要比對文字和畫面、再跑 `_papers.mjs`；網站上限 1 GB。
 - 出版社、學校聯合模擬考（北模、全模、新詮達、妙妙卷…）有著作權，不放進網站，請使用者自己用「匯入 PDF」。

@@ -18,7 +18,10 @@ def ex_id(s):
 
 def sentences(data):
     """要錄的句子：考古題例句、教學例句（含句子複習）、場景單字的生活例句。"""
-    ex = json.loads((data / 'v7000_ex.json').read_text('utf-8'))
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from core import gzjson
+
+    ex = gzjson.read(data / 'v7000_ex.json')
     out = {e[1] for v in ex.values() for e in v if len(e) > 1 and e[1].strip()}
     ren = pathlib.Path(__file__).resolve().parent.parent / 'renderer'
     try:

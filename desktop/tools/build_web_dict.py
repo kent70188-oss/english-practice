@@ -8,6 +8,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from core import gzjson  # noqa: E402
 from core.offline_dict import _gloss_text, db_path  # noqa: E402
 
 out = Path(sys.argv[1]) / "dict"
@@ -22,13 +23,13 @@ for word, phon, zh, en, levels, forms, kind in c.execute("SELECT word, phon, zh,
     words[key(word)][word] = [phon or "", z, json.loads(en), levels or "", json.loads(forms), kind or ""]
     index.append([word, _gloss_text(z), kind or ("phrase" if " " in word else "word"), 1 if levels else 0, " ".join(x["text"] for x in z)[:120]])
 for k, v in words.items():
-    (out / f"w-{k}.json").write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    gzjson.write(out / f"w-{k}.json", v)
 
 forms = defaultdict(dict)
 for form, base, kind in c.execute("SELECT form, base, kind FROM forms"):
     forms[key(form)][form] = [base, kind]
 for k, v in forms.items():
-    (out / f"f-{k}.json").write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    gzjson.write(out / f"f-{k}.json", v)
 
 gl = {w[0]: w[1] for w in index}
 toks = defaultdict(lambda: defaultdict(list))
@@ -39,7 +40,7 @@ for k, v in toks.items():
     for tok, ph in v.items():
         ph = sorted(set(ph), key=lambda p: (not p.startswith(tok + " "), len(p), p))[:12]
         data[tok] = [[p, gl.get(p, "")] for p in ph]
-    (out / f"p-{k}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    gzjson.write(out / f"p-{k}.json", data)
 
-(out / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), "utf-8")
+gzjson.write(out / "index.json", index)
 print("files", len(list(out.iterdir())))

@@ -328,9 +328,9 @@ function close() {
   if (box) homeCard(box);
 }
 
-// 考古題例句（手機版：data/v7000_ex.json，從歷屆考卷找出這個字出現的句子）
+// 考古題例句（手機版：data/v7000_ex.json.gz，從歷屆考卷找出這個字出現的句子）
 let EX = null;
-const exLoad = () => (EX ||= fetch('data/v7000_ex.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+const exLoad = () => (EX ||= (window.EP_GZ || fetch)('data/v7000_ex.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
 let EXD = {};
 exLoad().then((d) => (EXD = d || {}));
 const exs = (x) => EXD[x.w] || [];

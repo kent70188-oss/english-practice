@@ -113,7 +113,7 @@ if bad:
     print(f"  ⚠ 考卷翻譯有簡體字：{bad} 份")
 
 # 字典
-d = glob.glob(f"{data}/dict/*.json")
+d = glob.glob(f"{data}/dict/*.json.gz")
 print(f"字典檔：{len(d)} 個")
 
 # 網站大小：GitHub Pages 上限 1 GB，超過就不能更新網站

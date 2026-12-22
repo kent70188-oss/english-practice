@@ -13,7 +13,7 @@ await page.goto('http://localhost:8857/'); await page.waitForTimeout(2500);
 await page.goto('http://localhost:8857/'); await page.waitForTimeout(2500);
 const r = await page.evaluate(async () => { const out = {}; for (const w of ['landing–gear', 'well–known', 'an apple pie to you']) { try { const d = await window.api.lookupOffline(w); out[w] = d ? [d.word, d.from?.kind || ''] : null; } catch (e) { out[w] = 'ERR ' + e.message; } } return out; });
 console.log(JSON.stringify(r));
-const ex = await page.evaluate(async () => (await (await fetch('data/v7000_ex.json')).json()).abandon);
+const ex = await page.evaluate(async () => (await (await window.EP_GZ('data/v7000_ex.json')).json()).abandon);
 console.log(JSON.stringify(ex).slice(0, 200));
 console.log(r['well–known']?.[0] === 'well-known' && r['an apple pie to you']?.[1] === '片語' ? 'OK' : '問題', errs);
 await b.close(); server.close();

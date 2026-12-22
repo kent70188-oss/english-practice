@@ -23,6 +23,12 @@ async function haveSet() {
   return (haveCache = new Set((await c.keys()).map((r) => r.url)));
 }
 
+// 字典改成壓縮檔（.json.gz）之後，新的都下載好就刪掉手機裡以前那份，省空間
+async function dropOld() {
+  const c = await caches.open(OFF), have = await haveSet();
+  for (const u of [...have]) if (/\/data\/(dict\/[^/]+|v7000_ex)\.json$/.test(u)) await c.delete(u), have.delete(u);
+}
+
 // ---------- 整包下載 ----------
 async function downloadPack(p, { quiet = false, refresh = false } = {}) {
   const c = await caches.open(OFF);
@@ -151,6 +157,7 @@ async function autoSync() {
       const refresh = p.id === 'core' && Date.now() - last > 12 * 3600e3;
       const ok = await downloadPack(p, { quiet: true, refresh });
       if (ok === false) break; // 被按了「停止」
+      if (p.id === 'dict' && !job.fail) await dropOld();
       if (refresh) try { localStorage.setItem('ep-off-core-at', String(Date.now())); } catch {}
     }
   } catch {}

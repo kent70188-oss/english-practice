@@ -6,8 +6,8 @@ import sys
 from pathlib import Path
 
 PACKS = [
-    ("core", "基本資料", "單字例句、題庫索引、節目清單等小檔案（建議一定要下載）", ["catalog.json", "corpus.json", "s2t.json", "v7000_ex.json", "videos-yt.json", "words/index.json", "exsay/index.json", "podcast/*.json"]),
-    ("dict", "字典", "查單字、反白看解釋（沒網路也能查）", ["dict/*.json"]),
+    ("core", "基本資料", "單字例句、題庫索引、節目清單等小檔案（建議一定要下載）", ["catalog.json", "corpus.json", "s2t.json", "v7000_ex.json*", "videos-yt.json", "words/index.json", "exsay/index.json", "podcast/*.json"]),
+    ("dict", "字典", "查單字、反白看解釋（沒網路也能查）", ["dict/*.json.gz"]),
     ("words", "單字真人發音", "單字測驗、字典的真人發音", ["words/*.mp3", "words/*.ogg", "words/*.m4a"]),
     ("exsay", "例句 AI 語音", "考古題例句、教學例句、場景例句的整句發音", ["exsay/*.mp3"]),
     ("podcast-tr", "Podcast 和影片的逐字稿", "所有節目的英文逐字稿和中文翻譯（沒網路也能看，反白也能看到這句的翻譯）；音檔要在每一集按「下載到手機」", ["podcast/tr/*.json"]),

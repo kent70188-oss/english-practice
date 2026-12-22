@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/podcast data/papers data/catalog.json data/media data/corpus.json data/v7000_ex.json data/videos-yt.json
+          git add data/podcast data/papers data/catalog.json data/media data/corpus.json "data/v7000_*" data/videos-yt.json
           git diff --cached --quiet && exit 0
           git commit -q -m "自動更新：逐字稿對時（$(date +%F)）"
           # 跟別人剛推上去的資料衝突時，以這次新產生的為準；推不上去就重試
@@ -82,7 +82,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # 記下這次自動更新完成的時間（App 設定頁會顯示，超過 4 小時沒更新就提醒）
           printf '{"updated": "%s", "run": "%s"}\n' "$(date -u +%FT%TZ)" "${{ github.run_id }}" > data/status.json
-          git add data/podcast data/papers data/catalog.json data/media data/words data/corpus.json data/v7000_ex.json data/v7000_zh.json data/videos-yt.json data/offline.json data/books data/status.json desktop/tools/books_src
+          git add data/podcast data/papers data/catalog.json data/media data/words data/corpus.json "data/v7000_*" data/videos-yt.json data/offline.json data/books data/status.json desktop/tools/books_src
           git diff --cached --quiet && exit 0
           git commit -q -m "自動更新（$(date +%F)）"
           for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
