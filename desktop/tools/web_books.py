@@ -14,6 +14,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from core import gzjson  # noqa: E402
 
 # (代號, 古騰堡編號, 英文書名, 中文書名, 作者, 程度, 介紹)；簡單、短的放前面
 BOOKS = [
@@ -700,7 +701,7 @@ def build_collection(root, bid):
     d.mkdir(parents=True, exist_ok=True)
     # 重抓時保留已經翻好的句子（同一句英文 → 原本的中文）
     old = {}
-    for f in d.glob("*.json"):
+    for f in chapter_files(d):
         for l in (load(f, {}) or {}).get("lines", []):
             if l.get("zh"):
                 old[l["en"]] = l["zh"]
@@ -729,7 +730,7 @@ def build_collection(root, bid):
             ss = sentences(p)
             for q, x in enumerate(ss):
                 lines.append({"en": x, "zh": old.get(x, ""), **({"para": True} if q == len(ss) - 1 else {})})
-        (d / f"{k}.json").write_text(json.dumps({"title": title, "zh_title": zh, "lines": lines}, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        save(d / f"{k}.json", {"title": title, "zh_title": zh, "lines": lines})
         out.append({"n": k, "title": title, "zh_title": zh, "words": sum(len(p.split()) for p in paras), "lines": len(lines)})
     return out
 
@@ -983,7 +984,7 @@ def cn_chapters(bid):
 def build_cn(root, bid):
     d = root / bid
     d.mkdir(parents=True, exist_ok=True)
-    for f in d.glob("*.json"):
+    for f in chapter_files(d):
         f.unlink()
     done = {}
     for f in (LOCAL_DIR / bid).glob("[0-9]*.txt"):
@@ -1004,7 +1005,7 @@ def build_cn(root, bid):
             body = {"title": f"Chapter {k}", "zh_title": c["zh_title"], "lines": c["lines"], "orig": True}
             meta = {"title": f"Chapter {k}", "zh_title": c["zh_title"], "words": 0, "lines": len(c["lines"]), "done": 1.0, "orig": True}
         n = len(out) + 1
-        (d / f"{n}.json").write_text(json.dumps(body, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        save(d / f"{n}.json", body)
         out.append({"n": n, **meta})
     return out
 
@@ -1052,11 +1053,11 @@ def local_chapters(bid):
 def build_local(root, bid):
     d = root / bid
     d.mkdir(parents=True, exist_ok=True)
-    for f in d.glob("*.json"):
+    for f in chapter_files(d):
         f.unlink()
     out = []
     for k, c in enumerate(local_chapters(bid), 1):
-        (d / f"{k}.json").write_text(json.dumps({"title": c["title"], "zh_title": c["zh_title"], "lines": c["lines"], **({"cast": c["cast"]} if c.get("cast") else {})}, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        save(d / f"{k}.json", {"title": c["title"], "zh_title": c["zh_title"], "lines": c["lines"], **({"cast": c["cast"]} if c.get("cast") else {})})
         out.append({"n": k, "title": c["title"], "zh_title": c["zh_title"], "words": sum(len(l["en"].split()) for l in c["lines"]), "lines": len(c["lines"]), "done": 1.0})
     return out
 
@@ -1105,7 +1106,7 @@ def build_book(root, bid, n, title=""):
     # 重切章節時保留已經翻好的句子（同一句英文 → 原本的中文）
     old = {}
     if (root / bid).exists():
-        for f in (root / bid).glob("*.json"):
+        for f in chapter_files((root / bid)):
             for l in (load(f, {}) or {}).get("lines", []):
                 if l.get("zh"):
                     old[l["en"]] = l["zh"]
@@ -1119,7 +1120,7 @@ def build_book(root, bid, n, title=""):
             ss = sentences(p)
             for q, s in enumerate(ss):
                 lines.append({"en": s, "zh": old.get(s, ""), **({"para": True} if q == len(ss) - 1 else {})})
-        (d / f"{k}.json").write_text(json.dumps({"title": c["title"], "lines": lines}, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        save(d / f"{k}.json", {"title": c["title"], "lines": lines})
         out.append({"n": k, "title": c["title"], "words": c["words"], "lines": len(lines)})
     return out
 
@@ -1140,7 +1141,7 @@ def fix_titles(root, b):
             if first.get("zh"):
                 ch["zh_title"] = c["zh_title"] = ch.get("zh_title") or first["zh"]
             c["lines"] = len(ch["lines"])
-            f.write_text(json.dumps(ch, ensure_ascii=False, separators=(",", ":")), "utf-8")
+            save(f, ch)
 
 
 _S2T = {}
@@ -1268,14 +1269,47 @@ def tidy_zh(root, b):
         if b["id"] == "analects" and c["n"] == 1 and ch["title"].startswith("CHAPTER I. 1."):
             ch["title"] = c["title"] = "BOOK I. HSIO R."  # 第一卷的卷名被切到下一層，補回來
         if json.dumps(ch, ensure_ascii=False) != before:
-            f.write_text(json.dumps(ch, ensure_ascii=False, separators=(",", ":")), "utf-8")
+            save(f, ch)
 
 
 def load(p, d):
-    try:
-        return json.loads(p.read_text("utf-8"))
-    except Exception:  # noqa: BLE001
-        return d
+    return gzjson.read(p, d)  # 翻好的章存成 .json.gz
+
+
+def chapter_files(d):
+    """一本書的每一章：壓縮的（3.json.gz）和還沒壓的（3.json）都算"""
+    return [*d.glob("*.json"), *d.glob("*.json.gz")]
+
+
+def save(p, obj):
+    """存一章（先存沒壓縮的，全部跑完再由 pack 壓）。好幾台一起翻時，已經壓好的章不動，留給最後合併的那台改"""
+    gz = gzjson.gz_path(p)
+    if gz.exists() and os.environ.get("SHARD"):
+        return
+    p.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    gz.unlink(missing_ok=True)
+
+
+def settled(b, c):
+    return c.get("done", 0) >= 1 and bool(c.get("qc") or c.get("orig") or b.get("src"))  # src：自己譯的書、中文原文
+
+
+def pack(root, books):
+    """省網站空間：翻好而且檢查過的章壓成 .json.gz（目錄記 gz:1，App 看到就讀壓縮檔）；還在翻的不壓，免得一直變動"""
+    n = 0
+    for b in books:
+        for c in b["chapters"]:
+            f = root / b["id"] / f"{c['n']}.json"
+            if settled(b, c) and f.exists():
+                obj = json.loads(f.read_text("utf-8"))
+                gzjson.write(f, obj)
+                n += 1
+            if gzjson.gz_path(f).exists() and not f.exists():
+                c["gz"] = 1
+            else:
+                c.pop("gz", None)
+    if n:
+        print(f"壓縮翻好的章：{n} 章", flush=True)
 
 
 def main():
@@ -1379,7 +1413,7 @@ def main():
             else:
                 print(f"  小說翻譯被擋，下次再接著翻：{e}", flush=True)
                 blocked = True
-        f.write_text(json.dumps(ch, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        save(f, ch)
         c["zh_title"] = ch.get("zh_title", "")
         c["done"] = round(sum(1 for l in ch["lines"] if l.get("zh")) / max(1, len(ch["lines"])), 2)
     # 檢查已經翻好的章：自動找可疑的句子（沒翻、留英文、長度差太多）重翻；每章查過一次就記 qc
@@ -1415,7 +1449,7 @@ def main():
             ch["qc"] = 1
             c["qc"] = 1
             checked += 1
-            f.write_text(json.dumps(ch, ensure_ascii=False, separators=(",", ":")), "utf-8")
+            save(f, ch)
         if checked:
             print(f"檢查翻譯：查了 {checked} 章，重翻 {fixed} 句可疑的翻譯", flush=True)
     recount = bool(os.environ.get("RECOUNT"))  # 合併好幾台機器翻好的章之後，重算每章翻了多少
@@ -1428,6 +1462,8 @@ def main():
                 c["zh_title"] = ch.get("zh_title", "")
                 if ch.get("qc"):
                     c["qc"] = 1
+    if not sh:
+        pack(root, books)
     (root / "index.json").write_text(json.dumps({"books": books}, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"小說：{len(books)} 本；這次翻了 {got} 句", flush=True)
 

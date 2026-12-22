@@ -287,3 +287,4 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - 閱讀頁不可以左右滑：書的內容（尤其自己匯入的）常有超長的字，測試 `EP_WEB=… node tests/_readwide.mjs`。
 - **聽力、影片標題中文**：`web_titles.py` → `data/podcast/titles/<節目>.json`；翻不好的在 `voa_titles_zh.txt` 加一行（英文<Tab>中文）推上去，`titles.yml` 會重跑。App 用 `tMain/tZh`。測試 `_titles.mjs`。
 - **離線資料**：`offline.json` 有每個檔案的大小（sizes），`web_offline.js` 的 `tidy()` 用它清重複、清舊檔、找出要重抓的；下載時帶 `x-ep-off` 標頭，service worker 就不會再存一份。測試 `_offclean.mjs`。
+- **書籍壓縮**（2026-12-23）：翻好查過的章由 `web_books.py` 的 `pack()` 壓成 `data/books/<書>/<章>.json.gz`，目錄記 `gz:1`；還在翻的維持 `.json`，翻完下次自動壓。讀寫一律用 `load()`／`save()`，不要直接開檔。App 用 `bookJSON(p, gz)`，兩種都會試。測試 `test_books_pack.py`、`_bookgz.mjs`。

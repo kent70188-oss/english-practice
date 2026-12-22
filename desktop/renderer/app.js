@@ -941,7 +941,20 @@ document.addEventListener('scroll', (ev) => {
   }, 600);
 }, { passive: true, capture: true });
 // 以前翻好的中文裡有幾個沒轉乾淨的字，讀進來時順手換掉
-const bookJSON = async (p) => { const r = await fetch(BOOK_BASE + p, { cache: 'no-cache' }); if (!r.ok) throw new Error(String(r.status)); return JSON.parse((await r.text()).replace(/要么/g, '要嘛').replace(/答复/g, '答覆').replace(/反复/g, '反覆')); };
+const bookJSON = async (p, gz) => {
+  let r = gz ? await bookGz(BOOK_BASE + p) : await fetch(BOOK_BASE + p, { cache: 'no-cache' });
+  if (!r.ok && !gz) r = await bookGz(BOOK_BASE + p); // 目錄還是舊的，但這一章剛壓縮好
+  if (!r.ok) throw new Error(String(r.status));
+  return JSON.parse((await r.text()).replace(/要么/g, '要嘛').replace(/答复/g, '答覆').replace(/反复/g, '反覆'));
+};
+// 翻好的章存成壓縮檔（.json.gz）；讀不到就讀沒壓縮的
+async function bookGz(u) {
+  if (window.EP_GZ) return window.EP_GZ(u);
+  const r = await fetch(u + '.gz', { cache: 'no-cache' }).catch(() => null);
+  if (!r?.ok) return fetch(u, { cache: 'no-cache' });
+  const b = new Uint8Array(await r.arrayBuffer());
+  return new Response(b[0] === 0x1f && b[1] === 0x8b ? new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip')) : b);
+}
 // 整本書中文翻好幾 %（照每章句數加權）
 function bookZh(b) {
   if (b.chapters.some((c) => c.orig)) return Math.round(100 * b.chapters.filter((c) => !c.orig).length / Math.max(1, b.chapters.length));  // 中文原文書：算英譯了幾回
@@ -1169,7 +1182,7 @@ async function bookOpen(n) {
   if (prevAt?.ch !== n) bookSave(b.id, { ch: n, line: 0, para: 0, pct: 0, text: '' });
   renderRead();
   bkTop();
-  try { BK.data = isMy(b.id) ? await getMyChapter(b.id, n) : await bookJSON(`${b.id}/${n}.json`); } catch (e) { BK.data = { error: `讀不到這一章（${errMsg(e)}），請確認有網路，或先在「設定 → 離線使用」下載經典小說。` }; }
+  try { BK.data = isMy(b.id) ? await getMyChapter(b.id, n) : await bookJSON(`${b.id}/${n}.json`, b.chapters.find((c) => c.n === n)?.gz); } catch (e) { BK.data = { error: `讀不到這一章（${errMsg(e)}），請確認有網路，或先在「設定 → 離線使用」下載經典小說。` }; }
   if (BK.ch?.n === n) renderRead();
   const at = bookPos()[b.id];
   if (at?.ch === n && at.line > 0) {
