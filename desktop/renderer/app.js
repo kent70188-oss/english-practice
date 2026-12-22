@@ -185,7 +185,8 @@ function renderHome() {
     const set = (id, v) => { const e = $(id); if (e) e.textContent = v; };
     set('#hmw-due', w.due); set('#hmw-new', w.nNew); set('#hmw-st', `${w.streak || 0} 天`);
     const g = $('#hmw-go');
-    if (g && !w.due && !w.nNew) { g.textContent = '今天背完了，再背 5 個新字'; g.dataset.hmws = 5; }
+    if (g && w.half) g.textContent = `繼續背單字（第 ${w.half.i}／${w.half.n} 題）`;
+    else if (g && !w.due && !w.nNew) { g.textContent = '今天背完了，再背 5 個新字'; g.dataset.hmws = 5; }
   }).catch(() => {});
   homeNewsCard($('#hm-news'));
   const wk = $('.hm-week');
@@ -204,6 +205,7 @@ function nextStepHtml(prog, papers, d, w) {
   const lp = k && LPOS.d.eps[k];
   if (lp && !lp.done && resumeAt(lp) && L.playing?.audio !== k) return card('下一步・繼續收聽', esc(lp.title), `${esc(lp.feed || '')}　上次聽到 ${mmss(lp.t)}${lp.dur ? '／' + mmss(lp.dur) : ''}`, '繼續聽', 'data-lresume');
   if (!d.words) {
+    if (w?.half) return card('下一步・背單字', `接著上次：第 ${w.half.i}／${w.half.n} 題`, '上次背到一半的題目都還在，從同一題接著做。', '繼續背單字', 'data-hmws="0"');
     const t = w ? (w.due || w.nNew ? `今天 ${w.due} 個複習、${w.nNew} 個新字` : '今天的單字都背完了') : '今天的單字';
     return card('下一步・背單字', t, '日常用語、論文詞彙、7000 單字和你的單字本一起照遺忘曲線複習，記憶方式可以隨時切換。', w && !w.due && !w.nNew ? '再背 5 個新字' : '開始背單字', `data-hmws="${w && !w.due && !w.nNew ? 5 : 0}"`);
   }
@@ -748,7 +750,7 @@ function renderArticle(box, f) {
     ${eps.length > 1 ? `<label class="rd-pick">${esc(f?.name || '文章')}<select class="pick" id="rd-pick" aria-label="換一篇文章">${eps.slice(0, Math.max(R.n || 15, cur + 1)).map((x, i) => `<option value="${i}" ${i === cur ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</select></label>` : ''}
     <article class="rd-art"><h2>${esc(ep.title)}</h2>
     <div class="rd-bar"><audio id="rd-audio" controls preload="auto" data-key="${esc(ep.audio)}" src="${esc(ep.audio)}"></audio>
-    <div class="vid-ctl">${rdFullBtns('data-rback')}<button class="btn subtle sm" data-rzh>${R.allZh ? '收起全部中文' : '顯示全部中文'}</button><label class="au-rate">速度<select class="pick" id="rd-rate">${[0.75, 0.9, 1].map((r) => `<option value="${r}" ${r === (R.rate || 1) ? 'selected' : ''}>${r}×</option>`).join('')}</select></label></div></div>
+    <div class="vid-ctl">${rdFullBtns('data-rback')}${rdZhBtn('data-rzh', R.allZh)}<label class="au-rate">速度<select class="pick" id="rd-rate">${[0.75, 0.9, 1].map((r) => `<option value="${r}" ${r === (R.rate || 1) ? 'selected' : ''}>${r}×</option>`).join('')}</select></label></div></div>
     <div class="rd-text">${body}</div></article>`;
   const au = $('#rd-audio');
   if (R.pos) { const p = R.pos; au.addEventListener('loadedmetadata', () => (au.currentTime = p), { once: true }); }
@@ -932,11 +934,15 @@ function bkChapterPick(b, n) {
   const at = bookPos()[b.id];
   return `<label class="rd-pick">跳到章節<select class="pick" id="bk-chpick" aria-label="跳到章節">${n ? '' : '<option value="">選一章…</option>'}${b.chapters.map((c) => `<option value="${c.n}" ${c.n === n ? 'selected' : ''}>${c.n}. ${esc(c.zh_title || c.title)}${isSeen(`bk:${b.id}:${c.n}`) ? '　✓' : at?.ch === c.n && at.pct ? `　讀到 ${at.pct}%` : ''}</option>`).join('')}</select></label>`;
 }
+// 閱讀的大按鈕：圖示在上、字在下，平均分滿一行
+const rdBtn = (attr, ic, text, cls = '') => `<button class="rd-tool ${cls}" ${attr}><span class="ic">${icon(ic)}</span><span>${text}</span></button>`;
+const rdZhBtn = (attr, on) => rdBtn(`${attr} aria-pressed="${on}"`, 'words', on ? '收起中文' : '全部中文', on ? 'on' : '');
+const rdSay = (on) => `<span class="ic">${icon(on ? 'x' : 'speaker')}</span><span>${on ? '停止朗讀' : '從這裡朗讀'}</span>`;
 // 閱讀全螢幕：打開文章或章節時預設放大到整個頁面（藏起選單、上面的選項），可以縮小
 function rdFullPref() { try { return localStorage.getItem('ep-rd-full') !== '0'; } catch { return true; } }
 function rdFull(on) { document.body.classList.toggle('rd-full', !!on); }
 function rdFullBtns(back) {
-  return `<button class="btn subtle sm rd-fullonly" ${back}>← 返回</button><button class="btn subtle sm" data-rdfull aria-pressed="${rdFullPref()}">${rdFullPref() ? '⤡ 縮小' : '⤢ 全螢幕'}</button>`;
+  return rdBtn(back, 'back', '返回', 'rd-fullonly') + rdBtn(`data-rdfull aria-pressed="${rdFullPref()}"`, rdFullPref() ? 'shrink' : 'expand', rdFullPref() ? '縮小' : '全螢幕');
 }
 function bkSortZh() { try { return localStorage.getItem('ep-bk-sort') === 'zh'; } catch { return false; } }
 
@@ -975,7 +981,7 @@ async function renderBooks(box, chips) {
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← ${esc(b.zh)}的章節</button></div>
       ${bkChapterPick(b, c.n)}
       <article class="rd-art"><h2>${esc(c.title)}</h2>${c.zh_title ? `<p class="muted">${esc(c.zh_title)}</p>` : ''}
-      <div class="rd-bar"><div class="vid-ctl">${rdFullBtns('data-bkback')}<button class="btn subtle sm" data-bkzh>${BK.allZh ? '收起全部中文' : '顯示全部中文'}</button>${b.my ? '<button class="btn subtle sm" data-bkredo>↻ 重翻這章</button>' : ''}<button class="btn subtle sm" data-bkread>${BK.reading ? '■ 停止朗讀' : '🔊 從這裡朗讀'}</button></div></div>
+      <div class="rd-bar"><div class="vid-ctl">${rdFullBtns('data-bkback')}${rdZhBtn('data-bkzh', BK.allZh)}${b.my ? rdBtn('data-bkredo', 'refresh', '重翻這章') : ''}<button class="rd-tool play" data-bkread>${rdSay(BK.reading)}</button></div></div>
       ${d?.cast?.length ? `<details class="rd-cast" open><summary>本段人物</summary><ul>${d.cast.map((p) => `<li><b>${esc(p.zh)}</b><span lang="en">${esc(p.en)}</span>${p.note ? `<small>${esc(p.note)}</small>` : ''}</li>`).join('')}</ul></details>` : ''}
       ${d?.orig ? '<div class="infobar"><span class="ic">ℹ️</span>這一回還沒英譯，先放中文原文；App 自譯翻好這一回，就會自動換成中英對照。</div>' : ''}
       <div class="rd-text">${body}</div>
@@ -1096,7 +1102,7 @@ async function bookReadFrom(i) {
     await new Promise((res) => setTimeout(res, 400));
     for (let w = 0; w < 600 && BK.reading && (speechSynthesis.speaking || document.querySelector('audio[data-ex-playing]')); w++) await new Promise((res) => setTimeout(res, 200));
   }
-  if (BK.ch === ch) { BK.reading = false; const b = $('[data-bkread]'); if (b) b.textContent = '🔊 從這裡朗讀'; }
+  if (BK.ch === ch) { BK.reading = false; const b = $('[data-bkread]'); if (b) b.innerHTML = rdSay(false); }
 }
 async function bookClick(e) {
   const card = e.target.closest('[data-bk]');
@@ -1191,7 +1197,7 @@ async function bookClick(e) {
     return;
   }
   if (e.target.closest('[data-bkread]')) {
-    if (BK.reading) { bookStop(); const b = $('[data-bkread]'); if (b) b.textContent = '🔊 從這裡朗讀'; return; }
+    if (BK.reading) { bookStop(); const b = $('[data-bkread]'); if (b) b.innerHTML = rdSay(false); return; }
     // 從畫面上看得到的第一句開始唸
     const first = [...$$('#read-body [data-bs]')].find((x) => x.getBoundingClientRect().bottom > 100);
     return bookReadFrom(first ? +first.dataset.bs : 0);

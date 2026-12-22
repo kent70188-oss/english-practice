@@ -1138,11 +1138,8 @@ body.rd-full #read-body .rd-strip, body.rd-full #read-body .ls-top, body.rd-full
 body.rd-full #view-read { padding: 0 12px 40px; }
 body.rd-full #read-body .rd-art { max-width: 820px; margin: 0 auto; border: 0; border-radius: 0; padding: 4px 4px 16px; background: transparent; }
 body.rd-full #read-body .rd-bar { background: var(--layer); padding-top: calc(4px + env(safe-area-inset-top, 0px)); }
-body.rd-full #read-body .rd-bar .vid-ctl { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 2px; }
-body.rd-full #read-body .rd-bar .vid-ctl::-webkit-scrollbar { display: none; }
-body.rd-full #read-body .rd-bar .vid-ctl .btn { flex: 0 0 auto; white-space: nowrap; padding-left: 8px; padding-right: 8px; }
 body.rd-full .main { margin-top: 0; border-top-left-radius: 0; border: 0; }
-body.rd-full .rd-fullonly { display: inline-flex; }
+body.rd-full .rd-fullonly { display: flex; }
 body.rd-full #read-body .rd-art h2 { font-size: 22px; margin-top: 6px; }
 @media (max-width: 760px) { .rd-art { padding: 12px; } .rd-text { font-size: 16.5px; } }
 
@@ -1867,3 +1864,30 @@ details.set-more > .setting-list, details.set-more > .links { margin: 0 12px 12p
 .ws-opt.opt-done { display: flex; align-items: center; justify-content: center; text-align: center; }
 .dr-opt.opt-done { text-align: center; }
 .v7-opt.opt-done { display: flex; align-items: center; }
+.ws-news-en { margin: 0 0 6px; font: 600 18px/1.45 var(--font); }
+.ws-news-sub { margin: 10px 0 0; font: 700 18px/1.45 var(--font); }
+.ws-news-sub small { display: block; font: 400 14.5px/1.5 var(--font); color: var(--text-2); }
+.ws-news-zh { margin: 10px 0 14px; }
+.ws-newsp .ws-story-s .ws-ex-zh { margin-bottom: 10px; }
+.ws-newsp .ws-story-s .ws-ex-zh:last-child { margin-bottom: 0; }
+
+/* 閱讀的大按鈕 */
+.rd-bar .vid-ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 0; }
+.rd-tool { flex: 1 1 74px; min-width: 0; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border: 1px solid var(--stroke-strong); border-radius: 16px; background: var(--subtle-2); color: var(--text); font: 600 15px/20px var(--font); white-space: nowrap; cursor: pointer; }
+.rd-tool.rd-fullonly { display: none; }
+body.rd-full .rd-tool.rd-fullonly { display: flex; }
+.rd-tool .ic, .rd-tool .ic svg { width: 24px; height: 24px; display: block; }
+.rd-tool .ic svg { stroke-width: 1.7; }
+.rd-tool.on { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.rd-tool.play { flex-grow: 1.35; border-color: transparent; background: var(--accent-fill, var(--accent)); color: var(--on-accent); }
+.rd-tool:active { transform: scale(.97); }
+.rd-bar .au-rate { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.rd-bar .au-rate .pick { min-height: 48px; font-size: 16px; }
+#read-body .rd-art > .muted { margin: 0 0 12px; font-size: 16px; }
+#read-body .rd-pick .pick { min-height: 50px; font-size: 16px; }
+#read-body .bk-back { min-height: 50px; font-size: 17px; font-weight: 600; border: 1px solid var(--stroke-strong); }
+#read-body .bk-nav .btn { min-height: 56px; flex: 1 1 140px; justify-content: center; font-size: 17px; font-weight: 600; }
+#read-body .bk-nav .btn.subtle { border: 1px solid var(--stroke-strong); }
+/* 時事頁的「關閉」、「只看英文」 */
+.ws-drawer .ws-drawer-x { background: var(--card2, var(--card)); border: 1px solid var(--stroke-strong); font-weight: 600; }
+.ws-news-zh { min-height: 48px; padding: 0 20px; border: 1px solid var(--stroke-strong); background: var(--subtle-2) !important; font-weight: 600; }

@@ -25,6 +25,7 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
 SRC = TOOLS / "wordspace_src"
+NEWS_KEEP = 8
 OUT = TOOLS.parent / "renderer" / "wordspace.json"
 
 # 學習計畫的階段順序就是這個順序
@@ -158,6 +159,7 @@ def main():
     if errs:
         print("詞彙空間有錯：", *errs, sep="\n  ")
         sys.exit(1)
+    news = news[-NEWS_KEEP:]  # App 只留最近幾天的（news.txt 留著，避免重複寫同一則）
     data = {"decks": [{"id": a, "name": b, "desc": c, "kind": d} for a, b, c, d in DECKS], "words": words, "news": news}
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
     by = {d[0]: sum(1 for w in words if w["deck"] == d[0]) for d in DECKS}

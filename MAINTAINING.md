@@ -275,3 +275,6 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - 新考卷的 PDF 超過 1 MB 先用 gs 壓（圖片 150dpi），壓完要比對文字和畫面、再跑 `_papers.mjs`；網站上限 1 GB。
 - 出版社、學校聯合模擬考（北模、全模、新詮達、妙妙卷…）不放進網站，請使用者自己用「匯入 PDF」。2026-12-22 使用者說可以放，查過的結果：近年北模是翰林自行命題的廠商出版品（新北市教育局 2025-09 說明），不能放；101～107 年學校輪流命題的北模、中模，找到的 31 個雲端連結都失效，其他網站要登入或已下架。使用者有檔案再處理。
 - **例句聲音與反白翻譯（全 App 都要有，使用者要求）**：新的英文例句旁邊一律放 `sayBtn(英文)`（ui.js，全域處理 `data-speak`，不用接事件）；反白翻譯在 `pop.js` 的 `inSelectArea`，預設整個 App 都可以，只有還沒作答的畫面由 `examLocked` 鎖住，新增測驗畫面要記得加。例句不要放在 `<button>` 裡（iPhone 選不起來），答完的選項改用 `div.opt-done`。新的蓋版畫面加進 `OVERLAYS`。改完跑 `EP_WEB=… node tests/_select.mjs [desk]`。
+- **今日時事整篇**（2026-12-22 使用者要求看整篇、最少留 5 天、超過自動刪除）：`desktop/tools/web_news.py` → `data/news.json`，由 `.github/workflows/news.yml` 每 4 小時跑。只收 Global Voices 自己寫的文章（CC BY 3.0，頁尾要標作者、原文、授權、中文是自動翻譯），合作媒體轉載的跳過。路透、法新這類有著作權，不能整篇放。自己寫的短篇仍寫在 news.txt，build_wordspace.py 只輸出最新 8 則，App 再濾成最近 5 天。
+- **背單字進度**：`wordspace.js` 的 saveRun／loadRun（localStorage `ep-wsrun`），每畫一題就存。測試：`EP_WEB=… node tests/_wsresume.mjs`。
+- 閱讀頁工具列用 `rdBtn`（app.js）做大按鈕，不要再用 `btn sm`；使用者要大、要明顯。
