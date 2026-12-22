@@ -39,7 +39,7 @@ jobs:
           git add data/books
           git diff --cached --quiet && exit 0
           git commit -q -m "抓新書（$(date +%F)）"
-          for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          for i in 1 2 3 4 5 6; do if git pull --rebase -X theirs -q && git push -q; then exit 0; fi; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
           exit 1
 
   translate:
@@ -101,7 +101,7 @@ jobs:
           git add data/books
           git diff --cached --quiet && exit 0
           git commit -q -m "加速翻譯經典好書（$(date +%F)）"
-          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 8; done
+          for i in 1 2 3 4 5 6 7 8; do if git pull --rebase -X theirs -q && git push -q; then exit 0; fi; git rebase --abort 2>/dev/null || true; sleep $((i*6)); done
           exit 1
       - name: 接力：馬上排下一輪（12/24 前）
         if: always()
