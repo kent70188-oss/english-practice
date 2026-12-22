@@ -3197,3 +3197,403 @@ syn go up; rise
 ant descend; fall
 ex We {climbed} the Harbour Bridge at sunset. | 我們在黃昏時爬了雪梨港灣大橋。 | 日常：旅行
 ex Rent keeps {climbing} every year. | 房租每年一直漲。 | 新聞：生活
+
+@ clock
+deck v7-1
+pos n.
+uk klɒk
+us klɑːk
+zh 時鐘
+en a device that shows the time, usually on a wall or table
+pre —
+root —
+suf —
+ety 中古英文從中古荷蘭文 clocke 或古北法文 cloque「鐘（敲的鐘）」來，再往前是中世紀拉丁文 clocca，一般認為源自凱爾特語；不拆。
+mem 原本是「會敲響的鐘」。around the clock＝日以繼夜；alarm clock＝鬧鐘。
+col alarm clock | 鬧鐘
+col around the clock | 日以繼夜
+col clock in / out | 上班／下班打卡
+syn watch（手錶）
+ant —
+ex Don't forget to {clock} in when you arrive. | 到的時候記得打卡。 | 工作：打工
+ex The café is open around the {clock}. | 這家咖啡店 24 小時營業。 | 日常：店家
+
+@ close
+deck v7-1
+pos v. / adj.
+uk kləʊz（動）；kləʊs（形）
+us kloʊz（動）；kloʊs（形）
+zh 關閉；（形）近的、親密的
+en to shut; (adj.) near; having a strong relationship
+pre —
+root clos | 拉丁文 claudere「關上」（過去分詞 clausus）
+suf —
+ety 古法文 clos-，來自拉丁文 claudere，13 世紀進入英文。
+mem 動詞唸 /z/，形容詞唸 /s/。同根：closet（小房間、衣櫥）、include（關在裡面）。
+col close the door | 關門
+col close to | 靠近
+col a close friend | 好朋友
+syn shut; near
+ant open; far
+ex What time does the shop {close}? | 這家店幾點關門？ | 日常：購物
+ex My hostel is {close} to the beach. | 我的青年旅館離海灘很近。 | 日常：住宿
+
+@ clothes
+deck v7-1
+pos n.（複數）
+uk kləʊðz
+us kloʊðz
+zh 衣服
+en things you wear, such as shirts and trousers
+pre —
+root —
+suf —
+ety 古英文 clāþas，是 clāþ（布、cloth）的複數，屬日耳曼語系；不拆。永遠是複數，沒有 a clothe。
+mem cloth＝布，clothes＝衣服，clothing＝衣物（總稱）。
+col wash clothes | 洗衣服
+col change clothes | 換衣服
+col work clothes | 工作服
+syn clothing; outfit
+ant —
+ex Bring warm {clothes}; it gets cold at night. | 帶保暖的衣服，晚上會變冷。 | 日常：旅行
+ex I need to wash my {clothes} tonight. | 我今晚要洗衣服。 | 日常：家事
+
+@ cloud
+deck v7-1
+pos n. / v.
+uk klaʊd
+us klaʊd
+zh 雲；（動）使模糊
+en a white or grey mass in the sky; to make something unclear
+pre —
+root —
+suf —
+ety 古英文 clūd 原意「岩石、小山」，後來用來比喻天上一團一團的雲；屬日耳曼語系，不拆。
+mem 雲像天上的石頭。cloud storage＝雲端儲存；on cloud nine＝快樂到極點。
+col dark clouds | 烏雲
+col on cloud nine | 開心得飛上天
+col cloud storage | 雲端儲存
+syn mist
+ant —
+ex There's not a {cloud} in the sky today. | 今天天空一朵雲都沒有。 | 日常：天氣
+ex She was on {cloud} nine after getting the job. | 拿到工作後她開心得不得了。 | 工作：求職
+
+@ club
+deck v7-1
+pos n.
+uk klʌb
+us klʌb
+zh 俱樂部；社團；夜店；棍棒
+en a group of people with a shared interest; a place to dance at night; a heavy stick
+pre —
+root —
+suf —
+ety 中古英文從古諾斯語 klubba「棍棒」來；「社團」的意思 17 世紀才出現，來源說法不一。不拆。
+mem 澳洲的 RSL club、surf club 都是社區俱樂部，常有便宜的餐點。
+col join a club | 加入社團
+col surf club | 衝浪俱樂部
+col golf club | 高爾夫球桿；高爾夫俱樂部
+syn society; group
+ant —
+ex I joined a running {club} to meet people. | 我加入跑步社團認識朋友。 | 日常：交朋友
+ex The local {club} has cheap dinners on Tuesdays. | 當地的俱樂部星期二有便宜的晚餐。 | 日常：澳洲
+
+@ coat
+deck v7-1
+pos n. / v.
+uk kəʊt
+us koʊt
+zh 外套；塗層；（動）塗上一層
+en a piece of clothing worn over other clothes; a layer of paint
+pre —
+root —
+suf —
+ety 古法文 cote，來自法蘭克語；13 世紀進入英文。不拆。
+mem a coat of paint＝一層油漆。raincoat＝雨衣。
+col winter coat | 冬天外套
+col a coat of paint | 一層油漆
+col coated with | 裹著……
+syn jacket; layer
+ant —
+ex Take a {coat}; it's going to rain. | 帶件外套，要下雨了。 | 日常：天氣
+ex The wall needs another {coat} of paint. | 這面牆要再刷一層油漆。 | 工作：裝修
+
+@ coffee
+deck v7-1
+pos n.
+uk ˈkɒf.i
+us ˈkɑː.fi
+zh 咖啡
+en a hot drink made from roasted coffee beans
+pre —
+root —
+suf —
+ety 17 世紀經荷蘭文 koffie 進入英文，再往前是土耳其文 kahve、阿拉伯文 qahwa；不拆。
+mem 澳洲咖啡：flat white、long black、cappuccino。grab a coffee＝去喝杯咖啡（常用來約人）。
+col a cup of coffee | 一杯咖啡
+col grab a coffee | 去喝杯咖啡
+col coffee break | 休息喝咖啡時間
+syn —
+ant —
+ex Do you want to grab a {coffee} after work? | 下班後要不要去喝杯咖啡？ | 日常：約朋友
+ex I made forty {coffees} in the first hour. | 我第一個小時就做了四十杯咖啡。 | 工作：咖啡店
+
+@ cold
+deck v7-1
+pos adj. / n.
+uk kəʊld
+us koʊld
+zh 冷的；冷淡的；（名）感冒
+en having a low temperature; unfriendly; a common illness
+pre —
+root —
+suf —
+ety 古英文 cald，屬日耳曼語系的本土字；不拆。
+mem catch a cold＝感冒；cold call＝陌生電話推銷。
+col catch a cold | 感冒
+col freezing cold | 冷得要命
+col cold drinks | 冷飲
+syn chilly; unfriendly
+ant hot; warm
+ex I think I'm catching a {cold}. | 我好像快感冒了。 | 日常：健康
+ex The water is too {cold} to swim. | 水太冷了，不能游。 | 日常：海邊
+
+@ collect
+deck v7-1
+pos v.
+uk kəˈlekt
+us kəˈlekt
+zh 收集；收取；去接（人、東西）
+en to gather things together; to go and get someone or something
+pre col- | 拉丁文 com-「一起」（在 l 前變成 col-）
+root lect | 拉丁文 legere「收集、選、讀」
+suf —
+ety 拉丁文 colligere（過去分詞 collectus）「收集在一起」，15 世紀進入英文。
+mem 一起（col）選（lect）起來。同根：select、elect、lecture。英式常說 collect the kids（接小孩）。
+col collect data | 收集資料
+col collect a parcel | 領包裹
+col collect stamps | 集郵
+syn gather; pick up
+ant scatter; distribute
+ex You can {collect} your parcel at the post office. | 你可以到郵局領包裹。 | 日常：郵局
+ex We {collected} data from 200 participants. | 我們從 200 位參與者收集資料。 | 論文：研究方法
+
+@ color
+deck v7-1
+pos n. / v.
+uk ˈkʌl.ər
+us ˈkʌl.ɚ
+zh 顏色；（動）上色
+en red, blue, green and so on; to add color to
+pre —
+root —
+suf —
+ety 拉丁文 color，經古法文在 13 世紀進入英文；美式拼 color，英式、澳洲拼 colour。不拆。
+mem 在澳洲寫作要拼 colour。What colour is it?＝它是什麼顏色？
+col bright colours | 鮮豔的顏色
+col favourite colour | 最喜歡的顏色
+col in colour | 彩色的
+syn shade; hue
+ant —
+ex What {colour} is your car? | 你的車是什麼顏色？ | 日常：聊天
+ex The leaves change {colour} in autumn. | 秋天樹葉會變色。 | 日常：季節
+
+@ come
+deck v7-1
+pos v.
+uk kʌm
+us kʌm
+zh 來；到達
+en to move toward the speaker or a place
+pre —
+root —
+suf —
+ety 古英文 cuman，屬日耳曼語系的本土字；不拆。三態 come → came → come。
+mem come 是「往說話者這邊來」，go 是「離開」。come on＝快點；how come＝為什麼（口語）。
+col come back | 回來
+col come on | 快點；加油
+col how come | 為什麼（口語）
+syn arrive; approach
+ant go; leave
+ex Can you {come} to my party on Saturday? | 你星期六可以來我的派對嗎？ | 日常：邀請
+ex How {come} you're not at work today? | 你今天怎麼沒去上班？ | 日常：聊天
+
+@ comfortable
+deck v7-1
+pos adj.
+uk ˈkʌm.fə.tə.bəl
+us ˈkʌm.fɚ.t̬ə.bəl
+zh 舒服的；自在的
+en making you feel relaxed; feeling relaxed and not worried
+pre —
+root comfort | 拉丁文 com-＋fortis「強壯」（見 comfort）
+suf -able | 形容詞字尾「可以……的」
+ety 14 世紀由 comfort 加 -able 組成，原意「能給人安慰的」，後來變成「舒服的」。口語常唸成三個音節 /ˈkʌmf.tə.bəl/。
+mem 唸法 comf-ta-ble，中間的 or 不太唸出來。feel comfortable＝覺得自在。
+col comfortable shoes | 好穿的鞋
+col feel comfortable | 覺得自在
+col make yourself comfortable | 請隨意、別拘束
+syn cosy; relaxed
+ant uncomfortable
+ex Wear {comfortable} shoes for the walking tour. | 參加步行導覽要穿好走的鞋。 | 日常：旅行
+ex I don't feel {comfortable} speaking in front of people. | 我在別人面前說話會不自在。 | 日常：心情
+
+@ common
+deck v7-1
+pos adj. / n.
+uk ˈkɒm.ən
+us ˈkɑː.mən
+zh 常見的；共同的；普通的
+en happening often; shared by two or more people
+pre com- | 拉丁文 com-「一起」
+root mun | 拉丁文 communis「共同的」，一般認為和 munus「責任、職務」有關，說法不一
+suf —
+ety 拉丁文 communis，經古法文在 13 世紀進入英文。同族：community、communicate。
+mem 大家一起（com）分擔的＝共同的。have a lot in common＝有很多共同點。
+col common sense | 常識
+col in common | 共同的
+col a common mistake | 常見的錯誤
+syn usual; shared; ordinary
+ant rare; unusual
+ex This is a {common} mistake for English learners. | 這是學英文的人常犯的錯。 | 日常：學英文
+ex We have a lot in {common}. | 我們有很多共同點。 | 日常：交朋友
+
+@ computer
+deck v7-1
+pos n.
+uk kəmˈpjuː.tər
+us kəmˈpjuː.t̬ɚ
+zh 電腦
+en an electronic machine that stores and processes information
+pre com- | 拉丁文 com-「一起」
+root put | 拉丁文 putare「計算、思考」
+suf -er | 「做……的人或東西」
+ety 由 compute（拉丁文 computare「一起算」）加 -er 組成；17 世紀原指「計算的人」，20 世紀才指機器。
+mem 一起算（com-put）的東西。同根：dispute、reputation。
+col computer skills | 電腦技能
+col turn on the computer | 開電腦
+col computer science | 資訊科學
+syn PC; laptop
+ant —
+ex Basic {computer} skills are needed for this job. | 這份工作需要基本電腦技能。 | 工作：求職
+ex My {computer} keeps freezing. | 我的電腦一直當機。 | 日常：修理
+
+@ cook
+deck v7-1
+pos v. / n.
+uk kʊk
+us kʊk
+zh 煮、做菜；（名）廚師
+en to prepare food by heating it; a person who prepares food
+pre —
+root —
+suf —
+ety 古英文 cōc「廚師」，來自拉丁文 coquus；動詞從名詞而來。不拆。
+mem cook 是廚師，cooker 是爐子（英式）！chef 是專業主廚。
+col cook dinner | 煮晚餐
+col a good cook | 很會做菜的人
+col cook up | 捏造（藉口）
+syn chef; prepare
+ant —
+ex I {cook} dinner for my housemates on Fridays. | 我星期五煮晚餐給室友吃。 | 日常：室友
+ex She works as a {cook} in a busy restaurant. | 她在一家很忙的餐廳當廚師。 | 工作：廚房
+
+@ cookie
+deck v7-1
+pos n.
+uk ˈkʊk.i
+us ˈkʊk.i
+zh 餅乾（美式）；網頁 cookie
+en a small sweet baked cake (US); a small file a website saves on your device
+pre —
+root —
+suf —
+ety 18 世紀美國英文從荷蘭文 koekje「小蛋糕」借來；不拆。澳洲、英國多說 biscuit。
+mem 在澳洲說 biscuit 或口語 bikkie；cookie 多指大片、軟的美式餅乾。
+col chocolate chip cookie | 巧克力豆餅乾
+col accept cookies | 接受網頁 cookie
+col tough cookie | 很堅強的人
+syn biscuit
+ant —
+ex Do you want a chocolate chip {cookie}? | 你要一塊巧克力豆餅乾嗎？ | 日常：點心
+ex This website uses {cookies} to remember you. | 這個網站用 cookie 來記住你。 | 日常：上網
+
+@ cool
+deck v7-1
+pos adj. / v.
+uk kuːl
+us kuːl
+zh 涼爽的；酷的；冷靜的；（動）冷卻
+en slightly cold; fashionable or good; calm
+pre —
+root —
+suf —
+ety 古英文 cōl，屬日耳曼語系的本土字，和 cold 同源；不拆。「很酷」的意思是 20 世紀美國口語。
+mem That's cool＝好啊、沒問題；keep your cool＝保持冷靜。
+col cool down | 冷卻；冷靜下來
+col That's cool | 好啊、沒關係
+col keep cool | 保持冷靜
+syn chilly; great; calm
+ant warm; uncool
+ex It's {cool} in the evening, so bring a jumper. | 晚上很涼，帶件毛衣。 | 日常：天氣
+ex "I'll be ten minutes late." "That's {cool}." | 「我會晚十分鐘。」「沒關係。」 | 日常：約時間
+
+@ copy
+deck v7-1
+pos n. / v.
+uk ˈkɒp.i
+us ˈkɑː.pi
+zh 副本；一本（份）；（動）複製、抄
+en something made to look like another; one book or newspaper; to make the same thing again
+pre —
+root —
+suf —
+ety 中世紀拉丁文 copia「抄本」（拉丁文原意「豐富」），經古法文在 14 世紀進入英文；不拆。
+mem copy and paste＝複製貼上；a copy of the book＝一本書。
+col make a copy | 影印一份
+col copy and paste | 複製貼上
+col a copy of | 一份……
+syn duplicate; imitate
+ant original
+ex Can you make a {copy} of your passport? | 可以影印一份你的護照嗎？ | 工作：入職
+ex Don't just {copy} your friend's homework. | 不要只是抄朋友的作業。 | 日常：學習
+
+@ corner
+deck v7-1
+pos n. / v.
+uk ˈkɔː.nər
+us ˈkɔːr.nɚ
+zh 角落；轉角；（動）逼到角落
+en the place where two lines or streets meet
+pre —
+root corn | 拉丁文 cornu「角（動物的角）」
+suf -er | 名詞字尾
+ety 盎格魯法文 corner，來自古法文 corne「角」，再往前是拉丁文 cornu。
+mem 像動物的角（corn）一樣突出來的地方。同根：unicorn（獨角獸）。around the corner＝就在附近；快到了。
+col on the corner | 在轉角
+col around the corner | 就在附近；即將來臨
+col cut corners | 偷工減料
+syn angle; bend
+ant —
+ex The bank is on the {corner} of King Street. | 銀行在國王街的轉角。 | 日常：問路
+ex Don't cut {corners} when you clean the kitchen. | 打掃廚房不要偷工減料。 | 工作：清潔
+
+@ correct
+deck v7-1
+pos adj. / v.
+uk kəˈrekt
+us kəˈrekt
+zh 正確的；（動）改正
+en right or true; to make something right
+pre cor- | 拉丁文 com-（加強語氣，在 r 前變成 cor-）
+root rect | 拉丁文 regere「引導、弄直」（過去分詞 rectus）
+suf —
+ety 拉丁文 corrigere（過去分詞 correctus）「弄直、改正」，14 世紀進入英文。
+mem 把它弄直（rect）。同根：direct、rectangle（直角形）。Correct me if I'm wrong.＝說錯請指正。
+col the correct answer | 正確答案
+col correct a mistake | 改正錯誤
+col correct me if I'm wrong | 說錯請指正
+syn right; accurate; fix
+ant wrong; incorrect
+ex Please check that your bank details are {correct}. | 請確認你的銀行資料正確。 | 工作：薪資
+ex Could you {correct} my English if I make mistakes? | 我說錯的話可以幫我糾正英文嗎？ | 日常：學英文
