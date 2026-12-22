@@ -5,6 +5,7 @@
 輸出：data/books/index.json（書單、章節）、data/books/<書>/<章>.json（{"title","lines":[{"en","zh","para"}]}）
 用法：python web_books.py data [翻譯分鐘數]"""
 import json
+import os
 import re
 import sys
 import time
@@ -1117,6 +1118,13 @@ def main():
     rest = [bk for bk in books if bk["id"] not in PRIORITY]
     todo = [(bk, c) for bk in first for c in bk["chapters"]]
     todo += [(bk, c) for k in range(max((len(bk["chapters"]) for bk in rest), default=0)) for bk in rest if k < len(bk["chapters"]) for c in [bk["chapters"][k]]]
+    # 加速：GitHub 上同時開好幾台機器（SHARD=第幾台/共幾台），每台翻不同的章，互不重複
+    sh = os.environ.get("SHARD", "")
+    if re.fullmatch(r"\d+/\d+", sh):
+        k, n = map(int, sh.split("/"))
+        todo = [t for t in todo if not (t[1].get("done", 0) >= 1 and t[1].get("zh_title"))]
+        todo = [t for i, t in enumerate(todo) if i % n == k]
+        print(f"第 {k + 1}／{n} 台：要翻 {len(todo)} 章", flush=True)
     for bk, c in todo:
         if blocked or time.time() - start > minutes * 60:
             break
@@ -1140,17 +1148,24 @@ def main():
                     if z and re.search(r"[一-鿿]", z):
                         l["zh"] = z.strip()
                         got += 1
-                time.sleep(1.5)
+                time.sleep(0.8)
         except Exception as e:  # noqa: BLE001
-            print(f"  小說翻譯被擋，下次再接著翻：{e}", flush=True)
-            blocked = True
+            # 被擋先休息 90 秒再試一次，還是不行才停
+            if not getattr(main, "_waited", False) and time.time() - start < minutes * 60 - 120:
+                main._waited = True
+                print(f"  翻譯被擋，休息 90 秒再試：{e}", flush=True)
+                time.sleep(90)
+            else:
+                print(f"  小說翻譯被擋，下次再接著翻：{e}", flush=True)
+                blocked = True
         f.write_text(json.dumps(ch, ensure_ascii=False, separators=(",", ":")), "utf-8")
         c["zh_title"] = ch.get("zh_title", "")
         c["done"] = round(sum(1 for l in ch["lines"] if l.get("zh")) / max(1, len(ch["lines"])), 2)
+    recount = bool(os.environ.get("RECOUNT"))  # 合併好幾台機器翻好的章之後，重算每章翻了多少
     for bk in books:
         tidy_zh(root, bk)
         for c in bk["chapters"]:
-            if "done" not in c:
+            if "done" not in c or recount:
                 ch = load(root / bk["id"] / f"{c['n']}.json", {"lines": []})
                 c["done"] = round(sum(1 for l in ch["lines"] if l.get("zh")) / max(1, len(ch["lines"])), 2)
                 c["zh_title"] = ch.get("zh_title", "")
