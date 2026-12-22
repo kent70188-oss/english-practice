@@ -7,7 +7,7 @@ export function normalize(s) {
     .replace(/[Ａ-Ｌ]/g, (c) => FW[c])
     .replace(/　/g, ' ');
 }
-const LETTERS = 'ABCDEFGHIJKL';
+const LETTERS = 'ABCDEFGHIJKLMNO';
 
 export async function extractPages(pdfDoc) {
   const pages = [];
@@ -39,6 +39,31 @@ function tokensOf(item) {
   let m;
   while ((m = re.exec(s))) {
     out.push({ t: m[0], cx: item.x + (m.index + m[0].length / 2) * cw, y: item.y, x0: item.x + m.index * cw, whole: s.trim() === m[0], h: item.h });
+  }
+  return out;
+}
+
+// 一行裡印出來的選項「(A)」：整行接起來看，「(」「B」「)」被拆成三段文字、或「16.(A)」黏在題號後面也認得
+export function optionMarks(l) {
+  const text = [];
+  const at = [];
+  let end = null;
+  for (const it of l.items) {
+    if (end !== null && it.x - end > it.h * 0.25) text.push(' '), at.push([end, it]);
+    const s = [...it.str];
+    s.forEach((ch, i) => (text.push(ch), at.push([it.x + (it.w * i) / s.length, it])));
+    end = it.x + it.w;
+  }
+  const out = [];
+  const str = text.map((c) => (c.length === 1 ? c : ' ')).join('').replace(/[Ａ-Ｏ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
+  for (const m of str.matchAll(/[(（]\s*([A-O])\s*[)）]/g)) {
+    const before = str.slice(0, m.index);
+    if (before && !/(?:\s|\d\s*[.．、]|[\u4e00-\u9fff])$/.test(before)) continue;
+    if (!before.trim() && /^\s*\d{1,2}\s*[.．、](?!\d)/.test(str.slice(m.index + m[0].length))) continue; // 「（Ｂ）1.」是印好的答案，不是選項
+    const [x, it] = at[m.index];
+    const last = at[m.index + m[0].length - 1];
+    const h = it.h || 10;
+    out.push({ L: m[1], x, y: it.y, h, w: Math.max(h * 1.2, Math.min(last[0] - x + h * 0.33, h * 2.2)), i: m.index });
   }
   return out;
 }
@@ -115,6 +140,9 @@ export function parseCapAnswerKey(pages, col = '閱') {
 
 // ---------- 一般答案表（學測等）：「題號 答案」配對或橫式表格 ----------
 export function parseGenericAnswerKey(pages) {
+  // 好幾科的答案放在同一個檔案時，只看英文科那幾頁（不然會抓到國文科的答案）
+  const text = pages.map((p) => buildLines(p.items).map((l) => l.text).join('').replace(/\s/g, ''));
+  if (text.some((t) => /英文/.test(t)) && text.some((t) => /國文|數學|社會|自然/.test(t) && !/英文/.test(t))) pages = pages.filter((_, i) => /英文/.test(text[i]));
   const lines = pages.flatMap((p) => buildLines(p.items));
   const key = {};
   // 方法一：直式 "1 B 21 A 41 C"
@@ -182,16 +210,20 @@ export function parsePaper(pages) {
 
   // 大題標題：例如「一、詞彙題（占10分）」
   const heads = [];
-  const hre = new RegExp(`([${CN}])、([^（(、。，\\n]{2,12}?)[（(]占(\\d+)分[）)]`, 'g');
+  const hre = new RegExp(`([${CN}])、([^（(、。，\\n]{2,12}?)[（(][占佔]?(\\d+)[分%][）)]`, 'g');
   let m;
   while ((m = hre.exec(compact))) heads.push({ pos: m.index, title: m[2], points: parseInt(m[3], 10) });
 
+  const mix = compact.match(/第[壹貳參叁][部][分份][、：:]混合題[（(][占佔](\d+)分[）)]/);
+  if (mix) heads.push({ pos: mix.index, title: '混合題', points: +mix[1] });
+  info.mixed = !!mix;
+
   // 說明：例如「第1題至第10題」「第21至30題」
   const ranges = [];
-  const rre = /第(\d+)(?:題)?至第?(\d+)題/g;
+  const rre = /第?(\d+)(?:題)?[至㉃到](?:第)?(\d+)題|題目?[（(](\d+)[-至](\d+)[)）]/g;
   while ((m = rre.exec(compact))) {
-    const from = parseInt(m[1], 10);
-    const to = parseInt(m[2], 10);
+    const from = parseInt(m[1] || m[3], 10);
+    const to = parseInt(m[2] || m[4], 10);
     if (to < from || to - from > 30) continue;
     const win = compact.slice(m.index, m.index + 220);
     let maxLetter = null;
@@ -199,7 +231,9 @@ export function parsePaper(pages) {
     if (lm) maxLetter = lm[1];
     const om = win.match(/有(\d+)個選項/);
     if (!maxLetter && om) maxLetter = LETTERS[parseInt(om[1], 10) - 1] || null;
-    ranges.push({ pos: m.index, from, to, maxLetter });
+    // 「每題答對得2分」「各題答對者，得1分」「每題1分」
+    const pt = win.match(/[每各]題(?:答案)?(?:答對者?|答對可)?，?得?(\d)分/);
+    ranges.push({ pos: m.index, from, to, maxLetter, pt: pt && !/第\d+題?至第?\d+題/.test(win.slice(8, pt.index)) ? +pt[1] : 0 });
   }
 
   // 警專：「壹、單選題：（一）30 題，題號自第 1 題至第 30 題，每題 2 分」「貳、多重選擇題：…每題 4 分」
@@ -241,6 +275,24 @@ export function parsePaper(pages) {
     (s, i, arr) => !arr.some((o, j) => j !== i && o.questions.length < s.questions.length && o.questions.every((q) => s.questions.includes(q)))
   );
 
+  // 舊考卷的大題標題沒寫「占幾分」（或粗體字重疊讀不出來）：改用說明裡的「第 1 至 15 題…每題答對得 1 分」
+  const KIND = /配合題|詞彙與慣用語|詞彙|句子配合|對話|綜合測驗|文意選填|文意閱讀選填|篇章結構|閱讀測驗|克漏字/g;
+  for (const r of ranges) {
+    if (!r.pt) continue;
+    const qs = [];
+    for (let n = r.from; n <= r.to; n++) if (!info.sections.some((s) => s.questions.includes(n))) qs.push(n);
+    if (!qs.length) continue;
+    const kind = compact.slice(Math.max(0, r.pos - 120), r.pos + 60).match(KIND);
+    info.sections.push({ title: kind ? kind.at(-1) : `第 ${r.from}～${r.to} 題`, points: r.pt * qs.length, questions: qs, maxLetter: r.maxLetter, perQuestion: r.pt });
+  }
+  // 混合題的配分標在每一題後面：「（多選題，4 分）」
+  if (mix) {
+    const part = compact.slice(mix.index);
+    info.pointOf = {};
+    for (const x of part.matchAll(/(?<!\d)(4\d|5\d)[.．]((?:(?!(?<!\d)[45]\d[.．]).){0,400}?)[（(](單選|多選|簡答|填充|填空)題?[，,、](\d+)分[)）]/g)) info.pointOf[x[1]] = { pt: +x[4], multi: x[3] === '多選' };
+  }
+  info.perAll = +(compact.match(/題，每題(\d)分，共(?:80|82|84|100)分/)?.[1] || 0);
+
   // 各題所在頁面與位置（點題號可跳到該題）
   lines.forEach((ls, pi) => {
     const page = pages[pi];
@@ -261,7 +313,7 @@ export function buildExam({ meta, paperInfo, key }) {
   const warnings = [];
   let nums = Object.keys(key)
     .map(Number)
-    .filter((n) => /^[A-L]+$/.test(key[n]))
+    .filter((n) => /^(?:[A-O]+(?:\|[A-O]+)*|\*)$/.test(key[n]))
     .sort((a, b) => a - b);
   if (paperInfo.expectedCount && meta.exam === 'cap') {
     const over = nums.filter((n) => n > paperInfo.expectedCount);
@@ -275,15 +327,19 @@ export function buildExam({ meta, paperInfo, key }) {
     const sec = sectionOf(n);
     let maxLetter = sec?.maxLetter || 'D';
     const ans = key[n];
-    for (const c of ans) if (c > maxLetter) maxLetter = c;
+    const own = paperInfo.pointOf?.[n];
+    const multi = own ? own.multi : sec?.multi || /^[A-O]{2,}$/.test(ans);
+    // 單獨一題的多選（混合題）不要把整個大題的選項都撐大
+    if (!multi || sec?.multi) for (const c of ans) if (/[A-O]/.test(c) && c > maxLetter) maxLetter = c;
     if (meta.exam === 'cap' || meta.exam === 'bctest') maxLetter = 'D';
     const options = LETTERS.slice(0, LETTERS.indexOf(maxLetter) + 1).split('');
     return {
       q: n,
       answer: ans,
       options,
-      points: sec ? sec.perQuestion : 1,
-      section: sec?.title || (meta.exam === 'cap' ? (n <= 20 ? '單題' : '題組') : meta.exam === 'bctest' ? '選擇題' : '其他選擇題'),
+      points: own?.pt || sec?.perQuestion || paperInfo.perAll || 1,
+      multi,
+      section: sec?.title || (own ? '混合題' : '') || (meta.exam === 'cap' ? (n <= 20 ? '單題' : '題組') : meta.exam === 'bctest' ? '選擇題' : paperInfo.sections.length ? '其他選擇題' : '選擇題'),
       pos: paperInfo.questionPos[n] || null,
     };
   });
@@ -292,12 +348,9 @@ export function buildExam({ meta, paperInfo, key }) {
   for (const q of questions) (bySec[q.section] ||= []).push(q);
   for (const qs of Object.values(bySec)) {
     const longest = qs.reduce((a, b) => (b.options.length > a.length ? b.options : a), qs[0].options);
-    // 多選題：整個大題都當多選（只看答案長度會洩漏「這題只有一個答案」）
-    const multi = qs.some((q) => sectionOf(q.q)?.multi || q.answer.length > 1);
     for (const q of qs) {
       q.options = longest;
-      q.multi = multi;
-      if (multi) q.scoring = meta.exam === 'police' ? 'police' : 'ceec';
+      if (q.multi) q.scoring = meta.exam === 'police' ? 'police' : 'ceec';
     }
   }
   const totalPoints = questions.reduce((s, q) => s + q.points, 0);
@@ -382,20 +435,22 @@ export function parseExplanationBlocks(pages) {
 
 // ---------- 卷面作答：找出每一題 (A)(B)(C)(D) 印在卷子上的位置 ----------
 // 回傳 { 題號: { A: {page, x, y, w, h}, B: … } }，座標為 PDF 座標（左下為原點）
+const BLANK_HEAD = /^\d{1,2}\s+\.\s+[A-Z][a-z]/; // 文章空格剛好落在行首、又在句尾：「… added to the 24 . Then they soak…」
 export function parseOptionPositions(pages, questionNumbers) {
   const want = new Set(questionNumbers);
   const out = {};
   let cur = 0;
   let lastGood = 0;
   let closed = false;
-  const optRe = /^[(（]([A-L])[)）]/;
   pages.forEach((page, pi) => {
-    for (const l of buildLines(page.items)) {
+    const lines = buildLines(page.items);
+    if (!pi && lines.some((l) => /請不要翻到次頁/.test(l.text))) return; // 會考封面：畫卡範例的 (A)(B)(C) 不是題目
+    for (const l of lines) {
+      if (/[四五]\s*個\s*選\s*項/.test(l.text)) continue; // 注意事項：「每題都有 (A)、(B)、(C)、(D) 四個選項」
       // 題號：「12.」「(12)」，或聽力測驗看圖題的「第 1 題」
       const text = l.text.replace(/[０-９Ａ-Ｌ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
       const head = text.match(/^第\s*(\d{1,3})\s*題(?!\s*[-－~～至到])/);
-      const start = text.match(/^(?:[（(]\s*[A-L]\s*[）)]\s*)?\(?(\d{1,3})\s*[.．、](?!\d)/) || head;
-      let toks = l.tokens;
+      const start = !BLANK_HEAD.test(text) && text.match(/^(?:[（(]\s*[A-L]\s*[）)]\s*)?\(?(\d{1,3})(?:\s*[.．、](?!\d)|\s+(?=[(（]\s*A\s*[)）]))/) || head; // 111 統測第 25 題漏印了點：「25 (A) are」
       if (start) {
         const n = parseInt(start[1], 10);
         // 「第 N 題」是明確的題號標題，「1.」是第一題：就算前面的注意事項編號（1. 2. 3.…）已經數到比較大，也要採用
@@ -403,9 +458,6 @@ export function parseOptionPositions(pages, questionNumbers) {
         const fresh = want.has(n) && !out[n];
         if ((n > cur && (n <= cur + 15 || (cur === 0 && n % 50 === 1) || (fresh && n <= cur + 45))) || ((head || n === 1 || n === lastGood + 1) && fresh)) {
           cur = n;
-          // 題號前面若印有答案（基測解答卷），不要當成選項
-          const numIdx = toks.findIndex((t) => /^\(?\d{1,3}[.．、]/.test(t.t) || new RegExp(`[）)]${n}[.．、]`).test(t.t));
-          if (numIdx > 0) toks = toks.slice(numIdx);
         }
       }
       // 大題標題（「三、文意選填」「說明：」「第 21 至 30 題為題組」）之後的選項不屬於上一題（例如文意選填的字庫）
@@ -416,24 +468,34 @@ export function parseOptionPositions(pages, questionNumbers) {
       }
       if (start) closed = false;
       if (closed || !cur || !want.has(cur)) continue;
-      for (const t of toks) {
-        if (/^[(（][A-L][)）]\d/.test(t.t)) continue; // 「（Ｂ）1.」是印好的答案，不是選項
-        const m = t.t.replace(/[Ａ-Ｌ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).match(optRe);
-        if (!m) continue;
-        const L = m[1];
+      for (const o of optionMarks(l)) {
         const slot = (out[cur] ||= {});
-        if (slot[L]) continue;
-        if (L === 'A') lastGood = Math.max(lastGood, cur);
-        const h = page.items.find((it) => Math.abs(it.y - t.y) < 1)?.h || 10;
-        const w = Math.max(h * 1.5, (t.cx - t.x0) * 2 > 0 ? Math.min((t.cx - t.x0) * 2, h * 2.2) : h * 1.6);
-        slot[L] = { page: pi, x: t.x0, y: t.y, w, h };
+        if (slot[o.L]) continue;
+        if (o.L === 'A') lastGood = Math.max(lastGood, cur);
+        slot[o.L] = { page: pi, x: o.x, y: o.y, w: o.w, h: o.h };
       }
     }
   });
+  // 左右兩欄排版，題號印在一行中間（108 會考第 17 題）：從題號往下、往右找
+  for (const n of want) {
+    if (out[n] && Object.keys(out[n]).length >= 3) continue;
+    pages.forEach((page, pi) => {
+      const lines = buildLines(page.items);
+      const li = lines.findIndex((l) => l.items.slice(1).some((it) => new RegExp(`^\\s*${n}\\s*[.．]`).test(it.str)));
+      if (li < 0) return;
+      const x0 = lines[li].items.slice(1).find((it) => new RegExp(`^\\s*${n}\\s*[.．]`).test(it.str)).x;
+      const slot = {};
+      for (const l of lines.slice(li + 1, li + 10)) for (const o of optionMarks({ items: l.items.filter((it) => it.x >= x0 - 5) })) if (!slot[o.L]) slot[o.L] = { page: pi, x: o.x, y: o.y, w: o.w, h: o.h };
+      if (slot.A && slot.B && slot.C) out[n] = slot;
+    });
+  }
   // 只保留選項完整（A 起連續至少 3 個）的題目，避免誤判
+  // 中間斷掉的字母（例如 A B C D 之後的 J 是下一大題的字庫）不要
   const okSlot = (slot) => {
-    const letters = Object.keys(slot || {}).sort();
-    return letters[0] === 'A' && letters.length >= 3 && letters.length <= 6;
+    let n = 0;
+    while (slot?.[LETTERS[n]]) n++;
+    for (const L of Object.keys(slot || {})) if (LETTERS.indexOf(L) >= n) delete slot[L];
+    return n >= 3 && n <= 6;
   };
   for (const [q, slot] of Object.entries(out)) if (!okSlot(slot)) delete out[q];
   // 第二輪：還沒找到的題目，直接找「N.」開頭的那一行，收集下面幾行的 (A)(B)(C)(D)
@@ -442,7 +504,7 @@ export function parseOptionPositions(pages, questionNumbers) {
   pages.forEach((page, pi) => buildLines(page.items).forEach((l) => flat.push({ pi, l, page })));
   const startOf = flat.map(({ l }) => {
     const m = l.text.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).match(/^\(?(\d{1,3})\s*[.．、](?!\d)\s*\S/) || l.text.match(/^第\s*(\d{1,3})\s*題/);
-    return m ? +m[1] : 0;
+    return m && !BLANK_HEAD.test(l.text) ? +m[1] : 0;
   });
   let prevIdx = -1;
   for (const q of [...want].sort((a, b) => a - b)) {
@@ -456,18 +518,9 @@ export function parseOptionPositions(pages, questionNumbers) {
       const slot = {};
       for (let j = idx; j < flat.length && j < idx + 14; j++) {
         if (j > idx && startOf[j]) break;
-        const { pi, l, page } = flat[j];
+        const { pi, l } = flat[j];
         if (j > idx && /^\s*(?:[一二三四五六七八九十]+\s*[、．.]|說明|第\s*\d+\s*[至到-]\s*\d+\s*題)/.test(l.text)) break;
-        let toks = l.tokens;
-        if (j === idx) toks = toks.slice(1);
-        for (const t of toks) {
-          if (/^[(（][A-L][)）]\d/.test(t.t)) continue;
-          const m = t.t.replace(/[Ａ-Ｌ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).match(optRe);
-          if (!m || slot[m[1]]) continue;
-          const h = page.items.find((it) => Math.abs(it.y - t.y) < 1)?.h || 10;
-          const w = Math.max(h * 1.5, (t.cx - t.x0) * 2 > 0 ? Math.min((t.cx - t.x0) * 2, h * 2.2) : h * 1.6);
-          slot[m[1]] = { page: pi, x: t.x0, y: t.y, w, h };
-        }
+        for (const o of optionMarks(l)) if (!slot[o.L]) slot[o.L] = { page: pi, x: o.x, y: o.y, w: o.w, h: o.h };
       }
       if (okSlot(slot)) {
         out[q] = slot;
@@ -479,12 +532,16 @@ export function parseOptionPositions(pages, questionNumbers) {
   return out;
 }
 
+// 答案可能是「B|C」（兩個都給分）或「*」（一律給分）
+export const accepts = (answer, mine) => answer === '*' || answer.split('|').includes(mine);
+export const answerText = (a) => (a === '*' ? '一律給分' : a.replace(/\|/g, ' 或 '));
+
 export function grade(exam, answers) {
   let correct = 0;
   let score = 0;
   const rows = exam.questions.map((q) => {
     const mine = answers[q.q] || '';
-    const ok = mine === q.answer;
+    const ok = accepts(q.answer, mine);
     let got = ok ? q.points : 0;
     if (q.multi && !ok && mine) {
       // 多選題部分給分：警專「錯一個選項給一半」；大考「錯 k 個得 (n−2k)/n」
@@ -775,12 +832,16 @@ export function parseBlankPositions(pages, nums, freeNums = []) {
         const under = m[1] || m[3];
         // 行首的「31.」是題號，不是空格；沒有底線的數字要是單獨一段文字（空格通常是獨立的文字）
         if (!under && !t.whole) return;
-        if (k === 0 && /^\d+\s*[.．、]/.test(l.text)) return;
+        if (k === 0 && /^\d+\s*[.．、]/.test(l.text) && !BLANK_HEAD.test(l.text)) return;
         // 混合題的空格：有底線字元，或數字是單獨一段文字（底線是畫上去的）
         if (free.has(n) && !under && !t.whole) return;
         const h = t.h || 10;
         const w = Math.max(h * 2.2, (t.cx - t.x0) * 2 + h);
-        found[n] = { page: pi, x: t.x0 - h * 0.5, y: t.y, w, h, text: free.has(n), label: String(n) };
+        // 選好的字母寫在號碼右邊的底線上；後面緊接著別的字就不寫，免得擋到文章
+        const cw = ((t.cx - t.x0) * 2) / t.t.length;
+        const nx = t.x0 + cw * (m[1].length + m[2].length + (/^_*\(/.test(t.t) ? 2 : 0));
+        const right = l.tokens[k + 1]?.x0 ?? 1e4;
+        found[n] = { page: pi, x: t.x0, y: t.y, w, h, nx, tight: right - nx < h * 0.75, text: free.has(n), label: String(n) };
       });
     }
   });
@@ -793,21 +854,41 @@ export function parseBlankPositions(pages, nums, freeNums = []) {
         const m = t.t.match(/^_*([\u2460-\u2473])_*[,.;:!?]?$/);
         if (!m) continue;
         const h = t.h || 10;
-        found[`c${pi}-${++k}`] = { page: pi, x: t.x0 - h * 2.4, y: t.y, w: h * 5.6, h, text: true, circle: m[1], label: m[1] };
+        found[`c${pi}-${++k}`] = { page: pi, y: t.y, h, text: true, circle: m[1], label: m[1] };
       }
     }
   });
   // 非選擇題（「非選擇題」標題之後）：句子重組、中譯英這種「1. 2. 3.」小題 → 題目下面放一條可以直接打字的作答線
   {
     let on = false;
+    let guide = false; // 還在「說明：1.… 2.…」裡面，要等下一個「1.」才是題目
+    let group = null; // 「1-5 題為題組」但題號夾在文章中間（85 學測中譯英）→ 補在文章後面
+    const seen = new Set();
     pages.forEach((page, pi) => {
       const lines = buildLines(page.items);
       for (const [li, l] of lines.entries()) {
+        const flat = l.text.replace(/\s/g, '').normalize('NFKC');
         // 只有大題標題「二、非選擇題」「第參部分：非選擇題」才算（封面說明裡提到「非選擇題」不算）
-        if (/^\s*(?:第\s*[壹貳參叁肆一二三四]\s*部分\s*[、:：．.]?\s*|[一二三四五六]\s*[、.．]\s*)?非選擇題/.test(l.text)) on = true;
+        if (/^(?:第?[壹貳參叁肆一二三四](?:部[分份])?[、:：．.]*(?:第?[壹貳參叁肆一二三四](?:部[分份])?[、:：．.]*)*)?非選擇題/.test(flat) && !/共.{1,3}大題|答案|筆/.test(flat)) on = true;
         if (!on) continue;
-        const m = l.text.match(/^\(?(\d{1,2})\s*[.．、](?!\d)\s*\S/);
-        if (!m) continue;
+        const range = flat.match(/^1[-至](\d)題為題組/);
+        if (range) group = +range[1];
+        const essayHead = /^(?:[一二三四]+[、,]|[ⅠⅡⅢIV]+[.．])?.{0,3}(?:英文)?作文/.test(flat);
+        if (group && (essayHead || (li === lines.length - 1 && !/題/.test(flat)))) {
+          const prev = lines.slice(0, essayHead ? li : li + 1).filter((o) => o.text.length > 20).at(-1);
+          if (prev) for (let n = 1; n <= group; n++) if (!seen.has(n)) found[`f${pi}-${n}`] = { page: pi, y: prev.y, h: 10, text: true, free: true, label: String(n) };
+          if (prev) group = null;
+        }
+        if (essayHead) on = false; // 作文另外有一塊作答區
+        if (/^說明|^提示/.test(flat)) {
+          guide = /1[.．、]/.test(flat);
+          continue;
+        }
+        const m = l.text.match(/^\(?(\d{1,2})\s*[.．、](?!\d)\s*\S/) || l.text.match(/^\(([a-e])\)\s*\S/); // 93 指考的翻譯題是 (a)(b)
+        if (!m || !on || /答案|標明|文長|不予計分/.test(flat)) continue; // 說明裡的編號不是題目
+        if (guide && /^[2-9]/.test(m[1])) continue;
+        guide = false;
+        seen.add(+m[1]);
         const t = l.tokens[0];
         const h = t.h || 10;
         let lastY = l.y;
@@ -820,23 +901,18 @@ export function parseBlankPositions(pages, nums, freeNums = []) {
           lastY = lines[j].y;
         }
         if (hasCircle) continue; // 填充題（①②）已經有打字格
-        const x = (l.tokens[1] || t).x0;
-        // 題目下面的空白夠寫一行才放作答線；不夠（例如學測中譯英，答案寫在答題卷上）就在題號旁放「✎ 題號」按鈕
-        const next = lines.find((ln) => ln.y < lastY - 1);
-        const gap = next ? lastY - next.y : h * 9;
-        if (gap >= h * 3.2) found[`f${pi}-${m[1]}`] = { page: pi, x, y: lastY - h * 2.2, w: Math.max(h * 12, (page.width || 600) * 0.88 - x), h, text: true, line: true, free: true, label: m[1] };
-        else found[`f${pi}-${m[1]}`] = { page: pi, x: t.x0 - h * 5.6, y: l.y, w: h * 5, h, text: true, essay: true, label: m[1] };
+        found[`f${pi}-${m[1]}`] = { page: pi, y: l.y, h, text: true, free: true, label: m[1] };
       }
     });
   }
-  // 混合題裡沒有空格的題目（例如「49.」多選、「50.」簡答）：在題號旁邊放作答按鈕
+  // 混合題裡沒有空格的題目（例如「50.」簡答）
   if (want.size) {
     let last = 0;
     pages.forEach((page, pi) => {
       const lines = buildLines(page.items);
       for (const [li, l] of lines.entries()) {
         const m = l.text.match(/^\(?(\d{1,3})\s*[.．、](?!\d)(?:\s*\S|\s*$)/);
-        if (!m) continue;
+        if (!m || BLANK_HEAD.test(l.text)) continue;
         const n = +m[1];
         if (n <= last) continue;
         last = n;
@@ -846,31 +922,18 @@ export function parseBlankPositions(pages, nums, freeNums = []) {
         const h = t.h || 10;
         // 混合題（沒有答案的）→ 文字作答；有答案但選項不是 (A)(B) 的選擇題（例如選商店 A～F）→ 點題號旁的按鈕選
         if (free.has(n)) {
-          // 簡答題：在題目最後一行下面放一條可以直接打字的作答線（跟統測填充一樣）
-          let lastY = l.y;
-          for (let j = li + 1; j < lines.length && j < li + 8; j++) {
-            if (/^(\d{1,3})\s*[.．、](?!\d)/.test(lines[j].text) || lastY - lines[j].y > h * 3.2) break;
-            lastY = lines[j].y;
-          }
-          const x = (l.tokens[1] || t).x0;
-          found[n] = { page: pi, x, y: lastY - h * 1.2, w: Math.max(h * 12, (page.width || 600) * 0.88 - x), h, text: true, line: true, label: String(n) };
+          found[n] = { page: pi, y: l.y, h, text: true, label: String(n) };
         }
         else {
           // 題目下面其實印有 (A)(B)(C)… → 直接把那些當成卷子上的選項（不另外放按鈕）
           const opts = {};
           for (let j = li; j < lines.length && j < li + 16; j++) {
             if (j > li && /^\(?\d{1,3}\s*[.．、](?!\d)/.test(lines[j].text)) break;
-            // 同一行題號後面的 (A)(B)(C)(D)（綜合測驗常見：「16. (A) … (B) …」）也算
-            for (const tk of j === li ? lines[j].tokens.slice(1) : lines[j].tokens) {
-              const mm = tk.t.replace(/[Ａ-Ｌ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).match(/^[(（]([A-L])[)）]/);
-              if (!mm || opts[mm[1]]) continue;
-              const hh = tk.h || h;
-              opts[mm[1]] = { page: pi, x: tk.x0, y: tk.y, w: Math.max(hh * 1.5, Math.min((tk.cx - tk.x0) * 2, hh * 2.2)), h: hh };
-            }
+            for (const o of optionMarks(lines[j])) if (!opts[o.L]) opts[o.L] = { page: pi, x: o.x, y: o.y, w: o.w, h: o.h };
           }
           const letters = Object.keys(opts).sort();
           if (letters[0] === 'A' && letters.length >= 3) found[n] = { opts };
-          else if (!found[n]) found[n] = { page: pi, x: t.x0 - h * 4.6, y: t.y, w: h * 4, h, text: false };
+          
         }
       }
     });

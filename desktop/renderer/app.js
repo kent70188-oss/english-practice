@@ -14,7 +14,11 @@ import {
   detailOf,
   buildExam,
   grade,
+  accepts,
+  answerText,
 } from './parser.js';
+import { keyNote, keyOf, scanPos, SECTIONS } from './keys.js';
+import { planAnswerRows, shiftOf } from './answerrows.js';
 import { GRAMMAR } from './grammar.js';
 import { nav, navPush, navBack, ctx, state, EXAMS, isHigh, $, $$, esc, errMsg, setStatus, toastError, fmtTime, pct, icon, fillIcons, applyTheme, applyColor, speak, englishVoices, dailyGet, markDaily, isSeen, markSeen, trackDone, statAdd } from './ui.js';
 import { wordsOf, lineWeight, envelope, findPauses, alignLines, applyAnchors, wordTimes, alignWords, extraLines } from './align.js';
@@ -2538,27 +2542,50 @@ export async function openPaper(id, { jump, fromBack = false } = {}) {
     const meta = data.meta;
     let key = {};
     let masks = {};
+    const fixed = data.meta.custom ? null : keyOf(id);
     if (data.manualKey) key = parseManualKey(data.manualKey);
+    if (fixed) key = { ...key, ...fixed };
     else if (meta.inlineKey) ({ key, masks } = parseInlineKey(pages));
     // 托福練習卷：錄音稿印在題目旁邊，作答時先遮住
     if (meta.exam === 'listen_toefl') masks = parseScriptMasks(pages);
-    else if (data.answer) {
+    else if (data.answer && !fixed) {
       const a = await loadPdf(data.answer);
       const ansPages = await extractPages(a.doc);
       key = meta.exam === 'cap' ? parseCapAnswerKey(ansPages) : meta.exam === 'listen' ? parseCapAnswerKey(ansPages, '聽') : parseGenericAnswerKey(ansPages);
       a.task.destroy();
     }
+    if (SECTIONS[id]) paperInfo.sections = SECTIONS[id].map(([title, from, to, pt, maxLetter]) => ({ title, points: pt * (to - from + 1), questions: Array.from({ length: to - from + 1 }, (_, i) => from + i), maxLetter, perQuestion: pt, multi: /多/.test(title) }));
     const exam = buildExam({ meta, paperInfo, key });
     if (!exam.questions.length) throw new Error('讀不出這份試題的選擇題答案。可以用「匯入 PDF」自己輸入答案。');
     const saved = await api.getProgress(id);
-    const optionPosFix = {};
+    // 卷子上每題的選項在哪裡；掃描圖的考卷用事先量好的位置
+    const nums = exam.questions.map((q) => q.q);
+    const optionPos = { ...parseOptionPositions(pages, nums), ...scanPos(id, pages) };
+    const maxQ = Math.max(0, ...nums);
+    const free = paperInfo.mixed ? Array.from({ length: maxQ + 12 }, (_, i) => i + 1).filter((n) => !nums.includes(n) && n > maxQ - 15) : [];
+    const blankPos = parseBlankPositions(pages, nums.filter((n) => !optionPos[n]), free);
+    for (const [q, p] of Object.entries(blankPos)) if (p.opts) (optionPos[q] = p.opts), delete blankPos[q];
+    // 選項數以卷子上印的為準
+    for (const q of exam.questions) {
+      const L = Object.keys(optionPos[q.q] || {}).sort();
+      if (L.length && [...q.answer].every((c) => !/[A-O]/.test(c) || L.includes(c))) q.options = L;
+      if (optionPos[q.q]?.A && q.pos?.page !== optionPos[q.q].A.page) q.pos = { page: optionPos[q.q].A.page, top: 1 - optionPos[q.q].A.y / pages[optionPos[q.q].A.page].height - 0.09 };
+    }
+    const freeSections = freeSectionsOf(pages, meta);
+    if (freeSections.some((x) => /作文/.test(x))) {
+      const last = pages.findLastIndex((p) => p.items.some((it) => it.str.trim().length > 6));
+      if (last >= 0) pages[last].pics = await pictureBottoms(await pdfDoc.getPage(last + 1));
+    }
+    const gaps = planAnswerRows(pages, exam, optionPos, blankPos, freeSections);
     state.cur = {
       id,
       exam,
       pdfDoc,
       pdfTask,
       masks,
-      optionPos: parseOptionPositions(pages, exam.questions.map((q) => q.q)),
+      optionPos,
+      gaps,
+      inRows: new Set(gaps.flatMap((g) => g.rows.map((r) => r.q)).filter(Boolean)),
       crop: contentCrop(pages),
       corpus: (() => {
         try {
@@ -2567,18 +2594,8 @@ export async function openPaper(id, { jump, fromBack = false } = {}) {
           return null;
         }
       })(),
-      freeSections: freeSectionsOf(pages, meta),
-      blankPos: (() => {
-        const op = parseOptionPositions(pages, exam.questions.map((q) => q.q));
-        // 選擇題後面的混合題（填充、多選、簡答）沒有答案可以自動批改，但一樣可以在卷子上作答
-        const maxQ = Math.max(0, ...exam.questions.map((q) => q.q));
-        const have = new Set(exam.questions.map((q) => q.q));
-        const free = Array.from({ length: maxQ + 12 }, (_, i) => i + 1).filter((n) => !have.has(n) && n > maxQ - 15);
-        const bp = parseBlankPositions(pages, exam.questions.filter((q) => !op[q.q]).map((q) => q.q), free);
-        // 題目下面找得到 (A)(B)(C) 的 → 直接變成卷子上的選項，不在旁邊另外放按鈕
-        for (const [q, p] of Object.entries(bp)) if (p.opts) (optionPosFix[q] = p.opts), delete bp[q];
-        return bp;
-      })(),
+      freeSections,
+      blankPos,
       texts: parseQuestionTexts(pages),
       answers: saved?.answers || {},
       remaining: saved?.remaining ?? meta.minutes * 60,
@@ -2590,7 +2607,6 @@ export async function openPaper(id, { jump, fromBack = false } = {}) {
       zoom: 1,
       onlyWrong: false,
     };
-    Object.assign(state.cur.optionPos, optionPosFix);
     setStatus('');
     showTab('exam', { fromBack });
     $('#result-pane').classList.add('hidden');
@@ -2623,7 +2639,7 @@ export function leaveExam() {
   $('#flyout').classList.add('hidden');
 }
 
-const unplaced = () => state.cur.exam.questions.filter((q) => !state.cur.optionPos[q.q]);
+const unplaced = () => state.cur.exam.questions.filter((q) => !state.cur.optionPos[q.q] && !state.cur.inRows.has(q.q));
 
 function renderCmdbar() {
   const c = state.cur;
@@ -2632,18 +2648,17 @@ function renderCmdbar() {
   const meta = c.exam.meta;
   let sub = c.submitted ? `${EXAMS[meta.exam]?.name || '自行匯入'}　綠色是正確答案，紅色是選錯的` : c.exam.warnings[0] || (c.exam.questions.some((q) => q.multi) ? '直接點卷子上的選項作答，再點一次取消；多重選擇題可以選好幾個' : '直接點卷子上的 (A)(B)(C)(D) 作答，再點一次可以取消');
   const others = unplaced().length;
-  if (!c.submitted && others) {
-    const nums = unplaced().filter((q) => !c.blankPos?.[q.q]).map((q) => q.q);
-    if (!nums.length) sub = '直接點卷子上的 (A)(B)(C)(D) 作答；文意選填、篇章結構可以直接點文章裡的空格選答案';
-    else
-    sub = `第 ${nums.length > 6 ? `${nums.slice(0, 5).join('、')}…` : nums.join('、')} 題沒辦法直接點卷子，請按上方「其他 ${others} 題」作答；其他題目直接點卷子上的 (A)(B)(C)(D)`;
+  if (!c.submitted && !c.exam.warnings[0]) {
+    if (others) sub = `第 ${unplaced().slice(0, 6).map((q) => q.q).join('、')}${others > 6 ? '…' : ''} 題沒辦法直接點卷子，請按「其他 ${others} 題」作答`;
+    else if (c.gaps.length) sub = '點卷子上的選項作答，沒印選項的在題目下面作答';
   }
+  if (!c.submitted && keyNote(c.id)) sub = keyNote(c.id);
   let right;
   if (!c.submitted) {
     right = `<span class="pill ${c.remaining < 300 ? 'low' : ''}" id="timer-pill"><span class="ic">${icon('clock')}</span><span id="timer">${fmtTime(Math.max(0, c.remaining))}</span></span>
       <span class="pill">已作答 <b id="answered">${answered}</b>/${qs.length}</span>
       ${others ? `<button class="btn subtle" id="btn-others"><span class="ic">${icon('list')}</span>其他 ${others} 題</button>` : ''}
-      ${c.freeSections?.length ? `<button class="btn subtle" id="btn-free" title="${esc(c.freeSections.join('、'))}">非選擇題作答</button>` : ''}
+      ${freeLeft().length || hasEssay() ? `<button class="btn subtle" id="btn-free">${freeLeft().length ? '非選擇題作答' : '作文範文'}</button>` : ''}
       <span class="sep"></span>
       <span class="zoom"><button class="icon-btn" id="zoom-out" aria-label="縮小">${icon('minus')}</button><span id="zoom-label">${Math.round(c.zoom * 100)}%</span><button class="icon-btn" id="zoom-in" aria-label="放大">${icon('plus')}</button></span>
       ${c.crop ? `<button class="btn subtle" id="btn-crop" title="卷面左右空白很多時，裁掉白邊讓字變大">${c.noCrop ? '裁掉白邊' : '顯示整頁'}</button>` : ''}
@@ -2656,7 +2671,7 @@ function renderCmdbar() {
     const high = isHigh(meta.exam);
     right = `<span class="pill score">${high ? `${r.score} / ${r.maxScore} 分` : `答對 ${r.correct} / ${r.total}`}</span>
       ${others ? `<button class="btn subtle" id="btn-others"><span class="ic">${icon('list')}</span>其他 ${others} 題</button>` : ''}
-      ${c.freeSections?.length ? `<button class="btn subtle" id="btn-free" title="${esc(c.freeSections.join('、'))}">非選擇題作答</button>` : ''}
+      ${freeLeft().length || hasEssay() ? `<button class="btn subtle" id="btn-free">${freeLeft().length ? '非選擇題作答' : '作文範文'}</button>` : ''}
       <button class="btn subtle" id="btn-zh">全卷中文翻譯</button>
       <span class="sep"></span>
       <span class="zoom"><button class="icon-btn" id="zoom-out" aria-label="縮小">${icon('minus')}</button><span id="zoom-label">${Math.round(c.zoom * 100)}%</span><button class="icon-btn" id="zoom-in" aria-label="放大">${icon('plus')}</button></span>
@@ -2733,6 +2748,29 @@ function showCoach() {
 }
 
 // 非選擇題（中譯英、作文、句子重組…）的大題名稱：在「非選擇題」之後的「I. 填充」「二、英文作文」等標題
+// 這一頁的圖片底部在哪個高度（PDF 座標）
+async function pictureBottoms(page) {
+  const { OPS, Util } = pdfjsLib;
+  const out = [];
+  try {
+    const { fnArray, argsArray } = await page.getOperatorList();
+    let m = [1, 0, 0, 1, 0, 0];
+    const stack = [];
+    fnArray.forEach((fn, i) => {
+      const a = argsArray[i];
+      if (fn === OPS.save) stack.push(m);
+      else if (fn === OPS.restore || fn === OPS.paintFormXObjectEnd) m = stack.pop() || m;
+      else if (fn === OPS.transform) m = Util.transform(m, a);
+      else if (fn === OPS.paintFormXObjectBegin) stack.push(m), a[0] && (m = Util.transform(m, a[0]));
+      else if ([OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintImageMaskXObject].includes(fn)) {
+        const ys = [m[5], m[5] + m[1], m[5] + m[3], m[5] + m[1] + m[3]];
+        if (Math.max(...ys) - Math.min(...ys) > 30) out.push(Math.min(...ys));
+      }
+    });
+  } catch {}
+  return out.filter((y) => y > 20);
+}
+
 function freeSectionsOf(pages, meta) {
   const lines = pages.flatMap((p) => buildLines(p.items).map((l) => l.text.trim()));
   const start = lines.findIndex((t) => /非選擇題/.test(t));
@@ -2784,7 +2822,8 @@ async function renderPdf() {
     const div = document.createElement('div');
     div.className = 'pdf-page';
     div.style.width = `${vp.width * scale}px`;
-    div.style.height = `${vp.height * scale}px`;
+    const extra = c.gaps.reduce((a, g) => (g.page === i - 1 ? a + g.h : a), 0); // 作答列把下面的內容往下推了多少
+    div.style.height = `${(vp.height + extra) * scale}px`;
     div.innerHTML = '<div class="overlay"></div>';
     Object.assign(div, { _page: page, _scale: scale, _index: i - 1, _h: vp.height, _w: vp.width });
     if (crop.x0 > 0 || crop.x1 < 1) {
@@ -2812,25 +2851,27 @@ function buildOverlay(div) {
       if (p.page !== div._index) continue;
       const d = p.h * 1.5 * s;
       const cx = (p.x + p.w / 2) * s;
-      const cy = (div._h - p.y - p.h * 0.32) * s;
+      const cy = (div._h - p.y - p.h * 0.32 + shiftOf(c.gaps, p.page, p.y)) * s;
       html.push(`<button class="bub" data-q="${q}" data-l="${L}" aria-label="第 ${q} 題選 ${L}" style="left:${cx - d / 2}px;top:${cy - d / 2}px;width:${d}px;height:${d}px;font-size:${Math.max(9, d * 0.5)}px">${L}</button>`);
     }
   }
+  // 文章裡的空格：不蓋任何東西，只在底線上寫出選好的字母；點一下也可以選
   for (const [q, p] of Object.entries(c.blankPos || {})) {
-    if (p.page !== div._index) continue;
-    const h = p.h * 1.7 * s;
-    if (p.text) {
-      const top = (div._h - p.y - p.h * 1.05) * s;
-      const label = esc(p.label || q);
-      if (p.essay) html.push(`<button class="blank-bub essay" data-eq="${q}" data-label="${label}" aria-label="第 ${label} 題作答" style="left:${Math.max(2, p.x * s)}px;top:${top}px;height:${h}px;font-size:${Math.max(10, h * 0.5)}px">✎ ${label}</button>`);
-      else {
-        // 每個打字格左上角標題號，才知道是哪一題
-        html.push(`<span class="blank-tag" style="left:${p.x * s}px;top:${top - Math.max(9, h * 0.42)}px;font-size:${Math.max(9, h * 0.36)}px">${label}</span>`);
-        html.push(`<input class="blank-in${p.line ? ' line' : ''}" data-tq="${q}" aria-label="第 ${label} 題作答" placeholder="${label}" spellcheck="false" autocomplete="off" style="left:${p.x * s}px;top:${top}px;width:${Math.max(p.w * s, h * 3)}px;height:${h}px;font-size:${Math.max(11, h * 0.62)}px">`);
-      }
-      continue;
-    }
-    html.push(`<button class="blank-bub" data-bq="${q}" aria-label="第 ${q} 題作答" style="left:${p.x * s}px;top:${(div._h - p.y - p.h * 1.05) * s}px;min-width:${p.w * s}px;height:${h}px;font-size:${Math.max(10, h * 0.55)}px"></button>`);
+    if (p.page !== div._index || p.text) continue;
+    const top = (div._h - p.y - p.h + shiftOf(c.gaps, p.page, p.y)) * s;
+    html.push(`<button class="blank-bub" data-bq="${q}" ${p.tight ? 'data-tight' : ''} aria-label="第 ${q} 題作答" style="left:${(p.x - p.h * 0.4) * s}px;top:${top}px;width:${(p.nx - p.x + p.h * 1.3) * s}px;height:${p.h * 1.3 * s}px;font-size:${p.h * 0.85 * s}px"></button>`);
+  }
+  // 作答列：跟考卷同字體、同大小
+  for (const g of c.gaps) {
+    if (g.page !== div._index) continue;
+    const before = c.gaps.reduce((a, x) => (x.page === g.page && x.y > g.y ? a + x.h : a), 0);
+    html.push(`<div class="ans-gap" style="left:${g.x * s}px;top:${(div._h - g.y + before) * s}px;width:${g.w * s}px;height:${g.need * s}px;font-size:${g.fs * s}px">${g.rows
+      .map((r) =>
+        r.type === 'opt'
+          ? `<div class="ans-row"><span class="ans-no">${esc(r.label)}.</span>${r.options.map((L) => `<button class="bub ro" data-q="${r.q}" data-l="${L}" aria-label="第 ${r.q} 題選 ${L}">(${L})</button>`).join('')}</div>`
+          : `<div class="ans-row line" style="height:${r.lines * 1.75}em"><span class="ans-no">${esc(r.label)}${r.essay ? '<small></small>' : ''}</span><textarea class="ans-in" data-key="${esc(r.key)}" rows="${r.lines}" aria-label="第 ${esc(r.label)} 題作答" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>`
+      )
+      .join('')}</div>`);
   }
   div.querySelector('.overlay').innerHTML = html.join('');
   refreshBubbles(div);
@@ -2846,60 +2887,36 @@ function refreshBubbles(root = $('#pdf-pages')) {
   for (const b of $$('.bub', root)) {
     const q = Number(b.dataset.q);
     const L = b.dataset.l;
-    b.className = 'bub';
+    b.className = b.classList.contains('ro') ? 'bub ro' : 'bub';
     if (c.submitted) {
       b.classList.add('done');
       const ans = c.exam.questions.find((x) => x.q === q)?.answer || '';
-      if (ans.includes(L)) b.classList.add('ok');
+      if (ans.includes(L) || (ans === '*' && picked(q, L))) b.classList.add('ok');
       else if (picked(q, L)) b.classList.add('bad');
     } else if (picked(q, L)) b.classList.add('sel');
   }
-  for (const b of $$('.blank-in', root)) {
-    b.value = c.answers['t' + b.dataset.tq] || '';
+  for (const b of $$('.ans-in', root)) {
+    if (document.activeElement !== b) b.value = c.answers[b.dataset.key] || '';
+    essayCount(b);
     b.disabled = !!c.submitted;
-    if (c.submitted) b.title = '混合題沒有自動批改：參考答案請看大考中心公布的「非選擇題評分原則」或右邊的網路詳解';
+    if (c.submitted) b.title = '沒有自動批改：參考答案請看大考中心公布的「非選擇題評分原則」或右邊的網路詳解';
   }
-  for (const b of $$('.blank-bub.essay', root)) {
-    const v = c.answers['t' + b.dataset.eq] || '';
-    b.classList.toggle('sel', !!v);
-    b.textContent = v ? `✎ ${b.dataset.label || b.dataset.eq} ✓` : `✎ ${b.dataset.label || b.dataset.eq}`;
-    b.title = v;
-  }
-  for (const b of $$('.blank-bub:not(.essay)', root)) {
+  for (const b of $$('.blank-bub', root)) {
     const q = Number(b.dataset.bq);
     const mine = c.answers[q] || '';
     const ans = c.exam.questions.find((x) => x.q === q)?.answer || '';
-    b.className = 'blank-bub' + (c.submitted ? (mine === ans ? ' ok' : ' bad') : mine ? ' sel' : '');
-    b.textContent = c.submitted ? (mine === ans ? `${q} ${ans} ✓` : `${q} ${mine || '—'}→${ans}`) : `${q} ${mine || '▾'}`;
+    const ok = accepts(ans, mine);
+    b.className = 'blank-bub' + (c.submitted ? (ok ? ' ok' : ' bad') : mine ? ' sel' : '');
+    b.textContent = 'tight' in b.dataset ? '' : c.submitted ? ans[0] : mine;
   }
 }
-// 混合題：多選、簡答 → 跳出文字框
-function openEssayPop(btn) {
-  const c = state.cur;
-  const q = btn.dataset.eq;
-  $('#blank-pop')?.remove();
-  const pop = document.createElement('div');
-  pop.id = 'blank-pop';
-  pop.className = 'essay';
-  pop.innerHTML = `<div class="bp-title">第 ${esc(btn.dataset.label || q)} 題（直接寫答案；多選題寫英文字母，例如 ACE）</div>
-    <textarea data-eqt="${q}" rows="3" ${c.submitted ? 'disabled' : ''}>${esc(c.answers['t' + q] || '')}</textarea>
-    <div class="bp-foot">${c.submitted ? '參考答案請看大考中心公布的「非選擇題評分原則」或右邊的網路詳解' : '<button class="btn sm accent" data-eqdone>完成</button>'}</div>`;
-  btn.parentElement.appendChild(pop);
-  pop.style.left = `${btn.offsetLeft}px`;
-  pop.style.top = `${btn.offsetTop + btn.offsetHeight + 4}px`;
-  pop.querySelector('textarea').focus();
-}
-function saveFree(q, v) {
-  const c = state.cur;
-  if (!c || c.submitted) return;
-  c.answers['t' + q] = v.trim();
-  saveProgress();
-}
 $('#pdf-pages').addEventListener('input', (e) => {
-  const i = e.target.closest('.blank-in');
-  if (i) return saveFree(i.dataset.tq, i.value);
-  const t = e.target.closest('[data-eqt]');
-  if (t) saveFree(t.dataset.eqt, t.value);
+  const i = e.target.closest('.ans-in');
+  const c = state.cur;
+  if (!i || !c || c.submitted) return;
+  c.answers[i.dataset.key] = i.value;
+  essayCount(i);
+  saveProgress();
 });
 // 點文章裡的空格 → 跳出選項
 function openBlankPop(btn) {
@@ -2926,13 +2943,7 @@ $('#pdf-pages').addEventListener('click', (e) => {
     refreshBubbles();
     return;
   }
-  if (e.target.closest('[data-eqdone]')) {
-    $('#blank-pop')?.remove();
-    return refreshBubbles();
-  }
-  if (e.target.closest('.blank-in')) return;
-  const eb = e.target.closest('.blank-bub.essay');
-  if (eb) return openEssayPop(eb);
+  if (e.target.closest('.ans-in')) return;
   const bb = e.target.closest('.blank-bub');
   if (bb) return openBlankPop(bb);
   if (!e.target.closest('#blank-pop')) $('#blank-pop')?.remove();
@@ -2949,7 +2960,8 @@ async function drawPage(div) {
   const canvas = document.createElement('canvas');
   canvas.width = vp.width;
   canvas.height = vp.height;
-  div.prepend(canvas);
+  const gaps = (c?.gaps || []).filter((g) => g.page === div._index && g.h);
+  if (!gaps.length) div.prepend(canvas);
   await div._page.render({ canvasContext: canvas.getContext('2d'), viewport: vp, canvas }).promise.catch(() => {});
   await addTextLayer(div);
   const rects = c?.masks?.[div._index];
@@ -2964,6 +2976,25 @@ async function drawPage(div) {
       g.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
     }
   }
+  if (gaps.length) div.prepend(splitCanvas(canvas, gaps, div._h, div._scale * dpr));
+}
+// 在作答列的位置把卷面切開，下面的內容往下移，中間留白
+function splitCanvas(src, gaps, pageH, k) {
+  const out = document.createElement('canvas');
+  out.width = src.width;
+  out.height = src.height + Math.round(gaps.reduce((a, g) => a + g.h, 0) * k);
+  const g2 = out.getContext('2d');
+  g2.fillStyle = '#fff';
+  g2.fillRect(0, 0, out.width, out.height);
+  let from = 0;
+  let add = 0;
+  for (const g of [...gaps, null]) {
+    const to = g ? Math.round((pageH - g.y) * k) : src.height;
+    if (to > from) g2.drawImage(src, 0, from, src.width, to - from, 0, from + Math.round(add * k), src.width, to - from);
+    from = to;
+    add += g?.h || 0;
+  }
+  return out;
 }
 
 // 透明文字層：讓卷子上的字可以反白翻譯、按住查單字
@@ -2977,6 +3008,15 @@ async function addTextLayer(div) {
     div.insertBefore(tl, div.querySelector('.overlay'));
     const layer = new pdfjsLib.TextLayer({ textContentSource: await div._page.getTextContent(), container: tl, viewport: div._page.getViewport({ scale: div._scale }) });
     await layer.render();
+    if (c?.gaps?.some((g) => g.page === div._index && g.h)) {
+      tl.style.height = `${div._h * div._scale}px`;
+      for (const sp of tl.querySelectorAll('span')) {
+        const top = parseFloat(sp.style.top);
+        if (!sp.style.top.endsWith('%') || !top) continue;
+        const d = shiftOf(c.gaps, div._index, div._h * (1 - top / 100) - (parseFloat(sp.style.getPropertyValue('--font-height')) || 10) * 0.9);
+        if (d) sp.style.marginTop = `${d * div._scale}px`;
+      }
+    }
     // 基測解答卷：交卷前把印好的答案從文字層拿掉，避免反白時看到
     if (c?.masks?.[div._index] && !c.submitted) {
       for (const sp of tl.querySelectorAll('span')) {
@@ -2990,10 +3030,14 @@ async function addTextLayer(div) {
 
 function jumpTo(q) {
   const c = state.cur;
-  const qq = c.exam.questions.find((x) => x.q === q);
-  if (!qq?.pos) return;
-  const el = c.pageEls[qq.pos.page];
-  $('#pdf-scroll').scrollTo({ top: el.offsetTop - 24 + el.clientHeight * qq.pos.top, behavior: 'smooth' });
+  const pos = c.exam.questions.find((x) => x.q === q)?.pos;
+  const b = c.blankPos[q];
+  const g = c.gaps.find((x) => x.rows.some((r) => r.q === q));
+  const page = b?.page ?? pos?.page ?? g?.page;
+  if (page === undefined) return;
+  const el = c.pageEls[page];
+  const y = b?.y ?? (pos ? el._h * (1 - pos.top) : g.y);
+  $('#pdf-scroll').scrollTo({ top: el.offsetTop - 24 + (el._h - y + shiftOf(c.gaps, page, y)) * el._scale - (b ? 60 : 0), behavior: 'smooth' });
 }
 
 // 視窗大小改變（放大、全螢幕）時，考卷跟著重新排版填滿畫面
@@ -3089,15 +3133,25 @@ async function renderZhPanel(f) {
 }
 
 // 非選擇題（填充、句子重組、中譯英、作文）：寫在這裡，交卷後看參考範文
+// 卷子上已經有作答列的就不重複放；只留卷子上放不下的，和以前寫在這裡的內容
+const freeLeft = () => (state.cur.freeSections || []).filter((sec) => {
+  const rows = state.cur.gaps.flatMap((g) => g.rows).filter((r) => r.key);
+  return !rows.some((r) => r.key === `n:${sec}`) && (!rows.some((r) => !r.essay) || state.cur.answers['n:' + sec]);
+});
+const hasEssay = () => (state.cur.freeSections || []).some((x) => /作文|寫作/.test(x));
 function renderFreePanel(f) {
   const c = state.cur;
-  const essay = c.freeSections.some((x) => /作文|寫作/.test(x));
-  f.innerHTML = `<h3>非選擇題作答</h3><p>非選擇題沒有自動批改。寫在這裡會自動保存；卷子上的填充空格也可以直接打字。</p>
-    ${c.freeSections.map((sec) => `<label class="free-sec"><b>${esc(sec)}</b><textarea data-free="${esc(sec)}" rows="${/作文|寫作/.test(sec) ? 10 : 3}" ${c.submitted ? 'disabled' : ''} placeholder="${/作文/.test(sec) ? '英文作文（約 120 字以上）' : '在這裡作答'}">${esc(c.answers['n:' + sec] || '')}</textarea>
+  const left = freeLeft();
+  f.innerHTML = `<h3>${left.length ? '非選擇題作答' : '作文範文'}</h3><p>非選擇題沒有自動批改，寫的內容會自動保存。</p>
+    ${left.map((sec) => `<label class="free-sec"><b>${esc(sec)}</b><textarea data-free="${esc(sec)}" rows="${/作文|寫作/.test(sec) ? 10 : 3}" ${c.submitted ? 'disabled' : ''} placeholder="${/作文/.test(sec) ? '英文作文（約 120 字以上）' : '在這裡作答'}">${esc(c.answers['n:' + sec] || '')}</textarea>
       ${/作文|寫作/.test(sec) ? `<span class="muted wc" data-wc="${esc(sec)}">${essayWords(c.answers['n:' + sec])} 字</span>` : ''}</label>`).join('')}
-    ${essay ? `<div class="essay-ref"><button class="btn sm" data-essays>看網路上的高分範文</button>
+    ${hasEssay() ? `<div class="essay-ref"><button class="btn sm" data-essays>看網路上的高分範文</button>
       <span class="muted">${c.submitted ? '' : '建議先自己寫完再看'}</span><div id="essay-list">${c.essays ? essayListHtml(c.essays) : ''}</div></div>` : ''}`;
 }
+const essayCount = (b) => {
+  const s = b.previousElementSibling?.querySelector('small');
+  if (s) s.textContent = `${essayWords(b.value)} 字`;
+};
 const essayWords = (t) => ((t || '').match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || []).length;
 function essayListHtml(list) {
   if (!list.length) return '<p class="muted">網路上找不到這一年的作文範文。</p>';
@@ -3227,13 +3281,14 @@ async function submit() {
   await api.saveProgress(c.id, null);
   delete state.allProgress[c.id];
   const now = new Date().toISOString();
-  const items = r.rows.filter((x) => !x.multi).map((x) => {
+  const items = r.rows.filter((x) => !x.multi && x.answer !== '*').map((r0) => {
+    const x = { ...r0, answer: r0.answer[0] };
     const t = c.texts[x.q] || { stem: '', options: {} };
     const cls = classifyQuestion({ stem: t.stem, options: t.options, answer: x.answer, section: x.section });
     return {
       correct: x.ok, paperId: c.id, title: c.exam.meta.title, exam: c.exam.meta.exam, year: c.exam.meta.year, q: x.q, section: x.section,
       stem: t.stem, options: t.options, answer: x.answer, mine: x.mine || '', category: cls.category,
-      detail: detailOf(cls.category, t.options[x.answer] || ''), words: cls.words, lastWrong: now, addedAt: now,
+      detail: detailOf(cls.category, t.options[x.answer[0]] || ''), words: cls.words, lastWrong: now, addedAt: now,
     };
   });
   try {
@@ -3293,9 +3348,9 @@ function explainHtml(x) {
         .join('')}`
     );
   const t = c.texts[x.q] || { options: {} };
-  const cls = classifyQuestion({ stem: t.stem, options: t.options, answer: x.answer, section: x.section });
+  const cls = classifyQuestion({ stem: t.stem, options: t.options, answer: x.answer[0], section: x.section });
   const g = GRAMMAR[cls.category] || GRAMMAR['其他'];
-  const detail = detailOf(cls.category, t.options[x.answer] || '');
+  const detail = detailOf(cls.category, t.options[x.answer[0]] || '');
   const hasSrc = parts.length > 0;
   if (!hasSrc) parts.push(`<p class="muted">${c.webLoading || c.ytLoading ? '正在網路上找這題的詳解…' : '網路上沒有找到這一題的詳解或影片。'}</p>`);
   parts.push(`<details class="point" ${hasSrc ? '' : 'open'}><summary>考點：${esc(cls.category)}${detail ? '（' + esc(detail) + '）' : ''}</summary><p>${esc(g.tip)}</p>${g.points.length ? `<dl>${g.points.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}</details>`);
@@ -3327,7 +3382,7 @@ function renderResult() {
           const srcs = [webFor(x.q).length ? '<span class="src-dot">詳解</span>' : '', ytFor(x.q).length ? '<span class="src-dot">影片</span>' : ''].join('');
           return `<div class="ritem"><button class="rh" data-q="${x.q}" aria-expanded="${c.open.has(x.q)}">
             <span class="mark ${x.ok ? 'ok' : 'bad'}">${icon(x.ok ? 'check' : 'x')}</span><span class="q num">${x.q}</span>
-            <span class="ans">${x.ok ? `答案 <b>${esc(x.answer)}</b>` : `你選 <s>${esc(x.mine || '未答')}</s>　答案 <b>${esc(x.answer)}</b>`}</span>
+            <span class="ans">${x.ok ? `答案 <b>${esc(answerText(x.answer))}</b>` : `你選 <s>${esc(x.mine || '未答')}</s>　答案 <b>${esc(answerText(x.answer))}</b>`}</span>
             <span class="srcs">${srcs}</span></button>${c.open.has(x.q) ? explainHtml(x) : ''}</div>`;
         })
         .join('') || '<div class="empty"><b>全部答對</b></div>'

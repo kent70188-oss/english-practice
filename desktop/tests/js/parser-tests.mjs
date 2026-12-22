@@ -129,10 +129,10 @@ check('手動答案「ABCD」', parseManualKey('ABCD')[4] === 'D');
     mk(50, 700, 'judged as less intelligent.'), mk(200, 700, '__32__'), mk(50, 600, 'with __47__, and local'), mk(50, 580, '49. Which stores should they go to?'), mk(50, 560, '50. Which phrase is used?')];
   const pos = parseBlankPositions([{ index: 0, width: 600, height: 800, items }], [30, 31, 32], [47, 48, 49, 50]);
   check('篇章結構：空格可以點、題組標題和文章裡的數字不算', pos[31]?.y === 740 && pos[32]?.y === 700 && !pos[30]);
-  check('混合題：填空格是文字框、49/50 題號旁有作答鈕', pos[47]?.text && !pos[47].essay && pos[49]?.text && pos[50]?.line && pos[50].y < 560);
+  check('混合題：填空、簡答都有作答線', pos[47]?.text && pos[49]?.text && pos[50]?.text);
   const items2 = [mk(50, 600, 'coexists harmoniously with'), mk(260, 600, '47'), mk(290, 600, ', and local'), mk(50, 580, 'features are perfectly'), mk(200, 580, '48'), mk(50, 540, '49. While visiting Wonder Village, the Chen family'), mk(50, 500, '50. Which phrase is used?')];
   const pos2 = parseBlankPositions([{ index: 0, width: 600, height: 800, items: items2 }], [49], [47, 48, 50]);
-  check('學測 115：47、48（畫線空格）可以打字、49 題（選商店 A～F）可以選', pos2[47]?.text && pos2[48]?.text && pos2[49] && !pos2[49].text && pos2[50]?.line);
+  check('學測 115：47、48（畫線空格）可以打字、49 題（選商店 A～F）可以選', pos2[47]?.text && pos2[48]?.text && !pos2[49] && pos2[50]?.text);
 }
 
 // 指考：第 20 題被文章空格帶歪、21～35 沒有題號行，36 題以後也要能點
@@ -179,7 +179,7 @@ check('手動答案「ABCD」', parseManualKey('ABCD')[4] === 'D');
   const items = [mk(50, 790, '二、非選擇題'), mk(50, 770, 'I. 填充'), mk(50, 750, '1. 美國著名攀岩家'), mk(70, 735, 'managed to r'), mk(150, 735, '①'), mk(50, 700, 'II. 句子重組'), mk(50, 680, '說明：'),
     mk(50, 660, '2. fake health information online / The police officer / was made by AI'), mk(70, 645, 'reported that'), mk(50, 600, 'III. 中譯英'), mk(50, 560, '3. 所有的生命都應該被尊重。')];
   const pos = parseBlankPositions([{ index: 0, width: 600, height: 800, items }], [], []);
-  check('統測：句子重組、中譯英可以直接打字', pos['f0-2']?.line && pos['f0-3']?.line && !pos['f0-1'] && pos['f0-2'].y < 645);
+  check('統測：句子重組、中譯英可以直接打字', pos['f0-2']?.text && pos['f0-3']?.text && !pos['f0-1']);
 }
 
 // 學測：封面說明提到「非選擇題」，選擇題不能出現作答線
@@ -191,7 +191,7 @@ check('手動答案「ABCD」', parseManualKey('ABCD')[4] === 'D');
   check('學測：選擇題不會出現作答線，非選擇題才有', !pos['f0-40'] && pos['f0-1']?.text && pos['f0-1'].label === '1');
   const items2 = [mk(50, 600, '第參部分、非選擇題'), mk(50, 580, '1. 現在越來越多老師使用英文。'), mk(50, 565, '2. 他們將學生分組。'), mk(50, 545, '二、英文作文（占20分）')];
   const p2 = parseBlankPositions([{ index: 0, width: 600, height: 800, items: items2 }], [], []);
-  check('學測中譯英：下面沒有空白 → 題號旁放「✎ 題號」按鈕，不蓋住標題', p2['f0-1']?.essay && p2['f0-2']?.essay && p2['f0-2'].label === '2');
+  check('學測中譯英：每題一條作答線', p2['f0-1']?.text && p2['f0-2']?.text && p2['f0-2'].label === '2');
 }
 
 // 綜合測驗「16. (A) … (B) …」選項和題號同一行：一定變成卷子上的選項，不出現旁邊的按鈕

@@ -419,7 +419,7 @@ dialog input, dialog select, dialog textarea { font-weight: 400; padding: 7px 10
 .textLayer .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: 0; cursor: default; user-select: none; }
 .textLayer ::selection { background: rgba(0, 120, 215, .32); color: transparent; }
 .overlay { z-index: 2; pointer-events: none; }
-.overlay .bub, .overlay .blank-bub, .overlay .blank-in, .overlay #blank-pop { pointer-events: auto; }
+.overlay .bub, .overlay .blank-bub, .overlay .ans-gap, .overlay #blank-pop { pointer-events: auto; }
 
 .rate-ctl { display: flex; align-items: center; gap: 8px; color: var(--text-2); }
 .rate-ctl input[type=range] { width: 180px; accent-color: var(--accent); }
@@ -565,23 +565,28 @@ select.pick { height: 32px; padding: 0 10px; border: 1px solid var(--stroke); bo
 .pod-dl label { display: flex; align-items: center; gap: 6px; }
 .pod-badge { display: inline-block; font-size: 11px; padding: 1px 6px; margin-right: 4px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--text-1, inherit); }
 .spin { width: 14px; height: 14px; border: 2px solid var(--stroke); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; flex: none; }
-.blank-bub { position: absolute; border: 1.5px dashed var(--accent); border-radius: 6px; background: transparent; color: var(--accent); font-weight: 700; cursor: pointer; padding: 0 6px; white-space: nowrap; line-height: 1; }
-.blank-bub:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.blank-bub.sel { border-style: solid; background: var(--accent); color: #fff; }
-.blank-bub.ok { border: 1.5px solid #2e9d57; background: #2e9d57; color: #fff; cursor: default; }
-.blank-bub.bad { border: 1.5px solid #d64545; background: #d64545; color: #fff; cursor: default; }
+/* 文章裡的空格：完全透明，只在底線上寫出選好的字母 */
+.blank-bub { position: absolute; border: 0; padding: 0; border-radius: 3px; background: transparent; color: var(--mark); font-family: "Times New Roman", Times, "Liberation Serif", serif; font-weight: 700; text-align: right; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+.blank-bub:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.blank-bub.ok { color: #1f8a49; }
+.blank-bub.bad { color: #d64545; }
+/* 作答列：跟考卷同字體、同大小，放在題目下面 */
+.ans-gap { position: absolute; box-sizing: border-box; padding-top: .45em; font-family: "Times New Roman", Times, "Liberation Serif", "PMingLiU", "Songti TC", "Noto Serif TC", serif; color: #000; line-height: 1; }
+[data-theme="dark"] .ans-gap { color: #e8e8e8; }
+.ans-row { display: flex; align-items: center; height: 1.95em; }
+.ans-no { flex: none; min-width: 2.1em; white-space: nowrap; }
+.overlay .bub.ro { position: static; flex: 0 1 4.4em; min-width: 0; height: 100%; color: inherit; font: inherit; line-height: 1; border-radius: .5em; }
+.overlay .bub.ro.sel { background: var(--mark); color: var(--mark-text); }
+.overlay .bub.ro.ok { background: var(--ok); color: #fff; }
+.overlay .bub.ro.bad { background: var(--bad); color: #fff; }
+.ans-row.line { align-items: stretch; margin-top: .45em; }
+.ans-row.line .ans-no { line-height: 1.75; padding-right: .3em; }
+.ans-no small { display: block; font-size: .8em; }
+.ans-in { flex: 1; min-width: 0; height: 100%; box-sizing: border-box; margin: 0; padding: 0 .3em; border: 0; border-radius: 0; resize: none; overflow: auto; font: inherit; line-height: 1.75; color: var(--mark); background: repeating-linear-gradient(transparent 0 calc(1.75em - 1px), currentColor calc(1.75em - 1px) 1.75em); }
+.ans-in:focus { outline: none; background-color: color-mix(in srgb, var(--accent) 8%, transparent); }
 #blank-pop { position: absolute; z-index: 20; background: var(--card); border: 1px solid var(--stroke); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.3); padding: 8px; max-width: 320px; }
 #blank-pop .bp-title { font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
 #blank-pop .bp-opts { display: flex; flex-wrap: wrap; gap: 6px; }
-/* 卷子上的打字格：透明，只畫一條虛線底線，不擋住題目文字 */
-.blank-in { position: absolute; border: 0; border-bottom: 2px dashed var(--accent); border-radius: 0; background: transparent; color: var(--accent); font-weight: 700; padding: 0 4px; box-sizing: border-box; text-align: center; caret-color: var(--accent); }
-.blank-in::placeholder { color: transparent; }
-.blank-in:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
-.blank-in:focus { outline: none; border-bottom-style: solid; background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.blank-in:disabled { background: transparent; border-bottom-style: solid; }
-#blank-pop.essay { width: 360px; max-width: 360px; }
-#blank-pop textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 6px; border-radius: 6px; border: 1px solid var(--stroke); background: var(--layer); color: inherit; }
-#blank-pop .bp-foot { margin-top: 6px; font-size: 12px; color: var(--text-2); text-align: right; }
 #cmdbar .pill { white-space: nowrap; }
 .free-sec { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; font-size: 13px; }
 .free-sec textarea { font: inherit; font-size: 14px; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--stroke); background: var(--layer); color: inherit; resize: vertical; }
@@ -599,8 +604,6 @@ select.pick { height: 32px; padding: 0 10px; border: 1px solid var(--stroke); bo
 .nav-sub button:focus-visible { outline: 2px solid var(--accent); }
 .nav .caret { margin-left: auto; font-size: 11px; transition: transform .15s; }
 .nav [aria-expanded="true"] .caret { transform: rotate(180deg); }
-.blank-in.line { text-align: left; font-weight: 600; border-bottom-color: transparent; } /* 卷子上已經印了作答線，直接寫在線上 */
-.blank-in.line:hover, .blank-in.line:focus { border-bottom-color: var(--accent); }
 .flyout.wide { width: 560px; max-height: 78vh; }
 .zh-pass { margin: 10px 0; padding: 10px; border-radius: 6px; background: var(--layer); }
 .zh-h { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
@@ -614,8 +617,6 @@ select.pick { height: 32px; padding: 0 10px; border: 1px solid var(--stroke); bo
 .pod-zh, .pod-zh-t { margin: 2px 0 0; font-size: 13px; color: var(--text-2); line-height: 1.6; }
 .pod-zh:empty, .pod-zh-t:empty { display: none; }
 .pod-zh-t { font-size: 13px; font-weight: 600; }
-.overlay .blank-tag { position: absolute; padding: 0 4px; border-radius: 3px; background: var(--accent); color: #fff; font-weight: 700; line-height: 1.4; pointer-events: none; z-index: 1; }
-.blank-bub.essay { border-style: solid; }
 
 /* ---------- 7000 單字測驗 ---------- */
 .v7-card { max-width: 980px; margin: 4px 0 18px; padding: 20px 22px; border: 1px solid var(--stroke); border-radius: 12px; background: var(--card); box-shadow: var(--shadow); }

@@ -307,7 +307,7 @@ await page.click('[data-level="all"]');
 await page.click('.paper[data-id="gsat-115"]');
 await page.waitForSelector('.bub');
 await page.waitForTimeout(800);
-const gsatBlank = await page.evaluate(() => ({ blanks: [...document.querySelectorAll('.blank-bub:not(.essay)')].map((b) => b.dataset.bq), inputs: [...document.querySelectorAll('.blank-in')].map((b) => b.dataset.tq), essays: [...document.querySelectorAll('.blank-bub.essay')].map((b) => b.dataset.eq), sub: document.querySelector('#cmdbar').innerText.slice(0, 120) }));
+const gsatBlank = await page.evaluate(() => ({ blanks: [...document.querySelectorAll('.blank-bub')].map((b) => b.dataset.bq), inputs: [...document.querySelectorAll('.ans-in')].map((b) => b.dataset.key), sub: document.querySelector('#cmdbar').innerText.slice(0, 120) }));
 const b31 = await page.$('.blank-bub[data-bq="31"]');
 if (b31) {
   await b31.scrollIntoViewIfNeeded();
@@ -316,14 +316,14 @@ if (b31) {
   gsatBlank.picked31 = await page.$eval('.blank-bub[data-bq="31"]', (b) => b.textContent);
   await shot('15-gsat-blank');
 }
-const in47 = await page.$('.blank-in[data-tq="47"]');
+const in47 = await page.$('.ans-in[data-key="t47"]');
 if (in47) {
   await in47.scrollIntoViewIfNeeded();
   await in47.fill('diversity');
   await shot('15b-gsat-47');
 }
+await page.fill('.ans-in[data-key="n:英文作文"]', 'I like apples. They are sweet.');
 await page.click('#btn-free');
-await page.fill('textarea[data-free="英文作文"]', 'I like apples. They are sweet.');
 await page.click('[data-essays]');
 await page.waitForSelector('.essay-card');
 gsatBlank.free = await page.$eval('#flyout', (f) => f.innerText.slice(0, 160));
