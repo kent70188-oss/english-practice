@@ -734,7 +734,7 @@ function rTextThumb(ep) {
 }
 const rThumb = (ep) => { const u = rThumbUrl(ep); return u ? `<img loading="lazy" alt="" src="${esc(u)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'vid-noimg',textContent:'📖'}))">` : rTextThumb(ep); };
 // 經典好書的封面：沒有版權問題的做法——依分類配色、用書名第一個字做成書封
-const BK_HUE = { '經典小說': 210, '短篇小說': 195, '兒童文學與童話': 45, '經典詩歌': 280, '戲劇': 340, '散文與隨筆': 160, '神話與史詩': 20, '民間故事與奇譚': 30, '東方經典與思想': 0, '西方哲學': 230, '宗教經典': 50, '政治、經濟與社會': 260, '科學經典': 175, '歷史經典': 25, '傳記與自傳': 140, '名言與名篇': 300 };
+const BK_HUE = { '經典小說': 210, '短篇小說': 195, '兒童文學與童話': 45, '經典詩歌': 280, '戲劇': 340, '散文與隨筆': 160, '神話與史詩': 20, '民間故事與奇譚': 30, '東方經典與思想': 0, '西方哲學': 230, '宗教經典': 50, '政治、經濟與社會': 260, '科學經典': 175, '歷史經典': 25, '傳記與自傳': 140, '名言與名篇': 300, '成人文學（18+）': 350 };
 function bkCover(b) {
   const h = BK_HUE[bkKind(b)] ?? ([...(b.id || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 360);
   const ch = [...(b.zh || b.title || '書').replace(/^[《〈「（(]/, '')][0];
@@ -889,6 +889,7 @@ document.addEventListener('scroll', (ev) => {
 const bookJSON = async (p) => { const r = await fetch(BOOK_BASE + p, { cache: 'no-cache' }); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
 // 整本書中文翻好幾 %（照每章句數加權）
 function bookZh(b) {
+  if (b.chapters.some((c) => c.orig)) return Math.round(100 * b.chapters.filter((c) => !c.orig).length / Math.max(1, b.chapters.length));  // 中文原文書：算英譯了幾回
   return Math.round(100 * b.chapters.reduce((a, c) => a + (c.done || 0) * c.lines, 0) / Math.max(1, b.chapters.reduce((a, c) => a + c.lines, 0)));
 }
 // 全書讀了幾 %：讀完的章＋目前這一章讀到的位置（照字數算）
@@ -907,6 +908,7 @@ const BK_GROUPS = [
   ['神話與民間故事', ['神話與史詩', '民間故事與奇譚']],
   ['哲學與思想', ['東方經典與思想', '西方哲學', '宗教經典', '政治、經濟與社會', '科學經典']],
   ['歷史與人物', ['歷史經典', '傳記與自傳', '名言與名篇']],
+  ['成人讀物（18+）', ['成人文學（18+）']],
 ];
 const BK_KINDS = BK_GROUPS.flatMap(([, ks]) => ks);
 const BK_REGIONS = ['中國', '日本・印度・亞洲', '歐洲', '美洲', '澳洲', '非洲與中東'];
@@ -925,7 +927,7 @@ function bkMatch(b, f, q) {
 }
 function bkCard(b) {
   const done = bookRead(b), zh = bookZh(b);
-  return `<button class="bk-card" data-bk="${esc(b.id)}">${bkCover(b)}<b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><span class="bk-tags"><span class="bk-tag">${esc(b.level)}</span>${b.region ? `<span class="bk-tag">${esc(b.region)}</span>` : ''}<span class="bk-tag">${b.chapters.length} 章</span><span class="bk-tag">中文 ${zh}%</span>${done ? `<span class="bk-tag on">讀了 ${done}%</span>` : ''}</span><span class="bk-desc">${esc(b.desc)}</span></button>`;
+  return `<button class="bk-card" data-bk="${esc(b.id)}">${bkCover(b)}<b>${esc(b.zh)}</b><span class="bk-en">${esc(b.title)}｜${esc(b.author)}</span><span class="bk-tags"><span class="bk-tag">${esc(b.level)}</span>${b.region ? `<span class="bk-tag">${esc(b.region)}</span>` : ''}<span class="bk-tag">${b.chapters.length} 章</span><span class="bk-tag">${b.chapters.some((c) => c.orig) ? `英譯 ${zh}%` : `中文 ${zh}%`}</span>${done ? `<span class="bk-tag on">讀了 ${done}%</span>` : ''}</span><span class="bk-desc">${esc(b.desc)}</span></button>`;
 }
 function bkResults(books) {
   const f = bkFilt(), q = (BK.q || '').trim();
@@ -991,17 +993,18 @@ async function renderBooks(box, chips) {
         return `<div class="bk-resume"><div><b>上次讀到這裡</b><small>${esc(c.title)}${c.zh_title ? `（${esc(c.zh_title)}）` : ''}</small><small>全書讀了約 ${bookRead(b, at)}%${at.pct != null ? `，這一章讀到 ${at.pct}%` : ''}${when ? `　${when}` : ''}</small>${at.text ? `<span class="bk-snip">${esc(at.text)}</span>` : ''}</div><button class="btn primary" data-bkjump="${c.n}">跳到這裡</button></div>`;
       })()}
       ${bkChapterPick(b)}
-      <div class="vid-eps">${b.chapters.map((c) => `<button class="vid-ep${isSeen(`bk:${b.id}:${c.n}`) ? ' seen' : ''}" data-bkch="${c.n}"><span class="vid-play">${isSeen(`bk:${b.id}:${c.n}`) ? '✓' : c.n}</span><span><b>${esc(c.title)}</b>${c.zh_title ? `<small>${esc(c.zh_title)}</small>` : ''}<small>約 ${c.words} 字　${c.done >= 0.99 ? '中文翻好了' : c.done > 0 ? `中文翻好 ${Math.round(c.done * 100)}%` : '中文翻譯中'}</small></span></button>`).join('')}</div>`;
+      <div class="vid-eps">${b.chapters.map((c) => `<button class="vid-ep${isSeen(`bk:${b.id}:${c.n}`) ? ' seen' : ''}" data-bkch="${c.n}"><span class="vid-play">${isSeen(`bk:${b.id}:${c.n}`) ? '✓' : c.n}</span><span><b>${esc(c.title)}</b>${c.zh_title ? `<small>${esc(c.zh_title)}</small>` : ''}<small>${c.orig ? `中文原文 ${c.lines} 句　英譯準備中` : `約 ${c.words} 字　${c.done >= 0.99 ? '中文翻好了' : c.done > 0 ? `中文翻好 ${Math.round(c.done * 100)}%` : '中文翻譯中'}`}</small></span></button>`).join('')}</div>`;
   } else {
     const b = BK.book, c = BK.ch, d = BK.data;
     const body = !d ? '<p class="muted">載入章節中…</p>' : d.error ? `<p class="muted">${esc(d.error)}</p>`
-      : d.lines.map((l, i) => `<span class="rd-s" data-bs="${i}">${esc(l.en)} </span>${BK.open[i] ? `<span class="rd-zh">${esc(l.zh || '（這句還沒翻譯）')}${l.bh ? `<span class="rd-bh">白話：${esc(l.bh)}</span>` : ''}</span>` : ''}${l.para ? '<span class="rd-pb"></span>' : ''}`).join('');
+      : d.lines.map((l, i) => !l.en ? `<span class="rd-s rd-cn" data-bs="${i}">${esc(l.zh)}</span>${l.para ? '<span class="rd-pb"></span>' : ''}` : `<span class="rd-s" data-bs="${i}">${esc(l.en)} </span>${BK.open[i] ? `<span class="rd-zh">${esc(l.zh || '（這句還沒翻譯）')}${l.bh ? `<span class="rd-bh">白話：${esc(l.bh)}</span>` : ''}</span>` : ''}${l.para ? '<span class="rd-pb"></span>' : ''}`).join('');
     const prev = b.chapters.find((x) => x.n === c.n - 1), next = b.chapters.find((x) => x.n === c.n + 1);
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← ${esc(b.zh)}的章節</button></div>
       ${bkChapterPick(b, c.n)}
       <article class="rd-art"><h2>${esc(c.title)}</h2>${c.zh_title ? `<p class="muted">${esc(c.zh_title)}</p>` : ''}
       <div class="rd-bar"><div class="vid-ctl">${rdFullBtns('data-bkback')}<button class="btn subtle sm" data-bkzh>${BK.allZh ? '收起全部中文' : '顯示全部中文'}</button><button class="btn subtle sm" data-bkread>${BK.reading ? '■ 停止朗讀' : '🔊 從這裡朗讀'}</button></div></div>
       ${d?.cast?.length ? `<details class="rd-cast" open><summary>本段人物</summary><ul>${d.cast.map((p) => `<li><b>${esc(p.zh)}</b><span lang="en">${esc(p.en)}</span>${p.note ? `<small>${esc(p.note)}</small>` : ''}</li>`).join('')}</ul></details>` : ''}
+      ${d?.orig ? '<div class="infobar"><span class="ic">ℹ️</span>這一回還沒英譯，先放中文原文；App 自譯翻好這一回，就會自動換成中英對照。</div>' : ''}
       <div class="rd-text">${body}</div>
       <div class="bk-nav">${prev ? `<button class="btn subtle" data-bkch="${prev.n}">← 上一章</button>` : '<span></span>'}<button class="btn primary" data-bkdone>${next ? '讀完了，下一章 →' : '讀完了 ✓'}</button></div></article>`;
   }
@@ -1065,6 +1068,7 @@ async function bookReadFrom(i) {
     const r = el?.getBoundingClientRect();
     if (r && (r.top < 120 || r.bottom > innerHeight - 80)) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     bookSave(BK.book.id, { ch: ch.n, line: k });
+    if (!lines[k].en) { BK.reading = false; return; }
     speak(lines[k].en);
     await new Promise((res) => setTimeout(res, 400));
     for (let w = 0; w < 600 && BK.reading && (speechSynthesis.speaking || document.querySelector('audio[data-ex-playing]')); w++) await new Promise((res) => setTimeout(res, 200));

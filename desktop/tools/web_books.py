@@ -202,6 +202,17 @@ BOOKS = [
     ("manifesto", 61, "The Communist Manifesto", "共產黨宣言", "馬克思、恩格斯（Samuel Moore 英譯，1888）", "中高級", "影響二十世紀歷史最大的小冊子之一，開頭是「一個幽靈，共產主義的幽靈，在歐洲遊蕩」。當作歷史文件來讀。"),
     ("montaigne", 3600, "Essays of Michel de Montaigne", "蒙田隨筆集", "蒙田（Charles Cotton 英譯）", "高級", "「隨筆」（essay）這個文體就是蒙田發明的，原意是「嘗試」。談友誼、死亡、教育、食人族……什麼都寫。"),
     ("tao-te-ching-new", 0, "Tao Te Ching: A New Translation", "道德經（App 新譯，附白話）", "老子；英文由本 App 依王弼注自譯", "中高級", "老子五千言。英文是本 App 根據王弼注、河上公注自己翻的（沒有參考有版權的現代譯本），每句附原文和白話解釋，歷代解讀不同的地方加了註。可以跟 Legge 舊譯本（道德經）對照讀。目前翻譯中，會陸續增加。"),
+    ("journey-west", 0, "Journey to the West", "西遊記（中文原文＋App 自譯中）", "吳承恩（明代）；英文由本 App 自譯", "中高級", "孫悟空保唐僧到西天取經的神魔小說。先放 100 回中文原文，英文由本 App 一回一回從原文自己翻（不參考有版權的譯本），翻好的回會自動換成中英對照。"),
+    ("water-margin", 0, "Water Margin", "水滸傳（中文原文＋App 自譯中）", "施耐庵（元末明初）；英文由本 App 自譯", "中高級", "一百零八條好漢被逼上梁山的故事，武松打虎、林沖夜奔都在這裡。先放中文原文，英文由本 App 從原文自己翻，翻好的回會自動換成中英對照。"),
+    ("fengshen", 0, "Investiture of the Gods", "封神演義（中文原文＋App 自譯中）", "許仲琳（明代）；英文由本 App 自譯", "中高級", "商紂王無道、姜子牙輔佐周武王伐紂，哪吒、楊戩等神仙鬥法的神魔小說。先放中文原文，英文之後一回一回自譯。"),
+    ("rulin", 0, "The Scholars", "儒林外史（中文原文＋App 自譯中）", "吳敬梓（清代）", "高級", "諷刺科舉讀書人的長篇小說，范進中舉就出自這本。先放中文原文，英文之後自譯。"),
+    ("soushenji", 0, "In Search of the Supernatural", "搜神記（中文原文＋App 自譯中）", "干寶（東晉）", "中高級", "東晉的志怪短篇集，收錄神仙、鬼怪、奇聞，很多民間故事的源頭。先放文言原文，英文和白話之後自譯。"),
+    ("fusheng", 0, "Six Records of a Floating Life", "浮生六記（中文原文＋App 自譯中）", "沈復（清代）", "中高級", "沈復回憶和妻子芸娘的生活、閒情和旅遊，林語堂稱芸娘是中國文學裡最可愛的女人。先放原文，英文之後自譯。"),
+    ("shanhaijing", 0, "Classic of Mountains and Seas", "山海經（中文原文＋App 自譯中）", "作者不詳（先秦至漢）", "高級", "記載各地山川、怪獸、神話的古書，九尾狐、精衛填海、夸父逐日都在裡面。先放原文，英文和白話之後自譯。"),
+    ("haoqiu", 0, "The Fortunate Union", "好逑傳（中文原文＋App 自譯中）", "名教中人（清代）", "中高級", "清代才子佳人小說，18 世紀就被譯成歐洲語言、歌德也讀過。先放原文，英文之後自譯。"),
+    ("lady-chatterley", 73144, "Lady Chatterley's Lover", "查泰萊夫人的情人（18+）", "D. H. Lawrence（1928）", "中高級", "英國貴族夫人和獵場看守人的愛情，1928 年出版後因為露骨的性描寫在英美被禁了三十年；也寫階級和工業社會。成人讀物。"),
+    ("kama-sutra", 27827, "The Kama Sutra of Vatsyayana", "愛經（18+）", "Vatsyayana（Richard Burton 等英譯，1883）", "高級", "古印度談愛情、婚姻、性與生活藝術的經典，19 世紀 Burton 的英譯讓它在西方出名。成人讀物。"),
+    ("bijoux-indiscrets", 54672, "The Indiscreet Jewels", "八卦珠寶（18+）", "Denis Diderot（1748，18 世紀英譯）", "高級", "法國啟蒙思想家狄德羅的諷刺小說：蘇丹得到一枚能讓女人「說出祕密」的魔戒，藉此諷刺路易十五的宮廷。成人讀物。"),
     ("white-snake", 0, "Lady White Is Sealed Forever Under Leifeng Pagoda", "白蛇傳：白娘子永鎮雷峰塔（App 自譯）", "馮夢龍《警世通言》卷二十八（明代）；英文由本 App 自譯", "中高級", "白蛇傳最早的完整版本。英文是本 App 自己從原文翻的（沒有參考有版權的現代譯本），中文欄就是馮夢龍的原文，可以中英對照讀。"),
     ('plutarch', 674, "Plutarch's Lives", '希臘羅馬名人傳', '普魯塔克（Dryden 譯本，A. H. Clough 修訂）', '高級', '把希臘和羅馬的名人兩兩配對比較：亞歷山大對凱撒、狄摩西尼對西塞羅。莎士比亞寫《凱撒大帝》就是參考這本。'),
     ('gallic-war', 10657, '"De Bello Gallico" and Other Commentaries (The Gallic Wars)', '高盧戰記', '凱撒（W. A. McDevitte、W. S. Bohn 英譯）', '高級', '凱撒自己寫的征戰紀錄，用第三人稱稱呼自己，開頭「全高盧分成三部分」是拉丁文課最有名的句子。'),
@@ -256,9 +267,17 @@ REGION['origin-species'] = '歐洲'
 KIND['candle'] = '科學經典'
 REGION['candle'] = '歐洲'
 KIND["white-snake"] = "民間故事與奇譚"
+KIND["journey-west"] = KIND["water-margin"] = KIND["fengshen"] = KIND["rulin"] = KIND["haoqiu"] = "經典小說"
+KIND["soushenji"] = "民間故事與奇譚"
+KIND.update({"lady-chatterley": "成人文學（18+）", "kama-sutra": "成人文學（18+）", "bijoux-indiscrets": "成人文學（18+）"})
+REGION.update({"lady-chatterley": "歐洲", "kama-sutra": "日本・印度・亞洲", "bijoux-indiscrets": "歐洲"})
+KIND["shanhaijing"] = "神話與史詩"
+KIND["fusheng"] = "散文與隨筆"
 KIND["tao-te-ching-new"] = "東方經典與思想"
 REGION["tao-te-ching-new"] = "中國"
 REGION["white-snake"] = "中國"
+for _b in ("journey-west", "water-margin", "fengshen", "rulin", "soushenji", "fusheng", "shanhaijing", "haoqiu"):
+    REGION[_b] = "中國"
 KIND.update({"kalevala": "神話與史詩", "othello": "戲劇", "tempest": "戲劇", "scarlet-letter": "經典小說", "oliver-twist": "經典小說", "heidi": "兒童文學與童話", "paradise-lost": "經典詩歌", "beowulf": "神話與史詩", "decameron": "短篇小說", "gilgamesh": "神話與史詩", "wind-willows": "兒童文學與童話", "social-contract": "政治、經濟與社會", "keller": "傳記與自傳", "souls-black-folk": "政治、經濟與社會", "sun-also-rises": "經典小說", "winnie-pooh": "兒童文學與童話", "pooh-corner": "兒童文學與童話", "relativity": "科學經典", "russell-problems": "西方哲學", "prophet": "經典詩歌", "mencius": "東方經典與思想", "great-learning": "東方經典與思想", "shinto": "宗教經典", "anabasis": "歷史經典", "livy": "歷史經典", "tacitus-tiberius": "歷史經典", "life-johnson": "傳記與自傳", "mill-autobio": "傳記與自傳", "rousseau-confessions": "傳記與自傳", "twelve-caesars": "傳記與自傳", "bronte-life": "傳記與自傳", "mississippi": "傳記與自傳", "kjv-bible": "宗教經典", "imitation-christ": "宗教經典", "book-mormon": "宗教經典", "golden-bough": "政治、經濟與社會", "gibbon-1": "歷史經典", "federalist": "政治、經濟與社會", "democracy-america": "政治、經濟與社會", "wealth-nations": "政治、經濟與社會", "descent-man": "科學經典", "wuthering-heights": "經典小說", "dracula": "經典小說", "heart-darkness": "經典小說", "gulliver": "經典小說", "robinson-crusoe": "經典小說", "emma": "經典小說", "huck-finn": "經典小說", "time-machine": "經典小說", "war-worlds": "經典小說", "jekyll-hyde": "經典小說", "candide": "經典小說", "notes-underground": "經典小說", "dubliners": "短篇小說", "great-gatsby": "經典小說", "kwaidan": "民間故事與奇譚", "equiano": "傳記與自傳", "faust": "戲劇", "oedipus": "戲劇", "walden": "散文與隨筆", "elia": "散文與隨筆", "beagle": "科學經典", "symposium": "西方哲學", "herodotus": "歷史經典", "herodotus-2": "歷史經典", "mabinogion": "神話與史詩", "moby-dick": "經典小說", "leaves-grass": "經典詩歌", "cellini": "傳記與自傳", "koran": "宗教經典", "bacon-essays": "散文與隨筆", "russian-fairy": "民間故事與奇譚"})
 REGION.update({"kalevala": "歐洲", "othello": "歐洲", "tempest": "歐洲", "scarlet-letter": "美洲", "oliver-twist": "歐洲", "heidi": "歐洲", "paradise-lost": "歐洲", "beowulf": "歐洲", "decameron": "歐洲", "gilgamesh": "非洲與中東", "wind-willows": "歐洲", "social-contract": "歐洲", "keller": "美洲", "souls-black-folk": "美洲", "sun-also-rises": "美洲", "winnie-pooh": "歐洲", "pooh-corner": "歐洲", "relativity": "歐洲", "russell-problems": "歐洲", "prophet": "非洲與中東", "mencius": "中國", "great-learning": "中國", "shinto": "日本・印度・亞洲", "anabasis": "歐洲", "livy": "歐洲", "tacitus-tiberius": "歐洲", "life-johnson": "歐洲", "mill-autobio": "歐洲", "rousseau-confessions": "歐洲", "twelve-caesars": "歐洲", "bronte-life": "歐洲", "mississippi": "美洲", "kjv-bible": "非洲與中東", "imitation-christ": "歐洲", "book-mormon": "美洲", "golden-bough": "歐洲", "gibbon-1": "歐洲", "federalist": "美洲", "democracy-america": "歐洲", "wealth-nations": "歐洲", "descent-man": "歐洲", "wuthering-heights": "歐洲", "dracula": "歐洲", "heart-darkness": "歐洲", "gulliver": "歐洲", "robinson-crusoe": "歐洲", "emma": "歐洲", "huck-finn": "美洲", "time-machine": "歐洲", "war-worlds": "歐洲", "jekyll-hyde": "歐洲", "candide": "歐洲", "notes-underground": "歐洲", "dubliners": "歐洲", "great-gatsby": "美洲", "kwaidan": "日本・印度・亞洲", "equiano": "非洲與中東", "faust": "歐洲", "oedipus": "歐洲", "walden": "美洲", "elia": "歐洲", "beagle": "歐洲", "symposium": "歐洲", "herodotus": "歐洲", "herodotus-2": "歐洲", "mabinogion": "歐洲", "moby-dick": "美洲", "leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
 KIND.update({'uncle-tom': '經典小說', 'baskervilles': '經典小說', 'dead-souls': '經典小說', 'rubaiyat': '經典詩歌', 'common-sense': '政治、經濟與社會'})
@@ -803,6 +822,111 @@ def para_chapters(text, rx, per=9):
 LOCAL_DIR = Path(__file__).resolve().parent / "books_src"
 # 自己翻的書（中文原文是公共領域，英文是 App 自譯）：books_src/<書>/<回>.txt，每行「英文 || 中文原文 || 白話解釋（文言文才要）」，「註: …」接在上一句的中文後面
 LOCAL = {"white-snake", "tao-te-ching-new"}
+# 先放中文原文、一回一回自譯的長篇（使用者 2026-12-22 要求「先放中文原文，自譯提前」）：
+# 原文來自古騰堡中文版（公共領域）；books_src/<書>/<回>.txt 翻好的回自動換成中英對照，沒翻的回只放中文原文
+CN_ORIG = {"journey-west": 23962, "water-margin": 23863, "fengshen": 23910, "rulin": 24032,
+           "soushenji": 25362, "fusheng": 25192, "shanhaijing": 25288, "haoqiu": 27414}
+# 簡體字太多就不放（App 規定繁體）：常見簡體字
+SIMP = set("这们说为国会时来对个过还发样东车见门间长马鸟鱼书语话请让认识应该现经头脸觉听问题关")
+CN_NUM = "〇零一二三四五六七八九十百"
+
+
+def cn_int(t):
+    d = {c: i for i, c in enumerate("零一二三四五六七八九")}
+    d["〇"] = 0
+    if "十" not in t and "百" not in t:  # 古騰堡常寫成「第一〇回」「第二一回」這種逐位數字
+        return int("".join(str(d[c]) for c in t if c in d) or 0)
+    n, cur = 0, 0
+    for c in t:
+        if c in d:
+            cur = d[c]
+        elif c == "十":
+            n += (cur or 1) * 10
+            cur = 0
+        elif c == "百":
+            n += (cur or 1) * 100
+            cur = 0
+    return n + cur
+
+
+def cn_chapters(bid):
+    """把中文原文切成回、每回切成句子"""
+    f = LOCAL_DIR / bid / "original.txt"
+    raw = f.read_text("utf-8") if f.exists() else fetch_text(CN_ORIG[bid])
+    t = strip_gutenberg(raw)
+    if sum(t.count(c) for c in SIMP) > len(t) / 400:
+        raise RuntimeError("原文是簡體字，先不放")
+    heads = list(re.finditer(rf"^[ \t　]*第([{CN_NUM}]+)回[ \t　]*(.*?)[ \t　]*$", t, re.M))
+    unit = "回"
+    if len(heads) < 3:  # 不是章回小說：用「卷一」「卷之一」「第一卷」或「〇〇記」「〇〇經」切
+        heads = list(re.finditer(rf"^[ \t　]*(?:卷之?([{CN_NUM}]+)|第([{CN_NUM}]+)卷)[ \t　]*(.*?)[ \t　]*$", t, re.M))
+        unit = "卷"
+    if len(heads) < 2:  # 還是切不出來：整本當一段，後面再每 150 句切一回
+        heads = []
+    out = []
+    spans = [(m.end(), heads[i + 1].start() if i + 1 < len(heads) else len(t), m) for i, m in enumerate(heads)] or [(0, len(t), None)]
+    for i, (a, b, m) in enumerate(spans):
+        body = t[a:b]
+        paras, cur = [], ""
+        for row in body.split("\n"):
+            if not row.strip():
+                if cur:
+                    paras.append(cur)
+                    cur = ""
+                continue
+            if row.startswith("　　") and cur:
+                paras.append(cur)
+                cur = ""
+            cur += row.strip()
+        if cur:
+            paras.append(cur)
+        lines = []
+        for para in paras:
+            for sen in re.findall(r"[^。！？]*[。！？]+[」』”]*|[^。！？]+$", para):
+                if sen.strip():
+                    lines.append({"en": "", "zh": sen.strip()})
+            if lines:
+                lines[-1]["para"] = True
+        if not lines:
+            continue
+        if m is None:
+            for k in range(0, len(lines), 150):
+                out.append({"n": len(out) + 1, "zh_title": f"第{len(out) + 1}段", "lines": lines[k:k + 150]})
+            continue
+        g = [x for x in m.groups() if x is not None]
+        num = cn_int(g[0]) if g else len(out) + 1
+        title = re.sub(r"[ \t　]+", "　", (g[-1] if len(g) > 1 else "").strip())
+        out.append({"n": num if num and num not in {c["n"] for c in out} else len(out) + 1, "zh_title": f"第{num}{unit}" + (f"　{title}" if title else ""), "lines": lines})
+    return out
+
+
+def build_cn(root, bid):
+    d = root / bid
+    d.mkdir(parents=True, exist_ok=True)
+    for f in d.glob("*.json"):
+        f.unlink()
+    done = {}
+    for f in (LOCAL_DIR / bid).glob("[0-9]*.txt"):
+        k = int(re.match(r"\d+", f.name).group())
+        done[k] = f
+    tr = {}
+    if done:
+        for k, c in zip(sorted(done), local_chapters(bid)):
+            tr[k] = c
+    out = []
+    for c in cn_chapters(bid):
+        k = c["n"]
+        if k in tr:
+            t = tr[k]
+            body = {"title": t["title"], "zh_title": t["zh_title"] or c["zh_title"], "lines": t["lines"], **({"cast": t["cast"]} if t.get("cast") else {})}
+            meta = {"title": t["title"], "zh_title": body["zh_title"], "words": sum(len(l["en"].split()) for l in t["lines"]), "lines": len(t["lines"]), "done": 1.0}
+        else:
+            body = {"title": f"Chapter {k}", "zh_title": c["zh_title"], "lines": c["lines"], "orig": True}
+            meta = {"title": f"Chapter {k}", "zh_title": c["zh_title"], "words": 0, "lines": len(c["lines"]), "done": 1.0, "orig": True}
+        n = len(out) + 1
+        (d / f"{n}.json").write_text(json.dumps(body, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        out.append({"n": n, **meta})
+    return out
 
 
 def local_hash(bid):
@@ -1087,7 +1211,15 @@ def main():
         ver = SPECIAL.get(bid, (None, 1))[1]
         if b and b.get("chapters"):
             fix_titles(root, b)
-        if bid in LOCAL:
+        if bid in CN_ORIG:
+            hsh = "cn1-" + local_hash(bid)
+            if not b or b.get("src") != hsh:
+                try:
+                    b = {"chapters": build_cn(root, bid), "ver": ver, "src": hsh}
+                    print(f"{zh}（中文原文＋自譯）：{len(b['chapters'])} 回，已英譯 {sum(1 for c in b['chapters'] if not c.get('orig'))} 回", flush=True)
+                except Exception as e:  # noqa: BLE001
+                    print(f"{zh}：{e}", flush=True)
+        elif bid in LOCAL:
             hsh = local_hash(bid)
             if not b or b.get("src") != hsh:
                 b = {"chapters": build_local(root, bid), "ver": ver, "src": hsh}
