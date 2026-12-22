@@ -2397,3 +2397,403 @@ syn —
 ant —
 ex I always get {butterflies} before a job interview. | 我每次面試前都很緊張。 | 工作：求職
 ex She's a real social {butterfly}. | 她超會社交的。 | 日常：描述人
+
+@ button
+deck v7-1
+pos n. / v.
+uk ˈbʌt.ən
+us ˈbʌt.ən
+zh 鈕扣；按鈕；（動）扣上
+en a small round thing that fastens clothes; a part you press to make a machine work
+pre —
+root —
+suf —
+ety 古法文 boton「花苞、鈕扣」，14 世紀進入英文，再往前的來源說法不一；不拆。
+mem press the button（按按鈕）；button up（扣好扣子）。
+col press the button | 按按鈕
+col button up | 扣好扣子
+col the start button | 開始鍵
+syn switch; key
+ant unbutton（動詞）
+ex Press the red {button} to stop the machine. | 按紅色按鈕讓機器停下來。 | 工作：工廠
+ex A {button} came off my shirt. | 我襯衫掉了一顆扣子。 | 日常：衣服
+
+@ buy
+deck v7-1
+pos v.
+uk baɪ
+us baɪ
+zh 買；（口語）相信
+en to get something by paying money; to believe something
+pre —
+root —
+suf —
+ety 古英文 bycgan，屬日耳曼語系的本土字；不拆。三態 buy → bought → bought。
+mem buy 和 by、bye 同音。I don't buy it＝我才不信。
+col buy something for someone | 買東西給某人
+col buy online | 網購
+col I don't buy it | 我不信
+syn purchase; get
+ant sell
+ex I {bought} a second-hand car for $3,000. | 我花 3,000 元買了一台二手車。 | 日常：買車
+ex He says he was sick, but I don't {buy} it. | 他說他生病了，但我才不信。 | 日常：口語
+
+@ cake
+deck v7-1
+pos n.
+uk keɪk
+us keɪk
+zh 蛋糕
+en a sweet food made from flour, eggs, sugar and butter, baked in an oven
+pre —
+root —
+suf —
+ety 中古英文從古諾斯語 kaka 借來，屬日耳曼語系；不拆。
+mem a piece of cake＝很簡單。注意這個片語不要拿來形容人。
+col birthday cake | 生日蛋糕
+col a piece of cake | 很簡單
+col bake a cake | 烤蛋糕
+syn —
+ant —
+ex We bought a {cake} for her birthday. | 我們買了蛋糕幫她慶生。 | 日常：生日
+ex The test was a piece of {cake}. | 那個考試超簡單。 | 日常：口語
+
+@ call
+deck v7-1
+pos v. / n.
+uk kɔːl
+us kɑːl
+zh 打電話；叫；稱呼；（名）通話、決定
+en to phone someone; to shout; to give a name; a phone conversation
+pre —
+root —
+suf —
+ety 古英文 ceallian，可能借自古諾斯語 kalla「大叫」；不拆。
+mem call back（回電）、call off（取消）、It's your call（你決定）。
+col call back | 回電
+col call off | 取消
+col It's your call | 你決定
+syn phone; name; shout
+ant —
+ex Can I {call} you back in ten minutes? | 我十分鐘後回電給你可以嗎？ | 工作：電話
+ex They {called} off the game because of the rain. | 因為下雨，比賽取消了。 | 日常：運動
+
+@ camera
+deck v7-1
+pos n.
+uk ˈkæm.rə
+us ˈkæm.ɚ.ə
+zh 相機；攝影機
+en a device for taking photos or videos
+pre —
+root —
+suf —
+ety 拉丁文 camera「房間、拱頂」，來自 camera obscura「暗房」；19 世紀起指相機。不拆。
+mem 原本是「暗房」。chamber（房間）和 camera 同源。
+col security camera | 監視器
+col turn on your camera | 打開鏡頭
+col camera roll | 相簿
+syn —
+ant —
+ex Please turn on your {camera} for the video interview. | 視訊面試請打開鏡頭。 | 工作：面試
+ex There are security {cameras} in the car park. | 停車場有監視器。 | 日常：安全
+
+@ camp
+deck v7-1
+pos n. / v.
+uk kæmp
+us kæmp
+zh 營地；（動）露營
+en a place with tents where people stay; to stay in a tent
+pre —
+root —
+suf —
+ety 經法文、義大利文來自拉丁文 campus「空地、原野」，16 世紀進入英文；不拆。
+mem campus（校園）和 camp 同源，都是「一片空地」。go camping＝去露營。
+col go camping | 去露營
+col camp site | 營地
+col set up camp | 紮營
+syn campsite; tent
+ant —
+ex We {camped} by the river for two nights. | 我們在河邊露營了兩晚。 | 日常：旅行
+ex The {camp} site has hot showers. | 這個營地有熱水澡。 | 日常：露營
+
+@ cap
+deck v7-1
+pos n. / v.
+uk kæp
+us kæp
+zh 帽子；蓋子；上限；（動）設上限
+en a soft hat with a peak; a lid; an upper limit
+pre —
+root —
+suf —
+ety 古英文 cæppe，來自後期拉丁文 cappa「頭巾」；不拆。
+mem bottle cap（瓶蓋）、price cap（價格上限）、No cap!（年輕人口語：不騙你）。
+col baseball cap | 棒球帽
+col bottle cap | 瓶蓋
+col price cap | 價格上限
+syn hat; lid; limit
+ant —
+ex Wear a {cap} when you work outside. | 在戶外工作要戴帽子。 | 工作：戶外
+ex The government put a {cap} on rent increases. | 政府對漲房租設了上限。 | 新聞：租屋
+
+@ car
+deck v7-1
+pos n.
+uk kɑːr
+us kɑːr
+zh 汽車；（火車）車廂
+en a road vehicle with four wheels and an engine
+pre —
+root —
+suf —
+ety 經古法文來自拉丁文 carrus「四輪貨車」（源自高盧語）；不拆。
+mem carry、career 和 car 有關，都跟「車」有關。car park（英、澳）＝parking lot（美）。
+col get in the car | 上車
+col car park | 停車場
+col car rental | 租車
+syn vehicle; auto
+ant —
+ex Do you need a {car} to get to the farm? | 去農場需要車嗎？ | 工作：通勤
+ex The {car} park is free after 6 p.m. | 晚上六點後停車場免費。 | 日常：停車
+
+@ card
+deck v7-1
+pos n.
+uk kɑːd
+us kɑːrd
+zh 卡片；卡；紙牌
+en a small piece of stiff paper or plastic
+pre —
+root —
+suf —
+ety 中古英文 carde，經法文來自拉丁文 charta「紙」、希臘文 chartēs；不拆。
+mem 同源：chart（圖表）、charter。tap your card＝刷卡感應付款。
+col credit card | 信用卡
+col tap your card | 感應刷卡
+col play cards | 玩牌
+syn —
+ant —
+ex Can I pay by {card}? | 可以刷卡嗎？ | 日常：購物
+ex Just tap your {card} on the reader. | 把卡片在讀卡機上感應就好。 | 工作：收銀
+
+@ care
+deck v7-1
+pos n. / v.
+uk keər
+us ker
+zh 照顧；小心；（動）在乎
+en looking after someone; attention; to think something is important
+pre —
+root —
+suf —
+ety 古英文 caru「擔心、悲傷」，屬日耳曼語系；不拆。和拉丁文 cura（cure 的來源）不同字。
+mem take care（保重）、take care of（照顧）、I don't care（我不在乎）。
+col take care of | 照顧
+col Take care! | 保重！
+col care about | 在乎
+syn look after; concern
+ant neglect
+ex Who takes {care} of your dog when you travel? | 你旅行時誰照顧你的狗？ | 日常：寵物
+ex I really {care} about my family. | 我很在乎我的家人。 | 日常：聊天
+
+@ careful
+deck v7-1
+pos adj.
+uk ˈkeə.fəl
+us ˈker.fəl
+zh 小心的；仔細的
+en giving attention to avoid danger or mistakes
+pre —
+root care | 古英文 caru「擔心、在意」
+suf -ful | 「充滿……的」
+ety 古英文 carful，由 care 加 -ful 組成。副詞 carefully。
+mem 充滿（-ful）在意（care）＝小心。Be careful!＝小心！
+col be careful with | 小心處理
+col careful driver | 小心的駕駛
+col Be careful! | 小心！
+syn cautious; thorough
+ant careless
+ex Be {careful}, the floor is wet. | 小心，地板是濕的。 | 工作：清潔
+ex Please be {careful} with the glasses. | 拿玻璃杯請小心。 | 工作：餐廳
+
+@ carrot
+deck v7-1
+pos n.
+uk ˈkær.ət
+us ˈker.ət
+zh 紅蘿蔔
+en a long orange vegetable that grows under the ground
+pre —
+root —
+suf —
+ety 法文 carotte，經拉丁文來自希臘文 karōton；不拆。
+mem carrot and stick＝胡蘿蔔和棍子（獎勵和懲罰並用）。
+col carrot cake | 紅蘿蔔蛋糕
+col grate a carrot | 刨紅蘿蔔絲
+col carrot and stick | 軟硬兼施
+syn —
+ant —
+ex Peel and slice two {carrots}. | 削兩根紅蘿蔔再切片。 | 工作：廚房
+ex The boss used a {carrot} and stick approach. | 老闆用軟硬兼施的方法。 | 工作：管理
+
+@ carry
+deck v7-1
+pos v.
+uk ˈkær.i
+us ˈker.i
+zh 拿；搬；攜帶；（店）有賣
+en to hold something and take it somewhere; (a shop) to sell a product
+pre —
+root —
+suf —
+ety 盎格魯法文 carier「用車運」，來自拉丁文 carrus「貨車」（同 car）；不拆。
+mem 用車（car）運就是 carry。carry on＝繼續。
+col carry a bag | 拿包包
+col carry on | 繼續
+col carry out | 執行
+syn hold; bring; transport
+ant drop
+ex Can you help me {carry} these boxes? | 可以幫我搬這些箱子嗎？ | 日常：搬家
+ex Sorry for interrupting. Please {carry} on. | 抱歉打斷，請繼續。 | 工作：開會
+
+@ case
+deck v7-1
+pos n.
+uk keɪs
+us keɪs
+zh 情況；案件；盒子
+en a situation; a crime or legal matter; a container
+pre —
+root —
+suf —
+ety 兩個來源剛好同拼法：「情況、案件」來自拉丁文 casus「發生的事」（cadere「落下」）；「盒子」來自拉丁文 capsa「箱子」。都不拆。
+mem in case＝以防萬一；phone case＝手機殼。
+col in case | 以防萬一
+col in that case | 那樣的話
+col phone case | 手機殼
+syn situation; box
+ant —
+ex Take an umbrella in {case} it rains. | 帶把傘，以防下雨。 | 日常：天氣
+ex In that {case}, let's meet tomorrow. | 那樣的話，我們明天見吧。 | 日常：約時間
+
+@ cat
+deck v7-1
+pos n.
+uk kæt
+us kæt
+zh 貓
+en a small animal with fur that people keep as a pet
+pre —
+root —
+suf —
+ety 古英文 catt，來自後期拉丁文 cattus；更早的來源說法不一。不拆。
+mem let the cat out of the bag＝洩漏祕密。
+col pet cat | 寵物貓
+col let the cat out of the bag | 洩漏祕密
+col cat person | 愛貓的人
+syn kitty
+ant dog（貓派↔狗派）
+ex Are you a {cat} person or a dog person? | 你是貓派還是狗派？ | 日常：聊天
+ex She let the {cat} out of the bag about the party. | 她不小心說出了派對的祕密。 | 日常：口語
+
+@ catch
+deck v7-1
+pos v.
+uk kætʃ
+us kætʃ
+zh 接住；趕上；染上（病）；聽懂
+en to take hold of something moving; to get a bus or train; to get an illness
+pre —
+root —
+suf —
+ety 盎格魯法文 cachier「追捕」，來自拉丁文 captare「捉」（capere「拿」）；不拆。三態 catch → caught → caught。
+mem catch the bus（趕上公車）、catch a cold（感冒）、I didn't catch that（我沒聽清楚）。
+col catch the bus | 趕上公車
+col catch a cold | 感冒
+col catch up | 趕上；敘舊
+syn grab; get
+ant miss; drop
+ex Sorry, I didn't {catch} your name. | 抱歉，我沒聽清楚你的名字。 | 日常：認識人
+ex Let's {catch} up over coffee soon. | 改天喝咖啡敘敘舊吧。 | 日常：朋友
+
+@ celebrate
+deck v7-1
+pos v.
+uk ˈsel.ə.breɪt
+us ˈsel.ə.breɪt
+zh 慶祝
+en to do something enjoyable for a special day or success
+pre —
+root celebr | 拉丁文 celeber「常去的、有名的」
+suf -ate | 動詞字尾
+ety 拉丁文 celebrare「許多人一起參加、慶祝」，15 世紀進入英文。
+mem 很多人聚在一起（celebr）＝慶祝。同根：celebrity（名人）。
+col celebrate a birthday | 慶生
+col celebrate success | 慶祝成功
+col celebration | 慶祝活動
+syn mark; party
+ant mourn
+ex Let's {celebrate} your new job! | 來慶祝你找到新工作！ | 日常：朋友
+ex How do you {celebrate} Lunar New Year? | 你們怎麼過農曆新年？ | 日常：文化
+
+@ cellphone
+deck v7-1
+pos n.
+uk ˈsel.fəʊn
+us ˈsel.foʊn
+zh 手機（美式；英、澳多說 mobile）
+en a phone you can carry and use anywhere
+pre —
+root —
+suf —
+ety 複合字：cell（cellular「蜂巢狀的」，指手機基地台的網格）＋ phone（希臘文 phōnē「聲音」）。
+mem 美國說 cellphone，英國和澳洲說 mobile phone 或 mobile。
+col cellphone number | 手機號碼
+col turn off your cellphone | 關手機
+col cellphone plan | 手機方案
+syn mobile; phone
+ant landline
+ex Please turn off your {cellphone} during the exam. | 考試時請關手機。 | 日常：考試
+ex What's your {mobile} number? | 你的手機號碼是多少？ | 日常：交換聯絡方式
+
+@ cent
+deck v7-1
+pos n.
+uk sent
+us sent
+zh 分（錢幣單位，一百分之一元）
+en one hundredth of a dollar
+pre —
+root cent | 拉丁文 centum「一百」
+suf —
+ety 經法文來自拉丁文 centum「一百」；不拆。
+mem 同根：century（一百年）、percent（每一百）。澳洲已經沒有 1 分和 2 分硬幣，結帳時四捨五入到 5 分。
+col 50 cents | 五十分
+col every cent | 每一分錢
+col percent | 百分比
+syn penny
+ant —
+ex A plastic bag costs 15 {cents}. | 一個塑膠袋 15 分。 | 日常：超市
+ex I saved every {cent} for my trip. | 我每一分錢都存下來去旅行。 | 日常：存錢
+
+@ center
+deck v7-1
+pos n.
+uk ˈsen.tər
+us ˈsen.tɚ
+zh 中心；中央（英式拼 centre）
+en the middle point; a place for a special activity
+pre —
+root —
+suf —
+ety 經法文來自拉丁文 centrum、希臘文 kentron「圓規的尖點」；不拆。美式 center，英式、澳洲 centre。
+mem 澳洲路標寫 City Centre；shopping centre＝購物中心。
+col city centre | 市中心
+col shopping centre | 購物中心
+col in the center of | 在……中央
+syn middle; core
+ant edge
+ex The hostel is in the city {centre}. | 這間青年旅館在市中心。 | 日常：住宿
+ex Put the table in the {center} of the room. | 把桌子放在房間中央。 | 日常：搬家
