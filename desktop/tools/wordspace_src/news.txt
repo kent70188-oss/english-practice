@@ -1,4 +1,15 @@
 # 每日時事表達：每則一段。內容要查證過（寫來源和日期），說明和例句自己寫，不照抄新聞原文；立場中立。
+date 2026-12-07
+topic 美國密西根州罕見的十二月龍捲風
+src 美國國家氣象局（NWS）底特律／龐蒂亞克辦公室、FOX 2 Detroit，2026-12-07
+exp touch down | （龍捲風）觸地
+note 龍捲風從雲層伸到地面才算真正形成，新聞會說 a tornado touched down；飛機降落也說 touch down。強度用 EF-0 到 EF-5 分級，EF-0 最弱。
+ex A small tornado {touched down} near the town on Sunday night. | 星期天晚上，一個小型龍捲風在小鎮附近觸地。
+s An EF-0 tornado touched down in Canton, Michigan, on the night of December 6. | 12 月 6 日晚上，一個 EF-0 級龍捲風在密西根州坎頓觸地。
+s It was on the ground for only about one minute. | 它只在地面上停留了大約一分鐘。
+s Weather experts say it is only the second December tornado recorded in Southeast Michigan. | 氣象專家說，這是密西根東南部有紀錄以來第二次十二月的龍捲風。
+s The first one also hit Canton, in December 2015. | 第一次也發生在坎頓，是 2015 年 12 月。
+
 date 2026-12-08
 topic 美國第三季勞工生產力被大幅上修
 src Reuters，2026-12-08

@@ -530,6 +530,23 @@ export const STORIES = {
     ['He brought Holmes back in The Hound of the Baskervilles, which first appeared in a magazine in 1901 and 1902.', '他在《巴斯克維爾的獵犬》裡讓福爾摩斯回歸，這部小說在 1901 到 1902 年先在雜誌連載。'],
     ['Holmes says this line to show that careful looking matters more than clever guessing.', '福爾摩斯說這句話，是要說明仔細觀察比聰明的猜測更重要。'],
   ] },
+  'I keep six honest serving-men': { book: 'just-so', s: [
+    ['Rudyard Kipling wrote the Just So Stories for his young daughter, Josephine.', '吉卜林寫《原來如此的故事》是為了說給年幼的女兒約瑟芬聽。'],
+    ['The book came out in 1902, and each story explains how an animal got its shape.', '這本書在 1902 年出版，每個故事都在解釋某種動物為什麼長成那樣。'],
+    ['In "The Elephant\'s Child", a curious young elephant keeps asking questions and gets his long nose.', '在〈大象的孩子〉裡，一隻好奇的小象不停地問問題，最後得到了長鼻子。'],
+    ['The poem at the end praises asking questions: What, Why, When, How, Where and Who.', '故事最後的詩稱讚愛問問題：什麼、為什麼、什麼時候、怎麼做、在哪裡、是誰。'],
+  ] },
+  'Truth is my light.': { s: [
+    ['Seoul National University was founded in 1946, soon after Korea\'s liberation.', '首爾國立大學在 1946 年成立，那時韓國剛脫離日本殖民統治不久。'],
+    ['Its emblem carries the Latin motto Veritas lux mea.', '它的校徽上寫著拉丁文校訓 Veritas lux mea。'],
+    ['The motto means that searching for truth guides students like a light.', '這句校訓的意思是，追求真理會像光一樣指引學生。'],
+  ] },
+  'Open covenants of peace': { book: 'speeches', s: [
+    ['In January 1918, World War I was still going on in Europe.', '1918 年 1 月，第一次世界大戰還在歐洲打著。'],
+    ['President Woodrow Wilson spoke to the US Congress about how a fair peace could be built after the war.', '美國總統威爾遜在國會演說，談戰後怎麼建立公平的和平。'],
+    ['His first point said that countries should not make secret deals with each other.', '他的第一點說，國家之間不應該私下簽祕密協議。'],
+    ['His last point called for an association of nations, which led to the League of Nations.', '他的最後一點主張成立國家之間的聯合組織，後來促成了國際聯盟。'],
+  ] },
 };
 
 export const storyOf = (q) => {

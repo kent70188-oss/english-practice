@@ -710,3 +710,26 @@ TIP: 看到 -ly 不要直接當成 hard 的副詞；hard 自己就能當副詞�
 Q: 「他很認真工作」 || *He works hard. || He works hardly. || He hardly works. || hard 本身就是副詞。
 Q: 「我幾乎沒睡」 || *I hardly slept. || I slept hard not. || I didn't hardly sleep. || hardly＝幾乎不。
 Q: She hardly works. 的意思是？ || *她幾乎不做事 || 她很努力工作 || 她工作很辛苦 || hardly 是否定的意思。
+
+=== gone-been|have gone to 和 have been to|✈️|初中級
+gone 和 been 都可以接 to，中文都可能翻成「去過」，但意思差很多：have been to 是「去過、現在回來了」，have gone to 是「去了、人還在那裡」。
+
+## have been to：去過（已經回來）
+> I've been to Melbourne twice. || 我去過墨爾本兩次。
+> Have you ever been to Uluru? || 你去過烏魯魯嗎？
+> She's never been to a footy game. || 她從來沒看過澳式足球比賽。
+
+## have gone to：去了（還沒回來）
+> Tom has gone to the shops. He'll be back soon. || 湯姆去商店了，等一下就回來。
+> My housemate has gone to Perth for work. || 我室友去伯斯工作了。
+> Where's Amy? She's gone home. || 艾咪呢？她回家了。
+
+## 跟 ever、never、twice 一起用的通常是 been
+問經驗、說次數的時候用 been：Have you ever been...?、I've never been...、I've been there three times.。
+
+!: 說自己的經驗時不要用 I have gone to Japan.，這樣聽起來像「我去日本了、人還在日本」，可是你明明就站在對方面前。說經驗要用 I've been to Japan.。
+
+TIP: 記法：been 的人「回來了」，gone 的人「不見了」。
+Q: 「我去過雪梨三次」 || *I've been to Sydney three times. || I've gone to Sydney three times. || I've went to Sydney three times. || 說經驗、次數用 been。
+Q: 同事問主管在哪，你說「他去銀行了（還沒回來）」 || *He's gone to the bank. || He's been to the bank. || He's go to the bank. || 人還不在用 gone。
+Q: Have you ever ___ to Tasmania? || *been || gone || go || 問經驗用 ever been。

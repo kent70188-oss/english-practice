@@ -929,3 +929,32 @@ Q: 「每個學生都要交作業」 || *Every student has to hand in homework. 
 Q: 「她兩隻手上各戴一枚戒指」 || *She wears a ring on each hand. || She wears a ring on every hand. || She wears a ring on all hand. || 兩個用 each。
 Q: 「我們兩週發一次薪水」 || *We get paid every two weeks. || We get paid each two weeks. || We get paid every two week. || every + 數字。
 
+
+=== prep-movement|介系詞：into、out of、through、across（移動方向）|🚶|初級
+說「往哪裡走」的時候，英文用不同的介系詞表示方向。這些字常常出現在問路、搭車和工作指示裡。
+
+## into 和 out of：進去、出來
+> She walked into the shop. || 她走進店裡。
+> Take the milk out of the fridge. || 把牛奶從冰箱拿出來。
+> Get into the car. || 上車。（小汽車用 get into）
+
+## onto 和 off：到……上面、從……下來
+> The cat jumped onto the table. || 貓跳到桌上。
+> Get off the bus at the next stop. || 下一站下公車。
+
+## through、across、along：穿過、橫越、沿著
+> Go through the gate and turn left. || 穿過大門再左轉。（從裡面穿過去）
+> Walk across the bridge. || 走過橋。（從這一邊到另一邊）
+> Walk along the beach to the café. || 沿著海灘走到咖啡店。
+
+## up、down、past、towards
+> Go up the stairs. || 上樓梯。
+> Walk past the post office. || 走過郵局（經過它）。
+> He ran towards me. || 他朝我跑過來。
+
+!: in 和 on 是「在哪裡」，into 和 onto 是「移動到哪裡」。He jumped in the pool. 也可以說，但 He jumped into the pool. 更清楚表示「跳進去」。
+
+TIP: 公車、火車、飛機用 get on／get off；小汽車、計程車用 get in(to)／get out of。
+Q: 「穿過公園」 || *walk through the park || walk across the park inside || walk into the park through || through 是從裡面穿過去。
+Q: 「下一站下火車」 || *Get off the train at the next stop. || Get out the train at the next stop. || Get down the train at the next stop. || 火車用 get off。
+Q: 「走過那條馬路（到對面）」 || *Walk across the road. || Walk along the road. || Walk into the road. || 從一邊到另一邊用 across。

@@ -107,6 +107,9 @@ export const QUOTES = [
   { q: 'We have it in our power to begin the world over again.', who: 'Thomas Paine', src: '潘恩《常識》附錄，1776', zh: '我們有能力讓世界重新開始。', bg: '潘恩主張北美殖民地不必再聽英國國王的，可以自己建立新的國家和制度。這句話鼓勵讀者：歷史不是只能照舊，一般人也能動手改變。', w: [['power', '力量、能力'], ['begin over again', '從頭再來'], ['have it in one\'s power', '有能力做到']] },
   { q: 'These are the times that try men\'s souls.', who: 'Thomas Paine', src: '潘恩〈美國危機〉第一篇，1776 年 12 月', zh: '這是考驗人心的時刻。', bg: '1776 年冬天，美國獨立軍連吃敗仗、士氣低落。潘恩寫了這篇文章，華盛頓下令讀給士兵聽，鼓勵大家撐過最難的時候。現在英文常用這句形容艱難的時期。', w: [['try', '考驗（這裡不是「嘗試」）'], ['soul', '靈魂、內心'], ['times', '時期、時代']] },
   { q: 'The world is full of obvious things which nobody by any chance ever observes.', who: 'Arthur Conan Doyle', src: '柯南・道爾《巴斯克維爾的獵犬》第三章，1902', zh: '這世界充滿明顯的事，卻偏偏沒有人注意到。', bg: '福爾摩斯在書裡說這句話，提醒華生：破案靠的常常不是神祕的線索，而是大家都看得到、卻沒仔細看的小地方。', w: [['obvious', '明顯的'], ['by any chance', '碰巧、偶然'], ['observe', '觀察、注意到']] },
+  { q: 'I keep six honest serving-men (They taught me all I knew).', who: 'Rudyard Kipling', src: '吉卜林《原來如此的故事》〈大象的孩子〉結尾的詩，1902', zh: '我有六個誠實的僕人（我知道的一切都是他們教的）。', bg: '詩的下一句說出這六個僕人的名字：What、Why、When、How、Where、Who。意思是會問問題的人才學得到東西，後來新聞寫作常用它提醒記者要問清楚「5W1H」。', w: [['serving-man', '（舊說法）男僕'], ['honest', '誠實的'], ['taught', 'teach 的過去式']] },
+  { q: 'Truth is my light.', who: '首爾大學校訓', src: '拉丁文 Veritas lux mea，印在校徽上', zh: '真理是我的光。', bg: '韓國首爾大學 1946 年成立，校徽上用拉丁文寫著這句話，意思是追求真理就像有光指引方向。lux（光）是 lucid、illuminate 的字根，veritas（真理）是 verify 的字根。', w: [['truth', '真理、事實'], ['light', '光；指引']] },
+  { q: 'Open covenants of peace, openly arrived at.', who: 'Woodrow Wilson', src: '威爾遜〈十四點和平原則〉第一點，1918 年 1 月 8 日', zh: '公開締結的和平條約，以公開的方式達成。', bg: '第一次世界大戰還沒結束時，美國總統威爾遜在國會演說提出戰後和平的十四個原則，第一點就是反對國家之間私下簽祕密條約。', w: [['covenant', '盟約、條約'], ['openly', '公開地'], ['arrive at', '達成（協議、結論）']] },
 ];
 
 const todayIdx = (skip = 0) => {

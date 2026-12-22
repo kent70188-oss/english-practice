@@ -302,6 +302,11 @@ BOOKS = [
     ("west-africa", 66923, "West African Folk-Tales", "西非民間故事", "W. H. Barker、Cecilia Sinclair（1917）", "初級", "🇬🇭 聰明又愛耍詐的蜘蛛阿南西的故事，來自今天的迦納一帶，簡單好讀。"),
     ("sioux", 338, "Old Indian Legends", "美洲原住民傳說", "Zitkala-Sa（1901）", "初級", "🇺🇸 蘇族原住民作家紀錄的傳說，主角多是愛搗蛋的蜘蛛精伊克托米，很短、很簡單。"),
     ("treasure-island", 120, "Treasure Island", "金銀島", "Robert Louis Stevenson", "中高級", "少年吉姆拿到藏寶圖，跟一群海盜出海找寶藏。"),
+    ("just-so", 2781, "Just So Stories", "原來如此的故事", "Rudyard Kipling", "初中級", "吉卜林寫給女兒的床邊故事：大象的鼻子為什麼這麼長、豹的斑點從哪裡來、駱駝的駝峰怎麼來的。句子有節奏，很適合唸出聲。"),
+    ("five-children", 778, "Five Children and It", "五個孩子和沙精", "E. Nesbit", "中級", "五個兄弟姊妹在沙坑挖到一隻脾氣古怪的沙精，每天可以許一個願望，但願望總是出包。英國兒童奇幻小說的經典。"),
+    ("saki-beasts", 269, "Beasts and Super-Beasts", "薩基短篇集：野獸與超級野獸", "Saki（H. H. Munro）", "中高級", "英國短篇高手薩基的故事集，愛用動物和上流社會開玩笑，結局常常出人意料，篇篇很短。"),
+    ("fathers-sons", 47935, "Fathers and Sons", "父與子", "Ivan Turgenev（C. J. Hogarth 英譯）", "中高級", "俄國作家屠格涅夫寫兩代人的衝突：年輕的「虛無主義者」巴扎羅夫什麼都不相信，跟老一輩處處對立。"),
+    ("marco-polo", 10636, "The Travels of Marco Polo, Volume 1", "馬可波羅遊記（第一冊）", "Marco Polo（Henry Yule 英譯，Henri Cordier 修訂）", "中高級", "十三世紀威尼斯商人口述的東方見聞：絲路、元朝的大都、忽必烈的宮廷。譯者加了很多註解，可以只讀正文。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
@@ -349,6 +354,8 @@ KIND.update({"kalevala": "神話與史詩", "othello": "戲劇", "tempest": "戲
 REGION.update({"kalevala": "歐洲", "othello": "歐洲", "tempest": "歐洲", "scarlet-letter": "美洲", "oliver-twist": "歐洲", "heidi": "歐洲", "paradise-lost": "歐洲", "beowulf": "歐洲", "decameron": "歐洲", "gilgamesh": "非洲與中東", "wind-willows": "歐洲", "social-contract": "歐洲", "keller": "美洲", "souls-black-folk": "美洲", "sun-also-rises": "美洲", "winnie-pooh": "歐洲", "pooh-corner": "歐洲", "relativity": "歐洲", "russell-problems": "歐洲", "prophet": "非洲與中東", "mencius": "中國", "great-learning": "中國", "shinto": "日本・印度・亞洲", "anabasis": "歐洲", "livy": "歐洲", "tacitus-tiberius": "歐洲", "life-johnson": "歐洲", "mill-autobio": "歐洲", "rousseau-confessions": "歐洲", "twelve-caesars": "歐洲", "bronte-life": "歐洲", "mississippi": "美洲", "kjv-bible": "非洲與中東", "imitation-christ": "歐洲", "book-mormon": "美洲", "golden-bough": "歐洲", "gibbon-1": "歐洲", "federalist": "美洲", "democracy-america": "歐洲", "wealth-nations": "歐洲", "descent-man": "歐洲", "wuthering-heights": "歐洲", "dracula": "歐洲", "heart-darkness": "歐洲", "gulliver": "歐洲", "robinson-crusoe": "歐洲", "emma": "歐洲", "huck-finn": "美洲", "time-machine": "歐洲", "war-worlds": "歐洲", "jekyll-hyde": "歐洲", "candide": "歐洲", "notes-underground": "歐洲", "dubliners": "歐洲", "great-gatsby": "美洲", "kwaidan": "日本・印度・亞洲", "equiano": "非洲與中東", "faust": "歐洲", "oedipus": "歐洲", "walden": "美洲", "elia": "歐洲", "beagle": "歐洲", "symposium": "歐洲", "herodotus": "歐洲", "herodotus-2": "歐洲", "mabinogion": "歐洲", "moby-dick": "美洲", "leaves-grass": "美洲", "cellini": "歐洲", "koran": "非洲與中東", "bacon-essays": "歐洲", "russian-fairy": "歐洲"})
 KIND.update({'uncle-tom': '經典小說', 'baskervilles': '經典小說', 'dead-souls': '經典小說', 'rubaiyat': '經典詩歌', 'common-sense': '政治、經濟與社會'})
 REGION.update({'uncle-tom': '美洲', 'baskervilles': '歐洲', 'dead-souls': '歐洲', 'rubaiyat': '非洲與中東', 'common-sense': '美洲'})
+KIND.update({'just-so': '兒童文學與童話', 'five-children': '兒童文學與童話', 'saki-beasts': '短篇小說', 'fathers-sons': '經典小說', 'marco-polo': '歷史經典'})
+REGION.update({'just-so': '歐洲', 'five-children': '歐洲', 'saki-beasts': '歐洲', 'fathers-sons': '歐洲', 'marco-polo': '日本・印度・亞洲'})
 KIND['divine-comedy'] = '經典詩歌'
 REGION['divine-comedy'] = '歐洲'
 KIND['persian-lit'] = '經典詩歌'
@@ -446,6 +453,7 @@ COLLECTIONS = {
         ("Second Inaugural Address (1865) — Abraham Lincoln", "林肯第二次就職演說（1865）", "ws:Abraham Lincoln's Second Inaugural Address"),
         ("House Divided Speech (1858) — Abraham Lincoln", "林肯：分裂之家演說（1858）", "ws:Life and Works of Abraham Lincoln/Volume 4/A House Divided Against Itself Cannot Stand"),
         ("The Emancipation Proclamation (1863)", "解放奴隸宣言（1863）", "pg:22082|day of September, A.D. 1862|Secretary of State"),
+        ("The Fourteen Points (1918) — Woodrow Wilson", "威爾遜：十四點和平原則（1918）", "ws:Fourteen Points Speech"),
         ("Give Me Liberty, or Give Me Death! (1775) — Patrick Henry", "派翠克・亨利：不自由，毋寧死（1775）", "pg:6"),
         ("Farewell Address (1796) — George Washington", "華盛頓告別演說（1796）", "ws:Washington's Farewell Address"),
     ],
@@ -925,6 +933,9 @@ def cn_chapters(bid):
     t = strip_gutenberg(raw)
     if sum(t.count(c) for c in SIMP) > len(t) / 400:
         raise RuntimeError("原文是簡體字，先不放")
+    # 有些版本的回目黏在上一回最後一句後面（「……且聽下回分解。第三回　姬昌解圍進妲己」），先斷行
+    t = t.replace("\u00a0", " ")  # 不換行空白當一般空白
+    t = re.sub(rf"([。」』！？])[ \t　]*(第[{CN_NUM}]+回[ \t　]+\S)", r"\1\n\2", t)
     heads = list(re.finditer(rf"^[ \t　]*第([{CN_NUM}]+)回[ \t　]*(.*?)[ \t　]*$", t, re.M))
     unit = "回"
     if len(heads) < 3:  # 不是章回小說：用「卷一」「卷之一」「第一卷」或「〇〇記」「〇〇經」切
@@ -1288,7 +1299,7 @@ def main():
         if over:
             pass
         elif bid in CN_ORIG:
-            hsh = "cn1-" + local_hash(bid)
+            hsh = "cn2-" + local_hash(bid)  # cn2：12/22 修正黏在上一行的回目（封神演義、儒林外史）
             if not b or b.get("src") != hsh:
                 try:
                     b = {"chapters": build_cn(root, bid), "ver": ver, "src": hsh}

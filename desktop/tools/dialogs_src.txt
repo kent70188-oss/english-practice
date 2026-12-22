@@ -625,3 +625,18 @@ O: Usually about two weeks after we lodge it. || 通常我們送出後大約兩�
 R: *Great, thanks. Should I update my bank details if I'm leaving Australia? || 太好了，謝謝。如果我要離開澳洲，要更新銀行資料嗎？ || OK bye bye. || Two weeks is long. || 要離開澳洲前，確認退稅會匯到哪個帳戶很重要。
 O: Good question. Keep your Australian account open until the refund arrives. || 好問題。退稅入帳前先不要關掉澳洲的帳戶。
 R: *Good to know. Thanks for your help, Priya. || 了解，謝謝你的幫忙，Priya。 || Whatever. || I close it today. || 確認收到建議後道謝，對話就完整了。
+=== vet|帶狗去看獸醫|🐶|獸醫 Dr Tan
+你幫房東照顧的狗這兩天不太吃東西，你帶牠去動物醫院（vet clinic）。
+
+O: Hi there. Who have we got here today? || 嗨，今天帶誰來呢？
+R: *This is Max. He's my landlord's dog, and he hasn't been eating much for two days. || 這是 Max，是房東的狗，牠這兩天都不太吃東西。 || Dog sick. || I don't know this dog. || 先介紹狗的名字和主要問題，再說「兩天」這種時間長度，獸醫才好判斷。
+O: Oh, poor thing. Has he been drinking water normally? || 喔，可憐。牠喝水正常嗎？
+R: *He's drinking a bit less than usual, I think. || 我覺得比平常喝得少一點。 || Water is free. || Yes no maybe. || 不確定時用 I think 帶過就好，不要亂回答。
+O: OK. Any vomiting or diarrhoea? || 好。有吐或拉肚子嗎？
+R: *He threw up once yesterday morning, but no diarrhoea. || 昨天早上吐了一次，但沒有拉肚子。 || What is diarrhoea? Bye. || He is fine, fine. || threw up 是口語的「吐」，說清楚次數和時間對診斷很有幫助。
+O: Thanks. I'll check his temperature and feel his tummy. Can you hold him for me? || 謝謝。我幫牠量體溫、摸一下肚子。可以幫我抱著牠嗎？
+R: *Sure. Is it OK if I hold his collar like this? || 好。我這樣抓著牠的項圈可以嗎？ || No, you do it. || He bites, good luck. || 配合獸醫，有不確定的地方就問 Is it OK if…?
+O: That's perfect. He might have an upset stomach. I'll give you some tablets and a special diet. || 很好。牠可能是腸胃不舒服。我開一些藥和特別的飼料給你。
+R: *Great. How often should I give him the tablets? || 好。藥要多久給一次？ || Tablets for me? || OK, no food then. || 拿藥一定要問次數和份量，免得給錯。
+O: One tablet twice a day with food, for five days. If he's not better by Friday, bring him back. || 一天兩次、每次一顆，跟食物一起給，連續五天。星期五還沒好就再帶來。
+R: *Got it. Could I get an invoice? My landlord will pay me back. || 了解。可以給我收據嗎？房東會把錢還我。 || Friday is far. || OK free? || 幫別人付錢時記得拿 invoice（收據、帳單），方便對方還你錢。

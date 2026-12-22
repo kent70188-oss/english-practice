@@ -678,3 +678,33 @@ TIP: 引用時可以說 As an African proverb says... 但因為來源常常不�
 Q: 「城門失火，殃及池魚」最接近？ || *When elephants fight, it is the grass that suffers. || It takes a village to raise a child. || If you want to go fast, go alone. || 強者衝突，小人物受害。
 Q: It takes a village to raise a child. 的意思是？ || *養育孩子需要很多人一起幫忙 || 小孩要住在鄉下 || 村莊裡的小孩很多 || 強調社群的力量。
 Q: 不確定來源時，比較嚴謹的引用說法是？ || *a saying often attributed to Africa || an exact African law || a sentence from a movie || 用 often attributed to 表示「常被說是」。
+
+=== korea-proverbs|韓國諺語的英文說法|🇰🇷|中級
+韓文的諺語叫「속담」，很多是民間流傳很久的說法，沒有確切作者。翻成英文時通常照字面翻再解釋意思，或找英文裡意思接近的諺語來對照。
+
+## Kind words out, kind words back.：去的話好聽，回來的話才好聽
+韓文原句是「가는 말이 고와야 오는 말이 곱다」，民間流傳，作者不詳。意思是你怎麼對別人說話，別人就怎麼回你。中文可以對照「禮尚往來」「你敬我一尺，我敬你一丈」。
+> If you want your housemates to be polite, start with yourself. Kind words out, kind words back. || 想要室友客氣，先從自己做起。你說話好聽，別人回你的話才會好聽。
+
+## Birds hear what you say by day, and mice hear what you say by night.：白天說話鳥在聽，晚上說話老鼠在聽
+韓文原句是「낮말은 새가 듣고 밤말은 쥐가 듣는다」，民間流傳。意思是說話要小心，不管在哪裡都可能被聽到。中文可以對照「隔牆有耳」，英文本身也有 Walls have ears.
+> Don't complain about the boss in the staff room. Birds hear by day and mice hear by night. || 不要在員工休息室抱怨老闆，隔牆有耳。
+
+## Fixing the barn after losing the cow.：牛丟了才修牛棚
+韓文原句是「소 잃고 외양간 고친다」，民間流傳。意思是出事了才補救，已經來不及。英文的說法是 to lock the stable door after the horse has bolted。
+> He bought a lock after his bike was stolen. That's fixing the barn after losing the cow. || 他腳踏車被偷了才去買鎖，真是牛丟了才修牛棚。
+
+!: 中文的「亡羊補牢」常接「猶未晚也」，意思是現在補救還來得及，語氣比較正面；韓文這句和英文的 lock the stable door after the horse has bolted 都是在說「太晚了」，帶有責怪的意思，用的時候不要弄反。
+
+## Even a sheet of paper is lighter when two people lift it.：一張紙也是兩個人一起抬比較輕
+韓文原句是「백지장도 맞들면 낫다」，民間流傳。意思是再簡單的事，有人幫忙就更輕鬆。英文的說法是 Many hands make light work.，中文可以對照「人多好辦事」。
+> Let me help you carry the boxes. Even a sheet of paper is lighter with two people. || 我幫你搬箱子吧，一張紙兩個人抬也比較輕。
+
+## Starting is half the job.：開始就是一半
+韓文原句是「시작이 반이다」，民間流傳。意思是最難的是開始，只要開始做就已經完成一半。英文有很接近的 Well begun is half done.，中文可以對照「好的開始是成功的一半」。
+> I finally wrote the first line of my résumé. Starting is half the job! || 我終於寫好履歷的第一行了，開始就成功一半了！
+
+TIP: 這些句子在英文是翻譯過來的，前面加 There's a Korean saying... 或 As they say in Korea... 聽的人才知道你在引用。
+Q: 「隔牆有耳」最接近哪一句韓國諺語？ || *Birds hear what you say by day, and mice hear what you say by night. || Kind words out, kind words back. || Starting is half the job. || 說話要小心被聽到。
+Q: Fixing the barn after losing the cow. 的語氣是？ || *事情發生了才補救，已經太晚 || 補救永遠不嫌晚 || 牛棚要常常整修 || 跟英文 lock the stable door after the horse has bolted 一樣是說太晚了。
+Q: 「人多好辦事」的英文可以說？ || *Many hands make light work. || Walls have ears. || Well begun is half done. || 一張紙兩個人抬也比較輕。

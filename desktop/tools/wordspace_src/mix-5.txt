@@ -1,0 +1,319 @@
+@ turnout
+deck news
+pos n.
+uk ˈtɜːn.aʊt
+us ˈtɝːn.aʊt
+zh 投票率；出席人數
+en the number of people who come to an event or vote in an election
+pre —
+root —
+suf —
+ety 由 turn＋out 組成的複合字，19 世紀初開始指「出來參加的人群」，後來最常用在選舉的投票率。複合字，不拆詞根。
+mem 大家「出門（turn out）」來投票的人數＝投票率。
+col voter turnout | 投票率
+col high/low turnout | 投票率高／低
+col a record turnout | 創紀錄的出席人數
+syn attendance; participation
+ant absence
+ex {Turnout} was lower than expected because of the storm. | 因為暴風雨，投票率比預期低。 | 新聞：選舉
+ex There was a great {turnout} at the community clean-up. | 社區淨灘活動來了很多人。 | 日常：活動
+
+@ inquiry
+deck news
+pos n.
+uk ɪnˈkwaɪə.ri
+us ˈɪŋ.kwɚ.i
+zh 調查；詢問
+en an official investigation; a question asking for information
+pre in- | 拉丁文 in-「向內、進入」
+root quir | 拉丁文 quaerere「尋找、詢問」
+suf -y | 名詞字尾
+ety 經古法文 enquerre 進入中古英文，源自拉丁文 inquirere「探查」＝in-＋quaerere「尋找」。英式也常拼 enquiry 表示一般詢問。
+mem 往裡面（in）去找（quir）＝調查。同根：question、require、acquire。
+col launch an inquiry | 展開調查
+col a public inquiry | 公開調查
+col make an inquiry | 詢問
+syn investigation; probe
+ant —
+ex The government has launched an {inquiry} into the train crash. | 政府已經針對火車事故展開調查。 | 新聞：社會
+ex Thanks for your {inquiry}. We'll reply within two days. | 謝謝您的詢問，我們會在兩天內回覆。 | 工作：客服
+
+@ pledge
+deck news
+pos n. / v.
+uk pledʒ
+us pledʒ
+zh 承諾；保證；（動）誓言要……
+en a serious promise; to promise formally
+pre —
+root —
+suf —
+ety 經古法文 plege「擔保、保證人」在 14 世紀進入英文；再往前的來源有不同說法（可能來自日耳曼語），不拆詞根。
+mem 新聞裡政府或候選人「承諾要做」常用 pledge to do。
+col pledge to do | 承諾要做
+col make a pledge | 許下承諾
+col election pledge | 競選承諾
+syn promise; vow
+ant —
+ex The minister {pledged} to build more affordable housing. | 部長承諾要蓋更多平價住宅。 | 新聞：政治
+ex Many companies made a {pledge} to cut emissions by 2030. | 許多公司承諾在 2030 年前減少排放。 | 新聞：環境
+
+@ condemn
+deck news
+pos v.
+uk kənˈdem
+us kənˈdem
+zh 譴責；判刑
+en to say very strongly that something is wrong
+pre con- | 拉丁文 com-（加強語氣）
+root demn | 拉丁文 damnare「判罪、使受損」（damnum「損失」）
+suf —
+ety 拉丁文 condemnare「判罪」，經古法文在 13 世紀進入英文。字尾的 n 不發音。
+mem 強力（con）判罪（demn）＝譴責。同根：damage、damn。
+col strongly condemn | 強烈譴責
+col condemn the attack | 譴責攻擊行動
+col be condemned to | 被判處
+syn denounce; criticise
+ant praise; support
+ex Leaders around the world {condemned} the attack. | 世界各國領袖譴責這次攻擊。 | 新聞：國際
+ex The report was widely {condemned} as unfair. | 這份報告被普遍批評不公平。 | 新聞：社會
+
+@ subsidy
+deck news
+pos n.
+uk ˈsʌb.sɪ.di
+us ˈsʌb.sə.di
+zh 補助；補貼
+en money that a government pays to help lower the cost of something
+pre sub- | 拉丁文 sub-「在下面、在後面」
+root sid | 拉丁文 sedere「坐」
+suf -y | 名詞字尾
+ety 拉丁文 subsidium 原指「後備部隊」（坐在後面待命的軍隊），引申成「支援、幫助」，14 世紀進入英文，後來指政府的經費補助。
+mem 坐在後面（sub＋sid）隨時支援的＝補助。同根：preside、reside。
+col government subsidy | 政府補助
+col fuel subsidies | 燃料補貼
+col cut subsidies | 削減補貼
+syn grant; financial aid
+ant tax
+ex The state offers a {subsidy} for solar panels. | 州政府有太陽能板補助。 | 新聞：能源
+ex Without the {subsidy}, bus fares would double. | 沒有補貼的話，公車票價會漲一倍。 | 新聞：交通
+
+@ humanitarian
+deck news
+pos adj. / n.
+uk hjuːˌmæn.ɪˈteə.ri.ən
+us hjuːˌmæn.əˈter.i.ən
+zh 人道的；人道主義者
+en relating to helping people who are suffering
+pre —
+root human | 拉丁文 humanus「人的」
+suf -itarian | 由 humanity＋-arian 構成，表示「主張……的（人）」
+ety 19 世紀由 humanity 加上 -arian 造出來，原本是神學用語，後來指「以救助人為目的的」。
+mem human（人）＋-itarian（主張）＝重視人的、人道的。
+col humanitarian aid | 人道援助
+col humanitarian crisis | 人道危機
+col humanitarian corridor | 人道走廊
+syn charitable
+ant inhumane
+ex The UN is sending {humanitarian} aid to the flood zone. | 聯合國正在把人道援助送到水災地區。 | 新聞：國際
+ex Doctors called it a {humanitarian} crisis. | 醫生們稱這是一場人道危機。 | 新聞：國際
+
+@ mandate
+deck news
+pos n. / v.
+uk ˈmæn.deɪt
+us ˈmæn.deɪt
+zh 授權；（選民給的）託付；（動）規定、強制
+en the authority to do something, often given by voters; to officially require
+pre —
+root mand | 拉丁文 mandare「命令、託付」
+suf -ate | 名詞或動詞字尾
+ety 拉丁文 mandatum「命令」，來自 mandare；mandare 一般認為可能是 manus「手」＋dare「給」，「交到手上」。16 世紀進入英文。
+mem 交到你手上（mand）的任務＝授權。同根：command、demand、recommend。
+col a clear mandate | 明確的民意授權
+col mandate that... | 規定……
+col mask mandate | 戴口罩的強制規定
+syn authority; requirement
+ant —
+ex The new government says it has a {mandate} for change. | 新政府說選民授權它進行改革。 | 新聞：政治
+ex The law {mandates} seatbelts for all passengers. | 法律規定所有乘客都要繫安全帶。 | 生活：交通
+
+@ rally
+deck news
+pos n. / v.
+uk ˈræl.i
+us ˈræl.i
+zh 集會；（股市）反彈；（動）團結、號召
+en a large public meeting; a quick rise in prices; to bring people together
+pre re- | 拉丁文 re-「再、重新」
+root ally | 古法文 alier「結合」
+suf —
+ety 法文 rallier「重新集合（散開的軍隊）」＝re-＋allier「結盟」，17 世紀進入英文。
+mem 重新（r）結盟（ally）＝集合起來。同根：ally、alliance。
+col hold a rally | 舉行集會
+col rally support | 爭取支持
+col a stock market rally | 股市反彈
+syn gathering; recovery
+ant slump
+ex Thousands of people joined the {rally} in the city centre. | 上千人參加了市中心的集會。 | 新聞：社會
+ex Shares {rallied} after the good news. | 好消息出來後股價反彈。 | 新聞：財經
+
+@ plunge
+deck academic-data
+pos v. / n.
+uk plʌndʒ
+us plʌndʒ
+zh 暴跌；猛衝；（名）驟降
+en to fall suddenly and by a large amount
+pre —
+root plumb | 拉丁文 plumbum「鉛」
+suf —
+ety 經古法文 plongier「沉下去」進入英文；一般認為來自通俗拉丁文 *plumbicare，跟 plumbum「鉛」有關（像測深用的鉛錘往下沉）。
+mem 像鉛塊（plumb）一樣往下沉＝暴跌。同根：plumber（以前用鉛管）。
+col prices plunged | 價格暴跌
+col plunge by 20% | 暴跌 20%
+col take the plunge | 鼓起勇氣做決定
+syn drop sharply; plummet
+ant soar; surge
+ex Oil prices {plunged} by 10% in one week. | 油價一週內暴跌 10%。 | 新聞：財經
+ex I finally took the {plunge} and moved to Australia. | 我終於下定決心搬到澳洲。 | 日常：打工度假
+
+@ rebound
+deck academic-data
+pos v. / n.
+uk rɪˈbaʊnd（動）；ˈriː.baʊnd（名）
+us rɪˈbaʊnd（動）；ˈriː.baʊnd（名）
+zh 反彈；回升
+en to go back up after falling
+pre re- | 拉丁文 re-「回、向後」
+root bound | 古法文 bondir「彈跳」
+suf —
+ety 古法文 rebondir「彈回」＝re-＋bondir「跳、彈」，14 世紀進入英文。
+mem 往回（re）跳（bound）＝反彈。
+col rebound strongly | 強勁反彈
+col a sharp rebound | 急速回升
+col on the rebound | 在反彈中
+syn recover; bounce back
+ant fall; decline
+ex Tourism {rebounded} after the borders reopened. | 邊境重新開放後，觀光業回升了。 | 新聞：經濟
+ex The data show a strong {rebound} in sales. | 數據顯示銷售強勁回升。 | 學術：數據
+
+@ casualty
+deck news
+pos n.
+uk ˈkæʒ.ju.əl.ti
+us ˈkæʒ.uː.əl.ti
+zh 傷亡者；受害者；（英）急診室
+en a person killed or injured in an accident or war
+pre —
+root cas | 拉丁文 casus「意外、落下」（cadere「落下」）
+suf -ty | 名詞字尾
+ety 中古拉丁文 casualitas「意外」，來自 casualis「偶然的」，再往前是 casus「落下、偶然發生的事」。15 世紀進入英文，後來指意外或戰爭中的死傷者。
+mem 意外（cas）落到身上的人＝傷亡者。同根：casual、case、accident。
+col heavy casualties | 慘重傷亡
+col civilian casualties | 平民傷亡
+col casualty department | （英）急診室
+syn victim
+ant survivor
+ex There were no {casualties} in the fire. | 這場火災沒有人傷亡。 | 新聞：社會
+ex Aid groups are worried about civilian {casualties}. | 援助團體擔心平民傷亡。 | 新聞：國際
+
+@ scrutiny
+deck news
+pos n.
+uk ˈskruː.tɪ.ni
+us ˈskruː.tən.i
+zh 仔細檢查；嚴格審視
+en careful and detailed examination
+pre —
+root scrut | 拉丁文 scrutari「仔細搜查」
+suf -iny | 名詞字尾（拉丁文 -inium）
+ety 拉丁文 scrutinium「搜查」，來自 scrutari；有一種說法認為 scrutari 跟 scruta「破布、雜物」有關（連垃圾都翻出來找），但說法不一。15 世紀進入英文。
+mem 一件一件翻出來仔細看＝嚴格審視。動詞 scrutinise。
+col under scrutiny | 受到審視
+col close scrutiny | 嚴密檢查
+col public scrutiny | 公眾監督
+syn examination; inspection
+ant neglect
+ex The company's safety record is now under {scrutiny}. | 這家公司的安全紀錄正在受到嚴格審視。 | 新聞：社會
+ex The plan did not survive close {scrutiny}. | 這個計畫經不起仔細檢驗。 | 學術：論證
+
+@ resilient
+deck news
+pos adj.
+uk rɪˈzɪl.i.ənt
+us rɪˈzɪl.jənt
+zh 有韌性的；能很快恢復的
+en able to recover quickly after something difficult
+pre re- | 拉丁文 re-「回、向後」
+root sil | 拉丁文 salire「跳」
+suf -ent | 形容詞字尾
+ety 拉丁文 resilire「彈回、跳回去」＝re-＋salire，17 世紀進入英文，原本指物體會彈回原形，後來也形容人和社會。名詞 resilience。
+mem 被壓下去還會跳（sil）回來（re）＝有韌性。同根：salient、assault。
+col a resilient economy | 有韌性的經濟
+col remain resilient | 保持韌性
+col build resilience | 培養韌性
+syn tough; adaptable
+ant fragile
+ex Kids are often more {resilient} than adults think. | 小孩常常比大人想的更有韌性。 | 日常：家庭
+ex The town proved {resilient} after the bushfires. | 這個小鎮在森林大火後展現了韌性。 | 新聞：澳洲
+
+@ aftermath
+deck news
+pos n.
+uk ˈɑːf.tə.mæθ
+us ˈæf.tɚ.mæθ
+zh （災難、事件的）後果；餘波
+en the period after a bad event and the effects it causes
+pre —
+root —
+suf —
+ety 由 after＋math 組成的複合字；math 是古英文 mæþ「割草」，原意是「割過一次後長出的第二批草」，16 世紀以後引申成「事件之後的局面」。跟數學的 math 無關，不拆詞根。
+mem 割完草之後再長出來的東西＝事件之後留下的結果。
+col in the aftermath of | 在……之後
+col the immediate aftermath | 剛發生後的那段時間
+col deal with the aftermath | 處理善後
+syn consequences; wake
+ant —
+ex In the {aftermath} of the storm, many roads were closed. | 暴風雨過後，很多道路都封閉了。 | 新聞：天氣
+ex Volunteers helped clean up in the {aftermath} of the flood. | 洪水過後，志工幫忙清理。 | 新聞：社會
+
+@ bilateral
+deck news
+pos adj.
+uk ˌbaɪˈlæt.ər.əl
+us ˌbaɪˈlæt̬.ɚ.əl
+zh 雙邊的
+en involving two countries or groups
+pre bi- | 拉丁文 bi-「二」
+root later | 拉丁文 latus, lateris「邊」
+suf -al | 形容詞字尾
+ety 由拉丁文元素 bi-＋latus「邊」＋-al 組成，18 世紀進入英文，原本是生物學用語「兩側的」，後來用在外交上的「雙邊」。
+mem 兩（bi）邊（later）的＝雙邊的。同根：lateral、unilateral、multilateral。
+col bilateral talks | 雙邊會談
+col bilateral trade | 雙邊貿易
+col a bilateral agreement | 雙邊協議
+syn two-sided
+ant unilateral; multilateral
+ex The two leaders held {bilateral} talks on trade. | 兩國領袖就貿易舉行雙邊會談。 | 新聞：國際
+ex Australia signed a {bilateral} agreement with India. | 澳洲和印度簽了雙邊協議。 | 新聞：國際
+
+@ curfew
+deck news
+pos n.
+uk ˈkɜː.fjuː
+us ˈkɝː.fjuː
+zh 宵禁；門禁時間
+en a rule that people must stay indoors after a certain time
+pre —
+root —
+suf —
+ety 古法文 cuevrefeu「蓋住火」＝covrir「蓋」＋feu「火」，中世紀晚上敲鐘提醒大家把爐火蓋起來以防火災，後來指「晚上不准外出的規定」。是法文的複合字，現代英文不拆。
+mem 晚上鐘響要「蓋火（cover fire）」睡覺＝宵禁。
+col impose a curfew | 實施宵禁
+col lift a curfew | 解除宵禁
+col break curfew | 違反門禁
+syn —
+ant —
+ex The city imposed a night-time {curfew} after the riots. | 暴動之後，這座城市實施夜間宵禁。 | 新聞：國際
+ex The hostel has an 11 p.m. {curfew}. | 這家青年旅館晚上 11 點門禁。 | 日常：住宿

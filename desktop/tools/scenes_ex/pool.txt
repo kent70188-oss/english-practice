@@ -1,0 +1,30 @@
+swim|I swim three laps before work every morning. || 我每天早上上班前游三趟。
+pool|The council pool is free for kids in summer. || 市政府的游泳池夏天小孩免費。
+lifeguard|The lifeguard blew her whistle at the kids running. || 救生員對著奔跑的小孩吹哨子。
+lane|The slow lane is on the left side of the pool. || 慢速水道在游泳池左邊。
+deep|The water is three metres deep at this end. || 這一頭的水有三公尺深。
+shallow|Kids should stay in the shallow end. || 小孩應該待在淺水區。
+goggles|My goggles keep filling up with water. || 我的蛙鏡一直進水。
+cap|You have to wear a cap in this pool. || 這個游泳池一定要戴泳帽。
+swimsuit|I forgot my swimsuit, so I can't go in. || 我忘了帶泳衣，所以不能下水。
+towel|Don't leave your towel on the wet floor. || 不要把毛巾放在濕的地板上。
+shower|Please take a shower before you get in the pool. || 下水前請先淋浴。
+locker|The locker needs a two-dollar coin. || 置物櫃要投一枚兩元硬幣。
+sunscreen|Put on sunscreen again after you swim. || 游完泳要再擦一次防曬乳。
+sunglasses|I left my sunglasses next to the pool. || 我把太陽眼鏡忘在泳池邊了。
+shade|Let's sit in the shade for a while. || 我們去陰涼處坐一下吧。
+sunburn|I got a bad sunburn on my back. || 我的背曬傷得很嚴重。
+thirsty|Drink water before you get thirsty. || 還沒口渴就要先喝水。
+flag|Always swim between the red and yellow flags. || 一定要在紅黃旗子中間游泳。
+warning|The sign has a warning about strong rips. || 告示牌上寫著強烈離岸流的警告。
+current|The current pulled him away from the beach. || 水流把他從海灘拉走了。
+wave|That wave was taller than me! || 那個浪比我還高！
+jellyfish|There are jellyfish in the water today. || 今天水裡有水母。
+shark|The beach was closed after someone saw a shark. || 有人看到鯊魚之後，海灘就封閉了。
+rescue|The lifeguards rescued two tourists this morning. || 救生員今天早上救了兩個觀光客。
+breathe|Try to breathe out slowly under the water. || 在水裡試著慢慢吐氣。
+kick|Kick your legs and keep your body straight. || 腿踢水，身體保持直直的。
+float|If you get tired, float on your back and wave for help. || 如果累了，就仰漂然後揮手求救。
+slippery|Walk slowly, the floor is slippery. || 慢慢走，地板很滑。
+dive|No diving in the shallow end. || 淺水區禁止跳水。
+whistle|If you hear the whistle, look at the lifeguard. || 聽到哨子聲就看向救生員。

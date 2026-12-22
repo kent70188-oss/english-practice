@@ -1192,3 +1192,31 @@ TIP: 被指正時不用一直說 sorry，說 Thanks, I'll work on that. 比較�
 Q: 想問主管「我做得怎麼樣」 || *How am I going so far? || How are you going so far? || Am I going? || How am I going 是問自己的表現。
 Q: 聽到建議後比較好的回應是？ || *That makes sense. I'll work on that. || Sorry sorry sorry. || No, I'm right. || 接受建議並表示會改進。
 Q: 被稱讚時可以說？ || *Thanks, I really appreciate that. || No, I'm bad. || Why? || 大方道謝就好。
+
+=== voicemail|留語音訊息、聽懂語音信箱|📞|初中級
+在澳洲打電話給房仲、診所、工作單位，常常沒人接直接轉到語音信箱（voicemail）。留言要簡短清楚：你是誰、為什麼打來、怎麼回電給你。
+
+## 聽懂語音信箱的提示
+> You've reached the voicemail of Sarah. Please leave a message after the tone. || 這是莎拉的語音信箱，請在嗶聲後留言。
+> The person you are calling is not available. || 您撥的電話目前無人接聽。
+> Press 1 to re-record your message. || 按 1 重新錄音。
+
+## 留言的開頭：你是誰
+> Hi, this is Wei from Room 3. || 嗨，我是三號房的阿偉。
+> Hi Sarah, it's Mei calling about the café job. || 嗨莎拉，我是美，打來問咖啡店工作的事。
+
+## 說明為什麼打來
+> I'm calling about the leaking tap in the kitchen. || 我打來是因為廚房水龍頭漏水。
+> I'd like to reschedule my appointment on Friday. || 我想改期星期五的預約。
+
+## 請對方回電
+> Could you please call me back on 0412 345 678? || 可以請你打 0412 345 678 回給我嗎？
+> Again, that's 0412 345 678. || 再說一次，電話是 0412 345 678。
+> Thanks, bye. || 謝謝，再見。
+
+!: 電話號碼要說慢一點，最好說兩次。澳洲人唸號碼常把兩個一樣的數字說成 double，例如 0411 唸成 oh-four-double-one，聽到不要嚇到。
+
+TIP: 打電話前先寫好三句話：我是誰、為什麼打來、回電號碼，照著唸就不會緊張。
+Q: 留言一開始最好先說？ || *Hi, this is Wei from Room 3. || Hello? Hello? Anyone? || Call me now. || 先說自己是誰。
+Q: 「可以請你回電給我嗎？」 || *Could you please call me back? || Could you please call back me? || Could you please back call me? || call me back 是固定說法。
+Q: 聽到 double seven 是？ || *77 || 7 || 14 || double 就是兩個一樣的數字。
