@@ -19,6 +19,25 @@ def clean(t):  # 標題後面的「 - March 14, 2025」跟日期重複，拿掉�
     return re.sub(r"\s+-\s+\w+ \d{1,2},? \d{4}\s*$", "", t or "").strip()
 
 
+SERIES = [(r"English in a Minute", "一分鐘英語"), (r"English @ the Movies", "看電影學英語"), (r"The English We Speak", "道地英語"),
+          (r"Everyday Grammar(?: TV| Video)?", "日常文法"), (r"The Global Story", "全球故事"), (r"The Happy Pod", "好消息")]
+
+
+def polish(en, zh):
+    """機器翻譯常見的毛病：#407 變成「第407章」、固定單元名稱每次翻得不一樣、引號和空格"""
+    if en.startswith("Word Up: "):
+        return "人物訪談：" + en[9:]  # 後面都是人名，不翻
+    n = re.match(r"^(#?\d+)\b", en)
+    if n:
+        zh = re.sub(r"^第\s*" + n[1].lstrip("#") + r"\s*[章集]\s*", n[1] + " ", zh)
+    for pat, name in SERIES:
+        if re.match(pat + r"\s*:", en, re.I) and re.match(r"^[^：:]{2,24}[：:]", zh):
+            zh = name + "：" + re.split(r"[：:]", zh, maxsplit=1)[1].strip()
+    zh = re.sub(r"“([^”]*)”", r"「\1」", zh).replace("過山車", "雲霄飛車").replace("快樂豆莢", "好消息")
+    zh = re.sub(r"\[(\d+)\D\]", r"[\1]", zh)
+    return re.sub(r"([，。：；？！])\s+", r"\1", re.sub(r"\s*\|\s*", "｜", zh)).strip()
+
+
 def titles_of(path):
     eps = json.loads(path.read_text("utf-8")).get("episodes", []) if path.exists() else []
     return [t for t in dict.fromkeys(clean(e.get("title")) for e in eps) if t]
@@ -29,7 +48,7 @@ def update(path, titles, label):
     if not titles:
         return 0
     old = json.loads(path.read_text("utf-8")) if path.exists() else {}
-    new = {t: FIX.get(t) or old.get(t, "") for t in titles}
+    new = {t: FIX.get(t) or polish(t, old.get(t, "")) for t in titles}
     todo = [t for t in titles if not new[t]]
 
     def save():
@@ -42,7 +61,7 @@ def update(path, titles, label):
     for i in range(0, len(todo), 20):
         part = todo[i : i + 20]
         for t, z in zip(part, translate_lines(HTTP, part)):
-            new[t] = z if z and re.search(r"[\u4e00-\u9fff]", z) else ""  # 沒有中文字的不算翻好，下次再試
+            new[t] = polish(t, z) if z and re.search(r"[\u4e00-\u9fff]", z) else ""  # 沒有中文字的不算翻好，下次再試
         save()
     n = save()
     if todo:

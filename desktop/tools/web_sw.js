@@ -50,11 +50,15 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return;
   const isData = url.pathname.includes('/data/');
   const saved = async () => (await caches.match(req)) || (await caches.match(req, { ignoreSearch: true }));
+  if (req.headers.has('x-ep-off')) return void e.respondWith(fetch(req.url, { cache: 'no-cache' })); // 離線下載自己會存，這裡不要再存一份（以前每個檔案都占兩倍空間）
   const net = fetch(req, { cache: 'no-cache' }) // 每次都問一下網站有沒有新版（沒變就很快），更新後馬上看得到
     .then((res) => {
       if (res.ok) {
         const copy = res.clone();
-        caches.open(isData ? DATA : APP).then((c) => c.put(req, copy)).catch(() => {}); // 空間滿了就不存
+        (async () => { // 離線資料裡已經有的，直接更新那一份，不另外存
+          const off = isData && (await caches.open(OFF)), had = off && (await off.match(url.origin + url.pathname));
+          await (had ? off.put(url.origin + url.pathname, copy) : (await caches.open(isData ? DATA : APP)).put(req, copy));
+        })().catch(() => {}); // 空間滿了就不存
       }
       return res;
     });

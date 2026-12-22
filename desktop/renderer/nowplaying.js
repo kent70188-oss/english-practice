@@ -23,7 +23,7 @@ function tick() {
   const pad = show ? `${Math.max(0, Math.round(bar.getBoundingClientRect().bottom + 6 - main.getBoundingClientRect().top))}px` : '';
   if (main.style.getPropertyValue('--np-pad') !== pad) main.style.setProperty('--np-pad', pad); // 只往下推蓋到的那一段
   if (!show) return;
-  put(q('b'), n.p.title || '正在播放');
+  put(q('b'), src.name(n.p) || '正在播放');
   put(q('.mp-t span'), `${[fmt(n.t), fmt(n.dur || NaN)].filter(Boolean).join(' / ')}${n.paused ? '　已暫停' : ''}`);
   const pb = q('.mp-play'), k = n.paused ? 'play' : 'pause';
   if (pb.dataset.k !== k) (pb.dataset.k = k), (pb.innerHTML = icon(k)), pb.setAttribute('aria-label', n.paused ? '繼續播放' : '暫停');

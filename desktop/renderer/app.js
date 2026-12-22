@@ -212,7 +212,7 @@ function nextStepHtml(prog, papers, d, w) {
   }
   const k = LPOS.d?.last;
   const lp = k && LPOS.d.eps[k];
-  if (lp && !lp.done && resumeAt(lp) && !posLoaded(k)) { const v = isVid(lp); return card(v ? '下一步・繼續看影片' : '下一步・繼續收聽', esc(lp.title), `${esc(lp.feed || '')}　上次${v ? '看' : '聽'}到 ${mmss(lp.t)}${lp.dur ? '／' + mmss(lp.dur) : ''}`, v ? '繼續看' : '繼續聽', `data-lresume="${esc(k)}"`); }
+  if (lp && !lp.done && resumeAt(lp) && !posLoaded(k)) { const v = isVid(lp); return card(v ? '下一步・繼續看影片' : '下一步・繼續收聽', esc(lp.zh || lp.title), `${esc(lp.feed || '')}　上次${v ? '看' : '聽'}到 ${mmss(lp.t)}${lp.dur ? '／' + mmss(lp.dur) : ''}`, v ? '繼續看' : '繼續聽', `data-lresume="${esc(k)}"`); }
   if (!d.words) {
     if (w?.half) return card('下一步・背單字', `接著上次：第 ${w.half.i}／${w.half.n} 題`, '上次背到一半的題目都還在，從同一題接著做。', '繼續背單字', 'data-hmws="0"');
     const t = w ? (w.due || w.nNew ? `今天 ${w.due} 個複習、${w.nNew} 個新字` : '今天的單字都背完了') : '今天的單字';
@@ -575,14 +575,14 @@ async function renderVideos() {
     const n = ytOpen[c.id] || 10;
     body = `<article class="vid-card yt-card" data-ytc="${esc(c.id)}"><div class="vid-head"><h2>${esc(c.name)}</h2><span class="yt-badge">在 App 裡播放</span></div>
       <p class="vid-meta"><span>YouTube 官方頻道</span><span>${esc(c.level)}</span><span>英文字幕（CC）</span></p><p class="vid-desc">${esc(c.desc)}</p>
-      <div class="vid-list">${c.videos.slice(0, n).map((v) => `<button class="vid-item yt-item${isSeen('yt:' + v.id) ? ' seen' : ''}" data-yt="${esc(v.id)}"><span class="vid-thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg">${isSeen('yt:' + v.id) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(v.title)}</b>${v.zh || YT.zh?.[v.title] ? `<small class="yt-zh">${esc(v.zh || YT.zh[v.title])}</small>` : ''}<small>${esc(v.date)}${vPosBadge('yt:' + v.id)}</small></span></button>`).join('')}</div>
+      <div class="vid-list">${c.videos.slice(0, n).map((v) => `<button class="vid-item yt-item${isSeen('yt:' + v.id) ? ' seen' : ''}" data-yt="${esc(v.id)}"><span class="vid-thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg">${isSeen('yt:' + v.id) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(ytT(v) || v.title)}</b>${ytT(v) ? `<span class="t-en">${esc(v.title)}</span>` : ''}<small>${esc(v.date)}${vPosBadge('yt:' + v.id)}</small></span></button>`).join('')}</div>
       ${c.videos.length > n ? `<button class="btn subtle sm vid-more" data-ytmore="${esc(c.id)}">再看 ${Math.min(10, c.videos.length - n)} 支</button>` : ''}</article>`;
   } else {
     const f = L.feeds.find((x) => x.id === cur.feed);
     const d = V.data[cur.feed];
     body = `<article class="vid-card"><div class="vid-head"><h2>${esc(cur.name)}</h2><span class="yt-badge">AI 雙語字幕</span></div>
       <p class="vid-meta"><span>VOA Learning English</span><span>${esc(cur.level)}</span><span>${esc(cur.len || '')}</span></p><p class="vid-desc">${esc(cur.desc)}</p>
-      ${!f ? '' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-list">${d.episodes.slice(0, V.n).map((ep, i) => `<button class="vid-item vid-ep${V.playing?.audio === ep.audio ? ' on' : ''}${isSeen('v:' + ep.audio) ? ' seen' : ''}" data-vep="${i}"><span class="vid-thumb">${vThumb(ep)}${ep.duration ? `<i class="vid-dur">${esc(fmtDur(ep.duration))}</i>` : ''}${isSeen('v:' + ep.audio) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(ep.title.replace(/^[^:]+:\s*/, ''))}</b><small>${esc(fmtDate(ep.date))}${badges(ep)}${vPosBadge(ep.audio)}</small>${vOffBtn(ep, i)}</span></button>`).join('')}</div>
+      ${!f ? '' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-list">${d.episodes.slice(0, V.n).map((ep, i) => `<button class="vid-item vid-ep${V.playing?.audio === ep.audio ? ' on' : ''}${isSeen('v:' + ep.audio) ? ' seen' : ''}" data-vep="${i}"><span class="vid-thumb">${vThumb(ep)}${ep.duration ? `<i class="vid-dur">${esc(fmtDur(ep.duration))}</i>` : ''}${isSeen('v:' + ep.audio) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(tMain(ep.title).replace(/^[^:：]+[:：]\s*/, ''))}</b>${tZh(ep.title) ? `<span class="t-en">${esc(rTitle(ep).replace(/^[^:]+:\s*/, ''))}</span>` : ''}<small>${esc(fmtDate(ep.date))}${badges(ep)}${vPosBadge(ep.audio)}</small>${vOffBtn(ep, i)}</span></button>`).join('')}</div>
         ${d.episodes.length > V.n ? '<button class="btn subtle sm vid-more" data-vmore>看更多集</button>' : ''}` : '<div class="vid-skel"><span></span><span></span><span></span></div>'}
     </article>`;
   }
@@ -597,7 +597,7 @@ async function renderVideos() {
   box.onclick = vidClick;
   const f = cur?.feed && L.feeds.find((x) => x.id === cur.feed);
   if (f && !V.data[f.id]) {
-    try { V.data[f.id] = await api.getPodcast(f.url); } catch (e) { V.data[f.id] = { error: `讀不到「${f.name}」：${errMsg(e)}`, episodes: [] }; }
+    try { [V.data[f.id]] = await Promise.all([api.getPodcast(f.url), titlesLoad(f.id)]); } catch (e) { V.data[f.id] = { error: `讀不到「${f.name}」：${errMsg(e)}`, episodes: [] }; }
     if (V.src === 'voa:' + f.id && !$('#view-video').classList.contains('hidden')) renderVideos();
   }
 }
@@ -615,7 +615,7 @@ function prefetchVideos() {
       const g = 'general';
       let sv = null; try { sv = localStorage.getItem('ep-podf-' + g); } catch {}
       const f = (L.feeds || []).find((x) => x.id === sv) || (L.feeds || []).find((x) => (x.group || 'general') === g && !VIDEO_FEEDS.includes(x.id));
-      if (f && !L.data[f.id]) L.data[f.id] = await api.getPodcast(f.url);
+      if (f && !L.data[f.id]) [L.data[f.id]] = await Promise.all([api.getPodcast(f.url), titlesLoad(f.id)]);
     } catch {}
   };
   (window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)))(go);
@@ -643,7 +643,7 @@ async function vidClick(e) {
 }
 // 播放器放在清單外面的 #vid-live：換來源、重畫清單都不會中斷；換到別的頁面時縮到最上面的播放列裡繼續播（見 nowplaying.js）
 function drawStage(inner, ctl) {
-  $('#vid-live').innerHTML = `<div class="vid-stage"><div class="vid-now-row"><b class="vid-now">${esc(V.playing.title)}</b><button class="btn subtle sm" data-vclose>關閉</button></div>${inner}${ctl}</div>`;
+  $('#vid-live').innerHTML = `<div class="vid-stage"><div class="vid-now-row"><b class="vid-now">${esc(V.playing.zh || tMain(V.playing.title))}</b><button class="btn subtle sm" data-vclose>關閉</button></div>${inner}${ctl}</div>`;
   $('#view-video').scrollTop = 0;
 }
 function closeStage() {
@@ -691,7 +691,7 @@ async function playYt(v, ch) {
   document.querySelectorAll('audio, video').forEach((m) => !m.paused && m.pause());
   await lposLoad();
   const key = 'yt:' + v.id, pos = resumeAt(LPOS.d.eps[key]);
-  V.playing = { audio: key, id: v.id, kind: 'yt', title: v.title, feedId: ch.id, feed: ch.name };
+  V.playing = { audio: key, id: v.id, kind: 'yt', title: v.title, zh: ytT(v), feedId: ch.id, feed: ch.name };
   V.yt = { t: pos, dur: 0, paused: false, got: false };
   NOW.kind = 'yt'; NOW.closed = false;
   const origin = /^http/.test(location.origin) ? `&origin=${encodeURIComponent(location.origin)}` : '';
@@ -779,6 +779,15 @@ async function rTitlesLoad() {
   if (RZH) return;
   try { const r = await fetch(BOOK_BASE.replace('books/', 'podcast/titles-zh.json'), { cache: 'no-cache' }); if (r.ok) RZH = await r.json(); } catch {}
 }
+// 聽力、影片的標題：每個節目一個檔 podcast/titles/<節目>.json（自動更新翻好的）。有中文就用中文當大標題，英文放下面
+const TZ = { map: {}, got: {} };
+const tZh = (title) => TZ.map[rTitle({ title })] || L.zh.get((title || '').trim()) || '';
+const tMain = (title) => tZh(title) || title || '';
+function titlesLoad(id) {
+  return (TZ.got[id] ||= (async () => {
+    try { const r = await fetch(BOOK_BASE.replace('books/', `podcast/titles/${id}.json`), { cache: 'no-cache' }); if (r.ok) Object.assign(TZ.map, await r.json()); } catch { delete TZ.got[id]; }
+  })());
+}
 const R = { feed: null, data: {}, ep: null, tr: null, n: 15, open: {} };
 async function renderRead() {
   await renderRead0();
@@ -805,7 +814,7 @@ async function renderRead0() {
     ${R.feed === 'books' ? '' : `<div class="vid-chips rd-strip">${feeds.map((x) => `<button class="vid-chip" data-rf="${esc(x.id)}" aria-pressed="${x.id === R.feed}"><b>${esc(x.name.replace(/^VOA /, '').replace(/（.*）/, ''))}</b></button>`).join('')}</div>`}`;
   if (R.feed === 'books') return renderBooks(box, chips);
   box.innerHTML = `${chips}
-    ${!f ? '<p class="muted">讀不到節目清單。</p>' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-list rd-list">${d.episodes.slice(0, R.n).map((ep, i) => `<button class="vid-item${isSeen('r:' + ep.audio) ? ' seen' : ''}" data-rep="${i}"><span class="vid-thumb">${rThumb(ep, f)}${ep.duration ? `<i class="vid-dur">${esc(fmtDur(ep.duration))}</i>` : ''}${isSeen('r:' + ep.audio) ? '<i class="vid-seen">✓ 讀過</i>' : ''}</span><span class="vid-txt"><b>${esc(rTitle(ep))}</b>${rTitleZh(ep) ? `<span class="rd-tzh">${esc(rTitleZh(ep))}</span>` : ''}<small>${esc(fmtDate(ep.date))}${badges(ep)}</small></span></button>`).join('')}</div>${d.episodes.length > R.n ? '<button class="btn subtle" data-rmore>看更多篇</button>' : ''}` : '<p class="muted">讀取文章中…</p>'}`;
+    ${!f ? '<p class="muted">讀不到節目清單。</p>' : d?.error ? `<p class="muted">${esc(d.error)}</p>` : d ? `<div class="vid-list rd-list">${d.episodes.slice(0, R.n).map((ep, i) => `<button class="vid-item${isSeen('r:' + ep.audio) ? ' seen' : ''}" data-rep="${i}"><span class="vid-thumb">${rThumb(ep, f)}${ep.duration ? `<i class="vid-dur">${esc(fmtDur(ep.duration))}</i>` : ''}${isSeen('r:' + ep.audio) ? '<i class="vid-seen">✓ 讀過</i>' : ''}</span><span class="vid-txt"><b>${esc(rTitleZh(ep) || rTitle(ep))}</b>${rTitleZh(ep) ? `<span class="t-en">${esc(rTitle(ep))}</span>` : ''}<small>${esc(fmtDate(ep.date))}${badges(ep)}</small></span></button>`).join('')}</div>${d.episodes.length > R.n ? '<button class="btn subtle" data-rmore>看更多篇</button>' : ''}` : '<p class="muted">讀取文章中…</p>'}`;
   box.onclick = readClick;
   if (f && !d) {
     try { R.data[f.id] = await api.getPodcast(f.url); } catch (e) { R.data[f.id] = { error: `讀不到「${f.name}」：${errMsg(e)}`, episodes: [] }; }
@@ -1333,6 +1342,7 @@ function ytLoad() {
   })();
   return ytFetching;
 }
+const ytT = (v) => v.zh || YT.zh?.[v.title] || '';
 // 標題中文：自動更新已經先翻好（v.zh）；少數還沒翻的，打開影片頁時才補翻
 let ytZhAsked = false;
 function ytZh() {
@@ -1382,7 +1392,7 @@ function posRec(p, t, dur, force) {
   if (!force && Date.now() - LPOS.rec < 5000) return;
   LPOS.rec = Date.now();
   const done = dur - t < (p.kind ? 5 : 20);
-  LPOS.d.eps[p.audio] = { t: done ? 0 : Math.round(t), dur: Math.round(dur), done, at: Date.now(), title: p.title, feed: p.feed, feedId: p.feedId, link: p.link, ...(p.kind ? { kind: p.kind } : {}) };
+  LPOS.d.eps[p.audio] = { t: done ? 0 : Math.round(t), dur: Math.round(dur), done, at: Date.now(), title: p.title, zh: p.zh || tZh(p.title), feed: p.feed, feedId: p.feedId, link: p.link, ...(p.kind ? { kind: p.kind } : {}) };
   if (!done && t > 5) LPOS.d.last = p.audio;
   else if (done && LPOS.d.last === p.audio) delete LPOS.d.last;
   const ks = Object.keys(LPOS.d.eps);
@@ -1472,7 +1482,7 @@ function lresumeHtml(feedId, video) {
   const k = best || LPOS.d?.last;
   const p = k && eps[k];
   if (!p || !resumeAt(p) || posLoaded(k) || (!best && video != null && isVid(p) !== video)) return '';
-  return `<button class="lp-card lresume" data-lresume="${esc(k)}"><span class="ic">${icon(isVid(p) ? 'video' : 'headphones')}</span><span><small>${best ? '這個節目上次' : '上次'}${isVid(p) ? '看' : '聽'}到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</small><b>${esc(p.title)}</b>${best ? '' : `<small class="lp-f">${esc(p.feed || '')}</small>`}</span><i>${isVid(p) ? '繼續看' : '繼續聽'}</i></button>`;
+  return `<button class="lp-card lresume" data-lresume="${esc(k)}"><span class="ic">${icon(isVid(p) ? 'video' : 'headphones')}</span><span><small>${best ? '這個節目上次' : '上次'}${isVid(p) ? '看' : '聽'}到 ${mmss(p.t)}${p.dur ? '／' + mmss(p.dur) : ''}</small><b>${esc(p.zh || tMain(p.title))}</b>${best ? '' : `<small class="lp-f">${esc(p.feed || '')}</small>`}</span><i>${isVid(p) ? '繼續看' : '繼續聽'}</i></button>`;
 }
 async function resumeListening(key) {
   await lposLoad();
@@ -1482,15 +1492,15 @@ async function resumeListening(key) {
   if (!L.feeds) { try { L.feeds = await api.podcastFeeds(); } catch {} }
   if (p.kind === 'yt') {
     V.src = 'yt:' + p.feedId;
-    const go = playYt({ id: k.slice(3), title: p.title }, { id: p.feedId, name: p.feed });
+    const go = playYt({ id: k.slice(3), title: p.title, zh: p.zh }, { id: p.feedId, name: p.feed });
     return showTab('video'), go;
   }
   if (p.kind === 'video') {
     V.src = 'voa:' + p.feedId;
-    const go = playVoa({ audio: k, title: p.title, link: p.link }, p.feedId);
+    const go = playVoa({ audio: k, title: p.title, zh: p.zh, link: p.link }, p.feedId);
     return showTab('video'), go;
   }
-  L.playing = { audio: k, title: p.title, feed: p.feed, feedId: p.feedId, link: p.link };
+  L.playing = { audio: k, title: p.title, zh: p.zh, feed: p.feed, feedId: p.feedId, link: p.link };
   L.playPos = resumeAt(p);
   return openPlaying(true);
 }
@@ -1506,7 +1516,7 @@ async function openPlaying(play) {
   const go = () => { const au = $('#pod-audio'); if (play && au?.paused) au.play().catch(() => {}); };
   go();
   if (!f) return;
-  if (!L.data[f.id]) { try { L.data[f.id] = await api.getPodcast(f.url); } catch { return; } }
+  if (!L.data[f.id]) { try { [L.data[f.id]] = await Promise.all([api.getPodcast(f.url), titlesLoad(f.id)]); } catch { return; } }
   const i = L.data[f.id].episodes?.findIndex((x) => x.audio === p.audio) ?? -1;
   if (i >= 0 && L.tr?.audio !== p.audio && L.feed === f.id) openTr(i);
   go();
@@ -1524,6 +1534,7 @@ document.addEventListener('play', (e) => {
   if (id === 'pod-audio' || id === 'vid-player') (NOW.kind = id === 'pod-audio' ? 'pod' : 'video'), (NOW.closed = false);
 }, true);
 initNowPlaying({
+  name: (p) => p.zh || tMain(p.title),
   info() {
     const pod = NOW.kind === 'pod';
     const p = pod ? L.playing : V.playing;
@@ -1592,7 +1603,7 @@ async function renderPodcasts() {
     const ep = d.episodes[epi];
     const on = L.playing?.audio === ep.audio;
     body.innerHTML = `<button class="btn subtle ep-back" data-epback>← <span>${esc(f.name.replace(/（.*?）/g, ''))}</span></button>
-      <h2 class="ep-title">${esc(ep.title)}</h2>${zhHtmlP(ep.title, 'pod-zh-t ep-title-zh')}
+      <h2 class="ep-title">${esc(tMain(ep.title))}</h2>${tZh(ep.title) ? `<p class="ep-title-en">${esc(ep.title)}</p>` : zhHtmlP(ep.title, 'pod-zh-t ep-title-zh')}
       <p class="muted ep-meta">${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}${epPosBadge(ep)}</p>
       ${ep.desc ? `<details class="ep-desc"><summary>節目介紹</summary><p>${esc(ep.desc)}</p>${zhHtmlP(ep.desc)}</details>` : ''}
       <div class="ep-actions">${on ? '' : `<button class="btn accent ep-play" data-ep="${epi}"><span class="ic">${icon('speaker')}</span>播放這一集</button>`}${offBtn(ep, epi)}</div>
@@ -1608,7 +1619,7 @@ async function renderPodcasts() {
     ${d?.error ? `<div class="infobar warn"><span class="ic">${icon('info')}</span>${esc(d.error)}</div>` : ''}
     ${d && !d.error ? `${d.desc ? `<p class="muted" style="font-size:13px">${esc(d.desc)}</p>${zhHtmlP(d.desc)}` : ''}<div class="pod-list">${d.episodes
       .map((ep, i) => `<div class="pod-ep ${L.playing?.audio === ep.audio ? 'on' : ''}"><button class="pod-play" data-ep="${i}" aria-label="播放">${podCover(f.id, 'pod-ep-img')}<i aria-hidden="true">▶</i></button>
-        <div class="pod-info" data-tr="${i}" role="button" title="點一下打開逐字稿和中文翻譯"><b>${esc(ep.title)}</b>${zhHtmlP(ep.title, 'pod-zh-t')}<span class="muted">${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}${epPosBadge(ep)}</span>${ep.desc ? `<p>${esc(ep.desc)}</p>${zhHtmlP(ep.desc)}` : ''}<span class="pod-open">${L.tr?.audio === ep.audio ? '▲ 收起逐字稿' : '▼ 點標題看逐字稿和中文'}</span>${offBtn(ep, i)}</div></div>
+        <div class="pod-info" data-tr="${i}" role="button" title="點一下打開逐字稿和中文翻譯"><b>${esc(tMain(ep.title))}</b>${tZh(ep.title) ? `<span class="t-en">${esc(ep.title)}</span>` : zhHtmlP(ep.title, 'pod-zh-t')}<span class="muted">${esc(fmtDate(ep.date))}${ep.duration ? '　' + esc(fmtDur(ep.duration)) : ''}${badges(ep)}${epPosBadge(ep)}</span>${ep.desc ? `<p>${esc(ep.desc)}</p>${zhHtmlP(ep.desc)}` : ''}<span class="pod-open">${L.tr?.audio === ep.audio ? '▲ 收起逐字稿' : '▼ 點標題看逐字稿和中文'}</span>${offBtn(ep, i)}</div></div>
         ${L.tr?.audio === ep.audio ? transcriptHtml(L.tr) : ''}`)
       .join('')}</div>` : d ? '' : '<p class="muted">讀取節目中…</p>'}
     <p class="muted" style="font-size:12px;margin-top:14px">Podcast 由各節目官方的公開 RSS 提供，直接從節目網站串流播放，版權屬於原作者。播放時可以反白或按住英文字查意思。</p>`;
@@ -1631,7 +1642,7 @@ async function renderPodcasts() {
   syncTranscript(true);
   if (!d) {
     try {
-      L.data[f.id] = await api.getPodcast(f.url);
+      [L.data[f.id]] = await Promise.all([api.getPodcast(f.url), titlesLoad(f.id)]);
     } catch (e) {
       L.data[f.id] = { error: `讀不到「${f.name}」：${errMsg(e)}`, episodes: [] };
     }
@@ -1654,8 +1665,9 @@ function zhHtmlP(text, cls = 'pod-zh') {
   return `<p class="${cls}" data-zhid="${L.zhId.get(t)}">${z ? esc(z) : ''}</p>`;
 }
 async function fillPodZh(d) {
-  const texts = [d.desc, ...d.episodes.flatMap((e) => [e.title, e.desc])].map((x) => (x || '').trim()).filter((x) => x && !L.zh.has(x));
-  if (!texts.length || L.zhBusy) return;
+  const texts = [...d.episodes.filter((e) => !tZh(e.title)).map((e) => e.title), d.desc, ...d.episodes.map((e) => e.desc)].map((x) => (x || '').trim()).filter((x) => x && !L.zh.has(x));
+  if (L.zhBusy) return void (L.zhNext = d); // 上一個節目還沒翻完：等一下接著翻這個
+  if (!texts.length) return;
   L.zhBusy = true;
   try {
     for (let i = 0; i < texts.length; i += 40) {
@@ -1671,6 +1683,9 @@ async function fillPodZh(d) {
     }
   } catch {}
   L.zhBusy = false;
+  const next = L.zhNext;
+  L.zhNext = null;
+  if (next && next !== d) fillPodZh(next);
 }
 function badges(ep) {
   const c = L.cache?.[ep.audio];
@@ -2233,7 +2248,7 @@ $('#big-dl-go')?.addEventListener('click', () => {
 });
 function playerHtml() {
   const p = L.playing;
-  return `<div class="pod-now" data-podnow><b>${esc(p.title)}</b><span class="muted">${esc(p.feed)}</span></div>
+  return `<div class="pod-now" data-podnow><b>${esc(p.zh || tMain(p.title))}</b><span class="muted">${esc(p.feed)}</span></div>
     ${isVideo(p.audio)
       ? `<video id="pod-audio" class="pod-video" controls playsinline preload="metadata" data-key="${esc(p.audio)}" data-title="${esc(p.title)}" src="${esc(L.cache?.[p.audio]?.local || p.audio.replace('/proto/http/', '/proto/https/'))}"></video>`
       : `<audio id="pod-audio" controls preload="auto" data-key="${esc(p.audio)}" data-title="${esc(p.title)}" src="${esc(L.cache?.[p.audio]?.local || p.audio.replace('/proto/http/', '/proto/https/'))}"></audio>`}

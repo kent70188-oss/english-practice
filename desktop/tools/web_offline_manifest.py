@@ -21,7 +21,7 @@ def main():
     out = {"packs": []}
     for pid, name, desc, globs in PACKS:
         files = sorted({p for g in globs for p in data.glob(g) if p.is_file() and p.name != "offline.json" and not p.name.startswith(".")})
-        out["packs"].append({"id": pid, "name": name, "desc": desc, "files": [str(p.relative_to(data)) for p in files], "bytes": sum(p.stat().st_size for p in files)})
+        out["packs"].append({"id": pid, "name": name, "desc": desc, "files": [str(p.relative_to(data)) for p in files], "sizes": [p.stat().st_size for p in files], "bytes": sum(p.stat().st_size for p in files)})
     (data / "offline.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), "utf-8")
     for p in out["packs"]:
         print(f"{p['name']}：{len(p['files'])} 個檔案，{p['bytes'] / 1e6:.0f} MB")

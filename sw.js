@@ -2,7 +2,7 @@
 // 1. App 本身（程式、畫面、教學、單字表）安裝時就整包存進手機，沒有網路也能打開每一頁
 // 2. 看過的資料（考卷、逐字稿…）會順便存一份；「設定 → 離線使用」可以一次下載字典、發音、考卷
 // 3. 下載的音檔（單字發音、例句、Podcast 集數）沒網路時從手機播放，也支援拖動進度條（分段讀取）
-const BUILD = 'ed8c94c527';
+const BUILD = '279a61f399';
 const APP = 'ep-app-' + BUILD; // App 本身（每次更新換新的）
 const DATA = 'ep-data'; // 看過的資料
 const OFF = 'ep-offline'; // 使用者下載的離線資料
@@ -50,11 +50,15 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return;
   const isData = url.pathname.includes('/data/');
   const saved = async () => (await caches.match(req)) || (await caches.match(req, { ignoreSearch: true }));
+  if (req.headers.has('x-ep-off')) return void e.respondWith(fetch(req.url, { cache: 'no-cache' })); // 離線下載自己會存，這裡不要再存一份（以前每個檔案都占兩倍空間）
   const net = fetch(req, { cache: 'no-cache' }) // 每次都問一下網站有沒有新版（沒變就很快），更新後馬上看得到
     .then((res) => {
       if (res.ok) {
         const copy = res.clone();
-        caches.open(isData ? DATA : APP).then((c) => c.put(req, copy)).catch(() => {}); // 空間滿了就不存
+        (async () => { // 離線資料裡已經有的，直接更新那一份，不另外存
+          const off = isData && (await caches.open(OFF)), had = off && (await off.match(url.origin + url.pathname));
+          await (had ? off.put(url.origin + url.pathname, copy) : (await caches.open(isData ? DATA : APP)).put(req, copy));
+        })().catch(() => {}); // 空間滿了就不存
       }
       return res;
     });

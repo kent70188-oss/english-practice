@@ -283,3 +283,5 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - **聽力一集的頁面**：逐字稿按鈕用 `trTool`（一排、左右滑、`L.trToolX` 記住滑到哪）；測試 `EP_WEB=… node tests/_eptools.mjs`。手機下方選單捲動：`tests/_navscroll.mjs`。
 - **正在播放列**：`renderer/nowplaying.js`（畫面）＋ app.js 的 `NOW`／`initNowPlaying`。影片播放器放在 `#vid-live`（在清單外面，重畫清單不會中斷），換頁時用 CSS（`body.np-video`）固定到播放列；YouTube 的 iframe 不可以搬動，一搬就重新載入。位置都存在 `LPOS.d.eps`（kind：沒有＝Podcast、video、yt）。YouTube 進度靠 `enablejsapi=1` 的 postMessage。測試：`EP_WEB=… node tests/_nowplay.mjs [截圖資料夾] [desk]`（YouTube 用假的播放器）。
 - 閱讀頁不可以左右滑：書的內容（尤其自己匯入的）常有超長的字，測試 `EP_WEB=… node tests/_readwide.mjs`。
+- **聽力、影片標題中文**：`web_titles.py` → `data/podcast/titles/<節目>.json`；翻不好的在 `voa_titles_zh.txt` 加一行（英文<Tab>中文）推上去，`titles.yml` 會重跑。App 用 `tMain/tZh`。測試 `_titles.mjs`。
+- **離線資料**：`offline.json` 有每個檔案的大小（sizes），`web_offline.js` 的 `tidy()` 用它清重複、清舊檔、找出要重抓的；下載時帶 `x-ep-off` 標頭，service worker 就不會再存一份。測試 `_offclean.mjs`。

@@ -23,18 +23,46 @@ async function haveSet() {
   return (haveCache = new Set((await c.keys()).map((r) => r.url)));
 }
 
-// 字典改成壓縮檔（.json.gz）之後，新的都下載好就刪掉手機裡以前那份，省空間
-async function dropOld() {
-  const c = await caches.open(OFF), have = await haveSet();
-  for (const u of [...have]) if (/\/data\/(dict\/[^/]+|v7000_ex)\.json$/.test(u)) await c.delete(u), have.delete(u);
+// 每個檔案下載時的大小（清單上寫的）：網站上的檔案換過（壓小、補了翻譯）大小就不一樣，要重抓那一個
+const META = 'ep-off-meta', SIZES = new URL('data/__sizes', location.href).href;
+let sizes = null;
+async function sizeMap() {
+  if (sizes) return sizes;
+  const r = await (await caches.open(META)).match(SIZES);
+  return (sizes = r ? await r.json().catch(() => ({})) : {});
+}
+const saveSizes = async () => sizes && (await caches.open(META)).put(SIZES, new Response(JSON.stringify(sizes))).catch(() => {});
+
+// 省空間（都不會動到還要用的檔案，也不會動到自己下載的 Podcast 集數）：
+// 1. 以前同一個檔案存了兩份（看過的資料、離線資料），刪掉多的那份  2. 網站已經沒有的舊檔案刪掉  3. 大小跟清單不同的舊版記下來，等等重抓
+async function tidy(m) {
+  const files = m.packs.flatMap((p) => p.files);
+  if (files.length < 500 || !m.packs.every((p) => p.sizes?.length === p.files.length)) return; // 清單不完整就不動
+  const want = new Map(m.packs.flatMap((p) => p.files.map((f, i) => [dataUrl(f), p.sizes[i]])));
+  const root = new URL('data/', location.href).href;
+  const c = await caches.open(OFF), have = await haveSet(), sz = await sizeMap();
+  const seen = await caches.open('ep-data');
+  for (const r of await seen.keys()) if (have.has(r.url.split('?')[0])) await seen.delete(r);
+  for (const u of [...have]) if (u.startsWith(root) && !want.has(u)) await c.delete(u), have.delete(u), delete sz[u];
+  let n = 0;
+  for (const u of have) {
+    if (!want.has(u) || sz[u] != null) continue;
+    const r = await c.match(u);
+    if (r) sz[u] = (!r.headers.get('Content-Encoding') && Number(r.headers.get('Content-Length'))) || (await r.blob()).size;
+    if (++n % 300 === 0) await saveSizes();
+  }
+  await saveSizes();
 }
 
 // ---------- 整包下載 ----------
 async function downloadPack(p, { quiet = false, refresh = false } = {}) {
+  const sz = await sizeMap(), want = new Map(p.files.map((f, i) => [f, p.sizes?.[i]]));
+  // 基本資料（節目清單等）一天會變很多次，半天更新一次就好，不看大小
+  const changed = (f) => p.id !== 'core' && want.get(f) != null && sz[dataUrl(f)] != null && sz[dataUrl(f)] !== want.get(f);
   const c = await caches.open(OFF);
   const have = await haveSet();
   // refresh：連已經有的也重抓一次（基本資料每天會更新，例如例句翻譯、節目清單）
-  const todo = refresh ? p.files.slice() : p.files.filter((f) => !have.has(dataUrl(f)));
+  const todo = refresh ? p.files.slice() : p.files.filter((f) => !have.has(dataUrl(f)) || changed(f));
   if (!todo.length) return render();
   Object.assign(job, { pack: p.id, stop: false, done: p.files.length - todo.length, total: p.files.length, fail: 0 });
   navigator.storage?.persist?.().catch(() => {});
@@ -44,10 +72,12 @@ async function downloadPack(p, { quiet = false, refresh = false } = {}) {
     while (i < todo.length && !job.stop) {
       const f = todo[i++];
       try {
-        const res = await fetch(dataUrl(f), { cache: 'no-cache' });
+        const res = await fetch(dataUrl(f), { cache: 'no-cache', headers: { 'x-ep-off': '1' } });
         if (!res.ok) throw new Error(res.status);
         await c.put(dataUrl(f), res);
+        await caches.open('ep-data').then((d) => d.delete(dataUrl(f)));
         have.add(dataUrl(f));
+        if (want.get(f) != null) sz[dataUrl(f)] = want.get(f);
       } catch (e) {
         job.fail++;
         if (e?.name === 'QuotaExceededError') (job.stop = true), (job.full = true);
@@ -57,6 +87,7 @@ async function downloadPack(p, { quiet = false, refresh = false } = {}) {
     }
   };
   await Promise.all([worker(), worker(), worker(), worker()]); // 同時下載 4 個檔案
+  await saveSizes();
   const stopped = job.stop;
   job.pack = null;
   await render();
@@ -99,7 +130,7 @@ async function render() {
       </div>`;
     })()}
     <label class="off-auto"><input type="checkbox" id="off-auto" ${autoOn() ? 'checked' : ''}> 打開 App 時自動下載、更新<small class="muted">會用到行動數據，流量計費可以先關掉。</small></label>
-    ${est ? `<p class="muted off-note">已用 ${mb(est.usage || 0)}</p>` : ''}`;
+    ${est ? `<p class="muted off-note">App 總共用了 ${mb(est.usage || 0)}（含自己下載的集數）。舊檔案會自動清掉，不用刪掉重抓。</p>` : ''}`;
   if (job.pack) progress();
 }
 
@@ -108,6 +139,7 @@ async function downloadAll() {
   allRun = true; job.stop = false;
   let fail = 0;
   try {
+    await tidy(manifest).catch(() => {});
     for (const p of manifest.packs) {
       if (job.stop) break;
       await downloadPack(p, { quiet: true });
@@ -121,6 +153,8 @@ async function removeAll() {
   const c = await caches.open(OFF);
   await Promise.all(manifest.packs.flatMap((p) => p.files.map((f) => c.delete(dataUrl(f)))));
   haveCache = null;
+  sizes = {};
+  await saveSizes();
   render();
 }
 document.addEventListener('click', async (e) => {
@@ -148,6 +182,8 @@ async function autoSync() {
   try {
     manifest = null; // 每次打開都拿最新的清單
     const m = await loadManifest();
+    await tidy(m).catch(() => {});
+    await render();
     let last = 0;
     try { last = Number(localStorage.getItem('ep-off-core-at')) || 0; } catch {}
     // 小的先下載：基本資料 → 字典 → 單字發音 → 例句語音 → 考卷
@@ -157,7 +193,6 @@ async function autoSync() {
       const refresh = p.id === 'core' && Date.now() - last > 12 * 3600e3;
       const ok = await downloadPack(p, { quiet: true, refresh });
       if (ok === false) break; // 被按了「停止」
-      if (p.id === 'dict' && !job.fail) await dropOld();
       if (refresh) try { localStorage.setItem('ep-off-core-at', String(Date.now())); } catch {}
     }
   } catch {}
