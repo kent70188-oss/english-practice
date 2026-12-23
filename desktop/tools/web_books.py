@@ -318,6 +318,16 @@ BOOKS = [
     ("saki-beasts", 269, "Beasts and Super-Beasts", "薩基短篇集：野獸與超級野獸", "Saki（H. H. Munro）", "中高級", "英國短篇高手薩基的故事集，愛用動物和上流社會開玩笑，結局常常出人意料，篇篇很短。"),
     ("fathers-sons", 47935, "Fathers and Sons", "父與子", "Ivan Turgenev（C. J. Hogarth 英譯）", "中高級", "俄國作家屠格涅夫寫兩代人的衝突：年輕的「虛無主義者」巴扎羅夫什麼都不相信，跟老一輩處處對立。"),
     ("marco-polo", 10636, "The Travels of Marco Polo, Volume 1", "馬可波羅遊記（第一冊）", "Marco Polo（Henry Yule 英譯，Henri Cordier 修訂）", "中高級", "十三世紀威尼斯商人口述的東方見聞：絲路、元朝的大都、忽必烈的宮廷。譯者加了很多註解，可以只讀正文。"),
+    ("northanger", 121, "Northanger Abbey", "諾桑覺寺", "Jane Austen（1817）", "中高級", "愛看哥德式恐怖小說的少女凱瑟琳到巴斯社交，又被請到古老的諾桑覺寺作客，滿腦子幻想鬧出不少笑話。奧斯汀拿當時流行小說開玩笑的輕快作品。"),
+    ("mansfield", 141, "Mansfield Park", "曼斯菲爾德莊園", "Jane Austen（1814）", "高級", "寄人籬下的芬妮在富有的姨父家長大，安靜卻有原則，看著表兄姊和新來的克勞福德兄妹談戀愛、演戲、犯錯。"),
+    ("sign-four", 2097, "The Sign of the Four", "四簽名", "Arthur Conan Doyle（1890）", "中級", "福爾摩斯第二部長篇：一位小姐每年收到一顆珍珠，牽出印度寶藏、獨腳人和泰晤士河上的追逐，華生也在這本遇到未來的妻子。"),
+    ("moonstone", 155, "The Moonstone", "月光石", "Wilkie Collins（1868）", "中高級", "從印度廟裡被搶來的大鑽石在生日宴後失竊，幾個人輪流說出自己看到的經過。常被稱為英文第一部長篇偵探小說。"),
+    ("three-men-boat", 308, "Three Men in a Boat (To Say Nothing of the Dog)", "三人同舟（狗不算在內）", "Jerome K. Jerome（1889）", "中級", "三個自以為生病的倫敦青年帶著一隻狗划船遊泰晤士河，一路搭帳篷、煮飯、迷路都出狀況。英國幽默文學的經典。"),
+    ("white-fang", 910, "White Fang", "白牙", "Jack London（1906）", "中級", "《野性的呼喚》的反方向：一隻帶狼血的小狗在北國荒野長大，經歷飢餓、鬥狗和虐待，最後被善良的主人慢慢馴服。"),
+    ("little-princess", 146, "A Little Princess", "小公主", "Frances Hodgson Burnett（1905）", "初中級", "富家女莎拉在倫敦寄宿學校被當成公主，父親過世後一夕變成閣樓上的女僕，卻始終用想像力和善良撐下去。"),
+    ("ivanhoe", 82, "Ivanhoe", "撒克遜英雄傳（艾凡赫）", "Walter Scott（1819）", "高級", "十二世紀英格蘭，撒克遜騎士艾凡赫從十字軍回來，捲入比武大會、圍城和獅心王理查的歸來，羅賓漢也登場。"),
+    ("woman-white", 583, "The Woman in White", "白衣女人", "Wilkie Collins（1860）", "高級", "繪畫老師深夜在路上遇到一個穿白衣、剛從瘋人院逃出的女子，從此捲進一樁換身分、奪家產的陰謀。維多利亞時代懸疑小說的代表作。"),
+    ("pollyanna", 1450, "Pollyanna", "少女波麗安娜", "Eleanor H. Porter（1913）", "初中級", "孤女波麗安娜搬去和嚴厲的姨媽住，用父親教她的「開心遊戲」在每件事裡找值得高興的地方，慢慢改變了整個小鎮。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
@@ -370,6 +380,8 @@ REGION.update({'hazlitt-table': '歐洲', 'virginibus': '歐洲', 'tremendous-tr
 KIND.update({'huygens-light': '科學經典', 'gospel-buddha': '宗教經典', 'kant-pure-reason': '西方哲學', 'tractatus': '西方哲學', 'aston-shinto': '宗教經典'})
 REGION.update({'huygens-light': '歐洲', 'gospel-buddha': '日本・印度・亞洲', 'kant-pure-reason': '歐洲', 'tractatus': '歐洲', 'aston-shinto': '日本・印度・亞洲'})
 KIND.update({'just-so': '兒童文學與童話', 'five-children': '兒童文學與童話', 'saki-beasts': '短篇小說', 'fathers-sons': '經典小說', 'marco-polo': '歷史經典'})
+KIND.update({'northanger': '經典小說', 'mansfield': '經典小說', 'sign-four': '經典小說', 'moonstone': '經典小說', 'three-men-boat': '經典小說', 'white-fang': '經典小說', 'little-princess': '兒童文學與童話', 'ivanhoe': '經典小說', 'woman-white': '經典小說', 'pollyanna': '兒童文學與童話'})
+REGION.update({'northanger': '歐洲', 'mansfield': '歐洲', 'sign-four': '歐洲', 'moonstone': '歐洲', 'three-men-boat': '歐洲', 'white-fang': '美洲', 'little-princess': '歐洲', 'ivanhoe': '歐洲', 'woman-white': '歐洲', 'pollyanna': '美洲'})
 REGION.update({'just-so': '歐洲', 'five-children': '歐洲', 'saki-beasts': '歐洲', 'fathers-sons': '歐洲', 'marco-polo': '日本・印度・亞洲'})
 KIND['divine-comedy'] = '經典詩歌'
 REGION['divine-comedy'] = '歐洲'
