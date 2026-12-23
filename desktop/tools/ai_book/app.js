@@ -10,6 +10,7 @@ const str = (t) => (typeof t === 'string' ? t.trim() : '');
 let sample = null, downloads = null, store = null;
 let books = [], book = null, ch = null, lines = []; // lines：這一章的句子 { en, zh, para, fixed, old, note }
 let run = null; // 正在翻：{ ctl, stop }
+let importing = false, lastId = 0, queue = null; // queue：全部接著翻 { stop, name }
 
 function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (e.hidden = true), 4000); }
 function say(t, bad) { $('#say').textContent = t; $('#say').classList.toggle('bad', !!bad); }
@@ -55,12 +56,16 @@ const count = (c, ls) => (c.done = ls.filter((l) => l.zh || !/[A-Za-z]/.test(l.e
 
 // ---------- 書單 ----------
 const pct = (b) => { const t = b.chapters.reduce((a, c) => a + c.lines, 0); return t ? Math.floor((b.chapters.reduce((a, c) => a + c.done, 0) / t) * 100) : 0; };
+const unfinished = (b) => b.chapters.some((c) => c.done < c.lines);
 function drawShelf() {
   $('#shelf').hidden = !books.length;
   $('#demo').hidden = books.length > 0;
-  $('#books').innerHTML = [...books].sort((a, b) => (b.used || 0) - (a.used || 0)).map((b) => `<div class="book"><button class="open" data-open="${esc(b.id)}"><b>${esc(b.title)}</b><span class="soft">${esc(b.author ? b.author + '　' : '')}${b.chapters.length} 章　翻好 ${pct(b)}%</span></button><button class="plain" data-del="${esc(b.id)}" aria-label="刪除 ${esc(b.title)}">刪除</button><div class="track"><i style="width:${pct(b)}%"></i></div></div>`).join('');
+  const left = books.filter(unfinished).length;
+  $('#allbooks').hidden = !sample || left < 2;
+  $('#allbooks').textContent = `${left} 本還沒翻完，全部接著翻`;
+  $('#books').innerHTML = [...books].sort((a, b) => (b.used || 0) - (a.used || 0)).map((b) => `<div class="book"><button class="open" data-open="${esc(b.id)}"><b>${esc(b.title)}</b><span class="soft">${esc(b.author ? b.author + '　' : '')}${b.chapters.length} 章　翻好 ${pct(b)}%</span></button>${downloads && pct(b) ? `<button class="plain" data-out="${esc(b.id)}" aria-label="匯出 ${esc(b.title)}">匯出</button>` : ''}<button class="plain" data-del="${esc(b.id)}" aria-label="刪除 ${esc(b.title)}">刪除</button><div class="track"><i style="width:${pct(b)}%"></i></div></div>`).join('');
 }
-function goHome() { if (run) return toast('先按「停止」再離開這一章。'); book = ch = null; $('#read').hidden = true; $('#home').hidden = false; drawShelf(); }
+function goHome() { if (run || queue) return toast('先按「停止」再離開這一章。'); book = ch = null; $('#read').hidden = true; $('#home').hidden = false; drawShelf(); }
 
 async function loadPdfjs() {
   if (window.pdfjsLib) return window.pdfjsLib;
@@ -71,10 +76,26 @@ async function loadPdfjs() {
 }
 // 沒有標點的超長句子先切開，免得一句就超過一次能翻的量
 const cut = (l) => { if (l.en.length <= 1500) return [l]; const p = l.en.match(/[\s\S]{1,1200}(?:\s|$)|[\s\S]{1,1200}/g); return p.map((en, i) => ({ ...l, en: en.trim(), zh: i ? '' : l.zh, para: i === p.length - 1 && l.para })).filter((x) => x.en); };
-async function importFile(f) {
-  const step = (t) => ($('#drop-say').textContent = t);
-  $('#file').disabled = true;
-  try {
+// 一次選很多本：一本一本存好，有一本讀不了，其他的照樣匯入
+async function importFiles(fs) {
+  if (!fs.length || importing) return;
+  importing = true;
+  const bad = [], had = books.length;
+  $('#note').style.color = ''; $('#file').disabled = true;
+  let last = '';
+  for (const [i, f] of fs.entries()) {
+    try { last = await importFile(f, fs.length > 1 ? `第 ${i + 1}／${fs.length} 本　` : ''); } catch (e) { bad.push(`${fs.length > 1 ? `「${f.name}」` : ''}${errText(e)}`); }
+  }
+  importing = false;
+  $('#file').disabled = false; $('#file').value = '';
+  $('#drop-say').textContent = 'txt、md、html、epub、pdf，或從 App 匯出的 .epbook.json';
+  $('#note').textContent = [books.length > had ? `匯入了 ${books.length - had} 本。` : '', ...bad].join(' ');
+  if (bad.length) $('#note').style.color = 'var(--red)';
+  drawShelf();
+  if (fs.length === 1 && last) await openBook(last);
+}
+async function importFile(f, pre) {
+  const step = (t) => ($('#drop-say').textContent = pre + t);
     let r, names = [], src = '';
     if (/\.json$/i.test(f.name)) {
       const j = JSON.parse(await f.text().catch(() => '')) || {};
@@ -84,7 +105,8 @@ async function importFile(f) {
       r = { title: str(j.title) || f.name, author: str(j.author), chapters: j.chapters.map((c) => ({ title: str(c.title), zh_title: str(c.zh_title), lines: (c.lines || []).filter((l) => str(l?.en)).map((l) => ({ en: str(l.en), zh: str(l.zh), para: !!l.para, fixed: !!l.fixed })) })).filter((c) => c.lines.length) };
       if (!r.chapters.length) throw new Error('這個檔案裡沒有內容。');
     } else r = await readBook(f, { pdfjs: /\.pdf$/i.test(f.name) ? await loadPdfjs() : null, onStep: step });
-    const id = 'b' + Date.now().toString(36);
+    const id = 'b' + Math.max(Date.now(), lastId + 1).toString(36);
+    lastId = parseInt(id.slice(1), 36); // 連續匯入時編號不能一樣
     const b = { id, src: src || id, title: r.title, author: r.author || '', used: Date.now(), names, rules: [], check: true, best: false, zhonly: false, at: 1, chapters: [] };
     const jobs = [];
     r.chapters.forEach((c, i) => {
@@ -96,10 +118,7 @@ async function importFile(f) {
     await Promise.all([1, 2, 3, 4].map(async () => { while (jobs.length) { await jobs.shift()(); step(`存檔中 ${++n}／${total}`); } }));
     await saveBook(b); // 內容都存好了才放進書單
     books.push(b);
-    await openBook(b.id);
-  } catch (e) { $('#note').textContent = errText(e); $('#note').style.color = 'var(--red)'; }
-  $('#file').disabled = false; $('#file').value = '';
-  step('txt、md、html、epub、pdf，或從 App 匯出的 .epbook.json');
+    return b.id;
 }
 async function removeBook(id) {
   const b = books.find((x) => x.id === id);
@@ -155,11 +174,11 @@ function drawHead() { const h = $('#chh'); if (h) h.innerHTML = ch.zh ? `${esc(c
 function drawLine(i) { const e = $('#s' + i); if (!e) return; e.className = cls(lines[i]); e.querySelector('.z').textContent = lines[i].zh; }
 function buttons() {
   const left = ch && ch.done < ch.lines;
-  $('#go').hidden = $('#goall').hidden = !!run || !sample;
+  $('#go').hidden = $('#goall').hidden = !!run || !!queue || !sample;
   $('#go').disabled = !lines.length || !left;
   $('#go').textContent = left || !ch ? '翻這一章' : '這章翻好了';
   $('#goall').disabled = !lines.length || !book?.chapters.some((c) => c.n >= ch.n && c.done < c.lines);
-  $('#stop').hidden = !run; $('#ch').disabled = !!run; $('#more').disabled = !!run;
+  $('#stop').hidden = !run && !queue; $('#ch').disabled = $('#more').disabled = !!run || !!queue;
 }
 
 // ---------- 請 Claude 做事 ----------
@@ -250,6 +269,7 @@ async function translate(all) {
   if (run || !sample) return;
   const b = book, me = (run = { ctl: null, stop: false });
   buttons();
+  let end = 'done'; // done、over（有幾句沒回）、stop、或錯誤代碼
   const put = async (c, ls, idx, zh, notes = {}) => {
     const ok = idx.filter((i, k) => zh[k]);
     idx.forEach((i, k) => { if (!zh[k]) return; ls[i].zh = applyNames(ls[i].en, zh[k], b.names); ls[i].note = notes[i] || ''; if (ch === c) drawLine(i); });
@@ -262,7 +282,7 @@ async function translate(all) {
     for (;;) {
       let first = true;
       while (!me.stop && (idx = nextBatch(ls)).length) {
-        say(`翻譯中：${c.zh || c.title}　${c.done}／${c.lines} 句（第一次會問你要不要允許使用 Claude）`);
+        say(`${queue ? queue.name : ''}翻譯中：${c.zh || c.title}　${c.done}／${c.lines} 句（第一次會問你要不要允許使用 Claude）`);
         idx.forEach((i) => $('#s' + i)?.classList.add('now'));
         me.ctl = new AbortController();
         const r = await translateBatch(b, c, ls, idx, me.ctl.signal, first);
@@ -277,13 +297,36 @@ async function translate(all) {
       if (!lines.length) throw new Error('下一章沒有讀到，請再試一次。');
       c = ch; ls = lines;
     }
+    end = over ? 'over' : me.stop ? 'stop' : 'done';
     say(over || (me.stop ? '停下來了，翻好的都存著。' : c.done >= c.lines ? '翻好了。畫紅色波浪線的句子 Claude 不確定，可以點開看。' : '停下來了。'), !!over);
   } catch (e) {
     if (e?.keep) await put(c, ls, idx, e.keep).catch(() => {}); // 校對到一半中斷：先留住翻好的
+    end = e?.code === 'cancelled' ? 'stop' : e?.code || 'error';
     say(e?.code === 'cancelled' ? '停下來了，翻好的都存著。' : errText(e), e?.code !== 'cancelled');
   }
   document.querySelectorAll('.s.now').forEach((x) => x.classList.remove('now'));
   run = null; buttons();
+  return end;
+}
+// 全部接著翻：一本翻完自動換下一本。同時翻很多本會更快撞到用量上限，所以照順序來
+async function translateBooks() {
+  if (run || queue || !sample) return;
+  const me = (queue = { stop: false, name: '' }), skip = [], total = books.filter(unfinished).length;
+  let done = 0, stuck = '';
+  while (!me.stop) {
+    const b = [...books].sort((x, y) => (x.id < y.id ? -1 : 1)).find((x) => unfinished(x) && !skip.some((s) => s.b === x));
+    if (!b) break;
+    me.name = `第 ${done + skip.length + 1}／${total} 本　`;
+    await openBook(b.id, b.chapters.find((c) => c.done < c.lines).n);
+    if (me.stop) break;
+    const end = lines.length ? await translate(true) : 'unavailable';
+    if (end === 'done' && !unfinished(b)) { done++; continue; }
+    if (['done', 'over', 'refused', 'invalid_json', 'empty_completion'].includes(end)) { skip.push({ b, end }); continue; } // 這本卡住：先翻別本
+    if (end !== 'stop') stuck = $('#say').textContent; // 用量到上限、斷線：全部停下來，不要一直試
+    break;
+  }
+  queue = null; buttons(); goHome();
+  $('#q-say').textContent = [stuck || (me.stop || done + skip.length < total ? '停下來了，翻好的都存著。' : ''), done ? `翻完 ${done} 本。` : '', ...skip.map((s) => `「${s.b.title}」${s.end === 'refused' ? '有一段 Claude 不願意處理' : '有幾句沒有翻到'}，先跳過。`)].filter(Boolean).join(' ');
 }
 
 // ---------- 對一句提出問題 ----------
@@ -397,8 +440,8 @@ async function saveOpt() {
   const changed = list.filter((n) => n.zh !== n.was);
   if (changed.length) await rename(changed); else try { await saveBook(book); toast('存好了。'); } catch (e) { toast(errText(e)); }
 }
-async function exportBook() {
-  const btn = $('#o-export');
+async function exportBook(book, btn) {
+  const was = btn.textContent;
   btn.disabled = true; btn.textContent = '整理中…';
   try {
     const chapters = [];
@@ -410,16 +453,17 @@ async function exportBook() {
     await downloads.save({ filename: `${book.title.replace(/[\\/:*?"<>|]/g, '_').slice(0, 60)}.epbook.json`, data: JSON.stringify(j) });
     toast('存好了。到英文練習的「設定 → 匯入書籍」選這個檔案。');
   } catch (e) { toast(errText(e)); }
-  btn.disabled = false; btn.textContent = '匯出給 App';
+  btn.disabled = false; btn.textContent = was;
 }
 
 // ---------- 按鈕 ----------
-$('#file').onchange = (e) => e.target.files[0] && importFile(e.target.files[0]);
-for (const t of ['dragover', 'dragleave', 'drop']) $('#drop').addEventListener(t, (e) => { e.preventDefault(); $('#drop').classList.toggle('on', t === 'dragover'); if (t === 'drop' && store && e.dataTransfer.files[0]) importFile(e.dataTransfer.files[0]); });
+$('#file').onchange = (e) => importFiles([...e.target.files]);
+$('#allbooks').onclick = async () => { if (await yes('會把還沒翻完的書一本接一本翻完，用的是你的 Claude 用量，好幾本可能會用掉很多。用量到上限會停下來，翻好的都存著，之後再按就接著翻。頁面要開著。', '開始翻')) translateBooks(); };
+for (const t of ['dragover', 'dragleave', 'drop']) $('#drop').addEventListener(t, (e) => { e.preventDefault(); $('#drop').classList.toggle('on', t === 'dragover'); if (t === 'drop' && store) importFiles([...e.dataTransfer.files]); });
 $('#back').onclick = goHome; $('#more').onclick = openOpt;
 $('#go').onclick = () => translate(false);
 $('#goall').onclick = async () => { if (await yes('會從這一章一直翻到書的最後，用的是你的 Claude 用量，一整本書可能會用掉很多。頁面要開著，隨時可以按「停止」。', '開始翻')) translate(true); };
-$('#stop').onclick = () => { if (run) { run.stop = true; run.ctl?.abort(); say('正在停下來…'); } };
+$('#stop').onclick = () => { if (queue) queue.stop = true; if (run) { run.stop = true; run.ctl?.abort(); say('正在停下來…'); } };
 $('#ch').onchange = (e) => openCh(e.target.value);
 $('#q-send').onclick = sendAsk;
 $('#q-edit').onclick = () => { $('#e-text').value = lines[q.i].zh; $('#q-form').hidden = true; $('#e-form').hidden = false; $('#e-text').focus(); };
@@ -428,15 +472,16 @@ $('#e-save').onclick = async () => { await setLine(q.i, $('#e-text').value.trim(
 $('#q-undo').onclick = async () => { await setLine(q.i, lines[q.i].old); drawAsk(); };
 $('#ask').onclose = () => { q?.ctl?.abort(); q = null; };
 $('#n-add').onclick = () => { $('#names').insertAdjacentHTML('beforeend', nameRow()); $('#names').lastElementChild.querySelector('input').focus(); };
-$('#o-save').onclick = saveOpt; $('#o-export').onclick = exportBook;
+$('#o-save').onclick = saveOpt; $('#o-export').onclick = (e) => exportBook(book, e.currentTarget);
 document.addEventListener('click', (e) => {
   const at = (s) => e.target.closest(s);
   if (at('[data-close]')) return at('dialog').close();
   if (at('[data-open]')) return openBook(at('[data-open]').dataset.open);
+  if (at('[data-out]')) return exportBook(books.find((b) => b.id === at('[data-out]').dataset.out), at('[data-out]'));
   if (at('[data-del]')) return removeBook(at('[data-del]').dataset.del);
   if (at('[data-ndel]')) return at('.name').remove();
   if (at('#again')) return openCh(ch.n);
-  if (at('[data-ch]')) return run ? toast('先按「停止」再換章。') : openCh(at('[data-ch]').dataset.ch);
+  if (at('[data-ch]')) return run || queue ? toast('先按「停止」再換章。') : openCh(at('[data-ch]').dataset.ch);
   if (at('.s') && !String(getSelection())) openAsk(+at('.s').dataset.i);
 });
 document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.s')) { e.preventDefault(); openAsk(+e.target.dataset.i); } });

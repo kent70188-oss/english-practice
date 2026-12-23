@@ -33,7 +33,8 @@ await page.addInitScript(() => {
     const t = typeof input === 'string' ? input : input.map((x) => x.content).join('\n---\n');
     M.calls.push(t);
     await new Promise((r, no) => { setTimeout(r, M.delay || 5); o?.signal?.addEventListener('abort', () => no({ code: 'cancelled' })); });
-    if (M.mode === 'limit') throw { code: 'rate_limited', reason: 'usage_limit' };
+    if (M.refuse && t.includes(M.refuse)) throw { code: 'refused' };
+    if (M.mode === 'limit' || (M.limitAfter && M.calls.length > M.limitAfter)) throw { code: 'rate_limited', reason: 'usage_limit' };
     if (/審稿編輯/.test(t)) return { fix: [{ i: 2, zh: '小波跑得很快，<b>校對過</b>。' }], unsure: [{ i: 3, why: '這裡的 it 可能指狗' }] };
     if (/正在跟讀者討論/.test(t)) return { answer: '你說得對，這是慣用語。', zh: '我在開你玩笑。', rule: '慣用語翻意思', name: { en: 'Bo', zh: '阿寶' } };
     const ids = [...t.split('要翻的句子')[1].matchAll(/^(\d+)\. (.*)$/gm)];
@@ -109,5 +110,17 @@ if (web) { // 匯入 App
   const r = await app.evaluate(async ([name, data]) => { const m = await import('./mybooks.js'); const id = await m.importFile(new File([data], name)); const c = await m.getMyChapter(id, 1); const e = JSON.parse(await (await m.exportBook(id)).text()); return [c.lines[3].zh, !!c.lines[3].fixed, e.src, e.chapters[0].lines.length]; }, [out.filename, out.data]);
   eq('App 匯入、再匯出', r, ['「我在逗你啦。」他說。', true, j.src, 54]);
 }
+// 一次多本：壞的不影響其他本；全部接著翻；Claude 不願意翻的那本跳過；用量到上限全部停
+await page.click('#back'); await page.click('[data-del]'); await page.click('#y-ok'); await page.waitForTimeout(300);
+const many = ['one', 'two', 'three'].map((n) => { const p = path.join(dir, `${n}.txt`); fs.writeFileSync(p, `CHAPTER I\n\nBook ${n} starts now. It is ${n}.\n\nCHAPTER II\n\nIt ends here at ${n}.\n`); return p; }), broken = path.join(dir, 'bad.xyz'); fs.writeFileSync(broken, 'x');
+await page.evaluate(() => { MOCK.mode = 'ok'; MOCK.calls = []; MOCK.refuse = 'Book two'; });
+await page.setInputFiles('#file', [many[0], broken, many[1], many[2]]); await page.waitForFunction(() => document.querySelectorAll('.book').length === 3 && !document.querySelector('#file').disabled);
+eq('一次匯入多本、停在書單', [/匯入了 3 本.*bad\.xyz/.test(await page.locator('#note').innerText()), await page.locator('#home').isVisible(), await page.locator('#allbooks').innerText()], [true, true, '3 本還沒翻完，全部接著翻']); await shot('many'); eq('書單不超出畫面', await wide(), true);
+await page.click('#allbooks'); await page.click('#y-ok'); await page.waitForFunction(() => document.querySelector('#q-say').textContent, null, { timeout: 15000 });
+eq('全部接著翻、跳過不能翻的', [await page.locator('#q-say').innerText(), await page.evaluate(() => [...document.querySelectorAll('.book')].filter((x) => /100%/.test(x.innerText)).length)], ['翻完 2 本。 「two」有一段 Claude 不願意處理，先跳過。', 2]);
+await page.evaluate(() => { MOCK.saved = null; }); await page.locator('.book', { hasText: 'three' }).locator('[data-out]').click(); await page.waitForFunction(() => MOCK.saved); eq('書單上直接匯出', await page.evaluate(() => [MOCK.saved.filename, JSON.parse(MOCK.saved.data).chapters.length]), ['three.epbook.json', 2]);
+await page.evaluate(() => { MOCK.refuse = ''; MOCK.calls = []; MOCK.limitAfter = 1; }); await page.setInputFiles('#file', [many[0], many[2]]); await page.waitForFunction(() => document.querySelectorAll('.book').length === 5 && !document.querySelector('#file').disabled); await page.click('#allbooks'); await page.click('#y-ok'); await page.waitForFunction(() => /用量到上限/.test(document.querySelector('#q-say').textContent), null, { timeout: 8000 });
+eq('用量到上限：全部停下、不再試', await page.evaluate(() => MOCK.calls.length), 2);
+await page.evaluate(() => { MOCK.limitAfter = 0; MOCK.delay = 1500; MOCK.calls = []; }); await page.click('#allbooks'); await page.click('#y-ok'); await page.waitForTimeout(500); await page.click('#stop'); await page.waitForFunction(() => /停下來了/.test(document.querySelector('#q-say').textContent), null, { timeout: 5000 }); eq('按停止就停', await page.evaluate(() => MOCK.calls.length), 1);
 eq('沒有程式錯誤', errs, []);
 await b.close(); server.close(); console.log(bad ? `✗ ${bad} 項不對` : 'OK'); process.exit(bad ? 1 : 0);

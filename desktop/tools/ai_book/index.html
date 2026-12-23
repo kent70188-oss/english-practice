@@ -98,9 +98,9 @@ dialog h2{margin:0 0 12px}
 <main id="home">
   <h1>AI 書籍翻譯</h1>
   <p class="lead">匯入英文原文書，由你的 Claude 帳號逐句翻成繁體中文，不用金鑰。覺得哪一句不對，點它，問清楚再改。</p>
-  <label id="drop"><b>選一本原文書</b><span id="drop-say">txt、md、html、epub、pdf，或從 App 匯出的 .epbook.json</span><input id="file" type="file" disabled></label>
+  <label id="drop"><b>選原文書，可多選</b><span id="drop-say">txt、md、html、epub、pdf，或從 App 匯出的 .epbook.json</span><input id="file" type="file" multiple disabled></label>
   <p class="soft" id="note" role="status" style="margin-top:10px">連線中…</p>
-  <section id="shelf" hidden><h2>我的書</h2><div id="books"></div></section>
+  <section id="shelf" hidden><h2>我的書</h2><button class="main" id="allbooks" hidden style="width:100%;min-height:52px;margin-bottom:12px"></button><p id="q-say" role="status"></p><div id="books"></div></section>
   <figure class="proof" id="demo"><p class="e" lang="en">“You must be pulling my leg,” said Alice.</p><p class="z">「你一定在<s>拉我的腿</s><ins>開我玩笑</ins>吧。」愛麗絲說。</p><figcaption>示意：點一句提出問題，Claude 說明原因、給新的譯文，你決定要不要採用。</figcaption></figure>
 </main>
 
