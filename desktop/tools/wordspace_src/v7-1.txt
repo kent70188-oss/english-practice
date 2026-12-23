@@ -4797,3 +4797,403 @@ syn simple
 ant difficult; hard
 ex This job is {easy} to learn. | 這份工作很容易學。 | 工作：新工作
 ex Take it {easy} — you don't have to finish today. | 放輕鬆，你不用今天做完。 | 工作：同事
+
+@ eat
+deck v7-1
+pos v.
+uk iːt
+us iːt
+zh 吃；吃飯
+en to put food in your mouth, chew it and swallow it
+pre —
+root —
+suf —
+ety 古英文 etan，來自原始日耳曼語 *etaną，再往上是原始印歐語 *ed-「吃」；拉丁文 edere 同源。本土日耳曼字，不拆。不規則變化 eat–ate–eaten。
+mem 同源字 edible（可以吃的，從拉丁文 edere 來）。eat out＝外食，eat in＝在家吃。
+col eat out | 去外面吃
+col eat healthy | 吃得健康
+col something to eat | 吃的東西
+syn have; consume
+ant —
+ex Do you want to {eat} out tonight? | 今晚要不要出去吃？ | 日常：約吃飯
+ex I haven't {eaten} since breakfast. | 我從早餐到現在都還沒吃東西。 | 日常：肚子餓
+
+@ egg
+deck v7-1
+pos n.
+uk eɡ
+us eɡ
+zh 蛋；雞蛋
+en a round or oval object with a hard shell that a bird lays and that people eat
+pre —
+root —
+suf —
+ety 中古英文時期從古諾斯語 egg 借來，慢慢取代了古英文原本的 ǣg（複數 ǣgru）；兩者同源，都來自原始日耳曼語 *ajją。不拆。
+mem 片語 put all your eggs in one basket＝孤注一擲（把所有蛋放在同一個籃子）。
+col a boiled egg | 水煮蛋
+col fried eggs | 煎蛋
+col egg white / egg yolk | 蛋白／蛋黃
+syn —
+ant —
+ex I'd like two fried {eggs}, please. | 我要兩顆煎蛋，謝謝。 | 日常：點早餐
+ex Don't put all your {eggs} in one basket. | 不要把雞蛋放在同一個籃子裡。 | 日常：理財建議
+
+@ either
+deck v7-1
+pos det./pron./conj./adv.
+uk ˈaɪ.ðər
+us ˈiː.ðɚ
+zh （兩者）任一的；也（不）
+en one or the other of two; used after a negative to mean "also"
+pre —
+root —
+suf —
+ety 古英文 ǣgþer，是 ǣghwæþer 的縮略，由 ā「永遠」＋ ge- ＋ hwæþer「兩者中哪一個」組成（hwæþer 就是 whether 的來源）。現代英文已是單一的字，不拆。
+mem either A or B＝不是 A 就是 B；否定句的「也」用 either：I don't like it either.
+col either A or B | 不是 A 就是 B
+col either way | 不管怎樣
+col on either side | 在兩邊
+syn —
+ant neither
+ex You can pay {either} by card or in cash. | 你可以刷卡或付現。 | 日常：結帳
+ex I don't eat meat, and my sister doesn't {either}. | 我不吃肉，我妹妹也不吃。 | 日常：飲食
+
+@ elephant
+deck v7-1
+pos n.
+uk ˈel.ɪ.fənt
+us ˈel.ə.fənt
+zh 大象
+en a very large grey animal with a long nose called a trunk
+pre —
+root —
+suf —
+ety 希臘文 elephas（意思是大象，也指象牙）→ 拉丁文 elephantus → 古法文 olifant，中古英文寫 olifaunt，後來照拉丁文拼法改回 elephant。希臘文再往前的來源不明，不拆。
+mem the elephant in the room＝大家都看到卻不敢講的問題。
+col an African elephant | 非洲象
+col a herd of elephants | 一群大象
+col the elephant in the room | 大家刻意迴避的問題
+syn —
+ant —
+ex We saw a baby {elephant} at the zoo. | 我們在動物園看到一隻小象。 | 日常：出遊
+ex Money is the {elephant} in the room. | 錢是大家都不敢提的問題。 | 工作：開會
+
+@ else
+deck v7-1
+pos adv.
+uk els
+us els
+zh 其他的；另外的；否則
+en in addition; different; otherwise
+pre —
+root —
+suf —
+ety 古英文 elles「另外、否則」，來自原始日耳曼語，和拉丁文 alius「另一個」同源。本土日耳曼字，不拆。
+mem 常接在 something、anything、someone、what、where 後面：anything else?（還要別的嗎？）；or else＝不然的話。
+col anything else | 其他任何東西
+col someone else | 別人
+col or else | 否則
+syn other; otherwise
+ant —
+ex Would you like anything {else}? | 還需要什麼嗎？ | 日常：點餐
+ex Hurry up, or {else} we'll miss the bus. | 快點，不然我們會錯過公車。 | 日常：趕時間
+
+@ email
+deck v7-1
+pos n./v.
+uk ˈiː.meɪl
+us ˈiː.meɪl
+zh 電子郵件；寄電子郵件
+en a message sent from one computer or phone to another; to send such a message
+pre e- | electronic「電子的」的縮寫
+root mail | 郵件；來自古法文 male「袋子、皮包」（原本指郵差裝信的袋子）
+suf —
+ety electronic mail 的縮寫，1970～80 年代出現；也寫 e-mail。mail 原意是「袋子」，後來才指袋子裡的信件。
+mem e- 開頭的新字：e-book（電子書）、e-commerce（電子商務）。
+col send an email | 寄電子郵件
+col check your email | 查看電子郵件
+col email address | 電子郵件地址
+syn message
+ant —
+ex I'll {email} you the details tonight. | 我今晚把細節用電子郵件寄給你。 | 工作：聯絡
+ex What's your {email} address? | 你的電子郵件地址是什麼？ | 日常：交換聯絡方式
+
+@ end
+deck v7-1
+pos n./v.
+uk end
+us end
+zh 結束；末端；結尾
+en the last part of something; to finish or stop
+pre —
+root —
+suf —
+ety 古英文 ende（名詞）、endian（動詞），來自原始日耳曼語 *andijaz。本土日耳曼字，不拆。
+mem in the end＝最後；at the end of＝在……的尾端；同族：endless（沒完沒了的）、ending（結局）。
+col at the end of | 在……的最後
+col in the end | 最後、終究
+col come to an end | 結束
+syn finish; stop
+ant begin; start; beginning
+ex I fell asleep before the {end} of the film. | 我在電影結束前就睡著了。 | 日常：看電影
+ex The meeting {ended} at five. | 會議五點結束。 | 工作：開會
+
+@ engineer
+deck v7-1
+pos n.
+uk ˌen.dʒɪˈnɪər
+us ˌen.dʒəˈnɪr
+zh 工程師
+en a person who designs or builds machines, roads, bridges, software, etc.
+pre —
+root engine | 來自拉丁文 ingenium「天生的才能、巧思」
+suf -eer | 名詞字尾，表示「從事……的人」（如 mountaineer、volunteer）
+ety 中世紀拉丁文 ingeniator「製造器械的人」→ 古法文 engigneor → 中古英文 engineour；拼字後來照 -eer 字尾改寫。原本指造攻城器械的人。
+mem engine（引擎）＋ -eer（人）。同源：ingenious（有巧思的）。
+col a software engineer | 軟體工程師
+col a civil engineer | 土木工程師
+col engineering degree | 工程學位
+syn —
+ant —
+ex My brother is a software {engineer}. | 我哥哥是軟體工程師。 | 日常：介紹家人
+ex We need an {engineer} to check the bridge. | 我們需要工程師來檢查這座橋。 | 工作：工程
+
+@ enjoy
+deck v7-1
+pos v.
+uk ɪnˈdʒɔɪ
+us ɪnˈdʒɔɪ
+zh 享受；喜歡；欣賞
+en to get pleasure from something
+pre en- | 「使……、放進……」
+root joy | 喜悅；來自古法文 joie，拉丁文 gaudium「歡喜」
+suf —
+ety 古法文 enjoir「使高興、享受」，由 en- ＋ joir「歡喜」組成，14 世紀進入英文。名詞是 enjoyment（享受）。
+mem en-（使）＋ joy（喜悅）＝讓自己高興。enjoy 後面接 V-ing：enjoy cooking。
+col enjoy yourself | 玩得開心
+col enjoy doing something | 喜歡做某事
+col Enjoy your meal. | 請慢用。
+syn like; love
+ant dislike; hate
+ex Did you {enjoy} the concert? | 演唱會好看嗎？ | 日常：聊天
+ex I really {enjoy} cooking for friends. | 我很喜歡煮飯給朋友吃。 | 日常：興趣
+
+@ enough
+deck v7-1
+pos det./adv./pron.
+uk ɪˈnʌf
+us ɪˈnʌf
+zh 足夠的；足夠地
+en as much or as many as you need
+pre —
+root —
+suf —
+ety 古英文 genōg，ge- 是古英文常見的字首，後來弱化成 e-；來自原始日耳曼語 *ganōgaz。現代英文已經看不出結構，不拆。gh 原本有發音，後來變成 /f/。
+mem 放在形容詞後面：old enough（年紀夠大）；放在名詞前面：enough time（足夠的時間）。
+col enough time | 足夠的時間
+col big enough | 夠大
+col That's enough! | 夠了！
+syn sufficient; plenty
+ant not enough; insufficient
+ex Do we have {enough} chairs for everyone? | 椅子夠大家坐嗎？ | 日常：辦活動
+ex He's old {enough} to make his own decisions. | 他年紀夠大，可以自己做決定了。 | 日常：家人
+
+@ enter
+deck v7-1
+pos v.
+uk ˈen.tər
+us ˈen.t̬ɚ
+zh 進入；輸入；參加
+en to come or go into a place; to type information into a computer
+pre —
+root enter | 來自拉丁文 intrare「進入」（intra「在裡面」）
+suf —
+ety 拉丁文 intrare → 古法文 entrer，13 世紀進入英文。名詞是 entrance（入口）、entry（進入、項目）。
+mem 同源：entrance（入口）、entry（登錄）、interior（內部）。電腦上的 Enter 鍵＝輸入確認。
+col enter a room | 走進房間
+col enter your password | 輸入密碼
+col enter a competition | 參加比賽
+syn go in; come in; type in
+ant leave; exit
+ex Please {enter} your password. | 請輸入密碼。 | 日常：用電腦
+ex She {entered} the room quietly. | 她靜靜地走進房間。 | 日常：描述
+
+@ envelope
+deck v7-1
+pos n.
+uk ˈen.və.ləʊp
+us ˈen.və.loʊp
+zh 信封
+en a flat paper cover that you put a letter in
+pre en- | 「放進……」
+root velope | 來自古法文 voloper「包、裹」，來源不明
+suf —
+ety 法文 enveloppe「包裝」，來自動詞 envelopper「包起來」（英文 envelop 也是這個字），18 世紀起專指信封。voloper 的來源學界沒有定論。
+mem envelop（動詞，包住）＋ e ＝ envelope（名詞，信封）。push the envelope＝突破極限。
+col a sealed envelope | 封好的信封
+col a stamped envelope | 貼好郵票的信封
+col a red envelope | 紅包
+syn —
+ant —
+ex Please put the form in the {envelope}. | 請把表格放進信封裡。 | 工作：寄文件
+ex My grandma gave me a red {envelope}. | 奶奶給我一個紅包。 | 日常：過年
+
+@ eraser
+deck v7-1
+pos n.
+uk ɪˈreɪ.zər
+us ɪˈreɪ.sɚ
+zh 橡皮擦；板擦
+en a small piece of rubber used to remove pencil marks
+pre e- | 拉丁文 ex「出去」
+root rase | 來自拉丁文 radere「刮」
+suf -er | 「做……的東西」
+ety 動詞 erase 來自拉丁文 eradere「刮掉」（e- ＋ radere），17 世紀進入英文；再加 -er 成為擦掉東西的工具。英國口語常說 rubber。
+mem e-（掉）＋ rase（刮）＋ -er（工具）＝刮掉字的東西。同源：razor（剃刀）。
+col a pencil with an eraser | 有橡皮擦的鉛筆
+col a whiteboard eraser | 白板擦
+col borrow an eraser | 借橡皮擦
+syn rubber（英式）
+ant —
+ex Can I borrow your {eraser}? | 可以借我你的橡皮擦嗎？ | 日常：上課
+ex The teacher cleaned the board with an {eraser}. | 老師用板擦把黑板擦乾淨。 | 日常：學校
+
+@ error
+deck v7-1
+pos n.
+uk ˈer.ər
+us ˈer.ɚ
+zh 錯誤
+en a mistake
+pre —
+root err | 來自拉丁文 errare「走錯路、漫遊」
+suf -or | 名詞字尾
+ety 拉丁文 error「漫遊、錯誤」→ 古法文 errour，13 世紀進入英文。原本的意思是「迷路」，後來才變成「犯錯」。
+mem 同源：err（犯錯）、erratic（不穩定的）。trial and error＝反覆試錯。
+col make an error | 犯錯
+col an error message | 錯誤訊息
+col by trial and error | 反覆嘗試摸索
+syn mistake; fault
+ant —
+ex The app keeps showing an {error} message. | 這個 App 一直跳出錯誤訊息。 | 日常：手機問題
+ex We learned it by trial and {error}. | 我們是一路試錯學會的。 | 工作：經驗
+
+@ even
+deck v7-1
+pos adv./adj.
+uk ˈiː.vən
+us ˈiː.vən
+zh 甚至；連；平坦的；偶數的
+en used to show something is surprising; flat or level; (of a number) that can be divided by two
+pre —
+root —
+suf —
+ety 古英文 efen「平的、相等的」，來自原始日耳曼語 *ebnaz。本土日耳曼字，不拆。「甚至」的用法是從「相等、一樣」引申出來的。
+mem even if＝即使；even though＝雖然；break even＝不賺不賠；even number＝偶數。
+col even if | 即使
+col even though | 雖然
+col break even | 打平、不賺不賠
+syn flat; level
+ant uneven; odd（奇數）
+ex He didn't {even} say goodbye. | 他連再見都沒說。 | 日常：抱怨
+ex 2, 4 and 6 are {even} numbers. | 2、4、6 是偶數。 | 日常：數學
+
+@ evening
+deck v7-1
+pos n.
+uk ˈiːv.nɪŋ
+us ˈiːv.nɪŋ
+zh 傍晚；晚上
+en the part of the day between the afternoon and night
+pre —
+root even | 古英文 ǣfen「傍晚」（和 even「平的」不同字）
+suf -ing | 名詞字尾
+ety 古英文 ǣfnung，由動詞 ǣfnian「天色變晚」加 -ung（後來的 -ing）組成；ǣfen 就是詩裡的 eve、even「傍晚」。本土日耳曼字。
+mem eve（前夕，例如 Christmas Eve）和 evening 同源。Good evening＝晚安（見面時說）；道別才說 Good night。
+col in the evening | 在晚上
+col this evening | 今天晚上
+col Good evening. | 晚安（見面打招呼）
+syn night
+ant morning
+ex What are you doing this {evening}? | 你今天晚上要做什麼？ | 日常：約人
+ex I usually go jogging in the {evening}. | 我通常傍晚去慢跑。 | 日常：習慣
+
+@ ever
+deck v7-1
+pos adv.
+uk ˈev.ər
+us ˈev.ɚ
+zh 曾經；從來；永遠
+en at any time; always
+pre —
+root —
+suf —
+ety 古英文 ǣfre「永遠、任何時候」，再往前的來源不明。本土英文字，不拆。every 就是從 ever 加上 each 變來的。
+mem Have you ever...?＝你有沒有……過？；forever＝永遠；ever since＝從那以後一直。
+col Have you ever...? | 你曾經……嗎？
+col ever since | 從那以後
+col better than ever | 比以往都好
+syn at any time; always
+ant never
+ex Have you {ever} been to Japan? | 你去過日本嗎？ | 日常：聊旅行
+ex This is the best coffee I've {ever} had. | 這是我喝過最好喝的咖啡。 | 日常：稱讚
+
+@ every
+deck v7-1
+pos det.
+uk ˈev.ri
+us ˈev.ri
+zh 每一個；每
+en used to refer to all the members of a group, one by one
+pre —
+root —
+suf —
+ety 古英文 ǣfre ǣlc「永遠每一個」，ever ＋ each 黏在一起，中古英文縮成 every。現代英文已是單一的字，不拆。
+mem every 後面接單數名詞：every day、every student；every other day＝每隔一天。
+col every day | 每天
+col every other week | 每隔一週
+col every time | 每次
+syn each
+ant no; none
+ex I go to the gym {every} morning. | 我每天早上都去健身房。 | 日常：習慣
+ex {Every} time I call, he's busy. | 每次我打電話，他都在忙。 | 日常：抱怨
+
+@ everyone
+deck v7-1
+pos pron.
+uk ˈev.ri.wʌn
+us ˈev.ri.wʌn
+zh 每個人；大家
+en every person
+pre —
+root every ＋ one | 複合字：每一個＋人
+suf —
+ety every ＋ one 組成的複合字，16 世紀前後連寫成一個字。everybody 意思一樣，口語比較常用。
+mem everyone 是單數，動詞要用單數：Everyone is here.
+col everyone else | 其他每個人
+col Hi, everyone! | 大家好！
+col everyone knows | 大家都知道
+syn everybody; all
+ant no one; nobody
+ex Good morning, {everyone}! | 大家早安！ | 工作：開會
+ex {Everyone} is waiting for you. | 大家都在等你。 | 日常：遲到
+
+@ everything
+deck v7-1
+pos pron.
+uk ˈev.ri.θɪŋ
+us ˈev.ri.θɪŋ
+zh 每件事；一切
+en all things
+pre —
+root every ＋ thing | 複合字：每一個＋東西
+suf —
+ety every ＋ thing 組成的複合字，中古英文就出現，後來連寫。
+mem everything 是單數：Everything is fine. Is everything OK?（一切都還好嗎？）
+col everything else | 其他一切
+col Is everything OK? | 一切都還好嗎？
+col mean everything to | 對……來說就是一切
+syn all
+ant nothing
+ex Is {everything} OK with your meal? | 您的餐點都還可以嗎？ | 日常：餐廳
+ex Thanks for {everything}. | 謝謝你做的一切。 | 日常：道謝
