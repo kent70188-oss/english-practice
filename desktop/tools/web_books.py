@@ -408,7 +408,7 @@ BOOKS = [
     ("quatermain", 711, "Allan Quatermain", "艾倫・夸特梅因", "H. Rider Haggard（1887）", "中級", "《所羅門王的寶藏》續集：獵人夸特梅因和老戰友深入非洲內陸，找到一個與世隔絕的白人王國，捲入兩位女王的戰爭。"),
     ("african-farm", 1441, "The Story of an African Farm", "非洲農莊的故事", "Olive Schreiner（1883）", "中高級", "南非卡魯荒原上一座農莊，三個孩子長大後各自追尋信仰、愛情和自由；書裡獨立的女主角琳達爾是早期女性主義的代表。"),
     ("princess-curdie", 709, "The Princess and Curdie", "公主與柯迪", "George MacDonald（1883）", "初中級", "《公主與妖精》續集：礦工男孩柯迪得到神祕老婆婆給的能力，能摸手分辨人心善惡，出發去救被奸臣包圍的國王。"),
-    ("peer-gynt", 66239, "Peer Gynt", "皮爾・金", "Henrik Ibsen（William、Charles Archer 英譯）", "高級", "愛說大話的挪威農家子皮爾・金浪跡天涯，當過商人、先知，一輩子逃避做真正的自己；易卜生的詩劇，葛利格為它寫了配樂。"),
+    ("peer-gynt", 66239, "Peer Gynt (Collected Works of Henrik Ibsen, Vol. 4)", "皮爾・金", "Henrik Ibsen（William、Charles Archer 英譯）", "高級", "愛說大話的挪威農家子皮爾・金浪跡天涯，當過商人、先知，一輩子逃避做真正的自己；易卜生的詩劇，葛利格為它寫了配樂。"),
     ("gulistan", 13060, "The Gulistan (Rose Garden) of Sadi", "薔薇園", "Sadi（James Ross 英譯）", "中高級", "十三世紀波斯詩人薩迪的散文與詩合集，用一則則短故事談君王、修行者、愛情和處世之道，在伊斯蘭世界流傳極廣。"),
     ("sadhana", 6842, "Sadhana: The Realisation of Life", "人生的實現", "Rabindranath Tagore（1913）", "中級", "泰戈爾在哈佛的演講集，用印度《奧義書》的思想談個人與宇宙、愛、行動和美，文字清楚優美。"),
     ("pragmatism", 5116, "Pragmatism", "實用主義", "William James（1907）", "高級", "詹姆士的八場演講：一個想法是不是真的，要看它在生活裡帶來什麼實際差別。美國最有代表性的哲學。"),
