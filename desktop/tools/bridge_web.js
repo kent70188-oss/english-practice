@@ -363,6 +363,11 @@ async function offlineSentence(t) {
 // MyMemory 免費額度用完時，會把警告文字放在「譯文」欄位，不能當成翻譯
 const BAD_ZH = /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID (SOURCE|TARGET) LANGUAGE|YOU USED ALL AVAILABLE FREE/i;
 // book：在背景翻整本書。多等一下 Google，連不上就回傳 null（之後再試），不用額度很少的備用翻譯
+// 對半分開再翻，到對得上為止（比一句一句翻少連很多次）
+async function halves(lines) {
+  const h = lines.length >> 1, a = await liveTranslate(lines.slice(0, h), true), b = a && (await liveTranslate(lines.slice(h), true));
+  return a && [...a, ...(b || Array(lines.length - h))];
+}
 async function liveTranslate(lines, book) {
   const q = lines.join('\n');
   try {
@@ -375,13 +380,8 @@ async function liveTranslate(lines, book) {
       const parts = zh.split('\n');
       if (parts.length === lines.length) return parts.map((s) => s.trim());
       if (lines.length === 1) return [zh.trim()];
-      if (book) {
-        // 行數對不上：一句一句翻
-        const one = [];
-        for (const l of lines) one.push((await liveTranslate([l], true))?.[0]);
-        return one;
-      }
-    }
+      if (book) return await halves(lines); // 行數對不上
+    } else if (book && lines.length > 1 && [400, 413, 414].includes(r.status)) return await halves(lines); // 網址太長
   } catch {}
   if (book) return null;
   // 備用：MyMemory（一次一句）
@@ -411,11 +411,12 @@ async function translateMany(texts, { book = false } = {}) {
     else if (!todo.includes(t)) todo.push(t);
   }
   const fresh = {};
-  // 每次連線的網址不能太長：照字數分批（約 1500 字元一批）
+  // 每次連線的網址不能太長：照字數分批（約 1500 字元一批；整本書一批 3500，連線次數少、比較快也比較不會被擋）
+  const MAXC = book ? 3500 : 1500, MAXN = book ? 40 : 15;
   const batches = [];
   let cur = [], len = 0;
   for (const t of todo) {
-    if (cur.length && (len + t.length > 1500 || cur.length >= 15)) batches.push(cur), (cur = []), (len = 0);
+    if (cur.length && (len + t.length > MAXC || cur.length >= MAXN)) batches.push(cur), (cur = []), (len = 0);
     cur.push(t);
     len += t.length;
   }

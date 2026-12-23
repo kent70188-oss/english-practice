@@ -33,7 +33,7 @@ import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
 import { weekReport } from './v7000.js';
 import { renderSpace, homeNewsCard, wsToday, wsStart } from './wordspace.js';
-import { initMyBooks, isMy, listMy, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate, translateFirst, redoChapter, bookNames, saveNames, myBusy, exportBook, renameMy } from './mybooks.js';
+import { initMyBooks, isMy, listMy, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate, translateFirst, redoChapter, bookNames, saveNames, myBusy, exportBook, renameMy, focusBook, myState, retryNow } from './mybooks.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
 const PDF_OPTS = {
@@ -1173,6 +1173,19 @@ function rdFullBtns(back) {
 }
 function bkSortZh() { try { return localStorage.getItem('ep-bk-sort') === 'zh'; } catch { return false; } }
 
+// 自己上傳的書：翻譯進度（邊翻邊更新這一塊，不重畫整頁）
+function bkProgHtml(b) {
+  const p = bookZh(b), left = b.chapters.some((c) => c.done < 1);
+  if (!left) return '<div class="infobar"><span class="ic">✓</span>整本翻好了。中文是機器翻譯，點句子打開中文後，可以按「修改翻譯」自己校正。</div>';
+  const s = myState(b), c = s.n && b.chapters.find((x) => x.n === s.n);
+  const msg = !navigator.onLine ? '沒有網路，連上後會繼續翻。'
+    : s.wait ? `Google 翻譯暫時不讓連（短時間翻太多），約 ${s.wait} 分鐘後自動再試。`
+    : c ? `正在翻「${esc(c.title)}」${s.mins ? `，大約還要 ${s.mins} 分鐘` : ''}。${s.focus ? '螢幕會保持亮著，請留在這個 App。' : ''}`
+    : s.other ? '正在翻別本書，按下面的按鈕可以先翻這本。' : '準備翻譯中…';
+  return `<div class="bk-prog"><div class="bk-prog-h"><b>中文翻譯 ${p}%</b></div><div class="bk-bar"><i style="width:${Math.max(p, 1)}%"></i></div><p>${msg}</p>
+    <button class="btn ${s.focus ? 'subtle' : 'primary'}" data-bkfocus="${s.focus ? 0 : 1}">${s.focus ? '停止一次翻完' : '一次翻完這本'}</button>${s.wait ? '<button class="btn subtle" data-bkretry>現在再試一次</button>' : ''}
+    <small>手機鎖起來或切到別的 App 時，翻譯會暫停。</small></div>`;
+}
 async function renderBooks(box, chips) {
   if (!BK.idx && !BK.err) {
     box.innerHTML = `${chips}<p class="muted">讀取書單中…</p>`;
@@ -1190,7 +1203,7 @@ async function renderBooks(box, chips) {
     const b = BK.book;
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← 書目</button></div>
       <h2 class="bk-h">${esc(b.zh)}<small>${b.my && b.title === b.zh ? '' : `${esc(b.title)}｜`}${esc(b.author)}</small></h2><p class="muted">${esc(b.desc)}</p>
-      ${b.my ? `<div class="infobar"><span class="ic">📥</span>自動翻譯進度 ${bookZh(b)}%${bookZh(b) < 100 ? (!navigator.onLine ? '（沒有網路，連上網路後會繼續翻）' : myBusy() ? '（翻譯服務忙碌中，等一下會自動再試）' : '（打開 App 時會在背景繼續翻，正在讀的那一章先翻）') : ''}。中文是機器翻譯，點句子打開中文後，可以按「修改翻譯」自己校正。</div><div class="bk-acts"><button class="btn subtle" data-bkrename>✏️ 改書名</button><button class="btn subtle" data-bknames>👤 人名對照</button>${window.EP_WEB ? '<button class="btn subtle" data-bkexport>⬇️ 匯出這本書</button>' : ''}<button class="btn subtle" data-bkdel>🗑️ 刪除這本書</button></div><div id="bk-names"></div>` : ''}
+      ${b.my ? `<div id="bk-prog">${bkProgHtml(b)}</div><div class="bk-acts"><button class="btn subtle" data-bkrename>✏️ 改書名</button><button class="btn subtle" data-bknames>👤 人名對照</button>${window.EP_WEB ? '<button class="btn subtle" data-bkexport>⬇️ 匯出這本書</button>' : ''}<button class="btn subtle" data-bkdel>🗑️ 刪除這本書</button></div><div id="bk-names"></div>` : ''}
       <button class="btn subtle sm bk-fav${bkFavs().includes(b.id) ? ' on' : ''}" data-bkfav aria-pressed="${bkFavs().includes(b.id)}">${bkFavs().includes(b.id) ? '★ 已放進我的書架' : '☆ 放進我的書架'}</button>
       ${(() => {
         const at = pos[b.id], c = at?.ch && b.chapters.find((x) => x.n === at.ch);
@@ -1199,7 +1212,7 @@ async function renderBooks(box, chips) {
         return `<div class="bk-resume"><div><b>上次讀到這裡</b><small>${esc(c.title)}${c.zh_title ? `（${esc(c.zh_title)}）` : ''}</small><small>全書讀了約 ${bookRead(b, at)}%${at.pct != null ? `，這一章讀到 ${at.pct}%` : ''}${when ? `　${when}` : ''}</small>${at.text ? `<span class="bk-snip">${esc(at.text)}</span>` : ''}</div><button class="btn primary" data-bkjump="${c.n}">跳到這裡</button></div>`;
       })()}
       ${b.chapters.length > 15 ? bkChapterPick(b) : ''}
-      <div class="vid-eps">${b.chapters.map((c) => `<button class="vid-ep${isSeen(`bk:${b.id}:${c.n}`) ? ' seen' : ''}" data-bkch="${c.n}"><span class="vid-play">${isSeen(`bk:${b.id}:${c.n}`) ? '✓' : c.n}</span><span><b>${esc(c.title)}</b>${c.zh_title ? `<small>${esc(c.zh_title)}</small>` : ''}<small>${c.orig ? `中文原文 ${c.lines} 句　英譯準備中` : `約 ${c.words} 字　${c.done >= 0.99 ? '中文翻好了' : c.done > 0 ? `中文翻好 ${Math.round(c.done * 100)}%` : '中文翻譯中'}`}</small></span></button>`).join('')}</div>`;
+      <div class="vid-eps">${b.chapters.map((c) => `<button class="vid-ep${isSeen(`bk:${b.id}:${c.n}`) ? ' seen' : ''}" data-bkch="${c.n}"><span class="vid-play">${isSeen(`bk:${b.id}:${c.n}`) ? '✓' : c.n}</span><span><b>${esc(c.title)}</b>${c.zh_title ? `<small>${esc(c.zh_title)}</small>` : ''}<small>${c.orig ? `中文原文 ${c.lines} 句　英譯準備中` : `約 ${c.words} 字　<span data-zhst>${chZhTxt(c)}</span>`}</small></span></button>`).join('')}</div>`;
   } else {
     const b = BK.book, c = BK.ch, d = BK.data;
     const body = !d ? '<p class="muted">載入章節中…</p>' : d.error ? `<p class="muted">${esc(d.error)}</p>`
@@ -1245,10 +1258,19 @@ document.addEventListener('change', async (e) => {
 });
 // 自己上傳的書翻譯有進度：書單或書的頁面上就更新（讀章節時不重畫，免得跳掉）
 let myTimer = 0;
+const chZhTxt = (c) => (c.done >= 0.99 ? '中文翻好了' : c.done > 0 ? `中文翻好 ${Math.round(c.done * 100)}%` : '還沒翻');
 window.addEventListener('ep-mybooks', (e) => {
   if (e.detail?.n && BK.ch?.n === e.detail.n && BK.book?.id === e.detail.id) bkLive(e.detail.id, e.detail.n);
-  clearTimeout(myTimer);
+  const had = BK.book?.titled;
+  if (BK.book?.my) BK.book = myCached().find((b) => b.id === BK.book.id) || BK.book;
+  if ($('#bk-prog') && BK.book?.my && (had || !BK.book.titled)) { // 章名剛翻好時才整頁重畫
+    $('#bk-prog').innerHTML = bkProgHtml(BK.book);
+    for (const c of BK.book.chapters) { const el = $(`#read-body [data-bkch="${c.n}"] [data-zhst]`); if (el) el.textContent = chZhTxt(c); }
+    return;
+  }
+  if (myTimer) return;
   myTimer = setTimeout(() => {
+    myTimer = 0;
     if (BK.book?.my) BK.book = myCached().find((b) => b.id === BK.book.id) || BK.book;
     if (R.feed === 'books' && !BK.ch && !$('#bk-names')?.childElementCount && !$('#view-read').classList.contains('hidden')) renderRead();
   }, 1500);
@@ -1379,6 +1401,9 @@ async function bookClick(e) {
     try { await window.EP_SAVE_FILE(await exportBook(BK.book.id)); } catch (err) { toastError('匯出失敗：' + errMsg(err)); }
     return;
   }
+  const fo = e.target.closest('[data-bkfocus]');
+  if (fo) return focusBook(fo.dataset.bkfocus === '1' ? BK.book.id : null);
+  if (e.target.closest('[data-bkretry]')) return retryNow();
   if (e.target.closest('[data-bkrename]')) {
     const box = $('#bk-names'), b = BK.book;
     if ($('#bk-newname')) { box.innerHTML = ''; return; }

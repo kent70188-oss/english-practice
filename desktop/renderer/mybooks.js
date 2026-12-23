@@ -351,6 +351,24 @@ async function recheck(b) {
   await modify('books', b.id, (x) => { x.qc = QC; });
 }
 let running = false, wake = null, first = null, busyUntil = 0;
+// 「一次翻完」：這本先翻、螢幕保持亮著（手機鎖起來或切到別的 App，網頁程式會被暫停，翻譯就停了）
+let focus = null, lock = null;
+const rate = { id: null, t: 0, w: 0 };
+const wakeOn = async () => { if (focus && !lock && !document.hidden) try { lock = await navigator.wakeLock?.request('screen'); lock?.addEventListener('release', () => (lock = null)); } catch {} };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && focus) wakeOn(), wake?.(); });
+export function focusBook(id) {
+  focus = id;
+  rate.id = null;
+  if (id) { wakeOn(); wake?.(); translateLoop(); } else { lock?.release?.().catch(() => {}); lock = null; }
+  fire({});
+}
+// 給畫面看的狀態：在翻哪一本哪一章、等到幾點、大約還要幾分鐘
+let now = null;
+export function myState(b) {
+  const left = b.chapters.reduce((a, c) => a + (c.words || 0) * (1 - c.done), 0), sp = rate.id === b.id && rate.w > 300 ? rate.w / (Date.now() - rate.t) : 0;
+  return { focus: focus === b.id, n: running && now?.id === b.id ? now.n : null, other: running && now && now.id !== b.id, wait: myBusy() ? Math.max(1, Math.ceil((busyUntil - Date.now()) / 60000)) : 0, mins: sp ? Math.max(1, Math.ceil(left / sp / 60000)) : 0 };
+}
+export const retryNow = () => { if (wake) wake(); else translateLoop(); };
 export const myBusy = () => busyUntil > Date.now(); // 翻譯服務暫時不讓連，正在等
 const sleep = (ms) => new Promise((r) => { const t = setTimeout(done, ms); function done() { clearTimeout(t); wake = null; r(); } wake = done; });
 // 正在讀的那一章先翻
@@ -374,7 +392,8 @@ export async function translateLoop() {
       const old = books.find((x) => x.qc !== QC);
       if (old) { await recheck(old); continue; }
       const open = (x) => x.chapters.some((c) => c.done < 1);
-      const b = books.find((x) => x.id === first?.id && open(x)) || books.find((x) => open(x) || !x.titled);
+      if (focus && !books.some((x) => x.id === focus && (open(x) || !x.titled))) focusBook(null); // 翻完了
+      const b = books.find((x) => x.id === focus) || books.find((x) => x.id === first?.id && open(x)) || books.find((x) => open(x) || !x.titled);
       if (!b) break;
       let saved = false;
       try {
@@ -382,28 +401,34 @@ export async function translateLoop() {
         if (!c) { await translateTitles(b); saved = true; } else {
           const k = `${b.id}/${c.n}`;
           const d = await idbGetCh(k);
-          const part = (d?.lines || []).map((l, i) => ({ i, en: l.en, para: l.para, l })).filter((x) => pending(x.l)).slice(0, 30);
+          let size = 0;
+          const part = (d?.lines || []).map((l, i) => ({ i, en: l.en, para: l.para, l })).filter((x) => pending(x.l)).filter((x, i) => i < 100 && (size += x.en.length) < 7000 + (i ? 0 : 1e6));
+          now = { id: b.id, n: c.n };
+          if (rate.id !== b.id) Object.assign(rate, { id: b.id, t: Date.now(), w: 0 });
           if (!part.length) { await modify('books', b.id, (x) => { x.chapters.find((y) => y.n === c.n).done = 1; }); continue; }
           const zh = await translateCtx(part);
           // 翻的時候使用者可能改過同一章：重新讀、只填還空著的句子
-          const now = await modify('ch', k, (x) => part.forEach((p, j) => {
+          const saved1 = await modify('ch', k, (x) => part.forEach((p, j) => {
             const l = x.lines[p.i];
             if (!l || !pending(l) || l.en !== p.en) return;
             if (zh[j]) { l.zh = applyNames(l.en, zh[j], b.names); delete l.fail; saved = true; } else if (zh[j] === '') { l.fail = (l.fail || 0) + 1; saved = true; }
           }));
-          if (now) await setDone(b.id, c.n, now);
+          if (saved) rate.w += part.reduce((a, x) => a + x.en.split(' ').length, 0);
+          if (saved1) await setDone(b.id, c.n, saved1);
           await listMy();
           fire({ id: b.id, n: c.n });
         }
       } catch { saved = false; }
-      if (saved) { bad = 0; busyUntil = 0; await sleep(800); continue; }
+      if (saved) { bad = 0; busyUntil = 0; await sleep(300); continue; }
       // 翻譯服務暫時不讓連（一次翻太多）：等一下再試，越等越久，最多 10 分鐘
       const wait = Math.min(600000, 20000 * 2 ** bad++);
       busyUntil = Date.now() + wait;
       fire({});
       await sleep(wait);
+      busyUntil = 0;
+      rate.id = null; // 等待的時間不算進速度
     }
-  } finally { running = false; busyUntil = 0; }
+  } finally { running = false; busyUntil = 0; now = null; fire({}); }
 }
 window.addEventListener('online', () => { wake?.(); translateLoop(); });
 

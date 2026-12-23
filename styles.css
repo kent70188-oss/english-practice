@@ -2045,3 +2045,10 @@ body.v7-open.np-video #view-video.hidden .vid-frame { visibility: hidden; }
 .bk-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; max-width: 560px; }
 .bk-acts .btn { min-height: 52px; padding: 0 8px; font-size: 16px; justify-content: center; border: 1px solid var(--stroke); border-radius: 14px; }
 .bk-acts ~ .bk-fav { min-height: 52px; width: 100%; max-width: 560px; font-size: 16px; justify-content: center; border: 1px solid var(--stroke); border-radius: 14px; margin: 0 0 14px; }
+.bk-prog { display: grid; gap: 10px; padding: 14px; margin: 12px 0; border: 1px solid var(--stroke); border-radius: 14px; background: var(--card); max-width: 560px; box-sizing: border-box; }
+.bk-prog b { font-size: 17px; }
+.bk-prog p { margin: 0; line-height: 1.6; }
+.bk-prog small { color: var(--text-2); font-size: 13px; }
+.bk-prog .btn { min-height: 50px; justify-content: center; font-size: 16px; }
+.bk-bar { height: 8px; border-radius: 4px; background: var(--stroke); overflow: hidden; }
+.bk-bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width .4s; }
