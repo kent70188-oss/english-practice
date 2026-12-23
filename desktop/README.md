@@ -15,6 +15,7 @@
 
 ## 下一版（尚未發布）
 
+- 自己匯入的書：頁面上的按鈕放大、分開排成兩欄。
 - 成人書再加 3 本（金驢記、情傷良方、戀愛中的女人）；深夜節目新增 Sexology Podcast、Better Sex、Pillow Talks、Sex For Couples、Normalizing Non-Monogamy。
 <<<<<<< HEAD
 - 自己匯入的書可以改書名、作者（書的頁面「✏️ 改書名」）；進度和翻譯不受影響。

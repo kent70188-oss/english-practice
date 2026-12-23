@@ -52,6 +52,9 @@ await page.evaluate(() => document.querySelector('[data-tab="settings"]').click(
 const ep = await page.evaluate(() => document.querySelector('#read-body')?.innerText.match(/Epub Tale[\s\S]{0,80}/)?.[0]);
 const epCh = await page.evaluate(() => document.querySelectorAll('[data-bkch]').length);
 console.log('epub', ep, epCh);
+const btnOk = await page.evaluate(() => { const r = [...document.querySelectorAll('.bk-acts .btn, .bk-fav')].map((x) => [x.getBoundingClientRect(), x.scrollWidth <= x.clientWidth]); return r.length === 5 && r.every(([a, fit], i) => fit && a.height >= 48 && r.every(([b], j) => i === j || a.right + 8 <= b.left || b.right + 8 <= a.left || a.bottom + 8 <= b.top || b.bottom + 8 <= a.top)); });
+console.log('按鈕夠大、有分開', btnOk);
+if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT.replace('.png', '0.png') });
 // 改書名、作者：重新打開還在，章節和翻譯不變；空白不能存
 await page.evaluate(() => document.querySelector('[data-bkrename]').click()); await page.waitForTimeout(200);
 if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
@@ -67,6 +70,6 @@ console.log('改書名', renamed, rn, rnList, blankKept);
 page.on('dialog', (d) => d.accept());
 await page.evaluate(() => document.querySelector('[data-bkdel]').click()); await page.waitForTimeout(800);
 console.log({ hasBtn, info, calls, lines, zh0, zh1, listed });
-const ok = hasBtn && lines.length >= 3 && /Mr\. Brown lived/.test(lines[0]) && /譯/.test(zh0) && /布朗先生/.test(zh1) && listed && epCh === 2 && renamed && !errs.length;
+const ok = hasBtn && lines.length >= 3 && /Mr\. Brown lived/.test(lines[0]) && /譯/.test(zh0) && /布朗先生/.test(zh1) && listed && epCh === 2 && renamed && btnOk && !errs.length;
 console.log(ok ? 'OK' : 'NG', errs);
 await b.close(); server.close();

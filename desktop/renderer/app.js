@@ -1190,7 +1190,7 @@ async function renderBooks(box, chips) {
     const b = BK.book;
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← 書目</button></div>
       <h2 class="bk-h">${esc(b.zh)}<small>${b.my && b.title === b.zh ? '' : `${esc(b.title)}｜`}${esc(b.author)}</small></h2><p class="muted">${esc(b.desc)}</p>
-      ${b.my ? `<div class="infobar"><span class="ic">📥</span>自動翻譯進度 ${bookZh(b)}%${bookZh(b) < 100 ? (!navigator.onLine ? '（沒有網路，連上網路後會繼續翻）' : myBusy() ? '（翻譯服務忙碌中，等一下會自動再試）' : '（打開 App 時會在背景繼續翻，正在讀的那一章先翻）') : ''}。中文是機器翻譯，點句子打開中文後，可以按「修改翻譯」自己校正。</div><button class="btn subtle sm" data-bkrename>✏️ 改書名</button> <button class="btn subtle sm" data-bknames>👤 人名對照（統一譯名）</button> ${window.EP_WEB ? '<button class="btn subtle sm" data-bkexport>⬇ 匯出這本書</button> ' : ''}<button class="btn subtle sm" data-bkdel>🗑 刪除這本書</button><div id="bk-names"></div>` : ''}
+      ${b.my ? `<div class="infobar"><span class="ic">📥</span>自動翻譯進度 ${bookZh(b)}%${bookZh(b) < 100 ? (!navigator.onLine ? '（沒有網路，連上網路後會繼續翻）' : myBusy() ? '（翻譯服務忙碌中，等一下會自動再試）' : '（打開 App 時會在背景繼續翻，正在讀的那一章先翻）') : ''}。中文是機器翻譯，點句子打開中文後，可以按「修改翻譯」自己校正。</div><div class="bk-acts"><button class="btn subtle" data-bkrename>✏️ 改書名</button><button class="btn subtle" data-bknames>👤 人名對照</button>${window.EP_WEB ? '<button class="btn subtle" data-bkexport>⬇️ 匯出這本書</button>' : ''}<button class="btn subtle" data-bkdel>🗑️ 刪除這本書</button></div><div id="bk-names"></div>` : ''}
       <button class="btn subtle sm bk-fav${bkFavs().includes(b.id) ? ' on' : ''}" data-bkfav aria-pressed="${bkFavs().includes(b.id)}">${bkFavs().includes(b.id) ? '★ 已放進我的書架' : '☆ 放進我的書架'}</button>
       ${(() => {
         const at = pos[b.id], c = at?.ch && b.chapters.find((x) => x.n === at.ch);

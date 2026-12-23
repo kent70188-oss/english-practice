@@ -2042,3 +2042,6 @@ body.v7-open.np-video #view-video.hidden .vid-frame { visibility: hidden; }
 .bk-rename input { min-height: 46px; padding: 0 12px; font: 400 16px var(--font); color: var(--text); background: var(--layer); border: 1px solid var(--stroke); border-radius: 10px; width: 100%; box-sizing: border-box; }
 .bk-rename-act { display: flex; gap: 8px; }
 .bk-rename-act .btn { min-height: 44px; flex: 1; justify-content: center; }
+.bk-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; max-width: 560px; }
+.bk-acts .btn { min-height: 52px; padding: 0 8px; font-size: 16px; justify-content: center; border: 1px solid var(--stroke); border-radius: 14px; }
+.bk-acts ~ .bk-fav { min-height: 52px; width: 100%; max-width: 560px; font-size: 16px; justify-content: center; border: 1px solid var(--stroke); border-radius: 14px; margin: 0 0 14px; }
