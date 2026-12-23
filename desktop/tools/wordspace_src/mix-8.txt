@@ -1,0 +1,321 @@
+# 12/23 晚上例行：學術常用字＋生活字＋情緒字（共 16 個）
+
+@ annoyed
+deck daily-talk
+pos adj.
+uk əˈnɔɪd
+us əˈnɔɪd
+zh 惱火的；不耐煩的
+en a little angry about something
+pre —
+root annoy | 來自古法文 anuier「使厭煩」
+suf -ed | 過去分詞當形容詞，「感到……的」
+ety 古法文 anuier，來自晚期拉丁文 inodiare「使討厭」（in odio「在厭惡之中」）。同一個字也變成英文 ennui（倦怠）。
+mem annoyed（人感到惱火）／annoying（事情令人煩）。比 angry 輕一點。
+col get annoyed | 不耐煩
+col annoyed with someone | 對某人不爽
+col a bit annoyed | 有點煩
+syn irritated; fed up
+ant pleased; calm
+ex I was a bit {annoyed} that the bus was late again. | 公車又遲到，我有點火大。 | 日常：通勤
+ex Don't get {annoyed}. He's still learning. | 別生氣，他還在學。 | 工作：帶新人
+
+@ benefit
+deck daily-life
+pos n./v.
+uk ˈben.ɪ.fɪt
+us ˈben.ə.fɪt
+zh 好處；福利；受益
+en an advantage or help you get from something; to be helped by something
+pre bene- | 拉丁文「好」
+root fit | 來自拉丁文 facere「做」
+suf —
+ety 拉丁文 benefactum「做好事」（bene「好」＋ factum「做」）→ 古法文 bienfait，14 世紀進入英文。
+mem bene-（好）＋ fit（做）＝做了好事、得到好處。同源：beneficial（有益的）、benefactor（捐助者）。
+col benefit from | 從……得到好處
+col health benefits | 健康上的好處
+col employee benefits | 員工福利
+syn advantage
+ant drawback; disadvantage
+ex One {benefit} of this job is free meals. | 這份工作的一個好處是員工餐免費。 | 打工：比較工作
+ex Everyone can {benefit} from more sleep. | 每個人多睡一點都有好處。 | 日常：健康
+
+@ concept
+deck academic-argue
+pos n.
+uk ˈkɒn.sept
+us ˈkɑːn.sept
+zh 概念；觀念
+en an idea of how something is or how it works
+pre con- | 拉丁文「一起、完全」
+root cept | 來自拉丁文 capere「拿、抓」
+suf —
+ety 拉丁文 conceptum「懷上的東西、想法」，來自 concipere「抓住、懷孕、想到」；16 世紀進入英文。
+mem con-（完全）＋ cept（抓住）＝腦中抓住的想法。同源：conceive（構想）、concept car（概念車）。
+col a basic concept | 基本概念
+col the concept of | ……的概念
+col grasp a concept | 理解一個概念
+syn idea; notion
+ant —
+ex The {concept} of tipping is different in Australia. | 小費的觀念在澳洲不太一樣。 | 日常：文化差異
+ex This chapter explains the basic {concepts} of economics. | 這一章解釋經濟學的基本概念。 | 學術：教科書
+
+@ context
+deck academic-argue
+pos n.
+uk ˈkɒn.tekst
+us ˈkɑːn.tekst
+zh 上下文；背景；情境
+en the situation or words around something that help you understand it
+pre con- | 拉丁文「一起」
+root text | 來自拉丁文 texere「編織」
+suf —
+ety 拉丁文 contextus「編在一起」，15 世紀進入英文，原本指文字前後連在一起的部分。
+mem con-（一起）＋ text（織）＝前後織在一起的文字。同源：text（文字）、textile（紡織品）。
+col in context | 放在前後文裡看
+col out of context | 斷章取義
+col historical context | 歷史背景
+syn background; setting
+ant —
+ex Guess the word's meaning from the {context}. | 從上下文猜這個字的意思。 | 學英文：閱讀
+ex His words were taken out of {context}. | 他的話被斷章取義了。 | 新聞：爭議
+
+@ contract
+deck daily-life
+pos n./v.
+uk ˈkɒn.trækt（n.）／kənˈtrækt（v.）
+us ˈkɑːn.trækt（n.）／kənˈtrækt（v.）
+zh 合約；收縮；感染
+en a legal written agreement; to become smaller; to catch a disease
+pre con- | 拉丁文「一起」
+root tract | 來自拉丁文 trahere「拉」
+suf —
+ety 拉丁文 contractus「拉在一起的協議」，14 世紀進入英文。名詞重音在前，動詞重音在後。
+mem con-（一起）＋ tract（拉）＝把雙方拉在一起＝合約；也可以是「往內拉」＝收縮。同源：attract、tractor。
+col sign a contract | 簽合約
+col a casual contract | 臨時工合約
+col contract a virus | 感染病毒
+syn agreement
+ant expand（收縮的反義）
+ex Read the {contract} carefully before you sign it. | 簽合約前要仔細看。 | 打工：簽約
+ex Metal {contracts} when it gets cold. | 金屬遇冷會收縮。 | 學術：物理
+
+@ distribute
+deck academic-data
+pos v.
+uk dɪˈstrɪb.juːt
+us dɪˈstrɪb.juːt
+zh 分發；分配；分布
+en to give things to many people; to spread over an area
+pre dis- | 拉丁文「分開」
+root tribut | 來自拉丁文 tribuere「分給、給予」
+suf —
+ety 拉丁文 distribuere「分給各人」，15 世紀進入英文。名詞 distribution（分配、分布）。
+mem dis-（分開）＋ tribute（給）＝分開給大家。同源：contribute（貢獻）、attribute（歸因）。
+col distribute leaflets | 發傳單
+col evenly distributed | 平均分布
+col distribute the work | 分配工作
+syn hand out; spread
+ant collect
+ex We {distributed} flyers outside the station. | 我們在車站外面發傳單。 | 打工：發傳單
+ex Rainfall is not evenly {distributed} across Australia. | 澳洲各地的降雨分布不平均。 | 學術：地理
+
+@ establish
+deck news
+pos v.
+uk ɪˈstæb.lɪʃ
+us ɪˈstæb.lɪʃ
+zh 建立；設立；確立
+en to start a company, system or organization; to prove that something is true
+pre —
+root stabl | 來自拉丁文 stabilis「穩固的」
+suf -ish | 動詞字尾（來自法文 -iss-）
+ety 古法文 establir，來自拉丁文 stabilire「使穩固」；14 世紀進入英文。名詞 establishment（機構、體制）。
+mem 同源：stable（穩定的）。把東西立穩＝建立。the establishment＝當權派、體制。
+col establish a company | 設立公司
+col well-established | 歷史悠久、地位穩固的
+col establish the facts | 查明事實
+syn set up; found
+ant abolish
+ex The university was {established} in 1850. | 這所大學創立於 1850 年。 | 新聞：介紹
+ex Police are trying to {establish} what happened. | 警方正在查明發生了什麼事。 | 新聞：社會
+
+@ evident
+deck academic-argue
+pos adj.
+uk ˈev.ɪ.dənt
+us ˈev.ə.dənt
+zh 明顯的
+en clear and easy to see or understand
+pre e- | 拉丁文 ex「出來」
+root vid | 來自拉丁文 videre「看」
+suf -ent | 形容詞字尾
+ety 拉丁文 evidens「看得清楚的」，14 世紀進入英文。名詞 evidence（證據）。
+mem e-（出來）＋ vid（看）＝一眼就看得出來。同源：video、visible、evidence。
+col it is evident that | 很明顯……
+col self-evident | 不言而喻的
+col become evident | 變得明顯
+syn obvious; clear
+ant unclear; hidden
+ex It was {evident} that she was nervous. | 很明顯她很緊張。 | 日常：觀察
+ex The effects of the drought are {evident} everywhere. | 乾旱的影響到處都看得到。 | 新聞：天氣
+
+@ export
+deck news
+pos n./v.
+uk ˈek.spɔːt（n.）／ɪkˈspɔːt（v.）
+us ˈek.spɔːrt（n.）／ɪkˈspɔːrt（v.）
+zh 出口；輸出；匯出（檔案）
+en to sell goods to another country; something sold to another country
+pre ex- | 拉丁文「向外」
+root port | 來自拉丁文 portare「搬運」
+suf —
+ety 拉丁文 exportare「運出去」，15 世紀進入英文。名詞重音在前，動詞重音在後。
+mem ex-（向外）＋ port（搬）＝搬出國。反義 import（進口）。電腦的「匯出」也是 export。
+col export goods | 出口貨物
+col major exports | 主要出口品
+col export a file | 匯出檔案
+syn ship abroad
+ant import
+ex Iron ore is one of Australia's biggest {exports}. | 鐵礦是澳洲最大的出口品之一。 | 新聞：經濟
+ex Can you {export} the data as a spreadsheet? | 你可以把資料匯出成試算表嗎？ | 工作：電腦
+
+@ finance
+deck daily-life
+pos n./v.
+uk ˈfaɪ.næns
+us ˈfaɪ.næns
+zh 財務；金融；資助
+en the management of money; to provide money for something
+pre —
+root fin | 來自古法文 finer「結清、付款」（拉丁文 finis「結束」）
+suf -ance | 名詞字尾
+ety 古法文 finance「付款、了結債務」，14 世紀進入英文；17～18 世紀才有「金融、財政」的意思。
+mem 付款就是把債「結束」掉，所以和 finish、final 同源。personal finance＝個人理財。
+col personal finance | 個人理財
+col the finance department | 財務部
+col finance a project | 資助一個計畫
+syn money management; fund（動詞）
+ant —
+ex She works in {finance} at a bank. | 她在銀行做金融相關的工作。 | 工作：自我介紹
+ex The new road will be {financed} by the state government. | 這條新路由州政府出資。 | 新聞：建設
+
+@ method
+deck academic-method
+pos n.
+uk ˈmeθ.əd
+us ˈmeθ.əd
+zh 方法
+en a planned way of doing something
+pre meta- | 希臘文「之後、跟隨」（這裡變成 met-）
+root hod | 希臘文 hodos「道路」
+suf —
+ety 希臘文 methodos「追求知識的路」（meta ＋ hodos）→ 拉丁文 methodus，16 世紀進入英文。
+mem met-（跟著）＋ hod（路）＝照著一條路走＝方法。同源：methodology（方法論）、odometer（里程表，hodos＋meter）。
+col a teaching method | 教學方法
+col payment method | 付款方式
+col research methods | 研究方法
+syn way; approach
+ant —
+ex What {method} of payment do you prefer? | 你想用什麼方式付款？ | 日常：結帳
+ex This study used a new research {method}. | 這項研究用了新的研究方法。 | 學術：論文
+
+@ occur
+deck academic-method
+pos v.
+uk əˈkɜːr
+us əˈkɝː
+zh 發生；出現；（想法）浮現
+en to happen; to come into someone's mind
+pre oc- | 拉丁文 ob-「朝向」（在 c 前面變成 oc-）
+root cur | 來自拉丁文 currere「跑」
+suf —
+ety 拉丁文 occurrere「跑過來遇到」，16 世紀進入英文。名詞 occurrence。過去式要重複 r：occurred。
+mem oc-（朝向）＋ cur（跑）＝跑到你面前＝發生。同源：current（水流）、course（路線）。It occurred to me that…＝我突然想到……
+col occur naturally | 自然出現
+col an error occurred | 發生錯誤
+col it occurred to me | 我突然想到
+syn happen; take place
+ant —
+ex The accident {occurred} at about 7 p.m. | 事故大約在晚上七點發生。 | 新聞：社會
+ex It never {occurred} to me to ask. | 我從來沒想到要問。 | 日常：聊天
+
+@ policy
+deck news
+pos n.
+uk ˈpɒl.ə.si
+us ˈpɑː.lə.si
+zh 政策；規定；保單
+en a plan or set of rules decided by a government or company; an insurance contract
+pre —
+root poli | 來自希臘文 polis「城邦」
+suf -cy | 名詞字尾
+ety 「政策」來自古法文 policie，再往上是希臘文 politeia「公民身分、政體」（polis「城邦」）。「保單」是另一個來源：義大利文 polizza「單據」，兩個字碰巧同形。
+mem 同源：police（警察）、politics（政治）、metropolis（大都市）。insurance policy＝保單。
+col government policy | 政府政策
+col company policy | 公司規定
+col an insurance policy | 保單
+syn rule; plan
+ant —
+ex It's company {policy} not to accept cash. | 不收現金是公司規定。 | 工作：結帳
+ex The government announced a new housing {policy}. | 政府宣布了新的住房政策。 | 新聞：政治
+
+@ principle
+deck academic-argue
+pos n.
+uk ˈprɪn.sə.pəl
+us ˈprɪn.sə.pəl
+zh 原則；原理
+en a basic rule or belief that guides how you act; a basic scientific law
+pre prin- | 拉丁文 primus「第一」
+root cip | 來自拉丁文 capere「拿」
+suf -le | 名詞字尾
+ety 拉丁文 principium「開端、基礎」（princeps「拿第一位的人」），14 世紀進入英文。
+mem principle（原則）和 principal（校長、主要的）發音一樣，拼法不同；可以記 principLE＝ruLE。
+col in principle | 原則上
+col a matter of principle | 原則問題
+col basic principles | 基本原理
+syn rule; belief
+ant —
+ex I agree in {principle}, but we need more details. | 原則上我同意，但需要更多細節。 | 工作：開會
+ex She never lies. It's a matter of {principle}. | 她從不說謊，這是原則問題。 | 日常：聊人
+
+@ source
+deck academic-method
+pos n.
+uk sɔːs
+us sɔːrs
+zh 來源；出處；消息來源
+en the place or person something comes from
+pre —
+root sour | 來自古法文 sourse「泉水湧出」（拉丁文 surgere「升起」）
+suf —
+ety 古法文 sourse「泉源」，來自拉丁文 surgere「湧起」，14 世紀進入英文。
+mem 泉水湧出的地方＝源頭。同源：surge（湧起）、resource（資源）。open source＝開放原始碼。
+col a reliable source | 可靠的來源
+col a source of income | 收入來源
+col cite your sources | 註明出處
+syn origin
+ant —
+ex Always check the {source} of the news. | 一定要確認新聞的來源。 | 日常：看新聞
+ex Tourism is the main {source} of income here. | 觀光是這裡主要的收入來源。 | 新聞：經濟
+
+@ vary
+deck academic-data
+pos v.
+uk ˈveə.ri
+us ˈver.i
+zh 不同；變化；改變
+en to be different in different situations; to change
+pre —
+root var | 來自拉丁文 varius「多樣的」
+suf -y | 動詞字尾
+ety 拉丁文 variare「使有變化」，14 世紀進入英文。形容詞 various、名詞 variety。
+mem 同源：various（各種的）、variety（多樣性）、variable（變數）。prices vary＝價格不一。
+col vary from … to … | 從……到……不等
+col vary widely | 差異很大
+col prices vary | 價格不一
+syn differ; change
+ant stay the same
+ex Prices {vary} from shop to shop. | 每家店的價格都不一樣。 | 日常：比價
+ex Pay rates {vary} depending on the job. | 時薪依工作而不同。 | 打工：找工作

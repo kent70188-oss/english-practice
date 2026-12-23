@@ -1,0 +1,30 @@
+ambulance|Call 000 and ask for an ambulance. || 打 000 叫救護車。
+emergency department|We waited four hours in the emergency department. || 我們在急診室等了四個小時。
+triage nurse|The triage nurse asked me where it hurt. || 檢傷護理師問我哪裡痛。
+waiting room|Please take a seat in the waiting room. || 請在候診室坐一下。
+doctor|The doctor will see you soon. || 醫生等一下就會看你。
+Medicare card|I don't have a Medicare card. I'm on a working holiday visa. || 我沒有健保卡，我是打工度假簽證。
+travel insurance|My travel insurance should cover the bill. || 我的旅遊保險應該會付這筆帳單。
+bandage|The nurse put a bandage on my arm. || 護理師在我手臂上包了繃帶。
+stitches|I needed five stitches on my finger. || 我的手指縫了五針。
+fracture|The X-ray shows a small fracture in your wrist. || X 光顯示你的手腕有輕微骨折。
+crutches|You'll need crutches for two weeks. || 你需要拄兩個星期的拐杖。
+X-ray|We'll take an X-ray of your ankle. || 我們會幫你的腳踝照 X 光。
+blood test|The doctor ordered a blood test. || 醫生安排了驗血。
+injection|You'll feel a small sting from the injection. || 打針的時候會有一點刺痛。
+drip|They put me on a drip because I was dehydrated. || 我脫水了，所以他們幫我打點滴。
+fever|She has had a high fever since last night. || 她從昨晚開始發高燒。
+nauseous|I feel nauseous and I can't eat anything. || 我想吐，什麼都吃不下。
+dizzy|I felt dizzy and fell down at work. || 我上班時頭暈跌倒了。
+breathe|It hurts when I breathe in. || 我吸氣的時候會痛。
+bleed|My hand won't stop bleeding. || 我的手一直在流血。
+burn|I got a burn from the coffee machine. || 我被咖啡機燙傷了。
+sprain|It's just a sprain, not a fracture. || 只是扭傷，不是骨折。
+allergy|Do you have any allergies to medicine? || 你對任何藥物過敏嗎？
+painkiller|Take one painkiller every six hours. || 每六小時吃一顆止痛藥。
+discharge|You can be discharged this afternoon. || 你今天下午就可以出院了。
+admit|They decided to admit him overnight. || 他們決定讓他住院觀察一晚。
+specialist|Your GP can refer you to a specialist. || 你的家庭醫生可以把你轉給專科醫生。
+pain scale|On a pain scale from zero to ten, how bad is it? || 從 0 到 10 分，你覺得有多痛？
+emergency contact|Who is your emergency contact? || 你的緊急聯絡人是誰？
+bill|The hospital will send the bill to your insurance company. || 醫院會把帳單寄給你的保險公司。

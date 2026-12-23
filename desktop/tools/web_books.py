@@ -389,6 +389,11 @@ BOOKS = [
     ("nihongi", 0, "Nihongi: Chronicles of Japan", "日本書紀", "W. G. Aston 英譯（1896；sacred-texts.com）", "高級", "720 年完成的日本第一部正史，從神代寫到持統天皇，跟《古事記》一起是日本神話和古代史的根據。"),
     ("alchemy-happiness", 0, "The Alchemy of Happiness", "幸福的煉金術", "Al-Ghazzali（Claud Field 英譯，1909；sacred-texts.com）", "高級", "十一世紀伊斯蘭思想家安薩里談怎麼認識自己、認識神、看待今生和來世，是蘇非派修行的入門經典。"),
     ("ghostly-japan", 0, "In Ghostly Japan", "靈的日本", "Lafcadio Hearn（小泉八雲，1899；sacred-texts.com）", "中級", "小泉八雲收集的日本怪談和隨筆：鬼魂、振袖、香、佛教的輪迴觀，跟《怪談》同一系列。"),
+    ("tagore-crescent", 6520, "The Crescent Moon", "新月集", "Rabindranath Tagore（作者自己英譯，1913）", "初中級", "泰戈爾寫童年和母愛的散文詩：紙船、雲和浪、小孩眼中的世界，英文簡單又優美，很適合朗讀。"),
+    ("tagore-gardener", 6686, "The Gardener", "園丁集", "Rabindranath Tagore（作者自己英譯，1915）", "中級", "泰戈爾的愛情和人生短詩集，開頭是僕人請求女王讓他當花園的園丁，寫思念、青春和美的短暫。"),
+    ("age-innocence", 541, "The Age of Innocence", "純真年代", "Edith Wharton（1920）", "高級", "1870 年代紐約上流社會，年輕律師訂了婚，卻愛上從歐洲回來、正在鬧離婚的表姊。第一本拿到普立茲獎的女作家小說。"),
+    ("connecticut", 86, "A Connecticut Yankee in King Arthur's Court", "亞瑟王宮廷裡的康州美國佬", "Mark Twain（1889）", "中級", "十九世紀的美國工程師頭被打了一下，醒來竟在亞瑟王的時代，用現代科技當上了「魔法師」。馬克・吐溫的時空穿越諷刺小說。"),
+    ("two-years-mast", 2055, "Two Years Before the Mast", "桅杆前的兩年", "Richard Henry Dana Jr.（1840）", "中高級", "哈佛學生休學當普通水手，繞過合恩角到加州，記下水手的生活和受到的虐待。美國航海文學的經典。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
@@ -443,6 +448,8 @@ REGION.update({'huygens-light': '歐洲', 'gospel-buddha': '日本・印度・�
 KIND.update({'just-so': '兒童文學與童話', 'five-children': '兒童文學與童話', 'saki-beasts': '短篇小說', 'fathers-sons': '經典小說', 'marco-polo': '歷史經典'})
 KIND.update({'kidnapped': '經典小說', 'zenda': '經典小說', 'silas-marner': '經典小說', 'north-south': '經典小說', 'scarlet-pimpernel': '經典小說', 'last-mohicans': '經典小說', 'hard-times': '經典小說', 'vanity-fair': '經典小說', 'anne-avonlea': '兒童文學與童話', 'ivan-ilych': '短篇小說', 'pilgrims-progress': '宗教經典', 'utopia': '政治、經濟與社會', 'emerson-essays': '散文與隨筆', 'darwin-emotions': '科學經典', 'hedda-gabler': '戲劇', 'ideal-husband': '戲劇', 'ancient-mariner': '經典詩歌', 'eminent-victorians': '傳記與自傳', 'ovid-art-love': '成人文學（18+）', 'ovid-amores': '成人文學（18+）'})
 REGION.update({'kidnapped': '歐洲', 'zenda': '歐洲', 'silas-marner': '歐洲', 'north-south': '歐洲', 'scarlet-pimpernel': '歐洲', 'last-mohicans': '美洲', 'hard-times': '歐洲', 'vanity-fair': '歐洲', 'anne-avonlea': '美洲', 'ivan-ilych': '歐洲', 'pilgrims-progress': '歐洲', 'utopia': '歐洲', 'emerson-essays': '美洲', 'darwin-emotions': '歐洲', 'hedda-gabler': '歐洲', 'ideal-husband': '歐洲', 'ancient-mariner': '歐洲', 'eminent-victorians': '歐洲', 'ovid-art-love': '歐洲', 'ovid-amores': '歐洲'})
+KIND.update({'tagore-crescent': '經典詩歌', 'tagore-gardener': '經典詩歌', 'age-innocence': '經典小說', 'connecticut': '經典小說', 'two-years-mast': '傳記與自傳'})
+REGION.update({'tagore-crescent': '日本・印度・亞洲', 'tagore-gardener': '日本・印度・亞洲', 'age-innocence': '美洲', 'connecticut': '美洲', 'two-years-mast': '美洲'})
 KIND.update({'madding': '經典小說', 'casterbridge': '經典小說', 'turn-screw': '短篇小說', 'portrait-lady': '經典小說', 'ethan-frome': '經典小說', 'my-antonia': '經典小說', 'jungle': '經典小說', 'red-badge': '經典小說', 'hiawatha': '經典詩歌', 'subjection-women': '政治、經濟與社會', 'civil-disobedience': '政治、經濟與社會', 'varieties': '宗教經典', 'kim': '經典小說', 'king-solomon': '經典小說', 'flowers-evil': '成人文學（18+）', 'hadji-murad': '經典小說', 'poetic-edda': '神話與史詩', 'nihongi': '歷史經典', 'alchemy-happiness': '宗教經典', 'ghostly-japan': '民間故事與奇譚'})
 REGION.update({'madding': '歐洲', 'casterbridge': '歐洲', 'turn-screw': '歐洲', 'portrait-lady': '歐洲', 'ethan-frome': '美洲', 'my-antonia': '美洲', 'jungle': '美洲', 'red-badge': '美洲', 'hiawatha': '美洲', 'subjection-women': '歐洲', 'civil-disobedience': '美洲', 'varieties': '美洲', 'kim': '日本・印度・亞洲', 'king-solomon': '非洲與中東', 'flowers-evil': '歐洲', 'hadji-murad': '歐洲', 'poetic-edda': '歐洲', 'nihongi': '日本・印度・亞洲', 'alchemy-happiness': '非洲與中東', 'ghostly-japan': '日本・印度・亞洲'})
 KIND.update({'aeneid': '神話與史詩', 'canterbury': '經典詩歌', 'nicomachean': '西方哲學', 'hooke-micro': '科學經典', 'newton-opticks': '科學經典', 'sojourner': '傳記與自傳', 'grant-memoirs': '傳記與自傳', 'areopagitica': '政治、經濟與社會', 'princess-goblin': '兒童文學與童話', 'fauntleroy': '兒童文學與童話', 'dolittle': '兒童文學與童話', 'blake-songs': '經典詩歌', 'prester-john': '經典小說', 'chekhov-plays': '戲劇', 'roxana': '成人文學（18+）', 'book-dead': '宗教經典', 'kojiki': '神話與史詩', 'engels-utopian': '政治、經濟與社會'})
@@ -893,6 +900,7 @@ COLLECTIONS = {
         ("No Man Is an Island (1624) — John Donne", "🇬🇧 約翰・鄧恩：沒有人是一座孤島（1624）", "text:" + DONNE),
         ("Declaration of the Rights of Man and of Citizens (1789, tr. Thomas Paine)", "🇫🇷 法國人權宣言（1789，潘恩英譯）", "pg:3742|Representatives of the people of France formed into a National Assembly|just indemnity"),
         ("Preamble to the Australian Constitution (1900)", "🇦🇺 澳洲憲法前言（1900）", "text:" + AU_PREAMBLE),
+        ("Freedom or Death (1913) — Emmeline Pankhurst", "🇬🇧 潘克斯特：不自由，毋寧死（1913，女性投票權運動；Fordham 現代史資料庫）", "url:https://sourcebooks.web.fordham.edu/mod/1913pankhurst.asp"),
         ("On Saving Time (c. 65) — Seneca, Letter 1 to Lucilius", "🏛️ 塞內卡：給盧基里烏斯的第一封信〈論珍惜時間〉（約 65 年）", "ws:Moral letters to Lucilius/Letter 1"),
     ],
     "speeches": [

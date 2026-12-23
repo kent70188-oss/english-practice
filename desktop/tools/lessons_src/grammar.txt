@@ -981,3 +981,24 @@ TIP: 主詞疑問句的動詞要照第三人稱變化：Who lives here?（不是
 Q: 你想知道「誰拿了我的牛奶」 || *Who took my milk? || Who did take my milk? || Who did took my milk? || 問做事的人，不加 did。
 Q: 你想知道「你昨天見了誰」 || *Who did you see yesterday? || Who saw you yesterday? || Who you saw yesterday? || 問被見的人，要加 did。
 Q: ___ in that house? || *Who lives || Who does lives || Who live || 主詞疑問句動詞要加 s。
+
+=== pp-continuous|現在完成進行式：I've been waiting for…|⏳|中級
+現在完成進行式（have／has been ＋ V-ing）用來說「從過去一直做到現在、可能還在做」的事，特別強調「持續多久」。
+
+## 句型
+> I've been waiting for 20 minutes. || 我已經等了 20 分鐘了（現在還在等）。
+> She has been working here since March. || 她從三月開始就一直在這裡工作。
+> How long have you been learning English? || 你學英文學多久了？
+
+## 跟現在完成式的差別
+> I've been reading this book all week. || 這本書我讀了一整個星期（還沒讀完，重點在「一直在讀」）。
+> I've read this book. || 這本書我讀過了（重點在「讀完了」）。
+
+## 看得到的結果
+> You look tired. — I've been running. || 你看起來好累。——我剛剛一直在跑步。
+> It's been raining all day. || 已經下了一整天的雨。
+
+TIP: 常跟 for（多久）、since（從什麼時候）、all day、How long…? 一起用。know、like、want 這類表示狀態的動詞通常不用進行式：說 I've known him for years，不說 I've been knowing him。
+Q: 「我在這裡工作三年了（現在還在）」最自然的說法？ || *I've been working here for three years. || I work here for three years. || I'm working here three years ago. || 從過去持續到現在，用 have been ＋ V-ing。
+Q: 「我認識他很多年了」？ || *I've known him for years. || I've been knowing him for years. || I know him since years. || know 是狀態動詞，不用進行式。
+Q: You look tired. 最合適的回答？ || *I've been studying all night. || I study all night. || I will study all night. || 用完成進行式說明「一直在做、所以有結果」。

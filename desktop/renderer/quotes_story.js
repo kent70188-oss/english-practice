@@ -581,6 +581,22 @@ export const STORIES = {
     ['In "On Going a Journey", he says walking alone in the country lets him think freely.', '在〈論旅行〉裡，他說一個人在鄉間散步可以自由地思考。'],
     ['This is the first sentence of that essay.', '這句話就是那篇文章的第一句。'],
   ] },
+  'Under a government which imprisons any unjustly': { book: 'civil-disobedience', s: [
+    ['Henry David Thoreau was an American writer who lived for two years in a small cabin by Walden Pond.', '梭羅是美國作家，曾在華爾騰湖邊的小木屋住了兩年。'],
+    ['In 1846 he refused to pay a tax because he did not want to support slavery and the war with Mexico.', '1846 年他拒繳一筆稅，因為他不想支持奴隸制和美墨戰爭。'],
+    ['He spent one night in jail, and later wrote this essay to explain why.', '他在牢裡過了一晚，後來寫了這篇文章說明原因。'],
+  ] },
+  'Trust thyself: every heart vibrates': { book: 'emerson-essays', s: [
+    ['Ralph Waldo Emerson was an American thinker and a famous public speaker.', '愛默生是美國思想家，也是很有名的演說家。'],
+    ['In the essay "Self-Reliance" (1841), he tells readers to believe in their own ideas.', '在 1841 年的〈自立〉這篇文章裡，他要讀者相信自己的想法。'],
+    ['He says people should not simply copy what society expects of them.', '他說人不應該只是照著社會的期待去做。'],
+  ] },
+  'Water, water, every where': { book: 'ancient-mariner', s: [
+    ['Samuel Taylor Coleridge was one of the first English Romantic poets.', '柯勒律治是最早的英國浪漫主義詩人之一。'],
+    ['In this long poem, an old sailor shoots an albatross, a big sea bird, and brings bad luck to his ship.', '在這首長詩裡，一個老水手射死了一隻信天翁，給整艘船帶來厄運。'],
+    ['The wind stops, and the men are dying of thirst in the middle of the sea.', '風停了，船上的人在大海中間快要渴死。'],
+    ['The first version in 1798 said "Ne any drop to drink"; later editions changed it to "Nor".', '1798 年的第一版寫的是 "Ne any drop to drink"，後來的版本改成 "Nor"。'],
+  ] },
 };
 
 export const storyOf = (q) => {

@@ -768,3 +768,31 @@ TIP: 引用別國諺語時，加一句 As they say in India... 或 There's a Hin
 Q: 「對牛彈琴」最接近哪一句印度諺語？ || *What does a monkey know of the taste of ginger? || As you sow, so shall you reap. || Home-grown chicken is worth no more than lentils. || 不懂欣賞的人給他好東西也沒用。
 Q: A bad workman blames his tools. 跟哪一句意思最接近？ || *She can't dance, so she says the floor is crooked. || What's the use of regret once the birds have eaten the field? || As you sow, so shall you reap. || 都是自己做不好卻怪別的東西。
 Q: 「後悔莫及」的英文可以說？ || *It's no use crying over spilt milk. || Familiarity breeds contempt. || As you sow, so shall you reap. || 事後後悔也沒用。
+
+=== russia-proverbs|俄國諺語的英文說法|🪆|中級
+俄國有很多跟生活經驗有關的諺語，有幾句已經變成英文裡常聽到的說法。下面每句都附上俄文原意、英文說法和中文對照。
+
+## Trust, but verify.
+俄文原句 Доверяй, но проверяй（信任，但要查證）。美國總統雷根 1980 年代跟蘇聯談判限武條約時常引用這句，從此英文裡也很常用。中文可以對照「防人之心不可無」，但語氣比較中性。
+> I'm sure the report is fine, but trust, but verify — let's check the numbers. || 我相信報告沒問題，不過信任歸信任，還是核對一下數字吧。
+
+## Measure twice, cut once.
+俄文是「量七次，剪一次」（Семь раз отмерь, один раз отрежь），英文木工也有一樣意思的說法 measure twice, cut once。意思是動手前要再三確認。中文可以對照「三思而後行」。
+> Before you sign the lease, measure twice, cut once. Read every page. || 簽租約前要三思而後行，每一頁都讀過。
+
+## Better to have a hundred friends than a hundred roubles.
+俄文 Не имей сто рублей, а имей сто друзей（不要有一百盧布，要有一百個朋友）。意思是人脈比錢重要。中文可以對照「在家靠父母，出外靠朋友」。
+> I found my job through a friend. Better to have a hundred friends than a hundred roubles! || 我是透過朋友找到工作的，朋友比錢重要啊！
+
+## You can't pull a fish out of a pond without effort.
+俄文 Без труда не вытащишь и рыбку из пруда（不花力氣，連池塘裡的小魚都撈不起來）。意思是想要收穫就要付出努力，對應中文的「一分耕耘，一分收穫」。英文裡比較常說 No pain, no gain.
+> You want to pass IELTS? You can't pull a fish out of a pond without effort. || 想考過雅思？不花力氣是撈不到魚的。
+
+## The morning is wiser than the evening.
+俄文 Утро вечера мудренее，常出現在俄國童話裡，意思是累了就先睡，隔天早上頭腦清楚再決定。英文意思相近的說法是 Sleep on it.
+> Don't decide tonight. The morning is wiser than the evening — sleep on it. || 今晚先別決定，早上的你比較聰明，睡一覺再說。
+
+TIP: 引用外國諺語時，可以先說 There's a Russian saying: …（俄國有句諺語說……），聽的人就知道這不是英文本來的說法。
+Q: 雷根常引用的俄國諺語是？ || *Trust, but verify. || Measure twice, cut once. || The morning is wiser than the evening. || 這句在限武談判時變得很有名。
+Q: 「三思而後行」最接近哪一句？ || *Measure twice, cut once. || Trust, but verify. || Better late than never. || 動手前多確認。
+Q: The morning is wiser than the evening. 跟哪個英文說法意思接近？ || *Sleep on it. || Early to bed. || Good morning. || 睡一覺再決定。

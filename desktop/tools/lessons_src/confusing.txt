@@ -777,3 +777,25 @@ TIP: 記法：loose 多一個 o，像褲子太鬆、多出空間。
 Q: 「我弄丟了手機」 || *I lost my phone. || I loosed my phone. || I loose my phone. || 遺失是 lose，過去式 lost。
 Q: 「這件襯衫太鬆了」 || *This shirt is too loose. || This shirt is too lose. || This shirt is too lost. || 鬆是 loose。
 Q: lose 結尾唸什麼聲音？ || *z || s || th || lose /luːz/，loose /luːs/。
+
+=== sometime-sometimes|sometime、sometimes、some time|🕰️|初中級
+這三個長得很像，意思卻不一樣：差一個 s 或一個空格，意思就變了。
+
+## sometimes：有時候
+> I sometimes walk to work. || 我有時候走路上班。
+> Sometimes the bus is late. || 公車有時候會遲到。
+
+## sometime：某個時候（時間不確定）
+> Let's have coffee sometime. || 找個時間一起喝咖啡吧。
+> I'll call you sometime next week. || 我下週找個時間打給你。
+
+## some time：一段時間
+> I need some time to think about it. || 我需要一點時間想一想。
+> It took some time to find a job. || 花了一段時間才找到工作。
+
+!: Let's have coffee sometime. 在澳洲常常只是客套話，不一定真的會約；如果真的想見面，可以接著說 How about Saturday? 把時間定下來。
+
+TIP: sometimes 回答「多常？」；sometime 回答「什麼時候？」；some time 回答「多久？」。
+Q: 「找個時間來我家玩」？ || *Come over sometime. || Come over sometimes. || Come over some times. || 時間不確定的「某個時候」用 sometime。
+Q: 「我需要一點時間」？ || *I need some time. || I need sometime. || I need sometimes. || 一段時間用分開的 some time。
+Q: 「我有時候會煮飯」？ || *I sometimes cook. || I sometime cook. || I some time cook. || 有時候是 sometimes。

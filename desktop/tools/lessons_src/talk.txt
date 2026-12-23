@@ -1250,3 +1250,35 @@ TIP: 問完回去說 I went to the place you recommended，對方會很開心，
 Q: 「你可以推薦好的咖啡店嗎？」 || *Can you recommend a good café? || Can you recommend me to a good café? || Can you recommendation a café? || recommend + 東西。
 Q: 對方說 Give it a miss. 意思是？ || *不要去比較好 || 一定要去 || 去的時候要小心 || give it a miss＝別去。
 Q: 對方說 It's a bit of a tourist trap. 意思是？ || *那裡有點坑觀光客 || 那裡很多陷阱很危險 || 那裡只有觀光客能進去 || tourist trap 是專坑觀光客的地方。
+
+=== airport-checkin|機場報到、安檢與入境|✈️|初中級
+從台灣飛澳洲，或在澳洲搭國內線，都會經過報到、托運、安檢和登機這幾關。先把每一關常聽到的句子學起來，到機場就不會慌。
+
+## 報到櫃台（check-in）
+> Can I see your passport, please? || 可以看一下您的護照嗎？
+> Are you checking any bags today? || 今天有要托運行李嗎？
+> Just one suitcase, and this is my carry-on. || 只有一個行李箱，這個是我的隨身行李。
+> Could I have a window seat, please? || 可以給我靠窗的位子嗎？
+> Your bag is two kilos over the limit. || 您的行李超重兩公斤。
+
+## 安檢（security）
+> Please take your laptop out of your bag. || 請把筆電從包包裡拿出來。
+> Any liquids over 100 millilitres? || 有超過 100 毫升的液體嗎？
+> Please remove your belt and shoes. || 請把皮帶和鞋子脫下來。
+
+## 登機（boarding）
+> Flight QF52 is now boarding at Gate 12. || QF52 班機現在在 12 號登機門開始登機。
+> Is this the right gate for Brisbane? || 這是飛布里斯本的登機門嗎？
+> My flight has been delayed. || 我的班機延誤了。
+
+## 入境（arrivals）
+> What's the purpose of your visit? — I'm on a working holiday visa. || 你來的目的是什麼？——我拿打工度假簽證。
+> Do you have anything to declare? || 有要申報的東西嗎？
+> I have some instant noodles and dried fruit. || 我帶了一些泡麵和水果乾。
+
+!: 澳洲入境檢疫很嚴，食物（特別是肉、蛋、水果、種子）一定要在入境卡上申報（declare）。申報了被沒收沒關係，沒申報被查到會被罰錢，甚至取消簽證。
+
+TIP: carry-on 是隨身行李，checked bag 是托運行李；boarding pass 是登機證，gate 是登機門。
+Q: 地勤問 Are you checking any bags? 是在問？ || *有沒有要托運的行李 || 有沒有要檢查行李 || 包包是不是你的 || check a bag＝托運行李。
+Q: 帶了泡麵入境澳洲，最好怎麼做？ || *在入境卡申報（declare） || 藏在行李最下面 || 在飛機上吃掉一半 || 申報了最多被沒收，不申報可能被罰。
+Q: 「隨身行李」的英文是？ || *carry-on || check-in || boarding || carry-on bag 是帶上飛機的包包。

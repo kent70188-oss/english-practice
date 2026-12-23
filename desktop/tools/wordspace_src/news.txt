@@ -191,3 +191,13 @@ ex The airline will {launch non-stop flights} to Perth next year. | 這家航空
 s Austrian Airlines says it will start flying between Vienna and Perth. | 奧地利航空表示要開維也納和伯斯之間的航線。
 s The non-stop flights are planned to begin in December 2027. | 這條直飛航線預計 2027 年 12 月開始。
 s Perth is the closest major Australian city to Europe. | 伯斯是澳洲離歐洲最近的大城市。
+
+date 2026-12-09
+topic 新南威爾斯州公立學校禁止智慧眼鏡
+src The Standard（香港英文虎報），2026-12-09
+exp impose a ban on | 對……實施禁令
+note 新聞說「禁止某東西」常用 ban（名詞或動詞都可以）：ban smart glasses、a ban on smart glasses、impose／introduce a ban on。解除禁令是 lift a ban。
+ex The state has {imposed a ban on} smart glasses in public schools. | 這個州在公立學校禁止智慧眼鏡。
+s New South Wales, Australia's most populous state, has banned smart glasses in public schools. | 澳洲人口最多的新南威爾斯州，在公立學校禁用智慧眼鏡。
+s Many Australian schools already ban mobile phones during class time. | 澳洲很多學校本來就禁止上課時間用手機。
+s Some smart glasses can take photos and record video. | 有些智慧眼鏡可以拍照和錄影。

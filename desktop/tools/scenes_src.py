@@ -1766,4 +1766,36 @@ SCENES = [
 📍|aisle|n.|走道
 🙋|team member|n.|（店裡的）店員
 """),
+    ("hospital", "au", "醫院急診", "🏥", "在澳洲半夜受傷或急病去醫院急診（ED）會用到的字", """
+🚑|ambulance|n.|救護車
+🏥|emergency department|n.|急診室（ED）
+🧑‍⚕️|triage nurse|n.|檢傷護理師
+⏳|waiting room|n.|候診室
+🩺|doctor|n.|醫生
+📋|Medicare card|n.|澳洲健保卡
+🛂|travel insurance|n.|旅遊保險
+🩹|bandage|n.|繃帶
+🧵|stitches|n.|縫針
+🦴|fracture|n.|骨折
+🩼|crutches|n.|拐杖
+🩻|X-ray|n.|X 光
+🧪|blood test|n.|驗血
+💉|injection|n.|打針
+💧|drip|n.|點滴
+🌡️|fever|n.|發燒
+🤢|nauseous|adj.|想吐的
+😵|dizzy|adj.|頭暈的
+🫁|breathe|v.|呼吸
+🩸|bleed|v.|流血
+🔥|burn|n.|燙傷
+🦵|sprain|n.|扭傷
+🤧|allergy|n.|過敏
+💊|painkiller|n.|止痛藥
+📝|discharge|v.|出院
+🛏️|admit|v.|讓（病人）住院
+⚕️|specialist|n.|專科醫生
+🔢|pain scale|n.|疼痛分數（0～10）
+📞|emergency contact|n.|緊急聯絡人
+🧾|bill|n.|帳單
+"""),
 ]

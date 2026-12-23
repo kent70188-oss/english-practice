@@ -670,3 +670,19 @@ O: We'll post a new card to your address. It should arrive in five to seven busi
 R: *I moved recently. Can I update my address first? || 我最近剛搬家，可以先更新地址嗎？ || Send it anywhere. || Seven days is too long. Do it now! || 地址錯了新卡會寄丟；有變動要先講。
 O: Of course. Is there anything else I can help you with? || 當然可以。還有其他需要幫忙的嗎？
 R: *No, that's all. Thanks for your help, Mark. || 沒有了，謝謝你的幫忙，Mark。 || Yes, give me a better interest rate. || No. || 結尾叫出對方名字道謝，聽起來更有禮貌。
+
+=== airport-checkin|機場報到櫃台|✈️|地勤 Olivia
+你要從雪梨飛凱恩斯去農場打工，在國內線報到櫃台辦登機。
+
+O: Good morning. Where are you flying to today? || 早安，今天要飛去哪裡呢？
+R: *Good morning. I'm flying to Cairns. Here's my passport. || 早安，我要飛凱恩斯，這是我的護照。 || Cairns. Quickly. || I don't know. || 打招呼、說目的地、主動拿出證件，報到最快。
+O: Thank you. Are you checking any bags? || 謝謝。有要托運的行李嗎？
+R: *Yes, just this suitcase. The backpack is my carry-on. || 有，只有這個行李箱，背包是隨身行李。 || I want to check my bag myself. || No, I'll carry everything on my head. || check a bag 是托運；說清楚哪件托運、哪件隨身。
+O: Your suitcase is 25 kilos. The limit is 23, so there's an excess baggage fee. || 您的行李箱 25 公斤，限重 23 公斤，所以要付超重費。
+R: *Could I move a few things into my backpack instead? || 我可以把一些東西移到背包裡嗎？ || That's not my problem. || The scale is broken. || 先問有沒有別的辦法，可以省一筆超重費。
+O: Sure, go ahead. ... Okay, that's 22.5 now. Would you like a window or an aisle seat? || 可以，請便。……好，現在 22.5 公斤了。您要靠窗還是靠走道的位子？
+R: *A window seat, please, if there's one available. || 如果還有的話，請給我靠窗的位子。 || Any seat. Whatever. || I want to sit with the pilot. || 加上 if there's one available 聽起來比較客氣。
+O: Here's your boarding pass. You're in 14A. Boarding starts at 9:20 at Gate 31. || 這是您的登機證，座位 14A，9 點 20 分在 31 號登機門開始登機。
+R: *Thanks. Sorry, which gate was that again? || 謝謝。抱歉，是幾號登機門？ || OK. || Can you walk me there? || 沒聽清楚就馬上問，比走錯登機門好。
+O: Gate 31. Just follow the signs after security. Have a good flight! || 31 號。過了安檢照著指標走就到了，祝您旅途愉快！
+R: *Great, thank you. Have a good day! || 好的，謝謝，祝您有美好的一天！ || Bye. || Is the flight safe? || 道謝並祝對方有美好的一天，是澳洲很常見的禮貌結尾。
