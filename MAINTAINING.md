@@ -104,6 +104,7 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - 記憶方式（混合、翻卡、英→中、中→英、聽音、例句、遮釋義）在學的時候可以隨時切換（使用者原話：「這 10 個單詞我選擇了一個模式，那其他的模式都用不了了」）。複習間隔：當天、1、2、4、7、15、30 天；完成當天的新字和複習就自動打卡，也會勾首頁「今日任務」的單字。
 - 測試：desktop/tests/_wordspace.mjs（W=1280 可測電腦寬度）。
 - 2026-12-22 起 7000 單字、場景單字、單字本都併進詞彙空間（使用者：「所有單字系統」都要照這套）。沒有完整詞條的字只顯示 KK、中文、考古題例句。補完整詞條：在 wordspace_src/v7-<級別>.txt 寫，deck 填 v7-1～v7-6（使用者要求先補高頻字：第 1、2 級先補完）。
+- 12/23 18:09 衝刺：加 20 本書——古騰堡以外 5 本（哈吉・穆拉特 ccel.org、詩體埃達／日本書紀／幸福的煉金術／靈的日本 sacred-texts.com）；古騰堡 15 本（遠離塵囂、卡斯特橋市長、碧廬冤孽、仕女圖、伊坦・弗洛美、我的安東妮亞、屠場、紅色英勇勳章、海華沙之歌、婦女的屈從地位、公民不服從、宗教經驗之種種、基姆、所羅門王的寶藏、惡之華（18+））。修正：祭司王約翰 900→611、羅克珊娜 2052→30344（舊編號抓不到）；Stuff You Should Know 改 itunes:278981407；Better Sex 的 RSS 回 403，拿掉。節目新增 The Sex Doctors、Dr. Jeff Talks about Sex and Intimacy（night）、Speak English with Tiffani（general）。
 - 12/23 16:07 衝刺：加 20 本書——古騰堡以外 5 本（伊凡・伊里奇之死改用英文維基文庫、埃及亡靈書和古事記用 sacred-texts.com、恩格斯《社會主義從空想到科學的發展》用 marxists.org，都是 COLLECTIONS 每章一個 url:／ws: 來源；古事記 kj001～kj185 不存在的段會自動略過）；古騰堡 15 本（埃涅阿斯紀、坎特伯里故事集、尼各馬可倫理學、顯微圖譜、光學、索傑納・特魯斯自述、格蘭特回憶錄、論出版自由、公主與妖精、小公子、杜立德醫生、天真與經驗之歌、祭司王約翰、契訶夫劇作集二、羅克珊娜（18+））。節目：Shades of Pleasure（night）、ABC Ladies, We Need To Talk（au）、Radiolab（native）。
 - 12/23 16:06 使用者「成人節目及書籍過少，再找」：加成人書 3 本（金驢記、奧維德《情傷良方》、勞倫斯《戀愛中的女人》）、深夜節目 5 個（Sexology Podcast、Better Sex、Pillow Talks、Sex For Couples、Normalizing Non-Monogamy；night 組共 12 個）。查過不放：Lysistrata 古騰堡 #7700 是 Jack Lindsay 譯（1990 年過世，台灣還有版權）；Nana 古騰堡 #5250 是法文版；The Perfumed Garden 12/23 確認後排除（年齡不明確），已列入「排除的書」。
 - 12/23 15:53 使用者「不要只找古騰堡的，還要上網去其他網站搜尋」（之後一直適用）：衝刺每輪 20 本書至少 5 本來自古騰堡以外的網站（英文／中文維基文庫、sacred-texts.com、ctext.org、archive.org 已校對文字、marxists.org、大學圖書館數位典藏等），用 BOOKS 編號 0＋COLLECTIONS 每章一個 ws:／url: 來源；例行檢查第 8b、8c 項找書也一樣，不能只找古騰堡。
@@ -307,7 +308,7 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 ## 排除的書（涉及未成年，不收）
 
 <<<<<<< HEAD
-Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）、Ananga Ranga（Kalyana Malla，Burton 譯）、The Tale of Genji（Murasaki Shikibu，Suematsu 譯）、Memoirs of Casanova（Giacomo Casanova）、Don Juan（Lord Byron）、The Perfumed Garden（Nefzawi，Burton 譯）、Ananga Ranga（Kalyana Malla，Burton 英譯）
+Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）、Ananga Ranga（Kalyana Malla，Burton 譯）、The Tale of Genji（Murasaki Shikibu，Suematsu 譯）、Memoirs of Casanova（Giacomo Casanova）、Don Juan（Lord Byron）、The Perfumed Garden（Nefzawi，Burton 譯）、Tess of the d'Urbervilles（Thomas Hardy）、Ananga Ranga（Kalyana Malla，Burton 英譯）
 =======
 Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）
 - **手機版打開速度**（`tools/web_sw.js`）：App 檔案直接用手機裡的那一版，新版在背景裝（逐檔比 sha1，只下載有變的；對不上就不換），裝好時使用者還沒碰畫面才自動重新整理，否則下次打開生效。節目／影片清單（`LIST`）先給手機裡的，再去拿新的，有變才通知 `ep-data` 事件重畫。畫清單前不可以 `await EP_OFFLINE.list()`（iPhone 要數好幾秒）。測試 `_faststart.mjs`。

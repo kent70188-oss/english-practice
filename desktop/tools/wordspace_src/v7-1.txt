@@ -5997,3 +5997,403 @@ syn —
 ant —
 ex Let's get {fish} and chips at the beach. | 我們去海邊吃炸魚薯條吧。 | 澳洲生活：海邊
 ex My dad likes to go {fishing} on weekends. | 我爸週末喜歡去釣魚。 | 日常：興趣
+
+@ floor
+deck v7-1
+pos n.
+uk flɔːr
+us flɔːr
+zh 地板；樓層
+en the flat surface you walk on inside a building; a level of a building
+pre —
+root —
+suf —
+ety 古英文 flōr，本土日耳曼字，不拆。
+mem 英式 ground floor＝美式 first floor（一樓）；英式 first floor 是二樓。在澳洲也是英式算法。
+col on the second floor | 在二樓
+col sweep the floor | 掃地
+col the ground floor | （英式）一樓
+syn ground; level; storey
+ant ceiling
+ex Our office is on the third {floor}. | 我們辦公室在三樓。 | 工作：指路
+ex Please mop the {floor} before you leave. | 走之前請把地板拖一拖。 | 打工：清潔
+
+@ flower
+deck v7-1
+pos n.
+uk ˈflaʊ.ər
+us ˈflaʊ.ɚ
+zh 花
+en the colorful part of a plant that produces seeds
+pre —
+root flor | 來自拉丁文 flos／florem「花」
+suf —
+ety 古法文 flour、flor，來自拉丁文 florem，13 世紀進入英文。flour（麵粉）原本是同一個字，意思是「穀物最好的部分」，17 世紀才分成兩種拼法。
+mem 同源：florist（花店）、flourish（繁盛）、Florida（花之地）。
+col a bunch of flowers | 一束花
+col water the flowers | 澆花
+col flower shop | 花店
+syn blossom; bloom
+ant —
+ex He bought her a bunch of {flowers}. | 他買了一束花送她。 | 日常：約會
+ex Don't forget to water the {flowers}. | 別忘了澆花。 | 日常：家事
+
+@ fly
+deck v7-1
+pos v./n.
+uk flaɪ
+us flaɪ
+zh 飛；搭飛機；蒼蠅
+en to move through the air; to travel by plane; a small insect with two wings
+pre —
+root —
+suf —
+ety 古英文 flēogan（飛）、flēoge（蒼蠅），本土日耳曼字，不拆。fly–flew–flown。
+mem time flies＝時光飛逝；在澳洲夏天蒼蠅很多，常聽到 the flies are bad today。
+col fly to Sydney | 飛去雪梨
+col time flies | 時光飛逝
+col swat a fly | 打蒼蠅
+syn —
+ant —
+ex We're {flying} to Melbourne tomorrow. | 我們明天飛去墨爾本。 | 旅行：行程
+ex There's a {fly} in my soup! | 我的湯裡有一隻蒼蠅！ | 日常：餐廳
+
+@ follow
+deck v7-1
+pos v.
+uk ˈfɒl.əʊ
+us ˈfɑː.loʊ
+zh 跟隨；遵守；聽懂；追蹤（社群）
+en to go after someone; to obey; to understand; to subscribe to someone online
+pre —
+root —
+suf —
+ety 古英文 folgian，本土日耳曼字，不拆。
+mem follow the rules＝遵守規定；Do you follow me?＝你聽得懂嗎？；follow me on Instagram＝追蹤我的 IG。
+col follow the instructions | 照指示做
+col follow the rules | 遵守規定
+col follow someone on Instagram | 在 IG 追蹤某人
+syn obey; understand
+ant lead; ignore
+ex Please {follow} me. | 請跟我來。 | 工作：帶客人
+ex Sorry, I don't {follow}. Can you explain again? | 抱歉，我沒聽懂，可以再解釋一次嗎？ | 工作：開會
+
+@ food
+deck v7-1
+pos n.
+uk fuːd
+us fuːd
+zh 食物
+en things that people or animals eat
+pre —
+root —
+suf —
+ety 古英文 fōda，和 feed（餵）同源，本土日耳曼字，不拆。
+mem fast food＝速食；food court＝美食街；food poisoning＝食物中毒。
+col fast food | 速食
+col food court | 美食街
+col food poisoning | 食物中毒
+syn meal
+ant —
+ex Let's grab some {food} at the food court. | 我們去美食街吃點東西吧。 | 日常：購物中心
+ex I think I have {food} poisoning. | 我好像食物中毒了。 | 日常：看醫生
+
+@ fool
+deck v7-1
+pos n./v.
+uk fuːl
+us fuːl
+zh 傻瓜；愚弄
+en a silly person; to trick someone
+pre —
+root —
+suf —
+ety 古法文 fol「瘋子、小丑」，來自拉丁文 follis「風箱、空氣袋」，比喻「腦袋空空」。13 世紀進入英文，不拆。
+mem April Fools' Day＝愚人節；Don't be a fool.＝別傻了；You can't fool me.＝你騙不了我。
+col make a fool of yourself | 出糗
+col April Fools' Day | 愚人節
+col fool around | 鬼混、胡鬧
+syn idiot; trick（動詞）
+ant genius
+ex I made a {fool} of myself at the party. | 我在派對上出糗了。 | 日常：聊天
+ex You can't {fool} me! | 你騙不了我！ | 日常：開玩笑
+
+@ foot
+deck v7-1
+pos n.
+uk fʊt
+us fʊt
+zh 腳；英尺
+en the part of the body at the end of the leg; a unit of length (about 30 cm)
+pre —
+root —
+suf —
+ety 古英文 fōt，複數 fēt（feet），本土日耳曼字，和拉丁文 pes／pedis 同源。不拆。
+mem 拉丁文那一支：pedal（踏板）、pedestrian（行人）。on foot＝走路；複數不規則：feet。
+col on foot | 走路
+col six feet tall | 六英尺高
+col put your foot down | 堅決反對
+syn —
+ant head
+ex It's only ten minutes on {foot}. | 走路只要十分鐘。 | 日常：問路
+ex My {feet} hurt after work. | 下班後我的腳好痛。 | 打工：站一整天
+
+@ foreign
+deck v7-1
+pos adj.
+uk ˈfɒr.ən
+us ˈfɔːr.ən
+zh 外國的；陌生的
+en from or relating to another country
+pre —
+root for | 來自拉丁文 foras「在門外」
+suf —
+ety 古法文 forain「外面的」，來自晚期拉丁文 foranus（foras「在門外」）。中古英文寫 foren，g 是 17 世紀照 reign 的樣子硬加上去的，不發音。
+mem foreign 的 g 不發音（和 reign、sovereign 一樣）。foreign language＝外語。
+col a foreign language | 外語
+col foreign workers | 外籍勞工
+col foreign exchange | 外匯
+syn overseas; international
+ant local; domestic
+ex Do you speak any {foreign} languages? | 你會說外語嗎？ | 工作：面試
+ex Is this card accepted for {foreign} transactions? | 這張卡可以在國外刷嗎？ | 旅行：銀行
+
+@ foreigner
+deck v7-1
+pos n.
+uk ˈfɒr.ə.nər
+us ˈfɔːr.ə.nɚ
+zh 外國人
+en a person who comes from another country
+pre —
+root foreign | 外國的
+suf -er | 「……的人」
+ety foreign ＋ -er，15 世紀出現。
+mem 直接叫人 foreigner 有時聽起來有距離感，比較友善的說法是 someone from overseas 或 international student／visitor。
+col treat like a foreigner | 把人當外人
+col many foreigners | 很多外國人
+col feel like a foreigner | 覺得自己是外人
+syn overseas visitor
+ant local
+ex Many {foreigners} come to Taiwan for the night markets. | 很多外國人來台灣逛夜市。 | 日常：介紹台灣
+ex At first I felt like a {foreigner} in my own office. | 剛開始我在自己辦公室裡都覺得像外人。 | 工作：新環境
+
+@ forget
+deck v7-1
+pos v.
+uk fəˈɡet
+us fɚˈɡet
+zh 忘記
+en to not remember something
+pre for- | 古英文字首，表示「離開、相反」
+root get | 得到
+suf —
+ety 古英文 forgietan，由 for- ＋ gietan「得到、抓住」組成，原意是「抓不住」。forget–forgot–forgotten。
+mem for-（失去）＋ get（抓住）＝記憶抓不住。forget to do＝忘了去做；forget doing＝忘了做過。
+col forget to do | 忘記去做
+col forget about it | 別在意了
+col never forget | 永遠不會忘
+syn —
+ant remember
+ex Don't {forget} to lock the door. | 別忘了鎖門。 | 日常：出門
+ex I {forgot} my password again. | 我又忘記密碼了。 | 日常：用電腦
+
+@ fork
+deck v7-1
+pos n.
+uk fɔːk
+us fɔːrk
+zh 叉子；岔路
+en a tool with points used for eating; a place where a road divides
+pre —
+root —
+suf —
+ety 古英文 forca「乾草叉」，來自拉丁文 furca。用來吃飯的叉子是 15 世紀以後才有的意思。不拆。
+mem a fork in the road＝岔路；knife and fork＝刀叉（英文習慣說 knife 在前）。
+col knife and fork | 刀叉
+col a fork in the road | 岔路
+col fork out | 不情願地付錢
+syn —
+ant —
+ex Could I have a {fork}, please? | 可以給我一支叉子嗎？ | 日常：餐廳
+ex Turn left at the {fork} in the road. | 在岔路口左轉。 | 日常：問路
+
+@ free
+deck v7-1
+pos adj./v.
+uk friː
+us friː
+zh 自由的；免費的；有空的
+en able to do what you want; costing nothing; not busy
+pre —
+root —
+suf —
+ety 古英文 frēo「自由的」，本土日耳曼字，不拆；和 friend 同源，原意都和「親愛的、自己人」有關。
+mem for free＝免費；Are you free tonight?＝你今晚有空嗎？；sugar-free＝無糖。
+col for free | 免費
+col free time | 空閒時間
+col feel free to | 請隨意
+syn available; complimentary
+ant busy; expensive
+ex Are you {free} on Saturday? | 你星期六有空嗎？ | 日常：約人
+ex The coffee refills are {free}. | 咖啡續杯免費。 | 日常：咖啡店
+
+@ fresh
+deck v7-1
+pos adj.
+uk freʃ
+us freʃ
+zh 新鮮的；清新的
+en recently made, picked or prepared; clean and cool
+pre —
+root —
+suf —
+ety 古英文 fersc「沒加鹽的、新鮮的」，本土日耳曼字，不拆；中古英文又受古法文 freis 影響。
+mem fresh air＝新鮮空氣；fresh start＝重新開始；a fresh graduate＝剛畢業的人。
+col fresh fruit | 新鮮水果
+col fresh air | 新鮮空氣
+col a fresh start | 重新開始
+syn new
+ant stale; old
+ex Is this fish {fresh}? | 這條魚新鮮嗎？ | 日常：市場
+ex Let's go outside and get some {fresh} air. | 我們出去透透氣吧。 | 日常：休息
+
+@ friend
+deck v7-1
+pos n.
+uk frend
+us frend
+zh 朋友
+en a person you know well and like
+pre —
+root —
+suf —
+ety 古英文 frēond，是動詞 frēogan「愛」的現在分詞，意思是「愛著的人」；和 free 同源。現代英文不拆。
+mem make friends＝交朋友；a friend of mine＝我的一個朋友；best friend＝最好的朋友。
+col make friends | 交朋友
+col a close friend | 好朋友
+col best friend | 最好的朋友
+syn mate（澳洲口語）; buddy
+ant enemy
+ex I made a lot of {friends} at the hostel. | 我在青年旅館交了很多朋友。 | 旅行：青旅
+ex She's a {friend} of mine from university. | 她是我大學的朋友。 | 日常：介紹
+
+@ friendly
+deck v7-1
+pos adj.
+uk ˈfrend.li
+us ˈfrend.li
+zh 友善的
+en kind and pleasant to other people
+pre —
+root friend | 朋友
+suf -ly | 形容詞字尾（像……的）
+ety 古英文 frēondlīc，friend ＋ -ly（不是副詞的 -ly，而是「像……」的形容詞字尾，和 lovely、lonely 一樣）。
+mem friendly 是形容詞，不是副詞：He's friendly.；eco-friendly＝環保的；user-friendly＝好用的。
+col friendly staff | 友善的員工
+col eco-friendly | 環保的
+col user-friendly | 好上手的
+syn kind; nice
+ant unfriendly; rude
+ex The people here are really {friendly}. | 這裡的人真的很友善。 | 日常：聊新環境
+ex This app is very user-{friendly}. | 這個 App 很好上手。 | 日常：用手機
+
+@ frog
+deck v7-1
+pos n.
+uk frɒɡ
+us frɑːɡ
+zh 青蛙
+en a small green or brown animal with long back legs that lives near water
+pre —
+root —
+suf —
+ety 古英文 frogga，本土日耳曼字，不拆。
+mem have a frog in your throat＝喉嚨沙啞。
+col a frog in your throat | 喉嚨沙啞
+col tree frog | 樹蛙
+col frogs croak | 青蛙呱呱叫
+syn —
+ant toad（蟾蜍，相近）
+ex I can hear {frogs} outside at night. | 晚上可以聽到外面有青蛙叫。 | 日常：鄉下
+ex Sorry, I have a {frog} in my throat. | 抱歉，我喉嚨有點沙啞。 | 工作：開會
+
+@ front
+deck v7-1
+pos n./adj.
+uk frʌnt
+us frʌnt
+zh 前面；正面
+en the part of something that faces forward
+pre —
+root front | 來自拉丁文 frons「額頭」
+suf —
+ety 古法文 front「額頭、前面」，來自拉丁文 frontem，13 世紀進入英文。
+mem in front of＝在……前面（外面）；in the front of＝在……的前部（裡面）。front desk＝櫃台。
+col in front of | 在……前面
+col front desk | 櫃台
+col front door | 前門
+syn face
+ant back; rear
+ex I'll wait for you in {front} of the station. | 我在車站前面等你。 | 日常：約見面
+ex Please ask at the {front} desk. | 請到櫃台詢問。 | 旅行：飯店
+
+@ fruit
+deck v7-1
+pos n.
+uk fruːt
+us fruːt
+zh 水果；成果
+en the part of a plant that contains seeds and can be eaten
+pre —
+root fru | 來自拉丁文 frui「享用」
+suf —
+ety 古法文 fruit，來自拉丁文 fructus「享用、收成」，12 世紀進入英文。
+mem fruit 通常不可數：some fruit；說種類才用 fruits。bear fruit＝有成果。
+col fresh fruit | 新鮮水果
+col fruit picking | 採水果
+col bear fruit | 有成果
+syn —
+ant —
+ex I worked as a {fruit} picker in Queensland. | 我在昆士蘭當過採果工。 | 打工度假：農場
+ex Our hard work finally bore {fruit}. | 我們的努力終於有了成果。 | 工作：成果
+
+@ full
+deck v7-1
+pos adj.
+uk fʊl
+us fʊl
+zh 滿的；飽的；全部的
+en containing as much as possible; having eaten enough
+pre —
+root —
+suf —
+ety 古英文 full，本土日耳曼字，不拆；和 fill 同源。
+mem I'm full.＝我吃飽了；full-time＝全職；full of＝充滿。
+col full-time job | 全職工作
+col I'm full. | 我吃飽了
+col full of | 充滿
+syn complete
+ant empty; hungry
+ex No more, thanks. I'm {full}. | 不用了，謝謝，我吃飽了。 | 日常：吃飯
+ex Is this a {full}-time position? | 這是全職的職缺嗎？ | 工作：面試
+
+@ fun
+deck v7-1
+pos n./adj.
+uk fʌn
+us fʌn
+zh 樂趣；好玩的
+en enjoyment; enjoyable
+pre —
+root —
+suf —
+ety 17 世紀的口語，原意是「捉弄、開玩笑」，可能來自中古英文 fonne「傻瓜」，來源不太確定。不拆。
+mem have fun＝玩得開心；make fun of＝嘲笑；fun 是「好玩」，funny 是「好笑」。
+col have fun | 玩得開心
+col make fun of | 嘲笑
+col for fun | 為了好玩
+syn enjoyment
+ant boring
+ex Have {fun} at the beach! | 在海邊玩得開心點！ | 日常：道別
+ex Don't make {fun} of him. | 別嘲笑他。 | 日常：提醒
