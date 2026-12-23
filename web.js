@@ -57,11 +57,11 @@ fab.onclick = () => showNav(true);
 const lastY = new WeakMap();
 document.addEventListener('scroll', (e) => {
   const el = e.target === document ? document.scrollingElement : e.target;
-  if (!el || !mobile() || el.closest?.('.nav')) return;
+  if (!el || !mobile() || el.closest?.('.nav') || el.id === 'pdf-scroll') return; // 作答畫面沒有下方選單
   const y = el.scrollTop;
   const prev = lastY.get(el) ?? 0;
   if (y > prev + 8 && y > 60) showNav(false);
-  else if (y < prev - 8 || y < 20) showNav(true);
+  else if (y < 20 || (y < prev - 8 && y < el.scrollHeight - el.clientHeight - 2)) showNav(true); // 捲到底時高度變了被推回來的不算
   lastY.set(el, y);
 }, { capture: true, passive: true });
 document.addEventListener('click', (e) => {
@@ -96,9 +96,23 @@ setInterval(showUpdated, 1500);
 // ---------- 作答畫面（手機） ----------
 // 1. 不能用雙指放大（只能用工具列的 ＋／－ 縮放，畫面才不會亂跳）
 const inExam = () => !$('#view-exam')?.classList.contains('hidden');
-document.addEventListener('gesturestart', (e) => inExam() && e.preventDefault(), { passive: false });
+// iPhone 點到小字的輸入欄會自動放大整個畫面：maximum-scale=1 就不會（iPhone 上雙指放大不受這個影響；安卓沒有自動放大，不用改）
+const vp = $('meta[name="viewport"]'), vp0 = vp?.content || '';
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (vp && isIOS) vp.content = vp0 + ', maximum-scale=1';
+const zoomedIn = () => (window.visualViewport?.scale || 1) > 1.02;
+// 萬一作答時還是被放大：收起鍵盤、點卷子時縮回來；也可以用雙指縮回去
+function unzoom() {
+  if (!vp || !isIOS || !inExam() || !zoomedIn()) return;
+  vp.content = vp0 + ', minimum-scale=1, maximum-scale=1.001';
+  setTimeout(() => (vp.content = vp0 + ', maximum-scale=1'), 60);
+}
+document.addEventListener('focusout', () => setTimeout(unzoom, 250));
+window.visualViewport?.addEventListener('resize', () => setTimeout(unzoom, 300));
+document.addEventListener('gesturestart', (e) => inExam() && !zoomedIn() && e.preventDefault(), { passive: false });
 document.addEventListener('touchmove', (e) => {
   if (!inExam()) return;
+  if (zoomedIn()) return; // 已經被放大：讓手指可以移動、縮回去
   if (e.touches.length > 1) return e.preventDefault(); // 不能雙指放大
   // 卷子以外的地方（工具列、空白）拖動時，整個畫面不要跟著動
   const sc = e.target.closest?.('#pdf-scroll, .cmdbar, .result-pane, .flyout, .audio-bar, select');
@@ -118,19 +132,21 @@ tools.id = 'exam-fab';
 tools.innerHTML = '<span>☰</span>工具';
 tools.setAttribute('aria-label', '顯示工具列');
 document.body.append(tools);
-const showBars = (show) => document.body.classList.toggle('exam-bars-hidden', !show && mobile());
+let examY = 0, examRun = 0;
+const showBars = (show) => ((examRun = 0), document.body.classList.toggle('exam-bars-hidden', !show && mobile()));
 tools.onclick = () => showBars(true);
-let examY = 0;
 let lockUntil = 0;
 document.addEventListener('scroll', (e) => {
   if (e.target.id !== 'pdf-scroll' || !mobile()) return;
-  const y = e.target.scrollTop;
+  // 拉過頭（頂端、底端的回彈）不算；同一個方向要連續捲一段才收放，手指抖一下不會閃
+  const y = Math.max(0, Math.min(e.target.scrollTop, e.target.scrollHeight - e.target.clientHeight));
   const dy = y - examY;
   examY = y;
+  examRun = dy * examRun < 0 ? dy : examRun + dy;
   if (Date.now() < lockUntil) return; // 剛收起或叫出來：等一下再判斷，避免來回閃動
   const hidden = document.body.classList.contains('exam-bars-hidden');
-  if (!hidden && dy > 12 && y > 80) (showBars(false), (lockUntil = Date.now() + 400));
-  else if (hidden && (dy < -30 || y < 10)) (showBars(true), (lockUntil = Date.now() + 400));
+  if (!hidden && examRun > 40 && y > 80) (showBars(false), (lockUntil = Date.now() + 400));
+  else if (hidden && (examRun < -80 || y < 10)) (showBars(true), (lockUntil = Date.now() + 400));
 }, { capture: true, passive: true });
 // 卷子放大超過 100% 才可以左右移動；100% 以下固定在中間。放大時先停在正中間
 let lastZoom = 100;

@@ -81,6 +81,8 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
   .main { padding-bottom: calc(74px + env(safe-area-inset-bottom)); transition: padding .25s; }
   body.nav-hidden .nav { transform: translateY(110%); opacity: 0; pointer-events: none; }
   body.nav-hidden .main { padding-bottom: 0; }
+  /* 作答時沒有下方選單：不留空位、高度固定（以前捲動時卷子高度一直變，整個畫面會閃） */
+  body:has(#view-exam:not(.hidden)) .main { padding-bottom: 0; transition: none; }
   #nav-fab { display: flex; flex-direction: column; align-items: center; justify-content: center; position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 49; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--accent); color: #fff; font: 600 11px/14px var(--font); box-shadow: 0 6px 18px rgba(0,0,0,.25); transform: scale(0); transition: transform .2s; }
   #nav-fab span { font-size: 20px; line-height: 20px; }
   body.nav-hidden #nav-fab { transform: scale(1); }
@@ -138,7 +140,9 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
 #exam-fab { display: none; }
 @media (max-width: 760px) {
   #view-exam { position: relative; }
-  .exam-top { position: absolute; left: 0; right: 0; top: 0; z-index: 30; background: var(--layer); box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .25s ease; }
+  .exam-top { position: absolute; left: 0; right: 0; top: 0; z-index: 30; background: var(--layer); box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .25s ease; will-change: transform; }
+  body:has(#view-exam:not(.hidden)) .appbar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--layer); }
+  .exam-top .pill { font-variant-numeric: tabular-nums; }
   .exam-top .cmdbar { border-bottom: 1px solid var(--stroke); }
   /* 工具列蓋在卷子上面滑進滑出，卷子本身不移動（不然會一直閃） */
   #view-exam .exam-body { padding-top: 0; }

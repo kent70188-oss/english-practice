@@ -291,3 +291,4 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - **離線資料**：`offline.json` 有每個檔案的大小（sizes），`web_offline.js` 的 `tidy()` 用它清重複、清舊檔、找出要重抓的；下載時帶 `x-ep-off` 標頭，service worker 就不會再存一份。測試 `_offclean.mjs`。
 - **書籍壓縮**（2026-12-23）：翻好查過的章由 `web_books.py` 的 `pack()` 壓成 `data/books/<書>/<章>.json.gz`，目錄記 `gz:1`；還在翻的維持 `.json`，翻完下次自動壓。讀寫一律用 `load()`／`save()`，不要直接開檔。App 用 `bookJSON(p, gz)`，兩種都會試。測試 `test_books_pack.py`、`_bookgz.mjs`。
 - **音檔倉庫** `english-practice-media`（2026-12-23）：主倉庫網站上限 1 GB，例句語音（exsay/）和考卷聽力（media/）搬到那邊，網址 `../english-practice-media/`（同一個網站來源）。例句錄音、清單由那邊的 `audio.yml` 做；新考卷的聽力先進主倉庫 `data/media`，那邊每 3 小時複製過去。App：`ui.js` 的 exBase、`bridge_web.js` 的 mediaMoved，讀不到就退回 `data/`。離線清單的 `base` 表示檔案在音檔倉庫。測試 `_media.mjs`、`_offclean.mjs`。
+- 作答畫面（手機）捲動時不可以改變 `#pdf-scroll` 的高度，否則 iPhone 會閃。測試 `_exambar.mjs`。
