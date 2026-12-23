@@ -105,7 +105,7 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - 測試：desktop/tests/_wordspace.mjs（W=1280 可測電腦寬度）。
 - 2026-12-22 起 7000 單字、場景單字、單字本都併進詞彙空間（使用者：「所有單字系統」都要照這套）。沒有完整詞條的字只顯示 KK、中文、考古題例句。補完整詞條：在 wordspace_src/v7-<級別>.txt 寫，deck 填 v7-1～v7-6（使用者要求先補高頻字：第 1、2 級先補完）。
 - 12/23 16:07 衝刺：加 20 本書——古騰堡以外 5 本（伊凡・伊里奇之死改用英文維基文庫、埃及亡靈書和古事記用 sacred-texts.com、恩格斯《社會主義從空想到科學的發展》用 marxists.org，都是 COLLECTIONS 每章一個 url:／ws: 來源；古事記 kj001～kj185 不存在的段會自動略過）；古騰堡 15 本（埃涅阿斯紀、坎特伯里故事集、尼各馬可倫理學、顯微圖譜、光學、索傑納・特魯斯自述、格蘭特回憶錄、論出版自由、公主與妖精、小公子、杜立德醫生、天真與經驗之歌、祭司王約翰、契訶夫劇作集二、羅克珊娜（18+））。節目：Shades of Pleasure（night）、ABC Ladies, We Need To Talk（au）、Radiolab（native）。
-- 12/23 16:06 使用者「成人節目及書籍過少，再找」：加成人書 3 本（金驢記、奧維德《情傷良方》、勞倫斯《戀愛中的女人》）、深夜節目 5 個（Sexology Podcast、Better Sex、Pillow Talks、Sex For Couples、Normalizing Non-Monogamy；night 組共 12 個）。查過不放：Lysistrata 古騰堡 #7700 是 Jack Lindsay 譯（1990 年過世，台灣還有版權）；Nana 古騰堡 #5250 是法文版；The Perfumed Garden（sacred-texts.com/sex/garden 有 Burton 譯本）內容裡人物年齡還沒確認，先不放，確認後再決定。
+- 12/23 16:06 使用者「成人節目及書籍過少，再找」：加成人書 3 本（金驢記、奧維德《情傷良方》、勞倫斯《戀愛中的女人》）、深夜節目 5 個（Sexology Podcast、Better Sex、Pillow Talks、Sex For Couples、Normalizing Non-Monogamy；night 組共 12 個）。查過不放：Lysistrata 古騰堡 #7700 是 Jack Lindsay 譯（1990 年過世，台灣還有版權）；Nana 古騰堡 #5250 是法文版；The Perfumed Garden 12/23 確認後排除（年齡不明確），已列入「排除的書」。
 - 12/23 15:53 使用者「不要只找古騰堡的，還要上網去其他網站搜尋」（之後一直適用）：衝刺每輪 20 本書至少 5 本來自古騰堡以外的網站（英文／中文維基文庫、sacred-texts.com、ctext.org、archive.org 已校對文字、marxists.org、大學圖書館數位典藏等），用 BOOKS 編號 0＋COLLECTIONS 每章一個 ws:／url: 來源；例行檢查第 8b、8c 項找書也一樣，不能只找古騰堡。
 - 12/23 15:49「先抓一次」：加 20 本書（綁架、古堡藏龍、織工馬南傳、北與南、紅花俠、最後的摩希根人、艱難時世、浮華世界、艾凡里的安妮、伊凡・伊里奇之死、天路歷程、烏托邦、愛默生散文集、人類和動物的表情、海達・蓋柏樂、理想丈夫、古舟子詠、維多利亞時代名人傳、奧維德《愛的藝術》《戀歌》（18+））、深夜節目 Multiamory、Brave Love Great Sex。
 - 12/23 15:43 使用者要求深夜節目（含成人）和成人書籍也加入搜尋（之後一直適用）：衝刺每輪的 20 本書裡 1～2 本「成人文學（18+）」、每輪 1 個深夜節目（podcast.py group "night"）；每 6 小時例行檢查的第 7a 項（找 Podcast）也要輪到 night 組，第 8b 項（找書）也要輪到成人文學。規則：只收成年人之間的內容，有任何涉及未成年性內容或年齡不明確的一律不收（Fanny Hill、Romance of Lust、Laura Middleton、Convent School、Josefine Mutzenbacher、Satyricon 不收）；因為涉及未成年而排除的書，每次回報都要列出書名給使用者（使用者 12/23 15:44 要求「以後有未成年被排除的書籍列出書名給我」；只列書名和作者，不描述內容），並記在 MAINTAINING.md「推薦過的書」附近的「排除的書」清單；中文成人書只放原文、不自譯露骨段落；深夜節目要由性學家、心理師、伴侶治療師或正式媒體主持，談性與感情，不收色情內容本身。
@@ -307,7 +307,7 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 ## 排除的書（涉及未成年，不收）
 
 <<<<<<< HEAD
-Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）、Ananga Ranga（Kalyana Malla，Burton 譯）、The Tale of Genji（Murasaki Shikibu，Suematsu 譯）、Memoirs of Casanova（Giacomo Casanova）、Don Juan（Lord Byron）、Ananga Ranga（Kalyana Malla，Burton 英譯）
+Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）、Ananga Ranga（Kalyana Malla，Burton 譯）、The Tale of Genji（Murasaki Shikibu，Suematsu 譯）、Memoirs of Casanova（Giacomo Casanova）、Don Juan（Lord Byron）、The Perfumed Garden（Nefzawi，Burton 譯）、Ananga Ranga（Kalyana Malla，Burton 英譯）
 =======
 Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）
 - **手機版打開速度**（`tools/web_sw.js`）：App 檔案直接用手機裡的那一版，新版在背景裝（逐檔比 sha1，只下載有變的；對不上就不換），裝好時使用者還沒碰畫面才自動重新整理，否則下次打開生效。節目／影片清單（`LIST`）先給手機裡的，再去拿新的，有變才通知 `ep-data` 事件重畫。畫清單前不可以 `await EP_OFFLINE.list()`（iPhone 要數好幾秒）。測試 `_faststart.mjs`。
