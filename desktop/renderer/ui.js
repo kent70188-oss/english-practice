@@ -65,8 +65,14 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 export const errMsg = (e) => String(e?.message || e).replace(/^Error invoking remote method '[^']+': (Error: )?/, '');
 export const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 
+// 右下角的提示：「…中」「3/10」「40%」這種進度會留著轉圈，直到有新的訊息；其他的（做好了）3 秒後自己消失
+let statusT = 0;
 export function setStatus(msg) {
-  $('#status').textContent = msg || '';
+  const el = $('#status'), going = /中…?$|…|\d\/\d|%/.test(msg || '');
+  clearTimeout(statusT);
+  el.textContent = msg || '';
+  el.classList.toggle('done', !going);
+  if (msg && !going) statusT = setTimeout(() => { el.textContent = ''; }, 3000);
 }
 export function toastError(e) {
   console.error(e);
