@@ -3997,3 +3997,403 @@ syn —
 ant night
 ex I've got a {day} off tomorrow. | 我明天休假。 | 工作：排班
 ex Have a nice {day}! | 祝你有美好的一天！ | 日常：寒暄
+
+@ dead
+deck v7-1
+pos adj.
+uk ded
+us ded
+zh 死的；沒電的；（口語）完全地
+en no longer alive; not working; (informal) very
+pre —
+root —
+suf —
+ety 古英文 dēad，日耳曼語系本土字，跟德文 tot 同源。不拆。
+mem 手機沒電也說 dead：My phone is dead.。dead tired＝累死了。
+col a dead battery | 沒電的電池
+col dead tired | 累死了
+col dead easy | （英澳口語）超簡單
+syn lifeless; flat
+ant alive
+ex My phone is {dead}. Can I borrow your charger? | 我手機沒電了，可以借你的充電器嗎？ | 日常：手機
+ex I was {dead} tired after the night shift. | 上完大夜班我累死了。 | 工作：排班
+
+@ deal
+deck v7-1
+pos n. / v.
+uk diːl
+us diːl
+zh 交易；優惠；（動）處理、應付
+en an agreement or a good price; to take action about a problem
+pre —
+root —
+suf —
+ety 古英文 dǣlan「分、分配」，日耳曼語系本土字；從「分東西」引申為「交易」和「處理」。不拆。
+mem deal with＝處理；a good deal＝划算；It's a deal.＝一言為定。
+col deal with | 處理
+col a good deal | 划算的交易
+col It's a deal. | 一言為定。
+syn bargain; handle
+ant —
+ex This phone plan is a really good {deal}. | 這個電話方案真的很划算。 | 日常：購物
+ex I'll {deal} with the customer complaint. | 客人的抱怨我來處理。 | 工作：服務
+
+@ dear
+deck v7-1
+pos adj. / n.
+uk dɪər
+us dɪr
+zh 親愛的；（英澳）貴的
+en loved; (British/Australian) expensive
+pre —
+root —
+suf —
+ety 古英文 dēore「珍貴的、昂貴的」，日耳曼語系本土字。「親愛」和「昂貴」都來自「珍貴」的意思。不拆。
+mem 珍貴的東西又親愛又貴。寫信開頭用 Dear...；澳洲人說 That's a bit dear.＝有點貴。
+col Dear Sir/Madam | 敬啟者
+col a dear friend | 親愛的朋友
+col a bit dear | 有點貴
+syn beloved; expensive
+ant cheap
+ex {Dear} Ms Brown, thank you for your email. | 親愛的布朗女士，謝謝您的來信。 | 工作：寫信
+ex Petrol is getting a bit {dear} these days. | 最近油價有點貴。 | 日常：開車
+
+@ death
+deck v7-1
+pos n.
+uk deθ
+us deθ
+zh 死亡
+en the end of life
+pre —
+root —
+suf —
+ety 古英文 dēaþ，日耳曼語系本土字，跟 dead、die 同一家族。不拆。
+mem dead（形容詞）、die（動詞）、death（名詞）。bored to death＝無聊死了。
+col cause of death | 死因
+col bored to death | 無聊死了
+col death penalty | 死刑
+syn —
+ant birth; life
+ex The {death} of her grandmother was very hard for her. | 奶奶過世讓她很難過。 | 日常：家人
+ex I was bored to {death} in that meeting. | 那場會議讓我無聊死了。 | 工作：會議
+
+@ decide
+deck v7-1
+pos v.
+uk dɪˈsaɪd
+us dɪˈsaɪd
+zh 決定
+en to choose something after thinking about it
+pre de- | 拉丁文 de-「離開」
+root cid | 拉丁文 caedere「切」（變成 -cidere）
+suf —
+ety 拉丁文 decidere「切掉、了結」，14 世紀進入英文。做決定就是把其他選項「切掉」。名詞 decision。
+mem 把其他選項切（cid）掉（de）＝決定。同根：scissors（同源）、suicide、pesticide。
+col decide to do | 決定做……
+col decide on | 決定選……
+col hard to decide | 很難決定
+syn choose; make up your mind
+ant hesitate
+ex I've {decided} to stay in Australia for another year. | 我決定在澳洲多待一年。 | 日常：打工度假
+ex We can't {decide} where to eat. | 我們決定不了要吃哪裡。 | 日常：吃飯
+
+@ deep
+deck v7-1
+pos adj. / adv.
+uk diːp
+us diːp
+zh 深的；深刻的
+en going a long way down or in
+pre —
+root —
+suf —
+ety 古英文 dēop，日耳曼語系本土字。名詞 depth、動詞 deepen。不拆。
+mem take a deep breath＝深呼吸。
+col deep water | 深水
+col take a deep breath | 深呼吸
+col deep sleep | 熟睡
+syn —
+ant shallow
+ex The water is too {deep} for kids here. | 這裡的水對小孩來說太深了。 | 日常：海邊
+ex Take a {deep} breath before you start the interview. | 面試開始前深呼吸一下。 | 工作：面試
+
+@ define
+deck v7-1
+pos v.
+uk dɪˈfaɪn
+us dɪˈfaɪn
+zh 下定義；說明；界定
+en to explain the meaning of a word; to describe something clearly
+pre de- | 拉丁文 de-（加強）
+root fin | 拉丁文 finis「界線、結束」
+suf —
+ety 拉丁文 definire「劃定界線」，經古法文進入英文，14 世紀出現。名詞 definition。
+mem 劃出界線（fin）＝下定義。同根：finish、final、infinite。
+col define a word | 解釋一個字的意思
+col clearly defined | 定義清楚的
+col define success | 定義成功
+syn explain; describe
+ant —
+ex Can you {define} "fair dinkum" for me? | 你可以解釋 fair dinkum 是什麼意思嗎？ | 日常：澳洲用語
+ex The job ad doesn't {define} the hours clearly. | 這則徵才廣告沒有寫清楚工時。 | 工作：找工作
+
+@ desk
+deck v7-1
+pos n.
+uk desk
+us desk
+zh 書桌；辦公桌；服務台
+en a table where you write or work; a place where you get information or service
+pre —
+root —
+suf —
+ety 中世紀拉丁文 desca「桌子」，來自義大利文 desco，再往前是拉丁文 discus「盤子、圓盤」。跟 dish、disc 同源。不拆。
+mem 跟 dish、disc 是親戚：都從「圓盤」來。front desk＝櫃台。
+col front desk | 櫃台
+col information desk | 服務台
+col at my desk | 在我的位子上
+syn table
+ant —
+ex Please leave your key at the front {desk}. | 請把鑰匙放在櫃台。 | 日常：住宿
+ex I eat lunch at my {desk} most days. | 我大部分時候在座位上吃午餐。 | 工作：辦公室
+
+@ dictionary
+deck v7-1
+pos n.
+uk ˈdɪk.ʃən.ər.i
+us ˈdɪk.ʃə.ner.i
+zh 字典；辭典
+en a book or app that gives the meanings of words
+pre —
+root dict | 拉丁文 dicere「說」（dictio「說法、字」）
+suf -ary | 名詞字尾「……的集合」
+ety 中世紀拉丁文 dictionarium「字的集合」，16 世紀進入英文。
+mem 說（dict）出來的字的集合（-ary）＝字典。同根：dictate、predict、indicate。
+col look it up in a dictionary | 查字典
+col an online dictionary | 線上字典
+col a walking dictionary | 活字典
+syn —
+ant —
+ex I don't know this word. Let me check the {dictionary}. | 我不認識這個字，我查一下字典。 | 學習方法
+ex This app has a {dictionary} with Australian slang. | 這個 App 有澳洲俚語字典。 | 日常：學英文
+
+@ die
+deck v7-1
+pos v.
+uk daɪ
+us daɪ
+zh 死；（機器）壞掉、沒電
+en to stop living; (of a machine) to stop working
+pre —
+root —
+suf —
+ety 中古英文 dien，一般認為來自古北歐語 deyja，跟 dead、death 同家族。不拆。進行式拼成 dying。
+mem I'm dying for a coffee.＝我超想喝咖啡。現在分詞是 dying 不是 dieing。
+col die of | 死於……
+col be dying to | 超想……
+col the battery died | 電池沒電了
+syn pass away
+ant live
+ex I'm {dying} for a cold drink. | 我超想喝冷飲。 | 日常：天氣熱
+ex My car {died} on the highway. | 我的車在高速公路上拋錨了。 | 日常：開車
+
+@ different
+deck v7-1
+pos adj.
+uk ˈdɪf.ər.ənt
+us ˈdɪf.ɚ.ənt
+zh 不同的
+en not the same
+pre dif- | 拉丁文 dis-「分開」（在 f 前變成 dif-）
+root fer | 拉丁文 ferre「帶、搬」
+suf -ent | 形容詞字尾
+ety 拉丁文 differre「搬到不同方向、不一樣」，經古法文進入英文，14 世紀出現。
+mem 往不同方向（dif）帶（fer）＝不同。同根：transfer、prefer、offer。
+col different from | 跟……不同
+col completely different | 完全不同
+col a different way | 不同的方法
+syn unlike
+ant same; similar
+ex Life in Australia is very {different} from Taiwan. | 澳洲的生活跟台灣很不一樣。 | 日常：打工度假
+ex Can I try a {different} size? | 我可以試別的尺寸嗎？ | 日常：購物
+
+@ difficult
+deck v7-1
+pos adj.
+uk ˈdɪf.ɪ.kəlt
+us ˈdɪf.ə.kəlt
+zh 困難的；難相處的
+en not easy; (of a person) not easy to deal with
+pre dif- | 拉丁文 dis-「不」（在 f 前變成 dif-）
+root fic | 拉丁文 facilis「容易的」
+suf —
+ety 由 difficulty 反推出來的形容詞（14 世紀），difficulty 來自拉丁文 difficultas，difficilis＝dis-「不」＋facilis「容易」。
+mem 不（dif）容易（fic＝facile）＝困難。
+col difficult to understand | 很難懂
+col a difficult customer | 難搞的客人
+col find it difficult | 覺得很難
+syn hard; tough
+ant easy
+ex The Aussie accent was {difficult} at first. | 剛開始澳洲口音很難懂。 | 日常：聽力
+ex We had a {difficult} customer this morning. | 我們今天早上遇到一個難搞的客人。 | 工作：服務
+
+@ dig
+deck v7-1
+pos v.
+uk dɪɡ
+us dɪɡ
+zh 挖；挖掘
+en to make a hole in the ground
+pre —
+root —
+suf —
+ety 中古英文 diggen，可能來自古法文 diguer，來源不明。三態 dig-dug-dug。不拆。
+mem 三態 dig-dug-dug。dig in＝（開動）開吃吧！
+col dig a hole | 挖洞
+col dig up | 挖出來
+col dig in | 開動吧
+syn —
+ant fill
+ex We {dug} holes for the new trees all morning. | 我們整個早上都在挖洞種新樹。 | 工作：農場
+ex Dinner's ready — {dig} in! | 晚餐好了，開動吧！ | 日常：吃飯
+
+@ dinner
+deck v7-1
+pos n.
+uk ˈdɪn.ər
+us ˈdɪn.ɚ
+zh 晚餐；正餐
+en the main meal of the day, usually eaten in the evening
+pre —
+root —
+suf —
+ety 古法文 disner「吃飯」，一般認為來自通俗拉丁文 *disjejunare「停止禁食」＝早上第一餐；後來在英文變成一天的正餐。跟法文 déjeuner 同源。現代英文不拆。
+mem 澳洲很多人把晚餐叫 tea；dinner 也可能指中午的正餐（看地區）。
+col have dinner | 吃晚餐
+col cook dinner | 煮晚餐
+col dinner party | 晚餐聚會
+syn tea (澳)
+ant —
+ex What are we having for {dinner}? | 我們晚餐吃什麼？ | 日常：家裡
+ex My housemates and I cook {dinner} together on Fridays. | 我和室友星期五會一起煮晚餐。 | 日常：分租
+
+@ dirty
+deck v7-1
+pos adj.
+uk ˈdɜː.ti
+us ˈdɝː.t̬i
+zh 髒的
+en not clean
+pre —
+root dirt | 中古英文 drit（來自古北歐語 drit「糞便」）
+suf -y | 形容詞字尾
+ety dirt 原本拼作 drit，來自古北歐語，意思是「糞便」，後來字母換位變成 dirt，意思變成一般的「髒東西」。加 -y 成形容詞。
+mem dirt（髒東西）＋-y＝髒的。小心：dirty joke 是「黃色笑話」，說人 dirty 也可能變成「下流」的意思，形容東西髒就沒問題。
+col dirty dishes | 髒碗盤
+col dirty clothes | 髒衣服
+col get dirty | 弄髒
+syn filthy
+ant clean
+ex Please don't leave {dirty} dishes in the sink. | 請不要把髒碗盤留在水槽裡。 | 日常：分租
+ex Your shoes are {dirty}. Take them off at the door. | 你的鞋子很髒，在門口脫掉。 | 日常：家裡
+
+@ dish
+deck v7-1
+pos n.
+uk dɪʃ
+us dɪʃ
+zh 盤子；一道菜
+en a plate or bowl; food prepared in a particular way
+pre —
+root —
+suf —
+ety 古英文 disc「盤子」，來自拉丁文 discus「圓盤」。跟 desk、disc 同源。不拆。
+mem do the dishes＝洗碗；side dish＝配菜。
+col do the dishes | 洗碗
+col main dish | 主菜
+col side dish | 配菜
+syn plate; meal
+ant —
+ex It's your turn to do the {dishes}. | 輪到你洗碗了。 | 日常：分租
+ex Pad thai is my favourite {dish}. | 泰式炒河粉是我最喜歡的菜。 | 日常：吃飯
+
+@ do
+deck v7-1
+pos v.
+uk duː
+us duː
+zh 做；（助動詞）用在疑問句、否定句
+en to perform an action; used to make questions and negatives
+pre —
+root —
+suf —
+ety 古英文 dōn，日耳曼語系本土字，跟德文 tun 同源。三態 do-did-done。不拆。
+mem How do you do? 是很正式的問候；澳洲人更常說 How are you going?
+col do homework | 做功課
+col do the shopping | 採買
+col do your best | 盡力
+syn make; perform
+ant —
+ex What do you {do} for work? | 你做什麼工作？ | 日常：聊天
+ex I'll {do} the shopping after work. | 我下班後去採買。 | 日常：家裡
+
+@ dog
+deck v7-1
+pos n.
+uk dɒɡ
+us dɑːɡ
+zh 狗
+en an animal kept as a pet or for work
+pre —
+root —
+suf —
+ety 古英文 docga，來源不明（古英文本來的「狗」是 hund，就是後來的 hound）。不拆。
+mem walk the dog＝遛狗；dog-friendly＝可以帶狗的。
+col walk the dog | 遛狗
+col dog-friendly | 歡迎帶狗的
+col a working dog | 工作犬
+syn —
+ant —
+ex Can you walk the {dog} while I'm away? | 我不在的時候你可以幫忙遛狗嗎？ | 日常：寄宿
+ex This café is {dog}-friendly. | 這家咖啡店可以帶狗進去。 | 日常：咖啡店
+
+@ doll
+deck v7-1
+pos n.
+uk dɒl
+us dɑːl
+zh 洋娃娃；玩偶
+en a toy shaped like a small person
+pre —
+root —
+suf —
+ety 16 世紀出現，一般認為來自 Dorothy 的暱稱 Doll，後來指「女孩形狀的玩具」。不拆。
+mem 原本是女生名字 Dorothy 的小名。
+col a baby doll | 嬰兒娃娃
+col play with dolls | 玩洋娃娃
+col a rag doll | 布娃娃
+syn toy
+ant —
+ex My niece wants a {doll} for Christmas. | 我外甥女聖誕節想要一個洋娃娃。 | 日常：家人
+ex The shop sells handmade {dolls}. | 這家店賣手工娃娃。 | 日常：逛街
+
+@ dollar
+deck v7-1
+pos n.
+uk ˈdɒl.ər
+us ˈdɑː.lɚ
+zh 元（美元、澳幣等貨幣單位）
+en the unit of money used in Australia, the US and other countries
+pre —
+root —
+suf —
+ety 來自低地德語 daler，再往前是德文 Thaler，是 Joachimsthaler 的縮寫：16 世紀波希米亞的約阿希姆斯塔爾（Joachimsthal，意思是「約阿希姆山谷」）鑄造的銀幣。不拆。
+mem 澳洲錢：coin 有 5 角以下，1 元、2 元都是硬幣（gold coin）。
+col two dollars | 兩塊錢
+col a gold coin | （澳）一元或兩元硬幣
+col the Aussie dollar | 澳幣
+syn buck (口語)
+ant —
+ex It costs two {dollars} to use the locker. | 置物櫃要兩塊錢。 | 日常：游泳池
+ex The Aussie {dollar} went down this week. | 這週澳幣貶值了。 | 新聞：財經
