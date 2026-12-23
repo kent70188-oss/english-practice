@@ -132,10 +132,13 @@
     <section id="view-settings" class="page hidden">
       <header class="page-head"><h1>設定</h1></header>
       <div id="upd-status" class="upd-status hidden" role="status"></div>
+      <div class="setting-list web-only" id="upd-box" hidden>
+        <div class="setting"><div><b id="upd-now">目前版本</b><p>打開或切回 App 時會自動檢查並更新，不用關掉重開。<span id="upd-check-msg"></span></p></div><button class="btn subtle" id="upd-check">檢查更新</button></div>
+      </div>
       <h2 class="group-title">匯入書籍</h2>
       <div class="setting-list">
-        <div class="setting"><div><b>匯入英文原文書</b><p>txt、epub、pdf、html、md 都可以，會自動翻成繁體中文，放在「閱讀 → 經典好書 → 自己上傳」。想要更準，用 <a href="https://claude.ai/artifact/2DrH3sN7hnGBRoePPRAQnU" target="_blank" rel="noopener">AI 書籍翻譯</a>（自己的 Claude 帳號）翻好、匯出，再從這裡匯入。</p></div>
-          <button class="btn accent" data-setimport>＋ 匯入書籍</button><input type="file" id="set-bkfile" accept=".txt,.md,.epub,.pdf,.html,.htm,.xhtml,.json,application/json,text/plain,application/epub+zip,application/pdf,text/html" hidden></div>
+        <div class="setting"><div><b>匯入英文原文書</b><p>可以一次選很多本。txt、epub、pdf、html、md 都可以，會自動翻成繁體中文，放在「閱讀 → 經典好書 → 自己上傳」。想要更準，用 <a href="https://claude.ai/artifact/2DrH3sN7hnGBRoePPRAQnU" target="_blank" rel="noopener">AI 書籍翻譯</a>（自己的 Claude 帳號）翻好、匯出，再從這裡匯入。</p></div>
+          <button class="btn accent" data-setimport>＋ 匯入書籍</button><input type="file" id="set-bkfile" multiple accept=".txt,.md,.epub,.pdf,.html,.htm,.xhtml,.json,application/json,text/plain,application/epub+zip,application/pdf,text/html" hidden></div>
         <p class="muted set-imp-msg" id="set-imp-msg"></p>
       </div>
       <h2 class="group-title desk-only">全部資料下載</h2>

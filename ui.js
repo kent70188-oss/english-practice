@@ -344,6 +344,8 @@ export function remapSeen(prefix, map) {
   for (const [n, l] of Object.entries(now)) if (l.every(Boolean)) s[prefix + n] = Math.max(...l);
   try { localStorage.setItem('ep-seen', JSON.stringify(s)); } catch {}
 }
+// 正在打字，或有寫到一半的字
+export const isTyping = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') || [...document.querySelectorAll('textarea')].some((t) => t.offsetParent && t.value.trim());
 // 播放到 90% 以上或播完，就算看完／聽完
 export function trackDone(media, key) {
   if (!media || !key) return;

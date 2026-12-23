@@ -315,3 +315,4 @@ Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Mid
 - **匯入書籍的分章**：`bookfile.js` 的 `falseHeads`／`regroup` 判斷單獨的數字是不是章名；規則改了要把 `mybooks.js` 的 `SPLIT` 加 1，手機裡已匯入的書才會重新整理一次。測試 `_mybooks2.mjs`。
 - **匯入書籍的翻譯速度**：手機鎖屏或切走時網頁會被暫停，翻譯一定會停；`focusBook()` 用 wakeLock 讓螢幕亮著。瓶頸是免費 Google 翻譯的連線次數，所以一批 3500 字元、行數對不上就對半分；不要改成同時開很多連線，會被擋更久。
 - **手機版換新版（曾經讓使用者黑屏）**：`web_sw.js` 裝好後等 App 關掉才換；`activate` 裡不可做慢的事（刪快取），舊檔等新版回報 `ep-ready` 才刪；`web_swreg.js` 發現程式沒載入會清 App 暫存重開。改這幾個檔一定要跑 `_upgrade.mjs <舊版> <新版>` 和 `_faststart.mjs`。
+- **手機版版本號**：`build_web.py` 自動算（3.9.第幾版，記在根目錄 `bridge.js`，內容有變才加 1），不用手動改。自動換版在 `renderer/webupdate.js`；新增會被打斷的功能時，記得加進 `app.js` 的 `safe()`。測試 `_autoupdate.mjs`。

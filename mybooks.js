@@ -3,7 +3,7 @@
 // 另外：所有書（包括內建的經典好書）的翻譯都可以自己校正，校正存在 kv「bkfix」（會跟著備份）。
 
 import { readBook, titleParts, applyNames, suspicious, tidyZh, BAD, norm, cjk, regroup } from './bookfile.js';
-import { remapSeen } from './ui.js';
+import { remapSeen, isSeen, markSeen } from './ui.js';
 
 let api = null, pdfjs = null;
 export function initMyBooks(a, p) { api = a; pdfjs = p; }
@@ -86,8 +86,64 @@ async function fixSplit(id) {
     if (m) { Object.assign(p, { ch: m[0], line: (p.line || 0) + m[1] }); if (p.line >= 400) (p.ch += Math.floor(p.line / 400)), (p.line %= 400); localStorage.setItem('ep-books', JSON.stringify(a)); }
   } catch {}
 }
+// 內文的指紋（只看英文字母，不管分章、數字、書名）：一樣就是同一本書
+function sigOf(chs) {
+  let a = 0x811c9dc5, b = 0x9e3779b9, n = 0;
+  for (const c of chs) for (const l of c?.lines || []) for (const x of l.en.toLowerCase()) if (x >= 'a' && x <= 'z') { const k = x.charCodeAt(0); a = Math.imul(a ^ k, 16777619); b = Math.imul(b ^ k, 2654435761) + n | 0; n++; }
+  return n ? `${n}-${(a >>> 0).toString(36)}-${(b >>> 0).toString(36)}` : '';
+}
 let fixing = null;
-const fixAll = () => (fixing ||= (async () => { for (const b of await idbAll()) if (b.split !== SPLIT) await fixSplit(b.id).catch(() => {}); })().catch(() => {}));
+const fixAll = () => (fixing ||= (async () => {
+  for (const b of await idbAll()) {
+    if (b.split !== SPLIT) await fixSplit(b.id).catch(() => {});
+    if (b.sig === undefined) try {
+      const now = (await idbAll()).find((x) => x.id === b.id), chs = [];
+      for (const c of now?.chapters || []) chs.push(await idbGetCh(`${b.id}/${c.n}`));
+      await modify('books', b.id, (x) => { x.sig = sigOf(chs); });
+    } catch {}
+  }
+})().catch(() => {}));
+// 重複匯入的書：[[要留的, 重複的…], …]。留最近在讀的，其次翻得多的
+const posAll = () => { try { return JSON.parse(localStorage.getItem('ep-books') || '{}'); } catch { return {}; } };
+export function dupeBooks() {
+  const by = {}, pos = posAll(), got = (b) => b.chapters.reduce((a, c) => a + c.done * c.lines, 0);
+  for (const b of myCached()) if (b.sig) (by[b.sig] ||= []).push(b);
+  return Object.values(by).filter((g) => g.length > 1).map((g) => g.sort((a, b) => (pos[b.id]?.t || 0) - (pos[a.id]?.t || 0) || got(b) - got(a)));
+}
+// 合併成一本：翻好的、自己校正的、譯名、書架、看過的章都併到留下的那本，再刪掉重複的
+export async function mergeDupes() {
+  await listMy();
+  let n = 0;
+  for (const [keep, ...rest] of dupeBooks()) {
+    const zh = new Map(), names = [...(keep.names || [])];
+    for (const b of rest) {
+      for (const c of b.chapters) for (const l of (await idbGetCh(`${b.id}/${c.n}`))?.lines || []) if (l.zh && (!zh.has(l.en) || (l.fixed && !zh.get(l.en).fixed))) zh.set(l.en, l);
+      for (const x of b.names || []) if (!names.some((y) => y.en === x.en)) names.push(x);
+    }
+    for (const c of keep.chapters) {
+      const d = await modify('ch', `${keep.id}/${c.n}`, (x) => x.lines.forEach((l) => {
+        const o = zh.get(l.en);
+        if (o && !l.fixed && (o.fixed || !l.zh)) { l.zh = o.zh; delete l.fail; if (o.fixed) l.fixed = true; }
+      }));
+      if (d) await setDone(keep.id, c.n, d);
+    }
+    const ren = !keep.renamed && rest.find((b) => b.renamed);
+    await modify('books', keep.id, (x) => { x.names = names; });
+    if (ren) await renameMy(keep.id, ren.zh, ren.author);
+    try {
+      const pos = posAll(), fav = JSON.parse(localStorage.getItem('ep-bk-fav') || '[]'), ids = rest.map((b) => b.id);
+      for (const b of rest) {
+        if (b.chapters.length === keep.chapters.length) for (const c of b.chapters) if (isSeen(`bk:${b.id}:${c.n}`)) markSeen(`bk:${keep.id}:${c.n}`);
+        delete pos[b.id];
+      }
+      localStorage.setItem('ep-books', JSON.stringify(pos));
+      if (fav.some((i) => ids.includes(i))) localStorage.setItem('ep-bk-fav', JSON.stringify([...new Set(fav.map((i) => (ids.includes(i) ? keep.id : i)))]));
+      if (ids.includes(focus)) focusBook(keep.id);
+    } catch {}
+    for (const b of rest) { await deleteMy(b.id); n++; }
+  }
+  return n;
+}
 let CACHE = null;
 export async function listMy() {
   await fixAll();
@@ -125,9 +181,14 @@ export async function renameMy(id, name, author) {
 }
 const fire = (detail) => window.dispatchEvent(new CustomEvent('ep-mybooks', { detail }));
 
+let again = false; // 剛剛匯入的檔案，書架裡已經有了
+export const wasDup = () => again;
 export async function importFile(file, onStep = () => {}) {
+  again = false;
   if (/\.json$/i.test(file.name)) return importTranslated(file);
   const { title, author, chapters: out, words } = await readBook(file, { pdfjs, onStep });
+  const chs = regroup(out, title)?.chapters || out, sig = sigOf(chs), had = sig && (await listMy()).find((b) => b.sig === sig);
+  if (had) { again = true; return had.id; } // 已經有這本了：不再存一份
   const id = 'my-' + Date.now().toString(36);
   onStep('存進這台裝置…');
   await saveBook({ id, title, author, desc: `自己上傳的書（${file.name}，約 ${words.toLocaleString()} 字）。只存在這台裝置；中文是自動翻譯，讀的時候點句子可以自己修改。` }, out);
@@ -141,7 +202,7 @@ async function saveBook(meta, chs) {
     await tx('ch', 'readwrite', (s) => chs.forEach((c, i) => s.put({ title: c.title, zh_title: c.zh_title || '', lines: c.lines }, `${id}/${i + 1}`)));
     await idbPutBook({
       my: true, qc: QC, split: SPLIT, added: Date.now(), zh: meta.title, level: '', region: '', kind: '我上傳的書', ...meta, author: meta.author || '自己上傳',
-      chapters: chMeta(chs),
+      sig: sigOf(chs), chapters: chMeta(chs),
     });
   } catch { throw new Error('存不下這本書，請先清出一些裝置空間'); }
   await listMy();

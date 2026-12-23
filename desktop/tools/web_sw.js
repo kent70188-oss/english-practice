@@ -3,6 +3,7 @@
 // 2. 看過的資料（考卷、逐字稿…）會順便存一份；「設定 → 離線使用」可以一次下載字典、發音、考卷
 // 3. 下載的音檔（單字發音、例句、Podcast 集數）沒網路時從手機播放，也支援拖動進度條（分段讀取）
 const BUILD = '__BUILD__';
+const VER = '__VER__';
 const APP = 'ep-app-' + BUILD; // App 本身（每次更新換新的）
 const DATA = 'ep-data'; // 看過的資料
 const OFF = 'ep-offline'; // 使用者下載的離線資料
@@ -33,7 +34,7 @@ async function install() {
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     try { await install(); } catch (err) { await caches.delete(APP); throw err; }
-    // 裝好先等著，App 關掉再開才換：畫面載到一半就換，新舊程式會混在一起、整個打不開。
+    // 裝好先等著，畫面會挑安全的時候叫它換（renderer/webupdate.js），不然就等 App 關掉再開：畫面載到一半就換，新舊程式會混在一起、整個打不開。
     // （很舊的版本不會回報「開好了」，直接換過去）
     for (const k of await caches.keys()) if (k.startsWith('ep-app-') && k !== APP) {
       const r = await (await caches.open(k)).match('sw-reg.js');
@@ -46,6 +47,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
 self.addEventListener('message', (e) => {
   if (e.data === 'ep-skip') self.skipWaiting();
+  if (e.data === 'ep-ver') e.ports[0]?.postMessage(VER);
   // 新版真的打開了，才刪舊版的檔案
   if (e.data === 'ep-ready' && self.registration.active?.scriptURL && !self.registration.waiting && !self.registration.installing) e.waitUntil((async () => {
     if (!(await (await caches.open(APP)).match('./'))) return;

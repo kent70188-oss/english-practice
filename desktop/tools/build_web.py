@@ -23,7 +23,7 @@ for item in (ROOT / "renderer").iterdir():
         shutil.copyfile(item, dst)
 import time as _t
 stamp = _t.strftime("%m/%d %H:%M", _t.localtime(_t.time() + 8 * 3600 - (-_t.timezone if _t.localtime().tm_isdst == 0 else -_t.altzone)))  # 台灣時間
-(out / "bridge.js").write_text((ROOT / "tools" / "bridge_web.js").read_text("utf-8").replace("__VERSION__", f"{VERSION}（手機版 {stamp} 更新）"), "utf-8")
+(out / "bridge.js").write_text((ROOT / "tools" / "bridge_web.js").read_text("utf-8"), "utf-8")
 shutil.copyfile(ROOT / "tools" / "web.css", out / "web.css")
 shutil.copyfile(ROOT / "tools" / "web_sw.js", out / "sw.js")
 shutil.copyfile(ROOT / "tools" / "web.js", out / "web.js")
@@ -90,9 +90,19 @@ shutil.copyfile(ROOT / "tools" / "web_offline.js", out / "web_offline.js")
 import hashlib as _h, json as _j
 _files = sorted(str(p.relative_to(out)).replace("\\", "/") for p in out.rglob("*") if p.is_file() and p.parts[len(out.parts)] not in ("data",) and p.name not in ("sw.js", ".nojekyll") and p.suffix != ".map")
 _files = ["./"] + _files
+# 版本：3.9.第幾版。內容有變才加 1；上一版的號碼記在倉庫根目錄的 bridge.js（重複建置不會一直加）
+_core = _h.sha1(b"".join((out / f).read_bytes() for f in _files[1:])).hexdigest()[:10]
+_old = (ROOT.parent / "bridge.js").read_text("utf-8") if (ROOT.parent / "bridge.js").exists() else ""
+_m = re.search(r"const VERSION = '\d+\.\d+\.(\d+)（手機版 ([^）]*) 更新）'; // (\w{10})", _old)
+_n, _stamp = (int(_m[1]), _m[2]) if _m and _m[3] == _core else ((int(_m[1]) if _m else 132) + 1, stamp)
+_ver = ".".join(VERSION.split(".")[:2]) + f".{_n}"
+_b = (out / "bridge.js").read_text("utf-8")
+assert _b.count("const VERSION = '__VERSION__';") == 1
+(out / "bridge.js").write_text(_b.replace("const VERSION = '__VERSION__';", f"const VERSION = '{_ver}（手機版 {_stamp} 更新）'; // {_core}"), "utf-8")
 _hash = _h.sha1(b"".join((out / f).read_bytes() for f in _files[1:])).hexdigest()[:10]
 _files = [[f, _h.sha1((out / ("index.html" if f == "./" else f)).read_bytes()).hexdigest()[:10]] for f in _files]
-_sw = (ROOT / "tools" / "web_sw.js").read_text("utf-8").replace("__BUILD__", _hash).replace("/*APP_FILES*/[]", _j.dumps(_files, ensure_ascii=False))
+_sw = (ROOT / "tools" / "web_sw.js").read_text("utf-8").replace("__BUILD__", _hash).replace("__VER__", _ver).replace("/*APP_FILES*/[]", _j.dumps(_files, ensure_ascii=False))
 (out / "sw.js").write_text(_sw, "utf-8")
 print("離線：App 檔案", len(_files), "個")
+print("版本", _ver)
 print("ok", out)

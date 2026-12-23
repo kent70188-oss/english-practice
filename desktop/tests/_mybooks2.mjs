@@ -201,6 +201,23 @@ eq('每一句都還在', v.ch.flatMap((c) => c.lines).filter((l) => / line /.tes
 eq('看過的記號', at.s, ['bk:my-old1:1']);
 await page.reload(); await page.waitForTimeout(1200); eq('不會重複整理', (await book('my-old1')).chapters.length, 3);
 
+// 重複匯入：同一本不再多一份；以前已經重複的，按一下合併，翻譯、校正、位置都保留
+const dupTxt = '# One\n\nThe grey cat sat by the door. It looked at the rain.\n\n# Two\n\nNobody came home that night. The cat slept alone.';
+const k1 = await imp('dup.txt', dupTxt), nb = () => page.evaluate(() => import('./mybooks.js').then((m) => m.listMy()).then((l) => l.length)), n1 = await nb();
+await until(k1, allDone);
+const k2 = await imp('other name.txt', dupTxt);
+eq('同一本不會再多一份', [k2 === k1, await nb(), /已經匯入過/.test(await page.evaluate(() => document.querySelector('#set-imp-msg').textContent))], [true, n1, true]);
+await page.evaluate((id) => new Promise((ok) => { const r = indexedDB.open('ep-mybooks', 1); r.onsuccess = () => { const t = r.result.transaction(['books', 'ch'], 'readwrite'), B = t.objectStore('books'), C = t.objectStore('ch'); B.get(id).onsuccess = (e) => { const x = e.target.result; delete x.sig; B.put(x); B.put({ ...x, id: 'my-twin', renamed: true, title: '灰貓', zh: '灰貓', added: 5 }); }; for (const n of [1, 2]) C.get(`${id}/${n}`).onsuccess = (e) => { const d = e.target.result; if (n === 1) { const m = structuredClone(d); m.lines[0].zh = ''; C.put(m, `${id}/1`); } if (n === 2) { d.lines[1].zh = '貓自己睡了。'; d.lines[1].fixed = true; } C.put(d, `my-twin/${n}`); }; t.oncomplete = () => { r.result.close(); localStorage.setItem('ep-books', JSON.stringify({ [id]: { ch: 2, line: 1, t: 9 } })); localStorage.setItem('ep-bk-fav', '["my-twin"]'); localStorage.setItem('ep-seen', JSON.stringify({ 'bk:my-twin:1': 3 })); ok(); }; }; }), k1);
+await page.reload(); await page.waitForTimeout(2000);
+await page.evaluate(() => { document.querySelector('button[data-tab=read]').click(); document.querySelector('[data-rf="books"]').click(); }); await page.waitForSelector('[data-bkmerge]');
+if (process.env.SHOT2) await page.screenshot({ path: process.env.SHOT2 });
+eq('書單提醒重複', await nb(), n1 + 1);
+await page.click('[data-bkmerge]'); await page.waitForFunction(() => !document.querySelector('[data-bkmerge]'), null, { timeout: 8000 });
+v = await book(k1);
+eq('合併成一本，留正在讀的', [await nb(), await book('my-twin'), v.zh], [n1, undefined, '灰貓']);
+eq('翻譯補上、校正保留', [/[一-鿿]/.test(v.ch[0].lines[0].zh), v.ch[1].lines[1].zh, v.ch[1].lines[1].fixed], [true, '貓自己睡了。', true]);
+eq('位置、書架、看過的章', await page.evaluate((id) => [JSON.parse(localStorage.getItem('ep-books'))[id].ch, JSON.parse(localStorage.getItem('ep-bk-fav')).join() === id, !!JSON.parse(localStorage.getItem('ep-seen'))[`bk:${id}:1`]], k1), [2, true, true]);
+
 // 翻到一半刪掉，不會又跑回來
 delay = 800;
 const del = await imp('d.txt', 'She went home. '.repeat(200));

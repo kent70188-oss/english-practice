@@ -27,13 +27,14 @@ import { renderWords } from './words.js';
 import { renderLessons } from './lessons.js';
 import { TAB_IN, titleTabs } from './titletabs.js';
 import { drawUpdates } from './updates.js';
+import { initWebUpdate } from './webupdate.js';
 import { initNowPlaying } from './nowplaying.js';
 import { quoteHtml, quoteClick } from './quotes.js';
 import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
 import { weekReport } from './v7000.js';
 import { renderSpace, homeNewsCard, wsToday, wsStart } from './wordspace.js';
-import { initMyBooks, isMy, listMy, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate, translateFirst, redoChapter, bookNames, saveNames, myBusy, exportBook, renameMy, focusBook, myState, retryNow } from './mybooks.js';
+import { initMyBooks, isMy, listMy, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate, translateFirst, redoChapter, bookNames, saveNames, myBusy, exportBook, renameMy, focusBook, myState, retryNow, dupeBooks, mergeDupes, wasDup } from './mybooks.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
 const PDF_OPTS = {
@@ -1186,6 +1187,12 @@ function bkProgHtml(b) {
     <button class="btn ${s.focus ? 'subtle' : 'primary'}" data-bkfocus="${s.focus ? 0 : 1}">${s.focus ? '停止一次翻完' : '一次翻完這本'}</button>${s.wait ? '<button class="btn subtle" data-bkretry>現在再試一次</button>' : ''}
     <small>手機鎖起來或切到別的 App 時，翻譯會暫停。</small></div>`;
 }
+// 重複匯入的書：書單和那本書的頁面上提醒，按一下合併
+function bkDupeHtml(id) {
+  const g = dupeBooks().filter((x) => !id || x.some((b) => b.id === id));
+  if (!g.length) return '';
+  return `<div class="bk-prog"><p>${g.map((x) => `「${esc(x[0].zh)}」匯入了 ${x.length} 次，內容一樣。`).join('<br>')}</p><button class="btn primary" data-bkmerge>合併，只留一本</button><small>翻好的中文、你改過的句子和讀到的位置都會保留。</small></div>`;
+}
 async function renderBooks(box, chips) {
   if (!BK.idx && !BK.err) {
     box.innerHTML = `${chips}<p class="muted">讀取書單中…</p>`;
@@ -1198,12 +1205,12 @@ async function renderBooks(box, chips) {
   const pos = bookPos();
   let html;
   if (!BK.book) {
-    html = BK.err ? `<p class="muted">${esc(BK.err)}</p>` : bkListHtml(books);
+    html = BK.err ? `<p class="muted">${esc(BK.err)}</p>` : bkDupeHtml() + bkListHtml(books);
   } else if (!BK.ch) {
     const b = BK.book;
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← 書目</button></div>
       <h2 class="bk-h">${esc(b.zh)}<small>${b.my && b.title === b.zh ? '' : `${esc(b.title)}｜`}${esc(b.author)}</small></h2><p class="muted">${esc(b.desc)}</p>
-      ${b.my ? `<div id="bk-prog">${bkProgHtml(b)}</div><div class="bk-acts"><button class="btn subtle" data-bkrename>✏️ 改書名</button><button class="btn subtle" data-bknames>👤 人名對照</button>${window.EP_WEB ? '<button class="btn subtle" data-bkexport>⬇️ 匯出這本書</button>' : ''}<button class="btn subtle" data-bkdel>🗑️ 刪除這本書</button></div><div id="bk-names"></div>` : ''}
+      ${b.my ? `${bkDupeHtml(b.id)}<div id="bk-prog">${bkProgHtml(b)}</div><div class="bk-acts"><button class="btn subtle" data-bkrename>✏️ 改書名</button><button class="btn subtle" data-bknames>👤 人名對照</button>${window.EP_WEB ? '<button class="btn subtle" data-bkexport>⬇️ 匯出這本書</button>' : ''}<button class="btn subtle" data-bkdel>🗑️ 刪除這本書</button></div><div id="bk-names"></div>` : ''}
       <button class="btn subtle sm bk-fav${bkFavs().includes(b.id) ? ' on' : ''}" data-bkfav aria-pressed="${bkFavs().includes(b.id)}">${bkFavs().includes(b.id) ? '★ 已放進我的書架' : '☆ 放進我的書架'}</button>
       ${(() => {
         const at = pos[b.id], c = at?.ch && b.chapters.find((x) => x.n === at.ch);
@@ -1244,17 +1251,22 @@ async function renderBooks(box, chips) {
 document.addEventListener('click', (e) => { if (e.target.closest('[data-setimport]')) $('#set-bkfile')?.click(); if (e.target.closest('[data-setopen]')) { const id = e.target.closest('[data-setopen]').dataset.setopen; showTab('read'); $('[data-rf="books"]')?.click(); BK.ch = null; BK.book = myCached().find((b) => b.id === id) || null; bkSetFilt({ group: '自己上傳', kind: '' }); renderRead(); bkTop(); } });
 document.addEventListener('change', async (e) => {
   if (e.target.id !== 'set-bkfile') return;
-  const f = e.target.files?.[0];
+  const fs = [...(e.target.files || [])];
   e.target.value = '';
-  if (!f) return;
-  const btn = $('[data-setimport]'), msg = $('#set-imp-msg');
-  btn.disabled = true;
-  try {
-    const id = await importFile(f, (t) => { btn.textContent = t; });
-    const b = myCached().find((x) => x.id === id);
-    msg.innerHTML = `已匯入「${esc(b?.zh || f.name)}」，${b?.chapters.every((c) => c.done === 1) ? '中文已經翻好。' : '正在背景翻成中文。'}<button class="btn subtle sm" data-setopen="${esc(id)}">去讀這本書</button>`;
-  } catch (err) { msg.textContent = '匯入失敗：' + errMsg(err); }
-  btn.disabled = false; btn.textContent = '＋ 匯入書籍';
+  if (!fs.length) return;
+  const btn = $('[data-setimport]'), msg = $('#set-imp-msg'), many = fs.length > 1, rows = [];
+  btn.disabled = BK.importing = true;
+  msg.textContent = '';
+  // 一本一本來：有一本讀不了，其他的照樣匯入
+  for (const [i, f] of fs.entries()) {
+    try {
+      const id = await importFile(f, (t) => { btn.textContent = many ? `第 ${i + 1}/${fs.length} 本　${t}` : t; });
+      const b = myCached().find((x) => x.id === id), name = esc(b?.zh || f.name);
+      rows.push(`<div class="set-imp-row"><span>${wasDup() ? `「${name}」已經匯入過了，沒有重複加入。` : `已匯入「${name}」，${b?.chapters.every((c) => c.done === 1) ? '中文已經翻好。' : '正在背景翻成中文。'}`}</span><button class="btn subtle" data-setopen="${esc(id)}">去讀這本書</button></div>`);
+    } catch (err) { rows.push(`<div class="set-imp-row"><span>${many ? `「${esc(f.name)}」` : ''}匯入失敗：${esc(errMsg(err))}</span></div>`); }
+    msg.innerHTML = rows.join('');
+  }
+  btn.disabled = BK.importing = false; btn.textContent = '＋ 匯入書籍';
 });
 // 自己上傳的書翻譯有進度：書單或書的頁面上就更新（讀章節時不重畫，免得跳掉）
 let myTimer = 0;
@@ -1404,6 +1416,14 @@ async function bookClick(e) {
   const fo = e.target.closest('[data-bkfocus]');
   if (fo) return focusBook(fo.dataset.bkfocus === '1' ? BK.book.id : null);
   if (e.target.closest('[data-bkretry]')) return retryNow();
+  const mg = e.target.closest('[data-bkmerge]');
+  if (mg) {
+    mg.disabled = true; mg.textContent = '合併中…';
+    const twin = BK.book && dupeBooks().find((g) => g.some((b) => b.id === BK.book.id))?.[0].id;
+    try { await mergeDupes(); } catch (err) { mg.disabled = false; mg.textContent = '合併，只留一本'; return toastError?.('合併失敗：' + errMsg(err)); }
+    if (BK.book) BK.book = myCached().find((b) => b.id === (twin || BK.book.id)) || null;
+    renderRead(); return bkTop();
+  }
   if (e.target.closest('[data-bkrename]')) {
     const box = $('#bk-names'), b = BK.book;
     if ($('#bk-newname')) { box.innerHTML = ''; return; }
@@ -3987,6 +4007,28 @@ document.addEventListener('keydown', (e) => {
   } catch {}
   initWrong({ openPaper, updateBadges });
   showTab(tabbed ? curTab : 'home');
+  if (window.EP_WEB) {
+    const v = String((await api.getAppInfo()).version || '').split('（');
+    $('#upd-box').hidden = false;
+    $('#upd-now').textContent = `目前版本 v${v[0]}${v[1] ? `（${v[1].replace(/^手機版 |）$/g, '')}）` : ''}`;
+    initWebUpdate(v[0], {
+      where: () => ({ tab: curTab, ...(curTab === 'read' && R.feed === 'books' && BK.book ? { book: BK.book.id, ch: BK.ch?.n } : {}) }),
+      // 作答、播放、朗讀、匯入、「一次翻完」時不要重新整理；其他頁（單字練習、教學…）只給按鈕
+      safe: () => ['home', 'library', 'settings', 'read'].includes(curTab) && !state.cur && !BK.importing && !BK.reading && !window.speechSynthesis?.speaking
+        && !document.querySelector('dialog[open], .bk-rename, .bk-name, #mini-player:not(.hidden)') && ![...document.querySelectorAll('audio,video')].some((m) => !m.paused) && !myCached().some((b) => myState(b).focus),
+      go: async (at) => {
+        if (tabbed && curTab !== 'home') return;
+        if (at.tab !== 'home' && PAGES.includes(at.tab)) showTab(at.tab, { fromBack: true });
+        if (!at.book) return;
+        R.feed = 'books';
+        try { if (!BK.idx) BK.idx = await bookJSON('index.json'); } catch {}
+        const b = [...(await listMy()), ...(BK.idx?.books || [])].find((x) => x.id === at.book);
+        if (!b || curTab !== 'read') return;
+        BK.book = b; BK.ch = null;
+        if (b.chapters.some((c) => c.n === at.ch)) bookOpen(at.ch); else renderRead();
+      },
+    }).catch(() => {});
+  }
   // 題庫索引：背景掃描所有考卷，找單字出現在哪一題（已掃描過的會跳過）
   loadCorpus().then(() => setTimeout(() => scanAll().catch(() => {}), 4000));
   // 新版加了新的考試（統測、警專、英文檢定）：舊的題庫清單沒有，就在背景自動更新一次
@@ -4045,9 +4087,6 @@ prefetchVideos();
 
 // 手機最上面的 App 名稱列：版本、能不能離線用
 (async () => {
-  const ver = $('#appbar-ver');
-  for (let i = 0; i < 100 && !api?.getAppInfo; i++) await new Promise((r) => setTimeout(r, 100));
-  try { const info = await api.getAppInfo(); if (ver) ver.textContent = 'v' + String(info.version || '').split('.').slice(0, 2).join('.'); } catch {}
   const st = $('#appbar-st');
   const paint = () => {
     if (!st) return;
