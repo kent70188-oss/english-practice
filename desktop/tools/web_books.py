@@ -328,6 +328,26 @@ BOOKS = [
     ("ivanhoe", 82, "Ivanhoe", "撒克遜英雄傳（艾凡赫）", "Walter Scott（1819）", "高級", "十二世紀英格蘭，撒克遜騎士艾凡赫從十字軍回來，捲入比武大會、圍城和獅心王理查的歸來，羅賓漢也登場。"),
     ("woman-white", 583, "The Woman in White", "白衣女人", "Wilkie Collins（1860）", "高級", "繪畫老師深夜在路上遇到一個穿白衣、剛從瘋人院逃出的女子，從此捲進一樁換身分、奪家產的陰謀。維多利亞時代懸疑小說的代表作。"),
     ("pollyanna", 1450, "Pollyanna", "少女波麗安娜", "Eleanor H. Porter（1913）", "初中級", "孤女波麗安娜搬去和嚴厲的姨媽住，用父親教她的「開心遊戲」在每件事裡找值得高興的地方，慢慢改變了整個小鎮。"),
+    ("kidnapped", 421, "Kidnapped", "綁架（誘拐）", "Robert Louis Stevenson（1886）", "中高級", "十七歲的大衛被貪心的叔叔賣上船，逃到蘇格蘭高地，跟流亡的艾倫一起躲避追捕。《金銀島》作者的冒險小說。"),
+    ("zenda", 95, "The Prisoner of Zenda", "古堡藏龍（曾達的囚徒）", "Anthony Hope（1894）", "中級", "英國紳士長得跟小國國王一模一樣，國王被綁架後，他只好假扮國王上場加冕，還愛上了公主。"),
+    ("silas-marner", 550, "Silas Marner", "織工馬南傳", "George Eliot（1861）", "中高級", "被誣陷、孤獨守著金幣的織工，金子被偷後，一個小女孩走進他家，讓他重新回到人群。篇幅不長的經典。"),
+    ("north-south", 4276, "North and South", "北與南", "Elizabeth Gaskell（1855）", "高級", "南英格蘭牧師的女兒搬到北方工業城，跟工廠老闆桑頓從互看不順眼到相知，也寫出工人罷工和貧富對立。"),
+    ("scarlet-pimpernel", 60, "The Scarlet Pimpernel", "紅花俠", "Baroness Orczy（1905）", "中級", "法國大革命恐怖時期，神秘的「紅花俠」一次次把貴族救出斷頭台，他平常卻是倫敦社交圈裡看起來最無用的紈褲子弟。"),
+    ("last-mohicans", 940, "The Last of the Mohicans", "最後的摩希根人", "James Fenimore Cooper（1826）", "高級", "英法在北美打仗的年代，獵人鷹眼和摩希根父子護送兩姊妹穿越森林，一路遭遇伏擊和追殺。"),
+    ("hard-times", 786, "Hard Times", "艱難時世", "Charles Dickens（1854）", "中高級", "工業城裡只講「事實」的校長和工廠主，把孩子教成只會計算的人。狄更斯篇幅最短的長篇，批評功利主義。"),
+    ("vanity-fair", 599, "Vanity Fair", "浮華世界", "William Makepeace Thackeray（1848）", "高級", "聰明又不擇手段的貝琪和善良的艾蜜莉亞，在拿破崙戰爭時代的英國上流社會一路往上爬、往下掉。副題是「沒有英雄的小說」。"),
+    ("anne-avonlea", 47, "Anne of Avonlea", "艾凡里的安妮", "L. M. Montgomery（1909）", "初中級", "《清秀佳人》續集：十六歲的安妮在村裡當老師，照顧一對雙胞胎，還辦了「村莊改進會」。"),
+    ("ivan-ilych", 943, "The Death of Ivan Ilych", "伊凡・伊里奇之死", "Leo Tolstoy（Louise、Aylmer Maude 英譯）", "中高級", "一個循規蹈矩、事業順利的法官得了怪病，在臨終前才開始問自己這一生到底活得對不對。托爾斯泰的中篇名作。"),
+    ("pilgrims-progress", 131, "The Pilgrim's Progress", "天路歷程", "John Bunyan（1678）", "中高級", "基督徒背著重擔離開「毀滅城」，經過灰心沼、浮華市、疑惑堡走向天城。英文影響最大的寓言之一，很多片語從這本來。"),
+    ("utopia", 2130, "Utopia", "烏托邦", "Thomas More（Gilbert Burnet 英譯）", "高級", "1516 年摩爾虛構一座沒有私有財產的島國，藉此批評當時的英國社會。「烏托邦」這個字就是從這本書來的。"),
+    ("emerson-essays", 2944, "Essays: First Series", "愛默生散文集（第一輯）", "Ralph Waldo Emerson（1841）", "高級", "收錄〈自立〉〈補償〉〈友誼〉〈愛〉等名篇，美國超驗主義的代表作，很多常被引用的英文名言出自這裡。"),
+    ("darwin-emotions", 1227, "The Expression of the Emotions in Man and Animals", "人類和動物的表情", "Charles Darwin（1872）", "高級", "達爾文比較人、猴子、狗、貓怎麼表現害怕、生氣、高興和害羞，是研究表情與情緒的先驅著作。"),
+    ("hedda-gabler", 4093, "Hedda Gabler", "海達・蓋柏樂", "Henrik Ibsen（Edmund Gosse、William Archer 英譯）", "中高級", "將軍的女兒海達嫁給平庸的學者，度完蜜月回家就覺得人生無聊透頂，開始操弄身邊每一個人。易卜生最有名的劇本之一。"),
+    ("ideal-husband", 885, "An Ideal Husband", "理想丈夫", "Oscar Wilde（1895）", "中級", "前途光明的政治家被人拿年輕時出賣內線消息的信勒索，王爾德用一貫的機智對白寫婚姻、名聲和原諒。"),
+    ("ancient-mariner", 151, "The Rime of the Ancient Mariner", "古舟子詠", "Samuel Taylor Coleridge（1798）", "中高級", "老水手射死一隻信天翁，整船的人因此遭殃。英國浪漫主義長詩，albatross around one's neck（甩不掉的負擔）就是從這首詩來的。"),
+    ("eminent-victorians", 2447, "Eminent Victorians", "維多利亞時代名人傳", "Lytton Strachey（1918）", "高級", "用辛辣幽默的筆法寫南丁格爾、紅衣主教曼寧、教育家阿諾德和戈登將軍四個人，開創了現代傳記的寫法。"),
+    ("ovid-art-love", 47677, "Ars Amatoria; or, The Art of Love", "愛的藝術（18+）", "Ovid（Henry T. Riley 英譯，1885）", "高級", "古羅馬詩人奧維德寫給成年男女的戀愛指南：去哪裡認識人、怎麼追求、怎麼維持感情，語氣輕佻幽默，當年還讓他被皇帝流放。"),
+    ("ovid-amores", 47676, "The Amores, or Amours", "戀歌（18+）", "Ovid（Henry T. Riley 英譯，1885）", "高級", "奧維德年輕時的情詩集，寫詩人和已婚女子柯琳娜之間的戀情、吃醋和分手，是古羅馬情詩的代表。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
@@ -380,6 +400,8 @@ REGION.update({'hazlitt-table': '歐洲', 'virginibus': '歐洲', 'tremendous-tr
 KIND.update({'huygens-light': '科學經典', 'gospel-buddha': '宗教經典', 'kant-pure-reason': '西方哲學', 'tractatus': '西方哲學', 'aston-shinto': '宗教經典'})
 REGION.update({'huygens-light': '歐洲', 'gospel-buddha': '日本・印度・亞洲', 'kant-pure-reason': '歐洲', 'tractatus': '歐洲', 'aston-shinto': '日本・印度・亞洲'})
 KIND.update({'just-so': '兒童文學與童話', 'five-children': '兒童文學與童話', 'saki-beasts': '短篇小說', 'fathers-sons': '經典小說', 'marco-polo': '歷史經典'})
+KIND.update({'kidnapped': '經典小說', 'zenda': '經典小說', 'silas-marner': '經典小說', 'north-south': '經典小說', 'scarlet-pimpernel': '經典小說', 'last-mohicans': '經典小說', 'hard-times': '經典小說', 'vanity-fair': '經典小說', 'anne-avonlea': '兒童文學與童話', 'ivan-ilych': '短篇小說', 'pilgrims-progress': '宗教經典', 'utopia': '政治、經濟與社會', 'emerson-essays': '散文與隨筆', 'darwin-emotions': '科學經典', 'hedda-gabler': '戲劇', 'ideal-husband': '戲劇', 'ancient-mariner': '經典詩歌', 'eminent-victorians': '傳記與自傳', 'ovid-art-love': '成人文學（18+）', 'ovid-amores': '成人文學（18+）'})
+REGION.update({'kidnapped': '歐洲', 'zenda': '歐洲', 'silas-marner': '歐洲', 'north-south': '歐洲', 'scarlet-pimpernel': '歐洲', 'last-mohicans': '美洲', 'hard-times': '歐洲', 'vanity-fair': '歐洲', 'anne-avonlea': '美洲', 'ivan-ilych': '歐洲', 'pilgrims-progress': '歐洲', 'utopia': '歐洲', 'emerson-essays': '美洲', 'darwin-emotions': '歐洲', 'hedda-gabler': '歐洲', 'ideal-husband': '歐洲', 'ancient-mariner': '歐洲', 'eminent-victorians': '歐洲', 'ovid-art-love': '歐洲', 'ovid-amores': '歐洲'})
 KIND.update({'northanger': '經典小說', 'mansfield': '經典小說', 'sign-four': '經典小說', 'moonstone': '經典小說', 'three-men-boat': '經典小說', 'white-fang': '經典小說', 'little-princess': '兒童文學與童話', 'ivanhoe': '經典小說', 'woman-white': '經典小說', 'pollyanna': '兒童文學與童話'})
 REGION.update({'northanger': '歐洲', 'mansfield': '歐洲', 'sign-four': '歐洲', 'moonstone': '歐洲', 'three-men-boat': '歐洲', 'white-fang': '美洲', 'little-princess': '歐洲', 'ivanhoe': '歐洲', 'woman-white': '歐洲', 'pollyanna': '美洲'})
 REGION.update({'just-so': '歐洲', 'five-children': '歐洲', 'saki-beasts': '歐洲', 'fathers-sons': '歐洲', 'marco-polo': '日本・印度・亞洲'})

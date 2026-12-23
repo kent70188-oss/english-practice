@@ -68,6 +68,8 @@ FEEDS = [
     {"id": "night-savage", "group": "night", "name": "Savage Lovecast（Dan Savage 的老牌性與感情 call-in 節目）", "level": "18+", "url": "itunes-search:Savage Lovecast Dan Savage|savage lovecast"},
     {"id": "night-perel", "group": "night", "name": "Where Should We Begin?（伴侶治療師 Esther Perel 的真實諮商錄音）", "level": "18+", "url": "itunes-search:Where Should We Begin Esther Perel|where should we begin"},
     {"id": "night-laidbare", "group": "night", "name": "Laid Bare（英國主持人 Oloni 聊性與感情，英式口語）", "level": "18+", "url": "itunes-search:Laid Bare Oloni|laid bare"},
+    {"id": "night-multiamory", "group": "night", "name": "Multiamory（現代關係：約會、溝通、開放式關係，聽眾問答）", "level": "母語", "url": "itunes-search:Multiamory Rethinking Modern Relationships|multiamory"},
+    {"id": "night-bravelove", "group": "night", "name": "Brave Love Great Sex（性治療師 Laurie Watson 談伴侶的性與感情，原 Foreplay Radio）", "level": "母語", "url": "itunes-search:Brave Love Great Sex Couples Therapy Podcast|brave love"},
     {"id": "nat-upfirst", "group": "native", "name": "NPR Up First（美國每日新聞重點，約 15 分鐘）", "level": "母語", "url": "itunes-search:Up First NPR|up first"},
     {"id": "nat-globalnews", "group": "native", "name": "BBC Global News Podcast（國際新聞，約 30 分鐘）", "level": "母語", "url": "itunes-search:Global News Podcast BBC World Service|global news podcast"},
     {"id": "nat-planetmoney", "group": "native", "name": "NPR Planet Money（用故事講經濟）", "level": "母語", "url": "itunes-search:Planet Money NPR|planet money"},
