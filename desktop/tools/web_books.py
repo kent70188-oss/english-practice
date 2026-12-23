@@ -401,6 +401,26 @@ BOOKS = [
     ("freud-dream-psych", 15489, "Dream Psychology: Psychoanalysis for Beginners", "夢的心理學：精神分析入門", "Sigmund Freud（M. D. Eder 英譯，1920）", "高級", "佛洛伊德寫給一般讀者的短篇：夢為什麼常常是願望的偽裝、怎麼解析夢的內容。比《夢的解析》短很多，是認識精神分析的入門。"),
     ("jung-unconscious", 65903, "Psychology of the Unconscious", "無意識心理學", "C. G. Jung（Beatrice M. Hinkle 英譯，1916）", "高級", "榮格和佛洛伊德分道揚鑣的關鍵作品，從神話、宗教和象徵談人的心靈能量，後來發展成他的原型理論。"),
     ("le-bon-crowd", 445, "The Crowd: A Study of the Popular Mind", "烏合之眾：群眾心理研究", "Gustave Le Bon（1895，英譯 1896）", "高級", "勒龐分析人在群眾裡為什麼會變得衝動、容易被暗示、失去個人判斷，是社會心理學最早、影響最大的經典之一。"),
+    ("pygmalion", 3825, "Pygmalion", "賣花女（窈窕淑女原著）", "George Bernard Shaw（1913）", "中級", "語音學教授打賭能把倫敦賣花女伊萊莎教成上流淑女，蕭伯納藉此諷刺英國的階級和口音偏見，台詞機智好讀。"),
+    ("flatland", 201, "Flatland: A Romance of Many Dimensions", "平面國：多維空間的傳奇", "Edwin A. Abbott（1884）", "中級", "住在二維世界的正方形先生，遇見來自三維世界的球體，才知道空間不只他想像的那樣；同時諷刺維多利亞時代的階級。"),
+    ("cossacks", 4761, "The Cossacks", "哥薩克", "Leo Tolstoy（Louise、Aylmer Maude 英譯）", "中高級", "厭倦莫斯科社交生活的年輕貴族到高加索從軍，愛上哥薩克姑娘，發現自己永遠無法真正融入那種自然又粗獷的生活。"),
+    ("she", 3155, "She: A History of Adventure", "她：洞穴女王", "H. Rider Haggard（1887）", "中級", "劍橋學者和養子深入非洲，找到統治失落王國兩千年、長生不老的女王「她」。冒險小說的經典。"),
+    ("quatermain", 711, "Allan Quatermain", "艾倫・夸特梅因", "H. Rider Haggard（1887）", "中級", "《所羅門王的寶藏》續集：獵人夸特梅因和老戰友深入非洲內陸，找到一個與世隔絕的白人王國，捲入兩位女王的戰爭。"),
+    ("african-farm", 1441, "The Story of an African Farm", "非洲農莊的故事", "Olive Schreiner（1883）", "中高級", "南非卡魯荒原上一座農莊，三個孩子長大後各自追尋信仰、愛情和自由；書裡獨立的女主角琳達爾是早期女性主義的代表。"),
+    ("princess-curdie", 709, "The Princess and Curdie", "公主與柯迪", "George MacDonald（1883）", "初中級", "《公主與妖精》續集：礦工男孩柯迪得到神祕老婆婆給的能力，能摸手分辨人心善惡，出發去救被奸臣包圍的國王。"),
+    ("peer-gynt", 66239, "Peer Gynt", "皮爾・金", "Henrik Ibsen（William、Charles Archer 英譯）", "高級", "愛說大話的挪威農家子皮爾・金浪跡天涯，當過商人、先知，一輩子逃避做真正的自己；易卜生的詩劇，葛利格為它寫了配樂。"),
+    ("gulistan", 13060, "The Gulistan (Rose Garden) of Sadi", "薔薇園", "Sadi（James Ross 英譯）", "中高級", "十三世紀波斯詩人薩迪的散文與詩合集，用一則則短故事談君王、修行者、愛情和處世之道，在伊斯蘭世界流傳極廣。"),
+    ("sadhana", 6842, "Sadhana: The Realisation of Life", "人生的實現", "Rabindranath Tagore（1913）", "中級", "泰戈爾在哈佛的演講集，用印度《奧義書》的思想談個人與宇宙、愛、行動和美，文字清楚優美。"),
+    ("pragmatism", 5116, "Pragmatism", "實用主義", "William James（1907）", "高級", "詹姆士的八場演講：一個想法是不是真的，要看它在生活裡帶來什麼實際差別。美國最有代表性的哲學。"),
+    ("leisure-class", 833, "The Theory of the Leisure Class", "有閒階級論", "Thorstein Veblen（1899）", "高級", "凡勃倫提出「炫耀性消費」：有錢人買昂貴東西不是因為需要，而是為了讓別人看到。到今天還常被拿來談名牌和消費。"),
+    ("huxley-man", 2931, "Evidence as to Man's Place in Nature", "人類在自然界的位置", "Thomas H. Huxley（1863）", "高級", "「達爾文的鬥牛犬」赫胥黎比較人和猿類的骨骼、大腦，用證據說明人類也是演化的一部分。"),
+    ("freud-everyday", 67332, "Psychopathology of Everyday Life", "日常生活的心理病理學", "Sigmund Freud（A. A. Brill 英譯，1914）", "高級", "佛洛伊德分析忘記名字、說溜嘴、拿錯東西這些小失誤，認為背後常藏著潛意識裡的念頭。所謂「佛洛伊德式口誤」就出自這本。"),
+    ("james-emotion", 0, "What Is an Emotion?", "情緒是什麼？", "William James（1884；psychclassics.yorku.ca）", "高級", "詹姆士提出驚人的說法：我們不是因為難過才哭，而是因為哭了才覺得難過——身體反應先於情緒，這就是「詹姆士－朗格理論」。"),
+    ("watson-behaviorist", 0, "Psychology as the Behaviorist Views It", "行為主義者眼中的心理學", "John B. Watson（1913；psychclassics.yorku.ca）", "高級", "華生的「行為主義宣言」：心理學應該只研究看得到的行為，不再靠內省談意識，影響了之後半世紀的心理學。"),
+    ("master-man", 0, "Master and Man", "主人與僕人", "Leo Tolstoy（Louise、Aylmer Maude 英譯；ccel.org）", "中級", "貪財的商人帶著僕人在暴風雪中趕路去談生意，迷了路，生死關頭他做了一件意想不到的事。托爾斯泰晚年的中篇名作。"),
+    ("family-happiness", 0, "Family Happiness", "家庭幸福", "Leo Tolstoy（Louise、Aylmer Maude 英譯；ccel.org）", "中級", "十七歲少女嫁給年長的監護人，從熱戀到社交生活的誘惑，再到平淡卻深刻的感情；托爾斯泰年輕時寫婚姻的小說。"),
+    ("mutual-aid", 0, "Mutual Aid: A Factor of Evolution", "互助論：演化的一個因素", "Peter Kropotkin（1902；marxists.org）", "高級", "克魯泡特金反駁「物競天擇只有競爭」：從動物、部落、中世紀城市到工會，合作互助同樣是生物和社會演化的力量。"),
+    ("married-love", 47501, "Married Love", "婚姻之愛（18+）", "Marie Stopes（1918）", "中高級", "英國科學家斯托普斯寫給已婚夫妻的書，坦白談成年伴侶的性需求、女性的慾望週期和彼此體貼，出版時轟動社會，是性教育的里程碑。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
@@ -532,6 +552,47 @@ TAGORE35 = """Where the mind is without fear and the head is held high; Where kn
 COLLECTIONS = {
     "tractatus": [  # 古騰堡 5740 只有 PDF／TeX，沒有 HTML，改用 Wittgenstein Project 的英文版（公共領域，根據古騰堡本）
         ("Tractatus Logico-Philosophicus", "邏輯哲學論", "url:https://www.wittgensteinproject.org/w/index.php/Tractatus_Logico-Philosophicus_(English)"),
+    ],
+    "james-emotion": [  # psychclassics.yorku.ca（York University 的心理學經典文本）
+        ("What Is an Emotion?", "情緒是什麼？", "url:https://psychclassics.yorku.ca/James/emotion.htm"),
+    ],
+    "watson-behaviorist": [  # psychclassics.yorku.ca
+        ("Psychology as the Behaviorist Views It", "行為主義者眼中的心理學", "url:https://psychclassics.yorku.ca/Watson/views.htm"),
+    ],
+    "master-man": [  # ccel.org（Maude 譯）
+        ("Master and Man, Chapter I", "主人與僕人・第 1 章", "url:https://ccel.org/ccel/tolstoy/master.ii.html"),
+        ("Master and Man, Chapter II", "主人與僕人・第 2 章", "url:https://ccel.org/ccel/tolstoy/master.iii.html"),
+        ("Master and Man, Chapter III", "主人與僕人・第 3 章", "url:https://ccel.org/ccel/tolstoy/master.iv.html"),
+        ("Master and Man, Chapter IV", "主人與僕人・第 4 章", "url:https://ccel.org/ccel/tolstoy/master.v.html"),
+        ("Master and Man, Chapter V", "主人與僕人・第 5 章", "url:https://ccel.org/ccel/tolstoy/master.vi.html"),
+        ("Master and Man, Chapter VI", "主人與僕人・第 6 章", "url:https://ccel.org/ccel/tolstoy/master.vii.html"),
+        ("Master and Man, Chapter VII", "主人與僕人・第 7 章", "url:https://ccel.org/ccel/tolstoy/master.viii.html"),
+        ("Master and Man, Chapter VIII", "主人與僕人・第 8 章", "url:https://ccel.org/ccel/tolstoy/master.ix.html"),
+        ("Master and Man, Chapter IX", "主人與僕人・第 9 章", "url:https://ccel.org/ccel/tolstoy/master.x.html"),
+        ("Master and Man, Chapter X", "主人與僕人・第 10 章", "url:https://ccel.org/ccel/tolstoy/master.xi.html"),
+    ],
+    "family-happiness": [  # ccel.org（Maude 譯）
+        ("Family Happiness, Part One, Chapter 1", "家庭幸福・第 一 部第 1 章", "url:https://ccel.org/ccel/tolstoy/family.ii.i.html"),
+        ("Family Happiness, Part One, Chapter 2", "家庭幸福・第 一 部第 2 章", "url:https://ccel.org/ccel/tolstoy/family.ii.ii.html"),
+        ("Family Happiness, Part One, Chapter 3", "家庭幸福・第 一 部第 3 章", "url:https://ccel.org/ccel/tolstoy/family.ii.iii.html"),
+        ("Family Happiness, Part One, Chapter 4", "家庭幸福・第 一 部第 4 章", "url:https://ccel.org/ccel/tolstoy/family.ii.iv.html"),
+        ("Family Happiness, Part One, Chapter 5", "家庭幸福・第 一 部第 5 章", "url:https://ccel.org/ccel/tolstoy/family.ii.v.html"),
+        ("Family Happiness, Part Two, Chapter 1", "家庭幸福・第 二 部第 1 章", "url:https://ccel.org/ccel/tolstoy/family.iii.i.html"),
+        ("Family Happiness, Part Two, Chapter 2", "家庭幸福・第 二 部第 2 章", "url:https://ccel.org/ccel/tolstoy/family.iii.ii.html"),
+        ("Family Happiness, Part Two, Chapter 3", "家庭幸福・第 二 部第 3 章", "url:https://ccel.org/ccel/tolstoy/family.iii.iii.html"),
+        ("Family Happiness, Part Two, Chapter 4", "家庭幸福・第 二 部第 4 章", "url:https://ccel.org/ccel/tolstoy/family.iii.iv.html"),
+    ],
+    "mutual-aid": [  # marxists.org（Kropotkin 原以英文寫作）
+        ("Introduction", "導論", "url:https://www.marxists.org/reference/archive/kropotkin-peter/1902/mutual-aid/introduction.htm"),
+        ("Mutual Aid Among Animals", "動物之間的互助", "url:https://www.marxists.org/reference/archive/kropotkin-peter/1902/mutual-aid/ch01.htm"),
+        ("Mutual Aid Among Animals (continued)", "動物之間的互助（續）", "url:https://www.marxists.org/reference/archive/kropotkin-peter/1902/mutual-aid/ch02.htm"),
+        ("Mutual Aid Among Savages", "原始部落的互助", "url:https://www.marxists.org/reference/archive/kropotkin-peter/1902/mutual-aid/ch03.htm"),
+        ("Mutual Aid Among the Barbarians", "蠻族的互助", "url:https://www.marxists.org/reference/archive/kropotkin-peter/1902/mutual-aid/ch04.htm"),
+        ("Mutual Aid in the Mediaeval City", "中世紀城市的互助", "url:https://www.marxists.org/reference/archive/kropotkin-peter/1902/mutual-aid/ch05.htm"),
+        ("Mutual Aid in the Mediaeval City (continued)", "中世紀城市的互助（續）", "url:https://www.marxists.org/reference/archive/kropotkin-peter/1902/mutual-aid/ch06.htm"),
+        ("Mutual Aid Amongst Ourselves", "我們之間的互助", "url:https://www.marxists.org/reference/archive/kropotkin-peter/1902/mutual-aid/ch07.htm"),
+        ("Mutual Aid Amongst Ourselves (continued)", "我們之間的互助（續）", "url:https://www.marxists.org/reference/archive/kropotkin-peter/1902/mutual-aid/ch08.htm"),
+        ("Conclusion", "結論", "url:https://www.marxists.org/reference/archive/kropotkin-peter/1902/mutual-aid/conclusion.htm"),
     ],
     "hadji-murad": [  # ccel.org（Maude 譯）
         ("Hadji Murád, Chapter I", "哈吉・穆拉特・第 1 章", "url:https://ccel.org/ccel/tolstoy/hadij.ii.html"),
@@ -1943,6 +2004,36 @@ def main():
         pack(root, books)
     (root / "index.json").write_text(json.dumps({"books": books}, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"小說：{len(books)} 本；這次翻了 {got} 句", flush=True)
+
+
+
+KIND.update({'pygmalion': '戲劇', 'flatland': '科幻、奇幻與諷刺', 'cossacks': '冒險與歷史小說', 'she': '冒險與歷史小說', 'quatermain': '冒險與歷史小說', 'african-farm': '社會寫實與成長小說', 'princess-curdie': '兒童文學與童話', 'peer-gynt': '戲劇', 'gulistan': '散文與隨筆', 'sadhana': '東方經典與思想', 'pragmatism': '近代西方哲學', 'leisure-class': '政治、經濟與社會', 'huxley-man': '科學經典', 'freud-everyday': '心理學', 'james-emotion': '心理學', 'watson-behaviorist': '心理學', 'master-man': '短篇小說', 'family-happiness': '愛情與婚姻小說', 'mutual-aid': '科學經典', 'married-love': '成人文學（18+）'})
+REGION.update({'pygmalion': '歐洲', 'flatland': '歐洲', 'cossacks': '歐洲', 'she': '非洲與中東', 'quatermain': '非洲與中東', 'african-farm': '非洲與中東', 'princess-curdie': '歐洲', 'peer-gynt': '歐洲', 'gulistan': '非洲與中東', 'sadhana': '日本・印度・亞洲', 'pragmatism': '美洲', 'leisure-class': '美洲', 'huxley-man': '歐洲', 'freud-everyday': '歐洲', 'james-emotion': '美洲', 'watson-behaviorist': '美洲', 'master-man': '歐洲', 'family-happiness': '歐洲', 'mutual-aid': '歐洲', 'married-love': '歐洲'})
+
+# 12/23 使用者要「更詳細的分類」：把「經典小說」拆成六類（新書沒指定分類時仍歸「經典小說」）
+NOVEL_SUB = {
+    '中國古典小說': 'journey-west water-margin fengshen rulin haoqiu hongloumeng-cn sanguo-cn jinghuayuan laocan suitang dongzhou ershinian sanxia ernv shuotang red-chamber red-chamber-2 three-kingdoms',
+    '愛情與婚姻小說': 'pride-prejudice sense-sensibility persuasion emma northanger mansfield jane-eyre wuthering-heights middlemarch room-view enchanted-april blue-castle north-south age-innocence portrait-lady ethan-frome anna-karenina bovary werther madding scarlet-letter',
+    '社會寫實與成長小說': 'oliver-twist copperfield great-expectations bleak-house hard-times christmas-carol vanity-fair cranford silas-marner casterbridge tom-jones humphry-clinker little-women anne tom-sawyer huck-finn uncle-tom jungle my-antonia great-gatsby sun-also-rises crime-punishment karamazov notes-underground dead-souls fathers-sons les-mis noli home-world ulysses three-men-boat',
+    '冒險與歷史小說': 'treasure-island kidnapped robinson-crusoe monte-cristo twenty-years ivanhoe last-mohicans scarlet-pimpernel zenda king-solomon prester-john kim call-wild white-fang moby-dick heart-darkness eighty-days two-cities war-peace hadji-murad red-badge quixote',
+    '推理、懸疑與恐怖': 'study-scarlet sign-four baskervilles moonstone woman-white dracula jekyll-hyde dorian-gray frankenstein',
+    '科幻、奇幻與諷刺': 'time-machine war-worlds gulliver candide connecticut',
+}
+for _k, _ids in NOVEL_SUB.items():
+    for _b in _ids.split():
+        if KIND.get(_b, '經典小說') == '經典小說':
+            KIND[_b] = _k
+
+
+# 哲學、詩歌、戲劇也再細分
+for _k, _ids in {
+    '古希臘羅馬哲學': 'meditations apology republic enchiridion consolation symposium nicomachean aristotle-politics lucretius augustine',
+    '莎士比亞': 'lamb-shakespeare hamlet macbeth romeo-juliet king-lear midsummer merchant-venice julius-caesar othello tempest sonnets',
+    '中文詩詞與戲曲': 'shijing-cn libai renjian mudanting xixiang',
+}.items():
+    for _b in _ids.split():
+        KIND[_b] = _k
+KIND.update({k: '近代西方哲學' for k, v in KIND.items() if v == '西方哲學'})
 
 
 if __name__ == "__main__":

@@ -6397,3 +6397,403 @@ syn enjoyment
 ant boring
 ex Have {fun} at the beach! | 在海邊玩得開心點！ | 日常：道別
 ex Don't make {fun} of him. | 別嘲笑他。 | 日常：提醒
+
+@ funny
+deck v7-1
+pos adj.
+uk ˈfʌni
+us ˈfʌni
+zh 好笑的；奇怪的
+en making you laugh; strange or unusual
+pre —
+root fun
+suf -y（形容詞字尾，「有……性質的」）
+ety 18 世紀由 fun 加 -y 而成；fun 本身來源不太確定（見 fun）。
+mem fun＋y＝好笑的；funny 是「好笑」，fun 是「好玩」，別說 The trip was funny（除非真的很好笑）。
+col a funny story | 好笑的故事
+col That's funny. | 真奇怪／真好笑
+col a funny feeling | 怪怪的感覺
+syn amusing; strange
+ant serious
+ex His jokes are so {funny}. | 他的笑話好好笑。 | 日常：聊朋友
+ex That's {funny}—I thought I locked the door. | 真奇怪，我以為我鎖門了。 | 日常：覺得不對勁
+
+@ future
+deck v7-1
+pos n./adj.
+uk ˈfjuːtʃə
+us ˈfjuːtʃɚ
+zh 未來；將來的
+en the time that will come after now
+pre —
+root futur-（拉丁 futurus「將要成為的」）
+suf -ure（名詞字尾）
+ety 經古法文 futur 來自拉丁 futurus，是 esse「是、存在」的未來分詞；中古英文借入。
+mem fut 想成 for the time ahead；in the future＝將來，in future（英式）＝今後。
+col in the future | 在將來
+col future plans | 未來的計畫
+col a bright future | 光明的前途
+syn days to come
+ant past
+ex What are your plans for the {future}? | 你未來有什麼計畫？ | 日常：聊天
+ex We hope to open a shop in the near {future}. | 我們希望不久的將來開一家店。 | 工作：計畫
+
+@ game
+deck v7-1
+pos n.
+uk ɡeɪm
+us ɡeɪm
+zh 遊戲；比賽
+en an activity or sport with rules that people play
+pre —
+root —
+suf —
+ety 古英文 gamen「娛樂、玩樂」，本土日耳曼字，不拆。
+mem video game＝電玩；board game＝桌遊；在美式英語 game 也指一場球賽（a basketball game）。
+col play a game | 玩遊戲
+col video game | 電玩遊戲
+col win the game | 贏得比賽
+syn match
+ant —
+ex Do you want to play a board {game}? | 要不要玩桌遊？ | 日常：聚會
+ex Did you watch the {game} last night? | 你昨晚有看球賽嗎？ | 日常：聊運動
+
+@ garden
+deck v7-1
+pos n.
+uk ˈɡɑːdn
+us ˈɡɑːrdn
+zh 花園；菜園
+en a piece of land where flowers or vegetables are grown
+pre —
+root —
+suf —
+ety 經古北法文 gardin 借入，源自法蘭克語（日耳曼語），和 yard「院子」同源。不拆。
+mem 英式 garden＝美式 yard（房子旁的院子）；kindergarten 是德文「兒童的花園」。
+col in the garden | 在花園裡
+col vegetable garden | 菜園
+col garden party | 花園派對
+syn yard（美式）
+ant —
+ex My grandma grows tomatoes in her {garden}. | 我奶奶在她的菜園種番茄。 | 日常：家人
+ex Let's have lunch in the {garden}. | 我們在花園吃午餐吧。 | 日常：天氣好
+
+@ gate
+deck v7-1
+pos n.
+uk ɡeɪt
+us ɡeɪt
+zh 大門；登機門
+en a door in a fence or wall; the place in an airport where you get on a plane
+pre —
+root —
+suf —
+ety 古英文 geat「門、開口」，本土日耳曼字，不拆。
+mem 機場廣播 Gate 12＝12 號登機門；gate 是圍牆或柵欄的門，房子的門是 door。
+col boarding gate | 登機門
+col front gate | 前門
+col at the gate | 在門口
+syn entrance
+ant exit
+ex Please go to {gate} 15 for boarding. | 請到 15 號登機門登機。 | 旅行：機場
+ex I'll meet you at the school {gate}. | 我在校門口等你。 | 日常：約見面
+
+@ get
+deck v7-1
+pos v.
+uk ɡet
+us ɡet
+zh 得到；變得；到達；理解
+en to receive or obtain; to become; to arrive; to understand
+pre —
+root —
+suf —
+ety 中古英文借自古諾斯語 geta「得到」；北歐維京人帶進英語的字。不拆。
+mem 口語萬用字：get up 起床、get home 到家、get it 懂了、get tired 變累。
+col get up | 起床
+col get home | 到家
+col I get it. | 我懂了
+syn obtain; become
+ant lose
+ex What time do you usually {get} up? | 你通常幾點起床？ | 日常：作息
+ex I don't {get} it. Can you explain again? | 我不懂，你可以再解釋一次嗎？ | 學習：問問題
+
+@ ghost
+deck v7-1
+pos n./v.
+uk ɡəʊst
+us ɡoʊst
+zh 鬼；（口語）突然不回訊息、斷聯
+en the spirit of a dead person; (informal) to suddenly stop contacting someone
+pre —
+root —
+suf —
+ety 古英文 gāst「靈魂、靈」，本土日耳曼字；字中的 h 是 15 世紀印刷時受法蘭德斯拼法影響才加上的。不拆。
+mem Holy Ghost＝聖靈；ghost 當動詞是網路用語「已讀不回、人間蒸發」。
+col ghost story | 鬼故事
+col believe in ghosts | 相信有鬼
+col ghost someone | 突然不理某人
+syn spirit
+ant —
+ex Do you believe in {ghosts}? | 你相信有鬼嗎？ | 日常：聊天
+ex We went on two dates and then he {ghosted} me. | 我們約會兩次後，他就突然不理我了。 | 日常：感情
+
+@ giant
+deck v7-1
+pos n./adj.
+uk ˈdʒaɪənt
+us ˈdʒaɪənt
+zh 巨人；巨大的
+en a very large person or thing; very large
+pre —
+root gigant-（希臘 gigas「巨人」）
+suf -ant
+ety 經古法文 geant、拉丁 gigas 來自希臘 gigas（希臘神話中的巨人族）；gigantic 同源。
+mem giant 和 gigantic 同根；tech giant＝科技巨頭。
+col a giant panda | 大貓熊
+col tech giant | 科技巨頭
+col a giant step | 一大步
+syn huge
+ant tiny
+ex We saw a {giant} panda at the zoo. | 我們在動物園看到大貓熊。 | 旅行：動物園
+ex Google is a tech {giant}. | Google 是科技巨頭。 | 新聞：商業
+
+@ gift
+deck v7-1
+pos n.
+uk ɡɪft
+us ɡɪft
+zh 禮物；天賦
+en something you give to someone; a natural ability
+pre —
+root —
+suf —
+ety 中古英文借自古諾斯語 gift，和 give 同源。不拆。
+mem gift＝較正式的「禮物」，present 較口語；gift shop＝禮品店；have a gift for＝有……的天分。
+col birthday gift | 生日禮物
+col gift card | 禮物卡
+col have a gift for | 有……的天分
+syn present; talent
+ant —
+ex This is a small {gift} for you. | 這是給你的小禮物。 | 日常：送禮
+ex She has a {gift} for languages. | 她很有語言天分。 | 日常：稱讚
+
+@ girl
+deck v7-1
+pos n.
+uk ɡɜːl
+us ɡɝːl
+zh 女孩
+en a female child or young woman
+pre —
+root —
+suf —
+ety 中古英文 gurle，原指「小孩」（男女都可），來源不明；後來才專指女孩。不拆。
+mem girlfriend＝女朋友；成年女性正式場合說 woman 比較禮貌。
+col a little girl | 小女孩
+col girlfriend | 女朋友
+col girls' night out | 姊妹淘之夜
+syn young woman
+ant boy
+ex They have two {girls} and a boy. | 他們有兩個女兒、一個兒子。 | 日常：聊家庭
+ex The {girl} in the red dress is my sister. | 穿紅洋裝的女孩是我妹妹。 | 日常：介紹
+
+@ give
+deck v7-1
+pos v.
+uk ɡɪv
+us ɡɪv
+zh 給
+en to hand something to someone
+pre —
+root —
+suf —
+ety 古英文 giefan，後來受古諾斯語 gefa 影響變成 g 開頭的唸法；本土日耳曼字，不拆。gave、given 是不規則變化。
+mem give up＝放棄；give back＝歸還；give me a hand＝幫我一下。
+col give up | 放棄
+col give someone a call | 打電話給某人
+col give a speech | 演講
+syn hand; offer
+ant take
+ex Can you {give} me a hand with this box? | 你可以幫我搬這個箱子嗎？ | 日常：請人幫忙
+ex Don't {give} up—you're almost there! | 別放棄，你快成功了！ | 日常：鼓勵
+
+@ glad
+deck v7-1
+pos adj.
+uk ɡlæd
+us ɡlæd
+zh 高興的
+en pleased and happy about something
+pre —
+root —
+suf —
+ety 古英文 glæd「明亮的、愉快的」，本土日耳曼字，不拆。
+mem glad 通常放在 be 後面（I'm glad…），不太說 a glad person；Glad to meet you.＝很高興認識你。
+col I'm glad to hear that. | 聽到這個我很高興
+col glad to help | 樂意幫忙
+col Glad you could come. | 很高興你能來
+syn happy; pleased
+ant sad; sorry
+ex I'm {glad} you're feeling better. | 很高興你好多了。 | 日常：關心
+ex {Glad} to help anytime. | 隨時樂意幫忙。 | 工作：回覆感謝
+
+@ glass
+deck v7-1
+pos n.
+uk ɡlɑːs
+us ɡlæs
+zh 玻璃；玻璃杯
+en a hard clear material; a cup made of glass
+pre —
+root —
+suf —
+ety 古英文 glæs，本土日耳曼字，不拆；和 glaze「上釉」同源。
+mem a glass of water＝一杯水（玻璃杯裝）；a cup of coffee 用 cup。
+col a glass of water | 一杯水
+col wine glass | 葡萄酒杯
+col broken glass | 碎玻璃
+syn —
+ant —
+ex Can I have a {glass} of water, please? | 請給我一杯水好嗎？ | 餐廳：點餐
+ex Be careful—there's broken {glass} on the floor. | 小心，地上有碎玻璃。 | 日常：提醒
+
+@ glasses
+deck v7-1
+pos n.（複數）
+uk ˈɡlɑːsɪz
+us ˈɡlæsɪz
+zh 眼鏡
+en two pieces of glass in a frame that you wear to see better
+pre —
+root glass
+suf -es（複數）
+ety glass 的複數，因為眼鏡有兩片鏡片；永遠用複數。
+mem a pair of glasses＝一副眼鏡；sunglasses＝太陽眼鏡；wear glasses＝戴眼鏡。
+col wear glasses | 戴眼鏡
+col a pair of glasses | 一副眼鏡
+col reading glasses | 老花眼鏡
+syn spectacles（較正式）
+ant —
+ex I can't find my {glasses}. | 我找不到我的眼鏡。 | 日常：找東西
+ex She started wearing {glasses} last year. | 她去年開始戴眼鏡。 | 日常：聊人
+
+@ glove
+deck v7-1
+pos n.
+uk ɡlʌv
+us ɡlʌv
+zh 手套
+en a covering for your hand with separate parts for each finger
+pre —
+root —
+suf —
+ety 古英文 glōf，本土日耳曼字，不拆。
+mem 通常用複數 gloves、a pair of gloves；glove compartment＝汽車前座置物箱。
+col a pair of gloves | 一雙手套
+col rubber gloves | 橡膠手套
+col glove compartment | 置物箱
+syn —
+ant —
+ex Wear {gloves}—it's freezing outside. | 戴手套，外面很冷。 | 日常：天氣
+ex Put on rubber {gloves} before you clean the toilet. | 洗馬桶前先戴橡膠手套。 | 日常：打掃
+
+@ go
+deck v7-1
+pos v.
+uk ɡəʊ
+us ɡoʊ
+zh 去；走；（事情）進行
+en to move or travel to a place; to happen in a certain way
+pre —
+root —
+suf —
+ety 古英文 gān，本土日耳曼字，不拆。過去式 went 其實來自另一個字 wend「行走」，所以變化特別不規則。
+mem go home、go to work、go shopping；How did it go?＝結果怎樣？
+col go home | 回家
+col go shopping | 去購物
+col How's it going? | 最近好嗎
+syn leave; travel
+ant come; stay
+ex I {go} to the gym three times a week. | 我一週去健身房三次。 | 日常：運動
+ex How did your interview {go}? | 你的面試怎麼樣？ | 工作：關心
+
+@ god
+deck v7-1
+pos n.
+uk ɡɒd
+us ɡɑːd
+zh 神；上帝（God）
+en a spirit believed to have power over nature or people; God, the being worshipped in Christianity, Judaism and Islam
+pre —
+root —
+suf goddess 加 -ess（陰性字尾）
+ety 古英文 god，本土日耳曼字，不拆；goddess＝god＋-ess「女神」。和 good 沒有關係。
+mem 大寫 God 指一神教的上帝；Oh my God! 很常見，但在部分人面前可說 Oh my gosh 比較委婉。
+col thank God | 謝天謝地
+col Greek gods | 希臘諸神
+col goddess of love | 愛神
+syn deity
+ant —
+ex Thank {God} you're safe! | 謝天謝地你平安無事！ | 日常：鬆一口氣
+ex Athena was the Greek {goddess} of wisdom. | 雅典娜是希臘的智慧女神。 | 學習：神話
+
+@ good
+deck v7-1
+pos adj.
+uk ɡʊd
+us ɡʊd
+zh 好的
+en of high quality; pleasant; morally right
+pre —
+root —
+suf —
+ety 古英文 gōd，本土日耳曼字，不拆。比較級 better、最高級 best 來自另一個字根，所以不規則。
+mem good 是形容詞，副詞是 well（He sings well，不說 sings good）；Good job!＝做得好！
+col good at | 擅長
+col Good job! | 做得好
+col for good | 永遠地
+syn fine; great
+ant bad
+ex She's really {good} at math. | 她數學很好。 | 學習：稱讚
+ex This coffee tastes {good}. | 這杯咖啡很好喝。 | 日常：咖啡店
+
+@ goodbye
+deck v7-1
+pos int./n.
+uk ˌɡʊdˈbaɪ
+us ˌɡʊdˈbaɪ
+zh 再見
+en what you say when you leave someone
+pre —
+root —
+suf —
+ety 16 世紀 God be with ye「願上帝與你同在」的縮寫，後來受 good day、good night 影響，God 變成 good。
+mem 口語常說 bye、see you；say goodbye to＝向……道別。
+col say goodbye | 道別
+col goodbye party | 歡送會
+col kiss goodbye | 吻別
+syn bye; farewell
+ant hello
+ex I have to go now. {Goodbye}! | 我得走了，再見！ | 日常：道別
+ex We had a {goodbye} party for Tom. | 我們幫湯姆辦了歡送會。 | 工作：同事離職
+
+@ grade
+deck v7-1
+pos n./v.
+uk ɡreɪd
+us ɡreɪd
+zh 年級；成績；等級；打分數
+en a level of quality; a mark for school work; a year at school (US)
+pre —
+root grad（拉丁 gradus「步、階」）
+suf —
+ety 經法文 grade 來自拉丁 gradus「一步、一階」；gradual「逐漸的」、graduate「畢業」同根。
+mem 一階一階往上＝grade；美式 What grade are you in?＝你幾年級？
+col good grades | 好成績
+col fifth grade | 五年級
+col grade papers | 改考卷
+syn level; mark
+ant —
+ex My son is in third {grade}. | 我兒子讀三年級。 | 日常：聊小孩
+ex She always gets good {grades}. | 她成績總是很好。 | 學習：聊成績

@@ -884,7 +884,7 @@ function rTextThumb(ep) {
 }
 const rThumb = (ep) => { const u = rThumbUrl(ep); return u ? `<img loading="lazy" alt="" src="${esc(u)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'vid-noimg',textContent:'📖'}))">` : rTextThumb(ep); };
 // 經典好書的封面：沒有版權問題的做法——依分類配色、用書名第一個字做成書封
-const BK_HUE = { '經典小說': 210, '短篇小說': 195, '兒童文學與童話': 45, '經典詩歌': 280, '戲劇': 340, '散文與隨筆': 160, '神話與史詩': 20, '民間故事與奇譚': 30, '東方經典與思想': 0, '西方哲學': 230, '宗教經典': 50, '政治、經濟與社會': 260, '科學經典': 175, '歷史經典': 25, '傳記與自傳': 140, '名言與名篇': 300, '成人文學（18+）': 350 };
+const BK_HUE = { '經典小說': 210, '愛情與婚姻小說': 330, '社會寫實與成長小說': 215, '冒險與歷史小說': 15, '推理、懸疑與恐怖': 250, '科幻、奇幻與諷刺': 185, '中國古典小說': 5, '莎士比亞': 345, '中文詩詞與戲曲': 290, '古希臘羅馬哲學': 220, '近代西方哲學': 235, '心理學': 270, '短篇小說': 195, '兒童文學與童話': 45, '經典詩歌': 280, '戲劇': 340, '散文與隨筆': 160, '神話與史詩': 20, '民間故事與奇譚': 30, '東方經典與思想': 0, '西方哲學': 230, '宗教經典': 50, '政治、經濟與社會': 260, '科學經典': 175, '歷史經典': 25, '傳記與自傳': 140, '名言與名篇': 300, '成人文學（18+）': 350 };
 function bkCover(b) {
   const h = BK_HUE[bkKind(b)] ?? ([...(b.id || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 360);
   const ch = [...(b.zh || b.title || '書').replace(/^[《〈「（(]/, '')][0];
@@ -1092,9 +1092,13 @@ function bookRead(b, at = bookPos()[b.id]) {
 // 經典好書的分類：大類 → 小分類（沒有書的分類不會顯示）
 const BK_GROUPS = [
   ['自己上傳', ['我上傳的書']],
-  ['文學', ['經典小說', '短篇小說', '兒童文學與童話', '經典詩歌', '戲劇', '散文與隨筆']],
+  ['小說', ['愛情與婚姻小說', '社會寫實與成長小說', '冒險與歷史小說', '推理、懸疑與恐怖', '科幻、奇幻與諷刺', '中國古典小說', '短篇小說', '經典小說']],
+  ['詩歌與戲劇', ['經典詩歌', '中文詩詞與戲曲', '莎士比亞', '戲劇']],
+  ['兒童與散文', ['兒童文學與童話', '散文與隨筆']],
   ['神話與民間故事', ['神話與史詩', '民間故事與奇譚']],
-  ['哲學與思想', ['東方經典與思想', '西方哲學', '心理學', '宗教經典', '政治、經濟與社會', '科學經典']],
+  ['哲學與思想', ['東方經典與思想', '古希臘羅馬哲學', '近代西方哲學', '西方哲學', '宗教經典']],
+  ['心理學與社會科學', ['心理學', '政治、經濟與社會']],
+  ['科學', ['科學經典']],
   ['歷史與人物', ['歷史經典', '傳記與自傳', '名言與名篇']],
   ['成人讀物（18+）', ['成人文學（18+）']],
 ];
@@ -1148,7 +1152,7 @@ function bkListHtml(books) {
   return `${last ? `<button class="bk-last" data-bk="${esc(last.id)}">${bkCover(last)}<span><small class="hm-accent">繼續閱讀</small><b>${esc(last.zh)}</b><small>${esc(lastCh?.zh_title || lastCh?.title || '')}・讀了 ${bookRead(last, pos[last.id])}%</small></span></button>` : ''}
     ${onShelf.length || other.length ? `<details class="bk-mine"${BK.mineOpen ? ' open' : ''}><summary>我的書架和讀過的書<small>${onShelf.length + other.length} 本</small></summary>
       ${onShelf.length ? `<div class="bk-shelf">${onShelf.map(row).join('')}</div>` : ''}${other.length ? `<div class="bk-recent">${other.map(row).join('')}</div>` : ''}</details>` : ''}
-    <div class="bk-search"><input id="bk-q" type="search" placeholder="搜尋書名、作者" aria-label="搜尋書名或作者（中英文都可以）" value="${esc(BK.q || '')}" autocomplete="off"><button class="btn subtle bk-filt${nf ? ' on' : ''}" data-bkfilt aria-expanded="${!!BK.filtOpen}">篩選${nf ? ` ${nf}` : ''}</button></div>
+    <div class="bk-search">${BK.qOpen || BK.q ? `<input id="bk-q" type="search" placeholder="搜尋書名、作者" aria-label="搜尋書名或作者（中英文都可以）" value="${esc(BK.q || '')}" autocomplete="off">` : `<button class="btn subtle bk-qbtn" data-bkq aria-label="搜尋書名或作者">🔍</button>`}<button class="btn subtle bk-filt${nf ? ' on' : ''}" data-bkfilt aria-expanded="${!!BK.filtOpen}">篩選${nf ? ` ${nf}` : ''}</button></div>
     <div class="bk-sort${BK.filtOpen ? '' : ' hidden'}">
       <label class="rd-pick">地區<select class="pick" id="bk-region" aria-label="地區"><option value="">全部地區</option>${regions.map((r) => `<option ${f.region === r ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
       <label class="rd-pick">程度<select class="pick" id="bk-level" aria-label="程度"><option value="">全部程度</option>${BK_LEVELS.filter((l) => books.some((b) => b.level === l)).map((l) => `<option ${f.level === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
@@ -1376,6 +1380,7 @@ async function bookClick(e) {
   if (kb) { bkSetFilt({ kind: kb.dataset.bkkind }); renderRead(); return; }
   const ab = e.target.closest('[data-bkallkind]');
   if (ab) { bkSetFilt({ group: bkGroupOf(ab.dataset.bkallkind), kind: ab.dataset.bkallkind }); await renderRead(); $('.bk-search')?.scrollIntoView({ block: 'start' }); return; }
+  if (e.target.closest('[data-bkq]')) { BK.qOpen = true; await renderRead(); $('#bk-q')?.focus(); return; }
   if (e.target.closest('[data-bkfilt]')) { BK.filtOpen = !BK.filtOpen; renderRead(); return; }
   if (e.target.closest('.bk-mine > summary')) { BK.mineOpen = !BK.mineOpen; return; }
   if (e.target.closest('[data-bkclear]')) { BK.q = ''; bkSetFilt({ group: '', kind: '', region: '', level: '' }); renderRead(); return; }

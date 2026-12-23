@@ -32,6 +32,7 @@ for (const w of [390, 320]) {
   await page.selectOption('#bk-region', '美洲'); await page.waitForTimeout(300);
   const regionOnly = await page.evaluate(() => [...document.querySelectorAll('.bk-card b')].map((x) => x.textContent));
   await page.selectOption('#bk-region', ''); await page.waitForTimeout(300);
+  await page.evaluate(() => document.querySelector('[data-bkq]')?.click()); await page.waitForTimeout(300);
   await page.fill('#bk-q', 'myths'); await page.waitForTimeout(300);
   const searched = await page.evaluate(() => [...document.querySelectorAll('.bk-card b')].map((x) => x.textContent));
   await page.fill('#bk-q', ''); await page.waitForTimeout(300);
