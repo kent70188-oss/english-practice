@@ -796,3 +796,33 @@ TIP: 引用外國諺語時，可以先說 There's a Russian saying: …（俄國
 Q: 雷根常引用的俄國諺語是？ || *Trust, but verify. || Measure twice, cut once. || The morning is wiser than the evening. || 這句在限武談判時變得很有名。
 Q: 「三思而後行」最接近哪一句？ || *Measure twice, cut once. || Trust, but verify. || Better late than never. || 動手前多確認。
 Q: The morning is wiser than the evening. 跟哪個英文說法意思接近？ || *Sleep on it. || Early to bed. || Good morning. || 睡一覺再決定。
+
+=== spain-proverbs|西班牙與拉丁美洲諺語的英文說法|💃|初中級
+西班牙語是全世界很多人說的語言，從西班牙到墨西哥、阿根廷都有很多生動的諺語。這課介紹幾句常見的，看英文怎麼說、跟中文哪句像。各句的確切來源大多是民間流傳，說法不一。
+
+## Dime con quién andas y te diré quién eres.
+英文直譯：Tell me who you walk with, and I'll tell you who you are. 告訴我你跟誰來往，我就知道你是什麼樣的人。塞萬提斯的《唐吉訶德》裡就用過類似的說法。英文意思接近 A man is known by the company he keeps，中文可以對照「近朱者赤，近墨者黑」。
+> Choose your housemates carefully—tell me who you walk with, and I'll tell you who you are. || 室友要慎選，近朱者赤、近墨者黑。
+
+## Más vale tarde que nunca.
+英文：Better late than never. 遲到總比不到好。西班牙文和英文幾乎一字不差，很多歐洲語言都有同樣的諺語。中文可以對照「亡羊補牢，猶未晚也」。
+> I finally applied for my TFN. Better late than never, as they say in Spanish too. || 我終於申請稅號了，晚做總比不做好。
+
+## Camarón que se duerme se lo lleva la corriente.
+英文直譯：The shrimp that falls asleep gets carried away by the current. 睡著的蝦子會被水沖走。拉丁美洲很常說，意思是不積極、不注意就會錯過機會或吃虧。中文可以對照「逆水行舟，不進則退」。
+> Job ads go fast here. The shrimp that falls asleep gets carried away by the current! || 這裡的徵人廣告很快就沒了，睡著的蝦子會被沖走！
+
+## No hay mal que por bien no venga.
+英文直譯：There's no bad thing that doesn't bring some good. 英文意思接近 Every cloud has a silver lining，中文可以對照「塞翁失馬，焉知非福」。
+> I lost that job, but I found a better one. Every cloud has a silver lining. || 我丟了那份工作，卻找到更好的，真是塞翁失馬。
+
+## En boca cerrada no entran moscas.
+英文直譯：Flies don't enter a closed mouth. 嘴巴閉著，蒼蠅就飛不進去。意思是話少說，就比較不會惹麻煩。英文可以說 Silence is golden，中文可以對照「禍從口出」。
+> I wanted to complain about the boss, but flies don't enter a closed mouth. || 我本來想抱怨老闆，但想想還是少說為妙。
+
+!: Camarón que se duerme… 直譯成英文聽起來很怪，跟英文母語者說時記得補一句意思（It means you'll miss out if you're not careful），或直接改用英文的 You snooze, you lose。You snooze, you lose 很口語，帶一點調侃，正式場合不要用。
+
+TIP: 跟外國朋友分享自己國家或別國的諺語，是很好的聊天話題；先說直譯，再解釋意思，最後說英文裡相近的說法。
+Q: 「近朱者赤，近墨者黑」最接近哪句？ || *Tell me who you walk with, and I'll tell you who you are. || Better late than never. || Flies don't enter a closed mouth. || 看你跟誰來往就知道你是什麼人。
+Q: 「睡著的蝦子會被水沖走」意思是？ || *不積極就會錯過機會 || 晚上不要游泳 || 蝦子要冷藏 || 對應英文的 You snooze, you lose。
+Q: Every cloud has a silver lining. 對應的中文成語是？ || *塞翁失馬，焉知非福 || 畫蛇添足 || 對牛彈琴 || 壞事裡也藏著好事。

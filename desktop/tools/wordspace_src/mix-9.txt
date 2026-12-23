@@ -1,0 +1,321 @@
+# 12/24 凌晨例行：情緒字＋生活字＋學術常用字＋新聞字（共 16 個）
+
+@ flattered
+deck daily-talk
+pos adj.
+uk ˈflætəd
+us ˈflætɚd
+zh 受寵若驚的；被誇得很高興
+en pleased because someone has praised you or shown interest
+pre —
+root flatter | 古法文 flater「撫摸、討好」
+suf -ed | 過去分詞當形容詞
+ety flatter 來自古法文 flater「輕撫、奉承」，十三世紀進入英文。
+mem 被人「撫摸、討好」→心裡高興＝flattered；flattery＝奉承話。
+col I'm flattered. | 我受寵若驚
+col feel flattered | 覺得很榮幸
+col flattered by the offer | 被這個邀約打動
+syn honoured; pleased
+ant insulted
+ex I'm {flattered} you asked me to join the team. | 你邀請我加入團隊，我真的受寵若驚。 | 工作：被邀請
+ex She felt {flattered} when the chef asked for her recipe. | 主廚跟她要食譜時，她覺得很得意。 | 日常：被稱讚
+
+@ impatient
+deck daily-talk
+pos adj.
+uk ɪmˈpeɪʃnt
+us ɪmˈpeɪʃnt
+zh 不耐煩的；急著要……的
+en not willing to wait; wanting something to happen soon
+pre im- | 「不」（in- 在 p 前變 im-）
+root pati | 拉丁文 pati「忍受」（patient 同根）
+suf -ent | 形容詞字尾
+ety 經古法文來自拉丁文 impatiens「不能忍受的」：in-「不」＋ pati「忍受、承受」。
+mem patient 是「能忍受的」，加 im- 就是「忍不住的」；be impatient to＝急著想……。
+col get impatient | 變得不耐煩
+col impatient with someone | 對某人不耐煩
+col impatient to start | 急著開始
+syn restless; eager
+ant patient
+ex Customers get {impatient} when the queue is long. | 排隊排很長的時候，客人會不耐煩。 | 工作：咖啡店
+ex I'm {impatient} to see the results. | 我等不及想看結果。 | 學習：等成績
+
+@ furious
+deck daily-talk
+pos adj.
+uk ˈfjʊəriəs
+us ˈfjʊriəs
+zh 暴怒的；猛烈的
+en extremely angry; very strong or fast
+pre —
+root furi | 拉丁文 furia「狂怒」
+suf -ous | 「充滿……的」
+ety 經古法文來自拉丁文 furiosus「發狂的」，furia「狂怒」；fury 同根。
+mem fury（狂怒）＋ -ous＝充滿怒氣；比 angry、annoyed 都強很多。
+col absolutely furious | 氣炸了
+col furious with someone | 對某人非常生氣
+col at a furious pace | 以飛快的速度
+syn livid; enraged
+ant calm
+ex My boss was {furious} when the order went missing. | 訂單弄丟的時候，我老闆氣炸了。 | 工作：出包
+ex They worked at a {furious} pace to finish on time. | 他們用飛快的速度趕工，才準時完成。 | 工作：趕工
+
+@ startled
+deck daily-talk
+pos adj.
+uk ˈstɑːtld
+us ˈstɑːrtld
+zh 嚇一跳的
+en suddenly surprised or slightly frightened
+pre —
+root startle | 古英文 steartlian「掙扎、亂踢」
+suf -ed | 過去分詞當形容詞
+ety startle 來自古英文 steartlian「亂動、掙扎」，十六世紀才有「驚嚇」的意思；本土日耳曼字，不再拆。
+mem 比 scared 輕，只是「突然嚇一跳」；startled by a noise＝被聲音嚇到。
+col startled by a noise | 被聲音嚇一跳
+col look startled | 一臉吃驚
+col a startled kangaroo | 受驚的袋鼠
+syn surprised; alarmed
+ant calm
+ex I was {startled} when the alarm went off. | 警報響起時我嚇了一跳。 | 日常：家裡
+ex A {startled} kangaroo jumped across the road. | 一隻受驚的袋鼠跳過馬路。 | 旅行：自駕
+
+@ overtime
+deck daily-life
+pos n./adv.
+uk ˈəʊvətaɪm
+us ˈoʊvɚtaɪm
+zh 加班；加班費
+en time worked after your normal hours, or the money paid for it
+pre over- | 「超過」
+root time
+suf —
+ety 複合字：over「超過」＋ time「時間」，十九世紀開始用來指加班。不拆字根。
+mem work overtime＝加班；overtime rate＝加班費率，澳洲常是時薪的 1.5 或 2 倍（看工作規定）。
+col work overtime | 加班
+col overtime pay | 加班費
+col unpaid overtime | 沒有給錢的加班
+syn extra hours
+ant —
+ex Do you get paid for {overtime}? | 加班有加班費嗎？ | 工作：問薪水
+ex I worked {overtime} three nights this week. | 我這週加班了三個晚上。 | 工作：聊天
+
+@ deposit
+deck daily-life
+pos n./v.
+uk dɪˈpɒzɪt
+us dɪˈpɑːzɪt
+zh 訂金；押金；存款；存入
+en money paid first to hold something; to put money into a bank
+pre de- | 「放下、離開」
+root pos | 拉丁文 ponere／positum「放置」
+suf -it
+ety 來自拉丁文 depositum「放下的東西」，de-「下」＋ ponere「放」；position、deposit、compose 都有 pos。
+mem 「放下」一筆錢＝訂金、存款；澳洲租屋押金通常說 bond，買東西先付的叫 deposit。
+col pay a deposit | 付訂金
+col deposit money | 存錢
+col non-refundable deposit | 不退還的訂金
+syn down payment
+ant withdraw / withdrawal
+ex You need to pay a 50-dollar {deposit} to book the tour. | 訂這個行程要先付 50 元訂金。 | 旅行：訂行程
+ex I {deposited} my pay into my savings account. | 我把薪水存進儲蓄帳戶。 | 日常：理財
+
+@ comprise
+deck academic-method
+pos v.
+uk kəmˈpraɪz
+us kəmˈpraɪz
+zh 包含；由……組成
+en to consist of; to be made up of
+pre com- | 「一起」
+root pris | 古法文 compris，來自拉丁文 prehendere「抓住」
+suf -e
+ety 經古法文 compris（comprendre 的過去分詞）來自拉丁文 comprehendere「抓在一起」；comprehend 同根。
+mem 把東西「抓在一起」＝包含；The team comprises five people.＝團隊由五人組成。
+col comprise five parts | 包含五個部分
+col be comprised of | 由……組成（常見但有人認為不正式）
+col the sample comprises | 樣本包含
+syn consist of; include
+ant —
+ex The survey {comprises} twenty questions. | 這份問卷包含二十題。 | 研究：說明問卷
+ex The class {comprises} students from twelve countries. | 這個班由十二個國家的學生組成。 | 學習：介紹班級
+
+@ assign
+deck academic-method
+pos v.
+uk əˈsaɪn
+us əˈsaɪn
+zh 指派；分配
+en to give someone a job, task or role
+pre as- | ad-「到、向」（在 s 前變 as-）
+root sign | 拉丁文 signare「做記號」
+suf —
+ety 經古法文來自拉丁文 assignare「標上記號分給」：ad-「向」＋ signare「做記號」；sign、signal 同根。g 不發音。
+mem 在名單上「做記號」分給你＝指派；assignment＝作業、任務。
+col assign a task | 分配任務
+col be assigned to | 被分派到
+col randomly assigned | 隨機分配
+syn allocate; give
+ant —
+ex Participants were randomly {assigned} to two groups. | 受試者被隨機分到兩組。 | 研究：實驗設計
+ex The manager {assigned} me to the morning shift. | 經理把我排在早班。 | 工作：排班
+
+@ simulate
+deck academic-method
+pos v.
+uk ˈsɪmjuleɪt
+us ˈsɪmjəleɪt
+zh 模擬
+en to create conditions that look or feel like a real situation
+pre —
+root simul | 拉丁文 similis「相似的」
+suf -ate | 動詞字尾
+ety 來自拉丁文 simulare「使相似、假裝」，similis「相似」；similar、simulation 同根。
+mem 做出「相似的」情境＝模擬；flight simulator＝飛行模擬器。
+col simulate a situation | 模擬情境
+col computer simulation | 電腦模擬
+col simulated test | 模擬考
+syn imitate; model
+ant —
+ex The software {simulates} how traffic moves in the city. | 這個軟體模擬城市裡的車流。 | 研究：方法
+ex We did a {simulated} job interview in class. | 我們在課堂上做了模擬面試。 | 學習：求職
+
+@ contend
+deck academic-argue
+pos v.
+uk kənˈtend
+us kənˈtend
+zh 主張；競爭；對付
+en to argue that something is true; to compete; to deal with a problem
+pre con- | 「一起、互相」
+root tend | 拉丁文 tendere「伸展、努力」
+suf —
+ety 來自拉丁文 contendere「用力爭取」：con- ＋ tendere「伸展」；tend、tension、extend 同根。
+mem 學術寫作 The author contends that…＝作者主張……；contend with＝對付（困難）。
+col contend that | 主張
+col contend with | 應付（問題）
+col contender | 競爭者
+syn argue; claim
+ant concede
+ex Some researchers {contend} that sleep matters more than diet. | 有些研究者主張睡眠比飲食更重要。 | 研究：引用觀點
+ex Farmers have to {contend} with drought every few years. | 農夫每隔幾年就得應付乾旱。 | 新聞：農業
+
+@ rationale
+deck academic-argue
+pos n.
+uk ˌræʃəˈnɑːl
+us ˌræʃəˈnæl
+zh 理由；根本原因
+en the reasons behind a decision or belief
+pre —
+root ratio | 拉丁文 ratio「理性、計算」
+suf -ale | 名詞字尾
+ety 來自拉丁文 rationalis「合理的」，ratio「理性」；rational、reason 同根。
+mem rational 是形容詞「理性的」，rationale 是名詞「背後的理由」；重音在 -nale。
+col the rationale for | ……的理由
+col explain the rationale | 說明理由
+col a clear rationale | 清楚的根據
+syn reason; justification
+ant —
+ex The report explains the {rationale} for the new policy. | 報告說明新政策背後的理由。 | 研究：讀報告
+ex What's the {rationale} behind this decision? | 這個決定的理由是什麼？ | 工作：開會
+
+@ inherent
+deck academic-argue
+pos adj.
+uk ɪnˈhɪərənt
+us ɪnˈhɪrənt
+zh 固有的；本身就有的
+en existing as a natural or basic part of something
+pre in- | 「在……裡」
+root her | 拉丁文 haerere「黏著」
+suf -ent | 形容詞字尾
+ety 來自拉丁文 inhaerere「黏在裡面」：in- ＋ haerere「黏」；adhere、coherent 同根。
+mem 本來就「黏在裡面」拿不掉的＝固有的；inherent risk＝本身就有的風險。
+col inherent risk | 固有風險
+col inherent in | ……本身就有
+col inherently | 本質上
+syn intrinsic; built-in
+ant external
+ex There are {inherent} risks in any extreme sport. | 任何極限運動本身就有風險。 | 日常：談運動
+ex Bias is {inherent} in small samples. | 小樣本本身就容易有偏差。 | 研究：限制
+
+@ deviate
+deck academic-data
+pos v.
+uk ˈdiːvieɪt
+us ˈdiːvieɪt
+zh 偏離
+en to move away from what is normal or planned
+pre de- | 「離開」
+root via | 拉丁文 via「道路」
+suf -ate | 動詞字尾
+ety 來自晚期拉丁文 deviare「離開道路」：de- ＋ via「路」；via（經由）、trivial 同根。
+mem 離開（de）道路（via）＝偏離；standard deviation＝標準差。
+col deviate from | 偏離
+col standard deviation | 標準差
+col deviate slightly | 稍微偏離
+syn diverge; depart
+ant follow; conform
+ex The results {deviated} slightly from our prediction. | 結果和我們的預測稍有偏差。 | 研究：結果
+ex Don't {deviate} from the safety procedure. | 不要偏離安全程序。 | 工作：職安
+
+@ aggregate
+deck academic-data
+pos adj./n./v.
+uk ˈæɡrɪɡət
+us ˈæɡrɪɡət
+zh 總計的；總數；合計
+en total; formed by adding things together
+pre ag- | ad-「到」（在 g 前變 ag-）
+root greg | 拉丁文 grex／gregis「羊群」
+suf -ate
+ety 來自拉丁文 aggregare「聚集成群」：ad- ＋ grex「羊群」；congregate、gregarious 同根。動詞唸 /ˈæɡrɪɡeɪt/。
+mem 把羊「聚成一群」＝合計；aggregate data＝彙總後的資料。
+col aggregate data | 彙總資料
+col in aggregate | 整體來看
+col aggregate score | 總分
+syn total; combined
+ant individual
+ex We only published {aggregate} data, not individual answers. | 我們只公布彙總資料，不公布個人回答。 | 研究：倫理
+ex Her {aggregate} score was the highest in the class. | 她的總分是全班最高。 | 學習：成績
+
+@ embargo
+deck news
+pos n./v.
+uk ɪmˈbɑːɡəʊ
+us ɪmˈbɑːrɡoʊ
+zh 禁運；禁令
+en an official order that stops trade with a country
+pre em- | in-「在……裡」
+root barra | 可能來自通俗拉丁文 *barra「橫木」
+suf —
+ety 十六世紀借自西班牙文 embargar「扣押、阻止」；一般認為和 bar（橫木、阻擋）有關，細節說法不一。
+mem 用「橫木」擋住貿易＝禁運；arms embargo＝武器禁運。
+col arms embargo | 武器禁運
+col impose an embargo | 實施禁運
+col lift an embargo | 解除禁運
+syn ban; boycott
+ant —
+ex The UN imposed an arms {embargo} on the country. | 聯合國對那個國家實施武器禁運。 | 新聞：國際
+ex The report is under {embargo} until 9 a.m. | 這份報告在早上九點前不得發布。 | 新聞：媒體用語
+
+@ turmoil
+deck news
+pos n.
+uk ˈtɜːmɔɪl
+us ˈtɝːmɔɪl
+zh 混亂；動盪
+en a state of confusion, uncertainty or disorder
+pre —
+root —
+suf —
+ety 十六世紀開始出現，來源不明；有人推測和 turn、moil（辛勞）有關，但沒有定論，所以不拆。
+mem 新聞常見 political turmoil（政治動盪）、market turmoil（市場動盪）；也可以說心裡 in turmoil。
+col political turmoil | 政治動盪
+col market turmoil | 市場動盪
+col in turmoil | 一團亂
+syn chaos; upheaval
+ant calm; stability
+ex The country has been in political {turmoil} for months. | 這個國家政治動盪已經好幾個月了。 | 新聞：國際
+ex My mind was in {turmoil} before the interview. | 面試前我心裡一團亂。 | 日常：心情

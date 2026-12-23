@@ -597,6 +597,21 @@ export const STORIES = {
     ['The wind stops, and the men are dying of thirst in the middle of the sea.', '風停了，船上的人在大海中間快要渴死。'],
     ['The first version in 1798 said "Ne any drop to drink"; later editions changed it to "Nor".', '1798 年的第一版寫的是 "Ne any drop to drink"，後來的版本改成 "Nor"。'],
   ] },
+  'When you know a thing': { book: 'analects', s: [
+    ['Confucius taught in China about 2,500 years ago, and his students later wrote down his words in the Analects.', '孔子大約兩千五百年前在中國講學，學生後來把他說的話記成《論語》。'],
+    ['One of his students, Zilu, was brave and quick, but he sometimes pretended to know things he did not.', '他的學生子路勇敢又急性子，但有時會假裝懂其實不懂的事。'],
+    ['Confucius told him that real knowledge means being honest about the limits of what you know.', '孔子告訴他：真正的知道，是老實面對自己懂到哪裡。'],
+  ] },
+  'What you do not want done': { book: 'analects', s: [
+    ['A student named Zigong asked Confucius if there was one word that could guide a whole life.', '學生子貢問孔子：有沒有一個字可以當作一輩子做人的原則？'],
+    ['Confucius answered with the word shu, which means thinking about others as you think about yourself.', '孔子回答「恕」，意思是用想自己的方式去體諒別人。'],
+    ['Then he explained it with this sentence. Many religions and cultures have a similar rule, often called the Golden Rule.', '接著他用這句話解釋。很多宗教和文化都有類似的規則，常被稱為「金律」。'],
+  ] },
+  'To be great is to be': { book: 'emerson-essays', s: [
+    ['Ralph Waldo Emerson was an American writer who believed people should trust their own minds.', '愛默生是美國作家，他相信人應該信任自己的想法。'],
+    ['In his essay Self-Reliance, published in 1841, he said we should not be afraid to change our opinions or to disagree with the crowd.', '在 1841 年出版的〈自立〉裡，他說我們不該害怕改變想法，也不該怕跟大家意見不同。'],
+    ['He pointed out that thinkers like Socrates, Galileo and Newton were misunderstood in their own time.', '他指出：蘇格拉底、伽利略、牛頓這些思想家，在當時也都被誤解過。'],
+  ] },
 };
 
 export const storyOf = (q) => {

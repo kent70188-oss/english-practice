@@ -1002,3 +1002,32 @@ TIP: 常跟 for（多久）、since（從什麼時候）、all day、How long…
 Q: 「我在這裡工作三年了（現在還在）」最自然的說法？ || *I've been working here for three years. || I work here for three years. || I'm working here three years ago. || 從過去持續到現在，用 have been ＋ V-ing。
 Q: 「我認識他很多年了」？ || *I've known him for years. || I've been knowing him for years. || I know him since years. || know 是狀態動詞，不用進行式。
 Q: You look tired. 最合適的回答？ || *I've been studying all night. || I study all night. || I will study all night. || 用完成進行式說明「一直在做、所以有結果」。
+
+=== as-as|as … as：跟……一樣|⚖️|初級
+比較兩個東西「一樣」的時候，用 as + 形容詞／副詞 + as。前面加 not，就變成「沒有……那麼……」。
+
+## as + 形容詞 + as：一樣……
+> My room is as big as yours. || 我的房間跟你的一樣大。
+> This café is as busy as the one next door. || 這間咖啡店跟隔壁那間一樣忙。
+中間放形容詞原級，不要用比較級：不說 as bigger as。
+
+## not as … as：沒有……那麼……
+> Brisbane isn't as cold as Melbourne. || 布里斯本沒有墨爾本那麼冷。
+> The bus isn't as fast as the train. || 公車沒有火車那麼快。
+這是比 -er than 更委婉的說法：說 My English isn't as good as yours，比 Your English is better than mine 聽起來客氣。
+
+## as + 副詞 + as：做得一樣……
+> Please come as soon as you can. || 請你盡快過來。
+> She works as hard as anyone else. || 她工作跟任何人一樣認真。
+
+## 常用固定說法
+> as soon as possible（ASAP） || 越快越好
+> as much as I can || 盡我所能
+> twice as expensive as || 貴兩倍
+
+!: 美式口語常把第二個 as 後面的代名詞說成受格：He's as tall as me。正式寫作比較常寫 as tall as I am。兩種都很常見，說話時用 as me 不算錯。
+
+TIP: 先想「一樣」就用 as … as，「沒有那麼」就加 not；中間一定是原級形容詞。
+Q: 「我的手機跟你的一樣新」 || *My phone is as new as yours. || My phone is as newer as yours. || My phone is new as yours. || as + 原級 + as。
+Q: 「公車沒有火車那麼快」 || *The bus isn't as fast as the train. || The bus isn't fast than the train. || The bus is as not fast as the train. || not 放在 be 動詞後面。
+Q: 「請盡快回覆」 || *Please reply as soon as possible. || Please reply as soon possible. || Please reply soon as possible as. || 固定說法 as soon as possible。

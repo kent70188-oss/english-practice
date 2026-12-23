@@ -119,6 +119,9 @@ export const QUOTES = [
   { q: 'Under a government which imprisons any unjustly, the true place for a just man is also a prison.', who: 'Henry David Thoreau', src: '梭羅〈公民不服從〉（Civil Disobedience），1849', zh: '在一個不公正地監禁任何人的政府之下，正直的人真正該待的地方也是監獄。', bg: '梭羅因為拒繳支持奴隸制和美墨戰爭的稅而被關了一晚。他認為，面對不義的法律，有良心的人寧可坐牢也不要配合。', w: [['imprison', '監禁'], ['unjustly', '不公正地'], ['just', '正直的']] },
   { q: 'Trust thyself: every heart vibrates to that iron string.', who: 'Ralph Waldo Emerson', src: '愛默生〈自立〉（Self-Reliance），收在《散文集第一輯》，1841', zh: '相信你自己：每一顆心都會隨著那根鐵弦震動。', bg: '愛默生主張每個人都該聽從自己內心的判斷，不要盲目跟從社會和傳統。thyself 是古英文的 yourself。', w: [['thyself', '你自己（古英文）'], ['vibrate', '震動'], ['string', '弦']] },
   { q: 'Water, water, every where, / Nor any drop to drink.', who: 'Samuel Taylor Coleridge', src: '柯勒律治〈古舟子詠〉（The Rime of the Ancient Mariner），1817 年版', zh: '水啊，水啊，到處都是水，卻沒有一滴能喝。', bg: '老水手的船在無風的海上停住，四周全是海水，大家卻快渴死了。現在常用來形容「東西很多，卻沒有一樣是你需要的」。', w: [['every where', '到處（現在寫成 everywhere）'], ['drop', '一滴'], ['nor', '也不']] },
+  { q: 'When you know a thing, to hold that you know it; and when you do not know a thing, to allow that you do not know it;—this is knowledge.', who: 'Confucius', src: '《論語・為政》第十七章（James Legge 英譯，1861）', zh: '知之為知之，不知為不知，是知也。', bg: '孔子對學生子路說的話。子路個性急、愛逞強，孔子提醒他：老實承認自己不懂，才是真正的智慧。英文用 to hold（認為）和 to allow（承認）兩個動詞對比。', w: [['hold', '認為；主張'], ['allow', '承認'], ['knowledge', '知識；真正的知道']] },
+  { q: 'What you do not want done to yourself, do not do to others.', who: 'Confucius', src: '《論語・衛靈公》第二十四章（James Legge 英譯，1861）', zh: '己所不欲，勿施於人。', bg: '子貢問孔子：有沒有一個字可以一輩子照著做？孔子說是「恕」，接著說了這句。很多文化都有類似的「金律」。', w: [['want', '想要'], ['done to', '被（別人）對待'], ['others', '別人']] },
+  { q: 'To be great is to be misunderstood.', who: 'Ralph Waldo Emerson', src: '愛默生〈自立〉（Self-Reliance），收在《散文集》第一輯，1841', zh: '偉大，就是被誤解。', bg: '愛默生鼓勵人相信自己的想法，不必怕前後不一致、不怕別人不懂。他在這句前面列舉了畢達哥拉斯、蘇格拉底、伽利略、牛頓：這些人當時都被誤解過。', w: [['great', '偉大的'], ['misunderstood', '被誤解的']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -138,7 +141,7 @@ const COUNTRY = {
   '美國菲利普斯中學（Phillips Academy、Phillips Exeter Academy）校訓': '美國', '哈佛大學校訓': '美國',
   'William Shakespeare': '英國', 'John Donne': '英國', 'Jane Austen': '英國', 'Isaac Newton': '英國', 'Emmeline Pankhurst 與婦女社會政治聯盟': '英國',
   'Elizabeth I': '英國', 'Charles Dickens': '英國', 'Oscar Wilde': '愛爾蘭',
-  'Marcus Aurelius': '古羅馬', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Walt Whitman': '美國', 'John Milton': '英國', 'Jean-Jacques Rousseau': '法國（日內瓦出生）', 'Adam Smith': '英國（蘇格蘭）', 'Voltaire': '法國', 'Herman Melville': '美國', '《古蘭經》': '阿拉伯', 'Michael Faraday': '英國', 'Thomas Hobbes': '英國', 'Aristotle': '古希臘', '普塔霍特普（Ptah-hotep）': '古埃及', '《薄伽梵歌》': '印度', '老子': '中國', '莊子': '中國', '新渡戶稻造（引一位武士的話）': '日本', 'Francis Bacon': '英國', 'Hippocrates': '古希臘', 'Alexandre Dumas': '法國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
+  'Marcus Aurelius': '古羅馬', 'Confucius': '中國', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Walt Whitman': '美國', 'John Milton': '英國', 'Jean-Jacques Rousseau': '法國（日內瓦出生）', 'Adam Smith': '英國（蘇格蘭）', 'Voltaire': '法國', 'Herman Melville': '美國', '《古蘭經》': '阿拉伯', 'Michael Faraday': '英國', 'Thomas Hobbes': '英國', 'Aristotle': '古希臘', '普塔霍特普（Ptah-hotep）': '古埃及', '《薄伽梵歌》': '印度', '老子': '中國', '莊子': '中國', '新渡戶稻造（引一位武士的話）': '日本', 'Francis Bacon': '英國', 'Hippocrates': '古希臘', 'Alexandre Dumas': '法國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
   'Leo Tolstoy': '俄國', 'Fyodor Dostoevsky': '俄國', 'Anton Chekhov': '俄國',
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',

@@ -686,3 +686,19 @@ O: Here's your boarding pass. You're in 14A. Boarding starts at 9:20 at Gate 31.
 R: *Thanks. Sorry, which gate was that again? || 謝謝。抱歉，是幾號登機門？ || OK. || Can you walk me there? || 沒聽清楚就馬上問，比走錯登機門好。
 O: Gate 31. Just follow the signs after security. Have a good flight! || 31 號。過了安檢照著指標走就到了，祝您旅途愉快！
 R: *Great, thank you. Have a good day! || 好的，謝謝，祝您有美好的一天！ || Bye. || Is the flight safe? || 道謝並祝對方有美好的一天，是澳洲很常見的禮貌結尾。
+
+=== bus-driver|搭公車：問司機、坐過站|🚌|公車司機 Dave
+你在布里斯本第一次搭公車去新的打工地點，上車前想先確認路線。
+
+O: Morning. Tap on when you get in, mate. || 早，上車記得刷卡喔。
+R: *Morning. Does this bus go to Fortitude Valley? || 早，請問這班車有到 Fortitude Valley 嗎？ || Valley? || I don't need to tap, I'm a tourist. || 上車前先確認路線；觀光客也一樣要刷卡。
+O: Yep, it does. It's about twenty minutes from here. || 有喔，從這裡大概二十分鐘。
+R: *Great. Could you let me know when we get to Brunswick Street? || 太好了，到 Brunswick Street 的時候可以跟我說一聲嗎？ || Tell me everything. || Drive faster, please. || 不熟路線時請司機提醒很常見；let me know 很客氣。
+O: No worries. Just sit near the front and I'll give you a shout. || 沒問題，坐前面一點，到了我叫你。
+R: *Thanks, I really appreciate it. || 謝謝，真的很感謝。 || OK, sit. || Why the front? || 簡單道謝就好；give you a shout 是澳洲口語「叫你一聲」。
+O: Sorry, mate—I forgot to tell you. We just passed Brunswick Street. || 抱歉——我忘了跟你說，我們剛剛過了 Brunswick Street。
+R: *That's OK. Where's the best place to get off and walk back? || 沒關係，在哪裡下車走回去最方便？ || You made me late! || I'll stay on the bus forever. || 生氣也沒用，問最近的站比較實際。
+O: Get off at the next stop and walk back two blocks. It's only five minutes. || 下一站下車，往回走兩個路口，五分鐘就到了。
+R: *Perfect. Do I need to tap off when I get off? || 好。下車時要再刷一次卡嗎？ || Can I get off here, in the middle of the road? || Is five minutes far? || 澳洲很多城市下車也要刷卡（tap off），不刷可能被扣最高車資。
+O: Yes, always tap off, or you'll be charged the full fare. Have a good one! || 對，一定要刷，不然會被扣最高車資。祝你順利！
+R: *Thanks for your help, Dave. Have a good day! || 謝謝你的幫忙，Dave，祝你有美好的一天！ || Bye. || The full fare is too much. || 叫出名字道謝，下車前跟司機說謝謝是澳洲很普遍的習慣。

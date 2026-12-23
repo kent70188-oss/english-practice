@@ -1282,3 +1282,32 @@ TIP: carry-on 是隨身行李，checked bag 是托運行李；boarding pass 是�
 Q: 地勤問 Are you checking any bags? 是在問？ || *有沒有要托運的行李 || 有沒有要檢查行李 || 包包是不是你的 || check a bag＝托運行李。
 Q: 帶了泡麵入境澳洲，最好怎麼做？ || *在入境卡申報（declare） || 藏在行李最下面 || 在飛機上吃掉一半 || 申報了最多被沒收，不申報可能被罰。
 Q: 「隨身行李」的英文是？ || *carry-on || check-in || boarding || carry-on bag 是帶上飛機的包包。
+
+=== visa-talk|聊簽證：二簽、三簽和工作條件|🛂|初中級
+打工度假時，同事、房東、雇主常會問你的簽證狀況。這課整理聊簽證時最常用的句子。規定常常改，實際條件一定要以澳洲移民局（Department of Home Affairs）官網為準。
+
+## 說明自己的簽證
+> I'm on a working holiday visa. || 我是打工度假簽證。
+> It's my first year, so I'm on my first visa. || 這是我第一年，所以是一簽。
+> My visa expires in March. || 我的簽證三月到期。
+> I'm allowed to work full-time. || 我可以全職工作。
+
+## 二簽、三簽
+台灣護照持有人申請的是 417 打工度假簽證。想延長到第二年，一般要在偏遠地區做滿規定天數的指定工作（例如農場），大家常說的「88 天」就是這個。
+> I need to do my 88 days for my second visa. || 我要做滿 88 天才能申請二簽。
+> Does this job count towards my second visa? || 這份工作可以算進二簽的天數嗎？
+> Is this postcode regional? || 這個郵遞區號算偏遠地區嗎？
+> Can you sign my payslips as proof? || 可以幫我在薪資單上簽名當證明嗎？
+
+## 工作條件
+打工度假簽證通常有「同一個雇主最多做六個月」的條件，雇主面試時可能會問。
+> How long can you work for us? || 你可以在我們這裡做多久？
+> I can work for the same employer for up to six months. || 我在同一個雇主那裡最多可以做六個月。
+> I'm planning to stay in Australia until next year. || 我打算在澳洲待到明年。
+
+!: 有人說可以「買天數」或幫你「簽假的工作證明」，這是詐騙也是違法的，被查到可能會被拒簽或取消簽證。看到 cash job、no payslip 也要小心，沒有薪資單就不能證明你的工作天數。
+
+TIP: 移民局說的 specified work 是「指定工作」，regional Australia 是「偏遠地區」，每次申請前都用官網的郵遞區號清單確認。
+Q: 「這份工作可以算進二簽的天數嗎？」 || *Does this job count towards my second visa? || Does this job count my second visa? || Is this job my second visa? || count towards 是「算進……」。
+Q: 雇主問你能做多久，你想說「同一個雇主最多六個月」？ || *I can work for the same employer for up to six months. || I can work six months up for one boss. || I work same employer six months maximum only. || up to 是「最多到」。
+Q: 有人說可以幫你簽假的工作證明，你應該？ || *拒絕，這是違法的 || 付錢比較快 || 先簽再說 || 假證明被查到可能會被拒簽或取消簽證。

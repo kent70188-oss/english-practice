@@ -1798,4 +1798,36 @@ SCENES = [
 📞|emergency contact|n.|緊急聯絡人
 🧾|bill|n.|帳單
 """),
+    ("festival", "au", "音樂節與大型活動", "🎪", "去音樂節、市集、跨年煙火等大型活動會用到的字", """
+🎪|festival|n.|節慶；音樂節
+🎫|ticket|n.|門票
+📲|e-ticket|n.|電子票
+🪪|wristband|n.|手環（入場憑證）
+🚪|entry|n.|入口；入場
+🧍|queue|n./v.|排隊（的隊伍）
+🎤|stage|n.|舞台
+🎸|band|n.|樂團
+🗓️|line-up|n.|演出陣容
+🌟|headliner|n.|壓軸大牌
+👥|crowd|n.|人群
+🍔|food truck|n.|餐車
+💧|water station|n.|飲水站
+🚻|portaloo|n.|流動廁所（澳洲口語）
+🧴|sunscreen|n.|防曬乳
+🧥|cloakroom|n.|寄物處
+🔒|locker|n.|置物櫃
+👮|security|n.|保全；安檢
+🚫|prohibited|adj.|禁止的
+🪪|ID|n.|身分證件
+⛑️|first aid|n.|急救（站）
+🗺️|site map|n.|場地地圖
+📍|meeting point|n.|集合點
+🎶|set|n.|（一場）演出
+🔁|encore|n.|安可
+🙋|volunteer|n./v.|志工；當志工
+🚌|shuttle bus|n.|接駁車
+⏰|sold out|adj.|賣完的
+🌧️|rain or shine|phr.|不論晴雨
+🎉|atmosphere|n.|氣氛
+"""),
 ]

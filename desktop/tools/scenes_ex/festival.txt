@@ -1,0 +1,30 @@
+festival|The music festival runs for three days. || 這個音樂節辦三天。
+ticket|I bought my festival ticket online. || 我在網路上買了音樂節的門票。
+e-ticket|Show your e-ticket on your phone at the gate. || 入口請出示手機裡的電子票。
+wristband|Don't take off your wristband or you can't get back in. || 不要把手環拿下來，不然不能再入場。
+entry|The entry is on the other side of the park. || 入口在公園的另一邊。
+queue|The queue for the toilets is really long. || 排廁所的隊伍好長。
+stage|Let's go to the main stage for the next band. || 我們去主舞台看下一個樂團吧。
+band|My favourite band is playing at eight. || 我最喜歡的樂團八點上台。
+line-up|The line-up this year is amazing. || 今年的演出陣容超強。
+headliner|The headliner comes on at ten. || 壓軸的大牌十點出場。
+crowd|The crowd started singing along. || 人群開始跟著唱。
+food truck|There are heaps of food trucks near the gate. || 入口附近有好多餐車。
+water station|Fill up your bottle at the free water station. || 在免費飲水站把水壺裝滿。
+portaloo|The portaloos are behind the food trucks. || 流動廁所在餐車後面。
+sunscreen|Put on sunscreen before you go out in the sun. || 出去曬太陽前先擦防曬。
+cloakroom|I left my jacket at the cloakroom. || 我把外套放在寄物處。
+locker|You can hire a locker for ten dollars. || 可以花十塊租一個置物櫃。
+security|Security checked our bags at the entry. || 保全在入口檢查我們的包包。
+prohibited|Glass bottles are prohibited inside. || 裡面禁止帶玻璃瓶。
+ID|You need ID to buy a drink at the bar. || 在吧台買酒要出示證件。
+first aid|If you feel unwell, go to the first aid tent. || 如果不舒服，就去急救帳篷。
+site map|Check the site map to find the stages. || 看場地地圖找舞台在哪裡。
+meeting point|If we get lost, let's meet at the meeting point. || 如果走散了，就在集合點會合。
+set|Her set was only forty minutes. || 她的演出只有四十分鐘。
+encore|The crowd shouted for an encore. || 觀眾大喊安可。
+volunteer|I volunteered at the festival and got a free ticket. || 我在音樂節當志工，換到一張免費門票。
+shuttle bus|A free shuttle bus runs from the train station. || 從火車站有免費接駁車。
+sold out|Saturday tickets are already sold out. || 星期六的票已經賣完了。
+rain or shine|The festival goes ahead rain or shine. || 音樂節不論晴雨都照常舉行。
+atmosphere|The atmosphere at the festival was great. || 音樂節的氣氛超棒。
