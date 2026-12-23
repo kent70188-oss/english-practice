@@ -13,7 +13,7 @@ MANUAL_KK = {"pavlova": "[pævˋlovə]", "hairbrush": "[ˋhɛrˏbrʌʃ]", "house
     "beanbag": "[ˋbinˏbæg]", "unfurnished": "[ʌnˋfɝnɪʃt]", "hoodie": "[ˋhʊdɪ]", "singlet": "[ˋsɪŋglɪt]", "thongs": "[θɔŋz]",
     "smashed avo": "[smæʃt ˋævo]", "BYO": "[ˏbiwaɪˋo]", "GP": "[ˏdʒiˋpi]", "stomachache": "[ˋstʌməkˏek]", "toothache": "[ˋtuθˏek]",
     "bushfire": "[ˋbʊʃˏfaɪr]", "heatwave": "[ˋhitˏwev]", "rideshare": "[ˋraɪdˏʃɛr]", "ute": "[jut]", "campervan": "[ˋkæmpɚˏvæn]",
-    "learner's permit": "[ˋlɝnɚz ˋpɝmɪt]", "wristband": "[ˋrɪstˏbænd]", "portaloo": "[ˋpɔrtəˏlu]"}  # 發音字典沒收的複合字
+    "learner's permit": "[ˋlɝnɚz ˋpɝmɪt]", "wristband": "[ˋrɪstˏbænd]", "portaloo": "[ˋpɔrtəˏlu]", "removalist": "[rɪˋmuvəlɪst]"}  # 發音字典沒收的複合字
 out = {"groups": [{"id": g, "name": n} for g, n in GROUPS], "scenes": []}
 seen_ids = set()
 nokk = []

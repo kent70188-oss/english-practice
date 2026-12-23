@@ -122,6 +122,9 @@ export const QUOTES = [
   { q: 'When you know a thing, to hold that you know it; and when you do not know a thing, to allow that you do not know it;—this is knowledge.', who: 'Confucius', src: '《論語・為政》第十七章（James Legge 英譯，1861）', zh: '知之為知之，不知為不知，是知也。', bg: '孔子對學生子路說的話。子路個性急、愛逞強，孔子提醒他：老實承認自己不懂，才是真正的智慧。英文用 to hold（認為）和 to allow（承認）兩個動詞對比。', w: [['hold', '認為；主張'], ['allow', '承認'], ['knowledge', '知識；真正的知道']] },
   { q: 'What you do not want done to yourself, do not do to others.', who: 'Confucius', src: '《論語・衛靈公》第二十四章（James Legge 英譯，1861）', zh: '己所不欲，勿施於人。', bg: '子貢問孔子：有沒有一個字可以一輩子照著做？孔子說是「恕」，接著說了這句。很多文化都有類似的「金律」。', w: [['want', '想要'], ['done to', '被（別人）對待'], ['others', '別人']] },
   { q: 'To be great is to be misunderstood.', who: 'Ralph Waldo Emerson', src: '愛默生〈自立〉（Self-Reliance），收在《散文集》第一輯，1841', zh: '偉大，就是被誤解。', bg: '愛默生鼓勵人相信自己的想法，不必怕前後不一致、不怕別人不懂。他在這句前面列舉了畢達哥拉斯、蘇格拉底、伽利略、牛頓：這些人當時都被誤解過。', w: [['great', '偉大的'], ['misunderstood', '被誤解的']] },
+  { q: 'If you shed tears when you miss the sun, you also miss the stars.', who: 'Rabindranath Tagore', src: '《漂鳥集》第 6 首，1916（作者自己英譯）', zh: '如果你因為錯過太陽而流淚，你也會錯過群星。', bg: '泰戈爾用很短的句子說：一直為失去的東西難過，就會看不見眼前還有的美好。', w: [['shed tears', '流淚'], ['miss', '錯過；想念']] },
+  { q: 'Men are disturbed not by things, but by the views which they take of things.', who: 'Epictetus', src: '《手冊》第 5 節，約西元 125 年（T. W. Higginson 1865 年英譯）', zh: '讓人不安的不是事情本身，而是人對事情的看法。', bg: '當過奴隸的斯多噶哲學家愛比克泰德教學生：發生什麼事我們管不了，但怎麼看待它是自己可以決定的。', w: [['disturb', '使不安'], ['view', '看法']] },
+  { q: 'Heaven does not create one person above another, nor one person below another.', who: 'Fukuzawa Yukichi（福澤諭吉）', src: '《勸學》（学問のすゝめ）初編，1872；日文原文「天は人の上に人を造らず人の下に人を造らずと言えり」，英文為本 App 自譯', zh: '天不在人之上造人，也不在人之下造人。', bg: '明治時代的教育家福澤諭吉用這句話開頭，接著說：人生來平等，後來的差別來自有沒有學問，所以要努力學習。', w: [['create', '創造'], ['above / below', '在……之上／之下']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -144,6 +147,7 @@ const COUNTRY = {
   'Marcus Aurelius': '古羅馬', 'Confucius': '中國', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Walt Whitman': '美國', 'John Milton': '英國', 'Jean-Jacques Rousseau': '法國（日內瓦出生）', 'Adam Smith': '英國（蘇格蘭）', 'Voltaire': '法國', 'Herman Melville': '美國', '《古蘭經》': '阿拉伯', 'Michael Faraday': '英國', 'Thomas Hobbes': '英國', 'Aristotle': '古希臘', '普塔霍特普（Ptah-hotep）': '古埃及', '《薄伽梵歌》': '印度', '老子': '中國', '莊子': '中國', '新渡戶稻造（引一位武士的話）': '日本', 'Francis Bacon': '英國', 'Hippocrates': '古希臘', 'Alexandre Dumas': '法國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
   'Leo Tolstoy': '俄國', 'Fyodor Dostoevsky': '俄國', 'Anton Chekhov': '俄國',
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
+  'Epictetus': '古羅馬', 'Fukuzawa Yukichi（福澤諭吉）': '日本',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',
   'Swami Vivekananda': '印度', '佛陀（《法句經》）': '印度', '《奧義書》': '印度', 'Michel de Montaigne': '法國', 'Rabindranath Tagore': '印度', 'Kahlil Gibran': '黎巴嫩',
   '南非開普敦大學校訓': '南非', 'Benito Juárez': '墨西哥',

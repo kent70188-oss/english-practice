@@ -826,3 +826,36 @@ TIP: 跟外國朋友分享自己國家或別國的諺語，是很好的聊天話
 Q: 「近朱者赤，近墨者黑」最接近哪句？ || *Tell me who you walk with, and I'll tell you who you are. || Better late than never. || Flies don't enter a closed mouth. || 看你跟誰來往就知道你是什麼人。
 Q: 「睡著的蝦子會被水沖走」意思是？ || *不積極就會錯過機會 || 晚上不要游泳 || 蝦子要冷藏 || 對應英文的 You snooze, you lose。
 Q: Every cloud has a silver lining. 對應的中文成語是？ || *塞翁失馬，焉知非福 || 畫蛇添足 || 對牛彈琴 || 壞事裡也藏著好事。
+=== europe-proverbs|法國、德國、義大利諺語的英文說法|🇪🇺|初中級
+歐洲各國有很多諺語跟英文長得很像，也有一些很有趣、直譯會讓人會心一笑的說法。這課挑幾句常見的，看直譯、意思和中文對照。各句的確切來源多半是民間流傳，說法不一。
+
+## Petit à petit, l'oiseau fait son nid.（法國）
+英文直譯：Little by little, the bird builds its nest. 一點一點地，鳥築好了巢。意思是慢慢累積就能完成大事，跟英文 Rome wasn't built in a day 相近，中文可以對照「積少成多」「聚沙成塔」。
+> Learn ten words a day. Little by little, the bird builds its nest. || 一天背十個字，積少成多。
+
+## L'appétit vient en mangeant.（法國）
+英文直譯：Appetite comes with eating. 吃著吃著就有胃口了。十六世紀拉伯雷的作品裡就出現過。意思是開始做了就會越做越有興趣，也可以指越得到越想要。中文可以對照「得寸進尺」（貪心時）或「萬事起頭難，做了就順」。
+> I didn't feel like studying, but appetite comes with eating. || 本來不想讀書，但開始讀就越讀越起勁。
+
+## Übung macht den Meister.（德國）
+英文：Practice makes perfect. 德文直譯是「練習造就大師」。英文和德文意思一樣，中文可以對照「熟能生巧」。
+> My pronunciation is getting better. Practice makes perfect! || 我的發音越來越好了，熟能生巧！
+
+## Ich verstehe nur Bahnhof.（德國）
+英文直譯：I only understand "train station". 我只聽懂「火車站」。意思是完全聽不懂對方在說什麼，跟英文 It's all Greek to me 一樣。來源說法不一，常見的說法跟一次大戰士兵只想聽到回家的火車站有關。中文可以對照「鴨子聽雷」。
+> The lecture was so technical—I only understood "train station". || 那堂課太專業了，我根本鴨子聽雷。
+
+## Chi va piano va sano e va lontano.（義大利）
+英文直譯：Who goes slowly goes safely and goes far. 走得慢的人走得穩、走得遠。英文相近說法 Slow and steady wins the race，中文可以對照「欲速則不達」。
+> Don't rush your driving test. Who goes slowly goes safely and goes far. || 考駕照別急，欲速則不達。
+
+## Tra il dire e il fare c'è di mezzo il mare.（義大利）
+英文直譯：Between saying and doing, there's the sea. 說和做之間隔著一片海。意思是說比做容易，英文 Easier said than done，中文可以對照「說起來容易做起來難」。
+> Saving money in Sydney? Between saying and doing there's the sea. || 在雪梨存錢？說起來容易做起來難。
+
+!: Appetite comes with eating 在英文裡不是常見諺語，直接說英文母語者可能聽不懂，最好加一句解釋，或改用 Once you get started, it gets easier。另外 It's all Greek to me 只是在說「聽不懂」，不是在批評希臘人，但跟希臘朋友聊天時還是可以換個說法，例如 I have no idea what that means。
+
+TIP: 很多歐洲諺語都跟英文、中文有對應，背的時候三個一起記：原文直譯、英文說法、中文成語。
+Q: 「鴨子聽雷」對應的英文說法是？ || *It's all Greek to me. || Practice makes perfect. || Slow and steady wins the race. || 德文說「我只聽懂火車站」。
+Q: Little by little, the bird builds its nest. 意思是？ || *慢慢累積就能完成 || 鳥很會蓋房子 || 不要太早起床 || 中文可以對照「積少成多」。
+Q: Easier said than done. 對應的義大利諺語直譯是？ || *Between saying and doing, there's the sea. || Who goes slowly goes far. || Appetite comes with eating. || 說和做之間隔著一片海。

@@ -1,0 +1,32 @@
+move house|We're moving house next weekend. || 我們下週末要搬家。
+removalist|The removalist charged us four hundred dollars. || 搬家公司收了我們四百塊。
+van|I hired a van to move my stuff. || 我租了一台廂型車搬東西。
+cardboard box|You can get free cardboard boxes from the supermarket. || 超市可以拿到免費的紙箱。
+bubble wrap|Wrap the plates in bubble wrap. || 用氣泡紙把盤子包起來。
+packing tape|We ran out of packing tape. || 我們的封箱膠帶用完了。
+label|Label each box with the room it goes in. || 每個箱子都貼上要放哪個房間的標籤。
+fragile|Be careful, this box is fragile. || 小心，這箱是易碎品。
+inventory|Make an inventory of everything you pack. || 把打包的東西列一張清單。
+furniture|Most rooms here come with furniture. || 這裡大多數房間都附家具。
+disassemble|We had to disassemble the bed to get it out. || 我們得把床拆開才搬得出去。
+assemble|It took me two hours to assemble the IKEA desk. || 我花了兩個小時組裝 IKEA 的書桌。
+mattress|The mattress didn't fit in the car. || 床墊塞不進車裡。
+pack|Have you started to pack yet? || 你開始打包了嗎？
+unpack|I still haven't unpacked my clothes. || 我的衣服還沒拆箱整理。
+get rid of|I need to get rid of my old couch. || 我得把舊沙發處理掉。
+garage sale|Our neighbours are having a garage sale on Saturday. || 鄰居星期六要辦車庫拍賣。
+Facebook Marketplace|I sold my bike on Facebook Marketplace. || 我把腳踏車放到臉書二手市集賣掉了。
+hand back the keys|You have to hand back the keys by Friday. || 你星期五前要交還鑰匙。
+end-of-lease clean|We booked an end-of-lease clean to get our bond back. || 我們訂了退租清潔，好拿回押金。
+new place|How's your new place? || 你的新住處怎麼樣？
+change of address|Don't forget to update your change of address with the bank. || 別忘了跟銀行更新地址。
+mail redirection|I set up mail redirection at the post office. || 我在郵局申請了郵件轉寄。
+connect|Can you connect the electricity before I move in? || 我搬進去前可以先幫我接電嗎？
+disconnect|Remember to disconnect the internet at the old place. || 記得把舊家的網路停掉。
+quote|I got three quotes from different removalists. || 我跟三家搬家公司拿了報價。
+hourly rate|Their hourly rate is a hundred and twenty dollars. || 他們每小時收一百二十塊。
+heavy|The fridge is too heavy for two people. || 冰箱太重，兩個人搬不動。
+give someone a hand|Can you give me a hand with this box? || 可以幫我搬一下這個箱子嗎？
+doorway|The couch got stuck in the doorway. || 沙發卡在門口了。
+stairs|There's no lift, so we carried everything up the stairs. || 沒有電梯，我們只好把東西全扛上樓。
+loading zone|You can park the van in the loading zone for fifteen minutes. || 廂型車可以在卸貨區停十五分鐘。

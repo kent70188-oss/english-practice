@@ -1031,3 +1031,31 @@ TIP: 先想「一樣」就用 as … as，「沒有那麼」就加 not；中間�
 Q: 「我的手機跟你的一樣新」 || *My phone is as new as yours. || My phone is as newer as yours. || My phone is new as yours. || as + 原級 + as。
 Q: 「公車沒有火車那麼快」 || *The bus isn't as fast as the train. || The bus isn't fast than the train. || The bus is as not fast as the train. || not 放在 be 動詞後面。
 Q: 「請盡快回覆」 || *Please reply as soon as possible. || Please reply as soon possible. || Please reply soon as possible as. || 固定說法 as soon as possible。
+=== it-takes|It takes … to …：花多少時間|⏱️|初級
+說「做某件事要花多少時間」，英文最常用 It takes + 時間 + to + 動詞。想說「誰」花了多少時間，就把人放在 takes 後面。
+
+## It takes + 時間 + to + 動詞
+> It takes ten minutes to walk to the station. || 走到車站要十分鐘。
+> It takes about an hour to get to the city by train. || 搭火車到市區大約要一個小時。
+主詞是 It，不是人；後面的動詞用 to + 原形。
+
+## It takes + 人 + 時間 + to + 動詞
+> It took me two weeks to find a job. || 我花了兩個星期才找到工作。
+> How long did it take you to get your licence? || 你花了多久拿到駕照？
+過去的事改成 took；問句是 How long does／did it take…?
+
+## 人 + spend + 時間 + doing
+> I spent two hours cleaning the kitchen. || 我花了兩個小時打掃廚房。
+spend 的主詞是人，後面接 doing。比較：It took me two hours to clean the kitchen. 意思幾乎一樣。
+
+## 問「要多久」
+> How long does it take to get there? || 到那裡要多久？
+> It depends on the traffic. || 要看交通狀況。
+> It shouldn't take long. || 應該不會太久。
+
+!: 不要說 I took two hours to…，雖然母語者聽得懂，但比較自然的是 It took me two hours to…。也不要把 spend 接 to do：不說 I spent two hours to clean.
+
+TIP: 主詞是 It 就用 take＋to do；主詞是人就用 spend＋doing。
+Q: 「走到海邊要五分鐘」 || *It takes five minutes to walk to the beach. || It spends five minutes to walk to the beach. || It takes five minutes walking to the beach. || It takes + 時間 + to + 原形。
+Q: 「我花了三天才習慣」 || *It took me three days to get used to it. || It took three days me to get used to it. || I took me three days getting used to it. || 人放在 took 後面。
+Q: 「我花了一整天在找房子」 || *I spent all day looking for a room. || I spent all day to look for a room. || It spent me all day looking for a room. || spend + 時間 + doing。

@@ -1,5 +1,16 @@
 # 每日時事表達：每則一段。內容要查證過（寫來源和日期），說明和例句自己寫，不照抄新聞原文；立場中立。
 date 2026-12-21
+topic 美國參議院休會，國防授權法案沒能過關
+src WTOC（轉述 Associated Press 報導），2026-12-21
+exp fall short (of) | 差一點沒達到（目標、門檻）
+note fall short of 是「沒達到某個數字或標準」，新聞報投票、業績、募款常用：fall short by four votes＝差四票。也可以用在期待：The movie fell short of expectations.（電影不如預期）。adjourn 是「休會」，國會年底休會叫 adjourn for the year。
+ex Our sales {fell short of} the target this month. | 這個月我們的業績沒達到目標。
+s The US Senate adjourned for the year on December 21 without passing the defense policy bill. | 美國參議院 12 月 21 日年底休會，國防政策法案沒有通過。
+s The bill would set Pentagon policy and approve pay raises for the military. | 這個法案會訂定國防部的政策，並核准軍人加薪。
+s After an all-night session, it fell four votes short of the 60 it needed. | 經過一整夜的會議，它離需要的 60 票還差四票。
+s Lawmakers are expected to return to the dispute in January. | 預計議員們一月會再處理這個爭議。
+
+date 2026-12-21
 topic SpaceX 星艦第 16 次試飛延期
 src 美聯社（AP，轉載於 The Nightly），2026-12-21
 exp call off | 取消、喊停（原本計畫好的事）

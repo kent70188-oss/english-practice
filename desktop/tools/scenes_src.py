@@ -1830,4 +1830,38 @@ SCENES = [
 🌧️|rain or shine|phr.|不論晴雨
 🎉|atmosphere|n.|氣氛
 """),
+    ("moving", "home", "搬家", "📦", "換租屋處、找搬家公司、退租搬走會用到的字", """
+📦|move house|phr.|搬家
+🚚|removalist|n.|搬家公司（澳洲說法）
+🚐|van|n.|廂型車
+📦|cardboard box|n.|紙箱
+🧻|bubble wrap|n.|氣泡紙
+🎞️|packing tape|n.|封箱膠帶
+🖊️|label|n./v.|標籤；貼標籤
+🥂|fragile|adj.|易碎的
+📋|inventory|n.|物品清單
+🛋️|furniture|n.|家具
+🪛|disassemble|v.|拆開（家具）
+🔧|assemble|v.|組裝
+🛏️|mattress|n.|床墊
+🧺|pack|v.|打包
+📤|unpack|v.|拆箱整理
+🗑️|get rid of|phr.|丟掉、處理掉
+🛍️|garage sale|n.|車庫拍賣
+🏷️|Facebook Marketplace|n.|臉書二手市集
+🔑|hand back the keys|phr.|交還鑰匙
+🧹|end-of-lease clean|n.|退租清潔
+🏠|new place|n.|新住處
+📮|change of address|n.|地址變更
+✉️|mail redirection|n.|郵件轉寄
+⚡|connect|v.|接通（水電、網路）
+🔌|disconnect|v.|停掉（水電）
+🧾|quote|n.|報價
+⏱️|hourly rate|n.|按小時計費
+🏋️|heavy|adj.|重的
+🙋|give someone a hand|phr.|幫某人一把
+🚪|doorway|n.|門口、門框
+🪜|stairs|n.|樓梯
+🅿️|loading zone|n.|卸貨區
+"""),
 ]

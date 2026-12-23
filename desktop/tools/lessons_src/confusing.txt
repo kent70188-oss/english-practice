@@ -799,3 +799,30 @@ TIP: sometimes 回答「多常？」；sometime 回答「什麼時候？」；so
 Q: 「找個時間來我家玩」？ || *Come over sometime. || Come over sometimes. || Come over some times. || 時間不確定的「某個時候」用 sometime。
 Q: 「我需要一點時間」？ || *I need some time. || I need sometime. || I need sometimes. || 一段時間用分開的 some time。
 Q: 「我有時候會煮飯」？ || *I sometimes cook. || I sometime cook. || I some time cook. || 有時候是 sometimes。
+=== beside-besides|beside 和 besides|↔️|初中級
+這兩個字只差一個 s，意思完全不同：beside 是「在旁邊」，besides 是「除了……還有」或「而且」。
+
+## beside：在……旁邊
+> Can I sit beside you? || 我可以坐你旁邊嗎？
+> The bathroom is beside the kitchen. || 浴室在廚房旁邊。
+beside 只表示位置，等於 next to。
+
+## besides：除了……（還有）
+> Besides English, she speaks Japanese and Korean. || 除了英文，她還會說日文和韓文。
+> Who else is coming besides Tom? || 除了湯姆，還有誰要來？
+besides 是「包含在內的除了」，加上去的意思；except 是「排除在外的除了」。
+
+## besides：而且、再說
+> I don't want to go out. Besides, it's raining. || 我不想出門，而且外面在下雨。
+放在句子開頭、後面加逗號，用來補充另一個理由，口語很常用。
+
+## besides 和 except 比較
+> Everyone came besides Tom.（湯姆也來了，還有其他人） || 除了湯姆，大家也都來了。
+> Everyone came except Tom.（湯姆沒來） || 除了湯姆，大家都來了。
+
+!: beside oneself 是慣用語，意思是「情緒失控、氣瘋了或高興瘋了」：She was beside herself with worry.＝她擔心得不得了。跟「在旁邊」沒有關係。
+
+TIP: 記法：多一個 s，就多加一些東西（besides＝加上）；沒有 s 就只是旁邊。
+Q: 「我的位子在窗戶旁邊」 || *My seat is beside the window. || My seat is besides the window. || My seat is except the window. || 位置用 beside。
+Q: 「除了薪水，這份工作還有免費午餐」 || *Besides the pay, the job comes with free lunch. || Beside the pay, the job comes with free lunch. || Except the pay, the job comes with free lunch. || 加上去的「除了」用 besides。
+Q: I'm too tired to go. ___, I have work tomorrow. || *Besides || Beside || Except || 補充理由用 Besides。

@@ -612,6 +612,22 @@ export const STORIES = {
     ['In his essay Self-Reliance, published in 1841, he said we should not be afraid to change our opinions or to disagree with the crowd.', '在 1841 年出版的〈自立〉裡，他說我們不該害怕改變想法，也不該怕跟大家意見不同。'],
     ['He pointed out that thinkers like Socrates, Galileo and Newton were misunderstood in their own time.', '他指出：蘇格拉底、伽利略、牛頓這些思想家，在當時也都被誤解過。'],
   ] },
+  'If you shed tears when you miss the sun': { book: 'stray-birds', s: [
+    ['Rabindranath Tagore was an Indian poet. In 1913 he became the first person from Asia to win the Nobel Prize in Literature.', '泰戈爾是印度詩人，1913 年成為第一位獲得諾貝爾文學獎的亞洲人。'],
+    ['In 1916 he travelled to Japan and wrote many very short poems, some only one line long. He put them into English himself and called the book Stray Birds.', '1916 年他到日本旅行，寫了很多很短的詩，有的只有一行；他自己譯成英文，取名《漂鳥集》。'],
+    ['This poem is a gentle warning: if we keep crying over what we have lost, we may not notice the good things still in front of us.', '這首詩溫和地提醒：如果一直為失去的東西哭泣，可能就會看不見眼前還有的美好。'],
+  ] },
+  'Men are disturbed not by things': { book: 'enchiridion', s: [
+    ['Epictetus was born a slave in the Roman Empire around the year 50. Later he was freed and became a teacher of Stoic philosophy.', '愛比克泰德大約西元 50 年出生在羅馬帝國，原本是奴隸，後來獲得自由，成為斯多噶派的哲學老師。'],
+    ['He never wrote a book himself. His student Arrian wrote down his lessons, and the short Handbook, or Enchiridion, collects the main ideas.', '他自己沒有寫書，是學生阿里安把他的課記下來；簡短的《手冊》整理了他最重要的想法。'],
+    ['He taught that we cannot control what happens to us, but we can control how we judge it, and that is where peace of mind comes from.', '他教導說，發生在我們身上的事無法控制，但怎麼評價它是自己可以決定的，內心的平靜就從這裡來。'],
+  ] },
+  'Heaven does not create one person above another': { s: [
+    ['Fukuzawa Yukichi was a Japanese teacher and writer. He founded the school that later became Keio University, and his face is on the old 10,000-yen note.', '福澤諭吉是日本的教育家和作家，創辦了後來的慶應義塾大學，舊版一萬日圓鈔票上就是他的頭像。'],
+    ['In 1872, soon after Japan opened up to the West, he began a series of essays called An Encouragement of Learning.', '1872 年，日本剛對西方開放不久，他開始發表一系列文章，叫《勸學》。'],
+    ['It opens with this famous line about equality, but then explains that people become different because some study and others do not.', '文章用這句講平等的名言開頭，接著說明：人後來會不一樣，是因為有人學習、有人不學習。'],
+    ['The series sold millions of copies and helped many Japanese people believe that learning could change their lives.', '這系列賣了好幾百萬本，讓很多日本人相信學習可以改變人生。'],
+  ] },
 };
 
 export const storyOf = (q) => {

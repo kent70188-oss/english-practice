@@ -702,3 +702,19 @@ O: Get off at the next stop and walk back two blocks. It's only five minutes. ||
 R: *Perfect. Do I need to tap off when I get off? || 好。下車時要再刷一次卡嗎？ || Can I get off here, in the middle of the road? || Is five minutes far? || 澳洲很多城市下車也要刷卡（tap off），不刷可能被扣最高車資。
 O: Yes, always tap off, or you'll be charged the full fare. Have a good one! || 對，一定要刷，不然會被扣最高車資。祝你順利！
 R: *Thanks for your help, Dave. Have a good day! || 謝謝你的幫忙，Dave，祝你有美好的一天！ || Bye. || The full fare is too much. || 叫出名字道謝，下車前跟司機說謝謝是澳洲很普遍的習慣。
+
+=== boxing-day-return|Boxing Day 拿禮物去退換|🎁|店員 Chloe
+聖誕節收到一件太小的外套，你在 Boxing Day 拿去百貨公司想換大一號，但沒有收據。
+
+O: Hi there, how can I help you today? || 你好，今天需要什麼幫忙？
+R: *Hi. I got this jacket as a Christmas present, but it's too small. Could I swap it for a bigger size? || 你好，這件外套是聖誕禮物，但太小了，可以換大一號嗎？ || This is wrong. || Give me money. || 先說清楚情況和你想要的處理方式（換尺寸）。
+O: Sure. Do you have the receipt with you? || 可以，你有帶收據嗎？
+R: *I don't, sorry—it was a gift. But the tags are still on it. || 沒有，抱歉，這是別人送的；不過吊牌都還在。 || Receipt? What's that? || My friend is cheap. || 沒有收據就老實說，並強調吊牌還在、沒穿過。
+O: That's fine. Without a receipt, we can do an exchange or give you a store credit, but not a cash refund. || 沒關係。沒有收據的話，可以換貨或給你購物金，但不能退現金。
+R: *An exchange is perfect. Do you have it in a large? || 換貨就好。這件有 L 號嗎？ || I want cash. || Why not? It's not fair. || 澳洲法律規定瑕疵品一定要處理，但「改變心意」或尺寸不合，店家可以只換不退，客氣接受比較快。
+O: Let me check... Sorry, we're out of large in black. We've got it in navy, though. || 我查一下……抱歉，黑色 L 號沒貨了，不過有深藍色。
+R: *Could I try the navy one on first? || 我可以先試穿深藍色的嗎？ || Navy is ugly. || Just give me anything. || 不確定喜不喜歡，先試穿再決定。
+O: Of course. The fitting rooms are just over there. || 當然，試衣間就在那邊。
+R: *Thanks. It fits well—I'll take the navy one. || 謝謝，很合身，我就換深藍色的。 || OK. || It's fine I guess, whatever. || 說清楚決定，店員才知道怎麼處理。
+O: Great. Here's your new jacket. Happy holidays! || 好的，這是你的新外套，佳節愉快！
+R: *Thanks so much for your help. Happy holidays! || 非常謝謝你的幫忙，佳節愉快！ || Bye. || Merry Christmas, I mean Boxing Day. || 回同樣的祝福就好；Happy holidays 在節日期間很通用。

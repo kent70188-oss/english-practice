@@ -1,0 +1,399 @@
+@ sympathy
+deck daily-talk
+pos n.
+uk ˈsɪmpəθi
+us ˈsɪmpəθi
+zh 同情、慰問；贊同
+en the feeling of being sorry for someone who is having a hard time
+pre sym- | 希臘文 syn-「一起」（在 p 前面變 sym-）
+root path | 希臘文 pathos「感受、痛苦」
+suf -y | 名詞字尾
+ety 經拉丁文 sympathia 來自希臘文 sympatheia「一起感受」；同字根 empathy（同理心）、pathetic、telepathy。
+mem sym（一起）＋path（感受）＝跟你一起感受；sympathy card＝慰問卡。
+col express sympathy | 表示慰問
+col have sympathy for | 同情
+col in sympathy with | 支持、贊同
+syn compassion
+ant indifference
+ex You have my deepest {sympathy} for your loss. | 對你失去親人，我深表慰問。 | 日常：慰問
+ex I have some {sympathy} for his view. | 我有點贊同他的看法。 | 討論：表態
+
+@ cope
+deck daily-talk
+pos v.
+uk kəʊp
+us koʊp
+zh 應付、處理、撐過去
+en to deal successfully with a difficult situation
+pre —
+root —
+suf —
+ety 來自古法文 coper「打擊」（coup 的動詞），中古英文原意「交手」，後來變成「應付得來」。
+mem cope with＋困難；How are you coping?＝你還撐得住嗎？（關心人很常用）
+col cope with stress | 應付壓力
+col struggle to cope | 難以應付
+col coping strategy | 調適方法
+syn manage; deal with
+ant give up
+ex How are you {coping} with the new job? | 新工作你還應付得來嗎？ | 日常：關心
+ex She found it hard to {cope} with living alone. | 她覺得一個人生活很難適應。 | 生活：新移民
+
+@ roster
+deck daily-life
+pos n./v.
+uk ˈrɒstə
+us ˈrɑːstər
+zh 班表、值班表；排班
+en a list showing when each person has to work
+pre —
+root —
+suf —
+ety 十八世紀借自荷蘭文 rooster「烤架」，因為畫滿格線的表格像烤架；跟公雞 rooster 是不同字。
+mem 澳洲打工最常聽到的字：The roster is out.＝班表出來了；be rostered on＝被排班。
+col the weekly roster | 每週班表
+col be rostered on | 被排到班
+col roster change | 換班
+syn schedule; timetable
+ant —
+ex Have you checked the {roster} for next week? | 你看過下週的班表了嗎？ | 工作：打工
+ex I'm {rostered} on every Saturday. | 我每個星期六都被排班。 | 工作：排班
+
+@ utility
+deck daily-life
+pos n.
+uk juːˈtɪləti
+us juːˈtɪləti
+zh 公用事業（水電瓦斯）；用處
+en a service such as electricity, gas, or water; usefulness
+pre —
+root ut | 拉丁文 uti「使用」
+suf -ility | 名詞字尾
+ety 來自拉丁文 utilitas「有用」；同字根 use、utensil（器具）、utilize。
+mem ut（使用）＋-ility → 用得到的東西；租屋時問 Are utilities included?＝含水電嗎？
+col utility bills | 水電瓦斯費
+col utilities included | 含水電
+col utility room | 洗衣間、雜物間
+syn bills; usefulness
+ant —
+ex The rent is $250 a week, {utilities} included. | 房租一週 250 元，含水電。 | 生活：租屋
+ex We split the {utility} bills four ways. | 我們四個人平分水電費。 | 生活：分租
+
+@ overdue
+deck daily-life
+pos adj.
+uk ˌəʊvəˈdjuː
+us ˌoʊvərˈduː
+zh 過期的、逾期未付的；早該做的
+en not paid, returned, or done by the expected time
+pre over- | 超過
+root due | 到期的、應付的
+suf —
+ety 複合字：over＋due（來自古法文 deu「應付的」，同源 debt、duty）。
+mem over（超過）＋due（到期）＝逾期；overdue bill＝逾期帳單，long overdue＝早該如此。
+col an overdue bill | 逾期帳單
+col overdue books | 逾期未還的書
+col long overdue | 早就該做了
+syn late; unpaid
+ant early; on time
+ex Your phone bill is two weeks {overdue}. | 你的電話帳單已經逾期兩週了。 | 生活：帳單
+ex A pay rise is long {overdue}. | 加薪早就該有了。 | 工作：薪水
+
+@ tenant
+deck daily-life
+pos n.
+uk ˈtenənt
+us ˈtenənt
+zh 房客、租戶
+en a person who pays rent to live in or use a place
+pre —
+root ten | 拉丁文 tenere「握住、持有」
+suf -ant | 表示人
+ety 來自古法文 tenant「持有者」，源自拉丁文 tenere；同字根 tenure（任期）、contain、maintain。
+mem ten（持有）＋-ant（人）＝持有房子使用權的人；房東是 landlord，房客是 tenant。
+col tenants' rights | 房客權益
+col the previous tenant | 前一個房客
+col a tenancy agreement | 租約
+syn renter; occupant
+ant landlord
+ex The previous {tenant} left the oven filthy. | 前一個房客把烤箱弄得很髒。 | 生活：租屋
+ex As a {tenant}, you have the right to a safe home. | 身為房客，你有權住在安全的房子裡。 | 生活：權益
+
+@ appliance
+deck daily-life
+pos n.
+uk əˈplaɪəns
+us əˈplaɪəns
+zh 家電、器具
+en a machine used in the home, such as a fridge or washing machine
+pre ap- | ad-「朝向」
+root ply/plic | 拉丁文 plicare「折、貼上」
+suf -ance | 名詞字尾
+ety 由 apply（使用、應用）加 -ance 構成；apply 來自古法文 aplier，源自拉丁文 applicare。
+mem apply（拿來用）＋-ance＝拿來用的器具；kitchen appliances＝廚房家電。
+col kitchen appliances | 廚房家電
+col electrical appliances | 電器
+col household appliances | 家用電器
+syn device; machine
+ant —
+ex All the {appliances} in the flat are brand new. | 公寓裡的家電都是全新的。 | 生活：看房
+ex Turn off your {appliances} at the wall to save power. | 把電器的插座開關關掉可以省電。 | 生活：省錢
+
+@ anonymous
+deck academic-method
+pos adj.
+uk əˈnɒnɪməs
+us əˈnɑːnɪməs
+zh 匿名的、不具名的
+en with a name that is not known or not given
+pre an- | 希臘文「沒有」
+root onym | 希臘文 onyma「名字」
+suf -ous | 形容詞字尾
+ety 經拉丁文來自希臘文 anōnymos「沒有名字的」；同字根 synonym、antonym、pseudonym。
+mem an（沒有）＋onym（名字）＝沒有名字；研究問卷常寫 All answers are anonymous.
+col an anonymous survey | 匿名問卷
+col remain anonymous | 保持匿名
+col an anonymous donor | 匿名捐款人
+syn unnamed
+ant named; identified
+ex The survey is completely {anonymous}. | 這份問卷完全匿名。 | 研究：問卷
+ex The donor wished to remain {anonymous}. | 捐款人希望不具名。 | 新聞：社會
+
+@ pilot
+deck academic-method
+pos n./adj./v.
+uk ˈpaɪlət
+us ˈpaɪlət
+zh 飛行員；試辦的、先導的；試行
+en a person who flies a plane; done on a small scale to test something
+pre —
+root —
+suf —
+ety 來自中古法文 pilote「領航員」，再往前經義大利文、中古希臘文，原意和「船舵」有關，細節說法不一。
+mem 研究裡 pilot study＝正式研究前的先導研究；pilot a program＝試辦計畫。
+col a pilot study | 先導研究
+col a pilot program | 試辦計畫
+col pilot a scheme | 試行方案
+syn trial; test
+ant —
+ex We ran a {pilot} study with twenty students first. | 我們先用二十個學生做了先導研究。 | 研究：方法
+ex The city is {piloting} free buses on weekends. | 市政府在試辦週末免費公車。 | 新聞：地方
+
+@ transcribe
+deck academic-method
+pos v.
+uk trænˈskraɪb
+us trænˈskraɪb
+zh 把（錄音）寫成文字、謄寫
+en to write down exactly what someone said in a recording
+pre trans- | 拉丁文「越過、轉到」
+root scrib | 拉丁文 scribere「寫」
+suf —
+ety 來自拉丁文 transcribere「抄寫到別處」；名詞 transcript（逐字稿），同字根 describe、script。
+mem trans（轉）＋scrib（寫）＝把聲音轉成文字；這個 App 的逐字稿就是 transcript。
+col transcribe an interview | 謄寫訪談
+col transcribe audio | 把錄音轉成文字
+col a full transcript | 完整逐字稿
+syn write down
+ant —
+ex It took me hours to {transcribe} the interviews. | 謄寫那些訪談花了我好幾個小時。 | 研究：訪談
+ex The software can {transcribe} speech automatically. | 這個軟體能自動把說話轉成文字。 | 科技：工具
+
+@ assumption
+deck academic-argue
+pos n.
+uk əˈsʌmpʃn
+us əˈsʌmpʃn
+zh 假設、設想；（責任的）承擔
+en something you accept as true without proof
+pre as- | ad-「朝向」
+root sum/sumpt | 拉丁文 sumere「拿、取」
+suf -tion | 名詞字尾
+ety 來自拉丁文 assumptio「拿取」，動詞 assume；同字根 consume、resume、presume。
+mem 先把一個想法「拿」來當真＝假設；make an assumption＝做假設。
+col make an assumption | 做假設
+col an underlying assumption | 背後的假設
+col on the assumption that | 假定……
+syn presumption; premise
+ant fact; proof
+ex Don't make {assumptions} about people from their accents. | 不要從口音就對人下定論。 | 日常：待人
+ex The plan is based on the {assumption} that prices will stay low. | 這個計畫是假定價格會維持低檔。 | 工作：報告
+
+@ validity
+deck academic-argue
+pos n.
+uk vəˈlɪdəti
+us vəˈlɪdəti
+zh 正確性、可靠度；（證件的）有效性
+en the quality of being reasonable or logically correct; being legally acceptable
+pre —
+root val | 拉丁文 valere「強壯、有價值」
+suf -idity | 名詞字尾（valid＋-ity）
+ety 由 valid（來自拉丁文 validus「強而有力的」）加 -ity；同字根 value、evaluate、invalid。
+mem valid（站得住腳的）＋-ity＝站得住腳的程度；visa validity＝簽證效期。
+col question the validity of | 質疑……的可靠度
+col the validity of an argument | 論點的正確性
+col validity period | 有效期
+syn soundness; legitimacy
+ant invalidity
+ex Some experts question the {validity} of the study. | 有些專家質疑這項研究的可靠度。 | 新聞：科學
+ex Check the {validity} of your visa before you travel. | 出國前檢查一下簽證效期。 | 生活：簽證
+
+@ fallacy
+deck academic-argue
+pos n.
+uk ˈfæləsi
+us ˈfæləsi
+zh 謬誤、錯誤的想法
+en a false idea that many people believe; a mistake in reasoning
+pre —
+root fall | 拉丁文 fallere「欺騙」
+suf -acy | 名詞字尾
+ety 來自拉丁文 fallacia「詭計」，源自 fallere；同字根 false、fail、infallible。
+mem fall（騙）＋-acy＝騙人的推理；logical fallacy＝邏輯謬誤。
+col a common fallacy | 常見的謬誤
+col a logical fallacy | 邏輯謬誤
+col expose a fallacy | 揭穿謬誤
+syn misconception; myth
+ant truth
+ex It's a {fallacy} that you need to be young to learn a language. | 學語言要年輕才行，這是錯誤的想法。 | 學習：觀念
+ex His argument is full of logical {fallacies}. | 他的論點充滿邏輯謬誤。 | 討論：辯論
+
+@ nuance
+deck academic-argue
+pos n.
+uk ˈnjuːɑːns
+us ˈnuːɑːns
+zh 細微的差別、微妙之處
+en a very small difference in meaning, feeling, or color
+pre —
+root nu | 拉丁文 nubes「雲」（經法文）
+suf —
+ety 十八世紀借自法文 nuance「色調的深淺」，一般認為源自 nuer「像雲一樣有深淺」，再往前是拉丁文 nubes「雲」。
+mem 像雲的深淺一樣細微的差別；nuanced＝考慮到細節、不一刀切的。
+col subtle nuances | 細微的差別
+col nuances of meaning | 意思上的細微差異
+col a nuanced view | 細膩、不偏激的看法
+syn subtlety; shade
+ant —
+ex It takes years to understand the {nuances} of a language. | 要好幾年才能懂一個語言的細微差別。 | 學習：語言
+ex She gave a {nuanced} answer to a difficult question. | 她對一個難題給了很細膩的回答。 | 討論：表態
+
+@ median
+deck academic-data
+pos n./adj.
+uk ˈmiːdiən
+us ˈmiːdiən
+zh 中位數；中間的
+en the middle number in a set of numbers arranged in order
+pre —
+root medi | 拉丁文 medius「中間」
+suf -an | 形容詞字尾
+ety 來自拉丁文 medianus「中間的」；同字根 medium、media、Mediterranean（陸地中間的海）。
+mem medi（中間）＋-an＝排在正中間的數；median income＝收入中位數，不受極端值影響。
+col median income | 收入中位數
+col median price | 中位價
+col the median age | 年齡中位數
+syn middle value
+ant —
+ex The {median} house price in Sydney is over a million dollars. | 雪梨的房價中位數超過一百萬。 | 新聞：房市
+ex The {median} is more useful than the average when there are extreme values. | 有極端值時，中位數比平均數有用。 | 研究：統計
+
+@ outlier
+deck academic-data
+pos n.
+uk ˈaʊtlaɪə
+us ˈaʊtlaɪər
+zh 離群值、異常值；例外的人或事
+en a number or person that is very different from the others in a group
+pre out- | 在外面
+root lie | 躺、位於
+suf -er | 名詞字尾
+ety 複合字：out＋lie（位於）＋-er，原指「住在外地的人」，後來用在統計，指遠離其他資料的值。
+mem 躺在（lie）圈外（out）的那個＝離群值；He's an outlier.＝他是例外。
+col remove outliers | 去掉離群值
+col a statistical outlier | 統計上的異常值
+col an outlier among | 在……之中的例外
+syn exception; anomaly
+ant norm
+ex We removed two {outliers} from the data. | 我們從資料裡去掉了兩個離群值。 | 研究：分析
+ex This hot December is an {outlier}, not a trend. | 今年這麼熱的十二月是例外，不是趨勢。 | 新聞：天氣
+
+@ halve
+deck academic-data
+pos v.
+uk hɑːv
+us hæv
+zh 減半；切成兩半
+en to reduce something by half; to divide something into two equal parts
+pre —
+root half | 一半
+suf —
+ety 中古英文由 half 變成的動詞（f 變 v，像 shelf→shelve）；l 不發音。
+mem half 是名詞「一半」，halve 是動詞「減半」；double 的反義。
+col halve the cost | 成本減半
+col halve the risk | 風險減半
+col halve and core | 切半去核
+syn reduce by half
+ant double
+ex The new train line will {halve} my commute. | 新的火車路線會讓我的通勤時間減半。 | 生活：交通
+ex Profits {halved} in the second quarter. | 第二季利潤減半。 | 新聞：財經
+
+@ ballot
+deck news
+pos n./v.
+uk ˈbælət
+us ˈbælət
+zh 選票；投票
+en a piece of paper on which you mark your vote; a process of voting
+pre —
+root —
+suf —
+ety 十六世紀借自義大利文 ballotta「小球」，因為以前威尼斯用投小球的方式表決。
+mem 古代投小球表決＝ballot；secret ballot＝不記名投票，ballot box＝票匭。
+col cast a ballot | 投票
+col a secret ballot | 不記名投票
+col the ballot box | 票匭
+syn vote
+ant —
+ex Voters cast their {ballots} on Saturday. | 選民在星期六投票。 | 新聞：選舉
+ex The union will hold a {ballot} on the new pay offer. | 工會將就新的加薪方案投票。 | 新聞：勞資
+
+@ incumbent
+deck news
+pos n./adj.
+uk ɪnˈkʌmbənt
+us ɪnˈkʌmbənt
+zh 現任者；現任的
+en a person who currently holds an official position
+pre in- | 在……上
+root cumb | 拉丁文 cumbere「躺」
+suf -ent | 形容詞／名詞字尾
+ety 來自拉丁文 incumbere「躺在上面、專注於」；同字根 succumb（屈服）、recumbent。
+mem 躺（cumb）在位子上（in）的人＝現任者；選舉新聞常說 the incumbent mayor。
+col the incumbent president | 現任總統
+col defeat the incumbent | 擊敗現任者
+col incumbent on someone | 是某人的責任
+syn current holder
+ant challenger
+ex The {incumbent} mayor is running for a third term. | 現任市長要競選第三任。 | 新聞：選舉
+ex It is {incumbent} on employers to keep workers safe. | 雇主有責任保障員工安全。 | 工作：法規
+
+@ landslide
+deck news
+pos n.
+uk ˈlændslaɪd
+us ˈlændslaɪd
+zh 山崩、土石流；（選舉）壓倒性勝利
+en a mass of earth and rocks falling down a slope; a very large election win
+pre —
+root —
+suf —
+ety 複合字：land（土地）＋slide（滑動），十九世紀出現；比喻選票像山崩一樣一面倒，所以不拆。
+mem 山崩一樣一面倒＝壓倒性勝利：win by a landslide。
+col win by a landslide | 壓倒性獲勝
+col a landslide victory | 壓倒性勝利
+col heavy rain triggered landslides | 大雨引發山崩
+syn avalanche; sweeping win
+ant narrow win
+ex Heavy rain caused a {landslide} that blocked the road. | 大雨造成山崩，擋住了道路。 | 新聞：災害
+ex She won the election in a {landslide}. | 她以壓倒性票數贏得選舉。 | 新聞：選舉
