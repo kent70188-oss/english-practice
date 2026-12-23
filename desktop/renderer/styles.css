@@ -2017,3 +2017,12 @@ body.v7-open.np-video #view-video.hidden .vid-frame { visibility: hidden; }
   .off-all .off-info b { font-size: 17px; }
   .off-all .off-btns .btn { flex: 1; min-height: 48px; justify-content: center; text-align: center; }
 }
+/* YouTube：播放器做大再縮小顯示，裡面的設定選單才不會只看得到兩行 */
+@media (max-width: 760px) {
+  .yt-frame { overflow: hidden; }
+  .yt-frame iframe { width: 160% !important; height: 160% !important; max-width: none; transform: scale(.625); transform-origin: 0 0; }
+}
+.yt-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.yt-ctl .seg { flex: 1 1 260px; display: flex; }
+.yt-ctl .seg button { flex: 1; min-height: 46px; padding: 0 6px; font-size: 15px; white-space: nowrap; }
+.yt-ctl .pick { min-height: 44px; }

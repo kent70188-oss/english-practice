@@ -695,17 +695,38 @@ async function playYt(v, ch) {
   V.yt = { t: pos, dur: 0, paused: false, got: false };
   NOW.kind = 'yt'; NOW.closed = false;
   const origin = /^http/.test(location.origin) ? `&origin=${encodeURIComponent(location.origin)}` : '';
-  drawStage(`<div class="vid-frame yt-frame"><iframe id="yt-if" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?playsinline=1&rel=0&cc_load_policy=1&cc_lang_pref=en&hl=zh-TW&autoplay=1&enablejsapi=1${origin}${pos ? `&start=${Math.floor(pos)}` : ''}" title="YouTube 影片" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`,
-    `<details class="yt-tip"><summary>怎麼開中文字幕？</summary><p class="muted">按播放器的「CC」開英文字幕；想看中文，按齒輪 → 字幕 → 自動翻譯 → 中文（繁體）。<a href="#" data-open="https://www.youtube.com/watch?v=${esc(v.id)}">到 YouTube 看</a></p></details>`);
+  drawStage(`<div class="vid-frame yt-frame"><iframe id="yt-if" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?playsinline=1&rel=0&${ytSub() === 'off' ? '' : 'cc_load_policy=1&'}cc_lang_pref=${ytSub() === 'zh' ? 'zh-Hant' : 'en'}&hl=zh-TW&autoplay=1&enablejsapi=1${origin}${pos ? `&start=${Math.floor(pos)}` : ''}" title="YouTube 影片" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`,
+    `<div class="yt-ctl"><div class="seg" role="group" aria-label="字幕">${YT_SUBS.map(([k, nm]) => `<button data-ytsub="${k}" aria-pressed="${k === ytSub()}">${nm}</button>`).join('')}</div><label class="au-rate">速度<select class="pick" id="yt-rate">${[0.5, 0.75, 1, 1.25, 1.5].map((r) => `<option value="${r}" ${r === 1 ? 'selected' : ''}>${r}×</option>`).join('')}</select></label></div>
+    <details class="yt-tip"><summary>字幕沒出來？</summary><p class="muted">有些影片沒有附字幕，或 YouTube 沒有回應。先按一次影片裡的「CC」，再按上面的「中文字幕」。還是不行就<a href="#" data-open="https://www.youtube.com/watch?v=${esc(v.id)}">到 YouTube 看</a>。</p></details>`);
   markSeen(key);
   const my = V.yt;
   let n = 0;
   const hello = () => { if (V.yt !== my || my.got || n++ > 40) return; ytSend({ event: 'listening', id: 1, channel: 'widget' }); setTimeout(hello, 500); };
   $('#yt-if').addEventListener('load', hello, { once: true });
+  $('#yt-rate').onchange = (e) => ytCmd('setPlaybackRate', [+e.target.value]);
   if (curTab === 'video') renderVideos();
 }
 const ytSend = (m) => $('#yt-if')?.contentWindow?.postMessage(JSON.stringify(m), '*');
 const ytCmd = (func, args = []) => ytSend({ event: 'command', func, args });
+// 字幕：YouTube 的齒輪選單在手機上很難按，改用影片下面的按鈕（中文＝影片有附中文就用，沒有就叫 YouTube 自動翻譯）
+const YT_SUBS = [['zh', '中文字幕'], ['en', '英文字幕'], ['off', '不要字幕']];
+const ytSub = () => { try { return localStorage.getItem('ep-ytsub') || 'en'; } catch { return 'en'; } };
+function ytSubApply() {
+  const m = ytSub(), list = V.yt?.tracks || [], find = (re) => list.find((x) => re.test(x.languageCode || ''));
+  if (m === 'off') return ytCmd('setOption', ['captions', 'track', {}]), ytCmd('unloadModule', ['captions']);
+  ytCmd('loadModule', ['captions']);
+  const en = find(/^en/i)?.languageCode || 'en', zh = m === 'zh' && find(/^zh-(Hant|TW|HK)/i);
+  const track = zh ? { languageCode: zh.languageCode } : { languageCode: en, ...(m === 'zh' ? { translationLanguage: { languageCode: 'zh-Hant', languageName: '中文（繁體）' } } : {}) };
+  ytCmd('setOption', ['captions', 'track', track]);
+}
+$('#vid-live').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ytsub]');
+  if (!b) return;
+  try { localStorage.setItem('ep-ytsub', b.dataset.ytsub); } catch {}
+  $$('#vid-live [data-ytsub]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  ytSubApply();
+  if (b.dataset.ytsub !== 'off') { const my = V.yt; setTimeout(() => V.yt === my && ytSub() === b.dataset.ytsub && ytSubApply(), 900); } // 字幕功能剛載入時第一次會被忽略，再送一次
+});
 addEventListener('message', (e) => {
   if (!V.yt || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin) || e.source !== $('#yt-if')?.contentWindow) return;
   let m;
@@ -714,12 +735,14 @@ addEventListener('message', (e) => {
   if (!i || typeof i !== 'object') return;
   const y = V.yt;
   y.got = true;
+  if (Array.isArray(i.captions?.tracklist) && i.captions.tracklist.length) y.tracks = i.captions.tracklist; // 這支影片有哪些字幕
   if (i.duration > 0) y.dur = i.duration;
   if (typeof i.currentTime === 'number') y.t = i.currentTime;
   if (typeof i.playerState === 'number') {
     const was = y.paused;
     y.paused = i.playerState !== 1 && i.playerState !== 3;
     if (i.playerState === 1) {
+      if (!y.sub) (y.sub = true), ytCmd('addEventListener', ['onApiChange']), [600, 2000].forEach((ms) => setTimeout(() => V.yt === y && ytSubApply(), ms)); // 開始播就套用上次選的字幕
       NOW.kind = 'yt'; NOW.closed = false;
       document.querySelectorAll('audio, video').forEach((x) => !x.paused && x.pause());
     }
