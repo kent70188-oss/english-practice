@@ -1,0 +1,457 @@
+# The Monks of Guanyin Monastery Scheme for the Treasure; the Monster of Black Wind Mountain Steals the Cassock || 第16回　觀音院僧謀寶貝　黑風山怪竊袈裟
+人物: Tripitaka (Tang Sanzang) || 唐三藏 || 往西天取經的和尚，借宿觀音禪院
+人物: Sun Wukong (the Monkey King) || 孫悟空 || 三藏的大徒弟，愛炫耀袈裟惹出禍事
+人物: Jinchi the abbot || 老院主（金池長老） || 觀音禪院的師祖，活了二百七十歲，貪圖三藏的袈裟
+人物: Guangzhi || 廣智 || 老院主的徒孫，出主意殺害唐僧
+人物: Guangmou || 廣謀 || 廣智的師弟，出主意放火燒禪堂
+人物: Virupaksha, the Heavenly King of Broad Vision || 廣目天王 || 四大天王之一，借辟火罩給悟空
+人物: the Black King || 黑大王 || 黑風山黑風洞的妖怪，趁火偷走袈裟
+
+Now, master and disciple rode up to the front gate to have a look, and it was indeed a monastery. || 卻說他師徒兩個策馬前來，直至山門首觀看，果然是一座寺院。
+What they saw was: hall upon hall, tier upon tier, and corridor after corridor of rooms. || 但見那：層層殿閣，疊疊廊房。
+Outside the triple gate, thousands of colored clouds towered and hung; before the Hall of Five Blessings, a thousand bright red mists swirled. || 三山門外，巍巍萬道彩雲遮；五福堂前，豔豔千條紅霧遶。
+註: 三山門：寺院正門，常有三個門洞。五福：壽、富、康寧、好德、善終。
+There were two rows of pines and bamboos and a grove of junipers and cypresses. || 兩路松篁，一林檜柏。
+The two rows of pines and bamboos, ageless, were naturally calm and secluded; the grove of junipers and cypresses, full of color, stood proud and lovely. || 兩路松篁，無年無紀自清幽；一林檜柏，有色有顏隨傲麗。
+They also saw a tall bell-and-drum tower and a steep pagoda. || 又見那鐘鼓樓高，浮屠塔峻。
+Monks sat in meditation, their minds at rest; birds sang in the trees, their voices at ease. || 安禪僧定性，啼樹鳥音閑。
+Quiet and free of dust, it was truly quiet; pure and empty, with the Way, it was truly pure and empty. || 寂寞無塵真寂寞，清虛有道果清虛。 || 寂靜沒有塵俗，真是寂靜；清淨虛空而有道，果然清淨虛空。
+
+There is a poem that says: || 詩曰：
+
+(Poem) This fine temple, like the Jetavana Garden, lies hidden in a green hollow; / its splendid scenery outshines anything in the Saha world. || 上剎祇園隱翠窩，招提勝景賽娑婆。 || 這座好寺院像祇園一樣隱在青翠的山窩裡，美景勝過人間。
+註: 祇園：佛陀說法的祇樹給孤獨園。招提：寺院。娑婆：佛教稱人間為娑婆世界。
+
+(Poem) Truly, pure lands are rare among men; / of all the famous mountains under heaven, monks hold most. || 果然淨土人間少，天下名山僧占多。 || 果然人間清淨之地很少，天下的名山多半被和尚佔去了。
+
+The elder got off his horse, and Sun Wukong set down his load. Just as they were about to go in, a group of monks came out through the gate. || 長老下了馬，行者歇了擔，正欲進門，只見那門裏走出一眾僧來。
+Look at what they were like: || 你看他怎生模樣：
+
+(Poem) On their heads, caps pinned on the left; / on their bodies, robes without a stain. || 頭戴左笄帽，身穿無垢衣。
+
+(Poem) Copper rings hung from both ears; / silk sashes were tied round their waists. || 銅環雙墜耳，絹帶束腰圍。
+
+(Poem) Their straw sandals walked with a steady step; / they carried wooden fish in their hands. || 草履行來穩，木魚手內提。
+註: 木魚：誦經時敲擊的木製法器。
+
+(Poem) Their mouths were always chanting; / all their faith went to prajna wisdom. || 口中常作念，般若總皈依。
+註: 般若：佛教所說的智慧。皈依：歸向、信奉。
+
+When Tripitaka saw them, he stood respectfully beside the gate and greeted them with folded hands. || 三藏見了，侍立門傍，道個問訊。
+The monk quickly returned the greeting and said with a smile, "Forgive me for not seeing you sooner." || 那和尚連忙答禮，笑道：「失瞻。」
+註: 失瞻：客套話，意思是沒能及早迎接。
+He asked, "Where have you come from? || 問：「是那裏來的？
+Please come into the abbot's quarters for some tea." || 請入方丈獻茶。」
+註: 方丈：住持住的房間，也指住持本人。
+Tripitaka said, "I am a disciple sent by the emperor of the Eastern Land to the Thunderclap Monastery to worship the Buddha and seek scriptures. || 三藏道：「我弟子乃東土欽差，上雷音寺拜佛求經。
+註: 東土：指中國。
+Now that we have come here and it is getting late, I would like to ask your fine temple for a night's lodging." || 至此處天色將晚，欲借上剎一宵。」
+The monk said, "Please come in and sit down, please come in and sit down." || 那和尚道：「請進裏坐，請進裏坐。」
+Only then did Tripitaka call Sun Wukong to lead the horse in. || 三藏方喚行者牽馬進來。
+When the monk suddenly saw what Wukong looked like, he was rather frightened and asked, "What kind of thing is that leading the horse?" || 那和尚忽見行者相貌，有些害怕，便問：「那牽馬的是個甚麼東西？」
+Tripitaka said, "Quiet, quiet! || 三藏道：「悄言，悄言。
+He has a quick temper. If he hears you call him a 'thing,' he'll get angry. || 他的性急，若聽見你說是甚麼東西，他就惱了。
+He is my disciple." || 他是我的徒弟。」
+The monk shivered, bit his finger, and said, "Someone with such an ugly, freakish head, and you took him as a disciple?" || 那和尚打了個寒噤，咬著指頭道：「這般一個醜頭怪腦的，好招他做徒弟？」
+Tripitaka said, "You can't tell by looking. He may be ugly, but he is very useful." || 三藏道：「你看不出來哩，醜自醜，甚是有用。」
+
+The monk had no choice but to go through the gate with Tripitaka and Sun Wukong. || 那和尚只得同三藏與行者進了山門。
+Inside the gate, they saw four large characters written over the main hall: "Guanyin Chan Monastery." || 山門裏，又見那正殿上書四個大字，是「觀音禪院」。
+註: 禪院：禪宗寺院。
+Again Tripitaka was delighted and said, "Many times I have received the Bodhisattva's holy grace, but I have never had a chance to bow and thank her. || 三藏又大喜道：「弟子屢感菩薩聖恩，未及叩謝。
+Now that I have come to her monastery, it is just like seeing the Bodhisattva herself. This is a fine chance to bow and give thanks." || 今遇禪院，就如見菩薩一般，甚好拜謝。」
+Hearing this, the monk ordered a temple servant to open the doors of the hall and invited Tripitaka to worship. || 那和尚聞言，即命道人開了殿門，請三藏朝拜。
+註: 道人：這裡指寺院裡做雜事的人，不是道士。
+Sun Wukong tied up the horse, dropped the luggage, and went up into the hall with Tripitaka. || 那行者拴了馬，丟了行李，同三藏上殿。
+Tripitaka stretched out his back and body, pressed his chest to the ground, and kowtowed toward the golden image. || 三藏展背舒身，鋪胸納地，望金像叩頭。
+The monk went to beat the drum. || 那和尚便去打鼓。
+Sun Wukong went to strike the bell. || 行者就去撞鐘。
+Tripitaka lay face down before the altar and prayed with all his heart. || 三藏俯伏臺前，傾心禱祝。
+When the prayers and bows were over, the monk stopped drumming, but Sun Wukong kept on striking the bell without stopping, sometimes fast and sometimes slow, for a long time. || 祝拜已畢，那和尚住了鼓，行者還只管撞鐘不歇，或緊或慢，撞了許久。
+The temple servant said, "The worship is finished. Why are you still striking the bell?" || 那道人道：「拜已畢了，還撞鐘怎麼？」
+Only then did Sun Wukong throw down the bell hammer. He laughed and said, "What do you know? || 行者方丟了鐘杵，笑道：「你那裏曉得！
+I'm just 'striking the bell for as long as I'm the monk for the day.'" || 我這是『做一日和尚撞一日鐘』的。」
+註: 「做一日和尚撞一日鐘」：俗語，原指得過且過、只做分內的事，悟空在這裡拿字面意思開玩笑。
+By now all the monks in the temple, young and old, and the elders of all the upper and lower quarters had been alarmed. Hearing the bell clanging wildly, they all rushed out together and said, "What savage is banging the bell and drum like this?" || 此時卻驚動那寺裏大小僧人、上下房長老，聽得鐘聲亂響，一齊擁出道：「那個野人在這裏亂敲鐘鼓？」
+Sun Wukong jumped out and shouted, "It's your grandpa Sun, ringing it for fun!" || 行者跳將出來，咄的一聲道：「是你孫外公撞了耍子的。」
+註: 孫外公：悟空自稱長輩來佔便宜。
+As soon as the monks saw him, they were so frightened that they tripped and tumbled, and all fell flat on the ground, saying, "Lord Thunder God!" || 那些和尚一見了，諕得跌跌滾滾，都爬在地下道：「雷公爺爺！」
+Sun Wukong said, "The Thunder God is only my great-grandson. || 行者道：「雷公是我的重孫兒哩。
+Get up, get up, don't be afraid. We are gentlemen from the Great Tang in the Eastern Land." || 起來，起來，不要怕，我們是東土大唐來的老爺。」
+Only then did the monks bow to them. || 眾僧方才禮拜。
+When they saw Tripitaka, they all relaxed and stopped being afraid. || 見了三藏，都才放心不怕。
+Among them, the monastery's prior invited them, saying, "Sirs, please come to the rear quarters for tea." || 內有本寺院主請道：「老爺們到後方丈中奉茶。」
+註: 院主：管理寺院事務的僧人，譯作 prior（同第17回）。
+So they untied the reins and led the horse, carried the luggage, went around the main hall straight into the rear rooms, and took their seats in proper order. || 遂而解韁牽馬，抬了行李，轉過正殿，徑入後房，序了坐次。
+
+The prior served tea and also arranged a vegetarian meal. || 那院主獻了茶，又安排齋供。
+It was still early. Before Tripitaka had finished thanking him, two young boys came out from the back, helping along an old monk. || 天光尚早，三藏稱謝未畢，只見那後面有兩個小童，攙著一個老僧出來。
+Look at how he was dressed: on his head he wore a square Vairocana cap with a shining cat's-eye gem on top; on his body he wore a brocade and velvet robe, its gold edges gleaming with kingfisher feathers. || 看他怎生打扮：頭上戴一頂毘盧方帽，貓睛石的寶頂光輝；身上穿一領錦絨褊衫，翡翠毛的金邊晃亮。
+註: 毘盧帽：僧人戴的一種帽子，以毘盧遮那佛為名。
+His monk's shoes were studded with the Eight Treasures, and his staff was set with cloud-shaped stars. || 一對僧鞋攢八寶，一根拄杖嵌雲星。
+註: 八寶：佛教八種吉祥物。
+His face was covered with wrinkles, like the Old Mother of Mount Li; his dim eyes were like those of the Dragon King of the Eastern Sea. || 滿面皺痕，好似驪山老母；一雙昏眼，卻如東海龍君。
+註: 驪山老母：傳說中的女仙。
+His mouth couldn't keep out the wind because his teeth had fallen out; his back was bent and hunched because his muscles were cramped. || 口不關風因齒落，腰駝背屈為筋攣。 || 牙齒掉光了，嘴巴關不住風；筋骨抽縮，所以彎腰駝背。
+
+The monks said, "The Grand Master is here." || 眾僧道：「師祖來了。」
+註: 師祖：師父的師父。
+Tripitaka bowed to welcome him and said, "Venerable abbot, your disciple greets you." || 三藏躬身施禮迎接道：「老院主，弟子拜揖。」
+The old monk returned the bow, and they all took their seats. || 那老僧還了禮，又各敘坐。
+The old monk said, "Just now my young ones told me that gentlemen had come from the Tang court in the Eastern Land, so I came out to meet you." || 老僧道：「適間小的們說，東土唐朝來的老爺，我才出來奉見。」
+Tripitaka said, "We have burst into your fine monastery without knowing our manners. Please forgive us, please forgive us." || 三藏道：「輕造寶山，不知好歹，恕罪，恕罪。」
+註: 寶山：對別人寺院的尊稱。
+The old monk said, "Not at all, not at all." || 老僧道：「不敢，不敢。」
+Then he asked, "Sir, how far is it from the Eastern Land to here?" || 因問：「老爺，東土到此，有多少路程？」
+Tripitaka said, "From the borders of Chang'an, it was more than five thousand li. || 三藏道：「出長安邊界，有五千餘里。
+After crossing Two Frontier Mountain, I took on a little disciple. On the way we passed through the western land of Hami, which took two months and another five or six thousand li, before we reached your honored place." || 過兩界山，收了一眾小徒，一路來，行過西番哈咇國，經兩個月，又有五六千里，才到了貴處。」
+註: 西番哈咇國：西域的哈密一帶。里：中國的距離單位，一里約半公里。
+The old monk said, "That's ten thousand li or so. || 老僧道：「也有萬里之遙了。
+As for me, I have wasted my whole life and have never even gone out of the monastery gate. As they say, I'm 'looking at the sky from the bottom of a well,' a useless old stick." || 我弟子虛度一生，山門也不曾出去，誠所謂『坐井觀天』，樗朽之輩。」
+註: 坐井觀天：見識狹小。樗朽：樗樹的爛木頭，比喻無用之人，自謙語。
+Tripitaka then asked, "Venerable abbot, may I ask your honorable age?" || 三藏又問：「老院主高壽幾何？」
+The old monk said, "I have foolishly lived to two hundred and seventy." || 老僧道：「痴長二百七十歲了。」
+註: 痴長：自謙年紀大卻沒長進。
+Hearing this, Sun Wukong said, "Then he's only my descendant ten thousand generations down." || 行者聽見道：「這還是我萬代孫兒哩。」
+Tripitaka glanced at him and said, "Watch your words. Don't be so rude and offend people." || 三藏瞅了他一眼道：「謹言，莫要不識高低，沖撞人。」
+The monk then asked, "Sir, how old are you?" || 那和尚便問：「老爺，你有多少年紀了？」
+Sun Wukong said, "I'd rather not say." || 行者道：「不敢說。」
+
+The old monk took it as crazy talk and paid no attention. He didn't ask any more, but only called for tea. || 那老僧也只當一句瘋話，便不介意，也不再問，只叫獻茶。
+A young page brought out a tray of mutton-fat jade, with three gold-inlaid cloisonné teacups. || 有一個小幸童，拿出一個羊脂玉的盤兒，有三個法藍鑲金的茶鍾。
+註: 羊脂玉：潔白溫潤的上等玉。法藍：即琺瑯、景泰藍一類工藝。
+Another boy carried a white brass pot and poured three cups of fragrant tea. || 又一童，提一把白銅壺兒，斟了三杯香茶。
+Truly, its color was brighter than pomegranate blossoms, and its taste more fragrant than osmanthus flowers. || 真個是色欺榴蕊豔，味勝桂花香。
+When Tripitaka saw this, he couldn't stop praising it: "Fine things, fine things! Truly a beautiful drink in beautiful vessels." || 三藏見了，誇愛不盡道：「好物件，好物件，真是美食美器。」
+The old monk said, "They're not worth your eyes, not worth your eyes. || 那老僧道：「污眼，污眼。
+註: 污眼：客套話，意思是東西粗陋，弄髒了您的眼睛。
+You come from the great Celestial Empire and have seen many rare treasures. Why give such high praise to vessels like these? || 老爺乃天朝上國，廣覽奇珍，似這般器具，何足過獎？
+Since you come from a great country, do you have any treasures you could let me see?" || 老爺自上邦來，可有甚麼寶貝，借與弟子一觀？」
+Tripitaka said, "I'm sorry to say that in my Eastern Land there are no treasures worth mentioning; and even if there were, the road is so long I could not have brought them." || 三藏道：「可憐，我那東土無甚寶貝；就有時，路程遙遠，也不能帶得。」
+Sun Wukong, beside him, said, "Master, the other day I saw a cassock in our bundle. Isn't that a treasure? || 行者在傍道：「師父，我前日在包袱裏，曾見那領袈裟，不是件寶貝？
+How about taking it out to show him?" || 拿與他看看如何？」
+註: 袈裟：僧人披在外面的法衣。
+When the monks heard the word "cassock," every one of them gave a cold laugh. || 眾僧聽說袈裟，一個個冷笑。
+Sun Wukong said, "What are you laughing at?" || 行者道：「你笑怎的？」
+The prior said, "You just said a cassock is a treasure, sir. That's really funny. || 院主道：「老爺才說袈裟是件寶貝，言實可笑。
+Speaking of cassocks, people like us have more than twenty or thirty each; as for our Grand Master, who has been a monk here for two hundred and fifty or sixty years, he has a good seven or eight hundred." || 若說袈裟，似我等輩者，不止二三十件；若論我師祖，在此處做了二百五六十年和尚，足有七八百件。」
+He called out, "Bring them out to show them." || 叫：「拿出來看看。」
+The old monk also wanted to show off for a moment, so he told the temple servants to open the storeroom and the lay brothers to carry out the chests. They brought out twelve chests, set them in the courtyard, and opened the locks. || 那老和尚也是他一時賣弄，便叫道人開庫房，頭陀抬櫃子，就抬出十二櫃，放在天井中，開了鎖。
+註: 頭陀：這裡指做粗活的行者、雜役僧。
+Clothes racks were set up on both sides and ropes stretched all around, and the cassocks were shaken out and hung up one by one for Tripitaka to see. || 兩邊設下衣架，四圍牽了繩子，將袈裟一件件抖開掛起，請三藏觀看。
+Indeed, the whole hall was full of embroidery, and the four walls were covered with silks and satins. || 果然是滿堂綺繡，四壁綾羅。
+
+Sun Wukong looked at each one. They were all woven with flowers and brocade, embroidered and decorated with gold. He laughed and said, "Fine, fine, fine. || 行者一一觀之，都是些穿花納錦，刺繡銷金之物，笑道：「好，好，好。
+Put them away, put them away. || 收起，收起。
+Let's bring ours out for a look too." || 把我們的也取出來看看。」
+Tripitaka grabbed hold of Sun Wukong and whispered, "My disciple, don't try to outdo other people in wealth. || 三藏把行者扯住，悄悄的道：「徒弟，莫要與人鬥富。
+You and I are alone far from home. I'm afraid something may go wrong." || 你我是單身在外，只恐有錯。」
+Sun Wukong said, "What could go wrong from looking at a cassock?" || 行者道：「看看袈裟，有何差錯？」
+Tripitaka said, "You don't understand. || 三藏道：「你不曾理會得。
+The ancients said, 'Never let rare and precious things be seen by greedy and treacherous people.' || 古人有云：『珍奇玩好之物，不可使見貪婪奸偽之人。』
+Once they see them, their hearts will be stirred; once their hearts are stirred, they will make plans. || 倘若一經入目，必動其心；既動其心，必生其計。
+If you were someone who feared trouble, you would have to give them what they asked for, and that would be all; otherwise, losing our lives would start from this. That is no small matter." || 汝是個畏禍的，索之而必應其求，可也；不然，則殞身滅命，皆起於此，事不小矣。」 || 你若是怕惹禍的，人家來討就只好給他，也就罷了；不然的話，喪命就是從這裡開始的，事情可不小。
+Sun Wukong said, "Don't worry, don't worry. Leave it all to Old Sun." || 行者道：「放心，放心，都在老孫身上。」
+Look at him: without listening to another word, he hurried off and untied the bundle. At once rosy light burst out, though the cassock was still wrapped in two layers of oiled paper. || 你看他不由分說，急急的走了去，把個包袱解開，早有霞光迸迸，尚有兩層油紙裹定。
+When he removed the paper and took out the cassock and shook it open, red light filled the room and colored vapors filled the courtyard. || 去了紙，取出袈裟，抖開時，紅光滿室，彩氣盈庭。
+When the monks saw it, every one of them was delighted and praised it aloud. It was truly a fine cassock. || 眾僧見了，無一個不心歡口讚，真個好袈裟。
+On it there were: || 上頭有：
+
+(Poem) Bright pearls hung in a thousand clever designs; / rare Buddhist treasures clustered in ten thousand kinds. || 千般巧妙明珠墜，萬樣稀奇佛寶攢。
+
+(Poem) Dragon-whisker silk was spread with colored brocade above and below; / tula cotton edged it with brocade on all four sides. || 上下龍鬚鋪綵綺，兜羅四面錦沿邊。
+註: 兜羅：兜羅綿，一種細軟的綿。
+
+(Poem) Hung on the body, it destroys all goblins from then on; / worn on the back, it sends evil spirits down to the Yellow Springs. || 體掛魍魎從此滅，身披魑魅入黃泉。
+註: 魍魎、魑魅：山精鬼怪。黃泉：陰間。
+
+(Poem) It was made by the hand of a heavenly immortal; / no one but a true monk would dare to wear it. || 托化天仙親手製，不是真僧不敢穿。
+
+Sure enough, when the old monk saw such a treasure, wicked thoughts stirred in his heart. He stepped forward, knelt before Tripitaka, and said with tears in his eyes, "I truly have no luck." || 那老和尚見了這般寶貝，果然動了奸心，走上前，對三藏跪下，眼中垂淚道：「我弟子真是沒緣。」
+Tripitaka helped him up and said, "Venerable abbot, what do you mean?" || 三藏攙起道：「老院師有何話說？」
+He said, "Your treasure has only just been spread out, and now it is getting dark. My eyes are so blurred that I can't see it clearly. Isn't that bad luck?" || 他道：「老爺這件寶貝方才展開，天色晚了，奈何眼目昏花，不能看得明白，豈不是無緣？」
+Tripitaka said, "Light the lamps so you can look again." || 三藏教：「掌上燈來，讓你再看。」
+The old monk said, "Your treasure is already shining brightly. If we light a lamp too, it will be even more dazzling, and I won't be able to look at it carefully." || 那老僧道：「爺爺的寶貝已是光亮，再點了燈，一發晃眼，莫想看得仔細。」
+Sun Wukong said, "How do you want to look at it, then?" || 行者道：「你要怎的看才好？」
+The old monk said, "If you would be so kind as to trust me, let me take it to my rear room and look at it carefully all night. Tomorrow morning I will give it back to you before you set off west. What do you think?" || 老僧道：「老爺若是寬恩放心，教弟子拿到後房，細細的看一夜，明早送還老爺西去，不知尊意何如？」
+When Tripitaka heard this, he was alarmed and complained to Sun Wukong, "This is all your fault, all your fault." || 三藏聽說，吃了一驚，埋怨行者道：「都是你，都是你。」
+Sun Wukong laughed and said, "What are you afraid of? || 行者笑道：「怕他怎的？
+Let me wrap it up and let him take it away to look at. || 等我包起來，教他拿了去看。
+If anything goes wrong, Old Sun will take care of it." || 但有疏虞，盡是老孫管整。」
+Tripitaka couldn't stop him. Sun Wukong handed the cassock to the old monk and said, "Look at it as much as you like. || 那三藏阻當不住，他把袈裟遞與老僧道：「憑你看去。
+Only give it back to me tomorrow morning just as it is, without the slightest damage or stain." || 只是明早照舊還我，不得損污些須。」
+The old monk was overjoyed and had his page carry the cassock inside. || 老僧喜喜歡歡，著幸童將袈裟拿進去。
+Then he told the monks to sweep the meditation hall in front, bring two rattan beds, set out bedding, and invite the two gentlemen to rest; at the same time he had a meal arranged for the next morning to see them off. || 卻吩咐眾僧，將前面禪堂掃淨，取兩張籐床，安設鋪蓋，請二位老爺安歇；一壁廂又教安排明早齋送行。
+Then everyone went their own way. Master and disciple shut the meditation hall and went to bed, and of them we will say no more for now. || 遂而各散，師徒們關了禪堂，睡下不題。
+
+Now, having tricked the cassock into his hands, the old monk took it to his rear room and, under the lamp, wailed and sobbed over it. || 卻說那和尚把袈裟騙到手，拿在後房燈下，對袈裟號咷痛哭。
+This so upset the monks of the monastery that they didn't dare go to bed first. || 慌得那本寺僧不敢先睡。
+The young page didn't know what was wrong either, so he went to tell the monks, "Grandpa has been crying until the second watch, and he still hasn't stopped." || 小幸童也不知為何，卻去報與眾僧道：「公公哭到二更時候，還不歇聲。」
+註: 二更：晚上九點到十一點左右。公公：這裡是小僧對老和尚的稱呼。
+Two of his grand-disciples, whom he loved dearly, went up and asked, "Grand Master, why are you crying?" || 有兩個徒孫是他心愛之人，上前問道：「師公，你哭怎的？」
+The old monk said, "I'm crying because I have no luck. I can't look at the Tang monk's treasure." || 老僧道：「我哭無緣，看不得唐僧寶貝。」
+The young monks said, "Grandpa, you're very old and you're confused. || 小和尚道：「公公年紀高大，發過了。
+註: 發過了：這裡指年紀大、老糊塗了，說法不一。
+His cassock is right in front of you. All you have to do is unwrap it and look. Why cry so bitterly?" || 他的袈裟放在你面前，你只消解開看便罷了，何須痛哭？」
+The old monk said, "I can't look at it for long. || 老僧道：「看的不長久。
+I'm two hundred and seventy this year, and I have gathered hundreds of cassocks for nothing. || 我今年二百七十歲，空掙了幾百件袈裟。
+How can I get this one of his? || 怎麼得有他這一件？
+How can I become the Tang monk?" || 怎麼得做個唐僧？」
+The young monks said, "Grand Master, you're wrong. || 小和尚道：「師公差了。
+The Tang monk is just a wandering monk far from his home town. || 唐僧乃是離鄉背井的一個行腳僧。
+At your age, enjoying all these comforts, you have enough. Why would you want to be a wandering monk like him?" || 你這等年高享用，也勾了，倒要像他做行腳僧，何也？」
+The old monk said, "Although I live at ease at home and enjoy my old age, I can't wear a cassock like his. || 老僧道：「我雖是坐家自在，樂乎晚景，卻不得他這袈裟穿穿。
+If I could wear it for just one day, I could die with my eyes closed, and it would make my coming into this world as a monk worthwhile." || 若教我穿得一日兒，就死也閉眼，也是我來陽世間為僧一場。」
+註: 死也閉眼：死而無憾。
+The monks said, "What nonsense! || 眾僧道：「好沒正經。
+If you want to wear his cassock, what's so hard about that? || 你要穿他的，有何難處？
+Tomorrow we'll keep him here one day, and you can wear it one day; keep him ten days, and you can wear it ten days. That's all there is to it. Why cry so bitterly?" || 我們明日留他住一日，你就穿他一日；留他住十日，你就穿他十日；便罷了，何苦這般痛哭？」
+The old monk said, "Even if we kept him for a year, I could only wear it for a year. In the end, it wouldn't last. || 老僧道：「縱然留他住了年載，也只穿得年載，到底也不得氣長。
+When he wants to go, we'll have to let him go. How can we keep it forever?" || 他要去時，只得與他去，怎生留得長遠？」
+
+Just as they were talking, a young monk named Guangzhi stepped forward and said, "Grandpa, if you want to keep it forever, that's easy." || 正說話處，有一個小和尚，名喚廣智，出頭道：「公公要得長遠，也容易。」
+Hearing this, the old monk grew happy and said, "My child, what bright idea do you have?" || 老僧聞言，就歡喜起來道：「我兒，你有甚麼高見？」
+Guangzhi said, "The Tang monk and his disciple are travelers, worn out by the road, and they are asleep by now. || 廣智道：「那唐僧兩個是走路的人，辛苦之甚，如今已睡著了。
+Let's pick a few strong men to take spears and swords, break open the meditation hall, kill them, and bury the bodies in the back garden. Only our own house will know. Then we'll take their white horse and their baggage, and keep the cassock as a family heirloom. Wouldn't that be a plan to last for generations?" || 我們想幾個有力量的，拿了槍刀，打開禪堂，將他殺了，把屍首埋在後園，只我一家知道，卻又謀了他的白馬、行囊，卻把那袈裟留下，以為傳家之寶，豈非子孫長久之計耶？」
+When the old monk heard this, he was filled with joy. He wiped away his tears and said, "Good, good, good! What a brilliant plan!" || 老和尚見說，滿心歡喜，卻才揩了眼淚道：「好，好，好，此計絕妙。」
+At once they got their spears and swords ready. || 即便收拾槍刀。
+
+Among them was another young monk named Guangmou, Guangzhi's junior brother, who came forward and said, "This plan is no good. || 內中又有一個小和尚，名喚廣謀，就是那廣智的師弟，上前來道：「此計不妙。
+If you want to kill them, you must first see how things stand. || 若要殺他，須要看看動靜。
+The white-faced one looks easy, but the hairy-faced one looks hard. If by chance we can't kill him, won't we bring disaster on ourselves instead? || 那個白臉的似易，那個毛臉的似難，萬一殺他不得，卻不反招己禍？
+I have a way that doesn't need swords or spears. I wonder what you think of it?" || 我有一個不動刀槍之法，不知你尊意如何？」
+The old monk said, "My child, what is your plan?" || 老僧道：「我兒，你有何法？」
+Guangmou said, "In my humble opinion, we should now gather all the quarters on the east side, big and small, and have each person bring a bundle of dry firewood. We'll give up those three rooms of the meditation hall and set them on fire, so they'll have no way out, and burn them up together with the horse. || 廣謀道：「依小孫之見，如今喚聚東山大小房頭，每人要乾柴一束，捨了那三間禪堂，放起火來，教他欲走無門，連馬一火焚之。
+註: 房頭：寺院裡各房的僧人。捨：捨棄。
+Even if people living in front of and behind the mountain see it, we'll just say they weren't careful, and a fire broke out and burned down our meditation hall. || 就是山前山後人家看見，只說是他自不小心，走了火，將我禪堂都燒了。
+Won't those two monks both be burned to death? || 那兩個和尚，卻不都燒死？
+And it will fool everyone's eyes and ears too. || 又好掩人耳目。
+Then won't the cassock be our family heirloom?" || 袈裟豈不是我們傳家之寶？」
+When the monks heard this, every one of them was delighted and said, "Great, great, great! This plan is even better, even better!" || 那些和尚聞言，無不歡喜，都道：「強，強，強，此計更妙，更妙。」
+So they had all the quarters carry firewood over. || 遂教各房頭搬柴來。
+Alas! || 唉！
+This plan was just what is described as: it would bring the long-lived old monk to the end of his life and turn Guanyin Chan Monastery into dust. || 這一計，正是：弄得個高壽老僧該命盡，觀音禪院化為塵。
+It turned out that in that monastery there were seventy or eighty quarters, with more than two hundred people, big and small. || 原來他那寺裏有七八十個房頭，大小有二百餘眾。
+That night they swarmed in carrying firewood and surrounded the meditation hall on every side, front and back, so that nothing could get through, and got ready to set the fire. Of that we will say no more for now. || 當夜一擁搬柴，把個禪堂前前後後，四面圍繞不通，安排放火不題。
+
+Now, Tripitaka and his disciple had settled down to sleep. || 卻說三藏師徒安歇已定。
+Sun Wukong, however, was a magic monkey. Although he lay down, he was only concentrating his spirit and refining his breath, with his eyes half open. || 那行者卻是個靈猴，雖然睡下，只是存神煉氣，朦朧著醒眼。
+Suddenly he heard people walking about outside without stopping, and the rustle of firewood and the rising of wind. || 忽聽得外面不住的人走，查查的柴響風生。 || 忽然聽到外面不停有人走動，柴火沙沙作響、颳起風來。
+He grew suspicious and said to himself, "It's the quiet of night. Why would there be the sound of people's footsteps? || 他心疑惑道：「此時夜靜，如何有人行得腳步之聲？
+Could they be robbers, plotting to murder us?" || 莫敢是賊盜，謀害我們的？」
+He jumped up at once and wanted to open the door to look out, but he was afraid of waking his master. || 他就一骨魯跳起，欲要開門出看，又恐驚醒師父。
+Look at him: he summoned his powers, shook his body, and turned into a honeybee. || 你看他弄個精神，搖身一變，變做一個蜜蜂兒。
+Truly: sweet mouth, poisonous tail, slim waist, light body. || 真個是：口甜尾毒，腰細身輕。
+It darts through flowers and willows as fast as an arrow, and seeks out scents among the catkins like a falling star. || 穿花度柳飛如箭，粘絮尋香似落星。
+Its tiny body can carry heavy loads; its thin, buzzing wings can ride the wind. || 小小微軀能負重，囂囂薄翅會乘風。
+From under the rafters he squeezed out to get a clear look. || 卻自椽棱下，鑽出看分明。
+
+He saw the monks carrying firewood and hauling straw. They had already surrounded the meditation hall and were setting it on fire! || 只見那眾僧們搬柴運草，已圍住禪堂放火哩。
+Sun Wukong laughed to himself and said, "Just as my master said! They want to take our lives and steal my cassock, so they've had such a vicious idea. || 行者暗笑道：「果依我師父之言，他要害我們性命，謀我的袈裟，故起這等毒心。
+I'd like to take my rod and beat them, but sadly they couldn't take a beating. One round of my rod would kill them all, and then my master would blame me for violence. || 我待要拿棍打他呵，可憐又不禁打，一頓棍都打死了，師父又怪我行兇。
+All right, all right, all right. I'll just make the most of the chance and turn their trick back on them, so they won't be able to live here anymore!" || 罷，罷，罷，與他個順手牽羊，將計就計，教他住不成罷！」
+註: 順手牽羊：原指順便拿走別人的東西，這裡是順勢利用機會的意思。將計就計：利用對方的計策反過來對付他。
+
+Good old Wukong! With one somersault he leaped up to the Southern Heavenly Gate. || 好行者，一觔斗跳上南天門裏。
+This so frightened Pang, Liu, Gou, and Bi that they bowed, and Ma, Zhao, Wen, and Guan that they folded their hands, and they all said, "Oh no, oh no! || 諕得個龐、劉、苟、畢躬身，馬、趙、溫、關控背，俱道：「不好了，不好了！
+註: 龐、劉、苟、畢；馬、趙、溫、關：都是天庭的元帥、天將。控背：彎腰拱手行禮。
+That troublemaker who wrecked the Heavenly Palace is back!" || 那鬧天宮的主子又來了。」
+Sun Wukong waved his hand and said, "No need to bow, everyone. Don't be alarmed. || 行者搖著手道：「列位免禮，休驚。
+I've come to find Virupaksha, the Heavenly King of Broad Vision." || 我來尋廣目天王的。」
+註: 廣目天王：四大天王之一，守護西方。
+Before he had finished speaking, the Heavenly King himself arrived. He greeted Sun Wukong, saying, "It's been a long time, a long time. || 說不了，卻遇天王早到，迎著行者道：「久闊，久闊。
+Some time ago I heard that the Bodhisattva Guanyin came to see the Jade Emperor and borrowed the Four Duty Officers, the Six Ding and Six Jia gods, the Guardians, and others to protect the Tang monk on his way to the Western Paradise for the scriptures. They said you had become his disciple. How is it that you have time to come here today?" || 前聞得觀音菩薩來見玉帝，借了四值功曹、六丁六甲並揭諦等，保護唐僧往西天取經去，說你與他做了徒弟，今日怎麼得閑到此？」
+Sun Wukong said, "Let's not catch up just now. || 行者道：「且休敘闊。
+The Tang monk has met some wicked people on the road, and they're setting a fire to burn him. It's extremely urgent, so I've come specially to borrow your Fire-Repelling Cover to save him. || 唐僧路遇歹人，放火燒他，事在萬分緊急，特來尋你借辟火罩兒，救他一救。
+註: 辟火罩：能擋火的寶物。
+Bring it quickly so I can use it. I'll return it right away." || 快些拿來使使，即刻返上。」
+The Heavenly King said, "You've got it wrong. || 天王道：「你差了。
+If wicked people are setting a fire, you should borrow water to save him. Why do you want the Fire-Repelling Cover?" || 既是歹人放火，只該借水救他，如何要辟火罩？」
+Sun Wukong said, "You don't know what's really going on. || 行者道：「你那裏曉得就裏。
+If I borrow water to save him, the fire won't burn, and that would let them off easy. I just want to borrow this cover to protect the Tang monk from harm. As for the rest, who cares? Let it all burn. || 借水救之，卻燒不起來，倒相應了他；只是借此罩，護住了唐僧無傷，其餘管他，盡他燒去。 || 借水來救，火就燒不起來，反倒便宜了他們；我只借這罩子護住唐僧不受傷，其餘的不管，讓它燒去。
+Quick, quick! It may already be too late. Don't hold up my business down below." || 快些，快些，此時恐已無及，莫誤了我下邊幹事。」
+The Heavenly King laughed and said, "This monkey still has the same bad heart. He only looks after his own and doesn't care about anyone else." || 那天王笑道：「這猴子還是這等起不善之心，只顧了自家，就不管別人。」
+Sun Wukong said, "Hurry, hurry! Stop chattering, or you'll ruin everything." || 行者道：「快著，快著，莫要調嘴，害了大事。」
+The Heavenly King didn't dare refuse, so he handed the cover to Sun Wukong. || 那天王不敢不借，遂將罩兒遞與行者。
+
+Sun Wukong took it, brought his cloud down, and went straight to the roof ridge of the meditation hall, where he covered the Tang monk, the white horse, and the luggage. || 行者拿了，按著雲頭，徑到禪堂房脊上，罩住了唐僧與白馬、行李。
+Then he went and sat on the roof of the abbot's quarters at the back, where the old monk lived, to guard the cassock. || 他卻去那後面老和尚住的方丈房上頭坐著，保護那袈裟。
+Watching those people start the fire, he made a magic sign with his fingers and recited a spell. He breathed in toward the southeast and blew it out, and a gust of wind rose up and blew the fire into a wild, roaring blaze. || 看那些人放起火來，他轉捻訣念咒，望巽地上吸一口氣吹將去，一陣風起，把那火轉吹得烘烘亂發。
+註: 捻訣：用手指結成法訣。巽地：八卦中巽位在東南方，巽也代表風。
+What a fire, what a fire! || 好火，好火！
+What they saw was: black smoke spreading thick, red flames leaping high. || 但見：黑煙漠漠，紅燄騰騰。
+The black smoke spread so thick that not a single star could be seen in the vast sky; the red flames leaped so high that the earth glowed red for a thousand miles. || 黑煙漠漠，長空不見一天星；紅燄騰騰，大地有光千里赤。
+At first, there were blazing golden snakes; later came mighty blood-red horses. || 起初時，灼灼金蛇；次後來，威威血馬。 || 一開始火苗像閃亮的金蛇；後來火勢像奔騰的紅馬。
+The three fire energies of the south showed their might, and Huilu, the great god of fire, worked his magic. || 南方三?逞英雄，回祿大神施法力。
+註: 原文缺字作「三?」，依維基文庫本作「三炁」。炁：同「氣」；南方屬火。回祿：火神。
+Dry firewood fed the fierce nature of the fire, far beyond Suiren drilling wood for fire; burning oil sent bright flames floating before the doors, outdoing the Patriarch opening his furnace. || 燥乾柴燒烈火性，說甚麼燧人鑽木；熱油門前飄彩燄，賽過了老祖開爐。 || 乾柴助長了烈火，哪裡比得上燧人氏鑽木取火；油燒著了，門前飄著彩焰，勝過太上老君打開煉丹爐。
+註: 燧人：傳說中發明鑽木取火的古人。老祖開爐：指太上老君的八卦爐。
+This was a fire without feelings, but how could anyone stop someone set on doing harm? || 正是那無情火發，怎禁這有意行兇。
+He did not try to stop the disaster, but instead helped the destruction along. || 不去弭災，反行助虐。
+The wind followed the fire, and flames flew more than ten thousand feet high; the fire took power from the wind, and ashes burst up beyond the Ninth Heaven. || 風隨火勢，燄飛有千丈餘高；火逞風威，灰迸上九霄雲外。
+Crackle, crackle, bang, bang, just like firecrackers at the end of the year; whoosh, whoosh, roar, roar, just like cannons in an army. || 乒乒乓乓，好便似殘年爆竹；潑潑喇喇，卻就如軍中炮聲。
+The fire burned so that the Buddha images in the hall could not escape, and the guardian gods in the east court had nowhere to hide. || 燒得那當場佛像莫能逃，東院伽藍無處躲。
+註: 伽藍：寺院的護法神。
+It was worse than the night battle at Red Cliff and greater than the fire in the Epang Palace. || 勝如赤壁夜鏖兵，賽過阿房宮內火。
+註: 赤壁：三國時的赤壁之戰，以火攻聞名。阿房宮：秦朝宮殿，相傳被項羽放火燒了三個月。
+Truly, this was "a single spark can burn ten thousand acres of fields." || 這正是星星之火，能燒萬頃之田。
+註: 星星之火，可以燎原：小事可以釀成大禍。
+In a moment, the wind was raging and the fire was fierce, and the whole Guanyin Monastery was red everywhere. || 須臾間，風狂火盛，把一座觀音院，處處通紅。
+Look at the monks: carrying boxes and hauling trunks, grabbing tables and lifting pots, filling the whole monastery with cries of woe that reached the sky. || 你看那眾和尚，搬箱抬籠，搶桌端鍋，滿院裏叫苦連天。
+Sun Wukong protected the abbot's quarters at the back, and the Fire-Repelling Cover covered the meditation hall at the front, but everywhere else, front and back, the fire blazed. Truly, the red flames lit up the sky in splendor, and golden light shone through the walls. || 孫行者護住了後邊方丈，辟火罩罩住了前面禪堂，其餘前後火光大發，真個是照天紅燄輝煌，透壁金光照耀。
+
+Unexpectedly, when the fire broke out, it disturbed a monster in the mountains. || 不期火起之時，驚動了一山獸怪。
+About twenty li due south of Guanyin Monastery there was a mountain called Black Wind Mountain, on the mountain there was a Black Wind Cave, and in the cave there was a demon, who had just woken up and turned over in bed. || 這觀音院正南二十里遠近，有座黑風山，山中有一個黑風洞，洞中有一個妖精，正在睡醒翻身。
+He saw light coming through the window and thought it was dawn. || 只見那窗間透亮，只道是天明。
+When he got up to look, it was the glare of a fire to the north. || 起來看時，卻是正北下的火光晃亮。
+The demon was startled and said, "Ah! || 妖精大驚道：「呀！
+There must be a fire at Guanyin Monastery. || 這必是觀音院裏失了火。
+How careless those monks are! || 這些和尚好不小心。
+Let me go have a look and help them put it out." || 我看時，與他救一救來。」
+Good demon! He rode up on a cloud and at once reached the smoke and flames. Indeed, the fire was rising to the sky; the halls at the front were all gone, and the corridors on both sides were just catching fire. || 好妖精，縱起雲頭，即至煙火之下，果然沖天之火，前面殿宇皆空，兩廊煙火方灼。
+He strode in with big steps, and just as he was shouting for water to be brought, he saw that there was no fire in the rooms at the back, and someone on the roof ridge was fanning the wind. || 他大拽步，撞將進去，正呼喚叫取水來，只見那後房無火，房脊上有一人放風。
+註: 放風：這裡指搧風助火。
+Knowing then what was going on, he hurried inside to look. In the middle of the abbot's room he saw rosy light and colored vapors, and on the table there was a bundle wrapped in blue felt. || 他卻情知如此，急入裏面看時，見那方丈中間有些霞光彩氣，臺案上有一個青氈包袱。
+He opened it and saw that it was a brocade cassock, a rare treasure of the Buddhist faith. || 他解開一看，見是一領錦襴袈裟，乃佛門之異寶。
+Truly, wealth stirs people's hearts. He didn't put out the fire or call for water. He took the cassock, robbed in the confusion, turned his cloud around, and went straight back to the eastern mountain. || 正是財動人心，他也不救火，他也不叫水，拿著那袈裟，趁鬨打劫，拽回雲步，徑轉東山而去。
+註: 趁鬨打劫：趁著混亂搶東西。原文說妖怪「徑轉東山而去」，但上文說黑風山在觀音院「正南」，後文院主又說在「正東南」，原書方位前後不一，照原文翻譯。
+
+The fire burned until the fifth watch, at daybreak, before it finally died out. || 那場火只燒到五更天明，方才滅息。
+註: 五更：清晨三點到五點左右。
+Look at the monks: stripped bare and weeping, they all went searching through the ashes for copper and iron, poking through the charred wood and scraping up gold and silver. || 你看那眾僧們赤赤精精，啼啼哭哭，都去那灰內尋銅鐵，撥腐炭，撲金銀。
+Some put up straw shelters inside the remains of the walls; some set up pots and cooked rice at the foot of the reddened walls. || 有的在牆筐裏，苫搭窩棚；有的赤壁根頭，支鍋造飯。 || 有的在殘牆框架裡搭起草棚；有的在燒紅的牆根下架鍋煮飯。
+They cried out against their injustice and wrongs, shouting and making a commotion, and of them we will say no more for now. || 叫冤叫屈，亂嚷亂鬧不題。
+
+Now, Sun Wukong took the Fire-Repelling Cover and with one somersault brought it up to the Southern Heavenly Gate. He handed it to the Heavenly King Virupaksha and said, "Thanks for the loan, thanks for the loan." || 卻說行者取了辟火罩，一觔斗送上南天門，交與廣目天王道：「謝借，謝借。」
+The Heavenly King took it and said, "The Great Sage is very honest. || 天王收了道：「大聖至誠了。
+I was just worried that you wouldn't return my treasure and I'd have nowhere to look for it. I'm glad you've brought it back." || 我正愁你不還我的寶貝，無處尋討，且喜就送來也。」
+Sun Wukong said, "Am I the kind of person who would cheat someone to their face? || 行者道：「老孫可是那當面騙物之人？
+This is what's called 'Return what you borrow, and it's easy to borrow again.'" || 這叫做『好借好還，再借不難』。」
+The Heavenly King said, "We haven't seen each other for so long. Won't you come to my palace and sit for a while?" || 天王道：「許久不面，請到宮少坐一時，何如？」
+Sun Wukong said, "Old Sun isn't the same as before, when I could sit on a broken bench and talk big. Now I'm protecting the Tang monk and have no free time. || 行者道：「老孫比在前不同，爛板凳，高談闊論了；如今保唐僧，不得身閑。 || 老孫不比從前，那時可以坐在破板凳上高談闊論；現在保護唐僧，沒有空閒。
+Let's catch up some other time, some other time." || 容敘，容敘。」
+He quickly said goodbye and came down on his cloud, and saw that the sun was already rising. || 急辭別墜雲，又見那太陽星上。
+He went straight to the meditation hall, shook his body, and turned into a honeybee again. He flew in and changed back to his own form to look; his master was still sound asleep. || 徑來到禪堂前，搖身一變，變做個蜜蜂兒，飛將進去，現了本像看時，那師父還沉睡哩。
+
+Sun Wukong called, "Master, it's daylight. Get up." || 行者叫道：「師父，天亮了，起來罷。」
+Only then did Tripitaka wake up. He turned over and said, "So it is." || 三藏才醒覺，翻身道：「正是。」
+He put on his clothes and opened the door to come out. Suddenly, looking up, he saw only collapsed and reddened walls; the towers and halls were gone. || 穿了衣服，開門出來，忽抬頭，只見些倒壁紅牆，不見了樓臺殿宇。
+He was shocked and said, "Ah! || 大驚道：「呀！
+Why are all the halls gone, and only red walls left?" || 怎麼這殿宇俱無，都是紅牆，何也？」
+Sun Wukong said, "You're still dreaming. There was a fire last night." || 行者道：「你還做夢哩，今夜走了火的。」
+Tripitaka said, "How come I didn't know?" || 三藏道：「我怎不知？」
+Sun Wukong said, "Old Sun protected the meditation hall. I saw you were sound asleep, so I didn't wake you." || 行者道：「是老孫護了禪堂，見師父濃睡，不曾驚動。」
+Tripitaka said, "If you were able to protect the meditation hall, why didn't you put out the fire in the other rooms?" || 三藏道：「你有本事護了禪堂，如何就不救別房之火？」
+Sun Wukong laughed and said, "Let me tell you, Master: it turned out just as you said yesterday. They fell in love with our cassock and plotted to burn us to death. || 行者笑道：「好教師父得知：果然依你昨日之言，他愛上我們的袈裟，算計要燒殺我們。
+If Old Sun hadn't noticed, we'd both be ashes and bones by now." || 若不是老孫知覺，到如今皆成灰骨矣。」
+When Tripitaka heard this, he was frightened and said, "They set the fire?" || 三藏聞言，害怕道：「是他們放的火麼？」
+Sun Wukong said, "If not them, who?" || 行者道：「不是他是誰？」
+Tripitaka said, "Could it be that they treated you badly, so you did this?" || 三藏道：「莫不是怠慢了你，你幹的這個勾當？」
+Sun Wukong said, "Is Old Sun such a rascal that he'd do something so wicked? || 行者道：「老孫是這等憊懶之人，幹這等不良之事？
+It really was them who set it. || 實實是他家放的。
+Since I saw how vicious they were, it's true I didn't help them put out the fire; I just helped it along with a little wind." || 老孫見他心毒，果是不曾與他救火，只是與他略略助些風的。」
+Tripitaka said, "Heavens, heavens! || 三藏道：「天那，天那！
+When a fire breaks out, you should only add water. How could you add wind instead?" || 火起時，只該助水，怎轉助風？」
+Sun Wukong said, "Don't you know the ancients said, 'If a man has no heart to hurt the tiger, the tiger has no mind to hurt the man'? || 行者道：「你可知古人云：『人沒傷虎心，虎沒傷人意。』
+If they hadn't played with fire, why would I have played with wind?" || 他不弄火，我怎肯弄風？」
+Tripitaka said, "Where is the cassock? || 三藏道：「袈裟何在？
+Don't tell me it's been burned!" || 敢莫是燒壞了也？」
+Sun Wukong said, "It's fine, it's fine. It can't have burned. There was no fire in the abbot's room where the cassock was kept." || 行者道：「沒事，沒事，燒不壞，那放袈裟的方丈無火。」
+Tripitaka said angrily, "I don't care. If there's the slightest damage to it, I'll just recite that thing, and you'll be as good as dead." || 三藏恨道：「我不管你，但是有些兒傷損，我只把那話兒念動念動，你就是死了。」
+註: 那話兒：這裡指緊箍兒咒，三藏不明說。
+Sun Wukong panicked and said, "Master, don't recite it, don't recite it! I promise I'll find your cassock and give it back. || 行者慌了道：「師父莫念，莫念，管尋還你袈裟就是了。
+Let me go get it, and then we'll be on our way." || 等我去拿來走路。」
+So Tripitaka led the horse, and Sun Wukong carried the load on his pole. They left the meditation hall and went straight to the abbot's quarters at the back. || 三藏才牽著馬，行者挑了擔，出了禪堂，徑往後方丈去。
+
+Now, the monks were in the middle of their grief when suddenly they saw master and disciple coming, leading the horse and carrying the load. Every one of them was frightened out of his wits and said, "The ghosts of the wronged have come for our lives!" || 卻說那些和尚正悲切間，忽的看見他師徒牽馬挑擔而來，諕得一個個魂飛魄散道：「冤魂索命來了。」
+Sun Wukong shouted, "What ghosts of the wronged come for your lives? || 行者喝道：「甚麼冤魂索命？
+Give me back my cassock, quick!" || 快還我袈裟來。」
+The monks all knelt down together, kowtowed, and said, "Oh, my lords! Every wrong has its wrongdoer, and every debt has its debtor. || 眾僧一齊跪倒，叩頭道：「爺爺呀，冤有冤家，債有債主。
+註: 冤有頭，債有主：冤仇和債務都要找真正該負責的人。
+If you want someone's life, it has nothing to do with us. It was Guangmou and the old monk who made the plan to harm you. Don't come to us for your lives." || 要索命不干我們事，都是廣謀與老和尚定計害你的，莫問我們討命。」
+Sun Wukong shouted, "You worthless beasts, who's asking you for anyone's life? || 行者咄的一聲道：「我把你這些該死的畜生，那個問你討甚麼命。
+Just bring back the cassock so we can be on our way!" || 只拿袈裟來還我走路！」
+Among them were two bolder monks who said, "Sir, you were burned to death in the meditation hall. Now you've come back for the cassock. Are you really men, or ghosts?" || 其間有兩個膽量大的和尚道：「老爺，你們在禪堂裏已燒死了，如今又來討袈裟，端的還是人，是鬼？」
+Sun Wukong laughed and said, "You pack of wretches, what fire was there? || 行者笑道：「這夥孽畜，那裏有甚麼火來？
+Go and look at the meditation hall in front, and then come back and talk." || 你去前面看看禪堂，再來說話。」
+The monks got up and went to look. The doors, windows, and lattice panels outside the meditation hall had not been scorched in the least. || 眾僧們爬起來往前觀看，那禪堂外面的門窗?扇，更不曾燎灼了半分。
+註: 原文缺字作「門窗?扇」，依維基文庫本作「門窗槅扇」。槅扇：有格子的木門窗。
+Everyone was terrified, and only then did they realize that Tripitaka was a holy monk and Sun Wukong a guardian of the Dharma. || 眾人悚懼，才認得三藏是種神僧，行者是尊護法。
+註: 護法：保護佛法的神。
+They all came forward and kowtowed, saying, "We have eyes but no pupils, and failed to recognize true beings come down to earth. || 一齊上前叩頭道：「我等有眼無珠，不識真人下界。
+註: 有眼無珠：比喻沒有眼光，認不出人。
+Your cassock is in the abbot's quarters at the back, with the old Grand Master." || 你的袈裟在後面方丈中老師祖處哩。」
+Tripitaka walked past three or five rows of ruined walls, sighing all the while. || 三藏行過了三五層敗壁破牆，嗟嘆不已。
+He saw that there really was no fire at the abbot's quarters. The monks rushed inside, calling, "Grandpa, the Tang monk is a divine being. He wasn't burned to death; instead, we've ruined our own home. || 只見方丈果然無火，眾僧搶入裏面，叫道：「公公，唐僧乃是神人，未曾燒死，如今反害了自己家當。
+Bring out the cassock quickly and give it back to him." || 趁早拿出袈裟，還他去也。」
+
+It turned out that the old monk couldn't find the cassock, and the monastery's buildings had been burned. He was extremely upset and anxious. When he heard this, how could he dare answer? || 原來這老和尚尋不見袈裟，又燒了本寺的房屋，正在萬分煩惱焦燥之處，一聞此言，怎敢答應。
+Since he could think of no plan and had no way to go forward or back, he took a long stride, bent his back, and rammed his head hard against the wall. Sadly, his skull broke, his blood flowed, and his soul scattered; his breath was cut off in his throat, and his blood stained the sand red. || 因尋思無計，進退無方，拽開步，躬著腰，往那牆上著實撞了一頭，可憐只撞得腦破血流魂魄散，咽喉氣斷染紅沙。
+There is a poem to prove it. || 有詩為證。
+It says: || 詩曰：
+
+(Poem) How sad that the old monk was so foolish by nature, / living in vain to such a great age. || 堪嘆老衲性愚蒙，枉作人間一壽翁。
+
+(Poem) He wanted to get the cassock to pass down for ages, / not knowing a Buddhist treasure is unlike ordinary things. || 欲得袈裟傳遠世，豈知佛寶不凡同。
+
+(Poem) He took for lasting what came too easily; / it was bound to end in ruin and failure. || 但將容易為長久，定是蕭條取敗功。 || 把輕易得來的東西當成能長久保有，一定會落得淒涼失敗。
+
+(Poem) What use were Guangzhi and Guangmou? || 廣智廣謀成甚用？
+註: 廣智、廣謀：兩個小和尚的名字，字面意思是「廣有智慧、多有謀略」，詩裡拿來諷刺。
+(Poem) Harming others to profit yourself comes to nothing in the end. || 損人利己一場空。
+
+The monks were so upset that they cried, "The Grand Master has killed himself, and the cassock is gone too. What shall we do?" || 慌得個眾僧哭道：「師公已撞殺了，又不見袈裟，怎生是好？」
+Sun Wukong said, "I think you must have stolen it and hidden it. || 行者道：「想是汝等盜藏起也。
+Come out, all of you. Make a list of names, and Old Sun will check you one by one." || 都出來，開具花名手本，等老孫逐一查點。」
+The priors of the upper and lower quarters made two lists of all the monastery's monks, lay brothers, pages, and servants, two hundred and thirty people in all, big and small. || 那上下房的院主，將本寺和尚、頭陀、幸童、道人盡行開具手本二張，大小人等共計二百三十名。
+Sun Wukong asked his master to take a high seat, while he called out every name from the beginning and searched each one. Everyone had to open his robes and be checked clearly, but there was no cassock. || 行者請師父高坐，他卻一一從頭唱名搜檢，都要解放衣襟，分明點過，更無袈裟。
+He also searched carefully through all the boxes, trunks, and things that the various quarters had carried out and saved, but there was no trace of it anywhere. || 又將那各房頭搬搶出去的箱籠物件，從頭細細尋遍，那裏得有蹤跡。
+Tripitaka was upset and endlessly annoyed with Sun Wukong, so he sat up there and began reciting the spell. || 三藏心中煩惱，懊恨行者不盡，卻坐在上面念動那咒。
+Sun Wukong fell to the ground with a thud, clutching his head. It was more than he could bear, and he kept saying, "Don't recite it, don't recite it! I promise I'll find the cassock and give it back." || 行者撲的跌倒在地，抱著頭，十分難禁，只教：「莫念，莫念，管尋還了袈裟。」
+When the monks saw this, every one of them trembled. They went up, knelt down, and pleaded, and only then did Tripitaka close his mouth and stop reciting. || 那眾僧見了，一個個戰兢兢的，上前跪下勸解，三藏才合口不念。
+Sun Wukong jumped up, pulled his iron rod out of his ear, and was about to beat the monks, but Tripitaka shouted to stop him: "You ape! You're still not afraid of a headache, and you want to behave so badly? || 行者一骨魯跳起來，耳朵裏掣出鐵棒，要打那些和尚，被三藏喝住道：「這猴頭，你頭痛還不怕，還要無禮？
+Don't lift your hand, and don't hurt anyone. Question them again for me." || 休動手，且莫傷人，再與我審問一問。」
+The monks kowtowed and bowed, and begged Tripitaka, "Sir, spare our lives. || 眾僧們磕頭禮拜，哀告三藏道：「老爺饒命。
+We really haven't seen it. || 我等委實的不曾看見。
+This is all the fault of that old dead devil. || 這都是那老死鬼的不是。
+Last night he looked at your cassock and cried until late at night. He didn't even dare look at it. He wanted to keep it forever as a family heirloom, so he made a plan to burn you to death. || 他昨晚看著你的袈裟，只哭到更深時候，看也不曾敢看，思量要圖長久，做個傳家之寶，設計定策，要燒殺老爺。
+Once the fire started, a fierce wind blew up, and everyone was busy putting out the fire and saving things. We have no idea where the cassock went." || 自火起之候，狂風大作，各人只顧救火，搬搶物件，更不知袈裟去向。」
+
+Sun Wukong was furious. He went into the abbot's room, carried out the body of the old devil who had killed himself, stripped it, and looked carefully, but the treasure was nowhere on him. || 行者大怒，走進方丈屋裏，把那觸死鬼屍首抬出，選剝了細看，渾身更無那件寶貝。
+He even dug three feet into the ground of the abbot's room, but there was no trace of it. || 就把個方丈掘地三尺，也無蹤影。
+Sun Wukong thought for a long while and then asked, "Are there any monsters around here that have become spirits?" || 行者忖量半晌，問道：「你這裏可有甚麼妖怪成精麼？」
+註: 成精：動物或物品修煉成妖。
+The prior said, "If you hadn't asked, sir, you'd never have known. || 院主道：「老爺不問，莫想得知。
+Due southeast of here there's a Black Wind Mountain. In Black Wind Cave there lives a Black King. Our old dead devil often discussed the Way with him. He's a demon. || 我這裏正東南有座黑風山，黑風洞內有一個黑大王，我這老死鬼常與他講道，他便是個妖精。
+註: 黑大王：黑風洞妖怪的稱號。
+There's nothing else." || 別無甚物。」
+Sun Wukong said, "How far is that mountain from here?" || 行者道：「那山離此有多遠近？」
+The prior said, "Only twenty li. That's it, where you can see the top of the mountain." || 院主道：「只有二十里，那望見山頭的就是。」
+Sun Wukong laughed and said, "Don't worry, Master. No need to say any more. That black monster must have stolen it, no doubt about it." || 行者笑道：「師父放心，不須講了，一定是那黑怪偷去無疑。」
+Tripitaka said, "His place is twenty li from here. How can you be sure it was him?" || 三藏道：「他那廂離此有二十里，如何就斷得是他？」
+Sun Wukong said, "You didn't see the fire last night. Its light rose ten thousand miles and shone through the three heavens. Never mind twenty li; even two hundred li away it could be seen. || 行者道：「你不曾見夜間那火，光騰萬里，亮透三天，且休說二十里，就是二百里也照見了。 || 光照萬里，亮透天上，別說二十里，就是二百里外也看得到。
+He must have seen the blazing light, taken his chance, and come here secretly. When he saw our cassock was a treasure, he would surely have grabbed it in the confusion. || 坐定是他見火光焜耀，趁著機會，暗暗的來到這裏，看見我們袈裟是件寶貝，必然趁鬨擄去也。
+Let Old Sun go look for him." || 等老孫去尋他一尋。」
+Tripitaka said, "When you're gone, who will I depend on?" || 三藏道：「你去了時，我卻何倚？」
+Sun Wukong said, "Don't worry about that. In secret, there are gods protecting you; in the open, I'll have these monks serve you." || 行者道：「這個放心，暗中自有神靈保護，明中等我叫那些和尚伏侍。」
+He called the monks over and said, "Some of you go and bury that old devil; some of you serve my master and look after my white horse." || 即喚眾和尚過來，道：「汝等著幾個去埋那老鬼；著幾個伏侍我師父，看守我白馬。」
+The monks agreed. || 眾僧領諾。
+Sun Wukong also said, "Don't just say yes and then stop waiting on him once I'm gone. || 行者又道：「汝等莫順口兒答應，等我去了，你就不來奉承。
+Those who look after my master must keep cheerful faces; those who tend the white horse must give it the right amount of water and grass. || 看師父的，要怡顏悅色；養白馬的，要水草調勻。
+If there's the slightest mistake, you'll get this kind of rod. Watch." || 假有一毫兒差了，照依這個樣棍，與你們看看。」
+He pulled out his rod and struck the fire-scorched brick wall with a thump. The wall was smashed to pieces, and the shock knocked down seven or eight more walls. || 他掣出棍子，照那火燒的磚牆上，撲的一下，把那牆打得粉碎，又震倒了有七八層牆。
+When the monks saw this, every one of them went weak in the bones and numb all over. Kneeling, they kowtowed with tears in their eyes and said, "Lord, go with your mind at ease. We will do our best and serve your master with all our hearts. We would never dare neglect him in the slightest." || 眾僧見了，個個骨軟身麻，跪著磕頭滴淚道：「爺爺寬心前去，我等竭力虔心，供奉老爺，決不敢一毫怠慢。」
+
+Good old Wukong! He quickly rode his somersault cloud straight up to Black Wind Mountain to search for the cassock. || 好行者，急縱觔斗雲，徑上黑風山，尋找這袈裟。
+Truly it was: || 正是那：
+
+(Poem) The Golden Cicada, seeking the truth, left the capital; / with his staff he headed west, crossing green hills. || 金禪求正出京畿，仗錫投西涉翠微。
+註: 金禪：指金蟬子，唐三藏的前世。錫：錫杖，僧人用的手杖。
+
+(Poem) Tigers, leopards, wolves and beasts were found wherever he went; / craftsmen, merchants, scholars and travelers were seldom seen. || 虎豹狼蟲行處有，工商士客見時稀。
+
+(Poem) On the road, in a foreign land, a foolish monk grew envious; / all depended on the might of the Great Sage Equal to Heaven. || 路逢異國愚僧妒，全仗齊天大聖威。
+
+(Poem) The fire rose, the wind blew, and the monastery was ruined; / the black bear stole the brocade robe by night. || 火發風生禪院廢，黑熊夜盜錦襴衣。
+
+After all, whether the cassock would be found on this trip, and whether it would turn out well or badly, listen to the explanation in the next chapter. || 畢竟此去不知袈裟有無，吉凶如何，且聽下回分解。
