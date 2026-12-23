@@ -9599,3 +9599,803 @@ syn see; seem
 ant ignore
 ex I'm {looking} for a part-time job. | 我在找兼職工作。 | 工作：求職
 ex You {look} tired. Are you OK? | 你看起來很累，還好嗎？ | 日常：關心
+
+@ lose
+deck v7-1
+pos v.
+uk luːz
+us luːz
+zh 遺失；輸掉；失去
+en to be unable to find something; to fail to win; to no longer have something
+pre —
+root —
+suf —
+ety 古英文 losian（毀滅、迷失），本土日耳曼字；三態 lose–lost–lost。名詞 loss。
+mem lose（動詞，/z/）不要和 loose（鬆的，/s/）搞混；lose weight＝減重，lose track of time＝忘了時間。
+col lose your wallet | 弄丟錢包
+col lose a game | 輸掉比賽
+col lose weight | 減重
+syn misplace; be defeated
+ant find; win
+ex I {lost} my phone on the train. | 我把手機掉在火車上了。 | 生活：掉東西
+ex We {lost} the game by one point. | 我們輸了一分。 | 運動：比賽
+
+@ lot
+deck v7-1
+pos n.
+uk lɒt
+us lɑːt
+zh 很多（a lot）；一塊地；一批
+en a large amount or number; a piece of land; a group of things sold together
+pre —
+root —
+suf —
+ety 古英文 hlot（籤、分到的那一份），本土日耳曼字；抽籤分到的「一份」後來引申成「一塊地、一大堆」。
+mem a lot of＋名詞＝很多；Thanks a lot!＝非常感謝；parking lot＝停車場（美式，澳洲多說 car park）。
+col a lot of | 很多
+col thanks a lot | 非常感謝
+col a parking lot | 停車場
+syn plenty; many
+ant a little; a few
+ex There are {a lot} of backpackers in Cairns. | 凱恩斯有很多背包客。 | 澳洲：旅遊
+ex Thanks {a lot} for your help. | 非常謝謝你的幫忙。 | 日常：道謝
+
+@ loud
+deck v7-1
+pos adj./adv.
+uk laʊd
+us laʊd
+zh 大聲的；（顏色）花俏的
+en making a lot of noise; (of colors) too bright
+pre —
+root —
+suf —
+ety 古英文 hlūd，本土日耳曼字；副詞 loudly，out loud＝出聲地。
+mem read out loud＝唸出來；loud shirt＝花俏的襯衫；Can you speak louder?＝可以大聲一點嗎？
+col loud music | 很吵的音樂
+col read out loud | 唸出來
+col loud and clear | 清清楚楚
+syn noisy
+ant quiet; soft
+ex The music next door is too {loud}. | 隔壁的音樂太大聲了。 | 生活：鄰居
+ex Could you speak a bit {louder}, please? | 可以請你講大聲一點嗎？ | 日常：聽不清楚
+
+@ love
+deck v7-1
+pos n./v.
+uk lʌv
+us lʌv
+zh 愛、愛情；很喜歡
+en a strong feeling of caring for someone; to like something very much
+pre —
+root —
+suf —
+ety 古英文 lufu，本土日耳曼字；o 唸 /ʌ/。
+mem 澳洲店員常叫客人 love：Thanks, love.（親切的稱呼，不是告白）；網球的 love＝零分。
+col fall in love | 墜入愛河
+col love doing | 很喜歡做
+col lots of love | 愛你的（信尾）
+syn adore; affection
+ant hate
+ex I {love} the beaches in Australia. | 我很喜歡澳洲的海灘。 | 日常：聊天
+ex Here's your change, {love}. | 這是你的找錢，親愛的。 | 澳洲：店員用語
+
+@ lovely
+deck v7-1
+pos adj.
+uk ˈlʌvli
+us ˈlʌvli
+zh 可愛的；令人愉快的、很好的
+en very pleasant or attractive
+pre —
+root love 愛
+suf -ly（形容詞）
+ety love 加形容詞字尾 -ly；英澳口語非常常用，美國人比較少說。
+mem Lovely!＝好啊、太好了（英澳常用回應）；a lovely day＝天氣很好的一天。
+col a lovely day | 美好的一天
+col lovely to meet you | 很高興認識你
+col look lovely | 看起來很美
+syn nice; beautiful
+ant horrible
+ex It was {lovely} to meet you. | 很高興認識你。 | 日常：道別
+ex "I'll see you at six." "{Lovely}!" | 「六點見。」「好啊！」 | 澳洲：口語
+
+@ low
+deck v7-1
+pos adj./adv.
+uk ləʊ
+us loʊ
+zh 低的；少的；情緒低落的
+en not high; small in amount; sad
+pre —
+root —
+suf —
+ety 來自古北歐語 lágr，取代古英文的同義字；比較級 lower，動詞 lower＝降低。
+mem low price＝低價；feel low＝心情低落；low-fat＝低脂；battery is low＝快沒電了。
+col low prices | 低價
+col feel low | 心情不好
+col low battery | 電量不足
+syn cheap; down
+ant high
+ex My phone battery is really {low}. | 我的手機快沒電了。 | 生活：手機
+ex I've been feeling a bit {low} lately. | 最近我心情有點低落。 | 健康：心情
+
+@ lucky
+deck v7-1
+pos adj.
+uk ˈlʌki
+us ˈlʌki
+zh 幸運的
+en having good things happen by chance
+pre —
+root luck 運氣
+suf -y（形容詞）
+ety luck 來自中古荷蘭文 luc（運氣），十五世紀進入英文；lucky 加形容詞字尾 -y。
+mem Lucky you!＝你真好運；lucky number＝幸運數字；the lucky country＝澳洲的別稱。
+col lucky number | 幸運數字
+col get lucky | 走運
+col lucky you | 你真好運
+syn fortunate
+ant unlucky
+ex You're {lucky} to find a room so close to the city. | 你很幸運找到離市區這麼近的房間。 | 生活：租屋
+ex Australia is often called "the {lucky} country." | 澳洲常被稱為「幸運之國」。 | 澳洲：文化
+
+@ lunch
+deck v7-1
+pos n./v.
+uk lʌntʃ
+us lʌntʃ
+zh 午餐；吃午餐
+en a meal eaten in the middle of the day
+pre —
+root —
+suf —
+ety luncheon 的縮短；luncheon 本身來源不確定，可能跟 lump（一塊）有關，說法不一。
+mem lunch break＝午休；have lunch（不說 have a lunch）；packed lunch＝自己帶的便當。
+col have lunch | 吃午餐
+col lunch break | 午休
+col packed lunch | 自備午餐
+syn midday meal
+ant —
+ex What time is your {lunch} break? | 你的午休是幾點？ | 工作：打工
+ex Let's grab {lunch} together. | 我們一起去吃午餐吧。 | 日常：同事
+
+@ machine
+deck v7-1
+pos n.
+uk məˈʃiːn
+us məˈʃiːn
+zh 機器
+en a piece of equipment that uses power to do work
+pre —
+root —
+suf —
+ety 經法文、拉丁文 machina 來自希臘文 mēkhanē（裝置）；同源字 mechanic、mechanism；ch 唸 /ʃ/。
+mem washing machine＝洗衣機；vending machine＝自動販賣機；coffee machine＝咖啡機。
+col washing machine | 洗衣機
+col coffee machine | 咖啡機
+col vending machine | 自動販賣機
+syn device; appliance
+ant —
+ex Can you show me how to use the coffee {machine}? | 可以教我怎麼用咖啡機嗎？ | 工作：咖啡店
+ex The washing {machine} is broken again. | 洗衣機又壞了。 | 生活：分租
+
+@ mad
+deck v7-1
+pos adj.
+uk mæd
+us mæd
+zh 瘋狂的；（美式）生氣的；著迷的
+en mentally ill or very silly; (US) angry; very interested in
+pre —
+root —
+suf —
+ety 古英文 gemǣdde（發瘋的），本土日耳曼字。
+mem 英澳的 mad 多指「瘋了、很誇張」；美式 mad at＝生氣。be mad about＝熱愛；go mad＝抓狂。
+col go mad | 發瘋、抓狂
+col mad at someone | 生某人的氣（美）
+col mad about | 熱愛
+syn crazy; angry
+ant sane; calm
+ex You're {mad} to swim there—there are sharks! | 你瘋了才在那裡游泳，那裡有鯊魚！ | 澳洲：海邊
+ex He's {mad} about cricket. | 他超迷板球。 | 日常：興趣
+
+@ magic
+deck v7-1
+pos n./adj.
+uk ˈmædʒɪk
+us ˈmædʒɪk
+zh 魔法、魔術；神奇的
+en the power to make impossible things happen; tricks done to entertain
+pre —
+root —
+suf —
+ety 經拉丁文、希臘文 magikos 來自 magos（古波斯的祭司）；同源字 magician。
+mem magic trick＝魔術把戲；work like magic＝效果神奇；the magic word＝（教小孩）please。
+col magic trick | 魔術
+col like magic | 像變魔術一樣
+col the magic word | 神奇的字（指 please）
+syn wizardry
+ant —
+ex This cleaner works like {magic}. | 這個清潔劑超有效。 | 生活：打掃
+ex What's the {magic} word? — Please! | 要說什麼？——請！ | 日常：教小孩
+
+@ mail
+deck v7-1
+pos n./v.
+uk meɪl
+us meɪl
+zh 郵件；寄
+en letters and packages sent by post; to send something by post
+pre —
+root —
+suf —
+ety 來自古法文 male（皮袋），原指裝信的郵袋；跟鎖子甲的 mail 是不同字。
+mem 英澳多說 post（Has the post come?），美式說 mail；email、junk mail＝垃圾郵件。
+col check the mail | 看信箱
+col junk mail | 垃圾郵件
+col mail a letter | 寄信
+syn post
+ant —
+ex Can you check the {mail} on your way in? | 你進來時可以順便看一下信箱嗎？ | 生活：分租
+ex We get so much junk {mail}. | 我們收到好多廣告信。 | 生活：雜事
+
+@ main
+deck v7-1
+pos adj.
+uk meɪn
+us meɪn
+zh 主要的
+en most important or biggest
+pre —
+root —
+suf —
+ety 古英文 mægen（力量），同源 might；main road＝主要道路，副詞 mainly＝主要地。
+mem main course／main＝主菜（澳洲菜單常寫 Mains）；the main thing is…＝最重要的是……。
+col main road | 大馬路
+col main course | 主菜
+col the main thing | 最重要的事
+syn chief; major
+ant minor
+ex What would you like for your {main}? | 主菜想點什麼？ | 澳洲：餐廳
+ex The {main} thing is that everyone's safe. | 最重要的是大家都平安。 | 日常：安慰
+
+@ make
+deck v7-1
+pos v.
+uk meɪk
+us meɪk
+zh 做、製造；使得
+en to produce or create something; to cause something to happen
+pre —
+root —
+suf —
+ety 古英文 macian，本土日耳曼字；三態 make–made–made。
+mem make 偏「製造、產生」：make coffee、make a mistake、make money；do 偏「做事情」：do homework。
+col make a mistake | 犯錯
+col make money | 賺錢
+col make sure | 確認
+syn create; produce
+ant destroy
+ex Can you {make} me a flat white? | 可以幫我做一杯白咖啡嗎？ | 澳洲：咖啡店
+ex {Make} sure you lock the door. | 一定要鎖門。 | 生活：分租
+
+@ man
+deck v7-1
+pos n.
+uk mæn
+us mæn
+zh 男人；人
+en an adult male human; people in general
+pre —
+root —
+suf —
+ety 古英文 mann（人），本土日耳曼字；複數 men。現在說人類多用 people 或 humans。
+mem 口語 Come on, man!＝拜託喔；the man of the house＝一家之主；best man＝伴郎。
+col a young man | 年輕男子
+col best man | 伴郎
+col man-made | 人造的
+syn guy; male
+ant woman
+ex A {man} at the counter asked for you. | 櫃台有一位男士找你。 | 工作：接待
+ex He was the best {man} at my wedding. | 他是我婚禮的伴郎。 | 日常：婚禮
+
+@ many
+deck v7-1
+pos adj./pron.
+uk ˈmeni
+us ˈmeni
+zh 許多的
+en a large number of
+pre —
+root —
+suf —
+ety 古英文 manig，本土日耳曼字；比較級 more、最高級 most。
+mem many＋可數名詞（many people），much＋不可數（much money）；How many…?＝有多少？
+col how many | 多少
+col many people | 很多人
+col too many | 太多
+syn a lot of; numerous
+ant few
+ex How {many} hours do you work a week? | 你一週工作幾個小時？ | 工作：排班
+ex There aren't {many} jobs in this town. | 這個小鎮工作不多。 | 工作：求職
+
+@ map
+deck v7-1
+pos n./v.
+uk mæp
+us mæp
+zh 地圖；繪製地圖
+en a drawing of an area showing roads, towns, rivers, etc.
+pre —
+root —
+suf —
+ety 來自中古拉丁文 mappa mundi（世界之布），mappa 原意是一塊布；同源字 napkin。
+mem Google Maps；on the map＝出名了；map out＝規劃。
+col a road map | 道路地圖
+col check the map | 看地圖
+col map out a plan | 規劃
+syn chart
+ant —
+ex Can you show me on the {map}? | 可以在地圖上指給我看嗎？ | 旅遊：問路
+ex We {mapped} out our road trip along the coast. | 我們規劃了沿海岸的自駕行程。 | 澳洲：自駕
+
+@ mark
+deck v7-1
+pos n./v.
+uk mɑːk
+us mɑːrk
+zh 記號、痕跡；分數；標記
+en a small spot or sign; a score in a test; to put a sign on something
+pre —
+root —
+suf —
+ety 古英文 mearc（界線、記號），本土日耳曼字；同源 margin。
+mem 英澳的考試分數說 marks（美式 grades）；On your marks!＝各就各位；question mark＝問號。
+col get good marks | 拿到好成績
+col leave a mark | 留下痕跡
+col question mark | 問號
+syn sign; score
+ant —
+ex There's a coffee {mark} on the table. | 桌上有咖啡漬。 | 生活：打掃
+ex She got full {marks} in the test. | 她考試拿滿分。 | 學習：考試
+
+@ market
+deck v7-1
+pos n./v.
+uk ˈmɑːkɪt
+us ˈmɑːrkɪt
+zh 市場、市集；行銷
+en a place where people buy and sell goods; to advertise and sell a product
+pre —
+root merc 交易
+suf -et
+ety 經古法文來自拉丁文 mercatus（交易），源自 merx（貨物）；同源字 merchant、commerce。
+mem farmers' market＝農夫市集；the job market＝就業市場；on the market＝出售中。
+col farmers' market | 農夫市集
+col the job market | 就業市場
+col on the market | 待售中
+syn marketplace
+ant —
+ex Let's go to the Saturday {market}. | 我們去星期六的市集吧。 | 澳洲：週末
+ex The job {market} is tough right now. | 現在就業市場很競爭。 | 工作：求職
+
+@ married
+deck v7-1
+pos adj.
+uk ˈmærid
+us ˈmærid
+zh 已婚的
+en having a husband or wife
+pre —
+root marri 婚姻
+suf -ed
+ety marry 的過去分詞當形容詞；marry 經古法文來自拉丁文 maritare（嫁娶）。
+mem get married＝結婚（動作）；be married＝已婚（狀態）；married to＋人（不說 married with）。
+col get married | 結婚
+col married to | 和……結婚
+col a married couple | 已婚夫妻
+syn wed
+ant single
+ex They got {married} last year. | 他們去年結婚了。 | 日常：聊天
+ex She's {married} to an Australian. | 她嫁給一個澳洲人。 | 日常：介紹
+
+@ mathematics
+deck v7-1
+pos n.
+uk ˌmæθəˈmætɪks
+us ˌmæθəˈmætɪks
+zh 數學
+en the study of numbers, shapes, and quantities
+pre —
+root mathe 學習
+suf -ics（學科）
+ety 經拉丁文來自希臘文 mathēmatikē（學問），源自 manthanein（學習）；字尾 s 但當單數用。
+mem 英澳簡稱 maths，美式 math；Maths is hard.（動詞用單數）
+col study mathematics | 讀數學
+col applied mathematics | 應用數學
+col good at maths | 數學很好
+syn maths; math
+ant —
+ex She teaches {mathematics} at a high school. | 她在高中教數學。 | 工作：職業
+ex I was never good at {maths}. | 我數學一直不好。 | 學習：聊天
+
+@ matter
+deck v7-1
+pos n./v.
+uk ˈmætə
+us ˈmætər
+zh 事情、問題；物質；要緊
+en a situation or subject; physical substance; to be important
+pre —
+root —
+suf —
+ety 經古法文來自拉丁文 materia（材料、物質）；同源字 material。
+mem What's the matter?＝怎麼了？It doesn't matter.＝沒關係；no matter what＝不管怎樣。
+col what's the matter | 怎麼了
+col it doesn't matter | 沒關係
+col no matter what | 無論如何
+syn issue; be important
+ant —
+ex What's the {matter}? You look upset. | 怎麼了？你看起來不太開心。 | 日常：關心
+ex It doesn't {matter} if you're a bit late. | 晚一點到沒關係。 | 日常：約見面
+
+@ maybe
+deck v7-1
+pos adv.
+uk ˈmeɪbi
+us ˈmeɪbi
+zh 也許、可能
+en perhaps; possibly
+pre —
+root —
+suf —
+ety 由 it may be 縮合成的副詞，十四世紀出現，複合字不拆。
+mem maybe（副詞，一個字）放句首；may be（兩個字）是動詞片語：It may be true.
+col maybe later | 也許晚點
+col maybe not | 也許不要
+col maybe next time | 下次吧
+syn perhaps
+ant definitely
+ex {Maybe} we can meet on Sunday instead. | 也許我們改星期天見。 | 日常：約時間
+ex "Are you coming?" "{Maybe}, I'm not sure yet." | 「你要來嗎？」「也許，還不確定。」 | 日常：邀約
+
+@ meal
+deck v7-1
+pos n.
+uk miːl
+us miːl
+zh 一餐、餐點
+en the food eaten at one time, such as breakfast, lunch, or dinner
+pre —
+root —
+suf —
+ety 古英文 mǣl（固定的時間），本土日耳曼字；原意「時間」，後來指「吃飯的時間」。
+mem a three-course meal＝三道菜的套餐；meal deal＝套餐優惠；ready meal＝微波即食餐。
+col have a meal | 吃一頓飯
+col a hot meal | 熱騰騰的一餐
+col meal deal | 套餐優惠
+syn dish; food
+ant —
+ex Staff get a free {meal} every shift. | 員工每次上班都有免費一餐。 | 工作：福利
+ex Let's have a {meal} together before you leave. | 你走之前我們一起吃頓飯吧。 | 日常：餞別
+
+@ mean
+deck v7-1
+pos v./adj.
+uk miːn
+us miːn
+zh 意思是；打算；刻薄的；小氣的
+en to have a particular meaning; to intend; unkind; (UK) not generous
+pre —
+root —
+suf —
+ety 動詞來自古英文 mǣnan（意指）；形容詞來自古英文 gemǣne（共同的、普通的），兩個不同字。過去式 meant。
+mem What do you mean?＝你的意思是？I didn't mean it.＝我不是故意的；Don't be mean.＝別這麼壞。
+col what do you mean | 你是什麼意思
+col I didn't mean to | 我不是故意的
+col be mean to someone | 對某人很壞
+syn signify; unkind
+ant kind; generous
+ex What does "arvo" {mean}? | 「arvo」是什麼意思？ | 澳洲：俚語
+ex Sorry, I didn't {mean} to upset you. | 抱歉，我不是故意惹你不開心。 | 日常：道歉
+
+@ meat
+deck v7-1
+pos n.
+uk miːt
+us miːt
+zh 肉
+en the flesh of animals eaten as food
+pre —
+root —
+suf —
+ety 古英文 mete，原意「食物」（sweetmeat＝甜點保留了舊意），後來專指肉。
+mem 和 meet（見面）同音；red meat＝紅肉，meat pie＝澳洲國民美食肉派。
+col red meat | 紅肉
+col meat pie | 肉派
+col cook the meat | 煮肉
+syn flesh
+ant —
+ex I'd like a {meat} pie and a coffee, please. | 請給我一個肉派和一杯咖啡。 | 澳洲：點餐
+ex She doesn't eat {meat}; she's vegetarian. | 她不吃肉，她吃素。 | 日常：飲食
+
+@ media
+deck v7-1
+pos n.
+uk ˈmiːdiə
+us ˈmiːdiə
+zh 媒體
+en television, radio, newspapers, and the internet as ways of giving news
+pre —
+root medi 中間
+suf —
+ety medium 的複數，拉丁文 medium（中間的東西）→ 傳遞訊息的「媒介」；現在常當不可數名詞用。
+mem social media＝社群媒體；the media＝新聞媒體；mass media＝大眾傳媒。
+col social media | 社群媒體
+col the media | 新聞媒體
+col media coverage | 媒體報導
+syn press; news
+ant —
+ex I spend too much time on social {media}. | 我花太多時間在社群媒體上。 | 日常：生活習慣
+ex The story got a lot of {media} attention. | 這件事受到很多媒體關注。 | 新聞：社會
+
+@ medicine
+deck v7-1
+pos n.
+uk ˈmedsn
+us ˈmedɪsn
+zh 藥；醫學
+en a substance taken to treat illness; the study and treatment of illness
+pre —
+root medic 醫治
+suf -ine
+ety 經古法文來自拉丁文 medicina，源自 medicus（醫生）；同源字 medical、medic。英式常唸兩個音節 /ˈmedsn/。
+mem take medicine＝吃藥（不說 eat medicine）；study medicine＝讀醫科。
+col take medicine | 吃藥
+col cold medicine | 感冒藥
+col study medicine | 念醫學
+syn drug; medication
+ant —
+ex Did you take your {medicine}? | 你吃藥了嗎？ | 健康：看病
+ex Her brother is studying {medicine}. | 她哥哥在念醫科。 | 日常：聊家人
+
+@ medium
+deck v7-1
+pos adj./n.
+uk ˈmiːdiəm
+us ˈmiːdiəm
+zh 中等的；（牛排）五分熟；媒介
+en in the middle in size or amount; a way of communicating
+pre —
+root medi 中間
+suf -um
+ety 拉丁文 medium（中間），複數 media 或 mediums。
+mem 衣服 S／M／L 的 M；牛排 rare／medium／well-done；a medium coffee＝中杯咖啡。
+col medium size | 中號
+col medium rare | 三分熟
+col medium heat | 中火
+syn average; middle
+ant extreme
+ex Do you have this in a {medium}? | 這件有 M 號嗎？ | 購物：衣服
+ex I'd like my steak {medium}, please. | 我的牛排要五分熟。 | 澳洲：餐廳
+
+@ meet
+deck v7-1
+pos v.
+uk miːt
+us miːt
+zh 遇見、認識；見面；符合
+en to see someone for the first time or by arrangement; to satisfy a need
+pre —
+root —
+suf —
+ety 古英文 mētan，本土日耳曼字；三態 meet–met–met。
+mem Nice to meet you.（第一次見面）／Nice to see you.（再見面）；meet a deadline＝趕上期限。
+col nice to meet you | 很高興認識你
+col meet up | 碰面
+col meet a deadline | 趕上期限
+syn encounter; satisfy
+ant miss
+ex Let's {meet} at the station at ten. | 我們十點在車站見。 | 日常：約見面
+ex We need to {meet} the deadline on Friday. | 我們得在星期五前完成。 | 工作：截止日
+
+@ meeting
+deck v7-1
+pos n.
+uk ˈmiːtɪŋ
+us ˈmiːtɪŋ
+zh 會議；會面
+en an occasion when people come together to discuss something
+pre —
+root meet 見面
+suf -ing（名詞）
+ety meet 加 -ing 構成的名詞。
+mem have a meeting＝開會；in a meeting＝在開會中；staff meeting＝員工會議。
+col have a meeting | 開會
+col in a meeting | 在開會
+col staff meeting | 員工會議
+syn conference; gathering
+ant —
+ex She's in a {meeting} right now. | 她現在在開會。 | 工作：電話
+ex We have a staff {meeting} every Monday. | 我們每星期一開員工會議。 | 工作：例行
+
+@ member
+deck v7-1
+pos n.
+uk ˈmembə
+us ˈmembər
+zh 成員、會員
+en a person who belongs to a group or organization
+pre —
+root membr 肢體
+suf —
+ety 經古法文來自拉丁文 membrum（肢體），比喻組織的「一部分」；membership＝會員資格。
+mem family member＝家人；gym member＝健身房會員；staff member＝員工。
+col family member | 家人
+col become a member | 成為會員
+col staff member | 員工
+syn participant
+ant non-member
+ex Are you a {member}? Members get ten percent off. | 你是會員嗎？會員打九折。 | 購物：結帳
+ex A {member} of staff will help you shortly. | 馬上會有工作人員來幫你。 | 生活：服務
+
+@ menu
+deck v7-1
+pos n.
+uk ˈmenjuː
+us ˈmenjuː
+zh 菜單；（電腦）選單
+en a list of food in a restaurant; a list of choices on a computer screen
+pre —
+root min 小
+suf —
+ety 十九世紀借自法文 menu（詳細的清單），源自拉丁文 minutus（小的）；同源字 minute、minor。
+mem Can I see the menu?＝可以看菜單嗎？kids' menu＝兒童餐；drop-down menu＝下拉選單。
+col look at the menu | 看菜單
+col on the menu | 菜單上有
+col the main menu | 主選單
+syn list
+ant —
+ex Could we have the {menu}, please? | 可以給我們菜單嗎？ | 澳洲：餐廳
+ex Is there anything vegetarian on the {menu}? | 菜單上有素食嗎？ | 澳洲：點餐
+
+@ middle
+deck v7-1
+pos n./adj.
+uk ˈmɪdl
+us ˈmɪdl
+zh 中間；中間的
+en the central part or point of something
+pre —
+root —
+suf -le
+ety 古英文 middel，本土日耳曼字；同源 mid、midnight。
+mem in the middle of＝在……中間；middle name＝中間名；middle-aged＝中年的。
+col in the middle of | 在……中間
+col middle name | 中間名
+col middle-aged | 中年的
+syn centre
+ant edge; end
+ex Sorry, I'm in the {middle} of something. | 抱歉，我正在忙。 | 日常：電話
+ex What's your {middle} name? | 你的中間名是什麼？ | 生活：填表格
+
+@ milk
+deck v7-1
+pos n./v.
+uk mɪlk
+us mɪlk
+zh 牛奶；擠奶
+en the white liquid from cows that people drink; to take milk from an animal
+pre —
+root —
+suf —
+ety 古英文 meolc，本土日耳曼字；不可數名詞。
+mem full-cream／skim／oat milk＝全脂／脫脂／燕麥奶（澳洲咖啡店常問）；milk it＝趁機撈好處。
+col full-cream milk | 全脂牛奶
+col oat milk | 燕麥奶
+col a carton of milk | 一盒牛奶
+syn —
+ant —
+ex Can I get that with oat {milk}? | 可以換燕麥奶嗎？ | 澳洲：咖啡店
+ex We're out of {milk}. | 我們的牛奶沒了。 | 生活：分租
+
+@ million
+deck v7-1
+pos n.
+uk ˈmɪljən
+us ˈmɪljən
+zh 百萬
+en the number 1,000,000
+pre —
+root mill 千
+suf -ion（大）
+ety 經古法文來自義大利文 milione（大千），源自拉丁文 mille（千）。
+mem two million（數字後不加 s）；millions of＝數百萬的；one in a million＝萬中選一。
+col a million dollars | 一百萬元
+col millions of | 數百萬的
+col one in a million | 萬中選一
+syn —
+ant —
+ex Sydney has more than five {million} people. | 雪梨有五百多萬人。 | 澳洲：常識
+ex Thanks a {million}! | 太感謝了！ | 日常：道謝
+
+@ mind
+deck v7-1
+pos n./v.
+uk maɪnd
+us maɪnd
+zh 頭腦、心思；介意
+en the part of a person that thinks; to be bothered by something
+pre —
+root —
+suf —
+ety 古英文 gemynd（記憶、思想），本土日耳曼字。
+mem Do you mind if I…?＝你介意我……嗎？（回答 No, go ahead.＝不介意）；Never mind.＝沒關係；change your mind＝改變主意。
+col do you mind | 你介意嗎
+col never mind | 算了、沒關係
+col change your mind | 改變主意
+syn brain; object to
+ant —
+ex Do you {mind} if I open the window? | 你介意我開窗嗎？ | 日常：禮貌
+ex I've changed my {mind}. I'll stay. | 我改變主意了，我要留下來。 | 日常：決定
+
+@ minute
+deck v7-1
+pos n.
+uk ˈmɪnɪt
+us ˈmɪnɪt
+zh 分鐘；片刻
+en a period of sixty seconds; a very short time
+pre —
+root min 小
+suf -ute
+ety 經古法文來自中古拉丁文 pars minuta（細小的部分）；形容詞 minute /maɪˈnjuːt/（微小的）發音不同。
+mem Just a minute.＝等一下；in a minute＝馬上；last-minute＝最後一刻的。
+col just a minute | 等一下
+col in a minute | 馬上
+col last-minute | 臨時的
+syn moment
+ant —
+ex Just a {minute}, I'll be right there. | 等一下，我馬上來。 | 日常：等候
+ex The bus comes every ten {minutes}. | 公車每十分鐘一班。 | 生活：交通
+
+@ miss
+deck v7-1
+pos v./n.
+uk mɪs
+us mɪs
+zh 錯過；想念；沒打中
+en to fail to catch, hit, or see; to feel sad because someone is not there
+pre —
+root —
+suf —
+ety 古英文 missan（沒打中），本土日耳曼字；稱呼 Miss（小姐）是 mistress 的縮短，是另一個字。
+mem miss the bus＝錯過公車；I miss you.＝我想你；miss out＝錯過好機會。
+col miss the bus | 錯過公車
+col miss home | 想家
+col miss out | 錯過（好事）
+syn long for; fail to catch
+ant catch; hit
+ex Hurry up or we'll {miss} the train! | 快點，不然會趕不上火車！ | 生活：交通
+ex I really {miss} my mum's cooking. | 我好想念我媽煮的菜。 | 生活：想家
+
+@ mistake
+deck v7-1
+pos n./v.
+uk mɪˈsteɪk
+us mɪˈsteɪk
+zh 錯誤；誤認
+en something that is wrong; to think wrongly that someone or something is another
+pre mis- 錯誤地
+root take 拿
+suf —
+ety 來自古北歐語 mistaka（拿錯），mis-＋take；三態 mistake–mistook–mistaken。
+mem make a mistake＝犯錯（不說 do a mistake）；by mistake＝不小心；mistake A for B＝把 A 誤認成 B。
+col make a mistake | 犯錯
+col by mistake | 不小心
+col mistake A for B | 把 A 誤認為 B
+syn error
+ant —
+ex Sorry, I made a {mistake} with your order. | 抱歉，我把你的餐點弄錯了。 | 工作：咖啡店
+ex I took your umbrella by {mistake}. | 我不小心拿走了你的傘。 | 日常：道歉
