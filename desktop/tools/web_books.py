@@ -481,6 +481,46 @@ BOOKS = [
     ("thorndike-education", 0, "The Contribution of Psychology to Education", "心理學對教育的貢獻", "Edward L. Thorndike（1910；psychclassics.yorku.ca）", "高級", "教育心理學之父桑代克說明心理學能怎麼幫老師：定目標、了解學生的個別差異、用實驗檢驗教學方法。"),
     ("james-consciousness", 0, "Does 'Consciousness' Exist?", "「意識」存在嗎？", "William James（1904；psychclassics.yorku.ca）", "高級", "詹姆士晚年提出驚人的主張：「意識」不是一種東西，只是經驗之間的一種關係；這篇開啟了他的「徹底經驗主義」。"),
     ("calkins-self", 0, "The Self in Scientific Psychology", "科學心理學中的自我", "Mary Whiton Calkins（1915；psychclassics.yorku.ca）", "高級", "美國心理學會第一位女會長卡爾金斯主張，心理學研究的應該是一個個有意識的「自我」，而不是零散的心理元素。"),
+    ("iron-mask", 2759, "The Man in the Iron Mask", "鐵面人", "Alexandre Dumas（1850）", "中級", "《三劍客》系列的最後一部：老火槍手們捲入一個驚天陰謀——巴士底監獄裡戴鐵面具的囚犯，竟然是國王的雙胞胎兄弟。"),
+    ("black-tulip", 965, "The Black Tulip", "黑色鬱金香", "Alexandre Dumas（1850）", "中級", "十七世紀荷蘭的鬱金香熱：一位園藝家被冤枉入獄，獄卒的女兒蘿莎幫他種出懸賞十萬荷蘭盾的黑色鬱金香。"),
+    ("mysterious-island", 1268, "The Mysterious Island", "神秘島", "Jules Verne（W. H. G. Kingston 英譯）", "中級", "美國南北戰爭時五個人搭熱氣球逃出戰俘營，墜落在南太平洋的荒島上，靠科學知識從零開始建立生活，島上卻好像有人暗中幫忙。"),
+    ("earth-moon", 83, "From the Earth to the Moon", "從地球到月球", "Jules Verne（1865）", "中級", "南北戰爭後閒得發慌的砲兵俱樂部，決定造一門巨砲把人射上月球。凡爾納對太空旅行的大膽想像。"),
+    ("on-war", 1946, "On War", "戰爭論", "Carl von Clausewitz（J. J. Graham 英譯，1873）", "高級", "普魯士將軍克勞塞維茨的兵學經典，「戰爭是政治以另一種手段的延續」就出自這本，到今天還是軍校和商學院的必讀書。"),
+    ("valley-fear", 3289, "The Valley of Fear", "恐怖谷", "Arthur Conan Doyle（1915）", "中級", "最後一部福爾摩斯長篇：一棟有護城河的莊園發生命案，背後牽扯到美國礦區的祕密組織，莫里亞蒂教授的影子再次出現。"),
+    ("lady-susan", 946, "Lady Susan", "蘇珊夫人", "Jane Austen（1871）", "中級", "奧斯汀早期的書信體小說：美麗又工於心計的寡婦蘇珊夫人，一邊勾引年輕男人，一邊想把女兒嫁給她不愛的有錢人。"),
+    ("gambler", 2197, "The Gambler", "賭徒", "Fyodor Dostoevsky（C. J. Hogarth 英譯）", "中級", "德國溫泉小鎮的輪盤賭桌旁，家庭教師阿列克謝為了愛和錢一步步陷進賭癮。杜斯妥也夫斯基為了還賭債，只花 26 天就口述完這本書。"),
+    ("zadig", 18569, "Zadig; or, The Book of Fate", "查第格（命運之書）", "Voltaire（1747）", "中級", "巴比倫青年查第格聰明又善良，卻一再被命運捉弄；伏爾泰用東方故事的外衣諷刺當時的法國社會。"),
+    ("betrothed", 35155, "The Betrothed", "約婚夫婦", "Alessandro Manzoni（1827）", "中高級", "十七世紀義大利北部，一對農村未婚夫妻被惡霸拆散，經歷饑荒、暴動和瘟疫。義大利最重要的小說，也統一了現代義大利文。"),
+    ("ghosts", 8121, "Ghosts", "群鬼", "Henrik Ibsen（William Archer 英譯）", "中高級", "寡婦阿爾文太太一輩子替花心的丈夫維持好名聲，丈夫死後，他的罪卻在兒子身上重現。易卜生最具爭議的劇本。"),
+    ("enemy-people", 2446, "An Enemy of the People", "國民公敵", "Henrik Ibsen（1882）", "中級", "小鎮醫生發現賴以為生的溫泉被汙染，說出真相後卻被全鎮的人當成公敵。談多數暴力和說真話的代價。"),
+    ("hunger", 8387, "Hunger", "飢餓", "Knut Hamsun（George Egerton 英譯，1899）", "中高級", "一個窮作家在奧斯陸街頭挨餓，自尊讓他不肯求助，腦中的想像越來越狂亂。諾貝爾獎得主漢姆生的成名作，開啟現代心理小說。"),
+    ("seven-gables", 77, "The House of the Seven Gables", "七角樓", "Nathaniel Hawthorne（1851）", "中高級", "新英格蘭一棟老宅被祖先的詛咒糾纏了兩百年，沒落的品雄家族最後一代想擺脫過去的罪。"),
+    ("bartleby", 11231, "Bartleby, the Scrivener", "錄事巴托比", "Herman Melville（1853）", "中高級", "華爾街律師事務所的抄寫員巴托比，被交代任何工作都只回一句「我寧可不要」。梅爾維爾最有名的短篇。"),
+    ("deerslayer", 3285, "The Deerslayer", "殺鹿人", "James Fenimore Cooper（1841）", "中高級", "《最後的摩希根人》前傳：年輕獵人「殺鹿人」在湖區和原住民朋友一起冒險，第一次面對殺人與生死。"),
+    ("sketch-book", 2048, "The Sketch Book of Geoffrey Crayon", "見聞札記", "Washington Irving（1820）", "中級", "收錄〈李伯大夢〉〈睡谷傳說〉等名篇，以及作者旅居英國的隨筆。美國文學最早受到歐洲肯定的作品。"),
+    ("house-mirth", 284, "The House of Mirth", "歡樂之家", "Edith Wharton（1905）", "中高級", "美麗的莉莉一心想在紐約上流社會嫁個好人家，卻始終不肯為錢出賣真心，一步步從社交圈墜落。"),
+    ("o-pioneers", 24, "O Pioneers!", "啊，拓荒者！", "Willa Cather（1913）", "中級", "瑞典移民的女兒亞歷山德拉在內布拉斯加草原堅持經營農場，見證拓荒家庭的成功、愛情和悲劇。"),
+    ("main-street", 543, "Main Street", "大街", "Sinclair Lewis（1920）", "中高級", "受過教育的卡蘿嫁到明尼蘇達小鎮，想改造保守的鄰居，卻處處碰壁。美國第一位諾貝爾文學獎得主的成名作。"),
+    ("jude", 153, "Jude the Obscure", "無名的裘德", "Thomas Hardy（1895）", "中高級", "石匠裘德夢想進牛津讀書，卻被階級、婚姻和宗教一再擊垮。哈代最後一部小說，出版時引起軒然大波。"),
+    ("mill-floss", 6688, "The Mill on the Floss", "弗洛斯河上的磨坊", "George Eliot（1860）", "中高級", "聰明又倔強的瑪姬和固執的哥哥湯姆在河邊磨坊長大，家道中落後，瑪姬在親情、愛情和責任之間掙扎。"),
+    ("wives-daughters", 4274, "Wives and Daughters", "妻子與女兒", "Elizabeth Gaskell（1866）", "中級", "鄉下醫生的女兒莫莉多了一個虛榮的繼母和迷人的繼姊，在小鎮的人情世故裡慢慢長大。"),
+    ("captains-courageous", 2186, "Captains Courageous", "怒海餘生", "Rudyard Kipling（1897）", "中級", "被寵壞的富家少爺從郵輪掉進海裡，被漁船救起，只好跟著漁夫在紐芬蘭外海捕魚一整季，學會勞動和做人。"),
+    ("nostromo", 2021, "Nostromo", "諾斯楚摩", "Joseph Conrad（1904）", "高級", "虛構的南美國家科斯塔瓜納，銀礦帶來財富也帶來革命；眾人信任的碼頭工頭諾斯楚摩負責藏起一船白銀。康拉德寫拉丁美洲的巨作。"),
+    ("night-day", 1245, "Night and Day", "夜與日", "Virginia Woolf（1919）", "高級", "倫敦兩對年輕男女在愛情、婚約和自我實現之間來回擺盪，問的是：婚姻是不是愛情唯一的結局？"),
+    ("ballantrae", 864, "The Master of Ballantrae", "巴倫特雷少爺", "Robert Louis Stevenson（1889）", "中高級", "蘇格蘭貴族家的兩兄弟，一個投入叛亂、一個留守家園，兄弟之間的怨恨從蘇格蘭延燒到印度和美洲荒野。"),
+    ("warden", 619, "The Warden", "養老院院長", "Anthony Trollope（1855）", "中級", "溫和的哈丁牧師管理一間慈善養老院，年輕改革者卻指控他領太多錢；一本關於良心和輿論的小說。"),
+    ("love-marriage", 57592, "Love and Marriage", "愛情與婚姻（18+）", "Ellen Key（Arthur G. Chater 英譯，1911）", "高級", "瑞典思想家愛倫・凱主張「沒有愛的婚姻才不道德」，談性道德的演變、愛的自由、離婚和母職，是二十世紀初影響很大的愛情與性倫理著作。"),
+    ("ellis-love-essays", 15687, "Little Essays of Love and Virtue", "愛與德行小品（18+）", "Havelock Ellis（1922）", "中高級", "英國性學家靄理士寫給一般讀者的短文集，談婚姻的目的、夫妻之間、女性的愛情權利、性在生活裡的意義。"),
+    ("james-automata", 0, "Are We Automata?", "我們是自動機器嗎？", "William James（1879）；psychclassics.yorku.ca", "高級", "詹姆士反駁「意識只是大腦的副產品、沒有作用」的說法，主張意識會選擇、會影響行動。"),
+    ("james-pure-experience", 0, "A World of Pure Experience", "純粹經驗的世界", "William James（1904）；psychclassics.yorku.ca", "高級", "詹姆士「徹底經驗主義」的代表作：世界由經驗和經驗之間的關係組成，不必另外假設看不見的心或物。"),
+    ("galton-imagery", 0, "Statistics of Mental Imagery", "心像的統計", "Francis Galton（1880）；psychclassics.yorku.ca", "高級", "高爾頓請人描述早餐桌在腦中的畫面有多清楚，發現每個人「心中的影像」差很多；這是最早的心理問卷研究之一。"),
+    ("hall-new-psych", 0, "The New Psychology", "新心理學", "G. Stanley Hall（1885）；psychclassics.yorku.ca", "高級", "美國心理學會創會會長霍爾介紹當時剛興起、用實驗研究心智的「新心理學」。"),
+    ("watson-thinking", 0, "Is Thinking Merely the Action of Language Mechanisms?", "思考只是語言機制的動作嗎？", "John B. Watson（1920）；psychclassics.yorku.ca", "高級", "行為主義者華生主張：思考其實是小聲到聽不見的自言自語，是喉嚨和舌頭的動作。"),
+    ("dewey-new-psych", 0, "The New Psychology", "新心理學（杜威）", "John Dewey（1884）；psychclassics.yorku.ca", "高級", "年輕的杜威說明新的實驗心理學和舊的哲學心理學有什麼不同，為什麼心理學要研究活生生的經驗。"),
+    ("mead-social-self", 0, "The Social Self", "社會自我", "George Herbert Mead（1913）；psychclassics.yorku.ca", "高級", "米德主張「自我」是在跟別人互動中形成的：我們學會從別人的角度看自己，才有了「我」。社會心理學的奠基文章。"),
+    ("darwin-infant", 0, "A Biographical Sketch of an Infant", "一個嬰兒的成長紀錄", "Charles Darwin（1877）；psychclassics.yorku.ca", "高級", "達爾文根據多年前觀察自己長子的筆記，記錄嬰兒怎麼開始笑、生氣、害怕、學說話，是兒童心理學最早的觀察報告之一。"),
+    ("koffka-perception", 0, "Perception: An Introduction to the Gestalt-Theorie", "知覺：完形理論導論", "Kurt Koffka（1922）；psychclassics.yorku.ca", "高級", "完形心理學三巨頭之一的考夫卡，第一次用英文向美國介紹「整體大於部分的總和」的完形理論。"),
+    ("tolman-formula", 0, "A New Formula for Behaviorism", "行為主義的新公式", "Edward C. Tolman（1922）；psychclassics.yorku.ca", "高級", "托爾曼提出「有目的的行為主義」：研究行為也要考慮目標和期待，後來發展成他有名的「認知地圖」研究。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
@@ -612,6 +652,36 @@ TAGORE35 = """Where the mind is without fear and the head is held high; Where kn
 COLLECTIONS = {
     "tractatus": [  # 古騰堡 5740 只有 PDF／TeX，沒有 HTML，改用 Wittgenstein Project 的英文版（公共領域，根據古騰堡本）
         ("Tractatus Logico-Philosophicus", "邏輯哲學論", "url:https://www.wittgensteinproject.org/w/index.php/Tractatus_Logico-Philosophicus_(English)"),
+    ],
+    "james-automata": [  # psychclassics.yorku.ca
+        ("Are We Automata?", "我們是自動機器嗎？", "url:https://psychclassics.yorku.ca/James/automata.htm"),
+    ],
+    "james-pure-experience": [  # psychclassics.yorku.ca
+        ("A World of Pure Experience", "純粹經驗的世界", "url:https://psychclassics.yorku.ca/James/experience.htm"),
+    ],
+    "galton-imagery": [  # psychclassics.yorku.ca
+        ("Statistics of Mental Imagery", "心像的統計", "url:https://psychclassics.yorku.ca/Galton/imagery.htm"),
+    ],
+    "hall-new-psych": [  # psychclassics.yorku.ca
+        ("The New Psychology", "新心理學", "url:https://psychclassics.yorku.ca/Hall/newpsych.htm"),
+    ],
+    "watson-thinking": [  # psychclassics.yorku.ca
+        ("Is Thinking Merely the Action of Language Mechanisms?", "思考只是語言機制的動作嗎？", "url:https://psychclassics.yorku.ca/Watson/thinking.htm"),
+    ],
+    "dewey-new-psych": [  # psychclassics.yorku.ca
+        ("The New Psychology", "新心理學（杜威）", "url:https://psychclassics.yorku.ca/Dewey/newpsych.htm"),
+    ],
+    "mead-social-self": [  # psychclassics.yorku.ca
+        ("The Social Self", "社會自我", "url:https://psychclassics.yorku.ca/Mead/socialself.htm"),
+    ],
+    "darwin-infant": [  # psychclassics.yorku.ca
+        ("A Biographical Sketch of an Infant", "一個嬰兒的成長紀錄", "url:https://psychclassics.yorku.ca/Darwin/infant.htm"),
+    ],
+    "koffka-perception": [  # psychclassics.yorku.ca
+        ("Perception: An Introduction to the Gestalt-Theorie", "知覺：完形理論導論", "url:https://psychclassics.yorku.ca/Koffka/Perception/perception.htm"),
+    ],
+    "tolman-formula": [  # psychclassics.yorku.ca
+        ("A New Formula for Behaviorism", "行為主義的新公式", "url:https://psychclassics.yorku.ca/Tolman/formula.htm"),
     ],
     "orthodoxy": [  # ccel.org
         ("I. Introduction in Defence of Everything Else", "一、為其他一切辯護的引言", "url:https://ccel.org/ccel/chesterton/orthodoxy.iv.html"),
@@ -2162,6 +2232,9 @@ REGION.update({'father-brown': '歐洲', 'thirty-nine-steps': '歐洲', 'moreau'
 
 KIND.update({'awakening': '愛情與婚姻小說', 'three-musketeers': '冒險與歷史小說', 'father-goriot': '社會寫實與成長小說', 'hume-treatise': '近代西方哲學', 'poetics': '古希臘羅馬哲學', 'sherlock-memoirs': '推理、懸疑與恐怖', 'sherlock-return': '推理、懸疑與恐怖', 'man-thursday': '推理、懸疑與恐怖', 'invisible-man': '科幻、奇幻與諷刺', 'first-men-moon': '科幻、奇幻與諷刺', 'pickwick': '社會寫實與成長小說', 'portrait-artist': '社會寫實與成長小說', 'voyage-out': '愛情與婚姻小說', 'secret-agent': '推理、懸疑與恐怖', 'lord-jim': '冒險與歷史小說', 'prince-pauper': '兒童文學與童話', 'innocents-abroad': '散文與隨筆', 'martin-eden': '社會寫實與成長小說', 'iron-heel': '科幻、奇幻與諷刺', 'herland': '科幻、奇幻與諷刺', 'rights-man': '政治、經濟與社會', 'therese-raquin': '成人文學（18+）', 'oblomov': '社會寫實與成長小說', 'chekhov-duel': '短篇小說', 'dolittle-voyages': '兒童文學與童話', 'rebecca-sunnybrook': '兒童文學與童話', 'phoenix-carpet': '兒童文學與童話', 'las-casas': '歷史經典', 'stray-birds': '經典詩歌', 'chitra': '戲劇', 'orthodoxy': '宗教經典', 'woolman-journal': '傳記與自傳', 'james-consciousness': '近代西方哲學', 'angell-functional': '心理學', 'titchener-structural': '心理學', 'cattell-tests': '心理學', 'jung-types': '心理學', 'james-energies': '心理學', 'thorndike-education': '心理學', 'calkins-self': '心理學'})
 REGION.update({'awakening': '美洲', 'three-musketeers': '歐洲', 'father-goriot': '歐洲', 'hume-treatise': '歐洲', 'poetics': '歐洲', 'sherlock-memoirs': '歐洲', 'sherlock-return': '歐洲', 'man-thursday': '歐洲', 'invisible-man': '歐洲', 'first-men-moon': '歐洲', 'pickwick': '歐洲', 'portrait-artist': '歐洲', 'voyage-out': '歐洲', 'secret-agent': '歐洲', 'lord-jim': '歐洲', 'prince-pauper': '歐洲', 'innocents-abroad': '美洲', 'martin-eden': '美洲', 'iron-heel': '美洲', 'herland': '美洲', 'rights-man': '歐洲', 'therese-raquin': '歐洲', 'oblomov': '歐洲', 'chekhov-duel': '歐洲', 'dolittle-voyages': '歐洲', 'rebecca-sunnybrook': '美洲', 'phoenix-carpet': '歐洲', 'las-casas': '美洲', 'stray-birds': '日本・印度・亞洲', 'chitra': '日本・印度・亞洲', 'orthodoxy': '歐洲', 'woolman-journal': '美洲', 'james-consciousness': '美洲', 'angell-functional': '美洲', 'titchener-structural': '美洲', 'cattell-tests': '美洲', 'jung-types': '歐洲', 'james-energies': '美洲', 'thorndike-education': '美洲', 'calkins-self': '美洲'})
+
+KIND.update({'iron-mask': '冒險與歷史小說', 'black-tulip': '冒險與歷史小說', 'mysterious-island': '科幻、奇幻與諷刺', 'earth-moon': '科幻、奇幻與諷刺', 'on-war': '政治、經濟與社會', 'valley-fear': '推理、懸疑與恐怖', 'lady-susan': '愛情與婚姻小說', 'gambler': '社會寫實與成長小說', 'zadig': '科幻、奇幻與諷刺', 'betrothed': '冒險與歷史小說', 'ghosts': '戲劇', 'enemy-people': '戲劇', 'hunger': '社會寫實與成長小說', 'seven-gables': '社會寫實與成長小說', 'bartleby': '短篇小說', 'deerslayer': '冒險與歷史小說', 'sketch-book': '短篇小說', 'house-mirth': '愛情與婚姻小說', 'o-pioneers': '社會寫實與成長小說', 'main-street': '社會寫實與成長小說', 'jude': '社會寫實與成長小說', 'mill-floss': '社會寫實與成長小說', 'wives-daughters': '愛情與婚姻小說', 'captains-courageous': '冒險與歷史小說', 'nostromo': '冒險與歷史小說', 'night-day': '愛情與婚姻小說', 'ballantrae': '冒險與歷史小說', 'warden': '社會寫實與成長小說', 'love-marriage': '成人文學（18+）', 'ellis-love-essays': '成人文學（18+）', 'james-automata': '心理學', 'james-pure-experience': '近代西方哲學', 'galton-imagery': '心理學', 'hall-new-psych': '心理學', 'watson-thinking': '心理學', 'dewey-new-psych': '心理學', 'mead-social-self': '心理學', 'darwin-infant': '心理學', 'koffka-perception': '心理學', 'tolman-formula': '心理學'})
+REGION.update({'iron-mask': '歐洲', 'black-tulip': '歐洲', 'mysterious-island': '歐洲', 'earth-moon': '歐洲', 'on-war': '歐洲', 'valley-fear': '歐洲', 'lady-susan': '歐洲', 'gambler': '歐洲', 'zadig': '非洲與中東', 'betrothed': '歐洲', 'ghosts': '歐洲', 'enemy-people': '歐洲', 'hunger': '歐洲', 'seven-gables': '美洲', 'bartleby': '美洲', 'deerslayer': '美洲', 'sketch-book': '美洲', 'house-mirth': '美洲', 'o-pioneers': '美洲', 'main-street': '美洲', 'jude': '歐洲', 'mill-floss': '歐洲', 'wives-daughters': '歐洲', 'captains-courageous': '美洲', 'nostromo': '美洲', 'night-day': '歐洲', 'ballantrae': '歐洲', 'warden': '歐洲', 'love-marriage': '歐洲', 'ellis-love-essays': '歐洲', 'james-automata': '美洲', 'james-pure-experience': '美洲', 'galton-imagery': '歐洲', 'hall-new-psych': '美洲', 'watson-thinking': '美洲', 'dewey-new-psych': '美洲', 'mead-social-self': '美洲', 'darwin-infant': '歐洲', 'koffka-perception': '歐洲', 'tolman-formula': '美洲'})
 
 # 12/23 使用者要「更詳細的分類」：把「經典小說」拆成六類（新書沒指定分類時仍歸「經典小說」）
 NOVEL_SUB = {

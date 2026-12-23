@@ -7998,3 +7998,804 @@ syn but; nevertheless
 ant —
 ex The hotel was nice. {However}, it was too far from the city. | 飯店不錯，不過離市區太遠了。 | 旅行：寫評論
 ex {However} hard I try, I can't remember his name. | 不管我怎麼想，就是記不起他的名字。 | 日常：聊天
+
+
+@ hundred
+deck v7-1
+pos num./n.
+uk ˈhʌndrəd
+us ˈhʌndrəd
+zh 一百
+en the number 100
+pre —
+root hund（古英文「一百」）
+suf -red（「計數」）
+ety 古英文 hundred，由 hund「一百」＋ -red「數目」組成，本土日耳曼字；和拉丁 centum（cent）同出一個更古老的字根。
+mem 具體數字不加 s：two hundred people；不確定數量才用 hundreds of。
+col a hundred dollars | 一百元
+col hundreds of people | 好幾百人
+col one hundred percent | 百分之百
+syn —
+ant —
+ex The ticket costs a {hundred} dollars. | 這張票一百元。 | 購物：問價錢
+ex {Hundreds} of people came to the festival. | 好幾百人來參加音樂節。 | 日常：活動
+
+@ hungry
+deck v7-1
+pos adj.
+uk ˈhʌŋɡri
+us ˈhʌŋɡri
+zh 餓的；渴望的
+en wanting or needing food; wanting something very much
+pre —
+root hunger
+suf -y（形容詞字尾）
+ety 古英文 hungrig，hunger ＋ -ig（-y）；本土日耳曼字。
+mem I'm starving 比 hungry 更誇張；hungry for success＝渴望成功。
+col feel hungry | 覺得餓
+col hungry for | 渴望……
+col go hungry | 挨餓
+syn starving
+ant full
+ex I'm so {hungry}. Let's get lunch. | 我好餓，去吃午餐吧。 | 日常：吃飯
+ex She's {hungry} for new experiences. | 她渴望新的經驗。 | 日常：聊人
+
+@ hurt
+deck v7-1
+pos v./adj.
+uk hɜːt
+us hɝːt
+zh 受傷；傷害；痛
+en to cause pain or injury; to feel pain
+pre —
+root —
+suf —
+ety 中古英文 hurten 借自古法文 hurter「撞擊」，可能源自法蘭克語；過去式、過去分詞都是 hurt。
+mem My back hurts.＝我背痛；hurt someone's feelings＝傷了某人的心；get hurt＝受傷。
+col get hurt | 受傷
+col hurt someone's feelings | 傷某人的心
+col It hurts. | 會痛
+syn injure; ache
+ant heal
+ex My knee {hurts} when I run. | 我跑步時膝蓋會痛。 | 日常：看醫生
+ex I didn't mean to {hurt} your feelings. | 我不是故意要傷你的心。 | 日常：道歉
+
+@ husband
+deck v7-1
+pos n.
+uk ˈhʌzbənd
+us ˈhʌzbənd
+zh 丈夫
+en the man someone is married to
+pre —
+root hus（「房子」）＋ band（古諾斯語 bóndi「住戶」）
+suf —
+ety 晚期古英文 hūsbonda，借自古諾斯語 húsbóndi「一家之主」：hús「房子」＋ bóndi「住在那裡的人」。
+mem 「房子的主人」＝丈夫；口語也叫 hubby。
+col my husband | 我先生
+col husband and wife | 夫妻
+col ex-husband | 前夫
+syn partner; spouse
+ant wife
+ex This is my {husband}, Mark. | 這是我先生，馬克。 | 日常：介紹
+ex Her {husband} works on a farm. | 她先生在農場工作。 | 日常：聊人
+
+@ ice
+deck v7-1
+pos n.
+uk aɪs
+us aɪs
+zh 冰
+en frozen water
+pre —
+root —
+suf —
+ety 古英文 īs，本土日耳曼字，不拆。
+mem ice cream＝冰淇淋；break the ice＝打破僵局（讓氣氛輕鬆）；No ice, please.＝不要加冰。
+col no ice | 去冰
+col ice cream | 冰淇淋
+col break the ice | 打破沉默
+syn —
+ant —
+ex A large Coke, no {ice}, please. | 大杯可樂，去冰，謝謝。 | 餐廳：點飲料
+ex He told a joke to break the {ice}. | 他講了個笑話打破僵局。 | 工作：開會
+
+@ idea
+deck v7-1
+pos n.
+uk aɪˈdɪə
+us aɪˈdiːə
+zh 主意；想法；概念
+en a thought or plan; an understanding of something
+pre —
+root id（希臘 idein「看見」）
+suf -a
+ety 經拉丁文來自希臘文 idea「形狀、樣子」，idein「看見」；ideal 同根。
+mem 心裡「看見」的樣子＝想法；I have no idea.＝我完全不知道；Good idea!＝好主意！
+col Good idea! | 好主意
+col I have no idea. | 我完全不知道
+col come up with an idea | 想到一個點子
+syn thought; plan
+ant —
+ex That's a great {idea}! | 這是好主意！ | 日常：討論
+ex I have no {idea} where my keys are. | 我完全不知道鑰匙在哪裡。 | 日常：找東西
+
+@ important
+deck v7-1
+pos adj.
+uk ɪmˈpɔːtnt
+us ɪmˈpɔːrtnt
+zh 重要的
+en having great value or effect
+pre im-（in-「進入」）
+root port（拉丁 portare「運送」）
+suf -ant（形容詞字尾）
+ety 經法文來自中世紀拉丁文 importans「有分量的」，importare「帶進來」：in- ＋ portare「搬運」；import、export、transport 同根。
+mem 能「帶來」影響的就是重要的；It's important to＋動詞＝……很重要。
+col very important | 非常重要
+col It's important to | ……很重要
+col the most important thing | 最重要的事
+syn significant
+ant unimportant
+ex It's {important} to drink water when it's hot. | 天氣熱的時候多喝水很重要。 | 日常：健康
+ex This meeting is really {important}. | 這場會議非常重要。 | 工作：提醒
+
+@ inch
+deck v7-1
+pos n.
+uk ɪntʃ
+us ɪntʃ
+zh 英寸（約 2.54 公分）
+en a unit for measuring length, about 2.54 centimetres
+pre —
+root unc（拉丁 uncia「十二分之一」）
+suf —
+ety 古英文 ynce，借自拉丁文 uncia「十二分之一」（一英尺的十二分之一）；ounce「盎司」也來自同一個字。
+mem 澳洲用公制，螢幕、褲子尺寸還常說 inch；inch by inch＝一點一點地。
+col a 15-inch laptop | 15 吋筆電
+col inch by inch | 一點一點地
+col every inch | 每一寸、完全
+syn —
+ant —
+ex I need a laptop with a 14-{inch} screen. | 我需要 14 吋螢幕的筆電。 | 購物：電腦
+ex The car moved forward {inch} by inch in the traffic. | 車子在車陣裡一點一點往前移。 | 日常：塞車
+
+@ insect
+deck v7-1
+pos n.
+uk ˈɪnsekt
+us ˈɪnsekt
+zh 昆蟲
+en a small creature with six legs, such as an ant or a fly
+pre in-（「進入」）
+root sect（拉丁 secare「切」）
+suf —
+ety 來自拉丁文 insectum「被切開的」，是希臘文 entomon 的翻譯：昆蟲身體看起來一節一節像被切過。section、dissect 同根。
+mem 身體「切成好幾節」的小東西＝昆蟲；insect repellent＝防蚊液。
+col insect bite | 蚊蟲咬傷
+col insect repellent | 防蚊液
+col flying insects | 會飛的昆蟲
+syn bug（口語）
+ant —
+ex Bring {insect} repellent to the farm. | 去農場記得帶防蚊液。 | 打工度假：農場
+ex I got an {insect} bite on my arm. | 我手臂被蟲咬了。 | 日常：身體
+
+@ inside
+deck v7-1
+pos prep./adv./n.
+uk ˌɪnˈsaɪd
+us ˌɪnˈsaɪd
+zh 在……裡面；內部
+en in or into a place; the inner part
+pre in
+root side
+suf —
+ety 複合字：in ＋ side，十四世紀出現。
+mem inside out＝裡外翻過來；go inside＝進去；know something inside out＝非常熟悉。
+col go inside | 進去
+col inside out | 裡外翻過來
+col inside the box | 箱子裡
+syn within
+ant outside
+ex It's raining—let's go {inside}. | 下雨了，我們進去吧。 | 日常：天氣
+ex You're wearing your shirt {inside} out. | 你的衣服穿反了。 | 日常：提醒
+
+@ interest
+deck v7-1
+pos n./v.
+uk ˈɪntrəst
+us ˈɪntrəst
+zh 興趣；利息；使感興趣
+en a feeling of wanting to know about something; money paid on a loan
+pre inter-（「在……之間」）
+root est（拉丁 esse「是、存在」）
+suf —
+ety 來自拉丁文 interesse「在中間、有關係」：inter- ＋ esse「是」。跟你「有關係」的事就讓你有興趣；借錢「中間」產生的就是利息。
+mem interest rate＝利率；What are your interests?＝你的興趣是什麼？
+col interest rate | 利率
+col show interest | 表示興趣
+col of interest | 有意思的
+syn curiosity; hobby
+ant —
+ex The bank pays 4% {interest} on this account. | 這個帳戶銀行給 4% 利息。 | 日常：理財
+ex Music is one of my main {interests}. | 音樂是我主要的興趣之一。 | 日常：自我介紹
+
+@ interested
+deck v7-1
+pos adj.
+uk ˈɪntrəstɪd
+us ˈɪntrəstɪd
+zh 感興趣的
+en wanting to know more about something
+pre —
+root interest
+suf -ed（「感到……的」）
+ety interest ＋ -ed。
+mem 人「感到」有興趣用 interested（I'm interested in…），事情「令人」有興趣用 interesting。
+col interested in | 對……有興趣
+col not interested | 沒興趣
+col an interested buyer | 有意願的買家
+syn curious
+ant bored; uninterested
+ex I'm {interested} in learning to surf. | 我有興趣學衝浪。 | 日常：興趣
+ex Are you {interested} in this job? | 你對這份工作有興趣嗎？ | 工作：面試
+
+@ interesting
+deck v7-1
+pos adj.
+uk ˈɪntrəstɪŋ
+us ˈɪntrəstɪŋ
+zh 有趣的
+en making you want to know more
+pre —
+root interest
+suf -ing（「令人……的」）
+ety interest ＋ -ing。
+mem That's interesting.＝真有意思（有時也是委婉地說「有點怪」）。
+col an interesting story | 有趣的故事
+col That's interesting. | 真有意思
+col find something interesting | 覺得……有趣
+syn fascinating
+ant boring
+ex That's an {interesting} idea. | 這個想法很有意思。 | 工作：討論
+ex I found the museum really {interesting}. | 我覺得那間博物館很有趣。 | 旅行：分享
+
+@ interview
+deck v7-1
+pos n./v.
+uk ˈɪntəvjuː
+us ˈɪntɚvjuː
+zh 面試；訪問
+en a meeting where someone asks you questions, for a job or for the news
+pre inter-（「在……之間」）
+root view（「看」）
+suf —
+ety 十六世紀借自法文 entrevue：entre-「互相、之間」＋ voir「看見」，意思是「彼此見面」。
+mem job interview＝工作面試；interviewer 是面試官，interviewee 是被面試的人。
+col job interview | 工作面試
+col have an interview | 有一場面試
+col phone interview | 電話面試
+syn meeting
+ant —
+ex I have a job {interview} tomorrow at ten. | 我明天十點有工作面試。 | 工作：求職
+ex The singer gave an {interview} on the radio. | 那位歌手上電台接受訪問。 | 新聞：娛樂
+
+@ invite
+deck v7-1
+pos v.
+uk ɪnˈvaɪt
+us ɪnˈvaɪt
+zh 邀請
+en to ask someone to come to an event
+pre —
+root —
+suf —
+ety 經法文來自拉丁文 invitare「邀請」，再往前的來源不太確定，所以不拆。
+mem invite someone to＝邀請某人來……；invitation＝邀請（函）；口語 invite 也當名詞用。
+col invite someone to | 邀請某人來
+col invite someone over | 邀某人來家裡
+col be invited | 被邀請
+syn ask
+ant —
+ex Thanks for {inviting} me to your party! | 謝謝你邀請我參加派對！ | 日常：派對
+ex We {invited} our neighbours over for a barbecue. | 我們邀鄰居來家裡烤肉。 | 日常：烤肉
+
+@ island
+deck v7-1
+pos n.
+uk ˈaɪlənd
+us ˈaɪlənd
+zh 島
+en a piece of land surrounded by water
+pre —
+root īeg（古英文「島」）＋ land
+suf —
+ety 古英文 īegland：īeg「島」＋ land。s 是十六世紀的人誤以為它跟拉丁文 insula、法文 isle 有關才加進去的，所以 s 不發音。
+mem s 不發音，唸 /ˈaɪlənd/；Tasmania is an island.
+col on the island | 在島上
+col a desert island | 荒島
+col island hopping | 跳島旅行
+syn isle
+ant —
+ex Fraser Island is the biggest sand {island} in the world. | 弗雷澤島是世界上最大的沙島。 | 旅行：景點
+ex We took a ferry to the {island}. | 我們搭渡輪去那座島。 | 旅行：交通
+
+@ item
+deck v7-1
+pos n.
+uk ˈaɪtəm
+us ˈaɪtəm
+zh 項目；一件物品
+en one thing in a list or group
+pre —
+root —
+suf —
+ety 來自拉丁文 item「同樣、還有」，以前清單每一項前面都寫 item，後來就變成「一項」。
+mem an item on the menu＝菜單上的一道菜；news item＝一則新聞。
+col an item on the list | 清單上的一項
+col household items | 家用品
+col the last item | 最後一項
+syn thing; article
+ant —
+ex You can only bring ten {items} into the fitting room. | 試衣間一次只能帶十件。 | 購物：試衣服
+ex The next {item} on the agenda is the budget. | 議程的下一項是預算。 | 工作：開會
+
+@ jacket
+deck v7-1
+pos n.
+uk ˈdʒækɪt
+us ˈdʒækɪt
+zh 夾克；外套
+en a short coat
+pre —
+root jaque（古法文「短上衣」）
+suf -et（「小的」）
+ety 來自古法文 jaquet，是 jaque「短上衣」加上表示「小」的 -et。
+mem 比 coat 短、輕；life jacket＝救生衣。
+col put on a jacket | 穿上外套
+col leather jacket | 皮夾克
+col life jacket | 救生衣
+syn coat
+ant —
+ex Take a {jacket}—it gets cold at night. | 帶件外套，晚上會變冷。 | 日常：出門
+ex Please wear a life {jacket} on the boat. | 在船上請穿救生衣。 | 旅行：搭船
+
+@ jeans
+deck v7-1
+pos n.（複數）
+uk dʒiːnz
+us dʒiːnz
+zh 牛仔褲
+en trousers made of denim
+pre —
+root jean（布料名）
+suf -s（複數）
+ety jean 原本是一種斜紋布，名字來自義大利城市熱那亞（法文 Gênes），當地出產這種布。
+mem 永遠用複數：a pair of jeans；skinny jeans＝窄管牛仔褲。
+col a pair of jeans | 一條牛仔褲
+col blue jeans | 藍色牛仔褲
+col skinny jeans | 窄管牛仔褲
+syn denims
+ant —
+ex Can I wear {jeans} to work? | 上班可以穿牛仔褲嗎？ | 工作：服裝規定
+ex I bought a new pair of {jeans}. | 我買了一條新牛仔褲。 | 購物：衣服
+
+@ job
+deck v7-1
+pos n.
+uk dʒɒb
+us dʒɑːb
+zh 工作；任務
+en work that you do to earn money; a task
+pre —
+root —
+suf —
+ety 十六世紀開始出現，原意「一件工作」，來源不明，所以不拆。
+mem get a job＝找到工作；Good job!＝做得好；part-time job＝兼職。
+col find a job | 找工作
+col part-time job | 兼職
+col Good job! | 做得好
+syn work; task
+ant —
+ex I'm looking for a {job} in a café. | 我在找咖啡店的工作。 | 打工度假：求職
+ex Good {job} on the presentation! | 簡報做得很好！ | 工作：稱讚
+
+@ join
+deck v7-1
+pos v.
+uk dʒɔɪn
+us dʒɔɪn
+zh 加入；連接
+en to become a member of a group; to connect things
+pre —
+root join（拉丁 jungere「連接」）
+suf —
+ety 經古法文 joindre 來自拉丁文 jungere「連在一起」；junction「交叉口」、joint「關節」同根。
+mem join us＝跟我們一起；join a gym＝加入健身房；不說 join to。
+col join a club | 加入社團
+col join us | 跟我們一起來
+col join the queue | 排進隊伍
+syn become a member; connect
+ant leave
+ex Do you want to {join} us for dinner? | 你要跟我們一起吃晚餐嗎？ | 日常：邀約
+ex I {joined} a local soccer team. | 我加入了當地的足球隊。 | 日常：交朋友
+
+@ joke
+deck v7-1
+pos n./v.
+uk dʒəʊk
+us dʒoʊk
+zh 笑話；開玩笑
+en something you say to make people laugh
+pre —
+root joc（拉丁 jocus「玩笑」）
+suf —
+ety 十七世紀來自拉丁文 jocus「玩笑」；jocular「愛開玩笑的」同根。
+mem tell a joke＝講笑話；I'm just joking.＝我開玩笑的；You're joking!＝不會吧！
+col tell a joke | 講笑話
+col I'm only joking. | 我開玩笑的
+col a bad joke | 很冷的笑話
+syn jest
+ant —
+ex He always tells funny {jokes}. | 他總是講好笑的笑話。 | 日常：聊朋友
+ex Don't worry, I'm just {joking}. | 別擔心，我開玩笑的。 | 日常：聊天
+
+@ joy
+deck v7-1
+pos n.
+uk dʒɔɪ
+us dʒɔɪ
+zh 喜悅；樂趣
+en a feeling of great happiness
+pre —
+root joy（拉丁 gaudium「歡喜」）
+suf —
+ety 經古法文 joie 來自拉丁文 gaudium「歡喜」。
+mem 比 happiness 更強、更熱烈；jump for joy＝高興得跳起來；enjoy＝享受（en- ＋ joy）。
+col jump for joy | 高興得跳起來
+col tears of joy | 喜極而泣
+col the joy of | ……的樂趣
+syn delight; happiness
+ant sorrow
+ex She cried tears of {joy} when she got the visa. | 她拿到簽證時喜極而泣。 | 日常：好消息
+ex Cooking brings me a lot of {joy}. | 做菜帶給我很多樂趣。 | 日常：興趣
+
+@ juice
+deck v7-1
+pos n.
+uk dʒuːs
+us dʒuːs
+zh 果汁
+en the liquid from fruit or vegetables
+pre —
+root jus（拉丁 ius「湯汁」）
+suf —
+ety 經古法文 jus 來自拉丁文 ius「湯、汁」。
+mem orange juice＝柳橙汁；口語也指手機電量：My phone's out of juice.（我手機沒電了）
+col orange juice | 柳橙汁
+col fresh juice | 現榨果汁
+col out of juice | 沒電了
+syn —
+ant —
+ex Can I have an orange {juice}, please? | 請給我一杯柳橙汁。 | 餐廳：點飲料
+ex My phone is running out of {juice}. | 我手機快沒電了。 | 日常：手機
+
+@ jump
+deck v7-1
+pos v./n.
+uk dʒʌmp
+us dʒʌmp
+zh 跳；跳躍
+en to push yourself up into the air with your legs
+pre —
+root —
+suf —
+ety 十六世紀出現，可能是模仿跳躍聲音的字，來源不確定，所以不拆。
+mem jump the queue＝插隊（英式、澳洲）；jump to conclusions＝妄下結論。
+col jump up | 跳起來
+col jump the queue | 插隊
+col jump to conclusions | 妄下結論
+syn leap; hop
+ant —
+ex The kangaroo {jumped} over the fence. | 袋鼠跳過了圍欄。 | 旅行：看動物
+ex Please don't {jump} the queue. | 請不要插隊。 | 日常：排隊
+
+@ just
+deck v7-1
+pos adv./adj.
+uk dʒʌst
+us dʒʌst
+zh 剛剛；只是；正好；公正的
+en a very short time ago; only; exactly; fair
+pre —
+root just（拉丁 iustus「公正的」）
+suf —
+ety 形容詞來自拉丁文 iustus「正直的」，ius「法律、權利」；justice 同根。副詞「剛好、只」是十七世紀才發展出來的意思。
+mem 口語超常用：I just got here.（我剛到）；Just a minute.（等一下）；just right（剛剛好）。
+col just a minute | 等一下
+col just now | 剛剛
+col just in time | 剛好來得及
+syn only; exactly; fair
+ant —
+ex I {just} finished work. | 我剛下班。 | 日常：通勤
+ex {Just} a minute, I'll be right there. | 等一下，我馬上過去。 | 日常：家裡
+
+@ keep
+deck v7-1
+pos v.
+uk kiːp
+us kiːp
+zh 保持；保留；一直
+en to have something and not give it back; to continue doing something
+pre —
+root —
+suf —
+ety 晚期古英文 cēpan，來源不明，所以不拆；過去式 kept。
+mem keep going＝繼續；keep the change＝零錢不用找了；keep in touch＝保持聯絡。
+col keep going | 繼續
+col keep in touch | 保持聯絡
+col Keep the change. | 不用找了
+syn hold; continue
+ant lose; stop
+ex Let's {keep} in touch! | 我們保持聯絡吧！ | 日常：道別
+ex {Keep} the change. | 零錢不用找了。 | 日常：搭計程車
+
+@ key
+deck v7-1
+pos n./adj.
+uk kiː
+us kiː
+zh 鑰匙；關鍵；重要的
+en a piece of metal that opens a lock; the most important part
+pre —
+root —
+suf —
+ety 古英文 cǣg，來源不明，不拆。
+mem a key point＝重點；the key to success＝成功的關鍵；key 唸 /kiː/，不唸 /keɪ/。
+col car keys | 車鑰匙
+col the key to | ……的關鍵
+col key point | 重點
+syn important
+ant —
+ex I left my {keys} at home. | 我把鑰匙忘在家裡了。 | 日常：出門
+ex Practice is the {key} to learning English. | 練習是學英文的關鍵。 | 學習：方法
+
+@ kick
+deck v7-1
+pos v./n.
+uk kɪk
+us kɪk
+zh 踢；（口語）刺激感
+en to hit something with your foot
+pre —
+root —
+suf —
+ety 中古英文 kiken，來源不確定（可能和古諾斯語有關），不拆。
+mem kick off＝開始（比賽、活動）；get a kick out of＝覺得很好玩。
+col kick a ball | 踢球
+col kick off | 開始
+col get a kick out of | 從……得到樂趣
+syn —
+ant —
+ex The game {kicks} off at seven. | 比賽七點開踢。 | 日常：看球
+ex He {kicked} the ball over the fence. | 他把球踢過了圍欄。 | 日常：公園
+
+@ kid
+deck v7-1
+pos n./v.
+uk kɪd
+us kɪd
+zh 小孩；開玩笑
+en a child; to joke
+pre —
+root —
+suf —
+ety 中古英文借自古諾斯語 kið「小山羊」，十六世紀末開始當俚語指「小孩」。
+mem 口語 kids＝小孩；You're kidding!＝你開玩笑吧！；No kidding.＝真的、可不是嘛。
+col have kids | 有小孩
+col You're kidding! | 不會吧！
+col No kidding. | 真的啦
+syn child
+ant —
+ex Do you have any {kids}? | 你有小孩嗎？ | 日常：聊天
+ex You got the job? You're {kidding}! | 你錄取了？不會吧！ | 日常：好消息
+
+@ kill
+deck v7-1
+pos v.
+uk kɪl
+us kɪl
+zh 殺死；（口語）使很痛
+en to make someone or something die
+pre —
+root —
+suf —
+ety 中古英文 cullen／killen，可能和古英文 cwellan「殺」（quell 的來源）有關，說法不一，所以不拆。
+mem kill time＝打發時間；My feet are killing me.＝我腳痛死了。
+col kill time | 打發時間
+col killing me | 痛死我了
+col be killed | 喪生
+syn —
+ant —
+ex We played cards to {kill} time at the airport. | 我們在機場玩牌打發時間。 | 旅行：等飛機
+ex These new shoes are {killing} me. | 這雙新鞋痛死我了。 | 日常：抱怨
+
+@ kind
+deck v7-1
+pos adj./n.
+uk kaɪnd
+us kaɪnd
+zh 親切的；種類
+en nice and helpful to others; a type
+pre —
+root —
+suf —
+ety 古英文 gecynde「天生的、本性的」，和 kin「親族」同源；「種類」和「親切」兩個意思都從「天生的」發展來。
+mem That's very kind of you.＝你真好；What kind of…?＝哪一種……？；kind of（口語）＝有點。
+col That's very kind of you. | 你人真好
+col what kind of | 什麼樣的
+col kind of | 有點
+syn nice; type
+ant unkind; mean
+ex That's very {kind} of you. | 你人真好。 | 日常：道謝
+ex What {kind} of music do you like? | 你喜歡哪一種音樂？ | 日常：聊天
+
+@ king
+deck v7-1
+pos n.
+uk kɪŋ
+us kɪŋ
+zh 國王
+en a man who rules a country
+pre —
+root —
+suf —
+ety 古英文 cyning，本土日耳曼字，不拆；和 kin「族人」可能有關。
+mem King's Birthday 是澳洲的國定假日；king-size＝特大號。
+col the King of England | 英國國王
+col king-size bed | 特大號雙人床
+col King's Birthday | 國王生日（澳洲假日）
+syn monarch
+ant queen
+ex Monday is the {King}'s Birthday public holiday. | 星期一是國王生日的國定假日。 | 打工度假：假日
+ex I'd like a room with a {king}-size bed. | 我想要一間有特大雙人床的房間。 | 旅行：訂房
+
+@ kiss
+deck v7-1
+pos v./n.
+uk kɪs
+us kɪs
+zh 親吻
+en to touch someone with your lips to show love or to greet them
+pre —
+root —
+suf —
+ety 古英文 cyssan，本土日耳曼字，不拆。
+mem kiss goodbye＝吻別；hugs and kisses（xoxo）＝訊息結尾的親暱用語。
+col kiss goodbye | 吻別
+col give someone a kiss | 親某人一下
+col a kiss on the cheek | 親臉頰
+syn —
+ant —
+ex She gave her mum a {kiss} on the cheek. | 她在媽媽臉頰上親了一下。 | 日常：家人
+ex In some countries, people {kiss} to say hello. | 在有些國家，大家打招呼會親臉頰。 | 旅行：文化
+
+@ kitchen
+deck v7-1
+pos n.
+uk ˈkɪtʃɪn
+us ˈkɪtʃɪn
+zh 廚房
+en the room where food is cooked
+pre —
+root coc（拉丁 coquere「煮」）
+suf —
+ety 古英文 cycene，借自拉丁文 coquina「廚房」，coquere「煮」；cook、cuisine 同根。
+mem kitchen hand＝（澳洲）廚房幫手，打工度假常見工作；shared kitchen＝共用廚房。
+col kitchen hand | 廚房幫手
+col shared kitchen | 共用廚房
+col kitchen sink | 廚房水槽
+syn —
+ant —
+ex I got a job as a {kitchen} hand. | 我找到廚房幫手的工作。 | 打工度假：求職
+ex Please clean up the {kitchen} after cooking. | 煮完飯請把廚房收乾淨。 | 日常：分租房
+
+@ kite
+deck v7-1
+pos n.
+uk kaɪt
+us kaɪt
+zh 風箏；鳶（一種猛禽）
+en a light frame covered with paper or cloth that flies in the wind
+pre —
+root —
+suf —
+ety 古英文 cyta 是一種猛禽「鳶」，十七世紀才用來指會飛的玩具，因為風箏在空中盤旋像鳶。
+mem fly a kite＝放風箏；kitesurfing＝風箏衝浪。
+col fly a kite | 放風箏
+col kitesurfing | 風箏衝浪
+col as high as a kite | 非常興奮
+syn —
+ant —
+ex The kids are flying {kites} on the beach. | 孩子們在海灘上放風箏。 | 日常：海邊
+ex Have you ever tried {kite}surfing? | 你玩過風箏衝浪嗎？ | 旅行：活動
+
+@ knee
+deck v7-1
+pos n.
+uk niː
+us niː
+zh 膝蓋
+en the joint in the middle of your leg
+pre —
+root —
+suf —
+ety 古英文 cnēow，本土日耳曼字，不拆。開頭的 k 在十七世紀左右變成不發音。
+mem k 不發音：knee、know、knife、knock 都一樣；on your knees＝跪著。
+col knee injury | 膝蓋受傷
+col on my knees | 跪著
+col bend your knees | 膝蓋彎曲
+syn —
+ant —
+ex I hurt my {knee} playing soccer. | 我踢足球時膝蓋受傷了。 | 日常：看醫生
+ex Bend your {knees} when you lift heavy boxes. | 搬重箱子時要彎膝蓋。 | 工作：職安
+
+@ knife
+deck v7-1
+pos n.
+uk naɪf
+us naɪf
+zh 刀
+en a sharp tool for cutting
+pre —
+root —
+suf —
+ety 晚期古英文 cnīf，借自古諾斯語 knífr；k 不發音。複數 knives。
+mem knife and fork＝刀叉；a sharp knife＝利刀。
+col knife and fork | 刀叉
+col a sharp knife | 利刀
+col bread knife | 麵包刀
+syn —
+ant —
+ex Could I have a {knife} and fork, please? | 可以給我一副刀叉嗎？ | 餐廳：要餐具
+ex Be careful—that {knife} is very sharp. | 小心，那把刀很利。 | 工作：廚房
+
+@ knock
+deck v7-1
+pos v./n.
+uk nɒk
+us nɑːk
+zh 敲；撞
+en to hit a door to get attention; to hit something by accident
+pre —
+root —
+suf —
+ety 古英文 cnocian，模仿敲擊的聲音，本土日耳曼字；k 不發音。
+mem knock on the door＝敲門；knock over＝撞倒；knock off＝（口語）下班。
+col knock on the door | 敲門
+col knock over | 撞倒
+col knock off work | 下班
+syn tap; hit
+ant —
+ex Please {knock} before you come in. | 進來前請先敲門。 | 日常：分租房
+ex I {knocked} over my coffee. | 我把咖啡撞翻了。 | 日常：出包
+
+@ know
+deck v7-1
+pos v.
+uk nəʊ
+us noʊ
+zh 知道；認識
+en to have information in your mind; to be familiar with someone
+pre —
+root —
+suf —
+ety 古英文 cnāwan，本土日耳曼字，不拆；k 不發音，knew、known 不規則。
+mem I don't know.／You know?（口語填充詞）／Let me know.＝跟我說一聲。
+col Let me know. | 跟我說一聲
+col as far as I know | 據我所知
+col get to know | 認識、了解
+syn understand
+ant —
+ex Let me {know} if you need help. | 需要幫忙的話跟我說。 | 工作：同事
+ex I'd like to get to {know} you better. | 我想多認識你一點。 | 日常：交朋友
