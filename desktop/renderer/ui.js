@@ -336,6 +336,14 @@ export function markSeen(k) {
   try { localStorage.setItem('ep-seen', JSON.stringify(s)); } catch {}
   document.dispatchEvent(new CustomEvent('ep-seen', { detail: k }));
 }
+// 書的章節重新編號：把看過的記號換到新的章（併在一起的每一段都看過才算）
+export function remapSeen(prefix, map) {
+  const s = seenAll(), was = map.map((_, i) => s[`${prefix}${i + 1}`]), now = {};
+  if (!was.some(Boolean)) return;
+  map.forEach((m, i) => { (now[m[0]] ||= []).push(was[i]); delete s[`${prefix}${i + 1}`]; });
+  for (const [n, l] of Object.entries(now)) if (l.every(Boolean)) s[prefix + n] = Math.max(...l);
+  try { localStorage.setItem('ep-seen', JSON.stringify(s)); } catch {}
+}
 // 播放到 90% 以上或播完，就算看完／聽完
 export function trackDone(media, key) {
   if (!media || !key) return;

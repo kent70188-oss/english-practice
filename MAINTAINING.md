@@ -311,3 +311,4 @@ Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Mid
 Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）
 - **手機版打開速度**（`tools/web_sw.js`）：App 檔案直接用手機裡的那一版，新版在背景裝（逐檔比 sha1，只下載有變的；對不上就不換），裝好時使用者還沒碰畫面才自動重新整理，否則下次打開生效。節目／影片清單（`LIST`）先給手機裡的，再去拿新的，有變才通知 `ep-data` 事件重畫。畫清單前不可以 `await EP_OFFLINE.list()`（iPhone 要數好幾秒）。測試 `_faststart.mjs`。
 >>>>>>> 448b6ec46 (重開後聽力、影片清單馬上出現；App 更新只下載有變的檔案)
+- **匯入書籍的分章**：`bookfile.js` 的 `falseHeads`／`regroup` 判斷單獨的數字是不是章名；規則改了要把 `mybooks.js` 的 `SPLIT` 加 1，手機裡已匯入的書才會重新整理一次。測試 `_mybooks2.mjs`。

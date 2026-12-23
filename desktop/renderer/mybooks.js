@@ -2,7 +2,8 @@
 // 讀的時候可以自己改翻譯。書只存在這台裝置（IndexedDB），不會上傳到網站。
 // 另外：所有書（包括內建的經典好書）的翻譯都可以自己校正，校正存在 kv「bkfix」（會跟著備份）。
 
-import { readBook, titleParts, applyNames, suspicious, tidyZh, BAD, norm, cjk } from './bookfile.js';
+import { readBook, titleParts, applyNames, suspicious, tidyZh, BAD, norm, cjk, regroup } from './bookfile.js';
+import { remapSeen } from './ui.js';
 
 let api = null, pdfjs = null;
 export function initMyBooks(a, p) { api = a; pdfjs = p; }
@@ -50,8 +51,46 @@ function modify(store, k, fn) {
 }
 
 export const isMy = (id) => typeof id === 'string' && id.startsWith('my-');
+// 以前匯入的書：表格、註腳的數字被當成章，自動併回去（翻譯、校正、讀到哪裡都保留）。每本只做一次
+const SPLIT = 1;
+async function fixSplit(id) {
+  const d = await db();
+  let map = null;
+  await new Promise((ok, no) => {
+    const t = d.transaction(['books', 'ch'], 'readwrite'), B = t.objectStore('books'), C = t.objectStore('ch'), r = B.get(id);
+    r.onsuccess = () => {
+      const b = r.result;
+      if (!b || b.split === SPLIT) return;
+      const got = [];
+      let left = b.chapters.length;
+      const done = () => {
+        const all = got.every((x) => Array.isArray(x?.lines)), fix = all && regroup(b.chapters.map((c, i) => ({ title: c.title, zh_title: c.zh_title || '', lines: got[i].lines })), b.title);
+        b.split = SPLIT;
+        if (fix) {
+          map = fix.map;
+          b.chapters.forEach((c) => C.delete(`${id}/${c.n}`));
+          fix.chapters.forEach((c, i) => C.put(c, `${id}/${i + 1}`));
+          b.chapters = chMeta(fix.chapters);
+        }
+        B.put(b);
+      };
+      if (!left) return done();
+      b.chapters.forEach((c, i) => { C.get(`${id}/${c.n}`).onsuccess = (e) => { got[i] = e.target.result; if (!--left) done(); }; });
+    };
+    t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error);
+  });
+  if (!map) return;
+  remapSeen(`bk:${id}:`, map);
+  try {
+    const a = JSON.parse(localStorage.getItem('ep-books') || '{}'), p = a[id], m = p?.ch && map[p.ch - 1];
+    if (m) { Object.assign(p, { ch: m[0], line: (p.line || 0) + m[1] }); if (p.line >= 400) (p.ch += Math.floor(p.line / 400)), (p.line %= 400); localStorage.setItem('ep-books', JSON.stringify(a)); }
+  } catch {}
+}
+let fixing = null;
+const fixAll = () => (fixing ||= (async () => { for (const b of await idbAll()) if (b.split !== SPLIT) await fixSplit(b.id).catch(() => {}); })().catch(() => {}));
 let CACHE = null;
 export async function listMy() {
+  await fixAll();
   try { CACHE = (await idbAll()).sort((a, b) => (b.added || 0) - (a.added || 0)); } catch { CACHE = []; }
   return CACHE;
 }
@@ -94,14 +133,15 @@ export async function importFile(file, onStep = () => {}) {
   await saveBook({ id, title, author, desc: `自己上傳的書（${file.name}，約 ${words.toLocaleString()} 字）。只存在這台裝置；中文是自動翻譯，讀的時候點句子可以自己修改。` }, out);
   return id;
 }
+const chMeta = (chs) => chs.map((c, i) => ({ n: i + 1, title: c.title, zh_title: c.zh_title || '', words: c.lines.reduce((x, l) => x + l.en.split(' ').length, 0), lines: c.lines.length, done: doneOf(c.lines) }));
 async function saveBook(meta, chs) {
   const { id } = meta;
-  const wc = (c) => c.lines.reduce((x, l) => x + l.en.split(' ').length, 0);
+  chs = regroup(chs, meta.title)?.chapters || chs;
   try {
     await tx('ch', 'readwrite', (s) => chs.forEach((c, i) => s.put({ title: c.title, zh_title: c.zh_title || '', lines: c.lines }, `${id}/${i + 1}`)));
     await idbPutBook({
-      my: true, qc: QC, added: Date.now(), zh: meta.title, level: '', region: '', kind: '我上傳的書', ...meta, author: meta.author || '自己上傳',
-      chapters: chs.map((c, i) => ({ n: i + 1, title: c.title, zh_title: c.zh_title || '', words: wc(c), lines: c.lines.length, done: doneOf(c.lines) })),
+      my: true, qc: QC, split: SPLIT, added: Date.now(), zh: meta.title, level: '', region: '', kind: '我上傳的書', ...meta, author: meta.author || '自己上傳',
+      chapters: chMeta(chs),
     });
   } catch { throw new Error('存不下這本書，請先清出一些裝置空間'); }
   await listMy();
@@ -130,13 +170,13 @@ async function importTranslated(file) {
   const src = str(j.src).replace(/[^\w-]/g, '') || Date.now().toString(36);
   const old = (await listMy()).find((b) => b.id === 'my-' + src || b.id === 'my-ai-' + src);
   const id = old?.id || 'my-ai-' + src;
-  const chs = [];
-  for (const [i, c] of j.chapters.entries()) {
-    const was = old && (await idbGetCh(`${id}/${i + 1}`))?.lines;
+  const chs = [], mine = new Map(); // 自己校正過的句子，照原文找（章節重新分過，位置會不同）
+  for (const c of old?.chapters || []) for (const l of (await idbGetCh(`${id}/${c.n}`))?.lines || []) if (l.fixed) mine.set(l.en, l);
+  for (const c of j.chapters) {
     chs.push({
       title: str(c.title), zh_title: str(c.zh_title),
-      lines: (c.lines || []).map((l, k) => {
-        const w = was?.[k]?.en === l.en && was[k].fixed ? was[k] : null;
+      lines: (c.lines || []).map((l) => {
+        const w = mine.get(l.en);
         return { en: str(l.en), zh: w ? w.zh : str(l.zh), ...(l.para ? { para: true } : {}), ...(w || l.fixed ? { fixed: true } : {}) };
       }),
     });

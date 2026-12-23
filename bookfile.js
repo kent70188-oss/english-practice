@@ -25,6 +25,63 @@ export function isHead(p) {
   return /^(?=[IVXLC])(?:X{0,3}|XL|LX{0,3}|XC|C)(?:IX|IV|V?I{0,3})\.?$/.test(p) || /^\d{1,3}\.?$/.test(p);
 }
 
+// ---------- 假的章名 ----------
+// 單獨一行的數字常常是表格、註腳、頁碼，不是章名。照 1、2、3… 排、每段有足夠內文的才算
+const weakNum = (t) => { t = norm(t).replace(/（\d+）$/, '').replace(/\.$/, ''); return /^\d{1,3}$/.test(t) ? ['d', +t] : /^[IVXLC]+$/.test(t) && isHead(t) ? ['r', toNum(t)] : null; };
+const nWords = (c) => c.lines.reduce((a, l) => a + l.en.split(' ').length, 0);
+function falseHeads(groups) {
+  const bad = new Set(), weak = groups.map((g) => weakNum(g.title)), words = groups.map(nWords);
+  const strong = groups.filter((g, i) => !weak[i] && isHead(g.title)).length;
+  for (const kind of ['d', 'r']) {
+    const at = weak.flatMap((w, i) => (w?.[0] === kind ? [i] : []));
+    if (!at.length) continue;
+    const v = at.map((i) => weak[i][1]), mid = at.map((i) => words[i]).sort((a, b) => a - b)[at.length >> 1];
+    const steps = v.slice(1).filter((x, k) => x === v[k] + 1 || x === 1).length;
+    if (at.length > 1 && v[0] <= 2 && steps >= (at.length - 1) * 0.9 && mid >= (strong ? 60 : 5)) continue; // 編號很整齊：真的是章
+    // 編號很亂：只挑出照順序、中間隔了夠多內文的
+    const ok = [];
+    let sum = 0, want = 1, last = -1;
+    if (strong < 3) for (const i of at) {
+      sum = 0;
+      for (let k = Math.max(0, last); k < i; k++) sum += words[k];
+      if (weak[i][1] === want && (last < 0 || sum >= 200)) ok.push(i), (last = i), want++;
+    }
+    for (const i of at) if (ok.length < 3 || !ok.includes(i)) bad.add(i);
+  }
+  return bad;
+}
+// 把假的章併回上一章，太長的再分段（每段 400 句）。沒有要改的回傳 null；map：原本第幾章 → [新的第幾章, 從第幾句開始]
+export function regroup(chs, bookTitle) {
+  const base = (t) => (t || '').replace(/（\d+）$/, ''), groups = [];
+  chs.forEach((c, i) => {
+    const g = groups.at(-1), k = +(c.title.match(/（(\d+)）$/)?.[1] || 0);
+    if (g && k > 1 && base(c.title) === g.title) g.parts.push(i), g.lines.push(...c.lines);
+    else groups.push({ title: k === 1 ? base(c.title) : c.title, zh_title: k === 1 ? base(c.zh_title) : c.zh_title || '', lines: [...c.lines], parts: [i] });
+  });
+  const bad = falseHeads(groups);
+  if (!bad.size) return null;
+  const out = [], map = [];
+  let cur = null;
+  const flush = () => {
+    if (!cur) return;
+    const long = cur.lines.length > 400;
+    for (const [i, at] of cur.at) map[i] = [out.length + 1 + Math.floor(at / 400), at % 400];
+    for (let k = 0; k < cur.lines.length; k += 400) out.push({ title: long ? `${cur.title}（${k / 400 + 1}）` : cur.title, zh_title: cur.zh_title && long ? `${cur.zh_title}（${k / 400 + 1}）` : cur.zh_title, lines: cur.lines.slice(k, k + 400) });
+  };
+  groups.forEach((g, gi) => {
+    if (!bad.has(gi) || !cur) { flush(); cur = { title: bad.has(gi) ? bookTitle : g.title, zh_title: bad.has(gi) ? '' : g.zh_title, lines: [], at: [] }; }
+    if (bad.has(gi)) {
+      if (cur.lines.length) cur.lines[cur.lines.length - 1] = { ...cur.lines.at(-1), para: true };
+      cur.lines.push({ en: norm(g.title), zh: norm(g.title), para: true }); // 數字留著，只是不當章名
+    }
+    let off = cur.lines.length;
+    for (const i of g.parts) cur.at.push([i, off]), (off += chs[i].lines.length);
+    cur.lines.push(...g.lines);
+  });
+  flush();
+  return { chapters: out, map };
+}
+
 function textToChapters(text, fallbackTitle) {
   text = text.replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ');
   // 古騰堡的書頭書尾
@@ -247,6 +304,8 @@ export async function readBook(file, { pdfjs, onStep = () => {} } = {}) {
     for (let k = 0; k < lines.length; k += 400) out.push({ title: lines.length > 400 ? `${c.title}（${k / 400 + 1}）` : c.title, lines: lines.slice(k, k + 400) });
   }
   if (!out.length) throw new Error('檔案裡找不到文字（如果是掃描的 PDF，裡面只有圖片，沒辦法匯入）');
+  const fix = regroup(out, title);
+  if (fix) out.splice(0, out.length, ...fix.chapters.map(({ zh_title, ...c }) => c));
   const words = out.reduce((a, c) => a + c.lines.reduce((x, l) => x + l.en.split(' ').length, 0), 0);
   if (/[\u4e00-\u9fff]/.test(out[0].lines.slice(0, 20).map((l) => l.en).join('')) && !/[a-z]{3}/i.test(out[0].lines[0].en)) throw new Error('看起來不是英文書；目前只能匯入英文原文，翻成繁體中文');
   return { title, author, words, chapters: out };

@@ -15,6 +15,7 @@
 
 ## 下一版（尚未發布）
 
+- 匯入的書分章：單獨的數字（表格、註腳、頁碼）不再當成章名；已經匯入的書自動併回去，翻譯、校正、進度保留。
 - 自己匯入的書：頁面上的按鈕放大、分開排成兩欄。
 - 成人書再加 3 本（金驢記、情傷良方、戀愛中的女人）；深夜節目新增 Sexology Podcast、Better Sex、Pillow Talks、Sex For Couples、Normalizing Non-Monogamy。
 <<<<<<< HEAD

@@ -163,6 +163,44 @@ const aid2 = await imp('ai.json', ai('小波跑走了。'));
 v = await book(aid2);
 eq('再匯入一次是更新', [aid2 === aid, v.ch[0].lines.map((l) => l.zh)], [true, ['小波跑走了。', '小波睡著了。']]);
 
+// 表格、註腳、頁碼的數字不是章；編號整齊的才是
+const rg = await page.evaluate(async () => {
+  const { regroup } = await import('./bookfile.js');
+  const C = (title, n = 300) => ({ title, zh_title: '', lines: Array.from({ length: Math.max(1, Math.round(n / 10)) }, (_, i) => ({ en: `${title} aa bb cc dd ee ff gg hh ${i}.`, zh: '' })) });
+  const go = (...a) => regroup(a, 'BOOK')?.chapters.map((c) => c.title) || 'same';
+  return {
+    table: go(C('Chapter 1', 1000), C('99', 10), C('28', 10), C('Chapter 2', 900), C('8', 30), C('7', 220), C('Chapter 3'), C('9', 10), C('5', 20)),
+    clean: go(C('1'), C('2'), C('3'), C('4')),
+    parts: go(C('Part One', 20), C('1'), C('2'), C('3'), C('Part Two', 20), C('1'), C('2')),
+    roman: go(C('I'), C('II'), C('III')),
+    noisy: go(C('1', 2000), C('44', 10), C('17', 10), C('2', 2000), C('120', 10), C('9', 10), C('3', 2000)),
+    none: go(C('12', 10), C('99', 10), C('8', 10)),
+    notes: go(C('Chapter 1'), C('Chapter 2'), C('1', 10), C('2', 12), C('3', 9)),
+    named: go(C('The Fox'), C('The End')),
+  };
+});
+eq('分章：表格數字併回去', rg.table, ['Chapter 1', 'Chapter 2', 'Chapter 3']);
+eq('分章：1 2 3 4 是章', rg.clean, 'same');
+eq('分章：每一部從 1 重新開始', rg.parts, 'same');
+eq('分章：羅馬數字', rg.roman, 'same');
+eq('分章：真的章夾雜數字', rg.noisy, ['1', '2', '3']);
+eq('分章：全是雜的數字', rg.none, ['BOOK']);
+eq('分章：書末註腳', rg.notes, ['Chapter 1', 'Chapter 2']);
+eq('分章：普通章名不動', rg.named, 'same');
+
+// 以前匯入、已經分錯的書：打開 App 自動併好；翻譯、校正、讀到哪裡、看過的都對得上
+await page.evaluate(() => new Promise((ok) => { const r = indexedDB.open('ep-mybooks', 1); r.onsuccess = () => { const t = r.result.transaction(['books', 'ch'], 'readwrite'); const chs = [['CHAPTER I', 450], ['99', 3], ['28', 2], ['CHAPTER II', 5], ['8', 4]].flatMap(([title, n]) => { const L = Array.from({ length: n }, (_, i) => ({ en: `${title} line ${i}.`, zh: `第${i}句中文`, ...(title === '28' && i === 1 ? { fixed: true, zh: '我校正的' } : {}) })); return n > 400 ? [[`${title}（1）`, L.slice(0, 400)], [`${title}（2）`, L.slice(400)]] : [[title, L]]; });
+  chs.forEach(([title, lines], i) => t.objectStore('ch').put({ title, zh_title: '', lines }, `my-old1/${i + 1}`)); t.objectStore('books').put({ id: 'my-old1', my: true, qc: 2, titled: true, added: 1, title: 'OLD', zh: 'OLD', author: 'x', desc: '', kind: '我上傳的書', chapters: chs.map(([title, lines], i) => ({ n: i + 1, title, zh_title: '', words: 9, lines: lines.length, done: 1 })) }); t.oncomplete = () => { r.result.close(); localStorage.setItem('ep-books', JSON.stringify({ 'my-old1': { ch: 4, line: 1 } })); localStorage.setItem('ep-seen', JSON.stringify({ 'bk:my-old1:1': 5, 'bk:my-old1:2': 6, 'bk:my-old1:3': 7, 'bk:my-old1:5': 9 })); ok(); }; }; }));
+await page.reload(); await page.waitForTimeout(1500);
+v = await book('my-old1');
+eq('舊書自動併章', v.chapters.map((c) => [c.title, c.lines]), [['CHAPTER I（1）', 400], ['CHAPTER I（2）', 57], ['CHAPTER II', 10]]);
+const at = await page.evaluate(() => ({ p: JSON.parse(localStorage.getItem('ep-books'))['my-old1'], s: Object.keys(JSON.parse(localStorage.getItem('ep-seen'))).sort() }));
+eq('讀到的那一句還在', v.ch[at.p.ch - 1].lines[at.p.line].en, '28 line 1.');
+eq('校正保留', v.ch[at.p.ch - 1].lines[at.p.line].zh, '我校正的');
+eq('每一句都還在', v.ch.flatMap((c) => c.lines).filter((l) => / line /.test(l.en)).length, 464);
+eq('看過的記號', at.s, ['bk:my-old1:1']);
+await page.reload(); await page.waitForTimeout(1200); eq('不會重複整理', (await book('my-old1')).chapters.length, 3);
+
 // 翻到一半刪掉，不會又跑回來
 delay = 800;
 const del = await imp('d.txt', 'She went home. '.repeat(200));
