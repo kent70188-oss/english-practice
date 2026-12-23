@@ -3963,6 +3963,7 @@ document.addEventListener('keydown', (e) => {
 
 // ---------- 啟動 ----------
 (async function init() {
+  window.epUp?.(); // 手機版：程式都載入了（tools/web_swreg.js）
   fillIcons();
   api = ctx.api = await ready;
   initMyBooks(api, pdfjsLib);

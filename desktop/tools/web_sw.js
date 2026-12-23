@@ -31,14 +31,26 @@ async function install() {
 }
 
 self.addEventListener('install', (e) => {
-  self.skipWaiting();
-  e.waitUntil(install().catch(async (err) => { await caches.delete(APP); throw err; }));
-});
-self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if ((k.startsWith('ep-app-') && k !== APP) || k === 'ep-v2') await caches.delete(k);
-    await clients.claim();
+    try { await install(); } catch (err) { await caches.delete(APP); throw err; }
+    // 裝好先等著，App 關掉再開才換：畫面載到一半就換，新舊程式會混在一起、整個打不開。
+    // （很舊的版本不會回報「開好了」，直接換過去）
+    for (const k of await caches.keys()) if (k.startsWith('ep-app-') && k !== APP) {
+      const r = await (await caches.open(k)).match('sw-reg.js');
+      if (r && (await r.text()).includes('ep-ready')) return;
+    }
+    await self.skipWaiting();
   })());
+});
+// 這裡不能做慢的事（例如刪舊檔）：做完以前 iPhone 不會給畫面，整片黑
+self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+self.addEventListener('message', (e) => {
+  if (e.data === 'ep-skip') self.skipWaiting();
+  // 新版真的打開了，才刪舊版的檔案
+  if (e.data === 'ep-ready' && self.registration.active?.scriptURL && !self.registration.waiting && !self.registration.installing) e.waitUntil((async () => {
+    if (!(await (await caches.open(APP)).match('./'))) return;
+    for (const k of await caches.keys()) if ((k.startsWith('ep-app-') && k !== APP) || k === 'ep-v2') await caches.delete(k);
+  })().catch(() => {}));
 });
 
 const isMedia = (url, req) => req.headers.has('range') || /\.(mp3|m4a|wav|aac|ogg|mp4)$/i.test(url.pathname) || req.destination === 'audio' || req.destination === 'video';
@@ -74,8 +86,10 @@ self.addEventListener('fetch', (e) => {
   if (!isData) {
     // App 本身：直接用手機裡的這一版，打開不用等網路（有新版時 sw.js 會在背景裝好，web.js 再換過去）
     e.respondWith((async () => {
-      const app = await caches.open(APP), hit = req.mode === 'navigate' ? await app.match('./') : await app.match(url.origin + url.pathname);
-      return hit || fetch(req);
+      const find = caches.open(APP).then((app) => (req.mode === 'navigate' ? app.match('./') : app.match(url.origin + url.pathname))).catch(() => null);
+      // 手機的儲存空間卡住：最多等 3 秒就改從網站拿，不要一直黑著
+      const hit = await Promise.race([find, new Promise((ok) => setTimeout(ok, 3000))]);
+      return hit || fetch(req.url, { cache: 'no-cache' }).catch(async () => (await find) || Response.error());
     })());
     return;
   }
