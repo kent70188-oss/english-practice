@@ -86,6 +86,7 @@ except Exception as e:  # 沒有圖示也能用
 (out / "sw-reg.js").write_text((ROOT / "tools" / "web_swreg.js").read_text("utf-8"), "utf-8")
 (out / ".nojekyll").write_text("")
 shutil.copyfile(ROOT / "tools" / "web_offline.js", out / "web_offline.js")
+shutil.copyfile(ROOT / "tools" / "web_snap.js", out / "web_snap.js")
 # 離線：App 本身的所有檔案（data 以外）安裝時就存進手機；檔案內容變了就換新的快取名稱
 import hashlib as _h, json as _j
 _files = sorted(str(p.relative_to(out)).replace("\\", "/") for p in out.rglob("*") if p.is_file() and p.parts[len(out.parts)] not in ("data",) and p.name not in ("sw.js", "sw-shell.js", ".nojekyll") and p.suffix != ".map")

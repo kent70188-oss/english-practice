@@ -16,7 +16,9 @@ async function run(name, { delay = 0, book = false, touch = false, harm = '' }) 
     p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
     if (delay && !i) { const s = await c.newCDPSession(p); await s.send('Emulation.setCPUThrottlingRate', { rate: delay }); }
     await p.goto(url, { waitUntil: 'commit' }); if (touch) p.touchscreen.tap(200, 300).catch(() => {});
-    await p.waitForTimeout(i ? 3500 : 6000);
+    // 第一次會自動換成新版（重新載入）：等到有內容、再過 6 秒還在才算；最多 20 秒
+    const full = () => p.waitForFunction(() => document.querySelector('#home-body')?.innerText.length > 100, null, { timeout: 20000 }).catch(() => {});
+    await full(); await p.waitForTimeout(i ? 2000 : 6000); await full();
     const r = await Promise.race([p.evaluate(() => { const m = [...document.querySelectorAll('[id^=view-]')].find((x) => x.offsetHeight > 50); return [m?.id || 'none', m?.innerText.length || 0]; }), new Promise((x) => setTimeout(x, 5000, ['卡死', 0]))]);
     if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}/up-${path.basename(A)}-${name.length}-${i}.png` }).catch(() => {});
     out.push(r); await p.close();

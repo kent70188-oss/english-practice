@@ -513,6 +513,12 @@ function relist(need = () => true) {
 addEventListener('ep-data', async (e) => {
   const p = e.detail;
   if (/^videos-/.test(p)) { ytFetching = null; if (await ytLoad()) ytZh(), $('#view-video').classList.contains('hidden') || renderVideos(); return; }
+  if (p === 'books/index.json') {
+    const d = await bookJSON('index.json').catch(() => null);
+    if (d && BK.idx) BK.idx = d; // 正在看的那本、那一章不動，回到書單才換
+    if (d && R.feed === 'books' && !BK.book && !BK.qOpen && !BK.q && !String(getSelection()) && !$('#view-read').classList.contains('hidden')) renderRead();
+    return;
+  }
   const id = /^podcast\/(?:titles\/)?([\w-]+)\.json$/.exec(p)?.[1], f = (L.feeds || []).find((x) => x.id === id);
   if (!f) return;
   if (p.includes('titles/')) { delete TZ.got[id]; await titlesLoad(id); }
@@ -521,6 +527,7 @@ addEventListener('ep-data', async (e) => {
     if (!d) return;
     if (L.data[id]) L.data[id] = d;
     if (V.data[id]) V.data[id] = d;
+    if (R.data[id]) { R.data[id] = d; if (R.feed === id && !R.ep && !String(getSelection()) && !$('#view-read').classList.contains('hidden')) renderRead(); }
   }
   if (id === L.feed || id === V.feed) relist();
 });

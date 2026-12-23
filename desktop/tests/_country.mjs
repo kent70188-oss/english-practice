@@ -1,7 +1,7 @@
 // 名言由來頁「同一個國家的其他名言」、經典好書「中文翻得多的排前面」
 import { chromium } from 'playwright';
 import http from 'http'; import fs from 'fs'; import path from 'path';
-const root = '/home/claude/ep-web';
+const root = process.env.EP_WEB || '/home/claude/ep-web';
 const bd = path.join(root, 'data/books');
 fs.mkdirSync(bd, { recursive: true });
 const bak = fs.existsSync(path.join(bd, 'index.json')) ? fs.readFileSync(path.join(bd, 'index.json')) : null;

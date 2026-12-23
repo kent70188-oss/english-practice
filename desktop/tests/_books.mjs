@@ -1,7 +1,7 @@
 // 閱讀 → 經典小說：書單 → 章節 → 點句子看中文、全部中文、讀完下一章、記住讀到哪裡（用假的書測）
 import { chromium } from 'playwright';
 import http from 'http'; import fs from 'fs'; import path from 'path';
-const root = '/home/claude/ep-web';
+const root = process.env.EP_WEB || '/home/claude/ep-web';
 const bd = path.join(root, 'data/books');
 const made = !fs.existsSync(path.join(bd, 'index.json'));
 if (made) {
