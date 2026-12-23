@@ -394,6 +394,13 @@ BOOKS = [
     ("age-innocence", 541, "The Age of Innocence", "純真年代", "Edith Wharton（1920）", "高級", "1870 年代紐約上流社會，年輕律師訂了婚，卻愛上從歐洲回來、正在鬧離婚的表姊。第一本拿到普立茲獎的女作家小說。"),
     ("connecticut", 86, "A Connecticut Yankee in King Arthur's Court", "亞瑟王宮廷裡的康州美國佬", "Mark Twain（1889）", "中級", "十九世紀的美國工程師頭被打了一下，醒來竟在亞瑟王的時代，用現代科技當上了「魔法師」。馬克・吐溫的時空穿越諷刺小說。"),
     ("two-years-mast", 2055, "Two Years Before the Mast", "桅杆前的兩年", "Richard Henry Dana Jr.（1840）", "中高級", "哈佛學生休學當普通水手，繞過合恩角到加州，記下水手的生活和受到的虐待。美國航海文學的經典。"),
+    ("james-briefer", 55262, "Psychology: Briefer Course", "心理學簡明教程", "William James（1892）", "高級", "美國心理學之父威廉・詹姆斯把自己的大部頭教科書濃縮給學生讀：感覺、習慣、注意力、記憶、情緒和意志，是入門心理學的經典。"),
+    ("james-principles-1", 57628, "The Principles of Psychology, Volume 1", "心理學原理（上冊）", "William James（1890）", "高級", "現代心理學的奠基之作上冊：意識流、習慣、自我、注意力、記憶，「意識流」這個說法就是從這本來的。"),
+    ("james-principles-2", 57634, "The Principles of Psychology, Volume 2", "心理學原理（下冊）", "William James（1890）", "高級", "下冊談知覺、空間感、推理、本能、情緒（著名的詹姆斯－朗格情緒理論）和意志。"),
+    ("james-teachers", 16287, "Talks to Teachers on Psychology", "給教師的心理學講話", "William James（1899）", "中高級", "詹姆斯對老師們演講：怎麼培養習慣、抓住學生的注意力、幫助記憶，後半是給大學生談人生理想。用心理學談學習的好書。"),
+    ("freud-dream-psych", 15489, "Dream Psychology: Psychoanalysis for Beginners", "夢的心理學：精神分析入門", "Sigmund Freud（M. D. Eder 英譯，1920）", "高級", "佛洛伊德寫給一般讀者的短篇：夢為什麼常常是願望的偽裝、怎麼解析夢的內容。比《夢的解析》短很多，是認識精神分析的入門。"),
+    ("jung-unconscious", 65903, "Psychology of the Unconscious", "無意識心理學", "C. G. Jung（Beatrice M. Hinkle 英譯，1916）", "高級", "榮格和佛洛伊德分道揚鑣的關鍵作品，從神話、宗教和象徵談人的心靈能量，後來發展成他的原型理論。"),
+    ("le-bon-crowd", 445, "The Crowd: A Study of the Popular Mind", "烏合之眾：群眾心理研究", "Gustave Le Bon（1895，英譯 1896）", "高級", "勒龐分析人在群眾裡為什麼會變得衝動、容易被暗示、失去個人判斷，是社會心理學最早、影響最大的經典之一。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
@@ -454,6 +461,9 @@ KIND.update({'madding': '經典小說', 'casterbridge': '經典小說', 'turn-sc
 REGION.update({'madding': '歐洲', 'casterbridge': '歐洲', 'turn-screw': '歐洲', 'portrait-lady': '歐洲', 'ethan-frome': '美洲', 'my-antonia': '美洲', 'jungle': '美洲', 'red-badge': '美洲', 'hiawatha': '美洲', 'subjection-women': '歐洲', 'civil-disobedience': '美洲', 'varieties': '美洲', 'kim': '日本・印度・亞洲', 'king-solomon': '非洲與中東', 'flowers-evil': '歐洲', 'hadji-murad': '歐洲', 'poetic-edda': '歐洲', 'nihongi': '日本・印度・亞洲', 'alchemy-happiness': '非洲與中東', 'ghostly-japan': '日本・印度・亞洲'})
 KIND.update({'aeneid': '神話與史詩', 'canterbury': '經典詩歌', 'nicomachean': '西方哲學', 'hooke-micro': '科學經典', 'newton-opticks': '科學經典', 'sojourner': '傳記與自傳', 'grant-memoirs': '傳記與自傳', 'areopagitica': '政治、經濟與社會', 'princess-goblin': '兒童文學與童話', 'fauntleroy': '兒童文學與童話', 'dolittle': '兒童文學與童話', 'blake-songs': '經典詩歌', 'prester-john': '經典小說', 'chekhov-plays': '戲劇', 'roxana': '成人文學（18+）', 'book-dead': '宗教經典', 'kojiki': '神話與史詩', 'engels-utopian': '政治、經濟與社會'})
 REGION.update({'aeneid': '歐洲', 'canterbury': '歐洲', 'nicomachean': '歐洲', 'hooke-micro': '歐洲', 'newton-opticks': '歐洲', 'sojourner': '美洲', 'grant-memoirs': '美洲', 'areopagitica': '歐洲', 'princess-goblin': '歐洲', 'fauntleroy': '歐洲', 'dolittle': '歐洲', 'blake-songs': '歐洲', 'prester-john': '非洲與中東', 'chekhov-plays': '歐洲', 'roxana': '歐洲', 'book-dead': '非洲與中東', 'kojiki': '日本・印度・亞洲', 'engels-utopian': '歐洲'})
+# 12/23 20:07 使用者問「心理學的書有找嗎？」→ 新增「心理學」小分類（哲學與思想底下）
+KIND.update({'james-briefer': '心理學', 'james-principles-1': '心理學', 'james-principles-2': '心理學', 'james-teachers': '心理學', 'freud-dream-psych': '心理學', 'jung-unconscious': '心理學', 'le-bon-crowd': '心理學', 'varieties': '心理學'})
+REGION.update({'james-briefer': '美洲', 'james-principles-1': '美洲', 'james-principles-2': '美洲', 'james-teachers': '美洲', 'freud-dream-psych': '歐洲', 'jung-unconscious': '歐洲', 'le-bon-crowd': '歐洲', 'varieties': '美洲'})
 KIND.update({'golden-ass': '成人文學（18+）', 'ovid-remedy': '成人文學（18+）', 'women-in-love': '成人文學（18+）'})
 REGION.update({'golden-ass': '非洲與中東', 'ovid-remedy': '歐洲', 'women-in-love': '歐洲'})
 KIND.update({'northanger': '經典小說', 'mansfield': '經典小說', 'sign-four': '經典小說', 'moonstone': '經典小說', 'three-men-boat': '經典小說', 'white-fang': '經典小說', 'little-princess': '兒童文學與童話', 'ivanhoe': '經典小說', 'woman-white': '經典小說', 'pollyanna': '兒童文學與童話'})
