@@ -574,8 +574,8 @@ async function renderVideos() {
     const c = cur.ch;
     const n = ytOpen[c.id] || 10;
     body = `<article class="vid-card yt-card" data-ytc="${esc(c.id)}"><div class="vid-head"><h2>${esc(c.name)}</h2><span class="yt-badge">在 App 裡播放</span></div>
-      <p class="vid-meta"><span>YouTube 官方頻道</span><span>${esc(c.level)}</span><span>英文字幕（CC）</span></p><p class="vid-desc">${esc(c.desc)}</p>
-      <div class="vid-list">${c.videos.slice(0, n).map((v) => `<button class="vid-item yt-item${isSeen('yt:' + v.id) ? ' seen' : ''}" data-yt="${esc(v.id)}"><span class="vid-thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg">${isSeen('yt:' + v.id) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(ytT(v) || v.title)}</b>${ytT(v) ? `<span class="t-en">${esc(v.title)}</span>` : ''}<small>${esc(v.date)}${vPosBadge('yt:' + v.id)}</small></span></button>`).join('')}</div>
+      <p class="vid-meta"><span>YouTube 官方頻道</span><span>${esc(c.level)}</span><span>${c.id === 'yt-ted2' ? '中英雙字幕' : '英文字幕（CC）'}</span></p><p class="vid-desc">${esc(c.desc)}</p>
+      <div class="vid-list">${c.videos.slice(0, n).map((v) => `<button class="vid-item yt-item${isSeen('yt:' + v.id) ? ' seen' : ''}" data-yt="${esc(v.id)}"><span class="vid-thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg">${v.len ? `<i class="vid-dur">${mmss(v.len)}</i>` : ''}${isSeen('yt:' + v.id) ? '<i class="vid-seen">✓ 看過</i>' : ''}</span><span class="vid-txt"><b>${esc(ytT(v) || v.title)}</b>${ytT(v) ? `<span class="t-en">${esc(v.title)}</span>` : ''}<small>${esc(v.sp || v.date)}${vPosBadge('yt:' + v.id)}</small></span></button>`).join('')}</div>
       ${c.videos.length > n ? `<button class="btn subtle sm vid-more" data-ytmore="${esc(c.id)}">再看 ${Math.min(10, c.videos.length - n)} 支</button>` : ''}</article>`;
   } else {
     const f = L.feeds.find((x) => x.id === cur.feed);
@@ -692,13 +692,14 @@ async function playYt(v, ch) {
   await lposLoad();
   const key = 'yt:' + v.id, pos = resumeAt(LPOS.d.eps[key]);
   V.playing = { audio: key, id: v.id, kind: 'yt', title: v.title, zh: ytT(v), feedId: ch.id, feed: ch.name };
-  V.yt = { t: pos, dur: 0, paused: false, got: false };
+  V.yt = { t: pos, at: 0, rate: 1, dur: 0, paused: false, got: false, ted: v.m ? v : null };
   NOW.kind = 'yt'; NOW.closed = false;
   const origin = /^http/.test(location.origin) ? `&origin=${encodeURIComponent(location.origin)}` : '';
-  drawStage(`<div class="vid-frame yt-frame"><iframe id="yt-if" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?playsinline=1&rel=0&${ytSub() === 'off' ? '' : 'cc_load_policy=1&'}cc_lang_pref=${ytSub() === 'zh' ? 'zh-Hant' : 'en'}&hl=zh-TW&autoplay=1&enablejsapi=1${origin}${pos ? `&start=${Math.floor(pos)}` : ''}" title="YouTube 影片" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`,
-    `<div class="yt-ctl"><div class="seg" role="group" aria-label="字幕">${YT_SUBS.map(([k, nm]) => `<button data-ytsub="${k}" aria-pressed="${k === ytSub()}">${nm}</button>`).join('')}</div><label class="au-rate">速度<select class="pick" id="yt-rate">${[0.5, 0.75, 1, 1.25, 1.5].map((r) => `<option value="${r}" ${r === 1 ? 'selected' : ''}>${r}×</option>`).join('')}</select></label></div>
-    <details class="yt-tip"><summary>字幕沒出來？</summary><p class="muted">有些影片沒有附字幕，或 YouTube 沒有回應。先按一次影片裡的「CC」，再按上面的「中文字幕」。還是不行就<a href="#" data-open="https://www.youtube.com/watch?v=${esc(v.id)}">到 YouTube 看</a>。</p></details>`);
+  drawStage(`<div class="vid-frame yt-frame"><iframe id="yt-if" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?playsinline=1&rel=0&${v.m || ytSub() === 'off' ? '' : 'cc_load_policy=1&'}cc_lang_pref=${ytSub() === 'zh' ? 'zh-Hant' : 'en'}&hl=zh-TW&autoplay=1&enablejsapi=1${origin}${pos ? `&start=${Math.floor(pos)}` : ''}" title="YouTube 影片" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`,
+    `${v.m ? '<div class="ted-sub" id="ted-sub" aria-live="off"><p class="ts-en" lang="en"></p><p class="ts-zh"></p></div>' : ''}<div class="yt-ctl"><div class="seg" role="group" aria-label="字幕">${(v.m ? TED_SUBS : YT_SUBS).map(([k, nm]) => `<button data-ytsub="${k}" aria-pressed="${k === (v.m ? tedMode() : ytSub())}">${nm}</button>`).join('')}</div><label class="au-rate">速度<select class="pick" id="yt-rate">${[0.5, 0.75, 1, 1.25, 1.5].map((r) => `<option value="${r}" ${r === 1 ? 'selected' : ''}>${r}×</option>`).join('')}</select></label></div>
+    ${v.m ? tedTip(v) : ''}<details class="yt-tip" ${v.m ? 'hidden' : ''}><summary>字幕沒出來？</summary><p class="muted">有些影片沒有附字幕，或 YouTube 沒有回應。先按一次影片裡的「CC」，再按上面的「中文字幕」。還是不行就<a href="#" data-open="https://www.youtube.com/watch?v=${esc(v.id)}">到 YouTube 看</a>。</p></details>`);
   markSeen(key);
+  if (v.m) tedLoad(v);
   const my = V.yt;
   let n = 0;
   const hello = () => { if (V.yt !== my || my.got || n++ > 40) return; ytSend({ event: 'listening', id: 1, channel: 'widget' }); setTimeout(hello, 500); };
@@ -708,11 +709,69 @@ async function playYt(v, ch) {
 }
 const ytSend = (m) => $('#yt-if')?.contentWindow?.postMessage(JSON.stringify(m), '*');
 const ytCmd = (func, args = []) => ytSend({ event: 'command', func, args });
+// ---------- TED 雙字幕：TED 官方的中英字幕（手機直接向 hls.ted.com 讀，不存在我們這裡），固定顯示在影片下面 ----------
+const TED_SUBS = [['both', '雙字幕'], ['zh', '中文'], ['en', '英文'], ['off', '關閉']];
+const tedMode = () => { try { return localStorage.getItem('ep-tedsub') || 'both'; } catch { return 'both'; } };
+// YouTube 版前面多一段固定片頭：依多出來的秒數分三種。使用者調過一次，同一種片頭的演講都跟著改
+const tedKind = (v) => (v.d < 16 ? 'a' : v.d < 19.3 ? 'b' : 'c');
+const TED_INTRO = { a: 12, b: 12, c: 15 };
+const tedFix = () => { try { return JSON.parse(localStorage.getItem('ep-tedfix') || '{}'); } catch { return {}; } };
+const tedOff = (v) => TED_INTRO[tedKind(v)] + (tedFix()[tedKind(v)] || 0);
+const tedFixTxt = (v) => { const x = tedFix()[tedKind(v)] || 0; return x ? `已調${x > 0 ? '晚' : '早'} ${Math.abs(x)} 秒` : '還沒調過'; };
+const tedTip = (v) => `<details class="yt-tip"><summary>字幕跟聲音對不上？</summary><div class="ted-fix"><button class="btn" data-tedoff="0.5">字幕太快，晚一點</button><button class="btn" data-tedoff="-0.5">字幕太慢，早一點</button><span class="muted" id="ted-fix">${tedFixTxt(v)}</span></div></details>
+  <p class="muted ted-src">影片與字幕：TED（CC BY-NC-ND）　<a href="#" data-open="https://www.ted.com/talks/${esc(v.k)}?language=zh-tw">到 TED 看</a></p>`;
+function tedNudge(s) {
+  const v = V.yt?.ted;
+  if (!v) return;
+  const f = tedFix(), k = tedKind(v);
+  f[k] = Math.round(((f[k] || 0) + s) * 10) / 10;
+  try { localStorage.setItem('ep-tedfix', JSON.stringify(f)); } catch {}
+  $('#ted-fix').textContent = tedFixTxt(v);
+  tedDraw(true);
+}
+function vttCues(txt) {
+  const sec = (s) => s.split(':').reduce((a, x) => a * 60 + +x, 0), out = [];
+  for (const b of txt.replace(/\r/g, '').split(/\n{2,}/)) {
+    const m = b.match(/([\d:.]+) --> ([\d:.]+)[^\n]*\n([\s\S]+)/);
+    if (m) out.push({ s: sec(m[1]), e: sec(m[2]), t: m[3].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim() });
+  }
+  return out;
+}
+async function tedLoad(v) {
+  const my = V.yt, get = (l) => fetch(`https://hls.ted.com/project_masters/${v.m}/subtitles/${l}/full.vtt`).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(vttCues);
+  $('#ted-sub .ts-zh').textContent = '載入字幕中…';
+  try {
+    const [en, zh] = await Promise.all([get('en'), get('zh-tw')]);
+    if (!en.length || !zh.length) throw new Error('空的');
+    if (V.yt !== my) return;
+    my.subs = { en, zh };
+    tedDraw(true);
+  } catch {
+    if (V.yt !== my) return;
+    $('#ted-sub .ts-zh').textContent = '讀不到字幕，請檢查網路，再重新打開這支影片。';
+  }
+}
+// 現在該顯示哪一句：講完後多留一下，兩句中間不會一直閃
+const cueAt = (list, t) => { let r = ''; for (const c of list) { if (c.s > t) break; r = t < c.e + 1.5 ? c.t : ''; } return r; };
+function tedDraw(force) {
+  const y = V.yt, box = $('#ted-sub');
+  if (!y?.ted || !box) return;
+  const m = tedMode();
+  TED_SUBS.forEach(([k]) => box.classList.toggle('m-' + k, k === m));
+  if (!y.subs || (!force && y.paused)) return;
+  const t = y.t + (y.paused || !y.at ? 0 : Math.min(3, ((performance.now() - y.at) / 1000) * y.rate)) - tedOff(y.ted);
+  const wait = t < Math.min(y.subs.en[0].s, y.subs.zh[0].s);
+  const put = (sel, s) => { const el = box.querySelector(sel); if (el.textContent === s) return; el.textContent = s; box.classList.remove('tight'); };
+  put('.ts-en', cueAt(y.subs.en, t).replace(/\s*\n\s*/g, ' '));
+  put('.ts-zh', wait ? '片頭播完，字幕就會出現' : cueAt(y.subs.zh, t).replace(/\s*\n\s*/g, ''));
+  if (box.scrollHeight > box.clientHeight + 1) box.classList.add('tight'); // 特別長的句子：字縮小，不要被切掉
+}
+setInterval(() => V.yt?.ted && curTab === 'video' && tedDraw(), 150);
 // 字幕：YouTube 的齒輪選單在手機上很難按，改用影片下面的按鈕（中文＝影片有附中文就用，沒有就叫 YouTube 自動翻譯）
 const YT_SUBS = [['zh', '中文字幕'], ['en', '英文字幕'], ['off', '不要字幕']];
 const ytSub = () => { try { return localStorage.getItem('ep-ytsub') || 'en'; } catch { return 'en'; } };
 function ytSubApply() {
-  const m = ytSub(), list = V.yt?.tracks || [], find = (re) => list.find((x) => re.test(x.languageCode || ''));
+  const m = V.yt?.ted ? 'off' : ytSub(), list = V.yt?.tracks || [], find = (re) => list.find((x) => re.test(x.languageCode || ''));
   if (m === 'off') return ytCmd('setOption', ['captions', 'track', {}]), ytCmd('unloadModule', ['captions']);
   ytCmd('loadModule', ['captions']);
   const en = find(/^en/i)?.languageCode || 'en', zh = m === 'zh' && find(/^zh-(Hant|TW|HK)/i);
@@ -720,10 +779,13 @@ function ytSubApply() {
   ytCmd('setOption', ['captions', 'track', track]);
 }
 $('#vid-live').addEventListener('click', (e) => {
+  const nudge = e.target.closest('[data-tedoff]');
+  if (nudge) return tedNudge(+nudge.dataset.tedoff);
   const b = e.target.closest('[data-ytsub]');
   if (!b) return;
-  try { localStorage.setItem('ep-ytsub', b.dataset.ytsub); } catch {}
+  try { localStorage.setItem(V.yt?.ted ? 'ep-tedsub' : 'ep-ytsub', b.dataset.ytsub); } catch {}
   $$('#vid-live [data-ytsub]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  if (V.yt?.ted) return tedDraw(true);
   ytSubApply();
   if (b.dataset.ytsub !== 'off') { const my = V.yt; setTimeout(() => V.yt === my && ytSub() === b.dataset.ytsub && ytSubApply(), 900); } // 字幕功能剛載入時第一次會被忽略，再送一次
 });
@@ -737,7 +799,8 @@ addEventListener('message', (e) => {
   y.got = true;
   if (Array.isArray(i.captions?.tracklist) && i.captions.tracklist.length) y.tracks = i.captions.tracklist; // 這支影片有哪些字幕
   if (i.duration > 0) y.dur = i.duration;
-  if (typeof i.currentTime === 'number') y.t = i.currentTime;
+  if (typeof i.currentTime === 'number') (y.t = i.currentTime), (y.at = performance.now());
+  if (i.playbackRate > 0) y.rate = i.playbackRate;
   if (typeof i.playerState === 'number') {
     const was = y.paused;
     y.paused = i.playerState !== 1 && i.playerState !== 3;
@@ -746,7 +809,7 @@ addEventListener('message', (e) => {
       NOW.kind = 'yt'; NOW.closed = false;
       document.querySelectorAll('audio, video').forEach((x) => !x.paused && x.pause());
     }
-    if (y.paused && !was) posRec(V.playing, y.t, y.dur, true);
+    if (y.paused && !was) tedDraw(true), posRec(V.playing, y.t, y.dur, true);
   }
   if (!y.paused) posRec(V.playing, y.t, y.dur, false);
 });
@@ -1353,6 +1416,7 @@ async function bookClick(e) {
 // YouTube 官方頻道：用 YouTube 官方嵌入播放器在 App 裡播放（清單由自動更新從頻道的官方 RSS 抓）
 let YT = null;
 const YT_URL = window.EP_WEB ? 'data/videos-yt.json' : 'https://kent70188-oss.github.io/english-practice/data/videos-yt.json';
+const TED_URL = YT_URL.replace('videos-yt', 'videos-ted'); // TED 雙字幕清單（tools/web_ted.py）
 const ytOpen = {}; // 每個頻道顯示幾支
 // YouTube 清單：先用上次存在手機的那份立刻顯示，再到網路上拿新的（有變才重畫）
 function ytCached() {
@@ -1363,8 +1427,12 @@ let ytFetching = null;
 function ytLoad() {
   if (ytFetching) return ytFetching;
   ytFetching = (async () => {
-    let fresh = null;
-    try { fresh = await (await fetch(YT_URL, { cache: 'no-cache' })).json(); } catch {}
+    const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
+    const [fresh, ted] = await Promise.all([get(YT_URL), get(TED_URL)]);
+    if (fresh?.channels) {
+      const ch = ted?.channel || YT?.channels?.find((c) => c.id === 'yt-ted2');
+      if (ch) fresh.channels.unshift(ch), (fresh.updated += '｜' + (ted?.updated || YT.updated?.split('｜')[1] || ''));
+    }
     let changed = false;
     if (fresh?.channels && (!YT?.channels?.length || !fresh.updated || fresh.updated !== YT.updated)) {
       const zh = YT?.zh;

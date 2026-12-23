@@ -295,3 +295,4 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - **音檔倉庫** `english-practice-media`（2026-12-23）：主倉庫網站上限 1 GB，例句語音（exsay/）和考卷聽力（media/）搬到那邊，網址 `../english-practice-media/`（同一個網站來源）。例句錄音、清單由那邊的 `audio.yml` 做；新考卷的聽力先進主倉庫 `data/media`，那邊每 3 小時複製過去。App：`ui.js` 的 exBase、`bridge_web.js` 的 mediaMoved，讀不到就退回 `data/`。離線清單的 `base` 表示檔案在音檔倉庫。測試 `_media.mjs`、`_offclean.mjs`。
 - 作答畫面（手機）捲動時不可以改變 `#pdf-scroll` 的高度，否則 iPhone 會閃。測試 `_exambar.mjs`。
 - **YouTube 字幕按鈕**：`ytSubApply()` 用嵌入播放器的訊息 `setOption captions track`（YouTube 沒有正式寫在文件裡，哪天失效就退回叫使用者按 CC）；中文優先用影片附的，沒有就用自動翻譯 zh-Hant。畫質沒有辦法從外面指定。
+- **TED 雙字幕**：清單 `data/videos-ted.json`（`tools/web_ted.py`，手動跑）。TED 規定：不可以把影片檔抓進自己的播放器、要標出處連回 TED、不可改字幕，所以影片用 YouTube 官方播放器、字幕由手機直接讀 `hls.ted.com`，不存進倉庫。TED 自己的嵌入播放器不回報秒數，不能用。YouTube 版片頭秒數是估的（`TED_INTRO`），使用者回報調了幾秒就改這裡。一般 YouTube 影片做不到雙字幕（拿不到字幕文字）。測試 `_tedsub.mjs`。

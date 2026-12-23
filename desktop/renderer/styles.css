@@ -2026,3 +2026,14 @@ body.v7-open.np-video #view-video.hidden .vid-frame { visibility: hidden; }
 .yt-ctl .seg { flex: 1 1 260px; display: flex; }
 .yt-ctl .seg button { flex: 1; min-height: 46px; padding: 0 6px; font-size: 15px; white-space: nowrap; }
 .yt-ctl .pick { min-height: 44px; }
+/* TED 雙字幕：在影片下面，高度固定，換句時版面不會跳；不蓋到畫面 */
+.ted-sub { height: 88px; margin-top: 8px; display: flex; flex-direction: column; justify-content: safe center; gap: 2px; text-align: center; overflow: hidden; }
+.ted-sub p { margin: 0; text-wrap: balance; -webkit-user-select: text; user-select: text; }
+.ted-sub .ts-en { font: 600 15px/21px var(--font); color: var(--text); }
+.ted-sub .ts-zh { font: 400 14px/21px var(--font); color: var(--accent); }
+.ted-sub.tight .ts-en, .ted-sub.tight .ts-zh { font-size: 13px; line-height: 17px; }
+.ted-sub.m-zh, .ted-sub.m-en { height: 48px; }
+.ted-sub.m-zh .ts-en, .ted-sub.m-en .ts-zh, .ted-sub.m-off { display: none; }
+.ted-fix { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 6px; }
+.ted-fix .btn { min-height: 44px; }
+.ted-src { font-size: 12px; margin: 2px 0 0; }
