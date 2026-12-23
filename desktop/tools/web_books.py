@@ -348,6 +348,9 @@ BOOKS = [
     ("eminent-victorians", 2447, "Eminent Victorians", "維多利亞時代名人傳", "Lytton Strachey（1918）", "高級", "用辛辣幽默的筆法寫南丁格爾、紅衣主教曼寧、教育家阿諾德和戈登將軍四個人，開創了現代傳記的寫法。"),
     ("ovid-art-love", 47677, "Ars Amatoria; or, The Art of Love", "愛的藝術（18+）", "Ovid（Henry T. Riley 英譯，1885）", "高級", "古羅馬詩人奧維德寫給成年男女的戀愛指南：去哪裡認識人、怎麼追求、怎麼維持感情，語氣輕佻幽默，當年還讓他被皇帝流放。"),
     ("ovid-amores", 47676, "The Amores, or Amours", "戀歌（18+）", "Ovid（Henry T. Riley 英譯，1885）", "高級", "奧維德年輕時的情詩集，寫詩人和已婚女子柯琳娜之間的戀情、吃醋和分手，是古羅馬情詩的代表。"),
+    ("golden-ass", 1666, "The Golden Asse", "金驢記（18+）", "Apuleius（William Adlington 英譯，1566）", "高級", "羅馬帝國時代的小說：好奇的盧基烏斯想學魔法，卻變成一頭驢，一路被轉賣、目睹各種偷情和荒唐事，書中也收了〈丘比特與賽姬〉。都鐸時代的英譯，莎士比亞讀過。"),
+    ("ovid-remedy", 47678, "Remedia Amoris; or, The Remedy of Love", "情傷良方（18+）", "Ovid（Henry T. Riley 英譯，1885）", "高級", "《愛的藝術》的續篇：失戀了怎麼辦？奧維德教成年人怎麼忘掉不該愛的人，半認真半開玩笑。"),
+    ("women-in-love", 4240, "Women in Love", "戀愛中的女人（18+）", "D. H. Lawrence（1920）", "高級", "布朗溫姊妹和兩個男人的感情糾葛，大膽寫出性、愛和男性之間的情誼，出版時在美國曾被告上法院要求禁書。《查泰萊夫人的情人》作者的代表作。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
@@ -402,6 +405,8 @@ REGION.update({'huygens-light': '歐洲', 'gospel-buddha': '日本・印度・�
 KIND.update({'just-so': '兒童文學與童話', 'five-children': '兒童文學與童話', 'saki-beasts': '短篇小說', 'fathers-sons': '經典小說', 'marco-polo': '歷史經典'})
 KIND.update({'kidnapped': '經典小說', 'zenda': '經典小說', 'silas-marner': '經典小說', 'north-south': '經典小說', 'scarlet-pimpernel': '經典小說', 'last-mohicans': '經典小說', 'hard-times': '經典小說', 'vanity-fair': '經典小說', 'anne-avonlea': '兒童文學與童話', 'ivan-ilych': '短篇小說', 'pilgrims-progress': '宗教經典', 'utopia': '政治、經濟與社會', 'emerson-essays': '散文與隨筆', 'darwin-emotions': '科學經典', 'hedda-gabler': '戲劇', 'ideal-husband': '戲劇', 'ancient-mariner': '經典詩歌', 'eminent-victorians': '傳記與自傳', 'ovid-art-love': '成人文學（18+）', 'ovid-amores': '成人文學（18+）'})
 REGION.update({'kidnapped': '歐洲', 'zenda': '歐洲', 'silas-marner': '歐洲', 'north-south': '歐洲', 'scarlet-pimpernel': '歐洲', 'last-mohicans': '美洲', 'hard-times': '歐洲', 'vanity-fair': '歐洲', 'anne-avonlea': '美洲', 'ivan-ilych': '歐洲', 'pilgrims-progress': '歐洲', 'utopia': '歐洲', 'emerson-essays': '美洲', 'darwin-emotions': '歐洲', 'hedda-gabler': '歐洲', 'ideal-husband': '歐洲', 'ancient-mariner': '歐洲', 'eminent-victorians': '歐洲', 'ovid-art-love': '歐洲', 'ovid-amores': '歐洲'})
+KIND.update({'golden-ass': '成人文學（18+）', 'ovid-remedy': '成人文學（18+）', 'women-in-love': '成人文學（18+）'})
+REGION.update({'golden-ass': '非洲與中東', 'ovid-remedy': '歐洲', 'women-in-love': '歐洲'})
 KIND.update({'northanger': '經典小說', 'mansfield': '經典小說', 'sign-four': '經典小說', 'moonstone': '經典小說', 'three-men-boat': '經典小說', 'white-fang': '經典小說', 'little-princess': '兒童文學與童話', 'ivanhoe': '經典小說', 'woman-white': '經典小說', 'pollyanna': '兒童文學與童話'})
 REGION.update({'northanger': '歐洲', 'mansfield': '歐洲', 'sign-four': '歐洲', 'moonstone': '歐洲', 'three-men-boat': '歐洲', 'white-fang': '美洲', 'little-princess': '歐洲', 'ivanhoe': '歐洲', 'woman-white': '歐洲', 'pollyanna': '美洲'})
 REGION.update({'just-so': '歐洲', 'five-children': '歐洲', 'saki-beasts': '歐洲', 'fathers-sons': '歐洲', 'marco-polo': '日本・印度・亞洲'})
