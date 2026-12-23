@@ -316,6 +316,10 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - **TED 雙字幕**：清單 `data/videos-ted.json`（`tools/web_ted.py`，手動跑）。TED 規定：不可以把影片檔抓進自己的播放器、要標出處連回 TED、不可改字幕，所以影片用 YouTube 官方播放器、字幕由手機直接讀 `hls.ted.com`，不存進倉庫。TED 自己的嵌入播放器不回報秒數，不能用。YouTube 版片頭秒數是估的（`TED_INTRO`），使用者回報調了幾秒就改這裡。一般 YouTube 影片做不到雙字幕（拿不到字幕文字）。測試 `_tedsub.mjs`。
 
 
+## 不收同性戀題材的書（2026-12-23 22:23 使用者：「同性戀的書先不要放進來」）
+
+以後找書、成人書、深夜節目都不收以同性戀為主題或有明顯同性情節的作品；查不清楚的先不收。已上架、有相關內容的（會飲篇、格雷的畫像、草葉集、莎士比亞十四行詩）等使用者決定要不要下架。
+
 ## 排除的書（涉及未成年，不收）
 
 Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）、Ananga Ranga（Kalyana Malla，Burton 譯）、The Tale of Genji（Murasaki Shikibu，Suematsu 譯）、Memoirs of Casanova（Giacomo Casanova）、Don Juan（Lord Byron）、The Perfumed Garden（Nefzawi，Burton 譯）、Tess of the d'Urbervilles（Thomas Hardy）、Ananga Ranga（Kalyana Malla，Burton 英譯）、Venus and Adonis（William Shakespeare）、Poems of Catullus（Catullus）
