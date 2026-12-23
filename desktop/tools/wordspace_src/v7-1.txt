@@ -5197,3 +5197,403 @@ syn all
 ant nothing
 ex Is {everything} OK with your meal? | 您的餐點都還可以嗎？ | 日常：餐廳
 ex Thanks for {everything}. | 謝謝你做的一切。 | 日常：道謝
+
+@ example
+deck v7-1
+pos n.
+uk ɪɡˈzɑːm.pəl
+us ɪɡˈzæm.pəl
+zh 例子；榜樣
+en something that shows what others of the same kind are like; a person whose behavior others should copy
+pre ex- | 拉丁文「出來」
+root empl | 來自拉丁文 emere「拿取」
+suf —
+ety 拉丁文 exemplum「挑出來的樣本」（eximere「取出」＝ex- ＋ emere）→ 古法文 essample，14 世紀進入英文，後來照拉丁文改拼 example。
+mem ex-（出來）＋ 拿＝挑出來給大家看的那一個。同源：sample（樣品）、exempt（豁免，被取出來）。
+col for example | 例如
+col a good example | 好例子
+col set an example | 樹立榜樣
+syn instance; case; model
+ant —
+ex Can you give me an {example}? | 你可以舉個例子嗎？ | 日常：上課
+ex Parents should set a good {example} for their kids. | 父母應該給孩子做好榜樣。 | 日常：家庭
+
+@ excellent
+deck v7-1
+pos adj.
+uk ˈek.səl.ənt
+us ˈek.səl.ənt
+zh 極好的；優秀的
+en extremely good
+pre ex- | 拉丁文「超出、向外」
+root cell | 來自拉丁文 -cellere「高起、突出」
+suf -ent | 形容詞字尾
+ety 拉丁文 excellere「超出、突出」→ excellens → 古法文 excellent，14 世紀進入英文。動詞是 excel（表現優異），名詞 excellence。
+mem ex-（超出）＋ cell（高起）＝高出別人一截。同源：excel（擅長）、Excel 試算表的名字就是「很厲害」。
+col an excellent idea | 很棒的主意
+col excellent service | 一流的服務
+col in excellent condition | 狀況非常好
+syn great; outstanding; superb
+ant poor; terrible
+ex That's an {excellent} idea! | 這個主意太棒了！ | 工作：開會
+ex The food here is {excellent}. | 這裡的菜非常好吃。 | 日常：餐廳
+
+@ except
+deck v7-1
+pos prep./conj.
+uk ɪkˈsept
+us ɪkˈsept
+zh 除了……之外
+en not including; but not
+pre ex- | 拉丁文「出去」
+root cept | 來自拉丁文 capere「拿」
+suf —
+ety 拉丁文 excipere「拿出去、排除」，過去分詞 exceptus，14 世紀進入英文。名詞是 exception（例外）。
+mem ex-（出去）＋ cept（拿）＝把它拿出去不算。同源：accept（接受）、exception（例外）。
+col except for | 除了……以外
+col everyone except me | 除了我以外的每個人
+col every day except Sunday | 星期天以外的每一天
+syn apart from; but
+ant including
+ex The shop is open every day {except} Monday. | 這家店除了星期一，每天都有開。 | 日常：營業時間
+ex Everyone came {except} Tom. | 除了湯姆，大家都來了。 | 日常：聚會
+
+@ excited
+deck v7-1
+pos adj.
+uk ɪkˈsaɪ.tɪd
+us ɪkˈsaɪ.t̬ɪd
+zh 興奮的；激動的
+en feeling very happy and eager about something
+pre ex- | 拉丁文「出來」
+root cit | 來自拉丁文 ciere「使動起來、叫喚」
+suf -ed | 過去分詞當形容詞，表示「感到……的」
+ety 拉丁文 excitare「叫起來、喚醒」→ 古法文 exciter，14 世紀進入英文；excited 當「興奮的」是 19 世紀起的用法。
+mem 人「感到」興奮用 excited；事情「令人」興奮用 exciting。同源：cite（引用，原本是「叫來」）。
+col be excited about | 對……感到興奮
+col get excited | 興奮起來
+col too excited to sleep | 興奮得睡不著
+syn thrilled; eager
+ant bored; calm
+ex I'm so {excited} about the trip! | 我好期待這趟旅行！ | 日常：旅行
+ex The kids were too {excited} to sleep. | 孩子們興奮得睡不著。 | 日常：家人
+
+@ exciting
+deck v7-1
+pos adj.
+uk ɪkˈsaɪ.tɪŋ
+us ɪkˈsaɪ.t̬ɪŋ
+zh 令人興奮的；刺激的
+en making you feel very happy and eager
+pre ex- | 拉丁文「出來」
+root cit | 來自拉丁文 ciere「使動起來」
+suf -ing | 現在分詞當形容詞，表示「令人……的」
+ety 動詞 excite（見 excited）加 -ing，19 世紀起當「令人興奮的」用。
+mem The game was exciting, so I was excited.（比賽很刺激，所以我很興奮。）
+col an exciting game | 刺激的比賽
+col exciting news | 令人興奮的消息
+col nothing exciting | 沒什麼特別的
+syn thrilling
+ant boring; dull
+ex The last ten minutes of the game were really {exciting}. | 比賽最後十分鐘真的很刺激。 | 日常：看球賽
+ex I have some {exciting} news! | 我有個好消息要告訴你！ | 日常：分享
+
+@ exercise
+deck v7-1
+pos n./v.
+uk ˈek.sə.saɪz
+us ˈek.sɚ.saɪz
+zh 運動；練習（題）；運動、鍛鍊
+en physical activity to stay healthy; a task done to practise a skill
+pre ex- | 拉丁文「出來」
+root erc | 來自拉丁文 arcere「關住、約束」
+suf -ise | 動詞或名詞字尾
+ety 拉丁文 exercere「讓（牲口）出來活動、不讓它閒著」（ex- ＋ arcere）→ 古法文 exercice，14 世紀進入英文。
+mem ex-（出來）＋ 關住＝把關著的放出來動一動。do exercise＝做運動；exercises＝練習題。
+col do exercise / get exercise | 做運動
+col regular exercise | 規律運動
+col grammar exercises | 文法練習題
+syn workout; practice
+ant —
+ex You should get more {exercise}. | 你應該多運動。 | 日常：健康
+ex Please finish {exercises} 1 to 5 for homework. | 請把第 1 到第 5 題練習當作業寫完。 | 日常：上課
+
+@ expect
+deck v7-1
+pos v.
+uk ɪkˈspekt
+us ɪkˈspekt
+zh 預期；期待；等待
+en to think that something will happen; to be waiting for someone or something
+pre ex- | 拉丁文「向外」
+root spect | 來自拉丁文 spectare「看」
+suf —
+ety 拉丁文 exspectare「向外看、等候」，16 世紀進入英文。名詞是 expectation（期望）。
+mem ex-（向外）＋ spect（看）＝伸長脖子往外看，等著某件事發生。同源：inspect（檢查）、respect（尊重）。
+col expect to do | 預期會做
+col as expected | 正如預期
+col be expecting a baby | 懷孕了
+syn anticipate; wait for
+ant —
+ex I didn't {expect} to see you here! | 沒想到會在這裡遇到你！ | 日常：巧遇
+ex We're {expecting} a delivery this afternoon. | 我們下午在等一個包裹。 | 工作：收貨
+
+@ expensive
+deck v7-1
+pos adj.
+uk ɪkˈspen.sɪv
+us ɪkˈspen.sɪv
+zh 昂貴的
+en costing a lot of money
+pre ex- | 拉丁文「出去」
+root pens | 來自拉丁文 pendere「秤重、付錢」
+suf -ive | 形容詞字尾
+ety 來自 expense（花費），拉丁文 expendere「秤出去、付出」；expensive 17 世紀出現，原本是「花很多錢的」。
+mem ex-（出去）＋ pens（付錢）＝錢一直往外付。同源：spend（花錢）、expense（開銷）。
+col too expensive | 太貴
+col an expensive restaurant | 高級餐廳
+col expensive taste | 品味很貴
+syn costly; pricey
+ant cheap; inexpensive
+ex This bag is too {expensive} for me. | 這個包包對我來說太貴了。 | 日常：逛街
+ex Living in Taipei is getting more {expensive}. | 住在台北越來越貴了。 | 日常：生活
+
+@ experience
+deck v7-1
+pos n./v.
+uk ɪkˈspɪə.ri.əns
+us ɪkˈspɪr.i.əns
+zh 經驗；經歷；體驗
+en knowledge or skill from doing something; something that happens to you
+pre ex- | 拉丁文「出來、徹底」
+root peri | 來自拉丁文 periri「嘗試」
+suf -ence | 名詞字尾
+ety 拉丁文 experiri「試驗」→ experientia「試驗、經驗」→ 古法文 experience，14 世紀進入英文。
+mem ex- ＋ peri（試）＝試過了就有經驗。同源：experiment（實驗）、expert（專家，試過很多次的人）。
+col work experience | 工作經驗
+col a great experience | 很棒的經歷
+col learn from experience | 從經驗中學習
+syn background; event
+ant inexperience
+ex Do you have any {experience} in sales? | 你有銷售的經驗嗎？ | 工作：面試
+ex Living abroad was an amazing {experience}. | 住在國外是很棒的經歷。 | 日常：聊天
+
+@ explain
+deck v7-1
+pos v.
+uk ɪkˈspleɪn
+us ɪkˈspleɪn
+zh 解釋；說明
+en to make something clear or easy to understand
+pre ex- | 拉丁文「出來、完全」
+root plain | 來自拉丁文 planus「平的、清楚的」
+suf —
+ety 拉丁文 explanare「弄平、說清楚」，15 世紀進入英文，拼字受 plain 影響。名詞是 explanation。
+mem ex- ＋ plain（平、清楚）＝把皺巴巴的事情攤平說清楚。注意 explain something to someone，不說 explain someone something。
+col explain something to someone | 向某人解釋某事
+col explain why | 說明原因
+col Let me explain. | 我來解釋一下。
+syn clarify; describe
+ant —
+ex Can you {explain} this word to me? | 可以跟我解釋這個字嗎？ | 日常：學英文
+ex Let me {explain} why we're late. | 讓我解釋一下我們為什麼遲到。 | 工作：道歉
+
+@ eye
+deck v7-1
+pos n.
+uk aɪ
+us aɪ
+zh 眼睛
+en one of the two body parts in your face that you see with
+pre —
+root —
+suf —
+ety 古英文 ēage，來自原始日耳曼語 *augô，和德文 Auge 同源；再往上與拉丁文 oculus 同出原始印歐語 *okw-「看」。本土日耳曼字，不拆。
+mem keep an eye on＝幫忙看著；catch someone's eye＝吸引注意。同源（拉丁文那一支）：ocular（眼睛的）。
+col keep an eye on | 幫忙看著
+col close your eyes | 閉上眼睛
+col eye contact | 眼神接觸
+syn —
+ant —
+ex Can you keep an {eye} on my bag? | 可以幫我看一下包包嗎？ | 日常：咖啡店
+ex Close your {eyes} and relax. | 閉上眼睛，放輕鬆。 | 日常：休息
+
+@ face
+deck v7-1
+pos n./v.
+uk feɪs
+us feɪs
+zh 臉；面對
+en the front of your head; to look toward or deal with something
+pre —
+root —
+suf —
+ety 古法文 face，來自通俗拉丁文 *facia，拉丁文 facies「外貌、臉」（可能和 facere「做」有關）；13 世紀進入英文。英文裡是完整的字，不拆。
+mem face the problem＝面對問題；lose face＝丟臉；face to face＝面對面。
+col face to face | 面對面
+col face a problem | 面對問題
+col make a face | 做鬼臉
+syn —
+ant —
+ex We need to {face} the problem. | 我們得面對這個問題。 | 工作：討論
+ex Let's talk {face} to face. | 我們當面談吧。 | 工作：溝通
+
+@ fact
+deck v7-1
+pos n.
+uk fækt
+us fækt
+zh 事實
+en something that is known to be true
+pre —
+root fact | 來自拉丁文 facere「做」的過去分詞 factum「做成的事」
+suf —
+ety 拉丁文 factum「已經做的事」，16 世紀進入英文，原本是「行為」，後來才變成「事實」。
+mem 做成了的事就是事實。同源：factory（工廠）、manufacture（製造）。in fact＝事實上。
+col in fact | 事實上
+col the fact that | ……這件事
+col fun fact | 冷知識
+syn truth; reality
+ant fiction; opinion
+ex In {fact}, I've never been there. | 事實上我從來沒去過那裡。 | 日常：聊天
+ex Is that a {fact} or just your opinion? | 那是事實，還是你的看法？ | 日常：討論
+
+@ factory
+deck v7-1
+pos n.
+uk ˈfæk.tər.i
+us ˈfæk.tɚ.i
+zh 工廠
+en a building where goods are made in large numbers
+pre —
+root fact | 來自拉丁文 facere「做」
+suf -ory | 名詞字尾，表示「場所」
+ety 中世紀拉丁文 factoria「商站」，16 世紀進入英文時指海外貿易站，17 世紀起才指製造東西的工廠。
+mem fact（做）＋ -ory（地方）＝做東西的地方。同樣字尾：laboratory（實驗室）。
+col a car factory | 汽車工廠
+col factory workers | 工廠工人
+col work in a factory | 在工廠工作
+syn plant; mill
+ant —
+ex My dad works in a {factory}. | 我爸爸在工廠工作。 | 日常：介紹家人
+ex The {factory} makes phone parts. | 這間工廠做手機零件。 | 工作：產業
+
+@ fail
+deck v7-1
+pos v.
+uk feɪl
+us feɪl
+zh 失敗；不及格
+en to not succeed in doing something; to not pass a test
+pre —
+root —
+suf —
+ety 古法文 faillir「缺少、失敗」，來自拉丁文 fallere「騙、使失望」；13 世紀進入英文。英文裡是完整的字，不拆。名詞是 failure。
+mem 同源：false（假的）、fault（錯）。fail a test＝考試不及格；never fail to＝總是會。
+col fail a test | 考試不及格
+col fail to do | 沒能做到
+col without fail | 一定、從不間斷
+syn lose; flunk
+ant succeed; pass
+ex He {failed} his driving test twice. | 他駕照考了兩次都沒過。 | 日常：考駕照
+ex The plan {failed} because we ran out of money. | 這個計畫因為錢用光而失敗了。 | 工作：檢討
+
+@ fall
+deck v7-1
+pos v./n.
+uk fɔːl
+us fɑːl
+zh 落下；跌倒；秋天（美式）
+en to drop down toward the ground; (US) autumn
+pre —
+root —
+suf —
+ety 古英文 feallan，來自原始日耳曼語 *fallaną，和德文 fallen 同源。本土日耳曼字，不拆。fall–fell–fallen。美式「秋天」來自 the fall of the leaf（落葉的季節）。
+mem fall asleep＝睡著；fall in love＝墜入愛河；fall＝落葉的季節＝秋天。
+col fall down | 跌倒
+col fall asleep | 睡著
+col fall in love | 愛上
+syn drop; autumn
+ant rise
+ex Be careful not to {fall}. The floor is wet. | 小心別跌倒，地板是濕的。 | 日常：提醒
+ex I {fell} asleep on the bus. | 我在公車上睡著了。 | 日常：通勤
+
+@ family
+deck v7-1
+pos n.
+uk ˈfæm.əl.i
+us ˈfæm.əl.i
+zh 家人；家庭
+en a group of people related to each other, such as parents and children
+pre —
+root famil | 來自拉丁文 famulus「僕人」
+suf -y | 名詞字尾
+ety 拉丁文 familia「一家人（包括僕人）」，來自 famulus「僕人」；15 世紀進入英文，原本指同住一戶的人。
+mem 同源：familiar（熟悉的，像家人一樣）。family name＝姓。
+col family members | 家人
+col start a family | 生小孩、成家
+col family name | 姓
+syn relatives
+ant —
+ex I'm spending Chinese New Year with my {family}. | 我要跟家人一起過農曆新年。 | 日常：節日
+ex How many people are there in your {family}? | 你家有幾個人？ | 日常：自我介紹
+
+@ famous
+deck v7-1
+pos adj.
+uk ˈfeɪ.məs
+us ˈfeɪ.məs
+zh 有名的
+en known by many people
+pre —
+root fam | 來自拉丁文 fama「傳聞、名聲」
+suf -ous | 形容詞字尾，表示「充滿……的」
+ety 拉丁文 famosus「有名的」→ 古法文 fameus，14 世紀進入英文。名詞是 fame（名聲）。
+mem fame（名聲）＋ -ous（充滿）＝很有名。be famous for＝以……出名。
+col be famous for | 以……聞名
+col a famous singer | 有名的歌手
+col world-famous | 世界聞名的
+syn well-known
+ant unknown
+ex Tainan is {famous} for its street food. | 台南以小吃出名。 | 日常：介紹家鄉
+ex She wants to be a {famous} singer. | 她想當有名的歌手。 | 日常：夢想
+
+@ fan
+deck v7-1
+pos n.
+uk fæn
+us fæn
+zh 粉絲；愛好者；電扇
+en a person who likes someone or something very much; a machine that moves air
+pre —
+root —
+suf —
+ety 有兩個不同來源的字：「電扇、扇子」來自古英文 fann，拉丁文 vannus「簸箕」；「粉絲」是 19 世紀美國棒球界的說法，一般認為是 fanatic（狂熱者）的縮寫。
+mem 中文「粉絲」就是 fans 的音譯。turn on the fan＝開電扇。
+col a big fan of | 很喜歡……
+col a football fan | 足球迷
+col turn on the fan | 開電扇
+syn supporter; lover
+ant —
+ex I'm a big {fan} of Korean dramas. | 我超愛看韓劇。 | 日常：聊興趣
+ex It's hot. Can you turn on the {fan}? | 好熱，可以開電扇嗎？ | 日常：在家
+
+@ far
+deck v7-1
+pos adv./adj.
+uk fɑːr
+us fɑːr
+zh 遠的；遠地；……得多
+en a long distance away; very much
+pre —
+root —
+suf —
+ety 古英文 feorr，來自原始日耳曼語，和希臘文 pera「更遠」同源。本土日耳曼字，不拆。比較級 farther／further。
+mem How far is it?＝有多遠？；so far＝到目前為止；far better＝好得多。
+col how far | 多遠
+col so far | 到目前為止
+col far away | 很遠
+syn distant
+ant near; close
+ex How {far} is the station from here? | 車站離這裡多遠？ | 日常：問路
+ex So {far}, everything is going well. | 到目前為止一切都很順利。 | 工作：進度報告

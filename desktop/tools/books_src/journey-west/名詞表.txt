@@ -204,3 +204,24 @@ Flying Dragon Staff || 飛龍杖（飛龍寶杖） || 如來賜靈吉的寶杖�
 Wind-Calming Pill || 定風丹 || 如來賜靈吉（第21回）
 Li Changgeng || 李長庚 || 太白金星的名號（第21回）
 Hall of Darkness || 森羅殿 || 閻王的殿（第11、21回）
+Monk Sha || 沙和尚 || 三藏給沙悟淨的別稱（第22回）
+Muzha the Novice || 木叉行者 || 即惠岸行者，照木叉的名字譯（第22回）
+Demon-Subduing Staff || 降妖杖（降妖寶杖） || 沙悟淨的兵器（第8、22回）
+Tidal Sound Cave || 潮音洞 || 觀音在普陀山的洞府（第8、17、22回）
+dharma boat || 法船 || 九個骷髏和紅葫蘆結成、渡三藏過流沙河的船（第22回）
+Lu Ban || 魯班 || 古代巧匠（第21、22回）
+Wu Gang || 吳剛 || 月宮伐樹的人（第22回）
+Old Mother of Li Mountain || 黎山老母 || 道教女仙，扮成寡婦試探師徒（第23回）
+Four Sages || 四聖 || 黎山老母、觀音、普賢、文殊（第23回）
+Zhenzhen / Aiai / Lianlian || 真真／愛愛／憐憐 || 四聖變的三個女兒（第23回）
+Mount Longevity || 萬壽山 || 五莊觀所在的山（第24回）
+Five Villages Abbey || 五莊觀 || 鎮元大仙的道觀（第24回）
+Great Immortal Zhenyuan (Master Zhenyuan) || 鎮元大仙（鎮元子） || 五莊觀主人，地仙之祖（第24回）
+Lord Equal to the World || 與世同君 || 鎮元子的別號（第24回）
+Clear Breeze || 清風 || 鎮元大仙的仙童（第24回）
+Bright Moon || 明月 || 鎮元大仙的仙童（第24回）
+ginseng fruit || 人參果 || 五莊觀的靈根，一萬年只結三十個；又名草還丹（第24回）
+Reviving Grass Elixir || 草還丹 || 人參果的別名（第24回）
+golden striker || 金擊子 || 敲人參果用的金器（第24回）
+Celestial Worthy of Primal Beginning || 元始天尊 || 三清之首（第24回）
+Ullambana Festival || 蘭盆會（盂蘭盆會） || 鎮元子與金蟬子相識處（第24回）
