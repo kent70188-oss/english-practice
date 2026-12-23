@@ -45,8 +45,8 @@ I have a 'Partridge Sky' to prove it: || 有一《鷓鴣天》為證：
 
 (Poem) Green reed shoots, floating-heart sprouts— / water chestnuts and foxnuts are even more worth boasting of. || 青蘆筍，水荇芽，菱角雞頭更可誇。
 註: 水荇：荇菜，一種浮在水面的水草，嫩芽可以吃。菱角、雞頭（芡實）都是水生植物的果實。
-(Poem) Tender lotus roots, ripe lotus pods, and soft celery leaves; / arrowhead, wild-rice stems, and niaoying flowers [待查]." || 嬌藕老蓮芹葉嫩，慈菇茭白鳥英花。」
-註: 慈菇、茭白：都是水生的蔬菜。「鳥英花」維基文庫本也作「鳥英花」，所指何種植物待查，暫音譯為 niaoying。
+(Poem) Tender lotus roots, ripe lotus pods, and soft celery leaves; / arrowhead, wild-rice stems, and wuying flowers (a wild vegetable)." || 嬌藕老蓮芹葉嫩，慈菇茭白鳥英花。」
+註: 慈菇、茭白：都是水生的蔬菜。「鳥英花」應是「烏英花」之誤（鳥、烏字形相近）：本書第八十六回樵夫請八戒吃野菜，有「油炒烏英花」，跟菱科、蒲根菜、茭兒菜並列為「近水」的野菜。烏英花是一種可以吃的野菜，確切是哪種植物說法不一。
 The woodcutter said, "Your clear waters are not as good as my green hills, where I enjoy plenty of good things. || 樵夫道：「你水秀不如我山青，受用些好物。
 I also have a 'Partridge Sky' to prove it: || 亦有一《鷓鴣天》為證：
 
@@ -562,8 +562,8 @@ Wei Zheng accepted the order. That night he dressed himself properly, took up th
 How was he dressed? (Poem) A blue band of soft silk wrapped around his forehead; a brocade robe with a jade belt hung at his waist. || 他怎生打扮：熟絹青巾抹額，錦袍玉帶垂腰。
 (Poem) His wide sleeves caught the wind and fluttered like frost; he looked more fearsome than the door gods Shenshu and Yulü. || 兜風氅袖采霜飄，壓賽壘荼神貌。
 註: 壘、荼：指神荼、鬱壘，傳說中專門捉惡鬼的兩位門神。壓賽：勝過。
-(Poem) On his feet were black boots, creased from sitting [待查]; in his hand a sharp blade, fierce and bold. || 腳踏烏靴坐折，手持利刃兇驍。
-註: 「坐折」維基文庫本相同，確切意思待查，暫照字面譯作坐出摺痕。
+(Poem) On his feet were black boots, their folds pressed flat from sitting; in his hand a sharp blade, fierce and bold. || 腳踏烏靴坐折，手持利刃兇驍。
+註: 「坐折」維基文庫本相同。「折」通「摺」，指靴子上的摺紋（本書第三十四回也有「粉皮靴靿梅花折」，指靴筒上像梅花的摺紋），「坐折」一般解作靴筒坐出的摺痕；確切意思說法不一。
 (Poem) With both eyes wide open he looked all around—what evil spirit would dare come near? || 圓睜兩眼四邊瞧，那個邪神敢到？
 
 All night until dawn, no ghosts appeared. || 一夜通明，也無鬼魅。
