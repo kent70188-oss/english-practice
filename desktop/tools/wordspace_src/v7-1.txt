@@ -5597,3 +5597,403 @@ syn distant
 ant near; close
 ex How {far} is the station from here? | 車站離這裡多遠？ | 日常：問路
 ex So {far}, everything is going well. | 到目前為止一切都很順利。 | 工作：進度報告
+
+@ farm
+deck v7-1
+pos n./v.
+uk fɑːm
+us fɑːrm
+zh 農場；耕種
+en an area of land used for growing crops or keeping animals; to grow crops or keep animals
+pre —
+root —
+suf —
+ety 中古英文 ferme，來自古法文 ferme「租約」，再往上是中世紀拉丁文 firma「固定的付款」（firmus「穩固的」）。原本指「固定租金租來的土地」，16 世紀起才指農場。英文裡是完整的字，不拆。
+mem 同源：firm（穩固的）、confirm（確認）。打工度假的「農場工作」就是 farm work。
+col work on a farm | 在農場工作
+col a dairy farm | 酪農場
+col farm animals | 農場動物
+syn ranch
+ant —
+ex I spent three months working on a {farm} in Queensland. | 我在昆士蘭的農場工作了三個月。 | 打工度假：農場
+ex They {farm} rice and vegetables. | 他們種稻米和蔬菜。 | 日常：介紹家鄉
+
+@ farmer
+deck v7-1
+pos n.
+uk ˈfɑː.mər
+us ˈfɑːr.mɚ
+zh 農夫；農場主人
+en a person who owns or manages a farm
+pre —
+root farm | 農場
+suf -er | 「做……的人」
+ety farm ＋ -er，14 世紀時原本指「收租的人」，後來才變成「種田的人」。
+mem farm（農場）＋ -er（人）＝在農場工作的人。farmers' market＝農夫市集。
+col a dairy farmer | 酪農
+col a local farmer | 當地農夫
+col farmers' market | 農夫市集
+syn grower
+ant —
+ex The {farmer} asked us to pick strawberries. | 農場主人請我們去採草莓。 | 打工度假：農場
+ex We bought fresh eggs at the {farmers}' market. | 我們在農夫市集買了新鮮雞蛋。 | 日常：買菜
+
+@ fast
+deck v7-1
+pos adj./adv.
+uk fɑːst
+us fæst
+zh 快的；快速地；（時鐘）走得快
+en moving or happening quickly
+pre —
+root —
+suf —
+ety 古英文 fæst「牢固的、緊的」，本土日耳曼字，不拆。「快」的意思是中古英文才出現，可能從「緊緊跟著」引申而來；hold fast（抓牢）、fast asleep（熟睡）還保留舊意思。
+mem fast food＝速食；fast asleep＝睡得很熟（不是「很快睡著」）。
+col fast food | 速食
+col a fast learner | 學得很快的人
+col fast asleep | 睡得很熟
+syn quick; rapid
+ant slow
+ex Don't drive so {fast}! | 別開那麼快！ | 日常：開車
+ex She's a {fast} learner. | 她學東西很快。 | 工作：稱讚新同事
+
+@ fat
+deck v7-1
+pos adj./n.
+uk fæt
+us fæt
+zh 胖的；脂肪
+en having too much flesh on the body; the oily substance in meat and other food
+pre —
+root —
+suf —
+ety 古英文 fǣtt「養肥的」，本土日耳曼字，不拆。
+mem 說人胖很不禮貌，比較委婉的說法是 big、overweight 或 heavy；食物的 low-fat＝低脂。
+col low-fat milk | 低脂牛奶
+col cut the fat | 切掉肥肉
+col get fat | 變胖
+syn overweight; big
+ant thin; slim
+ex This yogurt is {fat}-free. | 這個優格是零脂肪的。 | 日常：買東西
+ex Please cut the {fat} off the meat. | 請把肉上的肥肉切掉。 | 日常：做菜
+
+@ father
+deck v7-1
+pos n.
+uk ˈfɑː.ðər
+us ˈfɑː.ðɚ
+zh 父親；爸爸
+en a male parent
+pre —
+root —
+suf —
+ety 古英文 fæder，來自原始日耳曼語 *fadēr，和拉丁文 pater、希臘文 patēr 同源（原始印歐語 *ph₂tḗr）。本土日耳曼字，不拆。th 是 15 世紀以後才從 d 變過來的。
+mem 拉丁文那一支：paternal（父親的）、patriot（愛國者，原本是「祖國」）。Father's Day＝父親節。
+col Father's Day | 父親節
+col like father, like son | 有其父必有其子
+col become a father | 當爸爸
+syn dad; daddy
+ant mother
+ex My {father} works as a taxi driver. | 我爸爸是計程車司機。 | 日常：介紹家人
+ex Like {father}, like son. | 有其父必有其子。 | 日常：俗語
+
+@ feed
+deck v7-1
+pos v./n.
+uk fiːd
+us fiːd
+zh 餵；餵養；（網路的）動態
+en to give food to a person or animal; a stream of updates on a website or app
+pre —
+root —
+suf —
+ety 古英文 fēdan，和 food 同源（都來自原始日耳曼語 *fōdjaną）。本土日耳曼字，不拆。feed–fed–fed。
+mem food（食物）→ feed（給食物）。社群網站的 news feed＝動態消息。be fed up with＝受夠了。
+col feed the cat | 餵貓
+col be fed up with | 受夠了
+col news feed | 動態消息
+syn nourish
+ant starve
+ex Can you {feed} the dog while I'm away? | 我不在的時候你可以幫我餵狗嗎？ | 日常：拜託室友
+ex I'm {fed} up with this noise. | 我受夠這噪音了。 | 日常：抱怨
+
+@ feel
+deck v7-1
+pos v.
+uk fiːl
+us fiːl
+zh 感覺；覺得；摸起來
+en to experience an emotion or physical sensation; to touch something to find out what it is like
+pre —
+root —
+suf —
+ety 古英文 fēlan「摸、察覺」，本土日耳曼字，不拆。feel–felt–felt。
+mem feel like＋V-ing＝想要做；feel free to＝請隨意；How do you feel?＝你覺得怎樣？
+col feel better | 覺得好一點
+col feel like doing | 想要做
+col feel free to | 請隨意
+syn sense
+ant —
+ex I don't {feel} well today. | 我今天不太舒服。 | 日常：請假
+ex {Feel} free to ask me any questions. | 有任何問題都可以問我。 | 工作：帶新人
+
+@ festival
+deck v7-1
+pos n.
+uk ˈfes.tɪ.vəl
+us ˈfes.tə.vəl
+zh 節日；節慶；（音樂、電影等）節
+en a special day or period of celebration; an organized series of events such as concerts or films
+pre —
+root fest | 來自拉丁文 festum「節日、宴會」
+suf -al | 形容詞或名詞字尾
+ety 拉丁文 festivus「歡樂的」→ 古法文 festival（形容詞），14 世紀進入英文，原本當形容詞「節日的」，16 世紀起當名詞。
+mem 同源：feast（宴會）、festive（節日氣氛的）。Dragon Boat Festival＝端午節。
+col a music festival | 音樂節
+col the Mid-Autumn Festival | 中秋節
+col a film festival | 電影節
+syn celebration
+ant —
+ex We went to a music {festival} last weekend. | 我們上週末去了一個音樂節。 | 日常：聊週末
+ex How do you celebrate the Mid-Autumn {Festival}? | 你們怎麼過中秋節？ | 日常：介紹文化
+
+@ few
+deck v7-1
+pos det./pron.
+uk fjuː
+us fjuː
+zh 很少的；（a few）一些
+en a small number of; not many
+pre —
+root —
+suf —
+ety 古英文 fēawe，本土日耳曼字，不拆，和拉丁文 paucus「少的」同源。
+mem a few＝有一些（正面）；few＝幾乎沒有（負面）。quite a few＝相當多。
+col a few days | 幾天
+col quite a few | 相當多
+col very few | 非常少
+syn several（a few）
+ant many
+ex I'll be back in a {few} minutes. | 我幾分鐘後回來。 | 日常：暫時離開
+ex Very {few} people came to the meeting. | 來開會的人很少。 | 工作：開會
+
+@ fight
+deck v7-1
+pos v./n.
+uk faɪt
+us faɪt
+zh 打架；吵架；爭取；對抗
+en to use physical force against someone; to argue; to try hard to stop or get something
+pre —
+root —
+suf —
+ety 古英文 feohtan，本土日耳曼字，不拆。fight–fought–fought。
+mem fight with＝跟……打架或吵架；fight for＝為……奮鬥；fight against＝對抗。
+col have a fight | 吵架
+col fight for | 為……奮鬥
+col fight a cold | 對抗感冒
+syn argue; battle
+ant —
+ex My neighbors had a big {fight} last night. | 我鄰居昨晚大吵一架。 | 日常：聊鄰居
+ex They're {fighting} for better pay. | 他們在爭取更好的薪水。 | 時事：勞工
+
+@ file
+deck v7-1
+pos n./v.
+uk faɪl
+us faɪl
+zh 檔案；文件夾；歸檔；提出（申請、訴訟）
+en a collection of documents or computer data; to put documents in order; to officially submit something
+pre —
+root —
+suf —
+ety 來自法文 fil「線」（拉丁文 filum「線」）：以前把文件串在一條線上保存，所以叫 file。英文裡是完整的字，不拆。銼刀的 file 是另一個古英文字，來源不同。
+mem 同源：profile（側面輪廓、個人資料）。file a complaint＝提出申訴；file taxes＝報稅。
+col save the file | 存檔
+col file a complaint | 提出申訴
+col file a tax return | 報稅
+syn document; folder
+ant —
+ex Can you send me the {file} by email? | 你可以用電子郵件把檔案寄給我嗎？ | 工作：辦公室
+ex You need to {file} your tax return by October. | 你要在十月前報稅。 | 打工度假：報稅
+
+@ fill
+deck v7-1
+pos v.
+uk fɪl
+us fɪl
+zh 裝滿；填滿；填寫
+en to make something full; to write information in the spaces on a form
+pre —
+root —
+suf —
+ety 古英文 fyllan，和 full（滿的）同源，本土日耳曼字，不拆。
+mem full（滿）→ fill（使滿）。fill in / fill out a form＝填表格；fill up＝加滿油。
+col fill in a form | 填表格
+col fill up the tank | 把油加滿
+col fill the gap | 填補空缺
+syn complete（表格）
+ant empty
+ex Please {fill} out this form. | 請填這張表格。 | 日常：辦事
+ex Can you {fill} it up, please? | 請幫我加滿。 | 日常：加油站
+
+@ finally
+deck v7-1
+pos adv.
+uk ˈfaɪ.nəl.i
+us ˈfaɪ.nəl.i
+zh 終於；最後
+en after a long time; used to introduce the last point
+pre —
+root fin | 來自拉丁文 finis「結束、界限」
+suf -al-ly | -al 形容詞字尾＋-ly 副詞字尾
+ety final（最後的）＋ -ly；final 來自拉丁文 finalis（finis「結束」）。
+mem 同源：finish（完成）、finite（有限的）、define（下定義，劃出界限）。
+col finally arrive | 終於到了
+col finally, ... | 最後……
+col at last / finally | 終於
+syn at last; eventually
+ant first; initially
+ex We {finally} got our visas! | 我們終於拿到簽證了！ | 打工度假：簽證
+ex {Finally}, I'd like to thank everyone. | 最後，我想感謝大家。 | 工作：致詞
+
+@ find
+deck v7-1
+pos v.
+uk faɪnd
+us faɪnd
+zh 找到；發現；覺得
+en to discover something you were looking for; to think or feel something
+pre —
+root —
+suf —
+ety 古英文 findan，本土日耳曼字，不拆。find–found–found。
+mem find out＝查出、發現；I find it hard to...＝我覺得……很難。
+col find a job | 找到工作
+col find out | 查出、得知
+col find it hard to | 覺得……很難
+syn discover; locate
+ant lose
+ex I can't {find} my keys. | 我找不到鑰匙。 | 日常：出門前
+ex I {find} it hard to wake up early. | 我覺得早起很難。 | 日常：聊習慣
+
+@ fine
+deck v7-1
+pos adj./n./v.
+uk faɪn
+us faɪn
+zh 好的；很好；細的；罰款
+en good or acceptable; healthy; very thin; money you must pay as a punishment
+pre —
+root fin | 來自拉丁文 finis「結束」
+suf —
+ety 古法文 fin「最好的、精緻的」，13 世紀進入英文；「罰款」來自中世紀拉丁文 finis「（了結案件的）付款」。英文裡是完整的字，不拆。
+mem I'm fine.＝我很好；That's fine.＝沒關係；a parking fine＝停車罰單。
+col I'm fine. | 我很好。
+col That's fine. | 沒問題。
+col a parking fine | 停車罰款
+syn OK; good; penalty（罰款）
+ant —
+ex "How are you?" "{Fine}, thanks." | 「你好嗎？」「很好，謝謝。」 | 日常：打招呼
+ex I got a $100 {fine} for parking there. | 我在那裡停車被罰了 100 元。 | 日常：開車
+
+@ finger
+deck v7-1
+pos n.
+uk ˈfɪŋ.ɡər
+us ˈfɪŋ.ɡɚ
+zh 手指
+en one of the five long parts at the end of your hand
+pre —
+root —
+suf —
+ety 古英文 finger，本土日耳曼字，不拆；和德文 Finger 同形。
+mem keep your fingers crossed＝祈求好運；finger food＝用手拿著吃的小點心。
+col keep my fingers crossed | 祈求好運
+col finger food | 小點心
+col cut my finger | 割到手指
+syn digit
+ant —
+ex I cut my {finger} while cooking. | 我煮飯的時候割到手指。 | 日常：受傷
+ex I'll keep my {fingers} crossed for you! | 我會幫你祈禱的！ | 日常：祝福
+
+@ finish
+deck v7-1
+pos v./n.
+uk ˈfɪn.ɪʃ
+us ˈfɪn.ɪʃ
+zh 完成；結束；終點
+en to complete something or come to the end of it
+pre —
+root fin | 來自拉丁文 finis「結束」
+suf -ish | 來自法文動詞變化，構成動詞
+ety 古法文 finir（變化形 finiss-），來自拉丁文 finire「結束」，14 世紀進入英文。
+mem finish＋V-ing：finish eating。同源：final、finally、infinite（無限的）。
+col finish work | 下班
+col finish doing | 做完
+col the finish line | 終點線
+syn complete; end
+ant start; begin
+ex What time do you {finish} work? | 你幾點下班？ | 工作：聊天
+ex Have you {finished} your homework? | 你功課寫完了嗎？ | 日常：家人
+
+@ fire
+deck v7-1
+pos n./v.
+uk faɪər
+us faɪr
+zh 火；火災；開除；開火
+en flames and heat from something burning; to dismiss someone from a job
+pre —
+root —
+suf —
+ety 古英文 fȳr，本土日耳曼字，和希臘文 pyr 同源。不拆。「開除」的意思是 19 世紀美國口語。
+mem 希臘文那一支：pyro-（火）。be fired＝被開除；catch fire＝著火。
+col catch fire | 著火
+col fire alarm | 火災警報器
+col get fired | 被開除
+syn flame; dismiss（開除）
+ant hire（雇用）
+ex Call 000 if there's a {fire}. | 發生火災就打 000。 | 澳洲生活：緊急電話
+ex He got {fired} for being late every day. | 他因為每天遲到被開除了。 | 工作：職場
+
+@ first
+deck v7-1
+pos det./adv./n.
+uk fɜːst
+us fɝːst
+zh 第一的；首先；第一次
+en coming before all others; before anything else
+pre —
+root —
+suf —
+ety 古英文 fyrst，由 fore（前面）的變化形加上最高級字尾 -st 組成；現代英文已是單一的字，不拆。
+mem at first＝起初；first of all＝首先；for the first time＝第一次。
+col at first | 起初
+col first of all | 首先
+col for the first time | 第一次
+syn earliest
+ant last
+ex Is this your {first} time in Australia? | 這是你第一次來澳洲嗎？ | 日常：認識新朋友
+ex {First}, turn left at the lights. | 首先，在紅綠燈左轉。 | 日常：問路
+
+@ fish
+deck v7-1
+pos n./v.
+uk fɪʃ
+us fɪʃ
+zh 魚；魚肉；釣魚
+en an animal that lives in water and breathes through gills; to try to catch fish
+pre —
+root —
+suf —
+ety 古英文 fisc，本土日耳曼字，和拉丁文 piscis 同源。不拆。複數通常也是 fish。
+mem go fishing＝去釣魚；fish and chips＝炸魚薯條（英國、澳洲的經典小吃）。
+col fish and chips | 炸魚薯條
+col go fishing | 去釣魚
+col a fish market | 魚市場
+syn —
+ant —
+ex Let's get {fish} and chips at the beach. | 我們去海邊吃炸魚薯條吧。 | 澳洲生活：海邊
+ex My dad likes to go {fishing} on weekends. | 我爸週末喜歡去釣魚。 | 日常：興趣
