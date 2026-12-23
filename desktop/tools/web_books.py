@@ -528,7 +528,6 @@ BOOKS = [
     ('red-death', 1064, 'The Masque of the Red Death', '紅死病的假面舞會', 'Edgar Allan Poe（1842）', '中級', '瘟疫橫行，親王帶著貴族躲進修道院開舞會，七個不同顏色的房間裡出現一位不速之客。很短，適合一次讀完。'),
     ('cthulhu', 68283, 'The Call of Cthulhu', '克蘇魯的呼喚', 'H. P. Lovecraft（1928）', '高級', '一位教授留下的筆記、世界各地的怪夢和邪教、南太平洋浮出海面的石城：洛夫克拉夫特宇宙恐怖的起點。'),
     ('red-house', 1872, 'The Red House Mystery', '紅屋之謎', 'A. A. Milne（1922）', '中級', '《小熊維尼》作者寫的推理小說：鄉間宅邸裡響起槍聲，主人的哥哥死了、主人失蹤，業餘偵探吉林漢和朋友一步步推理。'),
-    ('principia', 28233, 'The Mathematical Principles of Natural Philosophy', '自然哲學的數學原理', 'Isaac Newton（Andrew Motte 英譯，1729）', '高級', '牛頓提出三大運動定律和萬有引力，用幾何證明行星軌道，奠定古典力學，是科學史上最重要的書之一。'),
     ('pensees', 18269, "Pascal's Pensées", '思想錄', 'Blaise Pascal（W. F. Trotter 英譯，1910）', '高級', '帕斯卡生前沒寫完的筆記：人是「會思想的蘆葦」、心有理性不懂的理由、著名的賭注論證，談人的偉大和渺小。'),
     ('idylls', 610, 'Idylls of the King', '國王敘事詩', 'Alfred, Lord Tennyson（1859–1885）', '高級', '丁尼生用十二首長詩重寫亞瑟王傳說：圓桌騎士、蘭斯洛特和桂妮薇兒、尋找聖杯，最後王國崩壞。'),
     ('faustus', 779, 'The Tragical History of Doctor Faustus', '浮士德博士的悲劇', 'Christopher Marlowe（1604）', '高級', '學者浮士德用靈魂跟魔鬼交換二十四年的知識和權力；莎士比亞同時代的馬羅寫成的伊莉莎白時期名劇。'),
