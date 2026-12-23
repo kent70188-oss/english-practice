@@ -788,6 +788,13 @@ document.addEventListener('ws-start', async (e) => {
   await load();
   start(0, e.detail.words, e.detail.practice);
 });
+// 字典查到的字如果有完整詞條，字典畫面底下可以展開看（字根、詞源、搭配、例句）
+export async function wsRichHtml(word) {
+  await load();
+  const k = String(word || '').toLowerCase();
+  const x = ALL.find((y) => y.rich && (y.w.toLowerCase() === k || (y.h || '').toLowerCase() === k));
+  return x ? entryHtml(x) : '';
+}
 export async function startWords(words) {
   await load();
   start(0, words, true);

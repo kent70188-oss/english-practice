@@ -2065,3 +2065,11 @@ body.v7-open.np-video #view-video.hidden .vid-frame { visibility: hidden; }
 #view-settings { overflow-x: hidden; overflow-wrap: anywhere; }
 #view-settings select, #view-settings input { max-width: 100%; min-width: 0; }
 .set-imp-row > span { flex: 1; min-width: 0; }
+
+.ws-detail { margin: 10px 0 4px; }
+.ws-detail > summary { list-style: none; display: inline-flex; cursor: pointer; }
+.ws-detail > summary::-webkit-details-marker { display: none; }
+.ws-detail[open] > summary { margin-bottom: 8px; }
+.ws-detail-body { border: 1px solid var(--line, #ddd); border-radius: 10px; padding: 12px; }
+.ws-detail > summary::before { content: '▸'; margin-right: 6px; }
+.ws-detail[open] > summary::before { content: '▾'; }

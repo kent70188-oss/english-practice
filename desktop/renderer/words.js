@@ -3,7 +3,7 @@ import { titleTabs } from './titletabs.js';
 import { sayBtn, ctx, state, $, esc, icon, speak, errMsg, paperLabel, navPush, navBack, nav } from './ui.js';
 import { occurrences, scan, missing, scannable, scanAll } from './corpus.js';
 import { slangHtml } from './slang_warn.js';
-import { startWords } from './wordspace.js';
+import { startWords, wsRichHtml } from './wordspace.js';
 
 const key = (w) => w.toLowerCase().trim();
 const W = () => state.words;
@@ -158,6 +158,7 @@ export function renderWords(opts = {}) {
     <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="拖動調整寬度" tabindex="0"></div>
     <div class="entry" id="entry">${cur ? entryHtml(cur) : `<div class="entry-inner"><div class="empty"><b>${dict ? '字典' : `還沒有${label}`}</b>${dict ? '在左邊輸入要查的英文字或中文。查到的字可以按「加入單字本」收進來背。' : w.tab === 'phrase' ? '在左上角輸入英文或中文，就能查內建片語字典。' : '在「錯題」裡按住一個英文字，也可以把它加進來。'}</div></div>`}</div>
   </div>`;
+  if (cur) addRich($('#entry'), cur);
   const sel = $('#word-paper');
   if (sel) sel.onchange = () => {
     navPush();
@@ -467,7 +468,18 @@ function refreshEntry(k) {
     const top = el.scrollTop;
     el.innerHTML = entryHtml(v);
     el.scrollTop = top;
+    addRich(el, v);
   }
+}
+
+// 詞彙空間有完整詞條的字：在動作按鈕下面加「看詳細詞條」，按了展開
+async function addRich(el, v) {
+  if (!el || !v?.word) return;
+  let h = '';
+  try { h = await wsRichHtml(key(v.word)); } catch { return; }
+  if (!h || !el.isConnected || el.querySelector('.ws-detail')) return;
+  if (key(el.querySelector('.hw h2')?.textContent || '') !== key(v.word)) return;
+  el.querySelector('.entry-actions')?.insertAdjacentHTML('afterend', `<details class="ws-detail"><summary class="btn subtle">看詳細詞條（字根、詞源、搭配、例句）</summary><div class="ws-detail-body">${h}</div></details>`);
 }
 
 // 背景依序查詢列表中的字，讓左側顯示中文意思
