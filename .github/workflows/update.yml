@@ -81,7 +81,8 @@ jobs:
       - name: 閱讀的經典小說（公共領域，古騰堡計畫）：下載、切章節、慢慢翻中文
         run: |
           # 12/24 前翻譯交給「加速翻譯」（4 台機器同時翻），這裡只抓新書，避免兩邊改到同一章
-          M=0  # 12/23 使用者：「書的話先上架就好，翻譯先不用」，只抓新書上架、不翻譯（要恢復改回 M=15）
+          M=0  # 12/23 使用者：「優先抓書並上架，12/25後再執行翻譯」：12/24 前只抓新書，12/25 起自動恢復每次翻 15 分鐘
+          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -ge 20261225 ]; then M=15; fi
           timeout 22m python desktop/tools/web_books.py data $M || true
       - name: 7000 單字真人發音（維基共享資源，慢慢下載）
         run: python desktop/tools/web_words_audio.py data v7000.json 25 || true
