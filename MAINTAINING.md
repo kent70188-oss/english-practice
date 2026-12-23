@@ -304,4 +304,4 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 
 ## 排除的書（涉及未成年，不收）
 
-Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）
+Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）、Ananga Ranga（Kalyana Malla，Burton 英譯）
