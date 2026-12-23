@@ -4397,3 +4397,403 @@ syn buck (口語)
 ant —
 ex It costs two {dollars} to use the locker. | 置物櫃要兩塊錢。 | 日常：游泳池
 ex The Aussie {dollar} went down this week. | 這週澳幣貶值了。 | 新聞：財經
+
+@ door
+deck v7-1
+pos n.
+uk dɔːr
+us dɔːr
+zh 門
+en a flat object that you open and close to go in or out
+pre —
+root —
+suf —
+ety 古英文 duru，日耳曼語系本土字，跟德文 Tür 同源。不拆。
+mem next door＝隔壁；answer the door＝去應門。
+col knock on the door | 敲門
+col next door | 隔壁
+col lock the door | 鎖門
+syn entrance; gate
+ant —
+ex Can you get the {door}? Someone's knocking. | 你可以去開門嗎？有人在敲門。 | 日常：家裡
+ex My neighbour next {door} has a big dog. | 我隔壁鄰居養了一隻大狗。 | 日常：鄰居
+
+@ down
+deck v7-1
+pos adv. / prep.
+uk daʊn
+us daʊn
+zh 向下；在下面；沿著
+en towards a lower place; along
+pre —
+root —
+suf —
+ety 古英文 dūne，由 adūne「從山上下來」縮短而來（dūn＝山丘）。日耳曼語系本土字，不拆。
+mem 原本是「從山丘（dūn）下來」。go down the street＝沿著這條街走。
+col sit down | 坐下
+col go down the street | 沿著街走
+col slow down | 放慢
+syn below; along
+ant up
+ex Please sit {down} and wait for your name. | 請坐下等候叫號。 | 日常：診所
+ex The bank is just {down} the road. | 銀行就在這條路下去一點。 | 日常：問路
+
+@ dozen
+deck v7-1
+pos n.
+uk ˈdʌz.ən
+us ˈdʌz.ən
+zh 一打（十二個）
+en a group of twelve
+pre —
+root —
+suf -en | 來自古法文 -aine「一組大約……」
+ety 古法文 dozaine，來自 douze「十二」（拉丁文 duodecim）加上表示「一組」的字尾。13 世紀進入英文。
+mem 法文的 douze（十二）＋一組＝一打。dozens of＝好幾十個。
+col a dozen eggs | 一打蛋
+col half a dozen | 半打（六個）
+col dozens of | 好幾十個
+syn twelve
+ant —
+ex Can I get a {dozen} eggs, please? | 請給我一打蛋。 | 日常：超市
+ex There were {dozens} of backpackers at the hostel. | 青年旅館裡有好幾十個背包客。 | 日常：住宿
+
+@ draw
+deck v7-1
+pos v.
+uk drɔː
+us drɑː
+zh 畫；拉；抽（籤）；吸引
+en to make a picture with a pen or pencil; to pull; to attract
+pre —
+root —
+suf —
+ety 古英文 dragan「拉」，日耳曼語系本土字，跟 drag 同源。三態 draw-drew-drawn。不拆。
+mem 原本是「拉」：拉筆就是畫、拉窗簾 draw the curtains、抽籤 draw lots。
+col draw a picture | 畫圖
+col draw the curtains | 拉窗簾
+col draw a crowd | 吸引人潮
+syn sketch; pull
+ant push
+ex Can you {draw} me a map to the station? | 你可以畫一張去車站的地圖給我嗎？ | 日常：問路
+ex The street band {drew} a big crowd. | 街頭樂團吸引了很多人。 | 日常：逛街
+
+@ dream
+deck v7-1
+pos n. / v.
+uk driːm
+us driːm
+zh 夢；夢想；（動）做夢
+en pictures in your mind while you sleep; something you hope for
+pre —
+root —
+suf —
+ety 古英文 drēam 原意是「歡樂、音樂」，「夢」的意思一般認為受古北歐語 draumr 影響。日耳曼語系本土字，不拆。三態 dreamt 或 dreamed。
+mem dream of / about＝夢到、夢想。a dream job＝夢想的工作。
+col have a dream | 做夢
+col dream job | 夢想的工作
+col dream of doing | 夢想做……
+syn wish; goal
+ant nightmare
+ex I had a weird {dream} last night. | 我昨晚做了一個奇怪的夢。 | 日常：聊天
+ex It's my {dream} to drive around Australia. | 開車環澳是我的夢想。 | 日常：打工度假
+
+@ dress
+deck v7-1
+pos n. / v.
+uk dres
+us dres
+zh 洋裝；服裝；（動）穿衣、包紮
+en a piece of women's clothing; to put on clothes; to clean and cover a wound
+pre —
+root —
+suf —
+ety 古法文 dresser「整理、弄直」，來自通俗拉丁文 *directiare，跟 directus「直的」有關。14 世紀進入英文。不拆。
+mem 原意是「整理好」：穿好衣服、包紮好傷口都是 dress。dress code＝服裝規定。
+col get dressed | 穿好衣服
+col dress code | 服裝規定
+col dress a wound | 包紮傷口
+syn gown; clothe
+ant undress
+ex What's the {dress} code for the job? | 這份工作有服裝規定嗎？ | 工作：面試
+ex Hurry up and get {dressed}! | 快點去換衣服！ | 日常：家裡
+
+@ drink
+deck v7-1
+pos v. / n.
+uk drɪŋk
+us drɪŋk
+zh 喝；喝酒；（名）飲料
+en to take liquid into your mouth and swallow it; a liquid you drink
+pre —
+root —
+suf —
+ety 古英文 drincan，日耳曼語系本土字。三態 drink-drank-drunk。不拆。
+mem 單說 Do you drink? 常是在問「你喝酒嗎？」。grab a drink＝去喝一杯。
+col soft drink | 汽水、無酒精飲料
+col grab a drink | 去喝一杯
+col drink water | 喝水
+syn beverage
+ant —
+ex {Drink} lots of water on hot days. | 天氣熱要多喝水。 | 日常：健康
+ex Do you want to grab a {drink} after work? | 下班要不要去喝一杯？ | 日常：社交
+
+@ drive
+deck v7-1
+pos v. / n.
+uk draɪv
+us draɪv
+zh 開車；駕駛；（名）車程
+en to control a car; a journey in a car
+pre —
+root —
+suf —
+ety 古英文 drīfan「驅趕」，日耳曼語系本土字。三態 drive-drove-driven。不拆。
+mem a two-hour drive＝兩小時車程。drive someone crazy＝把人逼瘋。
+col drive to work | 開車上班
+col a long drive | 很長的車程
+col drive someone home | 開車送某人回家
+syn —
+ant —
+ex It's a three-hour {drive} from Sydney to Canberra. | 從雪梨開車到坎培拉要三小時。 | 日常：旅行
+ex Can you {drive} me to the airport? | 你可以開車送我去機場嗎？ | 日常：交通
+
+@ driver
+deck v7-1
+pos n.
+uk ˈdraɪ.vər
+us ˈdraɪ.vɚ
+zh 司機；駕駛人
+en a person who drives a vehicle
+pre —
+root drive | 古英文 drīfan「驅趕、開」
+suf -er | 「做……的人」
+ety drive 加上表示人的字尾 -er。電腦的「驅動程式」也叫 driver。
+mem drive（開車）＋-er（人）＝司機。driver's licence＝駕照。
+col bus driver | 公車司機
+col driver's licence | 駕照
+col delivery driver | 送貨司機
+syn —
+ant passenger
+ex Say thank you to the bus {driver} when you get off. | 下車時跟公車司機說謝謝。 | 日常：澳洲禮儀
+ex He works as a delivery {driver}. | 他當送貨司機。 | 工作：打工
+
+@ drop
+deck v7-1
+pos v. / n.
+uk drɒp
+us drɑːp
+zh 掉下；放下；（名）一滴；下降
+en to let something fall; to take someone somewhere; a small amount of liquid
+pre —
+root —
+suf —
+ety 古英文 dropa「一滴」，日耳曼語系本土字。名詞「滴」先出現，後來才有動詞「掉落」。不拆。
+mem drop off＝載人到某處放下；drop by＝順道拜訪。
+col drop something | 掉了東西
+col drop someone off | 載某人過去放下
+col a drop in prices | 價格下降
+syn fall; decrease
+ant pick up; rise
+ex Can you {drop} me off at the station? | 你可以載我到車站嗎？ | 日常：交通
+ex Careful, don't {drop} the tray! | 小心，托盤不要掉了！ | 工作：餐廳
+
+@ drum
+deck v7-1
+pos n.
+uk drʌm
+us drʌm
+zh 鼓；圓桶
+en a musical instrument you hit with sticks; a large round container
+pre —
+root —
+suf —
+ety 16 世紀出現，一般認為來自中古荷蘭語 tromme，是模仿鼓聲的擬聲字。不拆。
+mem 擬聲字：「咚咚」聲。oil drum＝油桶。
+col play the drums | 打鼓
+col oil drum | 油桶
+col drum roll | 擊鼓聲
+syn —
+ant —
+ex My housemate plays the {drums} every evening. | 我室友每天晚上都在打鼓。 | 日常：分租
+ex Put the empty oil {drums} behind the shed. | 把空油桶放到工具間後面。 | 工作：農場
+
+@ dry
+deck v7-1
+pos adj. / v.
+uk draɪ
+us draɪ
+zh 乾的；（動）弄乾
+en without water; to remove water from something
+pre —
+root —
+suf —
+ety 古英文 drȳge，日耳曼語系本土字。不拆。
+mem dry humour＝冷面幽默；澳洲很多地方 dry season＝乾季。
+col dry clothes | 晾乾衣服
+col dry season | 乾季
+col dry humour | 冷面幽默
+syn arid
+ant wet
+ex Hang your towel outside to {dry}. | 把毛巾晾在外面曬乾。 | 日常：家裡
+ex It's been very {dry} this summer. | 今年夏天很乾燥。 | 日常：天氣
+
+@ duck
+deck v7-1
+pos n. / v.
+uk dʌk
+us dʌk
+zh 鴨子；（動）低頭閃避
+en a water bird; to lower your head quickly to avoid something
+pre —
+root —
+suf —
+ety 古英文 dūce「鴨」，跟動詞 duck「潛下去、低頭」同一家族（鴨子會把頭潛進水裡）。日耳曼語系本土字，不拆。
+mem 鴨子會把頭潛下去，所以 duck 也是「低頭閃避」。
+col feed the ducks | 餵鴨子
+col roast duck | 烤鴨
+col duck down | 蹲下、低頭
+syn —
+ant —
+ex Kids love feeding the {ducks} at the lake. | 小孩很喜歡在湖邊餵鴨子。 | 日常：公園
+ex {Duck}! The branch is low. | 低頭！樹枝很低。 | 日常：健行
+
+@ during
+deck v7-1
+pos prep.
+uk ˈdjʊə.rɪŋ
+us ˈdʊr.ɪŋ
+zh 在……期間
+en from the beginning to the end of a period; at some point in a period
+pre —
+root dur | 拉丁文 durare「持續」（durus「堅硬的」）
+suf -ing | 現在分詞字尾
+ety 古時候的動詞 dure「持續」（古法文 durer，拉丁文 durare）的現在分詞，後來變成介系詞。
+mem 持續（dur）的那段時間裡。同根：duration、durable、endure。
+col during the day | 白天
+col during the break | 休息時間
+col during the holidays | 假期期間
+syn throughout
+ant —
+ex No phones {during} the exam, please. | 考試期間請不要用手機。 | 日常：學校
+ex I eat lunch {during} my 30-minute break. | 我在 30 分鐘的休息時間吃午餐。 | 工作：排班
+
+@ each
+deck v7-1
+pos det. / pron.
+uk iːtʃ
+us iːtʃ
+zh 每一個；各自
+en every one of two or more things, considered separately
+pre —
+root —
+suf —
+ety 古英文 ǣlc，日耳曼語系本土字。後面接單數名詞和單數動詞。不拆。
+mem each 強調「一個一個分開看」；each other＝互相。
+col each day | 每一天
+col each other | 互相
+col each of us | 我們每個人
+syn every
+ant —
+ex {Each} room has its own bathroom. | 每個房間都有自己的浴室。 | 日常：住宿
+ex We help {each} other with English. | 我們互相幫忙學英文。 | 日常：朋友
+
+@ ear
+deck v7-1
+pos n.
+uk ɪər
+us ɪr
+zh 耳朵；聽力
+en the part of the body you hear with
+pre —
+root —
+suf —
+ety 古英文 ēare，日耳曼語系本土字，跟德文 Ohr 同源。不拆。
+mem play it by ear＝見機行事（原本是不看譜、憑耳朵彈）。
+col ear infection | 耳朵發炎
+col play it by ear | 見機行事
+col all ears | 洗耳恭聽
+syn —
+ant —
+ex I've got an {ear} infection, so I can't swim. | 我耳朵發炎，所以不能游泳。 | 日常：看醫生
+ex We don't have a plan yet. Let's play it by {ear}. | 我們還沒有計畫，就見機行事吧。 | 日常：旅行
+
+@ early
+deck v7-1
+pos adj. / adv.
+uk ˈɜː.li
+us ˈɝː.li
+zh 早的；提早地
+en near the beginning of a period; before the usual time
+pre —
+root —
+suf -ly | 古英文 -līce
+ety 古英文 ǣrlīce＝ǣr「之前、早」＋-līce。跟 ere（在……之前）同源。日耳曼語系本土字。
+mem early bird＝早起的人。in the early morning＝一大清早。
+col early morning | 清晨
+col early bird | 早起的人
+col too early | 太早
+syn soon
+ant late
+ex I start work {early} at the bakery. | 我在麵包店很早就要上班。 | 工作：排班
+ex Book {early} for the cheapest tickets. | 早點訂票最便宜。 | 日常：旅行
+
+@ earth
+deck v7-1
+pos n.
+uk ɜːθ
+us ɝːθ
+zh 地球；土地；泥土
+en the planet we live on; soil
+pre —
+root —
+suf —
+ety 古英文 eorþe，日耳曼語系本土字，跟德文 Erde 同源。不拆。
+mem 星球名稱常寫 Earth；what on earth...?＝到底是什麼……？
+col on Earth | 在地球上
+col what on earth | 到底
+col down to earth | 務實的、平易近人的
+syn world; soil
+ant sky
+ex What on {earth} is that smell? | 那到底是什麼味道？ | 日常：分租
+ex Our boss is very down to {earth}. | 我們老闆很平易近人。 | 工作：同事
+
+@ east
+deck v7-1
+pos n. / adj. / adv.
+uk iːst
+us iːst
+zh 東方；東邊的
+en the direction where the sun rises
+pre —
+root —
+suf —
+ety 古英文 ēast，日耳曼語系本土字，跟表示「黎明」的古字根有關（太陽從東邊升起）。不拆。
+mem 太陽升起的方向。the East Coast＝澳洲東岸（雪梨、布里斯本）。
+col the east coast | 東岸
+col face east | 朝東
+col the Middle East | 中東
+syn —
+ant west
+ex Most backpackers travel along the {east} coast. | 大部分背包客都沿著東岸旅行。 | 日常：打工度假
+ex The bedroom faces {east}, so it's sunny in the morning. | 臥室朝東，所以早上很有陽光。 | 日常：租屋
+
+@ easy
+deck v7-1
+pos adj.
+uk ˈiː.zi
+us ˈiː.zi
+zh 容易的；輕鬆的
+en not difficult; relaxed
+pre —
+root eas | 古法文 aise「舒適」
+suf -y | 形容詞字尾
+ety 古法文 aisie「舒服的」，是 aisier「使舒服」的過去分詞，來自 aise「舒適、自在」，再往前的來源不明。名詞 ease。
+mem take it easy＝放輕鬆。easy-going＝隨和的。
+col easy to use | 容易使用
+col take it easy | 放輕鬆
+col easy-going | 隨和的
+syn simple
+ant difficult; hard
+ex This job is {easy} to learn. | 這份工作很容易學。 | 工作：新工作
+ex Take it {easy} — you don't have to finish today. | 放輕鬆，你不用今天做完。 | 工作：同事
