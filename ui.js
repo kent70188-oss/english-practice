@@ -196,9 +196,16 @@ let noVoiceWarned = false;
 let wordAudio = null;
 let wordPlayer = null;
 fetch('data/words/index.json').then((r) => (r.ok ? r.json() : null)).then((j) => (wordAudio = j)).catch(() => {});
-// 考古題例句的 AI 語音（美國腔女聲，GitHub 自動錄好放在 data/exsay/）；編號算法要跟 tools/web_ex_audio.py 一樣
+// 考古題例句的 AI 語音（美國腔女聲，GitHub 自動錄好放在音檔倉庫的 exsay/）；編號算法要跟 tools/web_ex_audio.py 一樣
 let exAudio = null;
-fetch('data/exsay/index.json').then((r) => (r.ok ? r.json() : null)).then((j) => (exAudio = j ? new Set(j) : null)).catch(() => {});
+// 音檔放在另一個倉庫 english-practice-media（網址開頭一樣，算同一個網站）；那邊讀不到才讀 data/
+let exBase = 'data/';
+(async () => {
+  for (const base of window.EP_WEB ? ['../english-practice-media/', 'data/'] : []) {
+    const j = await fetch(base + 'exsay/index.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (Array.isArray(j)) return void ((exBase = base), (exAudio = new Set(j)));
+  }
+})();
 export function exId(s) {
   let h = 0xcbf29ce484222325n;
   for (const b of new TextEncoder().encode(s)) h = ((h ^ BigInt(b)) * 0x100000001b3n) & 0xffffffffffffffffn;
@@ -222,7 +229,7 @@ function playEx(t, rate) {
   const id = exId(t);
   if (!exAudio.has(id)) return false;
   try {
-    playClip(`data/exsay/${id}.mp3`, rate).catch(() => speakTts(t, {}, rate));
+    playClip(`${exBase}exsay/${id}.mp3`, rate).catch(() => speakTts(t, {}, rate));
     return true;
   } catch {
     return false;

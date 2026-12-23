@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.9.0（手機版 12/23 12:23 更新）';
+const VERSION = '3.9.0（手機版 12/23 13:32 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -40,6 +40,13 @@ const write = (k, v) => {
 const NO = (what) => Promise.reject(new Error(`手機版沒有「${what}」，請用電腦版。`));
 const cacheJ = new Map();
 // 壓縮過的資料（字典、單字例句：path.gz）。舊手機（iOS 16.4 以前）沒有內建解壓縮，用下面的 inflate
+const MEDIA = '../english-practice-media/'; // 音檔倉庫（考卷聽力、例句語音），網址開頭一樣，算同一個網站
+let movedList = null;
+async function mediaMoved() { // 哪些聽力音檔已經搬到音檔倉庫；剛抓到、還沒搬過去的新考卷先從 data/ 讀
+  if (movedList) return movedList;
+  const j = await fetch(MEDIA + 'media/index.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  return Array.isArray(j) ? (movedList = new Set(j)) : null;
+}
 async function getGz(url) {
   const r = await fetch(url + '.gz').catch(() => null);
   if (!r?.ok) return fetch(url); // 還沒換成壓縮檔，或沒網路時手機裡存的是以前那份
@@ -506,7 +513,8 @@ const api = {
     }
     const m = await getJSON(`papers/${id}/meta.json`);
     const [paper, answer] = await Promise.all([getBytes(`papers/${id}/paper.pdf`), m.hasAnswer ? getBytes(`papers/${id}/answer.pdf`) : null]);
-    const meta = { ...m.meta, audio: (m.meta.audio || []).map((a) => DATA + a) };
+    const moved = m.meta.audio?.length ? await mediaMoved() : null;
+    const meta = { ...m.meta, audio: (m.meta.audio || []).map((a) => (moved?.has(a) ? MEDIA : DATA) + a) };
     return { meta, paper, answer: m.hasAnswer ? answer : null, manualKey: m.manualKey || null, explanations: {}, youtube: null, web: null };
   },
   loadSchoolExplain: async () => null,

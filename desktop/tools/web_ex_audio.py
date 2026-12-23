@@ -65,7 +65,8 @@ def sentences(data):
 def main():
     data = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else 'data')
     minutes = float(sys.argv[sys.argv.index('--minutes') + 1]) if '--minutes' in sys.argv else 50
-    out = data / 'exsay'
+    # 錄音放在音檔倉庫 english-practice-media（主倉庫網站空間不夠）：那邊的自動工作用 --out 指定資料夾
+    out = pathlib.Path(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else data / 'exsay'
     out.mkdir(parents=True, exist_ok=True)
     idx_p = out / 'index.json'
     done = set(json.loads(idx_p.read_text())) if idx_p.exists() else set()

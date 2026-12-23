@@ -48,7 +48,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (url.origin !== location.origin) return;
-  const isData = url.pathname.includes('/data/');
+  const isData = /\/data\/|\/english-practice-media\//.test(url.pathname);
   const saved = async () => (await caches.match(req)) || (await caches.match(req, { ignoreSearch: true }));
   if (req.headers.has('x-ep-off')) return void e.respondWith(fetch(req.url, { cache: 'no-cache' })); // 離線下載自己會存，這裡不要再存一份（以前每個檔案都占兩倍空間）
   const net = fetch(req, { cache: 'no-cache' }) // 每次都問一下網站有沒有新版（沒變就很快），更新後馬上看得到

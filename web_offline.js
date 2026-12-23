@@ -4,7 +4,8 @@ const OFF = 'ep-offline';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const mb = (n) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(n / 1e6))} MB`);
-const dataUrl = (f) => new URL('data/' + f.split('/').map(encodeURIComponent).join('/'), location.href).href;
+const MEDIA = '../english-practice-media/'; // 音檔倉庫（例句語音、考卷聽力）
+const dataUrl = (f) => new URL(f.split('/').map(encodeURIComponent).join('/'), location.href).href;
 
 let manifest = null;
 const job = { pack: null, stop: false, done: 0, total: 0, fail: 0 };
@@ -13,7 +14,9 @@ async function loadManifest() {
   if (manifest) return manifest;
   const r = await fetch('data/offline.json', { cache: 'no-cache' });
   if (!r.ok) throw new Error('讀不到離線清單');
-  return (manifest = await r.json());
+  const m = await r.json();
+  for (const p of m.packs) p.files = p.files.map((f) => (p.base || 'data/') + f); // 從這裡開始都是完整的相對路徑
+  return (manifest = m);
 }
 // 手機裡已經存了哪些檔案：iPhone 上 caches.keys() 幾千個檔案要好幾秒，只讀一次，之後自己記
 let haveCache = null;
@@ -39,11 +42,19 @@ async function tidy(m) {
   const files = m.packs.flatMap((p) => p.files);
   if (files.length < 500 || !m.packs.every((p) => p.sizes?.length === p.files.length)) return; // 清單不完整就不動
   const want = new Map(m.packs.flatMap((p) => p.files.map((f, i) => [dataUrl(f), p.sizes[i]])));
-  const root = new URL('data/', location.href).href;
+  const root = new URL('data/', location.href).href, far = new URL(MEDIA, location.href).href;
   const c = await caches.open(OFF), have = await haveSet(), sz = await sizeMap();
   const seen = await caches.open('ep-data');
   for (const r of await seen.keys()) if (have.has(r.url.split('?')[0])) await seen.delete(r);
-  for (const u of [...have]) if (u.startsWith(root) && !want.has(u)) await c.delete(u), have.delete(u), delete sz[u];
+  // 音檔搬到另一個倉庫了：手機裡已經有的直接換成新網址，不用重新下載
+  for (const u of [...have]) {
+    const to = far + u.slice(root.length);
+    if (!/^(exsay|media)\//.test(u.startsWith(root) ? u.slice(root.length) : '') || want.has(u) || !want.has(to)) continue;
+    const r = have.has(to) ? null : await c.match(u);
+    if (r) await c.put(to, r), have.add(to), sz[u] != null && (sz[to] = sz[u]);
+    await c.delete(u), have.delete(u), delete sz[u];
+  }
+  for (const u of [...have]) if ((u.startsWith(root) || u.startsWith(far)) && !want.has(u)) await c.delete(u), have.delete(u), delete sz[u];
   let n = 0;
   for (const u of have) {
     if (!want.has(u) || sz[u] != null) continue;
