@@ -164,6 +164,41 @@ export async function deleteMy(id) {
   await listMy();
   fire();
 }
+// ---------- 備份 ----------
+// 每本 { b: 書的資料, ch: [每一章] }；備份檔和雲端備份共用（tools/web.js、cloud.js）
+export async function dumpBooks() {
+  const out = [];
+  for (const b of await listMy()) out.push({ b, ch: await Promise.all(b.chapters.map((c) => idbGetCh(`${b.id}/${c.n}`))) });
+  return out.filter((x) => x.ch.length && x.ch.every((c) => Array.isArray(c?.lines)));
+}
+// 還原：手機上沒有的書加回來；已經有的只補上還沒翻的句子和校正，不會被比較舊的備份蓋掉。回傳加回來幾本
+export async function restoreBooks(list) {
+  const str = (x) => (typeof x === 'string' ? x : ''), have = new Map((await listMy()).map((b) => [b.id, b]));
+  let n = 0;
+  for (const x of Array.isArray(list) ? list : []) {
+    const b = x?.b;
+    if (!/^my-[\w-]+$/.test(b?.id) || !Array.isArray(x.ch) || !x.ch.length || !x.ch.every((c) => Array.isArray(c?.lines))) continue;
+    const old = have.get(b.id);
+    if (old) {
+      const zh = new Map();
+      for (const c of x.ch) for (const l of c.lines) if (str(l?.zh) && (!zh.has(l.en) || l.fixed)) zh.set(l.en, l);
+      for (const c of old.chapters) {
+        const d = await modify('ch', `${b.id}/${c.n}`, (y) => y.lines.forEach((l) => { const o = zh.get(l.en); if (o && !l.fixed && (o.fixed || !l.zh)) { l.zh = o.zh; delete l.fail; if (o.fixed) l.fixed = true; } }));
+        if (d) await setDone(b.id, c.n, d);
+      }
+      continue;
+    }
+    const chs = x.ch.map((c) => ({ title: str(c.title), zh_title: str(c.zh_title), lines: c.lines.filter((l) => str(l?.en)).map((l) => ({ en: l.en, zh: str(l.zh), ...(l.para ? { para: true } : {}), ...(l.fixed ? { fixed: true } : {}) })) }));
+    try {
+      await tx('ch', 'readwrite', (s) => chs.forEach((c, i) => s.put(c, `${b.id}/${i + 1}`)));
+      await idbPutBook({ ...b, my: true, title: str(b.title), zh: str(b.zh) || str(b.title), author: str(b.author), desc: str(b.desc), names: Array.isArray(b.names) ? b.names : [], sig: sigOf(chs), chapters: chMeta(chs) });
+      n++;
+    } catch { throw new Error(`空間不夠，「${str(b.zh)}」沒有加回來`); }
+  }
+  await listMy();
+  fire();
+  return n;
+}
 // 改書名、作者。用檔名當標題的章節（例如「0327725（2）」）跟著改；章節內容、翻譯、讀到哪裡都不動
 export async function renameMy(id, name, author) {
   const zh = name.replace(/\s+/g, ' ').trim().slice(0, 120);

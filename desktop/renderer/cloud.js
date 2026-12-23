@@ -1,5 +1,6 @@
 // 雲端備份（GitHub 私人倉庫）：手機版和電腦版共用
 // 設定（倉庫、權杖）只存在這台裝置，不會放進備份檔；備份檔放在倉庫的 backups/ 資料夾，一天一個（手機、電腦分開），保留最近 60 個
+// 匯入的書很大：不放進每天的備份，一本一個檔放在 books/（只留最新的），內容有變才重傳；備份檔裡的 bookIds 記著有哪幾本
 const API = 'https://api.github.com';
 const KEEP_FILES = 60;
 const DAY = 86400000;
@@ -49,8 +50,24 @@ export function makeCloud(o) {
     if (r.status === 404) return [];
     return (await r.json()).filter((f) => f.type === 'file' && f.name.endsWith('.json')).sort((a, b) => b.name.localeCompare(a.name));
   }
+  const bookPath = (cfg, id) => `${repoPath(cfg)}/contents/books/${encodeURIComponent(id)}.json`;
+  const hash = (s) => { let a = 0x811c9dc5, b = 5381; for (let i = 0; i < s.length; i++) { const k = s.charCodeAt(i); a = Math.imul(a ^ k, 16777619); b = (Math.imul(b, 33) + k) | 0; } return `${s.length}-${(a >>> 0).toString(36)}-${(b >>> 0).toString(36)}`; };
+  async function uploadBooks(cfg, books) {
+    const sent = cfg.books?.repo === cfg.repo ? cfg.books : { repo: cfg.repo };
+    let shas = null;
+    for (const x of books) {
+      const s = JSON.stringify(x), h = hash(s), id = x.b.id;
+      if (sent[id] === h) continue;
+      if (!shas) { const r = await gh(cfg, `${repoPath(cfg)}/contents/books`, { allow404: true }); shas = r.status === 404 ? {} : Object.fromEntries((await r.json()).map((f) => [f.name, f.sha])); }
+      await gh(cfg, bookPath(cfg, id), { method: 'PUT', body: JSON.stringify({ message: `備份書籍 ${id}`, content: toB64(s), sha: shas[`${id}.json`] }) });
+      sent[id] = h;
+      cfg.books = sent;
+      await o.saveCfg(cfg); // 傳到一半斷線，下次從沒傳的那本接著傳
+    }
+  }
   async function upload(cfg) {
-    const data = await o.getData();
+    const { books = [], ...data } = await o.getData();
+    if (o.books) { await uploadBooks(cfg, books); data.bookIds = books.map((x) => x.b.id); }
     const name = `英文練習備份_${ymd()}_${o.device === 'pc' ? '電腦' : '手機'}.json`;
     const cur = await gh(cfg, filePath(cfg, name), { allow404: true });
     const sha = cur.status === 404 ? undefined : (await cur.json()).sha;
@@ -67,7 +84,12 @@ export function makeCloud(o) {
   }
   async function download(cfg, name) {
     const r = await gh(cfg, filePath(cfg, name), { raw: true });
-    return JSON.parse(await r.text());
+    const data = JSON.parse(await r.text());
+    if (o.books && Array.isArray(data.bookIds)) {
+      data.books = [];
+      for (const id of data.bookIds) { const f = await gh(cfg, bookPath(cfg, id), { raw: true, allow404: true }); if (f.status !== 404) data.books.push(JSON.parse(await f.text())); }
+    }
+    return data;
   }
   // 每天第一次打開：超過 20 小時沒備份就自動備份（失敗不打擾，下次再試，設定頁會顯示原因）
   async function auto() {
@@ -87,7 +109,7 @@ export function makeCloud(o) {
         ${cfg.err ? `<p class="cloud-err">上次自動備份失敗：${esc(cfg.err)}</p>` : ''}
         <div class="bk-btns"><button class="btn accent" data-cloud="up">立即備份</button><button class="btn" data-cloud="list">從雲端還原</button><button class="btn subtle" data-cloud="off">更改設定</button></div>
         <div class="cloud-list"></div>`
-      : `<p>設定一次，之後每天第一次打開會自動把備份存到你的 GitHub 私人倉庫，不佔空間；換手機或電腦也能從這裡還原。</p>
+      : `<p>設定一次，之後每天第一次打開會自動把備份（${o.books ? '含匯入的書' : '學習紀錄'}）存到你的 GitHub 私人倉庫，不佔空間；換手機或電腦也能從這裡還原。</p>
         <ol class="cloud-steps"><li>到 <a href="https://github.com/new" data-open="https://github.com/new">github.com/new</a> 建一個 <b>Private（私人）</b>倉庫，例如 english-practice-backup</li>
         <li>到 <a href="https://github.com/settings/personal-access-tokens/new" data-open="https://github.com/settings/personal-access-tokens/new">產生權杖</a>：Repository access 選「Only select repositories」→ 這個倉庫；Permissions 的 Contents 選「Read and write」</li>
         <li>把倉庫名稱和權杖填在下面</li></ol>
@@ -136,7 +158,7 @@ export function makeCloud(o) {
         }
         if (act === 'get') {
           const name = b.dataset.name;
-          if (!confirm(`要用雲端的「${name}」取代這台裝置現在的紀錄嗎？\n（成績、錯題、單字進度、聽到哪裡都會換成備份裡的）`)) return;
+          if (!confirm(`要用雲端的「${name}」取代這台裝置現在的紀錄嗎？\n（成績、錯題、單字進度、聽到哪裡都會換成備份裡的${o.books ? '；備份裡的書會加回來，現有的書不會刪掉' : ''}）`)) return;
           msg('下載中…');
           const data = await download(cfg, name);
           if (data?.app !== 'english-practice') throw new Error('這不是英文練習的備份檔');

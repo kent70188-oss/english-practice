@@ -1,6 +1,7 @@
 // 手機版的小調整（不改電腦版程式）
 import { makeCloud } from './cloud.js';
 import { logAuto } from './updates.js';
+import { dumpBooks, restoreBooks } from './mybooks.js';
 import './web_offline.js';
 const $ = (s, r = document) => r.querySelector(s);
 const mobile = () => matchMedia('(max-width: 760px)').matches;
@@ -249,13 +250,19 @@ function idbPut(key, v) {
 async function buildBackup() {
   const ls = {};
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (KEEP(k)) ls[k] = localStorage.getItem(k); }
-  return { app: 'english-practice', version: 1, at: new Date().toISOString(), ls, files: await idbAll() };
+  return { app: 'english-practice', version: 1, at: new Date().toISOString(), ls, files: await idbAll(), books: await dumpBooks() };
 }
 async function applyBackup(data) {
   const before = Object.fromEntries(Object.keys(localStorage).map((k) => [k, localStorage.getItem(k)]));
   try {
     for (const k of Object.keys(localStorage)) if (KEEP(k) || /^(ep-translations|ep-dict-online|ep-zh-)/.test(k)) localStorage.removeItem(k);
     for (const [k, v] of Object.entries(data.ls)) if (KEEP(k)) localStorage.setItem(k, v);
+    // 備份裡沒有、但這支手機有的書：讀到哪裡、看過的章不要跟著不見
+    for (const [k, mine] of [['ep-books', /^my-/], ['ep-seen', /^bk:my-/]]) {
+      const was = JSON.parse(before[k] || '{}'), now = JSON.parse(localStorage.getItem(k) || '{}');
+      for (const i of Object.keys(was)) if (mine.test(i) && !(i in now)) now[i] = was[i];
+      localStorage.setItem(k, JSON.stringify(now));
+    }
   } catch {
     // 存不下：退回原本的紀錄，不要留下只還原一半的資料
     localStorage.clear();
@@ -263,7 +270,9 @@ async function applyBackup(data) {
     throw new Error('手機空間不夠，沒有還原；原本的紀錄都還在。');
   }
   for (const [k, v] of data.files || []) await idbPut(k, v);
-  alert('還原好了，畫面會重新整理。');
+  let more = '';
+  try { const n = await restoreBooks(data.books); if (n) more = `匯入的書加回 ${n} 本。`; } catch (e) { more = e.message + '。'; }
+  alert(`還原好了。${more}畫面會重新整理。`);
   location.reload();
 }
 async function exportBackup() {
@@ -290,7 +299,7 @@ async function importBackup(f) {
   try { data = JSON.parse(await f.text()); } catch { return alert('這不是英文練習的備份檔'); }
   if (data?.app !== 'english-practice' || !data.ls) return alert('這不是英文練習的備份檔');
   const when = new Date(data.at).toLocaleString('zh-TW');
-  if (!confirm(`要用 ${when} 的備份取代這支手機現在的紀錄嗎？（錯題、單字進度、成績、設定都會換成備份裡的）`)) return;
+  if (!confirm(`要用 ${when} 的備份取代這支手機現在的紀錄嗎？（錯題、單字進度、成績、設定都會換成備份裡的；備份裡的書會加回來，手機上現有的書不會刪掉）`)) return;
   try { await applyBackup(data); } catch (e) { alert(e.message); }
 }
 // 雲端備份（GitHub 私人倉庫）：設定存在 gh-backup（不會放進備份檔）
@@ -300,6 +309,7 @@ const cloud = makeCloud({
   saveCfg: async (c) => { try { localStorage.setItem('gh-backup', JSON.stringify(c)); if (c.last) localStorage.setItem('bk-last', c.last); } catch {} },
   getData: buildBackup,
   restore: applyBackup,
+  books: true,
 });
 setTimeout(() => cloud.auto(), 6000);
 function addBackupUi() {
@@ -308,7 +318,7 @@ function addBackupUi() {
   const row = document.createElement('div');
   row.className = 'setting';
   row.id = 'bk-row';
-  row.innerHTML = `<div><b>備份／換手機</b><p>${(() => { try { return JSON.parse(localStorage.getItem('gh-backup') || '{}').token; } catch { return ''; } })() ? '每天會自動備份到雲端（GitHub）。' : '紀錄只存在這支手機。'}更新 App 只要往上滑掉再打開，<b>不要刪除主畫面圖示</b>（會連紀錄一起刪掉）。</p></div>
+  row.innerHTML = `<div><b>備份／換手機</b><p>${(() => { try { return JSON.parse(localStorage.getItem('gh-backup') || '{}').token; } catch { return ''; } })() ? '每天會自動備份到雲端（GitHub）。' : '紀錄只存在這支手機。'}進度、錯題、匯入的考卷和書（含翻譯）都會備份。更新 App 只要往上滑掉再打開，<b>不要刪除主畫面圖示</b>（會連紀錄一起刪掉）。</p></div>
     <div class="bk-btns"><button class="btn accent" id="bk-out">匯出備份</button><label class="btn" for="bk-in">匯入備份</label><input type="file" id="bk-in" accept="application/json,.json" hidden></div>`;
   list.prepend(row);
   const cb = document.createElement('div');
