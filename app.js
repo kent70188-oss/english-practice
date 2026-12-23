@@ -33,7 +33,7 @@ import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
 import { weekReport } from './v7000.js';
 import { renderSpace, homeNewsCard, wsToday, wsStart } from './wordspace.js';
-import { initMyBooks, isMy, listMy, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate, translateFirst, redoChapter, bookNames, saveNames, myBusy, exportBook } from './mybooks.js';
+import { initMyBooks, isMy, listMy, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate, translateFirst, redoChapter, bookNames, saveNames, myBusy, exportBook, renameMy } from './mybooks.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
 const PDF_OPTS = {
@@ -1189,8 +1189,8 @@ async function renderBooks(box, chips) {
   } else if (!BK.ch) {
     const b = BK.book;
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← 書目</button></div>
-      <h2 class="bk-h">${esc(b.zh)}<small>${esc(b.title)}｜${esc(b.author)}</small></h2><p class="muted">${esc(b.desc)}</p>
-      ${b.my ? `<div class="infobar"><span class="ic">📥</span>自動翻譯進度 ${bookZh(b)}%${bookZh(b) < 100 ? (!navigator.onLine ? '（沒有網路，連上網路後會繼續翻）' : myBusy() ? '（翻譯服務忙碌中，等一下會自動再試）' : '（打開 App 時會在背景繼續翻，正在讀的那一章先翻）') : ''}。中文是機器翻譯，點句子打開中文後，可以按「修改翻譯」自己校正。</div><button class="btn subtle sm" data-bknames>👤 人名對照（統一譯名）</button> ${window.EP_WEB ? '<button class="btn subtle sm" data-bkexport>⬇ 匯出這本書</button> ' : ''}<button class="btn subtle sm" data-bkdel>🗑 刪除這本書</button><div id="bk-names"></div>` : ''}
+      <h2 class="bk-h">${esc(b.zh)}<small>${b.my && b.title === b.zh ? '' : `${esc(b.title)}｜`}${esc(b.author)}</small></h2><p class="muted">${esc(b.desc)}</p>
+      ${b.my ? `<div class="infobar"><span class="ic">📥</span>自動翻譯進度 ${bookZh(b)}%${bookZh(b) < 100 ? (!navigator.onLine ? '（沒有網路，連上網路後會繼續翻）' : myBusy() ? '（翻譯服務忙碌中，等一下會自動再試）' : '（打開 App 時會在背景繼續翻，正在讀的那一章先翻）') : ''}。中文是機器翻譯，點句子打開中文後，可以按「修改翻譯」自己校正。</div><button class="btn subtle sm" data-bkrename>✏️ 改書名</button> <button class="btn subtle sm" data-bknames>👤 人名對照（統一譯名）</button> ${window.EP_WEB ? '<button class="btn subtle sm" data-bkexport>⬇ 匯出這本書</button> ' : ''}<button class="btn subtle sm" data-bkdel>🗑 刪除這本書</button><div id="bk-names"></div>` : ''}
       <button class="btn subtle sm bk-fav${bkFavs().includes(b.id) ? ' on' : ''}" data-bkfav aria-pressed="${bkFavs().includes(b.id)}">${bkFavs().includes(b.id) ? '★ 已放進我的書架' : '☆ 放進我的書架'}</button>
       ${(() => {
         const at = pos[b.id], c = at?.ch && b.chapters.find((x) => x.n === at.ch);
@@ -1379,10 +1379,26 @@ async function bookClick(e) {
     try { await window.EP_SAVE_FILE(await exportBook(BK.book.id)); } catch (err) { toastError('匯出失敗：' + errMsg(err)); }
     return;
   }
+  if (e.target.closest('[data-bkrename]')) {
+    const box = $('#bk-names'), b = BK.book;
+    if ($('#bk-newname')) { box.innerHTML = ''; return; }
+    box.innerHTML = `<form class="bk-rename"><label>書名<input id="bk-newname" maxlength="120" autocomplete="off" value="${esc(b.zh)}"></label><label>作者（可以不填）<input id="bk-newauthor" maxlength="80" autocomplete="off" value="${b.author === '自己上傳' ? '' : esc(b.author)}"></label><div class="bk-rename-act"><button class="btn primary">儲存</button><button class="btn subtle" type="button" data-bkrenamex>取消</button></div></form>`;
+    box.firstChild.onsubmit = async (ev) => {
+      ev.preventDefault();
+      try { await renameMy(b.id, $('#bk-newname').value, $('#bk-newauthor').value); } catch (err) { toastError('改名失敗：' + errMsg(err)); return; }
+      if (BK.book?.id === b.id) BK.book = myCached().find((x) => x.id === b.id) || BK.book;
+      if (!$('#view-read').classList.contains('hidden')) renderRead();
+      setStatus('書名改好了');
+    };
+    $('#bk-newname').focus();
+    $('#bk-newname').select();
+    return;
+  }
+  if (e.target.closest('[data-bkrenamex]')) { $('#bk-names').innerHTML = ''; return; }
   const nb = e.target.closest('[data-bknames]');
   if (nb) {
     const box = $('#bk-names'), id = BK.book.id;
-    if (box.childElementCount) { box.innerHTML = ''; return; }
+    if (box.childElementCount && !$('#bk-newname')) { box.innerHTML = ''; return; }
     box.innerHTML = '<p class="muted">找書裡的人名中…</p>';
     const list = await bookNames(id).catch(() => []);
     if (BK.book?.id === id && $('#bk-names')) $('#bk-names').innerHTML = bkNamesHtml(list);

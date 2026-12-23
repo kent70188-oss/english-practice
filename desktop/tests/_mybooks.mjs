@@ -52,10 +52,21 @@ await page.evaluate(() => document.querySelector('[data-tab="settings"]').click(
 const ep = await page.evaluate(() => document.querySelector('#read-body')?.innerText.match(/Epub Tale[\s\S]{0,80}/)?.[0]);
 const epCh = await page.evaluate(() => document.querySelectorAll('[data-bkch]').length);
 console.log('epub', ep, epCh);
+// 改書名、作者：重新打開還在，章節和翻譯不變；空白不能存
+await page.evaluate(() => document.querySelector('[data-bkrename]').click()); await page.waitForTimeout(200);
+if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+await page.fill('#bk-newname', '  '); await page.evaluate(() => document.querySelector('.bk-rename').requestSubmit()); await page.waitForTimeout(400);
+const blankKept = await page.evaluate(() => !!document.querySelector('#bk-newname'));
+await page.fill('#bk-newname', '狐狸 & <農夫>'); await page.fill('#bk-newauthor', '安'); await page.evaluate(() => document.querySelector('.bk-rename').requestSubmit()); await page.waitForTimeout(700);
+const rn = await page.evaluate(() => ({ h: document.querySelector('.bk-h').innerText, ch: document.querySelectorAll('[data-bkch]').length }));
+await page.reload(); await page.waitForTimeout(2500); await page.evaluate(() => document.querySelector('[data-tab="read"]').click()); await page.waitForTimeout(1500);
+const rnList = await page.evaluate(() => { const x = [...document.querySelectorAll('[data-bk]')].find((x) => /狐狸 & <農夫>/.test(x.textContent)); x?.click(); return !!x; }); await page.waitForTimeout(700);
+const renamed = blankKept && /狐狸 & <農夫>/.test(rn.h) && /安/.test(rn.h) && !/Epub Tale/.test(rn.h) && rn.ch === 2 && rnList && (await page.evaluate(() => document.querySelectorAll('[data-bkch]').length)) === 2;
+console.log('改書名', renamed, rn, rnList, blankKept);
 // 刪除
 page.on('dialog', (d) => d.accept());
 await page.evaluate(() => document.querySelector('[data-bkdel]').click()); await page.waitForTimeout(800);
 console.log({ hasBtn, info, calls, lines, zh0, zh1, listed });
-const ok = hasBtn && lines.length >= 3 && /Mr\. Brown lived/.test(lines[0]) && /譯/.test(zh0) && /布朗先生/.test(zh1) && listed && epCh === 2 && !errs.length;
+const ok = hasBtn && lines.length >= 3 && /Mr\. Brown lived/.test(lines[0]) && /譯/.test(zh0) && /布朗先生/.test(zh1) && listed && epCh === 2 && renamed && !errs.length;
 console.log(ok ? 'OK' : 'NG', errs);
 await b.close(); server.close();

@@ -69,6 +69,21 @@ export async function deleteMy(id) {
   await listMy();
   fire();
 }
+// 改書名、作者。用檔名當標題的章節（例如「0327725（2）」）跟著改；章節內容、翻譯、讀到哪裡都不動
+export async function renameMy(id, name, author) {
+  const zh = name.replace(/\s+/g, ' ').trim().slice(0, 120);
+  if (!zh) throw new Error('書名不能空白');
+  await modify('books', id, (b) => {
+    const olds = [b.title, b.zh].filter(Boolean);
+    const swap = (t) => { for (const o of olds) if (t?.startsWith(o) && /^(（\d+）)?$/.test(t.slice(o.length))) return zh + t.slice(o.length); return t; };
+    b.chapters.forEach((c) => { c.title = swap(c.title); c.zh_title = swap(c.zh_title); });
+    b.title = b.zh = zh;
+    b.author = author.replace(/\s+/g, ' ').trim().slice(0, 80) || '自己上傳';
+    b.renamed = true;
+  });
+  await listMy();
+  fire();
+}
 const fire = (detail) => window.dispatchEvent(new CustomEvent('ep-mybooks', { detail }));
 
 export async function importFile(file, onStep = () => {}) {
@@ -127,7 +142,7 @@ async function importTranslated(file) {
     });
   }
   const names = (Array.isArray(j.names) ? j.names : []).filter((n) => str(n?.en) && str(n.zh)).map((n) => ({ en: n.en, zh: n.zh, n: 0, alt: (Array.isArray(n.alt) ? n.alt : []).filter(str) }));
-  await saveBook({ id, title: str(j.title) || file.name, author: str(j.author), names, titled: chs.every((c) => c.zh_title), desc: '從翻譯檔匯入的書。只存在這台裝置；讀的時候點句子可以自己修改。' }, chs);
+  await saveBook({ id, title: str(j.title) || file.name, author: str(j.author), names, titled: chs.every((c) => c.zh_title), desc: '從翻譯檔匯入的書。只存在這台裝置；讀的時候點句子可以自己修改。', ...(old?.renamed ? { title: old.title, author: old.author, renamed: true } : {}) }, chs); // 自己改過的書名，更新時保留
   return id;
 }
 
