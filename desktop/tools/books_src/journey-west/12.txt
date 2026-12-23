@@ -320,7 +320,22 @@ A poem says: || 詩曰：
 (Poem) All grudges and sins are wiped away; the lonely souls all leave hell. || 冤孽盡消除，孤魂皆出獄。
 
 (Poem) May our land be kept safe, at peace, and blessed in every way forever. || 願保我邦家，清平萬咸福。
-註: 本書所據的底本在這裡少了一段：維基文庫本還有太宗勉勵眾僧、駕回宮中，以及一首寫傍晚景色的詩，本書照底本略過。
+註: 以下一段古騰堡底本缺漏，依維基文庫本補譯。
+When Taizong had read it, he was filled with joy and said to the monks, "Hold firm to your sincere hearts, and never be careless in the Buddha's work. || 太宗看了，滿心歡喜，對眾僧道：「汝等秉立丹衷，切休怠慢佛事。
+註: 丹衷：赤誠的心。
+When the work is finished and complete, each of you will receive your share of blessing. I will reward you richly, and your labor will not be in vain." || 待後功成完備，各各福有所歸，朕當重賞，決不空勞。」
+All twelve hundred monks bowed their heads to the ground together and thanked him. || 那一千二百僧，一齊頓首稱謝。
+When that day's three vegetarian offerings were over, the Tang emperor returned to the palace. || 當日三齋已畢，唐王駕回。
+註: 三齋：一天裡的三次齋供（供佛、齋僧的素食）；一說指當天的三場齋事。駕回：皇帝的車駕回宮。
+At the main assembly on the seventh day, he would be invited again to offer incense. || 待七日正會，復請拈香。 || 等到第七天的正式大會，再請他來拈香。
+By then it was getting dark, and all the officials withdrew. || 時天色將晚，各官俱退。
+What was the evening like? Look: || 怎見得好晚？你看那：
+
+(Poem) Across ten thousand miles of open sky the setting sun grows pale; a few homing crows come down to roost. || 萬里長空淡落暉，歸鴉數點下棲遲。
+註: 棲遲：棲息。
+
+(Poem) Lamps glow all over the city, and the homes fall quiet; this is just the hour when Chan monks sit in meditation. || 滿城燈火人煙靜，正是禪僧入定時。
+註: 入定：靜坐，讓心專注不亂。
 
 The night passed, and there is nothing more to tell of it. || 一宿晚景題過。 || 一夜的事不必細說。
 The next morning the Master took his seat again and led the monks in chanting sutras, but of this we will say no more. || 次早，法師又昇坐，聚眾誦經不題。
@@ -417,7 +432,23 @@ A poem says: || 詩曰：
 註: 玉壺冰：玉壺中的冰，比喻心地純潔。
 
 (Poem) Ever since the Buddha made the cassock, who in ten thousand kalpas would dare to cut down a monk?" || 自從佛製袈裟後，萬劫誰能敢斷僧？」
-註: 劫：佛教的時間單位，指極長的時間。維基文庫本在這之後還有一段：太宗問九環錫杖有什麼好處，菩薩用一首詩回答；本書所據的底本沒有這段，照底本略過。
+註: 劫：佛教的時間單位，指極長的時間。
+
+註: 以下一段古騰堡底本缺漏，依維基文庫本補譯。
+When the Tang emperor heard this in the precious hall, he was overjoyed. || 唐王在那寶殿上聞言，十分歡喜。
+He asked again, "Monk, what is so good about the nine-ringed staff?" || 又問：「那和尚，九環杖有甚好處？」
+The Bodhisattva said, "My staff is made like this: || 菩薩道：「我這錫杖，是那：
+
+(Poem) Nine linked rings on iron inlaid with copper, nine joints of immortal vine that keep one young forever. || 銅鑲鐵造九連環，九節仙藤永駐顏。 || 鐵打的杖身鑲著銅，掛著九個相連的環；九節仙藤做成，能讓人永保青春。
+
+(Poem) In the hand, one never tires of gazing at its lean green bones; coming down the mountain, it lightly brings white clouds back with it. || 入手厭看青骨瘦，下山輕帶白雲還。 || 拿在手裡，青色的杖身細瘦，讓人怎麼看都看不夠；下山時，輕輕帶著白雲回來。
+註: 厭：同「饜」，滿足，「厭看」就是看個夠。上半句說法不一，這裡把「青骨瘦」解作青藤做的杖身細瘦。
+
+(Poem) The great Fifth Patriarch traveled to the gates of heaven with it; Luobu broke through the gates of hell with it to find his mother. || 摩呵五祖遊天闕，羅卜尋娘破地關。
+註: 摩呵：即「摩訶」，梵語「大」的意思。五祖：說法不一，指哪一位祖師不能確定。羅卜：民間故事和目連戲裡，目連（目犍連）出家前的名字叫傅羅卜，傳說他持錫杖打開地獄之門，救出母親。
+
+(Poem) Not stained by the smallest speck of the red dust, it gladly goes with holy monks up the Jade Mountain." || 不染紅塵些子穢，喜伴神僧上玉山。」
+註: 紅塵：人世間。些子：一點點。玉山：神仙居住的山，這裡比喻修行成佛的境界。
 
 When the Tang emperor heard this, he had the cassock unfolded and examined it carefully from top to bottom. It truly was a fine thing. || 唐王聞言，即命展開袈裟，從頭細看，果然是件好物。
 He said, "Elder of the Great Dharma, I won't hide the truth from you. || 道：「大法長老，實不瞞你。
@@ -494,7 +525,6 @@ Truly: (Poem) The sun goes down, and mist blurs the grass and trees; in the impe
 (Poem) The streets in front and behind fall silent. || 前後街前寂靜。
 (Poem) In the great temple, lamps blaze brightly; the lonely villages lie cold and silent. || 上剎輝煌燈火，孤村冷落無聲。
 (Poem) The Chan monks sit in meditation and go over the rest of the sutras. || 禪僧入定理殘經。
-註: 入定：靜坐，讓心專注不亂。
 (Poem) It is the perfect time to conquer demons and nurture one's nature. || 正好煉魔養性。
 
 Time flew by in a snap of the fingers, and soon it was the main assembly on the seventh day. || 光陰撚指，卻當七日正會。
