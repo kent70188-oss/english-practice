@@ -10,6 +10,8 @@
   <meta name="theme-color" content="#0f6cbd" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-180.png" />
+  <meta name="color-scheme" content="light dark" />
+  <style>html{background:#f3f3f3}html[data-theme=dark]{background:#1c1c1c}</style>
   <script src="sw-reg.js"></script>
   <title>英文練習</title>
   <link rel="stylesheet" href="styles.css" />
@@ -133,7 +135,7 @@
       <header class="page-head"><h1>設定</h1></header>
       <div id="upd-status" class="upd-status hidden" role="status"></div>
       <div class="setting-list web-only" id="upd-box" hidden>
-        <div class="setting"><div><b id="upd-now">目前版本</b><p>打開或切回 App 時會自動檢查並更新，不用關掉重開。<span id="upd-check-msg"></span></p></div><button class="btn subtle" id="upd-check">檢查更新</button></div>
+        <div class="setting"><div><b id="upd-now">目前版本</b><p>打開或切回 App 時會自動檢查並更新，不用關掉重開。<span id="upd-check-msg"></span></p><p id="upd-boot"></p></div><button class="btn subtle" id="upd-check">檢查更新</button></div>
       </div>
       <h2 class="group-title">匯入書籍</h2>
       <div class="setting-list">

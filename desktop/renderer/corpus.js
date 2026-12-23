@@ -1,5 +1,5 @@
 // 題庫索引：掃描所有下載的考卷，記下每一題的文字，用來查「這個單字／片語出現在哪一回、哪一題」
-import * as pdfjsLib from './vendor/pdfjs/pdf.min.mjs';
+import { needPdf } from './pdf.js';
 import { ctx, state, paperLabel } from './ui.js';
 import { extractPages, parseCorpus } from './parser.js';
 
@@ -10,7 +10,6 @@ const PDF_OPTS = {
   standardFontDataUrl: new URL('./vendor/pdfjs/standard_fonts/', location.href).href,
   wasmUrl: new URL('./vendor/pdfjs/wasm/', location.href).href,
 };
-if (!pdfjsLib.GlobalWorkerOptions.workerSrc) pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
 
 export const scan = { running: false, done: 0, total: 0, failed: 0, listeners: new Set(), version: 0 };
 const notify = () => scan.listeners.forEach((f) => f());
@@ -50,7 +49,7 @@ export async function scanAll() {
   for (const p of todo) {
     try {
       const data = await ctx.api.loadPaper(p.id);
-      const task = pdfjsLib.getDocument({ data: data.paper, ...PDF_OPTS });
+      const task = (await needPdf()).getDocument({ data: data.paper, ...PDF_OPTS });
       const doc = await task.promise;
       const pages = await extractPages(doc);
       const { questions, passages } = parseCorpus(pages);

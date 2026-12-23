@@ -49,7 +49,7 @@ h = h.replace('<button class="btn accent" value="ok">選擇檔案</button>', '<b
 h = re.sub(r"<p>試題來源：.*?</p>", "<p>試題來源：心測中心（會考）、大考中心（學測、指考、高中英聽）、技專校院招生委員會聯合會（統測）、臺灣警察專科學校（警專）。7000 單字：大考中心《高中英文參考詞彙表》（111 學年度起適用），著作權屬大考中心，僅供非營利使用；KK 音標由卡內基美隆大學 CMU Pronouncing Dictionary（BSD 授權）轉換。Podcast 音檔從各節目官方網站串流，逐字稿來自節目網頁，中文為機器翻譯。內建離線字典來自 ECDICT（MIT 授權），繁體轉換使用 OpenCC（Apache-2.0）。版權屬於原作者，僅供個人練習。</p>", h, count=1, flags=re.S)
 h = h.replace('<script type="module" src="app.js"></script>', '''<script type="module" src="app.js"></script>
   <script type="module" src="web.js"></script>''')
-h = h.replace('<title>', '<script src="sw-reg.js"></script>\n  <title>', 1)  # 最先載入：才不會漏掉使用者剛打開就按的那一下
+h = h.replace('<title>', '<meta name="color-scheme" content="light dark" />\n  <style>html{background:#f3f3f3}html[data-theme=dark]{background:#1c1c1c}</style>\n  <script src="sw-reg.js"></script>\n  <title>', 1)  # 最先載入：才不會漏掉使用者剛打開就按的那一下
 (out / "index.html").write_text(h, "utf-8")
 # 手機上沒有滑鼠：說明文字改成用手指
 for name in ("app.js", "pop.js", "words.js", "wrong.js"):
@@ -88,7 +88,7 @@ except Exception as e:  # 沒有圖示也能用
 shutil.copyfile(ROOT / "tools" / "web_offline.js", out / "web_offline.js")
 # 離線：App 本身的所有檔案（data 以外）安裝時就存進手機；檔案內容變了就換新的快取名稱
 import hashlib as _h, json as _j
-_files = sorted(str(p.relative_to(out)).replace("\\", "/") for p in out.rglob("*") if p.is_file() and p.parts[len(out.parts)] not in ("data",) and p.name not in ("sw.js", ".nojekyll") and p.suffix != ".map")
+_files = sorted(str(p.relative_to(out)).replace("\\", "/") for p in out.rglob("*") if p.is_file() and p.parts[len(out.parts)] not in ("data",) and p.name not in ("sw.js", "sw-shell.js", ".nojekyll") and p.suffix != ".map")
 _files = ["./"] + _files
 # 版本：3.9.第幾版。內容有變才加 1；上一版的號碼記在倉庫根目錄的 bridge.js（重複建置不會一直加）
 _core = _h.sha1(b"".join((out / f).read_bytes() for f in _files[1:])).hexdigest()[:10]
@@ -101,7 +101,15 @@ assert _b.count("const VERSION = '__VERSION__';") == 1
 (out / "bridge.js").write_text(_b.replace("const VERSION = '__VERSION__';", f"const VERSION = '{_ver}（手機版 {_stamp} 更新）'; // {_core}"), "utf-8")
 _hash = _h.sha1(b"".join((out / f).read_bytes() for f in _files[1:])).hexdigest()[:10]
 _files = [[f, _h.sha1((out / ("index.html" if f == "./" else f)).read_bytes()).hexdigest()[:10]] for f in _files]
-_sw = (ROOT / "tools" / "web_sw.js").read_text("utf-8").replace("__BUILD__", _hash).replace("__VER__", _ver).replace("/*APP_FILES*/[]", _j.dumps(_files, ensure_ascii=False))
+# App 的文字檔整包放進 sw-shell.js（背景程式一起讀進記憶體，打開不用等手機的暫存）。大資料、PDF 工具照舊放暫存
+_shell = {f: (out / ("index.html" if f == "./" else f)).read_text("utf-8") for f, _ in _files if f == "./" or ("/" not in f and f.endswith((".js", ".css")))}
+_cat = ROOT.parent / "data" / "catalog.json"
+if _cat.exists():
+    _shell["data/catalog.json"] = _cat.read_text("utf-8")
+_body = _j.dumps(_shell, ensure_ascii=False).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+_sid = _h.sha1(_body.encode()).hexdigest()[:10]
+(out / "sw-shell.js").write_text(f'self.SHELL = {{ id: "{_sid}", f: {_body} }};\n', "utf-8")
+_sw = (ROOT / "tools" / "web_sw.js").read_text("utf-8").replace("__BUILD__", _hash).replace("__VER__", _ver).replace("__SHELL__", _sid).replace("/*APP_FILES*/[]", _j.dumps(_files, ensure_ascii=False))
 (out / "sw.js").write_text(_sw, "utf-8")
 print("離線：App 檔案", len(_files), "個")
 print("版本", _ver)

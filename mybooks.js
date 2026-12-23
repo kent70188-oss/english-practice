@@ -221,7 +221,7 @@ export const wasDup = () => again;
 export async function importFile(file, onStep = () => {}) {
   again = false;
   if (/\.json$/i.test(file.name)) return importTranslated(file);
-  const { title, author, chapters: out, words } = await readBook(file, { pdfjs, onStep });
+  const { title, author, chapters: out, words } = await readBook(file, { pdfjs: /\.pdf$/i.test(file.name) ? await pdfjs?.() : null, onStep });
   const chs = regroup(out, title)?.chapters || out, sig = sigOf(chs), had = sig && (await listMy()).find((b) => b.sig === sig);
   if (had) { again = true; return had.id; } // 已經有這本了：不再存一份
   const id = 'my-' + Date.now().toString(36);

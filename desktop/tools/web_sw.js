@@ -10,6 +10,13 @@ const OFF = 'ep-offline'; // 使用者下載的離線資料
 const APP_FILES = /*APP_FILES*/[]; // [檔名, 內容的 sha1 前 10 碼]
 // 節目、影片清單：手機裡有就馬上給，同時去網站拿新的，有變再通知畫面更新
 const LIST = /\/data\/(podcast\/(titles\/)?[\w-]+\.json|videos-\w+\.json|(catalog|corpus|s2t)\.json)$/;
+// App 的畫面和程式（文字檔）整包放在 sw-shell.js，跟著這支背景程式一起讀進來：打開 App 不用等手機的暫存（Cache Storage）。
+// 使用者下載了幾萬個離線檔案時，iPhone 第一次讀暫存要好幾秒，那段時間整片黑
+importScripts('sw-shell.js?v=__SHELL__');
+if (self.SHELL?.id !== '__SHELL__') throw new Error('還不是新版 sw-shell.js'); // 網站剛更新、還拿到舊檔：這次不換
+const TYPE = { js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', html: 'text/html', json: 'application/json' };
+const BASE = new URL('./', self.location.href).pathname;
+const shell = (f) => (SHELL.f[f] == null ? null : new Response(SHELL.f[f], { headers: { 'Content-Type': `${TYPE[f.split('.').pop()] || 'text/html'}; charset=utf-8` } }));
 const sha = async (buf) => [...new Uint8Array(await crypto.subtle.digest('SHA-1', buf))].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 10);
 
 // 新版安裝：內容沒變的檔案從手機裡的舊版複製，只下載有變的（以前每次更新都重新下載整包 8 MB）
@@ -86,6 +93,8 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return;
   const isData = /\/data\/|\/english-practice-media\//.test(url.pathname);
   if (!isData) {
+    const now = shell(req.mode === 'navigate' ? './' : url.pathname.slice(BASE.length));
+    if (now) return void e.respondWith(now);
     // App 本身：直接用手機裡的這一版，打開不用等網路（有新版時 sw.js 會在背景裝好，web.js 再換過去）
     e.respondWith((async () => {
       const find = caches.open(APP).then((app) => (req.mode === 'navigate' ? app.match('./') : app.match(url.origin + url.pathname))).catch(() => null);
@@ -115,7 +124,10 @@ self.addEventListener('fetch', (e) => {
   const answer = net.catch(async () => (await saved()) || Response.error());
   if (quick) {
     e.waitUntil(net.catch(() => {}));
-    return void e.respondWith(old.then((r) => (r ? r.clone() : answer)));
+    const first = old.then((r) => (r ? r.clone() : answer));
+    // 試題清單：首頁要等它才畫得出來，暫存半秒還沒讀到就先用 App 裡附的那份
+    if (SHELL.f[url.pathname.slice(BASE.length)]) return void e.respondWith(Promise.race([first.then((r) => (r.ok ? r : shell(url.pathname.slice(BASE.length)))), new Promise((ok) => setTimeout(() => ok(shell(url.pathname.slice(BASE.length))), 400))]));
+    return void e.respondWith(first);
   }
   // 網路很慢：資料等 2 秒還沒來，手機裡存過的先拿出來用
   const slow = () => new Promise((ok) => setTimeout(async () => { const r = await saved().catch(() => null); if (r) ok(r); }, 2000));

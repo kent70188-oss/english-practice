@@ -1,5 +1,5 @@
 import { makeCloud } from './cloud.js';
-import * as pdfjsLib from './vendor/pdfjs/pdf.min.mjs';
+import { pdfjsLib, needPdf } from './pdf.js';
 import { ready } from './bridge.js';
 import {
   extractPages,
@@ -36,7 +36,6 @@ import { weekReport } from './v7000.js';
 import { renderSpace, homeNewsCard, wsToday, wsStart } from './wordspace.js';
 import { initMyBooks, isMy, listMy, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate, translateFirst, redoChapter, bookNames, saveNames, myBusy, exportBook, renameMy, focusBook, myState, retryNow, dupeBooks, mergeDupes, wasDup } from './mybooks.js';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
 const PDF_OPTS = {
   cMapUrl: new URL('./vendor/pdfjs/cmaps/', location.href).href,
   cMapPacked: true,
@@ -2902,6 +2901,7 @@ $('#dlg-import').addEventListener('close', async () => {
 
 // ---------- 開啟試卷 ----------
 async function loadPdf(bytes) {
+  await needPdf();
   const task = pdfjsLib.getDocument({ data: bytes, ...PDF_OPTS });
   return { task, doc: await task.promise };
 }
@@ -3991,7 +3991,7 @@ document.addEventListener('keydown', (e) => {
   window.epUp?.(); // 手機版：程式都載入了（tools/web_swreg.js）
   fillIcons();
   api = ctx.api = await ready;
-  initMyBooks(api, pdfjsLib);
+  initMyBooks(api, needPdf);
   listMy().then(() => { loadFixes(); setTimeout(translateLoop, 8000); }).catch(() => {});
   initDeskCloud();
   api.onProgress(setStatus);
@@ -4012,10 +4012,16 @@ document.addEventListener('keydown', (e) => {
   } catch {}
   initWrong({ openPaper, updateBadges });
   showTab(tabbed ? curTab : 'home');
+  const bootMs = performance.now();
   if (window.EP_WEB) {
     const v = String((await api.getAppInfo()).version || '').split('（');
     $('#upd-box').hidden = false;
     $('#upd-now').textContent = `目前版本 v${v[0]}${v[1] ? `（${v[1].replace(/^手機版 |）$/g, '')}）` : ''}`;
+    // 打開花了多久：使用者的手機很慢時，看這個就知道慢在哪一段（tests/_boot.mjs）
+    setTimeout(() => {
+      const nv = performance.getEntriesByType('navigation')[0], fp = performance.getEntriesByName('first-contentful-paint')[0], s = (x) => (x / 1000).toFixed(1);
+      $('#upd-boot').textContent = `這次打開花了 ${s(bootMs)} 秒（讀到程式 ${s(nv?.responseEnd || 0)}、出現畫面 ${s(fp?.startTime || 0)}）`;
+    }, 1500);
     initWebUpdate(v[0], {
       where: () => ({ tab: curTab, ...(curTab === 'read' && R.feed === 'books' && BK.book ? { book: BK.book.id, ch: BK.ch?.n } : {}) }),
       // 作答、播放、朗讀、匯入、「一次翻完」時不要重新整理；其他頁（單字練習、教學…）只給按鈕

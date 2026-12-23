@@ -315,14 +315,12 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 
 ## 排除的書（涉及未成年，不收）
 
-<<<<<<< HEAD
 Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）、Ananga Ranga（Kalyana Malla，Burton 譯）、The Tale of Genji（Murasaki Shikibu，Suematsu 譯）、Memoirs of Casanova（Giacomo Casanova）、Don Juan（Lord Byron）、The Perfumed Garden（Nefzawi，Burton 譯）、Tess of the d'Urbervilles（Thomas Hardy）、Ananga Ranga（Kalyana Malla，Burton 英譯）
-=======
 Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）
 - **手機版打開速度**（`tools/web_sw.js`）：App 檔案直接用手機裡的那一版，新版在背景裝（逐檔比 sha1，只下載有變的；對不上就不換），裝好時使用者還沒碰畫面才自動重新整理，否則下次打開生效。節目／影片清單（`LIST`）先給手機裡的，再去拿新的，有變才通知 `ep-data` 事件重畫。畫清單前不可以 `await EP_OFFLINE.list()`（iPhone 要數好幾秒）。測試 `_faststart.mjs`。
->>>>>>> 448b6ec46 (重開後聽力、影片清單馬上出現；App 更新只下載有變的檔案)
 - **匯入書籍的分章**：`bookfile.js` 的 `falseHeads`／`regroup` 判斷單獨的數字是不是章名；規則改了要把 `mybooks.js` 的 `SPLIT` 加 1，手機裡已匯入的書才會重新整理一次。測試 `_mybooks2.mjs`。
 - **匯入書籍的翻譯速度**：手機鎖屏或切走時網頁會被暫停，翻譯一定會停；`focusBook()` 用 wakeLock 讓螢幕亮著。瓶頸是免費 Google 翻譯的連線次數，所以一批 3500 字元、行數對不上就對半分；不要改成同時開很多連線，會被擋更久。
 - **手機版換新版（曾經讓使用者黑屏）**：`web_sw.js` 裝好後等 App 關掉才換；`activate` 裡不可做慢的事（刪快取），舊檔等新版回報 `ep-ready` 才刪；`web_swreg.js` 發現程式沒載入會清 App 暫存重開。改這幾個檔一定要跑 `_upgrade.mjs <舊版> <新版>` 和 `_faststart.mjs`。
 - **手機版版本號**：`build_web.py` 自動算（3.9.第幾版，記在根目錄 `bridge.js`，內容有變才加 1），不用手動改。自動換版在 `renderer/webupdate.js`；新增會被打斷的功能時，記得加進 `app.js` 的 `safe()`。測試 `_autoupdate.mjs`。
 - **備份裡的書**：備份檔放在 `books`；雲端每本存成 `books/<id>.json`（內容有變才傳），每天的備份只記 `bookIds`，不要把書塞進每天那份（留 60 份會爆掉）。測試 `_bkbooks.mjs`。
+- **打開速度**：`sw-shell.js`（build_web.py 自動產生）裝著 App 所有程式文字，`sw.js` 用 importScripts 讀進來、不經過 Cache Storage（iPhone 離線檔很多時第一次讀要好幾秒＝黑屏）。不要在啟動時 `import` 大檔（PDF 用 `renderer/pdf.js` 的 `needPdf()`），首頁畫出來前不要多等資料。測試 `_boot.mjs [CPU 倍數] [暫存延遲毫秒]`。sw.js／bridge.js／sw-shell.js 衝突時重建即可。

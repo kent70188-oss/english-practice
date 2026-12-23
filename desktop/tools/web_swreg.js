@@ -1,4 +1,12 @@
 // 註冊離線功能＋打不開時自動修復（最先載入，不靠其他程式）。有新版會在背景裝好，關掉 App 再開就換過去
+// 顏色最先套用：等程式載完才套，深色模式會先閃一片白
+(() => {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem('ep-settings')) || {}; } catch {}
+  const d = document.documentElement;
+  d.dataset.theme = s.theme === 'dark' || (s.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  d.dataset.color = s.color || 'blue';
+})();
 (() => {
   let up = false, tried = 0;
   try { tried = +sessionStorage.getItem('ep-fix') || 0; } catch {}
