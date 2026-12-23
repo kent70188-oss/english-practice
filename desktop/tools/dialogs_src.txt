@@ -655,3 +655,18 @@ O: Nice work. We're getting busy. If you've finished the cups, what would you do
 R: *I'd check the tables and wipe them down. Is there anything else you need? || 我會去看桌子、把桌子擦乾淨。還有其他需要幫忙的嗎？ || I'd take a break. || Wait for you to tell me. || 試工時主動找事做是加分重點；店長最想看你會不會自己看事情。
 O: That's the end of the trial. Thanks for your help today! || 試工結束了，謝謝你今天的幫忙！
 R: *Thank you for having me. I really enjoyed it. When do you think you'll let me know? || 謝謝讓我來試工，我很喜歡這裡。請問大概什麼時候會通知我？ || Bye. || So did I get the job or not? || 最後道謝，禮貌地問什麼時候會有結果；直接逼問「到底有沒有錄取」會讓對方有壓力。另外，澳洲的試工如果超過示範能力所需的合理時間，像正式員工一樣做好幾個小時，依規定要付薪水，不確定可以查 Fair Work Ombudsman。
+=== card-lost|打電話掛失提款卡|💳|銀行客服 Mark
+你發現錢包裡的提款卡不見了，打電話到銀行客服要先把卡停掉。
+
+O: Thanks for calling. My name's Mark. How can I help you today? || 謝謝來電，我是 Mark，今天有什麼可以幫您的？
+R: *Hi, I think I've lost my debit card. Can you cancel it, please? || 嗨，我的金融卡好像弄丟了，可以幫我停卡嗎？ || My money is gone! || I want a new bank. || 先清楚說出問題（卡弄丟）和你要的（停卡），客服才能馬上處理。
+O: I'm sorry to hear that. Can I get your full name and date of birth to confirm your identity? || 很遺憾。可以給我您的全名和生日，讓我確認身分嗎？
+R: *Sure. It's Chen Wei-Lin, and my date of birth is the fourth of May, 1999. || 好的，我叫陳威霖，生日是 1999 年 5 月 4 日。 || Why do you need that? || My PIN is 1234. || 確認身分只需要姓名、生日這類資料；不管誰問，都不要說出密碼（PIN）。
+O: Thank you. When did you last use the card? || 謝謝。您最後一次用這張卡是什麼時候？
+R: *Yesterday afternoon at the supermarket. I noticed it was missing this morning. || 昨天下午在超市用過，今天早上發現不見了。 || I can't remember anything. || Maybe last year. || 說出最後使用的時間和地點，銀行比較好查有沒有被盜刷。
+O: I can see there are no new transactions since then. I've cancelled the card now. || 我看到從那之後沒有新的交易。我已經幫您把卡停掉了。
+R: *That's a relief. Thank you. How do I get a new one? || 那我就放心了，謝謝。我要怎麼拿新卡？ || OK bye. || Can you give me cash now? || 先道謝，再問下一步（補發新卡），一通電話就把事情處理完。
+O: We'll post a new card to your address. It should arrive in five to seven business days. || 我們會把新卡寄到您的地址，大約五到七個工作天會到。
+R: *I moved recently. Can I update my address first? || 我最近剛搬家，可以先更新地址嗎？ || Send it anywhere. || Seven days is too long. Do it now! || 地址錯了新卡會寄丟；有變動要先講。
+O: Of course. Is there anything else I can help you with? || 當然可以。還有其他需要幫忙的嗎？
+R: *No, that's all. Thanks for your help, Mark. || 沒有了，謝謝你的幫忙，Mark。 || Yes, give me a better interest rate. || No. || 結尾叫出對方名字道謝，聽起來更有禮貌。

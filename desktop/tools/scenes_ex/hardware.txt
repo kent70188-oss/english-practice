@@ -1,0 +1,30 @@
+hammer|Can I borrow your hammer to hang this picture? || 我可以借你的鐵鎚掛這幅畫嗎？
+screwdriver|You need a small screwdriver for this lock. || 這個鎖要用小的螺絲起子。
+screw|One screw is missing from the shelf. || 架子少了一根螺絲。
+nail|Be careful, there's a nail sticking out. || 小心，有一根釘子凸出來。
+spanner|Pass me the spanner, please. || 請把扳手遞給我。
+saw|Use the saw to cut the wood in half. || 用鋸子把木頭鋸成兩半。
+drill|You can hire a drill for a day. || 你可以租一天電鑽。
+tape measure|Check the size with a tape measure first. || 先用捲尺量一下尺寸。
+paint|We need two cans of white paint. || 我們需要兩罐白色油漆。
+paintbrush|Wash the paintbrush before the paint dries. || 油漆乾掉之前先把刷子洗乾淨。
+gloves|Wear gloves when you work in the garden. || 在花園工作要戴手套。
+safety glasses|Always wear safety glasses when you use the saw. || 用鋸子的時候一定要戴護目鏡。
+ladder|Hold the ladder while I change the light. || 我換燈的時候幫我扶著梯子。
+rope|Tie the box to the car roof with rope. || 用繩子把箱子綁在車頂上。
+tape|Put some tape on the box so it stays closed. || 在箱子上貼點膠帶，才不會打開。
+glue|This glue works on wood and plastic. || 這種膠水木頭和塑膠都能黏。
+light bulb|The light bulb in the kitchen has blown. || 廚房的燈泡燒掉了。
+battery|The smoke alarm needs a new battery. || 煙霧警報器要換新電池。
+extension cord|We need an extension cord for the heater. || 暖氣需要一條延長線。
+seeds|I bought some tomato seeds for the garden. || 我買了一些番茄種子要種在花園。
+pot|Put the plant in a bigger pot. || 把植物換到大一點的花盆。
+soil|This soil is good for vegetables. || 這種土適合種菜。
+hose|Turn off the hose when you're done. || 用完要把水管關掉。
+bucket|Fill the bucket with water to wash the car. || 把水桶裝滿水來洗車。
+trolley|Grab a trolley — this wood is heavy. || 去拿台手推車，這些木頭很重。
+sausage sizzle|Let's get a snag from the sausage sizzle out the front. || 我們去門口的烤香腸攤買一根香腸。
+receipt|Keep the receipt in case it doesn't fit. || 收據留著，以防尺寸不合。
+refund|Can I get a refund on this drill? || 這台電鑽可以退款嗎？
+aisle|Screws are in aisle 12. || 螺絲在第 12 走道。
+team member|Ask a team member in the red apron. || 問穿紅色圍裙的店員。

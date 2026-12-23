@@ -755,3 +755,25 @@ TIP: 記法：quiet 結尾是 -et，像 "it" 兩個音節；quite 結尾是 -te�
 Q: 「圖書館很安靜」 || *The library is very quiet. || The library is very quite. || The library is quietly. || 安靜是 quiet。
 Q: 「房租蠻貴的」 || *The rent is quite expensive. || The rent is quiet expensive. || The rent is quit expensive. || 相當是 quite。
 Q: quite 有幾個音節？ || *一個 || 兩個 || 三個 || quite 跟 white 押韻，一個音節。
+
+=== loose-lose|loose 和 lose|🪢|初級
+loose 和 lose 只差一個 o，唸法和意思都不一樣，連母語人士也常寫錯。
+
+## lose：遺失、輸、減少（動詞）
+lose 唸 /luːz/，結尾是 z 的聲音。三態 lose-lost-lost。
+> I always lose my keys. || 我老是弄丟鑰匙。
+> Our team lost the game. || 我們隊輸了比賽。
+> I want to lose some weight. || 我想減肥。
+
+## loose：鬆的（形容詞）
+loose 唸 /luːs/，結尾是 s 的聲音。
+> These pants are too loose. || 這件褲子太鬆了。
+> The screw is loose. || 螺絲鬆了。
+> The dog got loose and ran away. || 狗掙脫跑掉了。
+
+!: on the loose 是「（犯人、動物）逃脫在外」，新聞常說 A prisoner is on the loose.；跟 lose 沒有關係。
+
+TIP: 記法：loose 多一個 o，像褲子太鬆、多出空間。
+Q: 「我弄丟了手機」 || *I lost my phone. || I loosed my phone. || I loose my phone. || 遺失是 lose，過去式 lost。
+Q: 「這件襯衫太鬆了」 || *This shirt is too loose. || This shirt is too lose. || This shirt is too lost. || 鬆是 loose。
+Q: lose 結尾唸什麼聲音？ || *z || s || th || lose /luːz/，loose /luːs/。

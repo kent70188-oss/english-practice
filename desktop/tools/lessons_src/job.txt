@@ -255,3 +255,33 @@ Q: 想問時薪有沒有包含 super，可以說？ || *Is super included in my 
 Q: 打工度假者離開澳洲後領回 super，叫做？ || *DASP || TFN || ABN || DASP＝離開澳洲退休金給付。
 Q: 根據 ATO，打工度假者的 DASP 要扣多少稅？ || *65% || 15% || 0% || 打工度假者的 DASP 稅率是 65%。
 Q: 薪資單上沒看到 super，最好的做法是？ || *禮貌地請主管或會計幫你查 || 什麼都不說 || 直接辭職 || 有疑問就問：Could you check it for me?
+
+=== referees|履歷上的推薦人（referees）|📋|初中級
+在澳洲應徵工作，履歷最後常要寫兩位推薦人（referees），雇主會打電話問他們你工作的情況。先問過對方、準備好資料，面試就不會手忙腳亂。
+
+## 推薦人是誰
+推薦人通常是以前的主管或老闆，不能找家人或朋友。在澳洲 referee 是「推薦人」，reference 是推薦信或推薦這件事；美國比較常說 references。
+> Can you provide two referees? || 你可以提供兩位推薦人嗎？
+> My previous manager is happy to be a referee. || 我以前的經理願意當我的推薦人。
+
+## 怎麼請人當推薦人
+> Would you be happy to be a referee for me? || 你願意當我的推薦人嗎？
+> A café might call you about my work. Is that OK? || 可能會有咖啡店打給你問我的工作情況，可以嗎？
+> Thank you so much. I really appreciate it. || 非常謝謝你，真的很感激。
+
+## 履歷上怎麼寫
+寫姓名、職稱、公司、電話和電子郵件。
+> Referees: Sarah Lee, Café Manager, Bean There Café, 0412 345 678 || 推薦人：Sarah Lee，咖啡店經理，Bean There Café，0412 345 678
+> References available on request. || 推薦人資料可應要求提供。
+
+## 雇主可能問推薦人什麼
+> How long did they work for you? || 他在你那裡工作多久？
+> Were they reliable? || 他可靠嗎？
+> Would you hire them again? || 你還會再僱用他嗎？
+
+!: referee 也是運動比賽的「裁判」（足球、橄欖球），在求職的情境裡才是「推薦人」，不要搞混。
+
+TIP: 離開一份工作前，就先問主管能不能當你的推薦人，比之後再聯絡容易很多。
+Q: 澳洲履歷上的「推薦人」怎麼說？ || *referees || refunds || referrals || 求職的推薦人是 referees。
+Q: 下面誰最適合當推薦人？ || *以前打工的店長 || 你的媽媽 || 室友 || 推薦人要是以前的主管或老闆。
+Q: 「你願意當我的推薦人嗎？」 || *Would you be happy to be a referee for me? || Can you be my referral? || Please refund me. || 開口前要先禮貌地問。

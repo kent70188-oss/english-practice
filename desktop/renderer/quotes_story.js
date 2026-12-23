@@ -564,6 +564,23 @@ export const STORIES = {
     ['Its Latin motto, Sapientia et Virtus, means "wisdom and virtue".', '它的拉丁文校訓 Sapientia et Virtus 意思是「智慧與德行」。'],
     ['The Chinese motto comes from the Great Learning, one of the Confucian classics.', '中文校訓「明德格物」出自儒家經典《大學》。'],
   ] },
+  'To travel hopefully is a better thing than to arrive.': { book: 'virginibus', s: [
+    ['Robert Louis Stevenson was a Scottish writer, famous for Treasure Island.', '史蒂文生是蘇格蘭作家，以《金銀島》聞名。'],
+    ['In 1881 he published a book of essays called Virginibus Puerisque.', '1881 年他出版了隨筆集《給少男少女》。'],
+    ['In the essay "El Dorado", he says we are happiest when we still have something to hope for.', '在〈黃金國〉這篇裡，他說人在還有東西可以期待的時候最快樂。'],
+    ['So the journey itself matters more than reaching the end.', '所以旅程本身比到達終點更重要。'],
+  ] },
+  'An adventure is only an inconvenience rightly considered.': { s: [
+    ['G. K. Chesterton was an English writer who loved turning everyday things into big ideas.', '切斯特頓是英國作家，很喜歡從日常小事談出大道理。'],
+    ['In 1908 he wrote an essay about chasing his hat when the wind blew it away.', '1908 年他寫了一篇文章，講帽子被風吹走、他在後面追的事。'],
+    ['He said that annoying moments, like floods or missed trains, can feel like adventures if we change how we see them.', '他說淹水、錯過火車這些煩人的時刻，只要換個角度看，就像一場冒險。'],
+  ] },
+  'One of the pleasantest things in the world is going a journey': { book: 'hazlitt-table', s: [
+    ['William Hazlitt was an English writer famous for his essays.', '哈茲里特是英國作家，以隨筆聞名。'],
+    ['In 1821 he published Table Talk, a book of essays about everyday life.', '1821 年他出版了談日常生活的隨筆集《席間閒談》。'],
+    ['In "On Going a Journey", he says walking alone in the country lets him think freely.', '在〈論旅行〉裡，他說一個人在鄉間散步可以自由地思考。'],
+    ['This is the first sentence of that essay.', '這句話就是那篇文章的第一句。'],
+  ] },
 };
 
 export const storyOf = (q) => {

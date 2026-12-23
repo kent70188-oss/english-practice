@@ -1734,4 +1734,36 @@ SCENES = [
 🌱|gluten-free|adj.|無麩質的
 🌅|early shift|n.|早班
 """),
+    ("hardware", "living", "五金行（Bunnings）", "🔨", "澳洲人週末最愛逛的五金量販店：工具、園藝、DIY", """
+🔨|hammer|n.|鐵鎚
+🪛|screwdriver|n.|螺絲起子
+🔩|screw|n.|螺絲
+📌|nail|n.|釘子
+🔧|spanner|n.|扳手
+🪚|saw|n.|鋸子
+🔌|drill|n.|電鑽
+📏|tape measure|n.|捲尺
+🎨|paint|n.|油漆
+🖌️|paintbrush|n.|油漆刷
+🧤|gloves|n.|手套
+🥽|safety glasses|n.|護目鏡
+🪜|ladder|n.|梯子
+🧵|rope|n.|繩子
+🩹|tape|n.|膠帶
+🧴|glue|n.|膠水
+💡|light bulb|n.|燈泡
+🔋|battery|n.|電池
+🔌|extension cord|n.|延長線
+🌱|seeds|n.|種子
+🪴|pot|n.|花盆
+🌿|soil|n.|土壤
+🚿|hose|n.|水管
+🪣|bucket|n.|水桶
+🛒|trolley|n.|手推車
+🌭|sausage sizzle|n.|（店門口的）烤香腸攤
+🧾|receipt|n.|收據
+🔁|refund|n.|退款
+📍|aisle|n.|走道
+🙋|team member|n.|（店裡的）店員
+"""),
 ]

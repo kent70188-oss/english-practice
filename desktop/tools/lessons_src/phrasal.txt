@@ -563,3 +563,28 @@ TIP: fall out 字面是「掉出來」，但說人跟人的時候是「鬧翻」
 Q: 「計畫最後泡湯了」 || *The plan fell through. || The plan fell for. || The plan fell behind. || 告吹是 fall through。
 Q: 「我跟朋友鬧翻了」 || *I fell out with my friend. || I fell through with my friend. || I fell apart with my friend. || 鬧翻是 fall out with。
 Q: 「我上當了」 || *I fell for it. || I fell behind it. || I fell out it. || 上當是 fall for。
+
+=== pass-phrasal|pass 的片語：pass on、pass out、pass away、pass by|🔁|初中級
+pass 本來是「經過、傳遞」。加上不同的小字，意思差很多，有幾個還要特別小心用法。
+
+## pass on：轉告、傳下去
+> Can you pass on the message to your manager? || 可以幫我把這個訊息轉告你們經理嗎？
+> Please read this and pass it on. || 請看完傳下去。
+
+## pass by：經過
+> I pass by the bakery every morning. || 我每天早上都會經過那家麵包店。
+> A police car passed by. || 一輛警車開過去了。
+
+## pass out：昏倒；發放
+> He passed out in the heat. || 他熱到昏倒了。
+> The teacher passed out the test papers. || 老師把考卷發下去。
+
+## pass away：過世（委婉說法）
+> Her grandfather passed away last year. || 她爺爺去年過世了。
+
+!: pass away 是比較委婉、禮貌的「過世」，談到別人的家人時用它比 die 好。另外 pass out 在口語裡也常指「喝醉醉倒」，聽到 He passed out at the party. 通常是喝太多，不一定是生病昏倒。
+
+TIP: pass up 是「錯過、放棄（機會）」：Don't pass up this chance!
+Q: 「可以幫我轉告她嗎？」 || *Can you pass it on to her? || Can you pass it out to her? || Can you pass it away to her? || pass on＝轉告。
+Q: 談到朋友的奶奶過世，比較禮貌的說法是？ || *Her grandma passed away. || Her grandma passed out. || Her grandma passed by. || pass away 是委婉的「過世」。
+Q: The heat was so bad that two runners ___. || *passed out || passed on || passed by || 昏倒是 pass out。

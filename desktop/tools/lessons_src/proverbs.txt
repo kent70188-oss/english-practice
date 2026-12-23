@@ -738,3 +738,33 @@ TIP: 這些慣用語都不是真的在講衣服，聽到時先想「比喻什麼
 Q: 「身兼數職」怎麼說？ || *wear many hats || wear many shoes || tighten your hats || 帽子代表不同的身分。
 Q: 「將心比心，站在他的立場想」 || *Put yourself in his shoes. || Put yourself in his shirt. || Put on his hat. || in someone's shoes。
 Q: 對客人說 Keep your shirt on! 適合嗎？ || *不適合，語氣不耐煩 || 很適合，很有禮貌 || 是在稱讚他的衣服 || 對客人要改說 Please don't worry。
+
+=== india-proverbs|印度諺語的英文說法|🇮🇳|中級
+印度的印地語諺語很多跟生活、動物、農田有關，是民間流傳的說法，沒有確切作者。翻成英文時通常先照字面翻，再補上意思或找英文裡相近的諺語。
+
+## What does a monkey know of the taste of ginger?：猴子哪懂薑的味道？
+印地語原句是「बंदर क्या जाने अदरक का स्वाद」，民間流傳。意思是不懂得欣賞的人，給他好東西也是浪費。中文可以對照「對牛彈琴」，英文有意思相近的 to cast pearls before swine。
+> I bought him a good wine, but he mixed it with Coke. What does a monkey know of the taste of ginger? || 我買了好酒給他，他卻拿去兌可樂，真是猴子哪懂薑的味道。
+
+!: 這句話是在說對方「不懂欣賞」，有點貶低人的意思，最好用在自嘲或熟朋友之間，不要直接對長輩或主管說。
+
+## She can't dance, so she says the floor is crooked.：不會跳舞，就說地板歪
+印地語原句是「नाच न जाने आँगन टेढ़ा」（不會跳舞，卻說院子不平），民間流傳。意思是自己做不好，卻怪環境或工具。中文可以對照「不會撐船怪河彎」，英文有 A bad workman blames his tools.。
+> He said the oven was too old when his cake burned. Can't dance, blames the floor! || 他蛋糕烤焦了就說烤箱太舊，不會跳舞怪地板歪！
+
+## As you sow, so shall you reap.：種什麼，收什麼
+印地語有「जैसी करनी वैसी भरनी」（怎麼做，就怎麼承受），民間流傳。英文剛好有幾乎一樣的說法 As you sow, so shall you reap.，出自英文《聖經》。中文可以對照「種瓜得瓜，種豆得豆」「自作自受」。
+> He never studied, and now he failed the test. As you sow, so shall you reap. || 他從來不讀書，現在考不及格了，種什麼就收什麼。
+
+## Home-grown chicken is worth no more than lentils.：自己家的雞跟扁豆一樣不值錢
+印地語原句是「घर की मुर्गी दाल बराबर」，民間流傳。意思是身邊的人或東西太常見，就不會珍惜。英文有 Familiarity breeds contempt.，中文可以對照「近廟欺神」「遠來的和尚會念經」。
+> We never visit the beach near our house. Home-grown chicken is worth no more than lentils! || 我們從來不去家旁邊的海灘，自己家的雞跟扁豆一樣不值錢！
+
+## What's the use of regret once the birds have eaten the field?：鳥把田吃光了，後悔有什麼用？
+印地語原句是「अब पछताए होत क्या जब चिड़िया चुग गई खेत」，民間流傳。意思是該做的時候不做，事後後悔也沒用。英文有 It's no use crying over spilt milk.，中文可以對照「後悔莫及」。
+> You should have applied before the deadline. What's the use of regret once the birds have eaten the field? || 你應該在截止日前申請的，鳥把田吃光了才後悔有什麼用？
+
+TIP: 引用別國諺語時，加一句 As they say in India... 或 There's a Hindi saying...，聽的人才知道你在引用。
+Q: 「對牛彈琴」最接近哪一句印度諺語？ || *What does a monkey know of the taste of ginger? || As you sow, so shall you reap. || Home-grown chicken is worth no more than lentils. || 不懂欣賞的人給他好東西也沒用。
+Q: A bad workman blames his tools. 跟哪一句意思最接近？ || *She can't dance, so she says the floor is crooked. || What's the use of regret once the birds have eaten the field? || As you sow, so shall you reap. || 都是自己做不好卻怪別的東西。
+Q: 「後悔莫及」的英文可以說？ || *It's no use crying over spilt milk. || Familiarity breeds contempt. || As you sow, so shall you reap. || 事後後悔也沒用。

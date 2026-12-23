@@ -1,0 +1,299 @@
+@ soar
+deck academic-data
+pos v.
+uk sɔːr
+us sɔːr
+zh 飆升；高飛
+en to rise very quickly to a high level; to fly high in the air
+pre —
+root —
+suf —
+ety 古法文 essorer「飛上天」，一般認為來自通俗拉丁文 *exaurare＝ex-「向外」＋aura「微風、空氣」。現代英文不拆。
+mem 像老鷹乘著風往上飛＝數字飆升。比 rise 更快更猛。
+col prices soared | 價格飆升
+col soar to a record high | 飆到歷史新高
+col soaring demand | 暴增的需求
+syn surge; rocket
+ant plummet; plunge
+ex Rent prices have {soared} in Sydney this year. | 今年雪梨的房租飆升。 | 新聞：房市
+ex An eagle {soared} above the cliffs. | 一隻老鷹在懸崖上空翱翔。 | 日常：健行
+
+@ gradual
+deck academic-data
+pos adj.
+uk ˈɡrædʒ.u.əl
+us ˈɡrædʒ.u.əl
+zh 逐漸的；緩慢的
+en happening slowly over a long period
+pre —
+root grad | 拉丁文 gradus「台階、一步」
+suf -ual | 形容詞字尾
+ety 中世紀拉丁文 gradualis，來自 gradus「台階」，15 世紀進入英文。副詞 gradually。
+mem 一階一階（grad）慢慢上去＝逐漸的。同根：grade、graduate、upgrade。
+col a gradual increase | 逐漸增加
+col gradual change | 緩慢的變化
+col a gradual recovery | 逐步復甦
+syn slow; steady
+ant sudden; sharp
+ex The graph shows a {gradual} rise in temperature. | 圖表顯示溫度逐漸上升。 | 學術：數據
+ex My English improved in a {gradual} way. | 我的英文是慢慢進步的。 | 學習方法
+
+@ sharp
+deck academic-data
+pos adj.
+uk ʃɑːp
+us ʃɑːrp
+zh 急遽的；鋒利的；（時間）準時
+en sudden and large; having a thin edge that cuts easily
+pre —
+root —
+suf —
+ety 古英文 scearp，日耳曼語系本土字。不拆。描述數據時 a sharp rise／fall 是「急升／急降」。
+mem 圖上的線像刀鋒一樣「尖」＝急遽。at 9 sharp＝九點整。
+col a sharp increase | 急遽增加
+col a sharp drop | 急遽下降
+col at 9 o'clock sharp | 九點整
+syn steep; sudden
+ant gradual; blunt
+ex There was a {sharp} drop in sales in March. | 三月銷售量急遽下降。 | 學術：數據
+ex The meeting starts at 9 {sharp}. | 會議九點整開始。 | 工作：會議
+
+@ trigger
+deck academic-data
+pos v. / n.
+uk ˈtrɪɡ.ər
+us ˈtrɪɡ.ɚ
+zh 引發；觸發；（名）扳機、導火線
+en to cause something to start happening; the part of a gun you pull
+pre —
+root —
+suf —
+ety 17 世紀原本拼 tricker，來自荷蘭文 trekker「拉的東西」（trekken「拉」）。從「扳機」引申為「引發」。不拆。
+mem 扣下扳機（trigger）就引發一連串的事。
+col trigger a reaction | 引發反應
+col trigger a debate | 引發爭論
+col the trigger for | ……的導火線
+syn cause; spark
+ant prevent
+ex The heavy rain {triggered} floods in the area. | 大雨引發了這個地區的水災。 | 新聞：天氣
+ex Stress can {trigger} headaches. | 壓力可能引發頭痛。 | 學術：健康
+
+@ correlate
+deck academic-data
+pos v.
+uk ˈkɒr.ə.leɪt
+us ˈkɔːr.ə.leɪt
+zh 相關；有關聯
+en to have a connection where one thing changes when another changes
+pre cor- | 拉丁文 com-「一起」（在 r 前變成 cor-）
+root relate | relate「有關係」
+suf —
+ety 由名詞 correlation 反推出來的動詞（17 世紀）；correlation＝com-「一起」＋relation「關係」。
+mem 一起（cor）有關係（relate）＝相關。注意：相關不等於因果。
+col correlate with | 跟……相關
+col closely correlated | 高度相關
+col positively correlated | 正相關
+syn be linked; connect
+ant —
+ex Sleep time {correlates} with test scores. | 睡眠時間跟考試成績有關聯。 | 學術：研究
+ex Higher income is often {correlated} with better health. | 收入較高常常跟較好的健康有關。 | 學術：數據
+
+@ stem
+deck academic-data
+pos v.
+uk stem
+us stem
+zh 源自；起因於（stem from）
+en to be caused by something (used with "from")
+pre —
+root —
+suf —
+ety 來自名詞 stem「莖、樹幹」（古英文 stefn），日耳曼語系本土字；20 世紀初美國開始用 stem from 表示「像從莖長出來一樣源自……」。不拆。
+mem 問題從根莖（stem）長出來＝源自。
+col stem from | 源自
+col problems stem from | 問題起因於
+col stem cells | 幹細胞
+syn arise from; result from
+ant cause
+ex Many of his problems {stem} from a lack of sleep. | 他很多問題都起因於睡眠不足。 | 學術：因果
+ex The argument {stemmed} from a small mistake. | 這場爭吵源自一個小錯誤。 | 日常：分租
+
+@ plummet
+deck academic-data
+pos v.
+uk ˈplʌm.ɪt
+us ˈplʌm.ɪt
+zh 暴跌；驟降
+en to fall very quickly and suddenly
+pre —
+root plumb | 拉丁文 plumbum「鉛」
+suf -et | 古法文的「小」字尾
+ety 古法文 plommet「小鉛錘」，來自 plomb「鉛」。鉛錘往下掉得很快，17 世紀開始當動詞「急速下墜」。
+mem 像鉛錘一樣直直掉下去＝暴跌。比 drop、fall 更猛。同根：plumber、plunge。
+col prices plummeted | 價格暴跌
+col plummet by 30% | 暴跌三成
+col temperatures plummeted | 氣溫驟降
+syn plunge; crash
+ant soar; rocket
+ex Temperatures {plummeted} to zero overnight. | 一夜之間氣溫驟降到零度。 | 新聞：天氣
+ex The company's profits {plummeted} last year. | 這家公司去年獲利暴跌。 | 新聞：財經
+
+@ dramatic
+deck academic-data
+pos adj.
+uk drəˈmæt.ɪk
+us drəˈmæt̬.ɪk
+zh 劇烈的；戲劇性的；誇張的
+en sudden and very great; exciting; showing too much emotion
+pre —
+root drama | 希臘文 drama「動作、戲劇」（dran「做」）
+suf -tic | 形容詞字尾
+ety 晚期拉丁文 dramaticus，來自希臘文 dramatikos，drama「戲劇」。16 世紀進入英文。描述數據時是「劇烈的」。
+mem 像戲劇（drama）一樣大起大落＝劇烈的。說人 dramatic 是「很誇張、愛演」。
+col a dramatic increase | 劇烈增加
+col dramatic change | 戲劇性的轉變
+col don't be so dramatic | 別那麼誇張
+syn huge; striking
+ant slight; minor
+ex There has been a {dramatic} increase in online shopping. | 網購大幅增加。 | 學術：數據
+ex Stop being so {dramatic} — it's just a small scratch. | 別那麼誇張，只是個小擦傷。 | 日常：朋友
+
+@ moderate
+deck academic-data
+pos adj. / v.
+uk ˈmɒd.ər.ət（形）；ˈmɒd.ə.reɪt（動）
+us ˈmɑː.dɚ.ət（形）；ˈmɑː.də.reɪt（動）
+zh 適度的；溫和的；（動）緩和、主持
+en neither very large nor very small; to make or become less extreme
+pre —
+root mod | 拉丁文 modus「尺度」
+suf -ate | 形容詞或動詞字尾
+ety 拉丁文 moderatus，來自 moderari「控制、調節」，跟 modus「尺度」有關，14 世紀進入英文。
+mem 控制在尺度（mod）之內＝適度。同根：model、modest、modify。
+col a moderate increase | 溫和的增加
+col moderate exercise | 適度的運動
+col moderate a discussion | 主持討論
+syn reasonable; average
+ant extreme; excessive
+ex The data show a {moderate} rise in prices. | 數據顯示價格溫和上漲。 | 學術：數據
+ex Doctors recommend {moderate} exercise every day. | 醫生建議每天做適度的運動。 | 日常：健康
+
+@ stabilise
+deck academic-data
+pos v.
+uk ˈsteɪ.bəl.aɪz
+us ˈsteɪ.bəl.aɪz
+zh 穩定下來；使穩定
+en to become or make something steady and unlikely to change
+pre —
+root stabil | 拉丁文 stabilis「穩固的」（stare「站」）
+suf -ise | 動詞字尾（美式拼 -ize）
+ety 由 stable「穩定的」加上 -ise 構成，19 世紀出現；stable 來自拉丁文 stabilis，跟 stare「站」有關。
+mem 讓它站（sta）穩＝穩定下來。美式拼 stabilize。
+col prices stabilised | 價格穩定下來
+col stabilise the economy | 穩定經濟
+col his condition has stabilised | 他的病情穩定了
+syn steady; settle
+ant fluctuate
+ex After the drop, sales {stabilised} in June. | 下降之後，銷售量在六月穩定下來。 | 學術：數據
+ex The patient's condition has {stabilised}. | 病人的情況已經穩定了。 | 新聞：醫療
+
+@ accelerate
+deck academic-data
+pos v.
+uk əkˈsel.ə.reɪt
+us əkˈsel.ə.reɪt
+zh 加速；加快
+en to happen or make something happen faster
+pre ac- | 拉丁文 ad-「向」（在 c 前變成 ac-）
+root celer | 拉丁文 celer「快速的」
+suf -ate | 動詞字尾
+ety 拉丁文 accelerare「加快」＝ad-＋celerare（celer「快的」），16 世紀進入英文。汽車的油門是 accelerator。
+mem 往（ac）快（celer）的方向＝加速。同根：celerity。
+col accelerate growth | 加速成長
+col accelerate the process | 加快流程
+col the car accelerated | 車子加速
+syn speed up
+ant slow down; decelerate
+ex Climate change is {accelerating}. | 氣候變遷正在加速。 | 新聞：環境
+ex Practice can {accelerate} your learning. | 練習可以加快你的學習。 | 學習方法
+
+@ diminish
+deck academic-data
+pos v.
+uk dɪˈmɪn.ɪʃ
+us dɪˈmɪn.ɪʃ
+zh 減少；減弱
+en to become or make something smaller or less important
+pre di- | 拉丁文 de-「向下」
+root min | 拉丁文 minuere「使變小」（minus「較少」）
+suf -ish | 動詞字尾
+ety 15 世紀由兩個舊字混合而成：diminue（來自拉丁文 diminuere＝de-＋minuere「使變小」）和 minish「減少」。
+mem 往下（di）變小（min）＝減少。同根：minus、minimum、minor。
+col diminish over time | 隨時間減少
+col diminishing returns | 報酬遞減
+col diminish the risk | 降低風險
+syn decrease; reduce
+ant increase; grow
+ex The pain will {diminish} after a few days. | 疼痛幾天後就會減輕。 | 日常：看醫生
+ex Its importance has {diminished} over time. | 它的重要性隨著時間減弱了。 | 學術：論證
+
+@ offset
+deck academic-data
+pos v. / n.
+uk ˌɒfˈset（動）；ˈɒf.set（名）
+us ˌɑːfˈset（動）；ˈɑːf.set（名）
+zh 抵銷；彌補
+en to balance one effect with an opposite effect
+pre —
+root —
+suf —
+ety 由 off＋set 組成的複合字，16 世紀出現，原本指「分出來的枝條」，後來引申為「抵銷」。複合字，不拆。
+mem 把一邊的影響放（set）掉（off）＝抵銷。carbon offset＝碳抵換。
+col offset the cost | 抵銷成本
+col be offset by | 被……抵銷
+col carbon offset | 碳抵換
+syn balance; compensate
+ant —
+ex Higher wages were {offset} by rising rent. | 薪水提高被上漲的房租抵銷了。 | 學術：數據
+ex I walk to work to {offset} all the coffee and cake. | 我走路上班來抵銷那些咖啡和蛋糕。 | 日常：健康
+
+@ marginal
+deck academic-data
+pos adj.
+uk ˈmɑː.dʒɪ.nəl
+us ˈmɑːr.dʒə.nəl
+zh 微小的；邊緣的
+en very small in amount or importance
+pre —
+root margin | 拉丁文 margo「邊緣」
+suf -al | 形容詞字尾
+ety 中世紀拉丁文 marginalis，來自 margo「邊、邊緣」，16 世紀進入英文；原本指「寫在頁邊的」，後來指「很小、不重要的」。
+mem 在邊緣（margin）的＝不重要、很小的。副詞 marginally。
+col a marginal increase | 微幅增加
+col marginal difference | 細微的差別
+col a marginal seat | （選舉）搖擺選區
+syn slight; minor
+ant significant; major
+ex There was only a {marginal} change in the results. | 結果只有微小的變化。 | 學術：數據
+ex This is a {marginal} seat, so both parties want to win it. | 這是搖擺選區，兩黨都想贏。 | 新聞：選舉
+
+@ considerable
+deck academic-data
+pos adj.
+uk kənˈsɪd.ər.ə.bəl
+us kənˈsɪd.ɚ.ə.bəl
+zh 相當大的；可觀的
+en large in size, amount or importance
+pre —
+root consider | 拉丁文 considerare「仔細看、考慮」
+suf -able | 形容詞字尾「值得……的」
+ety 中世紀拉丁文 considerabilis「值得考慮的」，來自 considerare。considerare 再往前的來源說法不一（一說跟 sidus「星星」有關，但沒有定論），不往下拆。
+mem 大到值得考慮（consider）的＝相當可觀。副詞 considerably。
+col a considerable amount | 相當大的量
+col considerable time | 相當長的時間
+col at considerable cost | 花了相當大的代價
+syn significant; substantial
+ant small; slight
+ex It took a {considerable} amount of time to finish. | 這花了相當長的時間才完成。 | 學術：研究
+ex Prices rose by a {considerable} amount last year. | 去年價格大幅上漲。 | 學術：數據
