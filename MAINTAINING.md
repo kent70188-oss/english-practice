@@ -112,6 +112,7 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - 12/23 16:06 使用者「成人節目及書籍過少，再找」：加成人書 3 本（金驢記、奧維德《情傷良方》、勞倫斯《戀愛中的女人》）、深夜節目 5 個（Sexology Podcast、Better Sex、Pillow Talks、Sex For Couples、Normalizing Non-Monogamy；night 組共 12 個）。查過不放：Lysistrata 古騰堡 #7700 是 Jack Lindsay 譯（1990 年過世，台灣還有版權）；Nana 古騰堡 #5250 是法文版；The Perfumed Garden 12/23 確認後排除（年齡不明確），已列入「排除的書」。
 - 12/23 15:53 使用者「不要只找古騰堡的，還要上網去其他網站搜尋」（之後一直適用）：衝刺每輪 20 本書至少 5 本來自古騰堡以外的網站（英文／中文維基文庫、sacred-texts.com、ctext.org、archive.org 已校對文字、marxists.org、大學圖書館數位典藏等），用 BOOKS 編號 0＋COLLECTIONS 每章一個 ws:／url: 來源；例行檢查第 8b、8c 項找書也一樣，不能只找古騰堡。
 - 12/23 15:49「先抓一次」：加 20 本書（綁架、古堡藏龍、織工馬南傳、北與南、紅花俠、最後的摩希根人、艱難時世、浮華世界、艾凡里的安妮、伊凡・伊里奇之死、天路歷程、烏托邦、愛默生散文集、人類和動物的表情、海達・蓋柏樂、理想丈夫、古舟子詠、維多利亞時代名人傳、奧維德《愛的藝術》《戀歌》（18+））、深夜節目 Multiamory、Brave Love Great Sex。
+- 12/24 00:15 加倍衝刺第 1 輪：加書 40 本（非古騰堡 10：ccel 正統、伍爾曼日記；psychclassics 安吉爾、鐵欽納、卡特爾、榮格心理類型、詹姆士兩篇、桑代克、卡爾金斯；成人 1 本 Thérèse Raquin）。psychclassics 頁尾「(Return to Menu)」改成在 fetch_part 濾掉，四本心理學文章 SPECIAL 版本 2 重抓。節目加 5 個（Love Happiness & Success、Modern Love、The Daily、Ologies、Ockham's Razor），Dr. Jess 改用 itunes-search。
 - 12/23 22:27 使用者重置用量（1/5 前有兩倍用量）：衝刺延到 2027-01-05 22:00，每 2 小時一輪、內容加倍（書 40 本含非古騰堡 ≥10、成人 2～4 本；節目 4～6 個含深夜 2 個；詞條 40 個）。翻譯照原本 12/25 開始：當天把 books-turbo.yml translate／merge 的「false && 」拿掉；之後每輪自譯西遊記 2 回（從第 25 回）。
 - 12/23 22:15 衝刺：加書 20 本（ccel.org 3：懺悔錄、謝爾蓋神父、克羅采奏鳴曲後記；psychclassics 2：小艾伯特實驗、杜威反射弧；成人 1 本 Love's Coming-of-Age）；皮爾・金書名改成配合古騰堡檔頭後已上架；節目加 Small Things Often（Gottman，night）、The Rest Is History。排除：Venus and Adonis、Catullus 詩集（年齡不明確）。拉丁美洲這輪還是沒找到符合版權的英譯。
 - 12/23 21:49 使用者要求詞彙空間之後也加：托福、雅思、GRE 會考的字（字典 levels 標記；扣掉 7000 單字後托福 3,761、雅思 1,809、GRE 5,719，三種合計 8,349，只有 GRE 標記的 3,421），以及工程、新聞會用到的字；另外待做：常用片語約 1,000 個（動詞片語約 435、固定說法約 700）、古典英文、現代口語。12/23 21:50 使用者（沒有要考試）決定順序：① 7000 單字（第 1～6 級）→ ② 常用片語（從書和逐字稿統計出現次數排；寫字面意思和實際意思，不拆字根）→ ③ 新聞用字（從新聞節目逐字稿和 news.json 統計，併進「時事新聞常用字」）和工程用字（電機電子、機械、土木營建、軟體與資訊、材料、通用工程，自己整理）→ ④ 托福、雅思 → ⑤ 古典英文（thou、whence…）和現代口語（vibe、takeaway…）→ ⑥ GRE。衍生字（-ly、-ness）和英式拼法寫在原字詞條裡，不另外開詞條。速度維持每輪 20 個，不加快。12/23 21:51 使用者同意初步目標 2 萬個詞條：上面六組約 17,700（含所有有級別、不在 7000 的字約 9,200），GRE 之後再補 ⑦ 書和節目裡常出現、沒有級別的字（20 本書或 20 集以上，扣掉衍生字約 1,000～1,500）、⑧ 更多片語（50 本書或 50 集以上、有特別意思的約 500～800）、⑨ 工程每個領域加到約 150 個、新聞再加深（約 500）。
@@ -319,11 +320,11 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 
 ## 不收同性戀題材的書（2026-12-23 22:23 使用者：「同性戀的書先不要放進來」）
 
-以後找書、成人書、深夜節目都不收以同性戀為主題或有明顯同性情節的作品；查不清楚的先不收。已上架、有相關內容的（會飲篇、格雷的畫像、草葉集、莎士比亞十四行詩）使用者 12/23 22:25 說「先留著」，不下架。
+以後找書、成人書、深夜節目都不收以同性戀為主題或有明顯同性情節的作品；查不清楚的先不收。因此沒收：Swann's Way（Marcel Proust）。已上架、有相關內容的（會飲篇、格雷的畫像、草葉集、莎士比亞十四行詩）使用者 12/23 22:25 說「先留著」，不下架。
 
 ## 排除的書（涉及未成年，不收）
 
-Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）、Ananga Ranga（Kalyana Malla，Burton 譯）、The Tale of Genji（Murasaki Shikibu，Suematsu 譯）、Memoirs of Casanova（Giacomo Casanova）、Don Juan（Lord Byron）、The Perfumed Garden（Nefzawi，Burton 譯）、Tess of the d'Urbervilles（Thomas Hardy）、Ananga Ranga（Kalyana Malla，Burton 英譯）、Venus and Adonis（William Shakespeare）、Poems of Catullus（Catullus）
+Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）、Ananga Ranga（Kalyana Malla，Burton 譯）、The Tale of Genji（Murasaki Shikibu，Suematsu 譯）、Memoirs of Casanova（Giacomo Casanova）、Don Juan（Lord Byron）、The Perfumed Garden（Nefzawi，Burton 譯）、Tess of the d'Urbervilles（Thomas Hardy）、Ananga Ranga（Kalyana Malla，Burton 英譯）、Venus and Adonis（William Shakespeare）、Poems of Catullus（Catullus）、Bel-Ami（Guy de Maupassant）、Moll Flanders（Daniel Defoe）
 - **手機版打開速度**（`tools/web_sw.js`）：App 檔案直接用手機裡的那一版，新版在背景裝（逐檔比 sha1，只下載有變的；對不上就不換），裝好時使用者還沒碰畫面才自動重新整理，否則下次打開生效。節目／影片清單（`LIST`）先給手機裡的，再去拿新的，有變才通知 `ep-data` 事件重畫。畫清單前不可以 `await EP_OFFLINE.list()`（iPhone 要數好幾秒）。測試 `_faststart.mjs`。
 - **匯入書籍的分章**：`bookfile.js` 的 `falseHeads`／`regroup` 判斷單獨的數字是不是章名；規則改了要把 `mybooks.js` 的 `SPLIT` 加 1，手機裡已匯入的書才會重新整理一次。測試 `_mybooks2.mjs`。
 - **匯入書籍的翻譯速度**：手機鎖屏或切走時網頁會被暫停，翻譯一定會停；`focusBook()` 用 wakeLock 讓螢幕亮著。瓶頸是免費 Google 翻譯的連線次數，所以一批 3500 字元、行數對不上就對半分；不要改成同時開很多連線，會被擋更久。

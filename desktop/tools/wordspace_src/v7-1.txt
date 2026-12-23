@@ -7197,3 +7197,804 @@ syn glad; pleased
 ant sad; unhappy
 ex Are you {happy} with your new job? | 你對新工作滿意嗎？ | 工作：聊天
 ex {Happy} birthday! | 生日快樂！ | 日常：祝福
+
+
+@ hard
+deck v7-1
+pos adj./adv.
+uk hɑːd
+us hɑːrd
+zh 困難的；硬的；努力地
+en difficult; firm and solid; with a lot of effort
+pre —
+root —
+suf —
+ety 古英文 heard「堅硬的、強壯的」，本土日耳曼字，不拆。
+mem hard 當副詞是「努力地」：work hard；hardly 卻是「幾乎不」，意思差很多。
+col work hard | 努力工作
+col a hard question | 難題
+col hard to say | 很難說
+syn difficult; solid
+ant easy; soft
+ex This math problem is really {hard}. | 這題數學真的很難。 | 學習：寫作業
+ex She works {hard} every day. | 她每天都很努力工作。 | 工作：稱讚
+
+@ hat
+deck v7-1
+pos n.
+uk hæt
+us hæt
+zh 帽子
+en a covering for the head
+pre —
+root —
+suf —
+ety 古英文 hætt，本土日耳曼字，不拆。
+mem 有帽簷的叫 hat，棒球帽叫 cap；put on a hat＝戴上帽子。
+col wear a hat | 戴帽子
+col sun hat | 遮陽帽
+col take off your hat | 脫帽
+syn cap
+ant —
+ex Wear a {hat}—the sun is strong. | 戴頂帽子，太陽很大。 | 日常：出門
+ex I like your {hat}! | 我喜歡你的帽子！ | 日常：稱讚
+
+@ hate
+deck v7-1
+pos v./n.
+uk heɪt
+us heɪt
+zh 討厭；恨
+en to dislike someone or something very much
+pre —
+root —
+suf —
+ety 古英文 hatian，本土日耳曼字，不拆。
+mem 口語 I hate it when…＝我最討厭……的時候；語氣很強，對人用要小心。
+col hate doing | 討厭做……
+col I hate to say it, but… | 雖然不想這樣說，但……
+col love-hate relationship | 又愛又恨
+syn dislike
+ant love
+ex I {hate} waking up early. | 我討厭早起。 | 日常：作息
+ex I {hate} to say it, but you're late again. | 雖然不想說，但你又遲到了。 | 工作：提醒
+
+@ have
+deck v7-1
+pos v.
+uk hæv
+us hæv
+zh 有；吃；喝；（助動詞）已經
+en to own or hold; to eat or drink; used to form perfect tenses
+pre —
+root —
+suf —
+ety 古英文 habban，本土日耳曼字，不拆。注意：和拉丁文 habere「擁有」長得像，但語言學家認為不同源。
+mem have breakfast＝吃早餐；have a good time＝玩得開心；have to＝必須。
+col have breakfast | 吃早餐
+col have to | 必須
+col have a good time | 玩得開心
+syn own; eat
+ant —
+ex I {have} two brothers. | 我有兩個哥哥。 | 日常：聊家人
+ex Let's {have} lunch together. | 我們一起吃午餐吧。 | 工作：約同事
+
+@ head
+deck v7-1
+pos n./v.
+uk hed
+us hed
+zh 頭；首長；前往
+en the top part of the body; the person in charge; to go toward
+pre —
+root —
+suf —
+ety 古英文 hēafod，本土日耳曼字，不拆。
+mem head office＝總公司；head home＝往家裡走；head of＝……的負責人。
+col head office | 總公司
+col head home | 回家去
+col shake your head | 搖頭
+syn leader
+ant tail
+ex I'm going to {head} home now. | 我要回家了。 | 日常：道別
+ex She's the {head} of the marketing team. | 她是行銷團隊的主管。 | 工作：介紹
+
+@ headache
+deck v7-1
+pos n.
+uk ˈhedeɪk
+us ˈhedeɪk
+zh 頭痛；麻煩事
+en a pain in your head; something that causes problems
+pre —
+root head ＋ ache
+suf —
+ety 複合字：head「頭」＋ ache（古英文 æce「疼痛」），本土日耳曼字；ache 的 ch 唸 /k/。
+mem toothache 牙痛、stomachache 胃痛都是同樣組法；have a headache（要加 a）。
+col have a headache | 頭痛
+col a bad headache | 頭很痛
+col a real headache | 真麻煩
+syn pain; problem
+ant —
+ex I have a terrible {headache}. | 我頭好痛。 | 日常：身體不舒服
+ex Parking here is a real {headache}. | 在這裡停車真的很麻煩。 | 日常：抱怨
+
+@ health
+deck v7-1
+pos n.
+uk helθ
+us helθ
+zh 健康
+en the condition of your body and mind
+pre —
+root heal（古英文 hāl「完整的」）
+suf -th（名詞字尾）
+ety 古英文 hǣlþ，由 hāl「完整、健全」＋ -th；和 whole、heal、holy 同源。
+mem 身體「完整」就是健康；health insurance＝健康保險；mental health＝心理健康。
+col good health | 身體健康
+col mental health | 心理健康
+col health insurance | 健康保險
+syn wellbeing
+ant illness
+ex Smoking is bad for your {health}. | 抽菸對健康有害。 | 日常：健康
+ex Do I need {health} insurance in Australia? | 在澳洲需要健康保險嗎？ | 打工度假：準備
+
+@ healthy
+deck v7-1
+pos adj.
+uk ˈhelθi
+us ˈhelθi
+zh 健康的
+en in good health; good for your health
+pre —
+root health
+suf -y（形容詞字尾）
+ety health ＋ -y，16 世紀出現。
+mem healthy food＝健康的食物；health 是名詞，healthy 是形容詞。
+col healthy food | 健康食物
+col stay healthy | 保持健康
+col a healthy lifestyle | 健康的生活方式
+syn fit; well
+ant unhealthy; sick
+ex I'm trying to eat more {healthy} food. | 我在努力吃得健康一點。 | 日常：飲食
+ex Exercise helps you stay {healthy}. | 運動能幫你保持健康。 | 日常：運動
+
+@ hear
+deck v7-1
+pos v.
+uk hɪə
+us hɪr
+zh 聽到；聽說
+en to notice sounds with your ears; to be told about something
+pre —
+root —
+suf —
+ety 古英文 hīeran，本土日耳曼字，不拆；heard 唸 /hɜːd/。
+mem hear 是「聽到」（不用刻意），listen 是「專心聽」；I've heard that…＝我聽說……。
+col hear about | 聽說
+col Can you hear me? | 聽得到我嗎
+col I'm sorry to hear that. | 聽到這個我很難過
+syn listen
+ant —
+ex Can you {hear} me now? | 你現在聽得到我嗎？ | 工作：視訊會議
+ex I'm sorry to {hear} that. | 聽到這個我很遺憾。 | 日常：安慰
+
+@ heart
+deck v7-1
+pos n.
+uk hɑːt
+us hɑːrt
+zh 心臟；內心；中心
+en the organ that pumps blood; your feelings; the center
+pre —
+root —
+suf —
+ety 古英文 heorte，本土日耳曼字，不拆；和拉丁 cor（cardiac「心臟的」）同出一個更古老的字根。
+mem by heart＝背起來；heart attack＝心臟病發；the heart of the city＝市中心。
+col learn by heart | 背熟
+col heart attack | 心臟病發
+col with all my heart | 全心全意
+syn —
+ant —
+ex He has a kind {heart}. | 他心地很好。 | 日常：稱讚
+ex Our hotel is in the {heart} of the city. | 我們的飯店在市中心。 | 旅行：訂房
+
+@ heat
+deck v7-1
+pos n./v.
+uk hiːt
+us hiːt
+zh 熱；高溫；加熱
+en high temperature; to make something hot
+pre —
+root —
+suf —
+ety 古英文 hǣtu，本土日耳曼字，不拆；和 hot 同源。
+mem heat up＝加熱；heatwave＝熱浪；in the heat＝在高溫下。
+col heat up | 加熱
+col heatwave | 熱浪
+col the heat of summer | 夏天的酷熱
+syn warmth
+ant cold
+ex Can you {heat} up the soup? | 你可以把湯熱一下嗎？ | 日常：家裡
+ex I can't stand this {heat}. | 我受不了這種熱。 | 日常：天氣
+
+@ heavy
+deck v7-1
+pos adj.
+uk ˈhevi
+us ˈhevi
+zh 重的；大量的
+en weighing a lot; large in amount
+pre —
+root —
+suf -y
+ety 古英文 hefig，和 heave「舉起」同源，本土日耳曼字。
+mem heavy rain＝大雨；heavy traffic＝交通擁擠；heavy smoker＝老菸槍。
+col heavy rain | 大雨
+col heavy traffic | 塞車
+col a heavy bag | 很重的袋子
+syn weighty
+ant light
+ex This box is too {heavy} for me. | 這個箱子對我來說太重了。 | 日常：搬東西
+ex There's {heavy} traffic this morning. | 今天早上很塞車。 | 日常：通勤
+
+@ height
+deck v7-1
+pos n.
+uk haɪt
+us haɪt
+zh 高度；身高
+en how tall someone or something is
+pre —
+root high
+suf -th（名詞字尾，後來寫成 -t）
+ety 古英文 hīehþu，由 high ＋ -th；所以拼法裡還留著 gh，但唸 /haɪt/。
+mem high 的名詞＝height（就像 long → length、wide → width）。
+col height and weight | 身高體重
+col at a height of | 在……的高度
+col afraid of heights | 怕高
+syn tallness
+ant —
+ex What's your {height}? | 你身高多少？ | 日常：聊天
+ex I'm afraid of {heights}. | 我有懼高症。 | 旅行：觀景台
+
+@ hello
+deck v7-1
+pos int.
+uk həˈləʊ
+us həˈloʊ
+zh 哈囉；你好
+en used to greet someone or answer the phone
+pre —
+root —
+suf —
+ety 19 世紀 hallo、hullo 的變體，用來喊人或表示驚訝；電話發明後因為接電話都說 hello 而普及。
+mem 接電話：Hello?；say hello to＝向……問好。
+col say hello | 打招呼
+col Hello? | （接電話）喂？
+col Say hello to your mum. | 幫我跟你媽問好
+syn hi
+ant goodbye
+ex {Hello}, is this the front desk? | 你好，請問是櫃台嗎？ | 旅行：打電話到櫃台
+ex Say {hello} to your family for me. | 幫我跟你家人問好。 | 日常：道別
+
+@ help
+deck v7-1
+pos v./n.
+uk help
+us help
+zh 幫忙；幫助
+en to make it easier for someone to do something
+pre —
+root —
+suf —
+ety 古英文 helpan，本土日耳曼字，不拆。
+mem Can you help me?＝可以幫我嗎？；Help yourself.＝自己來、別客氣；I can't help it.＝我忍不住。
+col help someone with | 幫某人做……
+col Help yourself. | 請自便
+col ask for help | 求助
+syn assist
+ant —
+ex Can you {help} me with my bags? | 你可以幫我拿行李嗎？ | 旅行：請人幫忙
+ex {Help} yourself to some cake. | 蛋糕請自己拿，別客氣。 | 日常：招待客人
+
+@ helpful
+deck v7-1
+pos adj.
+uk ˈhelpfl
+us ˈhelpfl
+zh 有幫助的；樂於助人的
+en useful; willing to help
+pre —
+root help
+suf -ful（「充滿……的」）
+ety help ＋ -ful，14 世紀出現。
+mem -ful＝充滿：helpful、useful、careful；Thanks, that's really helpful.＝謝謝，真的很有幫助。
+col very helpful | 很有幫助
+col helpful advice | 有用的建議
+col helpful staff | 熱心的員工
+syn useful
+ant unhelpful
+ex Thanks, that's really {helpful}. | 謝謝，真的很有幫助。 | 工作：回覆
+ex The hotel staff were very {helpful}. | 飯店的員工很熱心。 | 旅行：寫評論
+
+@ hen
+deck v7-1
+pos n.
+uk hen
+us hen
+zh 母雞
+en a female chicken
+pre —
+root —
+suf —
+ety 古英文 henn，本土日耳曼字，不拆。
+mem 公雞是 rooster（英式 cock）；hen party＝英式「新娘告別單身派對」。
+col hens lay eggs | 母雞下蛋
+col hen party | 告別單身派對（英式）
+col free-range hens | 放養的母雞
+syn chicken
+ant rooster
+ex The {hens} lay eggs every morning. | 母雞每天早上下蛋。 | 打工度假：農場
+ex We're throwing a {hen} party for Amy. | 我們要幫艾咪辦告別單身派對。 | 日常：朋友
+
+@ here
+deck v7-1
+pos adv.
+uk hɪə
+us hɪr
+zh 這裡
+en in or to this place
+pre —
+root —
+suf —
+ety 古英文 hēr，本土日耳曼字，不拆。
+mem Here you are.＝給你（遞東西時）；over here＝在這邊；I'm here for…＝我是來……。
+col over here | 在這邊
+col Here you are. | 給你
+col come here | 過來
+syn —
+ant there
+ex {Here} you are—your coffee. | 給你，你的咖啡。 | 工作：咖啡店打工
+ex I'm {here} for the job interview. | 我是來面試的。 | 工作：面試
+
+@ hide
+deck v7-1
+pos v.
+uk haɪd
+us haɪd
+zh 躲；藏
+en to put something where no one can see it; to go where no one can find you
+pre —
+root —
+suf —
+ety 古英文 hȳdan，本土日耳曼字，不拆；hid、hidden 不規則。另一個 hide 是「獸皮」（古英文 hȳd）。
+mem hide-and-seek＝捉迷藏；hidden＝隱藏的（hidden fees＝隱藏費用）。
+col hide something from | 對……隱瞞
+col play hide-and-seek | 玩捉迷藏
+col hidden fees | 隱藏費用
+syn conceal
+ant show
+ex Where did you {hide} the key? | 你把鑰匙藏在哪裡？ | 日常：找東西
+ex Are there any {hidden} fees? | 有任何隱藏費用嗎？ | 日常：簽約租屋
+
+@ high
+deck v7-1
+pos adj./adv.
+uk haɪ
+us haɪ
+zh 高的
+en far above the ground; large in amount
+pre —
+root —
+suf —
+ety 古英文 hēah，本土日耳曼字，不拆；gh 不發音。
+mem high 用在物、價格、溫度（high price）；人高用 tall。high school＝高中。
+col high price | 高價
+col high school | 高中
+col high temperature | 高溫
+syn tall
+ant low
+ex Prices are really {high} in Sydney. | 雪梨物價真的很高。 | 打工度假：生活
+ex The mountain is very {high}. | 那座山很高。 | 旅行：爬山
+
+@ hill
+deck v7-1
+pos n.
+uk hɪl
+us hɪl
+zh 小山；丘陵
+en an area of land higher than the land around it
+pre —
+root —
+suf —
+ety 古英文 hyll，本土日耳曼字，不拆。
+mem 比 mountain 小；up the hill＝上坡；over the hill＝（口語）年紀大了。
+col up the hill | 上坡
+col on top of the hill | 在山頂
+col walk up a hill | 爬坡
+syn —
+ant valley
+ex Our house is at the top of the {hill}. | 我們家在山坡頂上。 | 日常：說地址
+ex Let's walk up the {hill} to see the view. | 我們爬上山丘看風景吧。 | 旅行：散步
+
+@ history
+deck v7-1
+pos n.
+uk ˈhɪstri
+us ˈhɪstəri
+zh 歷史；過往紀錄
+en the study of past events; the past of a person or thing
+pre —
+root histor-（希臘 historia「探究、敘述」）
+suf -y
+ety 經拉丁 historia 來自希臘 historia「探究、調查所得的知識」，histōr＝「有見識的人」；story 是它縮短後的字。
+mem history 和 story 同源：歷史就是「過去的故事」。medical history＝病歷。
+col world history | 世界史
+col make history | 創造歷史
+col medical history | 病歷
+syn past
+ant future
+ex I love learning about {history}. | 我很喜歡學歷史。 | 學習：興趣
+ex The doctor asked about my medical {history}. | 醫生問我的病歷。 | 日常：看醫生
+
+@ hit
+deck v7-1
+pos v./n.
+uk hɪt
+us hɪt
+zh 打；撞；成功作品
+en to touch something hard and fast; a big success
+pre —
+root —
+suf —
+ety 晚期古英文 hittan，借自古諾斯語 hitta「碰到、找到」；不拆。過去式、過去分詞都是 hit。
+mem a big hit＝很紅的作品；hit the road＝上路；The idea hit me.＝我突然想到。
+col hit the road | 上路
+col a big hit | 大受歡迎
+col get hit by a car | 被車撞
+syn strike; success
+ant miss
+ex The song was a huge {hit}. | 那首歌超紅。 | 日常：聊音樂
+ex Let's {hit} the road early tomorrow. | 我們明天早點出發吧。 | 旅行：自駕
+
+@ hobby
+deck v7-1
+pos n.
+uk ˈhɒbi
+us ˈhɑːbi
+zh 嗜好
+en an activity you enjoy doing in your free time
+pre —
+root —
+suf —
+ety 中古英文 hobyn「小馬」，後來指小孩騎著玩的木馬（hobby-horse），再引申為「愛玩的事」。
+mem 騎木馬玩得很開心＝嗜好；What are your hobbies?＝你有什麼嗜好？
+col have a hobby | 有嗜好
+col take up a hobby | 開始一個新嗜好
+col What are your hobbies? | 你的嗜好是什麼
+syn pastime; interest
+ant —
+ex What are your {hobbies}? | 你有什麼嗜好？ | 日常：認識新朋友
+ex Photography is my {hobby}. | 攝影是我的嗜好。 | 日常：自我介紹
+
+@ hold
+deck v7-1
+pos v./n.
+uk həʊld
+us hoʊld
+zh 拿著；握住；舉行；（電話）稍等
+en to have something in your hand; to have a meeting or event
+pre —
+root —
+suf —
+ety 古英文 haldan，本土日耳曼字，不拆；過去式 held。
+mem hold on＝等一下；hold a meeting＝開會；on hold＝（電話）等候中。
+col hold on | 等一下
+col hold a meeting | 開會
+col on hold | 電話等候中
+syn grip; keep
+ant drop; release
+ex Can you {hold} my bag for a second? | 你可以幫我拿一下包包嗎？ | 日常：請人幫忙
+ex We'll {hold} a meeting on Friday. | 我們星期五會開會。 | 工作：安排
+
+@ holiday
+deck v7-1
+pos n.
+uk ˈhɒlədeɪ
+us ˈhɑːlədeɪ
+zh 假日；（英式、澳洲）度假
+en a day when people don't work; (UK/Aus) a vacation
+pre —
+root holy ＋ day
+suf —
+ety 古英文 hāligdæg「神聖的日子」，原指宗教節日，後來泛指放假。
+mem 英式、澳洲 on holiday＝度假，美式說 on vacation；public holiday＝國定假日。
+col on holiday | 度假中
+col public holiday | 國定假日
+col summer holiday | 暑假
+syn vacation
+ant workday
+ex We're going on {holiday} to Bali. | 我們要去峇里島度假。 | 旅行：計畫
+ex Monday is a public {holiday}. | 星期一是國定假日。 | 工作：排班
+
+@ home
+deck v7-1
+pos n./adv.
+uk həʊm
+us hoʊm
+zh 家；在家；回家
+en the place where you live; to or at the place where you live
+pre —
+root —
+suf —
+ety 古英文 hām「村莊、住處」，本土日耳曼字，不拆；hamlet（小村）、Birmingham 的 -ham 同源。
+mem go home（不加 to）；at home＝在家；Make yourself at home.＝當自己家。
+col go home | 回家
+col at home | 在家
+col Make yourself at home. | 當自己家
+syn house
+ant —
+ex What time do you usually get {home}? | 你通常幾點到家？ | 日常：作息
+ex Come in, make yourself at {home}. | 請進，當自己家就好。 | 日常：招待客人
+
+@ homework
+deck v7-1
+pos n.
+uk ˈhəʊmwɜːk
+us ˈhoʊmwɝːk
+zh 作業；功課
+en work that students do at home
+pre —
+root home ＋ work
+suf —
+ety 複合字，19 世紀出現；原指「在家裡做的工作」。
+mem 不可數：do homework（不說 a homework）；do your homework 也指「事先做好功課」。
+col do homework | 寫作業
+col hand in homework | 交作業
+col do your homework | 事先做好準備
+syn assignment
+ant —
+ex Have you finished your {homework}? | 你作業寫完了嗎？ | 學習：家長問小孩
+ex Do your {homework} before buying a car. | 買車前要先做好功課。 | 日常：建議
+
+@ honest
+deck v7-1
+pos adj.
+uk ˈɒnɪst
+us ˈɑːnɪst
+zh 誠實的；坦白的
+en telling the truth; not cheating
+pre —
+root hon-（拉丁 honos「榮譽」）
+suf -est
+ety 經古法文來自拉丁 honestus「可敬的、有榮譽的」；honor 同根。h 不發音。
+mem to be honest＝老實說；an honest answer＝坦白的回答；honesty＝誠實。
+col to be honest | 老實說
+col an honest answer | 坦白的回答
+col be honest with | 對……誠實
+syn truthful
+ant dishonest
+ex To be {honest}, I didn't like the movie. | 老實說，我不喜歡那部電影。 | 日常：聊電影
+ex Thank you for being {honest} with me. | 謝謝你對我坦白。 | 日常：談話
+
+@ honey
+deck v7-1
+pos n.
+uk ˈhʌni
+us ˈhʌni
+zh 蜂蜜；（稱呼）親愛的
+en the sweet food made by bees; a word for someone you love
+pre —
+root —
+suf —
+ety 古英文 hunig，本土日耳曼字，不拆。
+mem honeymoon＝蜜月；伴侶之間叫 honey、hon。
+col a spoonful of honey | 一匙蜂蜜
+col honey and lemon | 蜂蜜檸檬
+col honeymoon | 蜜月
+syn darling
+ant —
+ex I'd like tea with {honey}, please. | 我要一杯加蜂蜜的茶。 | 餐廳：點飲料
+ex {Honey}, I'm home! | 親愛的，我回來了！ | 日常：家裡
+
+@ hope
+deck v7-1
+pos v./n.
+uk həʊp
+us hoʊp
+zh 希望
+en to want something to happen; the feeling that it may happen
+pre —
+root —
+suf —
+ety 古英文 hopian，本土日耳曼字，不拆。
+mem I hope so.＝希望如此；I hope not.＝希望不會；hope 後面接事情可能發生的，wish 接不太可能的。
+col I hope so. | 希望如此
+col hope to | 希望能
+col lose hope | 失去希望
+syn wish
+ant despair
+ex I {hope} you feel better soon. | 希望你早日康復。 | 日常：關心
+ex I {hope} to visit Japan next year. | 我希望明年能去日本。 | 日常：計畫
+
+@ horse
+deck v7-1
+pos n.
+uk hɔːs
+us hɔːrs
+zh 馬
+en a large animal that people ride
+pre —
+root —
+suf —
+ety 古英文 hors，本土日耳曼字，不拆。
+mem ride a horse＝騎馬；horse racing＝賽馬；墨爾本盃（Melbourne Cup）是澳洲最大的賽馬日。
+col ride a horse | 騎馬
+col horse racing | 賽馬
+col work like a horse | 拚命工作
+syn —
+ant —
+ex Have you ever ridden a {horse}? | 你騎過馬嗎？ | 旅行：農場體驗
+ex The Melbourne Cup is a famous {horse} race. | 墨爾本盃是很有名的賽馬。 | 打工度假：澳洲文化
+
+@ hospital
+deck v7-1
+pos n.
+uk ˈhɒspɪtl
+us ˈhɑːspɪtl
+zh 醫院
+en a place where sick or hurt people are treated
+pre —
+root hospit-（拉丁 hospes「客人、主人」）
+suf -al
+ety 經古法文來自拉丁 hospitale「招待客人的地方」；host、hotel、hospitality 都同根。
+mem 原本是「招待旅客的地方」，後來變成照顧病人的地方；go to hospital（英式、澳洲不加 the）。
+col go to hospital | 去醫院
+col in hospital | 住院
+col hospital bill | 醫藥費
+syn clinic
+ant —
+ex Where's the nearest {hospital}? | 最近的醫院在哪裡？ | 旅行：緊急狀況
+ex My friend is in {hospital} with a broken leg. | 我朋友腿斷了在住院。 | 日常：聊朋友
+
+@ hot
+deck v7-1
+pos adj.
+uk hɒt
+us hɑːt
+zh 熱的；辣的；熱門的
+en having a high temperature; spicy; popular
+pre —
+root —
+suf —
+ety 古英文 hāt，本土日耳曼字，不拆；和 heat 同源。
+mem hot＝辣（spicy）也可以；hot topic＝熱門話題；hot water＝熱水，in hot water＝惹上麻煩。
+col hot weather | 炎熱的天氣
+col hot and spicy | 又辣
+col a hot topic | 熱門話題
+syn warm; spicy
+ant cold
+ex It's so {hot} today! | 今天好熱！ | 日常：天氣
+ex Is this curry very {hot}? | 這咖哩很辣嗎？ | 餐廳：點餐
+
+@ hotel
+deck v7-1
+pos n.
+uk həʊˈtel
+us hoʊˈtel
+zh 飯店；旅館
+en a building where people pay to stay
+pre —
+root —
+suf —
+ety 18 世紀借自法文 hôtel，來自古法文 hostel，最早是拉丁 hospitale；和 hospital、hostel 同源。
+mem 重音在後面 ho-TEL；check in／check out＝入住／退房。
+col book a hotel | 訂飯店
+col hotel room | 飯店房間
+col check into a hotel | 入住飯店
+syn inn
+ant —
+ex I've booked a {hotel} near the beach. | 我訂了海邊附近的飯店。 | 旅行：訂房
+ex What time is check-out at this {hotel}? | 這間飯店幾點退房？ | 旅行：櫃台
+
+@ hour
+deck v7-1
+pos n.
+uk ˈaʊə
+us ˈaʊɚ
+zh 小時
+en a period of 60 minutes
+pre —
+root —
+suf —
+ety 經古法文來自拉丁 hora，源自希臘 hōra「時刻、季節」；h 不發音，所以說 an hour。
+mem an hour（不是 a hour）；rush hour＝尖峰時間；opening hours＝營業時間。
+col an hour ago | 一小時前
+col rush hour | 尖峰時間
+col opening hours | 營業時間
+syn —
+ant —
+ex I'll be back in an {hour}. | 我一小時後回來。 | 日常：出門
+ex Avoid driving during rush {hour}. | 避開尖峰時間開車。 | 日常：通勤
+
+@ house
+deck v7-1
+pos n./v.
+uk haʊs
+us haʊs
+zh 房子；（動詞）收容
+en a building where people live
+pre —
+root —
+suf —
+ety 古英文 hūs，本土日耳曼字，不拆。動詞唸 /haʊz/。
+mem house 指房子本身，home 指「家」的感覺；share house＝（澳洲）分租的房子。
+col share house | 分租房子
+col house party | 家庭派對
+col move house | 搬家（英式）
+syn home
+ant —
+ex I'm living in a share {house} in Brisbane. | 我住在布里斯本的分租房子。 | 打工度假：住宿
+ex We're having a party at my {house}. | 我們在我家開派對。 | 日常：邀請
+
+@ housewife
+deck v7-1
+pos n.
+uk ˈhaʊswaɪf
+us ˈhaʊswaɪf
+zh 家庭主婦
+en a woman who stays home to look after her family and house
+pre —
+root house ＋ wife
+suf —
+ety 複合字：house ＋ wife（古英文 wīf 原意是「女人」，不一定是妻子）。現在常改說 homemaker、stay-at-home mum／dad。
+mem 現代英文較中性的說法是 homemaker 或 stay-at-home parent。
+col a full-time housewife | 全職家庭主婦
+col stay-at-home mum | 全職媽媽
+col homemaker | 家管
+syn homemaker
+ant —
+ex My mother was a {housewife}. | 我媽媽以前是家庭主婦。 | 日常：聊家人
+ex Today many people say homemaker instead of {housewife}. | 現在很多人改說 homemaker，不說 housewife。 | 學習：用字
+
+@ how
+deck v7-1
+pos adv.
+uk haʊ
+us haʊ
+zh 如何；多麼
+en in what way; to what degree
+pre —
+root —
+suf —
+ety 古英文 hū，本土日耳曼字，不拆。
+mem How are you?、How much?（多少錢）、How long?（多久）、How about…?（……怎麼樣）。
+col How much is it? | 多少錢
+col How about…? | ……怎麼樣
+col How long does it take? | 要多久
+syn —
+ant —
+ex {How} much is this jacket? | 這件外套多少錢？ | 購物：問價錢
+ex {How} long does it take to get there? | 到那裡要多久？ | 旅行：問路
+
+@ however
+deck v7-1
+pos adv.
+uk haʊˈevə
+us haʊˈevɚ
+zh 然而；不管怎樣
+en but; in whatever way
+pre —
+root how ＋ ever
+suf —
+ety how ＋ ever，中古英文組成。
+mem 比 but 正式，常放句首後加逗號：However, …；寫作文、email 很常用。
+col However, … | 然而，……
+col however hard I try | 不管我多努力
+col however you like | 隨你怎麼做
+syn but; nevertheless
+ant —
+ex The hotel was nice. {However}, it was too far from the city. | 飯店不錯，不過離市區太遠了。 | 旅行：寫評論
+ex {However} hard I try, I can't remember his name. | 不管我怎麼想，就是記不起他的名字。 | 日常：聊天

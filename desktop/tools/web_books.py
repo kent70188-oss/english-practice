@@ -441,6 +441,46 @@ BOOKS = [
     ("kreutzer-epilogue", 0, "Epilogue to the Kreutzer Sonata", "《克羅采奏鳴曲》後記", "Leo Tolstoy（Leo Wiener 英譯，1904；ccel.org）", "高級", "托爾斯泰為引起爭議的小說《克羅采奏鳴曲》寫的說明，談他對婚姻、性與節制的看法。"),
     ("watson-emotion", 0, "Conditioned Emotional Reactions", "制約情緒反應（小艾伯特實驗）", "John B. Watson、Rosalie Rayner（1920；psychclassics.yorku.ca）", "高級", "心理學最有名也最受爭議的實驗：讓嬰兒看到白老鼠就聽到巨響，結果他開始害怕所有毛茸茸的東西，證明恐懼可以靠制約學來。"),
     ("dewey-reflex", 0, "The Reflex Arc Concept in Psychology", "心理學中的反射弧概念", "John Dewey（1896；psychclassics.yorku.ca）", "高級", "杜威批評把行為拆成「刺激→反應」的看法，主張感覺和動作是連續的整體，是美國功能主義心理學的奠基論文。"),
+    ("awakening", 160, "The Awakening", "覺醒", "Kate Chopin（1899）", "中級", "紐奧良上流社會的年輕妻子艾德娜，在海邊度假時漸漸意識到自己想要的生活和愛情，不再甘心當丈夫的附屬品。早期女性主義小說。"),
+    ("three-musketeers", 1257, "The Three Musketeers", "三劍客", "Alexandre Dumas（1844）", "中級", "鄉下青年達太安到巴黎想當火槍手，和阿多斯、波爾多斯、阿拉密斯結為好友，捲入王后和紅衣主教的鬥爭。"),
+    ("father-goriot", 1237, "Father Goriot", "高老頭", "Honoré de Balzac（Ellen Marriage 英譯）", "中高級", "把全部財產都給了兩個女兒的老麵商，晚年在破舊公寓裡被女兒遺棄；年輕的拉斯蒂涅在旁邊看清了巴黎上流社會的冷酷。"),
+    ("hume-treatise", 4705, "A Treatise of Human Nature", "人性論", "David Hume（1739）", "高級", "休謨二十多歲寫的大作，討論人怎麼認識世界、因果是什麼、情感如何驅動理性，影響了康德和整個近代哲學。"),
+    ("poetics", 1974, "The Poetics", "詩學", "Aristotle（S. H. Butcher 英譯）", "高級", "亞里斯多德談悲劇和史詩怎麼寫：情節、角色、淨化（catharsis），兩千多年來寫劇本和小說的人都讀過。"),
+    ("sherlock-memoirs", 834, "The Memoirs of Sherlock Holmes", "福爾摩斯回憶錄", "Arthur Conan Doyle（1894）", "中級", "十一則福爾摩斯短篇，包括銀色馬事件，以及他和宿敵莫里亞蒂教授在瀑布邊決鬥的〈最後一案〉。"),
+    ("sherlock-return", 108, "The Return of Sherlock Holmes", "福爾摩斯歸來記", "Arthur Conan Doyle（1905）", "中級", "眾人以為死在瀑布的福爾摩斯回來了！十三則短篇，包括〈空屋〉〈跳舞的人〉。"),
+    ("man-thursday", 1695, "The Man Who Was Thursday", "名叫星期四的人", "G. K. Chesterton（1908）", "中高級", "詩人兼警探混進一個以星期幾為代號的無政府主義者組織，卻發現每個成員都不是表面上那樣。一部像惡夢的荒謬驚悚小說。"),
+    ("invisible-man", 5230, "The Invisible Man", "隱形人", "H. G. Wells（1897）", "中級", "一個科學家發明了讓自己隱形的方法，卻再也變不回來，在鄉下小鎮引起恐慌，也漸漸變得瘋狂。"),
+    ("first-men-moon", 1013, "The First Men in the Moon", "最早登上月球的人", "H. G. Wells（1901）", "中級", "落魄商人和怪科學家搭著用反重力材料做的球登上月球，在月球地底發現像螞蟻一樣分工的月球人社會。"),
+    ("pickwick", 580, "The Pickwick Papers", "匹克威克外傳", "Charles Dickens（1837）", "中高級", "匹克威克先生和三個朋友在英國各地旅行，加上機靈的僕人山姆，一路出盡洋相。狄更斯成名的幽默小說。"),
+    ("portrait-artist", 4217, "A Portrait of the Artist as a Young Man", "一個青年藝術家的畫像", "James Joyce（1916）", "高級", "都柏林男孩史蒂芬從小到大學，掙扎於宗教、家庭和愛爾蘭民族主義，最後決定離開，去當藝術家。"),
+    ("voyage-out", 144, "The Voyage Out", "出航", "Virginia Woolf（1915）", "高級", "二十四歲的瑞秋搭船到南美洲，第一次接觸外面的世界和愛情。吳爾芙的第一部小說。"),
+    ("secret-agent", 974, "The Secret Agent", "密探", "Joseph Conrad（1907）", "高級", "倫敦一家小店的老闆其實是外國派來的密探，被逼著策劃炸掉格林威治天文台，結果釀成悲劇。"),
+    ("lord-jim", 5658, "Lord Jim", "吉姆爺", "Joseph Conrad（1900）", "高級", "年輕大副吉姆在船難時棄船逃生，一輩子背著懦夫的名聲，直到在東南亞的偏遠地方找到贖罪的機會。"),
+    ("prince-pauper", 1837, "The Prince and the Pauper", "王子與乞丐", "Mark Twain（1881）", "初中級", "長得一模一樣的英國王子愛德華和貧民窟男孩湯姆互換衣服，各自過了一段對方的人生。"),
+    ("innocents-abroad", 3176, "The Innocents Abroad", "傻子出國記", "Mark Twain（1869）", "中級", "馬克・吐溫搭郵輪遊歐洲和聖地，一路嘲笑導遊、古蹟和美國觀光客。當年最暢銷的旅遊書。"),
+    ("martin-eden", 1056, "Martin Eden", "馬丁・伊登", "Jack London（1909）", "中級", "粗獷的水手愛上上流社會的女孩，靠自學想成為作家；成名之後他卻發現自己什麼都不想要了。"),
+    ("iron-heel", 1164, "The Iron Heel", "鐵蹄", "Jack London（1908）", "中高級", "以未來回顧的方式，寫美國被少數財閥組成的「鐵蹄」寡頭統治，工人起義反抗。最早的反烏托邦小說之一。"),
+    ("herland", 32, "Herland", "她鄉", "Charlotte Perkins Gilman（1915）", "中級", "三個美國男人闖進一個兩千年來只有女性的國度，發現那裡沒有戰爭、沒有貧窮，處處挑戰他們對女人的想像。"),
+    ("rights-man", 3742, "Rights of Man", "人權論", "Thomas Paine（1791）", "高級", "潘恩反駁柏克對法國大革命的批評，主張每一代人都有權決定自己的政府，人權不是國王給的。"),
+    ("therese-raquin", 6626, "Thérèse Raquin", "黛萊絲・拉岡（18+）", "Émile Zola（Edward Vizetelly 英譯）", "中級", "被迫嫁給病弱表哥的黛萊絲，和丈夫的朋友羅朗發生激烈的婚外情，兩人聯手殺了丈夫，之後被罪惡感折磨到崩潰。左拉的成名作，情慾和罪惡描寫大膽。"),
+    ("oblomov", 54700, "Oblomov", "奧勃洛莫夫", "Ivan Goncharov（C. J. Hogarth 英譯，1915）", "中高級", "三十多歲的俄國地主奧勃洛莫夫整天躺在沙發上，連起床都懶，連愛情也喚不醒他。「奧勃洛莫夫」在俄文成了懶散的代名詞。"),
+    ("chekhov-duel", 13505, "The Duel and Other Stories", "決鬥（契訶夫短篇集）", "Anton Chekhov（Constance Garnett 英譯）", "中級", "高加索海邊小鎮，厭倦同居女人的公務員和看不起他的動物學家終於決鬥。收錄〈決鬥〉等八篇。"),
+    ("dolittle-voyages", 1154, "The Voyages of Doctor Dolittle", "杜立德醫生航海記", "Hugh Lofting（1922）", "初中級", "會說動物語言的杜立德醫生帶著小助手湯米出海，尋找失蹤的博物學家，來到一座會漂浮的島。"),
+    ("rebecca-sunnybrook", 498, "Rebecca of Sunnybrook Farm", "陽光溪農場的蕾貝卡", "Kate Douglas Wiggin（1903）", "初中級", "活潑愛幻想的女孩蕾貝卡被送到兩位嚴肅的阿姨家住，慢慢用她的熱情改變了身邊的人。"),
+    ("phoenix-carpet", 836, "The Phoenix and the Carpet", "鳳凰與魔毯", "E. Nesbit（1904）", "初中級", "五個孩子買到一張魔毯，裡面藏著一顆鳳凰蛋；鳳凰孵出來後，魔毯帶他們飛到世界各地。"),
+    ("las-casas", 20321, "A Brief Account of the Destruction of the Indies", "西印度毀滅述略", "Bartolomé de las Casas（1552）", "高級", "西班牙修士拉斯・卡薩斯親眼見證西班牙人在美洲屠殺、奴役原住民，寫給國王的控訴。拉丁美洲史最重要的第一手記錄之一。"),
+    ("stray-birds", 6524, "Stray Birds", "漂鳥集", "Rabindranath Tagore（1916）", "初中級", "泰戈爾自己英譯的三百多首小詩，每首只有一兩行，談自然、愛和人生，鄭振鐸譯的中文版在台灣很有名。"),
+    ("chitra", 2502, "Chitra", "齊德拉", "Rabindranath Tagore（1913）", "初中級", "取材自《摩訶婆羅多》：公主齊德拉從小被當男孩養，愛上英雄阿周那，向愛神求來一年的美貌，最後卻希望他愛上真正的自己。"),
+    ("orthodoxy", 0, "Orthodoxy", "正統（卻斯特頓）", "G. K. Chesterton（1908；ccel.org）", "高級", "卻斯特頓用一連串機智的比喻，說明他為什麼覺得傳統信仰比現代懷疑主義更合理、更有冒險精神。"),
+    ("woolman-journal", 0, "The Journal of John Woolman", "伍爾曼日記", "John Woolman（1774；ccel.org）", "中高級", "十八世紀美國貴格會信徒伍爾曼的日記，記錄他如何一個人四處勸人放棄蓄奴，是美國廢奴運動最早的聲音之一。"),
+    ("angell-functional", 0, "The Province of Functional Psychology", "功能心理學的範圍", "James Rowland Angell（1907；psychclassics.yorku.ca）", "高級", "芝加哥學派的安吉爾說明功能心理學：研究心智不是拆成元素，而是看它怎麼幫生物適應環境。"),
+    ("titchener-structural", 0, "The Postulates of a Structural Psychology", "結構心理學的基本主張", "Edward B. Titchener（1898；psychclassics.yorku.ca）", "高級", "鐵欽納主張心理學要像化學一樣，把意識拆成最基本的感覺元素來研究，和功能心理學打了一場有名的論戰。"),
+    ("cattell-tests", 0, "Mental Tests and Measurements", "心智測驗與測量", "James McKeen Cattell（1890；psychclassics.yorku.ca）", "高級", "「心智測驗」（mental test）這個詞就是出自這篇：卡特爾提出十種測量反應時間、感覺敏銳度的測驗，後面還附了高爾頓的評論。"),
+    ("jung-types", 0, "General Description of the Types", "心理類型總論", "Carl G. Jung（H. Godwin Baynes 英譯，1923；psychclassics.yorku.ca）", "高級", "榮格《心理類型》裡最有名的一章：外向和內向，加上思考、情感、感覺、直覺四種功能；MBTI 就是從這裡來的。"),
+    ("james-energies", 0, "The Energies of Men", "人的潛能", "William James（1907；psychclassics.yorku.ca）", "中高級", "詹姆士認為大多數人只用了自己一小部分的精力，討論什麼能讓人突破「疲勞的第一層」，發揮更多潛能。"),
+    ("thorndike-education", 0, "The Contribution of Psychology to Education", "心理學對教育的貢獻", "Edward L. Thorndike（1910；psychclassics.yorku.ca）", "高級", "教育心理學之父桑代克說明心理學能怎麼幫老師：定目標、了解學生的個別差異、用實驗檢驗教學方法。"),
+    ("james-consciousness", 0, "Does 'Consciousness' Exist?", "「意識」存在嗎？", "William James（1904；psychclassics.yorku.ca）", "高級", "詹姆士晚年提出驚人的主張：「意識」不是一種東西，只是經驗之間的一種關係；這篇開啟了他的「徹底經驗主義」。"),
+    ("calkins-self", 0, "The Self in Scientific Psychology", "科學心理學中的自我", "Mary Whiton Calkins（1915；psychclassics.yorku.ca）", "高級", "美國心理學會第一位女會長卡爾金斯主張，心理學研究的應該是一個個有意識的「自我」，而不是零散的心理元素。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
@@ -572,6 +612,55 @@ TAGORE35 = """Where the mind is without fear and the head is held high; Where kn
 COLLECTIONS = {
     "tractatus": [  # 古騰堡 5740 只有 PDF／TeX，沒有 HTML，改用 Wittgenstein Project 的英文版（公共領域，根據古騰堡本）
         ("Tractatus Logico-Philosophicus", "邏輯哲學論", "url:https://www.wittgensteinproject.org/w/index.php/Tractatus_Logico-Philosophicus_(English)"),
+    ],
+    "orthodoxy": [  # ccel.org
+        ("I. Introduction in Defence of Everything Else", "一、為其他一切辯護的引言", "url:https://ccel.org/ccel/chesterton/orthodoxy.iv.html"),
+        ("II. The Maniac", "二、瘋子", "url:https://ccel.org/ccel/chesterton/orthodoxy.v.html"),
+        ("III. The Suicide of Thought", "三、思想的自殺", "url:https://ccel.org/ccel/chesterton/orthodoxy.vi.html"),
+        ("IV. The Ethics of Elfland", "四、精靈國的倫理", "url:https://ccel.org/ccel/chesterton/orthodoxy.vii.html"),
+        ("V. The Flag of the World", "五、世界的旗幟", "url:https://ccel.org/ccel/chesterton/orthodoxy.viii.html"),
+        ("VI. The Paradoxes of Christianity", "六、基督教的弔詭", "url:https://ccel.org/ccel/chesterton/orthodoxy.ix.html"),
+        ("VII. The Eternal Revolution", "七、永恆的革命", "url:https://ccel.org/ccel/chesterton/orthodoxy.x.html"),
+        ("VIII. The Romance of Orthodoxy", "八、正統的浪漫", "url:https://ccel.org/ccel/chesterton/orthodoxy.xi.html"),
+        ("IX. Authority and the Adventurer", "九、權威與冒險家", "url:https://ccel.org/ccel/chesterton/orthodoxy.xii.html"),
+    ],
+    "woolman-journal": [  # ccel.org（1871 年 Whittier 版）
+        ("The Journal of John Woolman, Chapter I", "伍爾曼日記・第 1 章", "url:https://ccel.org/ccel/woolman/journal.i.ii.html"),
+        ("The Journal of John Woolman, Chapter II", "伍爾曼日記・第 2 章", "url:https://ccel.org/ccel/woolman/journal.i.iii.html"),
+        ("The Journal of John Woolman, Chapter III", "伍爾曼日記・第 3 章", "url:https://ccel.org/ccel/woolman/journal.i.iv.html"),
+        ("The Journal of John Woolman, Chapter IV", "伍爾曼日記・第 4 章", "url:https://ccel.org/ccel/woolman/journal.i.v.html"),
+        ("The Journal of John Woolman, Chapter V", "伍爾曼日記・第 5 章", "url:https://ccel.org/ccel/woolman/journal.i.vi.html"),
+        ("The Journal of John Woolman, Chapter VI", "伍爾曼日記・第 6 章", "url:https://ccel.org/ccel/woolman/journal.i.vii.html"),
+        ("The Journal of John Woolman, Chapter VII", "伍爾曼日記・第 7 章", "url:https://ccel.org/ccel/woolman/journal.i.viii.html"),
+        ("The Journal of John Woolman, Chapter VIII", "伍爾曼日記・第 8 章", "url:https://ccel.org/ccel/woolman/journal.i.ix.html"),
+        ("The Journal of John Woolman, Chapter IX", "伍爾曼日記・第 9 章", "url:https://ccel.org/ccel/woolman/journal.i.x.html"),
+        ("The Journal of John Woolman, Chapter X", "伍爾曼日記・第 10 章", "url:https://ccel.org/ccel/woolman/journal.i.xi.html"),
+        ("The Journal of John Woolman, Chapter XI", "伍爾曼日記・第 11 章", "url:https://ccel.org/ccel/woolman/journal.i.xii.html"),
+        ("The Journal of John Woolman, Chapter XII", "伍爾曼日記・第 12 章", "url:https://ccel.org/ccel/woolman/journal.i.xiii.html"),
+    ],
+    "james-consciousness": [  # psychclassics.yorku.ca
+        ("Does 'Consciousness' Exist?", "「意識」存在嗎？", "url:https://psychclassics.yorku.ca/James/consciousness.htm"),
+    ],
+    "angell-functional": [  # psychclassics.yorku.ca
+        ("The Province of Functional Psychology", "功能心理學的範圍", "url:https://psychclassics.yorku.ca/Angell/functional.htm"),
+    ],
+    "titchener-structural": [  # psychclassics.yorku.ca
+        ("The Postulates of a Structural Psychology", "結構心理學的基本主張", "url:https://psychclassics.yorku.ca/Titchener/structuralism.htm"),
+    ],
+    "cattell-tests": [  # psychclassics.yorku.ca
+        ("Mental Tests and Measurements", "心智測驗與測量", "url:https://psychclassics.yorku.ca/Cattell/mental.htm"),
+    ],
+    "jung-types": [  # psychclassics.yorku.ca
+        ("General Description of the Types", "心理類型總論", "url:https://psychclassics.yorku.ca/Jung/types.htm"),
+    ],
+    "james-energies": [  # psychclassics.yorku.ca
+        ("The Energies of Men", "人的潛能", "url:https://psychclassics.yorku.ca/James/energies.htm"),
+    ],
+    "thorndike-education": [  # psychclassics.yorku.ca
+        ("The Contribution of Psychology to Education", "心理學對教育的貢獻", "url:https://psychclassics.yorku.ca/Thorndike/education.htm"),
+    ],
+    "calkins-self": [  # psychclassics.yorku.ca
+        ("The Self in Scientific Psychology", "科學心理學中的自我", "url:https://psychclassics.yorku.ca/Calkins/self.htm"),
     ],
     "confession": [  # ccel.org（Aylmer Maude 譯，註腳署名 A.M.）
         ("A Confession, I", "懺悔錄・第 1 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.i.html"),
@@ -1276,6 +1365,8 @@ def fetch_part(src):
         ps = [t for k, t in html_blocks(fetch_html(url)) if k == "p"]
     elif kind == "url":
         ps = [t for k, t in html_blocks(fetch_html(v)) if k == "p"]
+        # 網站的導覽字（psychclassics 的「(Return to Menu)」、「Classics in the History of Psychology」）不算內文
+        ps = [t for t in ps if not re.match(r"^\W*(return to|back to)\b", t.strip(), re.I) and "Classics in the History of Psychology" not in t]
     else:
         raise ValueError(src)
     return "\n\n".join(_slice(ps, start, end, src))
@@ -1324,7 +1415,7 @@ def build_collection(root, bid):
 
 # 有些書的章節標題格式比較特別：(額外的標題規則, 版本)；改了規則就把版本加 1，那本書會重新下載切章節
 CAPS = r"^[A-Z][A-Z'’\"“” ,.!?&-]{3,60}$"  # 全大寫的篇名（短篇集：THE HAPPY PRINCE、MOWGLI'S BROTHERS）
-SPECIAL = {"tao-te-ching": ("PARA:numseq", 3), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 5), "red-chamber-2": (None, 5), "koran": (None, 2), "russian-fairy": (None, 2), "mencius": (None, 2), "great-learning": (None, 2), "golden-bough": (None, 2), "leaves-grass": (None, 3), "cellini": (None, 4), "hamlet": (None, 2), "macbeth": (None, 2), "romeo-juliet": (None, 2), "king-lear": (None, 2), "midsummer": (None, 2), "merchant-venice": (None, 2), "julius-caesar": (None, 2),
+SPECIAL = {"watson-behaviorist": (None, 2), "watson-emotion": (None, 2), "james-emotion": (None, 2), "dewey-reflex": (None, 2), "tao-te-ching": ("PARA:numseq", 3), "zhuangzi": (None, 2), "gita": (None, 2), "red-chamber": (None, 5), "red-chamber-2": (None, 5), "koran": (None, 2), "russian-fairy": (None, 2), "mencius": (None, 2), "great-learning": (None, 2), "golden-bough": (None, 2), "leaves-grass": (None, 3), "cellini": (None, 4), "hamlet": (None, 2), "macbeth": (None, 2), "romeo-juliet": (None, 2), "king-lear": (None, 2), "midsummer": (None, 2), "merchant-venice": (None, 2), "julius-caesar": (None, 2),
            "treasure-island": (r"^[IVXLC]+$", 2), "lawson": (CAPS, 1), "four-million": (CAPS, 1), "apology": (CAPS, 1),
            # 第一次用純文字切錯的，改用 HTML 版重抓（版本 2）
            "happy-prince": (None, 2), "jungle-book": (None, 2),
@@ -2068,6 +2159,9 @@ REGION.update({'pygmalion': '歐洲', 'flatland': '歐洲', 'cossacks': '歐洲'
 
 KIND.update({'father-brown': '推理、懸疑與恐怖', 'thirty-nine-steps': '推理、懸疑與恐怖', 'moreau': '科幻、奇幻與諷刺', 'princess-mars': '科幻、奇幻與諷刺', 'howards-end': '社會寫實與成長小說', 'sister-carrie': '社會寫實與成長小說', 'dickinson': '經典詩歌', 'sonnets-portuguese': '經典詩歌', 'walking': '散文與隨筆', 'love-coming': '成人文學（18+）', 'smoke': '愛情與婚姻小說', 'sportsman': '短篇小說', 'mesnevi': '東方經典與思想', 'yoga-sutras': '東方經典與思想', 'engels-condition': '政治、經濟與社會', 'confession': '傳記與自傳', 'father-sergius': '短篇小說', 'kreutzer-epilogue': '散文與隨筆', 'watson-emotion': '心理學', 'dewey-reflex': '心理學'})
 REGION.update({'father-brown': '歐洲', 'thirty-nine-steps': '歐洲', 'moreau': '歐洲', 'princess-mars': '美洲', 'howards-end': '歐洲', 'sister-carrie': '美洲', 'dickinson': '美洲', 'sonnets-portuguese': '歐洲', 'walking': '美洲', 'love-coming': '歐洲', 'smoke': '歐洲', 'sportsman': '歐洲', 'mesnevi': '非洲與中東', 'yoga-sutras': '日本・印度・亞洲', 'engels-condition': '歐洲', 'confession': '歐洲', 'father-sergius': '歐洲', 'kreutzer-epilogue': '歐洲', 'watson-emotion': '美洲', 'dewey-reflex': '美洲'})
+
+KIND.update({'awakening': '愛情與婚姻小說', 'three-musketeers': '冒險與歷史小說', 'father-goriot': '社會寫實與成長小說', 'hume-treatise': '近代西方哲學', 'poetics': '古希臘羅馬哲學', 'sherlock-memoirs': '推理、懸疑與恐怖', 'sherlock-return': '推理、懸疑與恐怖', 'man-thursday': '推理、懸疑與恐怖', 'invisible-man': '科幻、奇幻與諷刺', 'first-men-moon': '科幻、奇幻與諷刺', 'pickwick': '社會寫實與成長小說', 'portrait-artist': '社會寫實與成長小說', 'voyage-out': '愛情與婚姻小說', 'secret-agent': '推理、懸疑與恐怖', 'lord-jim': '冒險與歷史小說', 'prince-pauper': '兒童文學與童話', 'innocents-abroad': '散文與隨筆', 'martin-eden': '社會寫實與成長小說', 'iron-heel': '科幻、奇幻與諷刺', 'herland': '科幻、奇幻與諷刺', 'rights-man': '政治、經濟與社會', 'therese-raquin': '成人文學（18+）', 'oblomov': '社會寫實與成長小說', 'chekhov-duel': '短篇小說', 'dolittle-voyages': '兒童文學與童話', 'rebecca-sunnybrook': '兒童文學與童話', 'phoenix-carpet': '兒童文學與童話', 'las-casas': '歷史經典', 'stray-birds': '經典詩歌', 'chitra': '戲劇', 'orthodoxy': '宗教經典', 'woolman-journal': '傳記與自傳', 'james-consciousness': '近代西方哲學', 'angell-functional': '心理學', 'titchener-structural': '心理學', 'cattell-tests': '心理學', 'jung-types': '心理學', 'james-energies': '心理學', 'thorndike-education': '心理學', 'calkins-self': '心理學'})
+REGION.update({'awakening': '美洲', 'three-musketeers': '歐洲', 'father-goriot': '歐洲', 'hume-treatise': '歐洲', 'poetics': '歐洲', 'sherlock-memoirs': '歐洲', 'sherlock-return': '歐洲', 'man-thursday': '歐洲', 'invisible-man': '歐洲', 'first-men-moon': '歐洲', 'pickwick': '歐洲', 'portrait-artist': '歐洲', 'voyage-out': '歐洲', 'secret-agent': '歐洲', 'lord-jim': '歐洲', 'prince-pauper': '歐洲', 'innocents-abroad': '美洲', 'martin-eden': '美洲', 'iron-heel': '美洲', 'herland': '美洲', 'rights-man': '歐洲', 'therese-raquin': '歐洲', 'oblomov': '歐洲', 'chekhov-duel': '歐洲', 'dolittle-voyages': '歐洲', 'rebecca-sunnybrook': '美洲', 'phoenix-carpet': '歐洲', 'las-casas': '美洲', 'stray-birds': '日本・印度・亞洲', 'chitra': '日本・印度・亞洲', 'orthodoxy': '歐洲', 'woolman-journal': '美洲', 'james-consciousness': '美洲', 'angell-functional': '美洲', 'titchener-structural': '美洲', 'cattell-tests': '美洲', 'jung-types': '歐洲', 'james-energies': '美洲', 'thorndike-education': '美洲', 'calkins-self': '美洲'})
 
 # 12/23 使用者要「更詳細的分類」：把「經典小說」拆成六類（新書沒指定分類時仍歸「經典小說」）
 NOVEL_SUB = {
