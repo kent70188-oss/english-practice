@@ -421,6 +421,26 @@ BOOKS = [
     ("family-happiness", 0, "Family Happiness", "家庭幸福", "Leo Tolstoy（Louise、Aylmer Maude 英譯；ccel.org）", "中級", "十七歲少女嫁給年長的監護人，從熱戀到社交生活的誘惑，再到平淡卻深刻的感情；托爾斯泰年輕時寫婚姻的小說。"),
     ("mutual-aid", 0, "Mutual Aid: A Factor of Evolution", "互助論：演化的一個因素", "Peter Kropotkin（1902；marxists.org）", "高級", "克魯泡特金反駁「物競天擇只有競爭」：從動物、部落、中世紀城市到工會，合作互助同樣是生物和社會演化的力量。"),
     ("married-love", 47501, "Married Love", "婚姻之愛（18+）", "Marie Stopes（1918）", "中高級", "英國科學家斯托普斯寫給已婚夫妻的書，坦白談成年伴侶的性需求、女性的慾望週期和彼此體貼，出版時轟動社會，是性教育的里程碑。"),
+    ("father-brown", 204, "The Innocence of Father Brown", "布朗神父的天真", "G. K. Chesterton（1911）", "中高級", "個子矮小、看起來很傻的布朗神父，靠著對人性的了解破解一樁樁怪案。和福爾摩斯齊名的推理短篇集。"),
+    ("thirty-nine-steps", 558, "The Thirty-Nine Steps", "三十九級台階", "John Buchan（1915）", "中級", "倫敦紳士漢內發現樓上鄰居被殺，被警察和德國間諜同時追捕，逃到蘇格蘭荒原。現代間諜驚悚小說的始祖，希區考克拍成電影。"),
+    ("moreau", 159, "The Island of Doctor Moreau", "莫洛博士島", "H. G. Wells（1896）", "中級", "船難倖存者漂到一座孤島，發現莫洛博士在島上把動物改造成半人半獸。談科學倫理和人性的科幻經典。"),
+    ("princess-mars", 62, "A Princess of Mars", "火星公主", "Edgar Rice Burroughs（1912）", "中級", "美國南北戰爭老兵卡特莫名其妙被傳送到火星，捲入綠色火星人和紅色火星人的戰爭，愛上火星公主。太空冒險小說的鼻祖。"),
+    ("howards-end", 2946, "Howards End", "此情可問天（霍華德莊園）", "E. M. Forster（1910）", "中高級", "重視藝術和人情的施萊格爾姊妹，和講求實際的富商威爾科克斯家族交錯，一棟鄉間老宅見證英國階級的衝突。名言「只要連結」出自這本。"),
+    ("sister-carrie", 233, "Sister Carrie", "嘉莉妹妹", "Theodore Dreiser（1900）", "中高級", "鄉下女孩嘉莉到芝加哥找工作，靠著男人和自己的天分一路爬上紐約舞台，帶她出來的男人卻一步步落魄。美國自然主義小說代表作。"),
+    ("dickinson", 12242, "Poems by Emily Dickinson, Three Series, Complete", "艾蜜莉・狄金生詩集", "Emily Dickinson（1890–1896）", "中級", "美國最重要的女詩人，一生幾乎足不出戶，寫了近兩千首短詩，談死亡、自然、愛和信仰，用破折號和意想不到的比喻。"),
+    ("sonnets-portuguese", 2002, "Sonnets from the Portuguese", "葡萄牙人十四行詩", "Elizabeth Barrett Browning（1850）", "中級", "伊莉莎白寫給丈夫白朗寧的 44 首情詩，最有名的一句是「我怎麼愛你？讓我細數」。"),
+    ("walking", 1022, "Walking", "散步", "Henry David Thoreau（1862）", "中級", "梭羅談每天在野地裡走上幾小時的意義：走向荒野，就是走向自由和自己。"),
+    ("love-coming", 63081, "Love's Coming-of-Age", "愛情的成年（18+）", "Edward Carpenter（1896）", "高級", "英國社會改革家卡本特的文集，談成年男女的性與愛、婚姻制度、女性的自由，主張用坦白、平等的態度看待性。"),
+    ("smoke", 40813, "Smoke", "煙", "Ivan Turgenev（Constance Garnett 英譯）", "中高級", "俄國青年李特維諾夫在德國溫泉小鎮準備和未婚妻會合，卻重遇多年前拋棄他的初戀伊琳娜，舊情復燃。屠格涅夫寫愛情和俄國知識分子的小說。"),
+    ("sportsman", 8597, "A Sportsman's Sketches", "獵人筆記", "Ivan Turgenev（Constance Garnett 英譯）", "中級", "一位獵人在俄國鄉間打獵時遇到的農奴和地主，一篇一篇速寫。據說這本書讓沙皇決心廢除農奴制。"),
+    ("mesnevi", 61724, "The Mesnevi", "瑪斯納維（精神的對句）", "Rumi（James W. Redhouse 英譯，1881）", "高級", "十三世紀波斯蘇非派詩人魯米的長詩，用寓言故事談愛、靈魂和追尋真主，在伊斯蘭世界被稱為「波斯文的古蘭經」。"),
+    ("yoga-sutras", 2526, "The Yoga Sutras of Patanjali", "瑜伽經", "Patanjali（Charles Johnston 英譯，1912）", "高級", "瑜伽哲學最根本的經典，用簡短的條文講如何讓心靜下來、八支瑜伽的修練方法，譯者每條都加了解說。"),
+    ("engels-condition", 17306, "The Condition of the Working-Class in England in 1844", "英國工人階級狀況", "Friedrich Engels（Florence Kelley Wischnewetzky 英譯）", "高級", "二十四歲的恩格斯在曼徹斯特親眼記錄工業革命下工人的居住、工時、健康和童工，是社會調查報導的經典。"),
+    ("confession", 0, "A Confession", "懺悔錄（托爾斯泰）", "Leo Tolstoy（Aylmer Maude 英譯；ccel.org）", "中高級", "五十歲的托爾斯泰名利雙收，卻陷入「人生有什麼意義」的危機，甚至想自殺；他回顧自己如何從失去信仰到重新找到答案。"),
+    ("father-sergius", 0, "Father Sergius", "謝爾蓋神父", "Leo Tolstoy（Louise、Aylmer Maude 英譯；ccel.org）", "中級", "前途大好的禁衛軍軍官發現未婚妻曾是沙皇的情婦，憤而出家當修士；他成了有名的聖人，卻始終抵擋不了驕傲和慾望。"),
+    ("kreutzer-epilogue", 0, "Epilogue to the Kreutzer Sonata", "《克羅采奏鳴曲》後記", "Leo Tolstoy（Leo Wiener 英譯，1904；ccel.org）", "高級", "托爾斯泰為引起爭議的小說《克羅采奏鳴曲》寫的說明，談他對婚姻、性與節制的看法。"),
+    ("watson-emotion", 0, "Conditioned Emotional Reactions", "制約情緒反應（小艾伯特實驗）", "John B. Watson、Rosalie Rayner（1920；psychclassics.yorku.ca）", "高級", "心理學最有名也最受爭議的實驗：讓嬰兒看到白老鼠就聽到巨響，結果他開始害怕所有毛茸茸的東西，證明恐懼可以靠制約學來。"),
+    ("dewey-reflex", 0, "The Reflex Arc Concept in Psychology", "心理學中的反射弧概念", "John Dewey（1896；psychclassics.yorku.ca）", "高級", "杜威批評把行為拆成「刺激→反應」的看法，主張感覺和動作是連續的整體，是美國功能主義心理學的奠基論文。"),
 ]
 
 HEAD_RE = re.compile(r"^(chapter|stave|adventure|book|part)\b[\s.:—-]*([0-9]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth)\b.*$|^[IVXLC]+\.\s+[A-Z].{0,60}$|^[0-9]{1,2}\.?$", re.I)
@@ -552,6 +572,42 @@ TAGORE35 = """Where the mind is without fear and the head is held high; Where kn
 COLLECTIONS = {
     "tractatus": [  # 古騰堡 5740 只有 PDF／TeX，沒有 HTML，改用 Wittgenstein Project 的英文版（公共領域，根據古騰堡本）
         ("Tractatus Logico-Philosophicus", "邏輯哲學論", "url:https://www.wittgensteinproject.org/w/index.php/Tractatus_Logico-Philosophicus_(English)"),
+    ],
+    "confession": [  # ccel.org（Aylmer Maude 譯，註腳署名 A.M.）
+        ("A Confession, I", "懺悔錄・第 1 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.i.html"),
+        ("A Confession, II", "懺悔錄・第 2 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.ii.html"),
+        ("A Confession, III", "懺悔錄・第 3 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.iii.html"),
+        ("A Confession, IV", "懺悔錄・第 4 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.iv.html"),
+        ("A Confession, V", "懺悔錄・第 5 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.v.html"),
+        ("A Confession, VI", "懺悔錄・第 6 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.vi.html"),
+        ("A Confession, VII", "懺悔錄・第 7 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.vii.html"),
+        ("A Confession, VIII", "懺悔錄・第 8 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.viii.html"),
+        ("A Confession, IX", "懺悔錄・第 9 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.ix.html"),
+        ("A Confession, X", "懺悔錄・第 10 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.x.html"),
+        ("A Confession, XI", "懺悔錄・第 11 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.xi.html"),
+        ("A Confession, XII", "懺悔錄・第 12 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.xii.html"),
+        ("A Confession, XIII", "懺悔錄・第 13 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.xiii.html"),
+        ("A Confession, XIV", "懺悔錄・第 14 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.xiv.html"),
+        ("A Confession, XV", "懺悔錄・第 15 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.xv.html"),
+        ("A Confession, XVI", "懺悔錄・第 16 章", "url:https://ccel.org/ccel/tolstoy/confession.ii.xvi.html"),
+    ],
+    "father-sergius": [  # ccel.org（Maude 譯）
+        ("Father Sergius, Chapter I", "謝爾蓋神父・第 1 章", "url:https://ccel.org/ccel/tolstoy/sergius.ii.html"),
+        ("Father Sergius, Chapter II", "謝爾蓋神父・第 2 章", "url:https://ccel.org/ccel/tolstoy/sergius.iii.html"),
+        ("Father Sergius, Chapter III", "謝爾蓋神父・第 3 章", "url:https://ccel.org/ccel/tolstoy/sergius.iv.html"),
+        ("Father Sergius, Chapter IV", "謝爾蓋神父・第 4 章", "url:https://ccel.org/ccel/tolstoy/sergius.v.html"),
+        ("Father Sergius, Chapter V", "謝爾蓋神父・第 5 章", "url:https://ccel.org/ccel/tolstoy/sergius.vi.html"),
+        ("Father Sergius, Chapter VI", "謝爾蓋神父・第 6 章", "url:https://ccel.org/ccel/tolstoy/sergius.vii.html"),
+        ("Father Sergius, Chapter VII", "謝爾蓋神父・第 7 章", "url:https://ccel.org/ccel/tolstoy/sergius.viii.html"),
+    ],
+    "kreutzer-epilogue": [  # ccel.org（Leo Wiener 譯，1904）
+        ("Epilogue to the Kreutzer Sonata", "《克羅采奏鳴曲》後記", "url:https://ccel.org/ccel/tolstoy/kreutzer.ii.html"),
+    ],
+    "watson-emotion": [  # psychclassics.yorku.ca
+        ("Conditioned Emotional Reactions", "制約情緒反應", "url:https://psychclassics.yorku.ca/Watson/emotion.htm"),
+    ],
+    "dewey-reflex": [  # psychclassics.yorku.ca
+        ("The Reflex Arc Concept in Psychology", "心理學中的反射弧概念", "url:https://psychclassics.yorku.ca/Dewey/reflex.htm"),
     ],
     "james-emotion": [  # psychclassics.yorku.ca（York University 的心理學經典文本）
         ("What Is an Emotion?", "情緒是什麼？", "url:https://psychclassics.yorku.ca/James/emotion.htm"),
@@ -2009,6 +2065,9 @@ def main():
 
 KIND.update({'pygmalion': '戲劇', 'flatland': '科幻、奇幻與諷刺', 'cossacks': '冒險與歷史小說', 'she': '冒險與歷史小說', 'quatermain': '冒險與歷史小說', 'african-farm': '社會寫實與成長小說', 'princess-curdie': '兒童文學與童話', 'peer-gynt': '戲劇', 'gulistan': '散文與隨筆', 'sadhana': '東方經典與思想', 'pragmatism': '近代西方哲學', 'leisure-class': '政治、經濟與社會', 'huxley-man': '科學經典', 'freud-everyday': '心理學', 'james-emotion': '心理學', 'watson-behaviorist': '心理學', 'master-man': '短篇小說', 'family-happiness': '愛情與婚姻小說', 'mutual-aid': '科學經典', 'married-love': '成人文學（18+）'})
 REGION.update({'pygmalion': '歐洲', 'flatland': '歐洲', 'cossacks': '歐洲', 'she': '非洲與中東', 'quatermain': '非洲與中東', 'african-farm': '非洲與中東', 'princess-curdie': '歐洲', 'peer-gynt': '歐洲', 'gulistan': '非洲與中東', 'sadhana': '日本・印度・亞洲', 'pragmatism': '美洲', 'leisure-class': '美洲', 'huxley-man': '歐洲', 'freud-everyday': '歐洲', 'james-emotion': '美洲', 'watson-behaviorist': '美洲', 'master-man': '歐洲', 'family-happiness': '歐洲', 'mutual-aid': '歐洲', 'married-love': '歐洲'})
+
+KIND.update({'father-brown': '推理、懸疑與恐怖', 'thirty-nine-steps': '推理、懸疑與恐怖', 'moreau': '科幻、奇幻與諷刺', 'princess-mars': '科幻、奇幻與諷刺', 'howards-end': '社會寫實與成長小說', 'sister-carrie': '社會寫實與成長小說', 'dickinson': '經典詩歌', 'sonnets-portuguese': '經典詩歌', 'walking': '散文與隨筆', 'love-coming': '成人文學（18+）', 'smoke': '愛情與婚姻小說', 'sportsman': '短篇小說', 'mesnevi': '東方經典與思想', 'yoga-sutras': '東方經典與思想', 'engels-condition': '政治、經濟與社會', 'confession': '傳記與自傳', 'father-sergius': '短篇小說', 'kreutzer-epilogue': '散文與隨筆', 'watson-emotion': '心理學', 'dewey-reflex': '心理學'})
+REGION.update({'father-brown': '歐洲', 'thirty-nine-steps': '歐洲', 'moreau': '歐洲', 'princess-mars': '美洲', 'howards-end': '歐洲', 'sister-carrie': '美洲', 'dickinson': '美洲', 'sonnets-portuguese': '歐洲', 'walking': '美洲', 'love-coming': '歐洲', 'smoke': '歐洲', 'sportsman': '歐洲', 'mesnevi': '非洲與中東', 'yoga-sutras': '日本・印度・亞洲', 'engels-condition': '歐洲', 'confession': '歐洲', 'father-sergius': '歐洲', 'kreutzer-epilogue': '歐洲', 'watson-emotion': '美洲', 'dewey-reflex': '美洲'})
 
 # 12/23 使用者要「更詳細的分類」：把「經典小說」拆成六類（新書沒指定分類時仍歸「經典小說」）
 NOVEL_SUB = {

@@ -6797,3 +6797,403 @@ syn level; mark
 ant —
 ex My son is in third {grade}. | 我兒子讀三年級。 | 日常：聊小孩
 ex She always gets good {grades}. | 她成績總是很好。 | 學習：聊成績
+
+@ grandfather
+deck v7-1
+pos n.
+uk ˈɡrænfɑːðə
+us ˈɡrænfɑːðɚ
+zh 祖父；外祖父
+en the father of your father or mother
+pre grand-（「隔一代的」）
+root father
+suf —
+ety 複合字：grand（經古法文 grant 來自拉丁 grandis「大的」）＋ father（古英文 fæder）；15 世紀起用 grand- 表示「隔一代」。
+mem grand＝大一輩：grandfather、grandson、grandchild；口語叫 grandpa、grandad。
+col my grandfather on my mother's side | 我外公
+col great-grandfather | 曾祖父
+col grandfather clock | 落地大座鐘
+syn grandpa（口語）
+ant grandmother
+ex My {grandfather} was a farmer. | 我爺爺以前是農夫。 | 日常：聊家人
+ex I visit my {grandfather} every Sunday. | 我每個星期天去看我爺爺。 | 日常：週末
+
+@ grandmother
+deck v7-1
+pos n.
+uk ˈɡrænmʌðə
+us ˈɡrænmʌðɚ
+zh 祖母；外祖母
+en the mother of your father or mother
+pre grand-（「隔一代的」）
+root mother
+suf —
+ety 複合字：grand（拉丁 grandis「大的」，經古法文）＋ mother（古英文 mōdor）。
+mem 口語叫 grandma、granny、nan（英式）；中文的奶奶、外婆英文都是 grandmother。
+col my grandmother on my father's side | 我奶奶
+col great-grandmother | 曾祖母
+col grandmother's recipe | 奶奶的食譜
+syn grandma（口語）
+ant grandfather
+ex My {grandmother} makes the best dumplings. | 我奶奶包的水餃最好吃。 | 日常：聊家人
+ex Her {grandmother} is ninety years old. | 她外婆九十歲了。 | 日常：聊天
+
+@ grass
+deck v7-1
+pos n.
+uk ɡrɑːs
+us ɡræs
+zh 草；草地
+en a common plant with thin green leaves that covers the ground
+pre —
+root —
+suf —
+ety 古英文 græs，本土日耳曼字，不拆；和 grow、green 同源。
+mem grass、green、grow 都是 gr 開頭，記成「草綠綠的一直長」。Keep off the grass＝請勿踐踏草坪。
+col cut the grass | 割草
+col sit on the grass | 坐在草地上
+col Keep off the grass. | 請勿踐踏草坪
+syn lawn
+ant —
+ex Let's sit on the {grass} and have a picnic. | 我們坐在草地上野餐吧。 | 日常：出遊
+ex The {grass} needs cutting. | 草該割了。 | 日常：家事
+
+@ gray
+deck v7-1
+pos adj./n.
+uk ɡreɪ
+us ɡreɪ
+zh 灰色（的）；（頭髮）灰白的
+en the colour between black and white
+pre —
+root —
+suf —
+ety 古英文 grǣg，本土日耳曼字，不拆。美式拼 gray，英式、澳洲拼 grey。
+mem gray area＝灰色地帶；go gray＝頭髮變白。
+col gray hair | 白頭髮
+col a gray area | 灰色地帶
+col gray sky | 陰天
+syn —
+ant —
+ex My dad's hair is turning {gray}. | 我爸的頭髮開始變白了。 | 日常：聊家人
+ex It's a {gray} and rainy day. | 今天陰陰的，還下雨。 | 日常：天氣
+
+@ great
+deck v7-1
+pos adj.
+uk ɡreɪt
+us ɡreɪt
+zh 很棒的；巨大的；偉大的
+en very good; very large; important
+pre —
+root —
+suf —
+ety 古英文 grēat「粗大的」，本土日耳曼字，不拆。唸 /eɪ/，不唸 /iː/，是少數例外。
+mem 口語萬用稱讚：Great!＝太好了；a great deal of＝大量的；Great Britain＝大不列顛。
+col That's great! | 太好了
+col a great idea | 好主意
+col have a great time | 玩得很開心
+syn wonderful; huge
+ant terrible; small
+ex We had a {great} time in Melbourne. | 我們在墨爾本玩得很開心。 | 旅行：分享
+ex That's a {great} idea! | 好主意！ | 日常：討論
+
+@ green
+deck v7-1
+pos adj./n.
+uk ɡriːn
+us ɡriːn
+zh 綠色（的）；環保的；沒經驗的
+en the colour of grass; good for the environment; without experience
+pre —
+root —
+suf —
+ety 古英文 grēne，本土日耳曼字，不拆；和 grow、grass 同源。
+mem green energy＝綠能；green light＝許可；green with envy＝很嫉妒。
+col green tea | 綠茶
+col green energy | 綠能
+col give the green light | 批准、放行
+syn eco-friendly
+ant —
+ex I'll have a {green} tea, please. | 請給我一杯綠茶。 | 餐廳：點餐
+ex The boss gave us the {green} light. | 老闆批准我們進行了。 | 工作：專案
+
+@ ground
+deck v7-1
+pos n.
+uk ɡraʊnd
+us ɡraʊnd
+zh 地面；場地；理由
+en the surface of the earth; an area used for a purpose; a reason
+pre —
+root —
+suf —
+ety 古英文 grund「底部、地面」，本土日耳曼字，不拆。另一個 ground 是 grind「磨」的過去式（ground coffee＝研磨咖啡）。
+mem ground floor＝英式一樓；on the grounds that＝基於……理由。
+col on the ground | 在地上
+col ground floor | 一樓（英式）
+col common ground | 共識
+syn floor; reason
+ant sky
+ex Don't sit on the {ground}—it's wet. | 別坐在地上，地是濕的。 | 日常：提醒
+ex Our office is on the {ground} floor. | 我們辦公室在一樓。 | 工作：指路
+
+@ group
+deck v7-1
+pos n./v.
+uk ɡruːp
+us ɡruːp
+zh 群；組；分組
+en a number of people or things together
+pre —
+root —
+suf —
+ety 17 世紀經法文 groupe 借自義大利文 gruppo「一團、一組」，再往前可能來自日耳曼語；不拆。
+mem group chat＝群組聊天；in groups of four＝四人一組。
+col a group of friends | 一群朋友
+col group chat | 群組
+col work in groups | 分組合作
+syn team; set
+ant individual
+ex I'll send it to the {group} chat. | 我會傳到群組裡。 | 日常：手機
+ex Please work in {groups} of three. | 請三人一組。 | 學習：上課
+
+@ grow
+deck v7-1
+pos v.
+uk ɡrəʊ
+us ɡroʊ
+zh 生長；種植；變得
+en to become bigger; to plant and look after; to become
+pre —
+root —
+suf —
+ety 古英文 grōwan，本土日耳曼字，不拆；grew、grown 是不規則變化。
+mem grow up＝長大；grow vegetables＝種菜；grow old＝變老。
+col grow up | 長大
+col grow vegetables | 種菜
+col grow fast | 長得快
+syn develop; increase
+ant shrink
+ex Where did you {grow} up? | 你在哪裡長大的？ | 日常：認識新朋友
+ex We {grow} our own vegetables. | 我們自己種菜。 | 日常：生活
+
+@ guess
+deck v7-1
+pos v./n.
+uk ɡes
+us ɡes
+zh 猜
+en to give an answer without being sure
+pre —
+root —
+suf —
+ety 中古英文 gessen，可能來自斯堪地那維亞語或低地德語，來源不太確定；不拆。u 不發音，只是讓 g 唸硬音 /ɡ/。
+mem I guess so.＝我想是吧；Guess what?＝你猜怎麼了？（要講新消息）
+col Guess what? | 你猜怎麼了
+col I guess so. | 我想是吧
+col take a guess | 猜猜看
+syn suppose
+ant know
+ex {Guess} what? I got the job! | 你猜怎麼了？我錄取了！ | 日常：分享好消息
+ex I {guess} you're right. | 我想你說得對。 | 日常：討論
+
+@ guitar
+deck v7-1
+pos n.
+uk ɡɪˈtɑː
+us ɡɪˈtɑːr
+zh 吉他
+en a musical instrument with strings that you play with your fingers
+pre —
+root —
+suf —
+ety 經西班牙文 guitarra 來自阿拉伯文 qītāra，最早源自希臘文 kithara（一種豎琴）。
+mem play the guitar（樂器前加 the）；重音在後面 gi-TAR。
+col play the guitar | 彈吉他
+col electric guitar | 電吉他
+col guitar lessons | 吉他課
+syn —
+ant —
+ex I'm learning to play the {guitar}. | 我在學彈吉他。 | 日常：興趣
+ex He plays {guitar} in a band. | 他在樂團裡彈吉他。 | 日常：聊朋友
+
+@ guy
+deck v7-1
+pos n.
+uk ɡaɪ
+us ɡaɪ
+zh 傢伙；男人；（複數）大家
+en (informal) a man; (plural) people in a group
+pre —
+root —
+suf —
+ety 來自 Guy Fawkes（1605 年想炸英國國會的人）；英國人每年燒他的假人，叫 guy，後來變成「怪模樣的人」，到美國變成「男人」。
+mem you guys＝你們（男女都可以用）；a nice guy＝好人。
+col a nice guy | 好人
+col you guys | 你們大家
+col Hey guys! | 嗨大家
+syn man; fellow
+ant girl
+ex He's a really nice {guy}. | 他人真的很好。 | 日常：聊人
+ex Thanks, {guys}! See you tomorrow. | 謝啦大家，明天見！ | 日常：道別
+
+@ habit
+deck v7-1
+pos n.
+uk ˈhæbɪt
+us ˈhæbɪt
+zh 習慣
+en something you do often, often without thinking
+pre —
+root hab-（拉丁 habere「擁有、保持」）
+suf -it
+ety 經古法文來自拉丁 habitus「狀態、穿著」，是 habere「擁有」的過去分詞；inhabit「居住」、habitat「棲息地」同根。
+mem 一直「保持」的行為＝habit；break a habit＝戒掉習慣；get into the habit of＝養成……的習慣。
+col a bad habit | 壞習慣
+col break a habit | 戒掉習慣
+col get into the habit of | 養成……的習慣
+syn routine; custom
+ant —
+ex Biting your nails is a bad {habit}. | 咬指甲是壞習慣。 | 日常：提醒
+ex I'm trying to get into the {habit} of reading every day. | 我在努力養成每天閱讀的習慣。 | 學習：計畫
+
+@ hair
+deck v7-1
+pos n.
+uk heə
+us her
+zh 頭髮；毛
+en the thin threads that grow on your head and body
+pre —
+root —
+suf —
+ety 古英文 hǣr，本土日耳曼字，不拆。
+mem 頭髮整體不可數：She has long hair（不說 hairs）；a hair 是「一根毛」。
+col long hair | 長髮
+col get a haircut | 剪頭髮
+col dye your hair | 染頭髮
+syn —
+ant —
+ex I need to get my {hair} cut. | 我得去剪頭髮了。 | 日常：生活
+ex There's a {hair} in my soup! | 我的湯裡有一根頭髮！ | 餐廳：抱怨
+
+@ half
+deck v7-1
+pos n./adj./adv.
+uk hɑːf
+us hæf
+zh 一半
+en one of two equal parts
+pre —
+root —
+suf —
+ety 古英文 healf，本土日耳曼字，不拆；l 不發音。複數是 halves。
+mem half past three＝三點半；half an hour＝半小時（美式也說 a half hour）。
+col half an hour | 半小時
+col half past three | 三點半
+col cut in half | 切成兩半
+syn —
+ant whole
+ex I'll be there in {half} an hour. | 我半小時後到。 | 日常：約見面
+ex Cut the apple in {half}. | 把蘋果切成兩半。 | 日常：做菜
+
+@ ham
+deck v7-1
+pos n.
+uk hæm
+us hæm
+zh 火腿
+en meat from a pig's leg that has been preserved with salt or smoke
+pre —
+root —
+suf —
+ety 古英文 hamm，原指「膝蓋後面、大腿」，後來才指豬腿做的火腿；本土日耳曼字，不拆。
+mem ham sandwich＝火腿三明治；hamburger 跟 ham 無關，來自德國城市漢堡（Hamburg）。
+col ham sandwich | 火腿三明治
+col ham and cheese | 火腿起司
+col slice of ham | 一片火腿
+syn —
+ant —
+ex I'll have a {ham} and cheese sandwich. | 我要一份火腿起司三明治。 | 餐廳：點餐
+ex We always have {ham} at Christmas. | 我們聖誕節都會吃火腿。 | 日常：節日
+
+@ hand
+deck v7-1
+pos n./v.
+uk hænd
+us hænd
+zh 手；遞給；幫忙
+en the part of the body at the end of your arm; to give something to someone
+pre —
+root —
+suf —
+ety 古英文 hand，本土日耳曼字，不拆。
+mem give me a hand＝幫我一下；on the other hand＝另一方面；hand in＝交出。
+col give someone a hand | 幫某人一下
+col hand in | 繳交
+col on the other hand | 另一方面
+syn help; pass
+ant —
+ex Can you give me a {hand} with these bags? | 你可以幫我拿這些袋子嗎？ | 日常：請人幫忙
+ex Please {hand} in your homework by Friday. | 請在星期五前交作業。 | 學習：上課
+
+@ hang
+deck v7-1
+pos v.
+uk hæŋ
+us hæŋ
+zh 掛；吊；（口語）閒晃
+en to fix something at the top so it hangs down; (informal) to spend time somewhere
+pre —
+root —
+suf —
+ety 古英文 hangian／hōn，加上古諾斯語 hengja 的影響，本土日耳曼字，不拆。「掛東西」過去式用 hung，「吊死人」用 hanged。
+mem hang out＝出去混、一起玩；hang on＝等一下；hang up＝掛電話。
+col hang out with friends | 跟朋友出去玩
+col hang on a second | 等一下
+col hang up the phone | 掛電話
+syn put up; wait
+ant take down
+ex Do you want to {hang} out this weekend? | 這週末要不要一起出去？ | 日常：約朋友
+ex {Hang} on, I'll be right back. | 等一下，我馬上回來。 | 日常：電話
+
+@ happen
+deck v7-1
+pos v.
+uk ˈhæpən
+us ˈhæpən
+zh 發生；碰巧
+en to take place; to do something by chance
+pre —
+root hap（中古英文「運氣、偶然」，來自古諾斯語 happ）
+suf -en（動詞字尾）
+ety 中古英文 hap「運氣」＋ -en，原意「碰巧發生」；happy、perhaps、mishap 都同根。
+mem What happened?＝發生什麼事？；happen to＋動詞＝碰巧。
+col What happened? | 發生什麼事
+col happen to know | 碰巧知道
+col It happens. | 這種事難免
+syn occur
+ant —
+ex What {happened} to your arm? | 你的手臂怎麼了？ | 日常：關心
+ex Do you {happen} to know where the station is? | 你剛好知道車站在哪嗎？ | 旅行：問路
+
+@ happy
+deck v7-1
+pos adj.
+uk ˈhæpi
+us ˈhæpi
+zh 快樂的；滿意的
+en feeling pleased; satisfied
+pre —
+root hap（「運氣」，來自古諾斯語 happ）
+suf -y（形容詞字尾）
+ety 中古英文 hap「運氣」＋ -y，原意「運氣好的」，後來才變成「快樂的」；和 happen 同根。
+mem 運氣好就快樂＝happy；be happy with＝對……滿意；happy to help＝樂意幫忙。
+col Happy birthday! | 生日快樂
+col happy with | 對……滿意
+col happy to help | 樂意幫忙
+syn glad; pleased
+ant sad; unhappy
+ex Are you {happy} with your new job? | 你對新工作滿意嗎？ | 工作：聊天
+ex {Happy} birthday! | 生日快樂！ | 日常：祝福
