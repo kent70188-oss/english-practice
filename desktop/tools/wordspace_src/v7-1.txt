@@ -8799,3 +8799,803 @@ syn understand
 ant —
 ex Let me {know} if you need help. | 需要幫忙的話跟我說。 | 工作：同事
 ex I'd like to get to {know} you better. | 我想多認識你一點。 | 日常：交朋友
+
+@ knowledge
+deck v7-1
+pos n.
+uk ˈnɒlɪdʒ
+us ˈnɑːlɪdʒ
+zh 知識；了解、知道
+en information and understanding that you get from learning or experience
+pre —
+root know 知道
+suf -ledge（古英文名詞字尾）
+ety 中古英文 knowleche，由 know 加上古英文字尾 -lǣcan；k 不發音，ow 唸成 /ɒ/。
+mem know（知道）＋ledge → 知道的東西＝知識；不可數，不說 a knowledge／knowledges。
+col general knowledge | 一般常識
+col to my knowledge | 據我所知
+col without someone's knowledge | 在某人不知情的情況下
+syn understanding; information
+ant ignorance
+ex She has a good {knowledge} of Australian law. | 她對澳洲法律很了解。 | 工作：面試
+ex He used my car without my {knowledge}. | 他在我不知道的情況下開走我的車。 | 日常：室友
+
+@ lake
+deck v7-1
+pos n.
+uk leɪk
+us leɪk
+zh 湖
+en a large area of water surrounded by land
+pre —
+root —
+suf —
+ety 古英文 lacu，和拉丁文 lacus（湖、池）同源。
+mem 湖名前面通常不加 the：Lake Taupo、Lake Eyre（澳洲最大的鹽湖）。
+col by the lake | 在湖邊
+col a lake view | 湖景
+col swim in the lake | 在湖裡游泳
+syn pond（較小）
+ant —
+ex We had a picnic by the {lake}. | 我們在湖邊野餐。 | 日常：週末
+ex The {lake} is too cold to swim in this time of year. | 這個季節湖水太冷，不能游泳。 | 旅遊：景點
+
+@ lamp
+deck v7-1
+pos n.
+uk læmp
+us læmp
+zh 燈、檯燈
+en a device that gives light, especially one you can move around
+pre —
+root —
+suf —
+ety 來自希臘文 lampas（火把），經拉丁文、法文進入英文；同源字 lantern（燈籠）。
+mem lamp 是一盞燈（檯燈、立燈），light 是光或燈的總稱；street lamp＝路燈。
+col a desk lamp | 檯燈
+col turn on the lamp | 打開燈
+col a street lamp | 路燈
+syn light
+ant —
+ex Can you turn off the {lamp}? I want to sleep. | 可以關燈嗎？我想睡了。 | 日常：分租房
+ex I bought a cheap {lamp} at Kmart. | 我在 Kmart 買了一盞便宜的檯燈。 | 澳洲：購物
+
+@ land
+deck v7-1
+pos n./v.
+uk lænd
+us lænd
+zh 陸地、土地；（飛機）降落、著陸
+en the solid part of the earth; to arrive on the ground after flying
+pre —
+root —
+suf —
+ety 古英文 land，本土日耳曼字；England＝「盎格魯人的土地」，Finland、Iceland 也一樣。
+mem 名詞是「地」，動詞是「落地」：The plane landed.＝飛機降落了。landlord＝房東。
+col farm land | 農地
+col by land | 走陸路
+col land at the airport | 在機場降落
+syn ground; arrive
+ant sea; take off
+ex Our flight {lands} in Brisbane at 6 a.m. | 我們的班機早上六點降落布里斯本。 | 旅遊：搭機
+ex They bought some {land} near the coast. | 他們在海邊附近買了一塊地。 | 日常：聊天
+
+@ language
+deck v7-1
+pos n.
+uk ˈlæŋɡwɪdʒ
+us ˈlæŋɡwɪdʒ
+zh 語言；用語、措辭
+en a system of words used by people of a country; a particular style of words
+pre —
+root lingu 舌頭、語言
+suf -age（名詞字尾）
+ety 來自古法文 langage，源自拉丁文 lingua（舌頭）；同源字 linguist（語言學家）、bilingual（雙語的）。
+mem 舌頭（lingu）＋-age → 用舌頭說的＝語言；bad language＝髒話。
+col first language | 母語
+col body language | 肢體語言
+col bad language | 髒話、粗話
+syn tongue; speech
+ant —
+ex English is my second {language}. | 英文是我的第二語言。 | 日常：自我介紹
+ex Please watch your {language} in front of the kids. | 在孩子面前請注意你的用語。 | 日常：家庭
+
+@ large
+deck v7-1
+pos adj.
+uk lɑːdʒ
+us lɑːrdʒ
+zh 大的、大量的
+en big in size, amount, or number
+pre —
+root larg 寬大的
+suf —
+ety 來自古法文 large（寬的、慷慨的），源自拉丁文 largus（大方的）；同源字 enlarge（放大）。
+mem 點飲料時 small／medium／large；at large＝（犯人）在逃；by and large＝大體上。
+col a large number of | 大量的
+col a large coffee | 大杯咖啡
+col at large | 在逃、逍遙法外
+syn big; huge
+ant small
+ex Can I get a {large} flat white, please? | 請給我一杯大杯的白咖啡。 | 澳洲：咖啡店
+ex A {large} number of people applied for the job. | 很多人應徵這份工作。 | 工作：求職
+
+@ last
+deck v7-1
+pos adj./adv./v./n.
+uk lɑːst
+us læst
+zh 最後的、上一個的；持續
+en coming after all others; the most recent; to continue for a period of time
+pre —
+root —
+suf —
+ety 形容詞是古英文 latost（late 的最高級）縮短；動詞來自古英文 lǣstan（跟隨、持續），兩個不同字。
+mem last night／last week＝昨晚／上週（不加 the）；How long will it last?＝會持續多久？
+col last week | 上週
+col at last | 終於
+col last for hours | 持續好幾個小時
+syn final; continue
+ant first; next
+ex I saw her {last} weekend. | 我上週末見過她。 | 日常：聊天
+ex The meeting {lasted} two hours. | 會議開了兩個小時。 | 工作：會議
+
+@ late
+deck v7-1
+pos adj./adv.
+uk leɪt
+us leɪt
+zh 遲的、晚的；已故的
+en after the expected time; near the end of a period; no longer alive
+pre —
+root —
+suf —
+ety 古英文 læt（慢的、遲的），本土日耳曼字；比較級 later、latter，最高級 latest、last。
+mem be late for＝遲到；late at night＝深夜；the late Mr. Smith＝已故的史密斯先生。
+col be late for work | 上班遲到
+col late at night | 深夜
+col stay up late | 熬夜
+syn delayed
+ant early
+ex Sorry I'm {late}. The bus didn't come. | 抱歉我遲到了，公車沒來。 | 工作：同事
+ex The shop is open {late} on Thursdays. | 這家店星期四開到比較晚。 | 澳洲：購物
+
+@ later
+deck v7-1
+pos adv./adj.
+uk ˈleɪtə
+us ˈleɪtər
+zh 以後、等一下；較晚的
+en at a time in the future or after the time you are talking about
+pre —
+root late 晚的
+suf -er（比較級）
+ety late 的比較級；口語 See you later.／Catch you later. 是很常用的道別。
+mem later＝之後（時間）；latter＝後者（兩者之中）。不要混。
+col see you later | 待會見
+col two days later | 兩天後
+col sooner or later | 遲早
+syn afterwards
+ant earlier
+ex I'll call you back {later}. | 我等一下回電給你。 | 工作：電話
+ex Three weeks {later}, he got the job. | 三個星期後，他得到那份工作。 | 日常：說故事
+
+@ laugh
+deck v7-1
+pos v./n.
+uk lɑːf
+us læf
+zh 笑、大笑；笑聲
+en to make sounds with your voice because something is funny
+pre —
+root —
+suf —
+ety 古英文 hliehhan，模仿笑聲的本土日耳曼字；gh 唸 /f/，跟 cough、enough 一樣。
+mem laugh at＝嘲笑（有時是取笑）；laugh with＝一起笑；smile 是不出聲的微笑。
+col laugh at | 嘲笑、因…而笑
+col burst out laughing | 突然大笑
+col have a laugh | 開心一下、說笑
+syn giggle; chuckle
+ant cry
+ex Everyone {laughed} at his joke. | 大家都被他的笑話逗笑了。 | 日常：聚會
+ex We had a good {laugh} at the pub. | 我們在酒吧玩得很開心。 | 澳洲：社交
+
+@ lawyer
+deck v7-1
+pos n.
+uk ˈlɔːjə
+us ˈlɔːjər
+zh 律師
+en a person whose job is to give legal advice and represent people in court
+pre —
+root law 法律
+suf -yer（人）
+ety law（來自古北歐語 lagu，「定下的東西」）加上表示人的 -yer，跟 sawyer（鋸木工）同一種構詞。
+mem law＋yer＝做法律的人；澳洲常說 solicitor（事務律師）和 barrister（出庭律師）。
+col hire a lawyer | 請律師
+col talk to a lawyer | 諮詢律師
+col an immigration lawyer | 移民律師
+syn solicitor; attorney（美）
+ant —
+ex You should talk to a {lawyer} before you sign. | 簽名前你應該先問問律師。 | 生活：租約
+ex She works as an immigration {lawyer}. | 她是移民律師。 | 工作：職業
+
+@ lazy
+deck v7-1
+pos adj.
+uk ˈleɪzi
+us ˈleɪzi
+zh 懶惰的；悠閒的
+en not wanting to work or make an effort; relaxed and slow
+pre —
+root —
+suf -y（形容詞）
+ety 十六世紀出現，來源不確定，可能和低地德語 lasich（無力的）有關。
+mem a lazy Sunday＝悠閒的星期天（不一定負面）；laziness＝懶惰。
+col a lazy afternoon | 悠閒的下午
+col too lazy to | 懶得去做
+col lazy about | 對…很懶
+syn idle
+ant hard-working
+ex I was too {lazy} to cook, so I got takeaway. | 我懶得煮，就買了外帶。 | 日常：吃飯
+ex We spent a {lazy} day at the beach. | 我們在海灘悠閒地過了一天。 | 澳洲：休閒
+
+@ lead
+deck v7-1
+pos v./n.
+uk liːd
+us liːd
+zh 帶領、領導；通往；領先
+en to show the way or be in charge; to be winning
+pre —
+root —
+suf —
+ety 古英文 lǣdan（帶路），本土日耳曼字；過去式 led。另一個 lead /led/ 是「鉛」，拼法一樣、發音不同。
+mem lead to＝導致、通往；take the lead＝帶頭；in the lead＝領先。
+col lead a team | 帶領團隊
+col lead to | 導致；通往
+col take the lead | 帶頭、領先
+syn guide; direct
+ant follow
+ex This road {leads} to the beach. | 這條路通往海灘。 | 旅遊：問路
+ex Stress can {lead} to health problems. | 壓力可能導致健康問題。 | 健康：看醫生
+
+@ leader
+deck v7-1
+pos n.
+uk ˈliːdə
+us ˈliːdər
+zh 領導者、領袖
+en a person who leads a group, team, or country
+pre —
+root lead 帶領
+suf -er（人）
+ety lead 加上表示人的 -er；leadership＝領導能力。
+mem team leader＝組長（打工時常聽到）；world leaders＝各國領袖。
+col team leader | 組長
+col a natural leader | 天生的領導者
+col world leaders | 各國領袖
+syn head; boss
+ant follower
+ex Ask your team {leader} if you can leave early. | 問問你的組長能不能早點走。 | 工作：打工
+ex She's a born {leader}. | 她是天生的領導者。 | 工作：評價
+
+@ learn
+deck v7-1
+pos v.
+uk lɜːn
+us lɝːn
+zh 學、學習；得知
+en to get knowledge or skill by study or experience; to find out
+pre —
+root —
+suf —
+ety 古英文 leornian，本土日耳曼字；英式過去式可以是 learnt。
+mem learn＝學會（過程）；study＝讀書、研讀；learn about＝得知。
+col learn English | 學英文
+col learn from mistakes | 從錯誤中學習
+col learn how to | 學怎麼做
+syn study; find out
+ant forget
+ex I'm {learning} to drive. | 我在學開車。 | 生活：考駕照
+ex We {learned} a lot from that mistake. | 我們從那次錯誤學到很多。 | 工作：檢討
+
+@ least
+deck v7-1
+pos adj./adv./pron.
+uk liːst
+us liːst
+zh 最少的、最小的；最不
+en smallest in amount or degree; less than all others
+pre —
+root —
+suf —
+ety 古英文 lǣst，是 little 的最高級（little–less–least）。
+mem at least＝至少；the least expensive＝最便宜的；not in the least＝一點也不。
+col at least | 至少
+col last but not least | 最後但同樣重要
+col the least I can do | 我至少能做的
+syn fewest
+ant most
+ex It takes at {least} an hour to get there. | 到那裡至少要一個小時。 | 生活：交通
+ex It's the {least} I can do. | 這是我起碼能做的。 | 日常：道謝
+
+@ leave
+deck v7-1
+pos v./n.
+uk liːv
+us liːv
+zh 離開；留下；假期
+en to go away from a place; to let something stay; time off work
+pre —
+root —
+suf —
+ety 動詞來自古英文 lǣfan（留下）；名詞「准假」來自古英文 lēaf（許可），兩個來源。過去式 left。
+mem leave for＝出發去；leave behind＝留下、遺忘；annual leave＝年假，sick leave＝病假。
+col leave for work | 出門上班
+col leave a message | 留言
+col annual leave | 年假
+syn depart; go
+ant arrive; stay
+ex What time do you {leave} for work? | 你幾點出門上班？ | 日常：聊天
+ex I'm on {leave} next week. | 我下週休假。 | 工作：請假
+
+@ left
+deck v7-1
+pos adj./adv./n.
+uk left
+us left
+zh 左邊（的）；剩下的
+en on or toward the side of the body that is to the west when you face north; remaining
+pre —
+root —
+suf —
+ety 「左」來自古英文 lyft（虛弱的），因為多數人左手比較沒力；「剩下」是 leave 的過去分詞。
+mem turn left＝左轉；Is there any milk left?＝還有剩牛奶嗎？澳洲靠左行駛（drive on the left）。
+col turn left | 左轉
+col on the left | 在左邊
+col there's nothing left | 什麼都不剩了
+syn remaining
+ant right
+ex Turn {left} at the traffic lights. | 在紅綠燈左轉。 | 旅遊：問路
+ex We only have ten minutes {left}. | 我們只剩十分鐘。 | 工作：會議
+
+@ leg
+deck v7-1
+pos n.
+uk leɡ
+us leɡ
+zh 腿；（旅程的）一段
+en one of the long body parts used for walking; one part of a journey
+pre —
+root —
+suf —
+ety 來自古北歐語 leggr，取代了古英文的 sceanca（今天的 shank）。
+mem break a leg＝祝演出順利；pull someone's leg＝開某人玩笑；the first leg of the trip＝旅程的第一段。
+col break a leg | 祝你好運（表演前）
+col pull someone's leg | 開某人玩笑
+col the last leg | 最後一段
+syn limb
+ant —
+ex I hurt my {leg} playing footy. | 我踢足球傷到腿。 | 澳洲：運動
+ex Relax, I'm just pulling your {leg}. | 放輕鬆，我只是在跟你開玩笑。 | 日常：朋友
+
+@ lemon
+deck v7-1
+pos n.
+uk ˈlemən
+us ˈlemən
+zh 檸檬；（口語）爛東西、瑕疵品
+en a yellow fruit with sour juice; something useless that does not work
+pre —
+root —
+suf —
+ety 經古法文、阿拉伯文 laymūn 從波斯文傳來；同源字 lime（萊姆）、lemonade。
+mem 這台二手車是個 lemon＝買到爛車；lemon myrtle＝澳洲原生的檸檬香桃木。
+col a slice of lemon | 一片檸檬
+col lemon juice | 檸檬汁
+col lemon tea | 檸檬茶
+syn —
+ant —
+ex Can I have some {lemon} with my fish? | 魚可以給我一些檸檬嗎？ | 澳洲：炸魚薯條
+ex That second-hand car was a real {lemon}. | 那台二手車根本是爛車。 | 生活：買車
+
+@ less
+deck v7-1
+pos adj./adv./pron.
+uk les
+us les
+zh 較少的；更少地
+en a smaller amount; not as much
+pre —
+root —
+suf —
+ety 古英文 lǣs，是 little 的比較級；字尾 -less（無…的）是另一個古英文字 lēas（沒有）。
+mem less 用在不可數名詞（less money），可數用 fewer（fewer people），但口語常混用；more or less＝差不多。
+col less than | 少於
+col more or less | 差不多
+col less and less | 越來越少
+syn fewer
+ant more
+ex It costs {less} than ten dollars. | 不到十塊錢。 | 澳洲：購物
+ex I'm trying to eat {less} sugar. | 我在試著少吃糖。 | 健康：飲食
+
+@ lesson
+deck v7-1
+pos n.
+uk ˈlesn
+us ˈlesn
+zh 課、一堂課；教訓
+en a period of time for learning; something you learn from experience
+pre —
+root lect 讀
+suf -on（名詞字尾）
+ety 來自古法文 leçon，源自拉丁文 lectio（朗讀）；同源字 lecture（演講）、lectern。
+mem driving lessons＝駕訓課；learn a lesson＝學到教訓；teach someone a lesson＝給某人教訓。
+col driving lessons | 駕訓課
+col learn a lesson | 學到教訓
+col swimming lessons | 游泳課
+syn class
+ant —
+ex I've booked two driving {lessons}. | 我訂了兩堂駕訓課。 | 生活：考駕照
+ex I've learned my {lesson}. I'll back up my files. | 我學到教訓了，會記得備份檔案。 | 工作：出包
+
+@ let
+deck v7-1
+pos v.
+uk let
+us let
+zh 讓、允許；出租（英式）
+en to allow someone to do something; to rent out a room or house
+pre —
+root —
+suf —
+ety 古英文 lǣtan（讓、留下），本土日耳曼字；三態都是 let。
+mem let＋人＋原形動詞：Let me help.；Let's go.＝我們走吧；to let＝出租（英澳廣告用語）。
+col let me know | 讓我知道
+col let go of | 放手
+col let someone down | 讓某人失望
+syn allow; permit
+ant stop; forbid
+ex {Let} me know when you get home. | 到家跟我說一聲。 | 日常：朋友
+ex I don't want to {let} the team down. | 我不想讓團隊失望。 | 工作：團隊
+
+@ letter
+deck v7-1
+pos n.
+uk ˈletə
+us ˈletər
+zh 信；字母
+en a written message sent by post; a sign that represents a sound in writing
+pre —
+root litter 字母
+suf —
+ety 來自古法文 lettre，源自拉丁文 littera（字母）；同源字 literature（文學）、literal。
+mem a cover letter＝求職信；a capital letter＝大寫字母；to the letter＝一字不差地。
+col a cover letter | 求職信
+col a capital letter | 大寫字母
+col a reference letter | 推薦信
+syn note; character
+ant —
+ex Don't forget to attach a cover {letter}. | 別忘了附上求職信。 | 工作：求職
+ex Your name should start with a capital {letter}. | 你的名字開頭要大寫。 | 生活：填表格
+
+@ level
+deck v7-1
+pos n./adj.
+uk ˈlevl
+us ˈlevl
+zh 程度、等級；層；水平的
+en a position on a scale; a floor of a building; flat and even
+pre —
+root libr 天平
+suf -el（小）
+ety 來自古法文 livel，源自拉丁文 libella（水平儀，小天平）；level 前後拼法一樣，是回文。
+mem level 1＝一樓／第一級；at a high level＝高層的；level with＝與…同高。
+col at a high level | 在高層次
+col level of English | 英文程度
+col on level 2 | 在二樓（澳洲商場常說 level）
+syn standard; floor; flat
+ant —
+ex The food court is on {level} 3. | 美食街在三樓。 | 澳洲：商場
+ex What's your {level} of English? | 你的英文程度如何？ | 學習：分班
+
+@ library
+deck v7-1
+pos n.
+uk ˈlaɪbrəri
+us ˈlaɪbreri
+zh 圖書館；藏書
+en a building or room where books are kept for people to read or borrow
+pre —
+root libr 書
+suf -ary（場所）
+ety 來自古法文 librairie，源自拉丁文 liber（書、樹皮內層）；library 不是書店，書店是 bookshop。
+mem libr（書）＋-ary（地方）＝放書的地方；a library card＝借書證；software library＝程式庫。
+col a public library | 公立圖書館
+col a library card | 借書證
+col borrow from the library | 跟圖書館借
+syn —
+ant —
+ex You can use the computers at the {library} for free. | 圖書館的電腦可以免費用。 | 澳洲：社區
+ex I need to return these books to the {library}. | 我得把這些書還給圖書館。 | 生活：雜事
+
+@ lie
+deck v7-1
+pos v./n.
+uk laɪ
+us laɪ
+zh 躺；位於；說謊、謊言
+en to be in a flat position; to say something that is not true
+pre —
+root —
+suf —
+ety 兩個古英文字：licgan（躺，過去式 lay、lain）和 lēogan（說謊，過去式 lied）。
+mem 躺：lie–lay–lain；說謊：lie–lied–lied；放置是 lay–laid–laid。tell a lie＝說謊。
+col lie down | 躺下
+col tell a lie | 說謊
+col a white lie | 善意的謊言
+syn rest; fib
+ant stand; tell the truth
+ex I need to {lie} down for a bit. | 我需要躺一下。 | 健康：不舒服
+ex He {lied} about his experience on his resume. | 他在履歷上謊報經歷。 | 工作：求職
+
+@ life
+deck v7-1
+pos n.
+uk laɪf
+us laɪf
+zh 生命；生活；人生
+en the state of being alive; the way someone lives; the period from birth to death
+pre —
+root —
+suf —
+ety 古英文 līf，本土日耳曼字；複數 lives，f 變 v，和 live 同源。
+mem That's life.＝人生就是這樣；for life＝終身；get a life＝別這麼無聊（口語）。
+col daily life | 日常生活
+col save someone's life | 救某人一命
+col work-life balance | 工作與生活平衡
+syn existence
+ant death
+ex {Life} in Australia is very different from Taiwan. | 澳洲的生活跟台灣很不一樣。 | 日常：聊天
+ex That's {life}. You win some, you lose some. | 人生就是這樣，有得有失。 | 日常：安慰
+
+@ light
+deck v7-1
+pos n./adj./v.
+uk laɪt
+us laɪt
+zh 光、燈；輕的；淺色的；點燃
+en energy that makes things visible; not heavy; pale; to make something start burning
+pre —
+root —
+suf —
+ety 兩個古英文字：lēoht（光）和 lēoht（輕），剛好拼法一樣；gh 不發音。
+mem traffic lights＝紅綠燈；light blue＝淺藍；a light meal＝清淡的一餐；travel light＝輕裝旅行。
+col turn on the light | 開燈
+col traffic lights | 紅綠燈
+col a light meal | 清淡的一餐
+syn lamp; pale
+ant dark; heavy
+ex Turn right at the second set of {lights}. | 在第二個紅綠燈右轉。 | 旅遊：問路
+ex I just want something {light} for dinner. | 晚餐我只想吃點清淡的。 | 日常：吃飯
+
+@ like
+deck v7-1
+pos v./prep.
+uk laɪk
+us laɪk
+zh 喜歡；像、如同
+en to enjoy or find pleasant; similar to
+pre —
+root —
+suf —
+ety 動詞來自古英文 līcian（使高興），介系詞來自 gelīc（相似的），同一個字根。
+mem would like＝想要（禮貌）；What's it like?＝那是什麼樣子？口語填充詞 like＝「就是」。
+col would like | 想要
+col feel like | 想要；感覺像
+col look like | 看起來像
+syn enjoy; similar to
+ant dislike; unlike
+ex I'd {like} a table for two, please. | 麻煩給我兩人座。 | 澳洲：餐廳
+ex What's the weather {like} in Perth? | 伯斯的天氣怎麼樣？ | 日常：聊天
+
+@ line
+deck v7-1
+pos n./v.
+uk laɪn
+us laɪn
+zh 線；排隊的隊伍；（電話）線路；台詞
+en a long thin mark; a row of people waiting; a telephone connection
+pre —
+root lin 亞麻線
+suf —
+ety 來自拉丁文 linea（亞麻線），源自 linum（亞麻）；同源字 linen（亞麻布）。
+mem stand in line＝排隊（澳洲常說 queue）；Hold the line.＝電話請稍候；draw the line＝畫下界線。
+col stand in line | 排隊
+col hold the line | （電話）請稍候
+col draw the line | 設下底線
+syn row; queue
+ant —
+ex There was a long {line} outside the club. | 夜店外面排了很長的隊。 | 澳洲：夜生活
+ex I don't mind helping, but I draw the {line} at lying. | 我不介意幫忙，但說謊是底線。 | 日常：朋友
+
+@ lion
+deck v7-1
+pos n.
+uk ˈlaɪən
+us ˈlaɪən
+zh 獅子
+en a large wild cat with yellow fur that lives in Africa
+pre —
+root —
+suf —
+ety 來自古法文 lion，源自拉丁文 leo、希臘文 leōn；同源字 Leo（獅子座）、Leonardo。
+mem the lion's share＝最大的一份；母獅是 lioness。
+col the lion's share | 最大的一份
+col a pride of lions | 一群獅子
+col as brave as a lion | 勇猛如獅
+syn —
+ant —
+ex We saw {lions} at the zoo. | 我們在動物園看到獅子。 | 旅遊：動物園
+ex He took the {lion's} share of the profit. | 他拿走了大部分的利潤。 | 工作：生意
+
+@ lip
+deck v7-1
+pos n.
+uk lɪp
+us lɪp
+zh 嘴唇；（杯子）邊緣
+en one of the two soft edges of the mouth
+pre —
+root —
+suf —
+ety 古英文 lippa，本土日耳曼字。
+mem lip balm＝護唇膏；lip-sync＝對嘴；My lips are sealed.＝我會保密。
+col lip balm | 護唇膏
+col bite your lip | 忍住不說
+col my lips are sealed | 我會保密
+syn —
+ant —
+ex My {lips} get dry in winter. | 冬天我的嘴唇會乾。 | 健康：保養
+ex Don't worry, my {lips} are sealed. | 別擔心，我不會說出去。 | 日常：朋友
+
+@ list
+deck v7-1
+pos n./v.
+uk lɪst
+us lɪst
+zh 清單、名單；列出
+en a series of names or things written one below the other; to write such a series
+pre —
+root —
+suf —
+ety 來自古法文 liste（一條、邊），可能源自日耳曼語；原意是「布邊、一長條」。
+mem shopping list＝購物清單；to-do list＝待辦事項；waiting list＝候補名單。
+col a shopping list | 購物清單
+col a to-do list | 待辦清單
+col a waiting list | 候補名單
+syn record; catalogue
+ant —
+ex Let me check my shopping {list}. | 我看一下購物清單。 | 澳洲：超市
+ex Please {list} your work experience. | 請列出你的工作經歷。 | 工作：填表
+
+@ listen
+deck v7-1
+pos v.
+uk ˈlɪsn
+us ˈlɪsn
+zh 聽、傾聽；聽從
+en to pay attention to a sound or to what someone says
+pre —
+root —
+suf -en（動詞）
+ety 古英文 hlysnan，本土日耳曼字；t 不發音。
+mem listen to＋東西（要加 to）；hear 是自然聽到，listen 是用心聽；Listen!＝聽好了。
+col listen to music | 聽音樂
+col listen carefully | 仔細聽
+col listen to advice | 聽從建議
+syn hear; pay attention
+ant ignore
+ex I {listen} to podcasts on the train. | 我搭火車時聽 Podcast。 | 學習：英文
+ex You never {listen} to me! | 你從來不聽我說話！ | 日常：吵架
+
+@ little
+deck v7-1
+pos adj./adv./pron.
+uk ˈlɪtl
+us ˈlɪtl
+zh 小的；少的；一點點
+en small in size; not much
+pre —
+root —
+suf -le（小）
+ety 古英文 lӯtel，本土日耳曼字；比較級 less、最高級 least。
+mem a little＝一些（正面）；little＝幾乎沒有（負面）；little by little＝慢慢地。
+col a little bit | 一點點
+col little by little | 一點一點地
+col little brother | 弟弟
+syn small; a bit
+ant big; much
+ex I speak a {little} Japanese. | 我會說一點日文。 | 日常：自我介紹
+ex There's {little} chance of rain today. | 今天幾乎不會下雨。 | 日常：天氣
+
+@ live
+deck v7-1
+pos v./adj.
+uk lɪv（動）；laɪv（形）
+us lɪv（動）；laɪv（形）
+zh 住；活；現場的、直播的
+en to have your home somewhere; to be alive; happening now, not recorded
+pre —
+root —
+suf —
+ety 動詞來自古英文 libban，形容詞是 alive 的縮短；發音不同要注意。
+mem 動詞 /lɪv/：live in Sydney；形容詞 /laɪv/：live music＝現場音樂、live on TV＝電視直播。
+col live with | 和…同住
+col live music | 現場音樂
+col live on | 靠…生活
+syn reside; stay
+ant die
+ex I {live} with three flatmates. | 我和三個室友住。 | 生活：分租
+ex There's {live} music at the pub tonight. | 今晚酒吧有現場音樂。 | 澳洲：夜生活
+
+@ lonely
+deck v7-1
+pos adj.
+uk ˈləʊnli
+us ˈloʊnli
+zh 孤單的、寂寞的；偏僻的
+en unhappy because you are alone; far from other places
+pre —
+root lone 單獨的
+suf -ly（形容詞）
+ety lone 是 alone 的縮短，加上 -ly 變形容詞；不是副詞。
+mem alone＝一個人（事實）；lonely＝覺得寂寞（感受），一個人也可以不寂寞。
+col feel lonely | 覺得寂寞
+col a lonely road | 偏僻的道路
+col lonely hearts | 單身尋偶者
+syn alone; isolated
+ant popular
+ex I felt {lonely} when I first came to Australia. | 剛來澳洲時我覺得很寂寞。 | 生活：新移民
+ex We drove down a {lonely} road for hours. | 我們在一條荒涼的路上開了好幾個小時。 | 澳洲：自駕
+
+@ long
+deck v7-1
+pos adj./adv./v.
+uk lɒŋ
+us lɔːŋ
+zh 長的、久的；渴望
+en having a great length or duration; to want something very much
+pre —
+root —
+suf —
+ety 古英文 lang／long，本土日耳曼字；動詞 long for＝渴望。
+mem How long?＝多久／多長；as long as＝只要；no longer＝不再；long for home＝想家。
+col a long time | 很久
+col as long as | 只要
+col long for | 渴望
+syn lengthy
+ant short
+ex How {long} does it take to get to the city? | 到市區要多久？ | 生活：交通
+ex You can stay as {long} as you like. | 你想待多久都可以。 | 日常：朋友
+
+@ look
+deck v7-1
+pos v./n.
+uk lʊk
+us lʊk
+zh 看；看起來；外表
+en to turn your eyes toward something; to seem; an act of looking
+pre —
+root —
+suf —
+ety 古英文 lōcian，本土日耳曼字。
+mem look at＝看；look for＝找；look after＝照顧；look forward to＝期待；Have a look.＝看一下。
+col look for | 找
+col look after | 照顧
+col look forward to | 期待
+syn see; seem
+ant ignore
+ex I'm {looking} for a part-time job. | 我在找兼職工作。 | 工作：求職
+ex You {look} tired. Are you OK? | 你看起來很累，還好嗎？ | 日常：關心
