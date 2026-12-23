@@ -1,0 +1,32 @@
+// 重開 App 後聽力、影片多快看得到清單；更新只下載有變的；清單有新的會自己換上。用法：EP_WEB=<手機版> node tests/_faststart.mjs [time：只量時間]
+import { chromium } from 'playwright'; import http from 'http'; import fs from 'fs'; import path from 'path'; import crypto from 'crypto';
+const root = process.env.EP_WEB, only = process.argv[2] === 'time'; const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+let lag = 0, over = {}, log = [], off = false; const sleep = (t) => new Promise((r) => setTimeout(r, t));
+const sv = http.createServer(async (q, r) => { let u = decodeURIComponent(q.url.split('?')[0]).slice(1) || 'index.html'; log.push(u); if (lag) await sleep(lag); if (off) return q.socket.destroy(); const p = path.join(root, u); if (over[u] == null && (!fs.existsSync(p) || fs.statSync(p).isDirectory())) return r.writeHead(404).end(); const b = over[u] ?? fs.readFileSync(p), et = '"' + crypto.createHash('md5').update(b).digest('hex') + '"'; if (q.headers['if-none-match'] === et) return r.writeHead(304).end(); r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream', etag: et, 'cache-control': 'max-age=600' }).end(b); }); await new Promise((r) => sv.listen(0, r));
+const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), bad = [], ck = (n, ok, x = '') => { console.log(ok ? '✓' : '✗', n, typeof x === 'string' ? x : JSON.stringify(x)); ok || bad.push(n); };
+await c.route(/^https?:\/\/(?!localhost)/, (r) => r.abort()); await c.addInitScript(() => localStorage.setItem('ep-off-auto', '0'));
+const U = `http://localhost:${sv.address().port}/`; let p; const open = async () => { p = await c.newPage(); p.on('pageerror', (e) => bad.push(e.message)); await p.goto(U, { waitUntil: 'commit' }); };
+const until = async (f, ms = 20000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await p.evaluate(f)) return Date.now() - t0; } catch {} await sleep(30); } return null; };
+const LIS = () => document.querySelectorAll('.pod-ep').length > 0, VID = () => document.querySelectorAll('.vid-item').length > 0;
+const go = async (t, f) => { const t0 = Date.now(); await until(t === 'listen' ? () => { const b = document.querySelector('button[data-tab=listen]'); b?.click(); return !document.querySelector('#view-listen').classList.contains('hidden'); } : () => { document.querySelector('button[data-tab=video]')?.click(); return !document.querySelector('#view-video').classList.contains('hidden'); }); await until(f); return Date.now() - t0; };
+await open(); await p.waitForTimeout(1500); await go('listen', LIS); await go('video', VID); await until(() => navigator.serviceWorker.controller && caches.keys().then((k) => k.length > 0)); await p.waitForTimeout(1500); await p.reload(); await p.waitForTimeout(1500); await go('listen', LIS); await go('video', VID); await p.waitForTimeout(1000);
+await p.evaluate(async () => { const c = await caches.open('ep-offline'); for (let i = 0; i < 6000; i += 200) await Promise.all(Array.from({ length: 200 }, (_, j) => c.put(new URL(`data/dict/z${i + j}.json`, location.href), new Response('{}')))); });
+// iPhone 數檔案很慢：假裝要 4 秒
+await c.addInitScript(() => { const k = Cache.prototype.keys; Cache.prototype.keys = async function (...a) { const r = await k.apply(this, a); if (r.length > 3000) await new Promise((x) => setTimeout(x, 4000)); return r; }; });
+await p.close(); lag = 400;
+await open(); const a = await go('listen', LIS); await p.close(); await open(); const v = await go('video', VID); console.log(`重開 → 看到清單：聽力 ${a} 毫秒、影片 ${v} 毫秒`);
+if (!only) {
+  ck('一秒半內看到', a < 1500 && v < 1500); await p.waitForTimeout(3000); lag = 0;
+  // 節目清單有新的：先看到舊的，自己換成新的
+  const feeds = JSON.parse(fs.readFileSync(root + '/data/podcast/feeds.json')); await go('listen', LIS); const id = await p.evaluate(() => document.querySelector('[data-podf][aria-selected=true]').dataset.podf); const d = JSON.parse(fs.readFileSync(`${root}/data/podcast/${id}.json`)); d.episodes.unshift({ ...d.episodes[0], title: 'BRAND NEW EPISODE', audio: 'https://x.test/n.mp3' }); over[`data/podcast/${id}.json`] = Buffer.from(JSON.stringify(d)); await p.close();
+  lag = 300; await open(); await go('listen', LIS); ck('新的一集自己出現', (await until(() => /BRAND NEW/.test(document.querySelector('#listen-body').innerHTML), 6000)) != null); await p.close(); lag = 0;
+  // App 更新：只下載有變的檔案，還沒碰畫面就自動換新版
+  const app = Buffer.concat([fs.readFileSync(root + '/updates.js'), Buffer.from('\nwindow.NEWVER = 1;\n')]), h = crypto.createHash('sha1').update(app).digest('hex').slice(0, 10), sw = fs.readFileSync(root + '/sw.js', 'utf8');
+  // 網站還沒換好（對不上）：不換
+  const sw2 = sw.replace(/\["updates\.js", "\w+"\]/, `["updates.js", "${h}"]`).replace(/BUILD = '\w+'/, "BUILD = 'test1'"); over['sw.js'] = Buffer.from(sw2); await open(); await p.waitForTimeout(3000); ck('對不上就留舊版', await p.evaluate(async () => !window.NEWVER && !(await caches.keys()).includes('ep-app-test1') && (await caches.keys()).some((k) => k.startsWith('ep-app-')))); await p.close();
+  over['updates.js'] = app; over['sw.js'] = Buffer.from(sw2 + '\n'); log = []; await open(); ck('自動換成新版', (await until(() => window.NEWVER === 1, 25000)) != null); await p.waitForTimeout(800); const dl = log.filter((x) => !/^data\/|^english-practice-media|^sw\.js$/.test(x)); ck('只下載有變的檔案', dl.length <= 2 && dl.includes('updates.js'), dl); ck('舊版清掉', await p.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('ep-app-')).join() === 'ep-app-test1')); await p.close();
+  // 正在用的時候不要突然重新整理
+  over['sw.js'] = Buffer.from(sw2.replace("'test1'", "'test2'")); lag = 250; await open(); await until(() => document.querySelector('button[data-tab=listen]')); await p.evaluate(() => { window.KEEP = 1; dispatchEvent(new Event('pointerdown')); }); const t2 = await until(async () => (await caches.keys()).join().includes('ep-app-test2') && !(await caches.keys()).includes('ep-app-test1'), 15000); await p.waitForTimeout(1500); const keep = await p.evaluate(() => window.KEEP === 1); ck('使用中不會跳掉', t2 != null && keep, { t2, keep }); await p.close(); lag = 0;
+  off = true; await open(); const o1 = await go('listen', LIS), o2 = await go('video', VID); ck('沒網路也打得開', o1 < 5000 && o2 < 5000, [o1, o2, await p.evaluate(() => document.body.innerText.slice(0, 300)).catch((e) => e.message)]);
+}
+console.log(bad.length ? '有問題 ' + bad : 'OK'); await b.close(); sv.close(); process.exit(bad.length ? 1 : 0);

@@ -1,7 +1,7 @@
 // 手機網頁版：沒有 Python 後端。考卷、聽力、逐字稿、翻譯都是事先下載好放在 data/ 的靜態檔案；
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 window.EP_WEB = true;
-const VERSION = '3.9.0（手機版 12/23 15:51 更新）';
+const VERSION = '3.9.0（手機版 12/23 16:00 更新）';
 const DATA = 'data/';
 const mem = {};
 const read = (k, d) => {
@@ -114,6 +114,12 @@ function inflate(src, size) {
   return out;
 }
 window.EP_GZ = getGz;
+// 清單先用手機裡的，網站有新的時 sw.js 會通知：丟掉記住的舊資料，請畫面更新（app.js）
+navigator.serviceWorker?.addEventListener('message', (e) => {
+  if (!e.data?.epData) return;
+  cacheJ.delete(e.data.epData);
+  dispatchEvent(new CustomEvent('ep-data', { detail: e.data.epData }));
+});
 async function getJSON(path, fallback, get = fetch) {
   if (cacheJ.has(path)) return cacheJ.get(path);
   const p = get(DATA + path)

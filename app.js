@@ -60,10 +60,11 @@ document.addEventListener('keydown', (e) => {
 
 // ---------- 導覽 ----------
 const PAGES = ['home', 'library', 'wrong', 'words', 'space', 'listen', 'lessons', 'read', 'video', 'history', 'settings', 'exam'];
-let curTab = 'home';
+let curTab = 'home', tabbed = false; // tabbed：已經切過頁（剛打開就點選單時，開好後不要跳回首頁）
 export function showTab(tab, { fromBack = false } = {}) {
   if (!fromBack && curTab && curTab !== tab) navPush();
   curTab = tab;
+  tabbed = true;
   for (const b of $$('#nav button, .nav-items.bottom button')) {
     if (b.dataset.tab === (TAB_IN[tab] || tab)) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
@@ -492,6 +493,37 @@ function vOffBtn(ep, i) {
   if (V.offDl?.audio === k) return `<span class="pod-off vid-off muted">下載中 ${Math.round((V.offDl.pct || 0) * 100)}%</span>`;
   return L.offSet?.has(k) ? `<span class="btn subtle sm pod-off vid-off" role="button" tabindex="0" data-voff="${i}" data-voff-act="del">✓ 已存手機（按這裡刪除）</span>` : `<span class="btn subtle sm pod-off vid-off" role="button" tabindex="0" data-voff="${i}" data-voff-act="get">⬇ 下載離線看</span>`;
 }
+// 手機裡存了哪些集數：iPhone 要數好幾秒，所以先顯示清單，數完再補上「已存手機」
+let offWait = null;
+function offLoad() {
+  if (!window.EP_OFFLINE || L.offSet || offWait) return;
+  offWait = window.EP_OFFLINE.list().catch(() => new Set()).then((s) => {
+    L.offSet = s;
+    relist((eps) => eps.some((e) => e.audio && s.has(offKey(e.audio))));
+  });
+}
+// 重畫現在看得到的清單（正在看某一集的逐字稿、正在反白時不動）
+function relist(need = () => true) {
+  const on = (v) => !$(v).classList.contains('hidden');
+  if (String(getSelection())) return;
+  if (on('#view-video')) { if (!V.feed || need(V.data[V.feed]?.episodes || [])) renderVideos(); }
+  else if (on('#view-listen') && L.tab === 'pod' && !L.tr && need(L.data[L.feed]?.episodes || [])) renderPodcasts();
+}
+// 網站上的清單比手機裡的新：在背景讀好再換上去，畫面不會先變空白
+addEventListener('ep-data', async (e) => {
+  const p = e.detail;
+  if (/^videos-/.test(p)) { ytFetching = null; if (await ytLoad()) ytZh(), $('#view-video').classList.contains('hidden') || renderVideos(); return; }
+  const id = /^podcast\/(?:titles\/)?([\w-]+)\.json$/.exec(p)?.[1], f = (L.feeds || []).find((x) => x.id === id);
+  if (!f) return;
+  if (p.includes('titles/')) { delete TZ.got[id]; await titlesLoad(id); }
+  else {
+    const d = await api.getPodcast(f.url).catch(() => null);
+    if (!d) return;
+    if (L.data[id]) L.data[id] = d;
+    if (V.data[id]) V.data[id] = d;
+  }
+  if (id === L.feed || id === V.feed) relist();
+});
 async function vOffClick(btn) {
   const ep = V.data[V.feed].episodes[+btn.dataset.voff];
   const k = offKey(ep.audio);
@@ -558,7 +590,7 @@ async function renderVideos() {
   if (!LPOS.d) await lposLoad();
   if (!V.ytWait) { V.ytWait = true; ytLoad().then((changed) => { ytZh(); changed && !$('#view-video').classList.contains('hidden') && renderVideos(); }); }
   if (!L.feeds) { try { L.feeds = await api.podcastFeeds(); } catch { L.feeds = []; } }
-  if (window.EP_OFFLINE && !L.offSet) L.offSet = await window.EP_OFFLINE.list().catch(() => new Set());
+  offLoad();
   const srcs = vSources();
   if (!V.src || !srcs.some((x) => x.key === V.src)) {
     let saved = null;
@@ -1679,7 +1711,7 @@ function podCoversLoad() {
 const podCover = (id, cls) => (PCOV?.[id]?.f ? `<img class="${cls}" loading="lazy" alt="" src="${DATA_BASE}podcast/covers/${esc(PCOV[id].f)}">` : `<span class="${cls} pod-noimg" aria-hidden="true">🎧</span>`);
 async function renderPodcasts() {
   const body = $('#listen-body');
-  if (window.EP_OFFLINE && !L.offSet) L.offSet = await window.EP_OFFLINE.list().catch(() => new Set());
+  offLoad();
   podCoversLoad();
   if (!L.feeds) {
     body.innerHTML = '<div class="vid-skel"><span></span><span></span><span></span></div>';
@@ -3912,7 +3944,7 @@ document.addEventListener('keydown', (e) => {
     document.title = `${info.name} v${info.version}`;
   } catch {}
   initWrong({ openPaper, updateBadges });
-  showTab('home');
+  showTab(tabbed ? curTab : 'home');
   // 題庫索引：背景掃描所有考卷，找單字出現在哪一題（已掃描過的會跳過）
   loadCorpus().then(() => setTimeout(() => scanAll().catch(() => {}), 4000));
   // 新版加了新的考試（統測、警專、英文檢定）：舊的題庫清單沒有，就在背景自動更新一次

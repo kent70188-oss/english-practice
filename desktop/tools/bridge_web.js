@@ -114,6 +114,12 @@ function inflate(src, size) {
   return out;
 }
 window.EP_GZ = getGz;
+// 清單先用手機裡的，網站有新的時 sw.js 會通知：丟掉記住的舊資料，請畫面更新（app.js）
+navigator.serviceWorker?.addEventListener('message', (e) => {
+  if (!e.data?.epData) return;
+  cacheJ.delete(e.data.epData);
+  dispatchEvent(new CustomEvent('ep-data', { detail: e.data.epData }));
+});
 async function getJSON(path, fallback, get = fetch) {
   if (cacheJ.has(path)) return cacheJ.get(path);
   const p = get(DATA + path)

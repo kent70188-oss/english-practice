@@ -48,8 +48,8 @@ h = h.replace('<p class="muted">適合學校段考、模擬考。接著會請你
 h = h.replace('<button class="btn accent" value="ok">選擇檔案</button>', '<button class="btn accent" value="ok">匯入</button>', 1)
 h = re.sub(r"<p>試題來源：.*?</p>", "<p>試題來源：心測中心（會考）、大考中心（學測、指考、高中英聽）、技專校院招生委員會聯合會（統測）、臺灣警察專科學校（警專）。7000 單字：大考中心《高中英文參考詞彙表》（111 學年度起適用），著作權屬大考中心，僅供非營利使用；KK 音標由卡內基美隆大學 CMU Pronouncing Dictionary（BSD 授權）轉換。Podcast 音檔從各節目官方網站串流，逐字稿來自節目網頁，中文為機器翻譯。內建離線字典來自 ECDICT（MIT 授權），繁體轉換使用 OpenCC（Apache-2.0）。版權屬於原作者，僅供個人練習。</p>", h, count=1, flags=re.S)
 h = h.replace('<script type="module" src="app.js"></script>', '''<script type="module" src="app.js"></script>
-  <script type="module" src="web.js"></script>
-  <script src="sw-reg.js"></script>''')
+  <script type="module" src="web.js"></script>''')
+h = h.replace('<title>', '<script src="sw-reg.js"></script>\n  <title>', 1)  # 最先載入：才不會漏掉使用者剛打開就按的那一下
 (out / "index.html").write_text(h, "utf-8")
 # 手機上沒有滑鼠：說明文字改成用手指
 for name in ("app.js", "pop.js", "words.js", "wrong.js"):
@@ -83,7 +83,19 @@ try:
         bg.convert("RGB").save(out / f"icon-{s}.png")
 except Exception as e:  # 沒有圖示也能用
     print("圖示：", e)
-(out / "sw-reg.js").write_text("if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});\n", "utf-8")
+(out / "sw-reg.js").write_text("""// 註冊離線功能；背景裝好新版時，剛打開、還沒碰畫面就直接換成新版，已經在用就等下次打開
+if ('serviceWorker' in navigator) {
+  const had = !!navigator.serviceWorker.controller;
+  let touched = false;
+  for (const t of ['pointerdown', 'keydown', 'touchstart']) addEventListener(t, () => (touched = true), { capture: true, once: true, passive: true });
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    let last = 0;
+    try { last = +sessionStorage.getItem('ep-reload') || 0; sessionStorage.setItem('ep-reload', Date.now()); } catch { return; }
+    if (had && !touched && Date.now() - last > 60000) location.reload();
+  });
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));
+}
+""", "utf-8")
 (out / ".nojekyll").write_text("")
 shutil.copyfile(ROOT / "tools" / "web_offline.js", out / "web_offline.js")
 # 離線：App 本身的所有檔案（data 以外）安裝時就存進手機；檔案內容變了就換新的快取名稱
@@ -91,6 +103,7 @@ import hashlib as _h, json as _j
 _files = sorted(str(p.relative_to(out)).replace("\\", "/") for p in out.rglob("*") if p.is_file() and p.parts[len(out.parts)] not in ("data",) and p.name not in ("sw.js", ".nojekyll") and p.suffix != ".map")
 _files = ["./"] + _files
 _hash = _h.sha1(b"".join((out / f).read_bytes() for f in _files[1:])).hexdigest()[:10]
+_files = [[f, _h.sha1((out / ("index.html" if f == "./" else f)).read_bytes()).hexdigest()[:10]] for f in _files]
 _sw = (ROOT / "tools" / "web_sw.js").read_text("utf-8").replace("__BUILD__", _hash).replace("/*APP_FILES*/[]", _j.dumps(_files, ensure_ascii=False))
 (out / "sw.js").write_text(_sw, "utf-8")
 print("離線：App 檔案", len(_files), "個")

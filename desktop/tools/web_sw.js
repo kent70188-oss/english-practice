@@ -6,11 +6,33 @@ const BUILD = '__BUILD__';
 const APP = 'ep-app-' + BUILD; // App 本身（每次更新換新的）
 const DATA = 'ep-data'; // 看過的資料
 const OFF = 'ep-offline'; // 使用者下載的離線資料
-const APP_FILES = /*APP_FILES*/[];
+const APP_FILES = /*APP_FILES*/[]; // [檔名, 內容的 sha1 前 10 碼]
+// 節目、影片清單：手機裡有就馬上給，同時去網站拿新的，有變再通知畫面更新
+const LIST = /\/data\/(podcast\/(titles\/)?[\w-]+\.json|videos-\w+\.json|(catalog|corpus|s2t)\.json)$/;
+const sha = async (buf) => [...new Uint8Array(await crypto.subtle.digest('SHA-1', buf))].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 10);
+
+// 新版安裝：內容沒變的檔案從手機裡的舊版複製，只下載有變的（以前每次更新都重新下載整包 8 MB）
+async function install() {
+  const now = await caches.open(APP), olds = [];
+  for (const k of await caches.keys()) if (k.startsWith('ep-app-') && k !== APP) olds.push(await caches.open(k));
+  const one = async ([f, h]) => {
+    for (const c of olds) {
+      const r = await c.match(f);
+      if (r && (await sha(await r.clone().arrayBuffer())) === h) return now.put(f, r);
+    }
+    const r = await fetch(f + '?v=' + h, { cache: 'reload' });
+    if (!r.ok) throw new Error(f);
+    // 網站剛更新時可能還拿到舊檔：程式檔對不上就整個不換，下次打開再裝，新舊版不會混在一起
+    if (/(\/|\.(js|mjs|css|html|json))$/.test(f) && (await sha(await r.clone().arrayBuffer())) !== h) throw new Error('還不是新版 ' + f);
+    return now.put(f, r);
+  };
+  const todo = [...APP_FILES];
+  await Promise.all(Array.from({ length: 6 }, async () => { while (todo.length) await one(todo.shift()); }));
+}
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(APP).then((c) => Promise.all(APP_FILES.map((f) => c.add(new Request(f, { cache: 'reload' })).catch(() => {})))));
+  e.waitUntil(install().catch(async (err) => { await caches.delete(APP); throw err; }));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
@@ -49,21 +71,37 @@ self.addEventListener('fetch', (e) => {
   }
   if (url.origin !== location.origin) return;
   const isData = /\/data\/|\/english-practice-media\//.test(url.pathname);
-  const saved = async () => (await caches.match(req)) || (await caches.match(req, { ignoreSearch: true }));
+  if (!isData) {
+    // App 本身：直接用手機裡的這一版，打開不用等網路（有新版時 sw.js 會在背景裝好，web.js 再換過去）
+    e.respondWith((async () => {
+      const app = await caches.open(APP), hit = req.mode === 'navigate' ? await app.match('./') : await app.match(url.origin + url.pathname);
+      return hit || fetch(req);
+    })());
+    return;
+  }
+  const saved = async () => (await (await caches.open(OFF)).match(url.origin + url.pathname)) || (await caches.match(req)) || (await caches.match(req, { ignoreSearch: true }));
   if (req.headers.has('x-ep-off')) return void e.respondWith(fetch(req.url, { cache: 'no-cache' })); // 離線下載自己會存，這裡不要再存一份（以前每個檔案都占兩倍空間）
-  const net = fetch(req, { cache: 'no-cache' }) // 每次都問一下網站有沒有新版（沒變就很快），更新後馬上看得到
+  const quick = LIST.test(url.pathname) && req.cache !== 'no-store', old = quick ? saved().catch(() => null) : null;
+  const net = (quick ? old : Promise.resolve()).then(() => fetch(req, { cache: 'no-cache' })) // 每次都問一下網站有沒有新版（沒變就很快），更新後馬上看得到
     .then((res) => {
       if (res.ok) {
-        const copy = res.clone();
-        (async () => { // 離線資料裡已經有的，直接更新那一份，不另外存
-          const off = isData && (await caches.open(OFF)), had = off && (await off.match(url.origin + url.pathname));
-          await (had ? off.put(url.origin + url.pathname, copy) : (await caches.open(isData ? DATA : APP)).put(req, copy));
-        })().catch(() => {}); // 空間滿了就不存
+        const copy = res.clone(), cmp = quick && res.clone();
+        e.waitUntil((async () => { // 離線資料裡已經有的，直接更新那一份，不另外存
+          const was = quick && (await old);
+          const differ = was && (await was.clone().text()) !== (await cmp.text());
+          const off = await caches.open(OFF), had = await off.match(url.origin + url.pathname);
+          await (had ? off.put(url.origin + url.pathname, copy) : (await caches.open(DATA)).put(req, copy)).catch(() => {}); // 空間滿了就不存
+          if (differ) (await clients.get(e.clientId))?.postMessage({ epData: url.pathname.split('/data/')[1] });
+        })().catch(() => {}));
       }
       return res;
     });
-  const answer = net.catch(async () => (await saved()) || (req.mode === 'navigate' && (await caches.match('index.html', { ignoreSearch: true }))) || Response.error());
-  // 網路很慢：資料等 5 秒還沒來，手機裡存過的先拿出來用（程式檔不這樣做，免得新舊版混在一起）
-  const slow = () => new Promise((ok) => setTimeout(async () => { const r = await saved().catch(() => null); if (r) ok(r); }, 5000));
-  e.respondWith(isData ? Promise.race([answer, slow()]) : answer);
+  const answer = net.catch(async () => (await saved()) || Response.error());
+  if (quick) {
+    e.waitUntil(net.catch(() => {}));
+    return void e.respondWith(old.then((r) => (r ? r.clone() : answer)));
+  }
+  // 網路很慢：資料等 2 秒還沒來，手機裡存過的先拿出來用
+  const slow = () => new Promise((ok) => setTimeout(async () => { const r = await saved().catch(() => null); if (r) ok(r); }, 2000));
+  e.respondWith(Promise.race([answer, slow()]));
 });
