@@ -311,7 +311,7 @@ BOOKS = [
     ("huygens-light", 14725, "Treatise on Light", "光論", "Christiaan Huygens（Silvanus P. Thompson 英譯）", "高級", "荷蘭科學家惠更斯 1690 年的經典：用「光是波」解釋反射和折射，現代光學的起點之一。"),
     ("gospel-buddha", 35895, "The Gospel of Buddha", "佛陀的福音", "Paul Carus（編）", "中級", "1894 年保羅・卡魯斯從多部佛經整理改寫的佛陀生平和教法，用平易的英文寫成，是很多西方人認識佛教的入門書。"),
     ("kant-pure-reason", 4280, "The Critique of Pure Reason", "純粹理性批判", "Immanuel Kant（J. M. D. Meiklejohn 英譯）", "高級", "康德最重要的著作：人能知道什麼？知識有多少來自經驗、多少來自心靈本身的結構？西方哲學的分水嶺。"),
-    ("tractatus", 5740, "Tractatus Logico-Philosophicus", "邏輯哲學論", "Ludwig Wittgenstein（C. K. Ogden 英譯）", "高級", "維根斯坦用一條一條編號的短句談語言、邏輯和世界的界限，最後一句「凡不可說的，就應該保持沉默」很有名。"),
+    ("tractatus", 0, "Tractatus Logico-Philosophicus", "邏輯哲學論", "Ludwig Wittgenstein（C. K. Ogden、F. P. Ramsey 英譯；wittgensteinproject.org）", "高級", "維根斯坦用一條一條編號的短句談語言、邏輯和世界的界限，最後一句「凡不可說的，就應該保持沉默」很有名。"),
     ("aston-shinto", 46038, "Shinto (The Way of the Gods)", "神道：諸神之道", "W. G. Aston", "中高級", "英國日本學家阿斯頓 1905 年介紹日本神道的神話、神祇、祭祀和淨化儀式，引用大量古事記、日本書紀的內容。"),
     ("just-so", 2781, "Just So Stories", "原來如此的故事", "Rudyard Kipling", "初中級", "吉卜林寫給女兒的床邊故事：大象的鼻子為什麼這麼長、豹的斑點從哪裡來、駱駝的駝峰怎麼來的。句子有節奏，很適合唸出聲。"),
     ("five-children", 778, "Five Children and It", "五個孩子和沙精", "E. Nesbit", "中級", "五個兄弟姊妹在沙坑挖到一隻脾氣古怪的沙精，每天可以許一個願望，但願望總是出包。英國兒童奇幻小說的經典。"),
@@ -513,6 +513,9 @@ DONNE = """No man is an island, entire of itself; every man is a piece of the co
 AU_PREAMBLE = """Whereas the people of New South Wales, Victoria, South Australia, Queensland, and Tasmania, humbly relying on the blessing of Almighty God, have agreed to unite in one indissoluble Federal Commonwealth under the Crown of the United Kingdom of Great Britain and Ireland, and under the Constitution hereby established."""
 TAGORE35 = """Where the mind is without fear and the head is held high; Where knowledge is free; Where the world has not been broken up into fragments by narrow domestic walls; Where words come out from the depth of truth; Where tireless striving stretches its arms towards perfection; Where the clear stream of reason has not lost its way into the dreary desert sand of dead habit; Where the mind is led forward by thee into ever-widening thought and action— Into that heaven of freedom, my Father, let my country awake."""
 COLLECTIONS = {
+    "tractatus": [  # 古騰堡 5740 只有 PDF／TeX，沒有 HTML，改用 Wittgenstein Project 的英文版（公共領域，根據古騰堡本）
+        ("Tractatus Logico-Philosophicus", "邏輯哲學論", "url:https://www.wittgensteinproject.org/w/index.php/Tractatus_Logico-Philosophicus_(English)"),
+    ],
     "hadji-murad": [  # ccel.org（Maude 譯）
         ("Hadji Murád, Chapter I", "哈吉・穆拉特・第 1 章", "url:https://ccel.org/ccel/tolstoy/hadij.ii.html"),
         ("Hadji Murád, Chapter II", "哈吉・穆拉特・第 2 章", "url:https://ccel.org/ccel/tolstoy/hadij.iii.html"),
@@ -1382,7 +1385,14 @@ def cn_chapters(bid):
     raw = f.read_text("utf-8") if f.exists() else fetch_text(CN_ORIG[bid])
     t = strip_gutenberg(raw)
     if sum(t.count(c) for c in SIMP) > len(t) / 400:
-        raise RuntimeError("原文是簡體字，先不放")
+        # 古騰堡有幾本只有簡體版（紅樓夢、隋唐演義）：用 OpenCC 轉成繁體再放（12/23 使用者要求上網找來源）
+        try:
+            import opencc
+            t = opencc.OpenCC("s2t").convert(t)
+        except ImportError:
+            raise RuntimeError("原文是簡體字，沒有 opencc 可以轉繁體，先不放")
+        if sum(t.count(c) for c in SIMP) > len(t) / 400:
+            raise RuntimeError("原文是簡體字，轉繁體後還是太多簡體字，先不放")
     # 有些版本的回目黏在上一回最後一句後面（「……且聽下回分解。第三回　姬昌解圍進妲己」），先斷行
     t = t.replace("\u00a0", " ")  # 不換行空白當一般空白
     t = re.sub(rf"([。」』！？])[ \t　]*(第[{CN_NUM}]+回[ \t　]+\S)", r"\1\n\2", t)

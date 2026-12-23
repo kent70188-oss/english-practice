@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - if: steps.chk.outputs.skip != '1'
-        run: pip install -q requests truststore
+        run: pip install -q requests truststore opencc-python-reimplemented
       - name: 先抓新書（不翻譯）
         if: steps.chk.outputs.skip != '1'
         run: timeout 30m python desktop/tools/web_books.py data 0 || true
@@ -59,7 +59,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q requests truststore
+      - run: pip install -q requests truststore opencc-python-reimplemented
       - name: 翻中文 45 分鐘（每台翻不同的章）
         env:
           SHARD: ${{ matrix.shard }}/8
@@ -87,7 +87,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q requests truststore
+      - run: pip install -q requests truststore opencc-python-reimplemented
       - uses: actions/download-artifact@v4
         with:
           path: parts

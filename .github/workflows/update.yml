@@ -39,7 +39,7 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-small-en
-      - run: pip install requests pypdf truststore vosk faster-whisper
+      - run: pip install requests pypdf truststore vosk faster-whisper opencc-python-reimplemented
       - name: 安裝 ffmpeg（對時、單字發音、壓縮音檔都要用）
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: 抓新的 Podcast 集數和逐字稿
