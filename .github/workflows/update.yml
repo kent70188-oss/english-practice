@@ -86,7 +86,7 @@ jobs:
       - name: 7000 單字真人發音（維基共享資源，慢慢下載）
         run: python desktop/tools/web_words_audio.py data v7000.json 25 || true
       - name: 手機版「離線使用」的檔案清單
-        run: python desktop/tools/web_offline_manifest.py data || true
+        run: python desktop/tools/web_offline_manifest.py data --clean || true
       - name: 存回網站
         run: |
           git config user.name "github-actions[bot]"

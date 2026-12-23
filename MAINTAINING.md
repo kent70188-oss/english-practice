@@ -16,7 +16,7 @@
 | `web.js`、`web.css` | 手機專用：下方選單自動隱藏、上方播放列、考卷縮放、逐字稿全螢幕、「上次打開之後的更新」提示。 |
 | `v7000.json` | 7000 單字（大考中心高中英文參考詞彙表 6 級，含 KK 音標）。 |
 | `data/catalog.json`、`data/papers/` | 歷屆考卷（PDF、翻譯 `zh.json`）。 |
-| `data/media/` | 考卷聽力音檔（一律單聲道 32kbps，`desktop/tools/shrink_audio.sh`；要重轉請從官方原檔轉，不要對壓過的再壓）。 |
+| `data/media/` | （已搬到音檔倉庫 english-practice-media，這裡只暫放剛抓到的新考卷聽力）考卷聽力音檔（一律單聲道 32kbps，`desktop/tools/shrink_audio.sh`；要重轉請從官方原檔轉，不要對壓過的再壓）。 |
 | `data/podcast/*.json` | 每個 Podcast 節目的集數；`feeds.json` 節目清單；`updated.json` 最近更新時間和集數清單。 |
 | `data/podcast/tr/<sha1(音檔網址)前16碼>.json` | 每一集的逐字稿：`lines`（en、zh，`intro`／`outro` 是 AI 補的片頭片尾），`timing`（每句每個字的開始秒數），`timingBy: "whisper"` 表示 AI 對過時間，`engine: "whisper"` 表示整份是 AI 聽寫。 |
 | `data/papers/<考卷>/listen.json` | 聽力考卷的 AI 聽寫：`{"tracks": {"音檔名": {"lines": [{en, zh}], "timing": {...}}}}`，考卷音檔列的「原文」用。 |
@@ -263,7 +263,7 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - 西遊記自譯進度（2026-12-23 下午）：第 1～18 回全部上架（第 10 回的兩條待查在 12/23 查清楚）。第 12 回古騰堡本缺的兩段已在 12/23 依維基文庫本補譯（審稿過）。下一輪從第 19 回接著翻。
 - 道德經新譯進度（2026-12-23）：全部八十一章完成（1.txt～9.txt），每份都經獨立審稿。
 
-## 例句 AI 語音（ex-audio.yml）
+## 例句 AI 語音（音檔倉庫 english-practice-media 的 audio.yml）
 - 2026-12-17 起一直失敗：torch 2.16 拿掉 torch.jit.script，kokoro 用到的 curated-transformers 會打不開。12/22 固定 `torch<2.16`；要放寬之前，先確認 `import kokoro` 能成功。
 
 ## 試卷作答（2026-12-22 改版）

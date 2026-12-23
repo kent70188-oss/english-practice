@@ -15,7 +15,7 @@ async function loadManifest() {
   const r = await fetch('data/offline.json', { cache: 'no-cache' });
   if (!r.ok) throw new Error('讀不到離線清單');
   const m = await r.json();
-  for (const p of m.packs) p.files = p.files.map((f) => (p.base || 'data/') + f); // 從這裡開始都是完整的相對路徑
+  for (const p of m.packs) p.files = p.files.map((f) => (p.base || (/^exsay\//.test(f) || (p.id === 'papers' && /^media\//.test(f)) ? MEDIA : 'data/')) + f); // 從這裡開始都是完整的相對路徑（舊清單沒有 base，搬走的音檔也要到音檔倉庫找）
   return (manifest = m);
 }
 // 手機裡已經存了哪些檔案：iPhone 上 caches.keys() 幾千個檔案要好幾秒，只讀一次，之後自己記
