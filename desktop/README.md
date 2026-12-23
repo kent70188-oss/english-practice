@@ -15,6 +15,7 @@
 
 ## 下一版（尚未發布）
 
+- Podcast 加強抓取：每個節目 50 集；新增 NPR Short Wave、Life Kit、The Indicator、99% Invisible、Stuff You Should Know、BBC Witness History。逐字稿中文翻譯 12/25 起恢復。
 <<<<<<< HEAD
 - 經典好書新增 10 本（12/23 下午）：諾桑覺寺、曼斯菲爾德莊園、四簽名、月光石、三人同舟、白牙、小公主、撒克遜英雄傳、白衣女人、少女波麗安娜；之後每 2 小時加 10 本（到 12/24）。
 =======

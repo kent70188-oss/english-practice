@@ -43,7 +43,9 @@ jobs:
       - name: 安裝 ffmpeg（對時、單字發音、壓縮音檔都要用）
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: 抓新的 Podcast 集數和逐字稿
-        run: timeout 25m python desktop/tools/build_web_data.py data --podcasts || true
+        env:
+          PER_FEED: '50'   # 12/23 使用者「Podcast也是加強抓取，25之後翻譯」：每個節目 30 → 50 集
+        run: timeout 30m python desktop/tools/build_web_data.py data --podcasts || true
       - name: 英語影片：官方 YouTube 頻道的最新影片清單（App 用官方嵌入播放器播放）
         run: timeout 5m python desktop/tools/web_youtube.py data || true
       - name: 閱讀文章、聽力節目、影片的標題翻成中文
@@ -63,7 +65,7 @@ jobs:
           find data/media -name "*.mp3" -print0 | xargs -0 -r -n 8 sh desktop/tools/shrink_audio.sh || true
           python desktop/tools/build_v7_examples.py data v7000.json || true
       - name: AI 語音辨識（Whisper）：每個字對到聲音的時間、補上片頭片尾；沒有逐字稿的集數直接聽寫
-        run: timeout 70m python desktop/tools/web_asr.py data 60 30 || true
+        run: timeout 95m python desktop/tools/web_asr.py data 85 50 || true  # 12/23 加強：每次聽寫 60 → 85 分鐘、每節目 50 集
       - name: 先存一次（AI 對時、聽寫好的先上線）
         run: |
           git config user.name "github-actions[bot]"
@@ -74,8 +76,10 @@ jobs:
           # 跟別人剛推上去的資料衝突時，以這次新產生的為準；推不上去就重試
           for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 5; done || true
       - name: 翻譯考卷和逐字稿
-        if: false  # 12/23 使用者：「抓節目一樣上去，但先不用翻譯中文」（也省網站空間）；要恢復就刪掉這行
-        run: timeout 35m python desktop/tools/build_web_data.py data --zh --minutes=30 || true
+        # 12/23 使用者：「抓節目一樣上去，但先不用翻譯中文」「Podcast也是加強抓取，25之後翻譯」→ 台灣時間 12/25 起自動恢復
+        run: |
+          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -lt 20261225 ]; then echo "12/25 前先不翻譯"; exit 0; fi
+          timeout 35m python desktop/tools/build_web_data.py data --zh --minutes=30 || true
       - name: 自譯用的中文原文（古騰堡公共領域；已經有的不會重抓）
         run: timeout 5m python desktop/tools/fetch_originals.py || true
       - name: 閱讀的經典小說（公共領域，古騰堡計畫）：下載、切章節、慢慢翻中文
