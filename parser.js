@@ -410,45 +410,6 @@ export function parseInlineKey(pages) {
   return { key, masks };
 }
 
-// ---------- 學校網站的文字詳解：依題號切成每題一段 ----------
-export function parseExplanationBlocks(pages) {
-  const lines = pages.flatMap((p) => buildLines(p.items).map((l) => l.text));
-  const blocks = {};
-  let cur = 0;
-  let buf = [];
-  let group = null; // { from, to, text: [] }
-  const flush = () => {
-    if (cur > 0 && buf.length) blocks[cur] = buf.join('\n').trim();
-    buf = [];
-  };
-  for (const raw of lines) {
-    const text = raw.replace(/^[（(]\s*[A-D]\s*[）)]\s*/, '');
-    const g = text.match(/^[（(]?\s*(\d{1,2})\s*[-–~～至]\s*(\d{1,2})\s*[）)]?\s*(題組|題)?\s*$/) ||
-      text.match(/^第?\s*(\d{1,2})\s*[-–~～至]\s*(\d{1,2})\s*題/);
-    if (g && +g[1] === cur + 1 && +g[2] > +g[1]) {
-      flush();
-      group = { from: +g[1], to: +g[2], text: [raw] };
-      continue;
-    }
-    const q = text.match(/^(\d{1,2})\s*[.．、]\s*\S/);
-    if (q && (+q[1] === cur + 1 || +q[1] === cur + 2)) {
-      flush();
-      cur = +q[1];
-      if (group && cur >= group.from && cur <= group.to && group.text.length) {
-        buf.push(group.text.join('\n'), '────────');
-        if (cur === group.to) group = null;
-      }
-      buf.push(raw);
-      continue;
-    }
-    if (group && cur < group.from) group.text.push(raw);
-    else if (cur > 0) buf.push(raw);
-  }
-  flush();
-  for (const k of Object.keys(blocks)) if (blocks[k].length > 2500) blocks[k] = blocks[k].slice(0, 2500) + '…';
-  return blocks;
-}
-
 // ---------- 卷面作答：找出每一題 (A)(B)(C)(D) 印在卷子上的位置 ----------
 // 回傳 { 題號: { A: {page, x, y, w, h}, B: … } }，座標為 PDF 座標（左下為原點）
 const BLANK_HEAD = /^\d{1,2}\s+\.\s+[A-Z][a-z]/; // 文章空格剛好落在行首、又在句尾：「… added to the 24 . Then they soak…」

@@ -4,7 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
-import { parseBlankPositions, parseScriptMasks, parseOptionPositions, extractPages, parseCapAnswerKey, parseGenericAnswerKey, parseManualKey, parsePaper, buildExam, grade, parseInlineKey, parseExplanationBlocks } from '../../renderer/parser.js';
+import { parseBlankPositions, parseScriptMasks, parseOptionPositions, extractPages, parseCapAnswerKey, parseGenericAnswerKey, parseManualKey, parsePaper, buildExam, grade, parseInlineKey } from '../../renderer/parser.js';
 
 const require = createRequire(import.meta.url);
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -89,14 +89,6 @@ check('手動答案「ABCD」', parseManualKey('ABCD')[4] === 'D');
   check('基測：找到各題頁碼', Object.keys(info.questionPos).length === 45, String(Object.keys(info.questionPos).length));
   const exam = buildExam({ meta: { exam: 'bctest', minutes: 60 }, paperInfo: info, key });
   check('基測：45 題皆 A–D', exam.questions.length === 45 && exam.questions.every((q) => q.options.join('') === 'ABCD'));
-}
-
-// 學校文字詳解切段
-{
-  const blocks = parseExplanationBlocks(await load('cap_explain.pdf'));
-  check('文字詳解：切出 7 題', Object.keys(blocks).length === 7, Object.keys(blocks).join(','));
-  check('文字詳解：第 3 題內容正確', blocks[3].includes('第3題：see') && !blocks[3].includes('第4題'));
-  check('文字詳解：題組文章翻譯附在第 6、7 題', blocks[6].includes('題組的文章翻譯') && blocks[7].includes('題組的文章翻譯') && !blocks[5].includes('題組'));
 }
 
 // 高中英聽看圖題：「第 1 題」標題，選項 (A)～(D) 印在圖片角落

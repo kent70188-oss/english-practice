@@ -56,16 +56,19 @@ document.body.append(fab);
 const showNav = (show) => document.body.classList.toggle('nav-hidden', !show && mobile());
 fab.onclick = () => showNav(true);
 const lastY = new WeakMap();
+let byHand = false; // 手指滑的才收起選單；按按鈕後程式自己捲動（例如點教學分類）不收
+for (const t of ['touchstart', 'wheel']) document.addEventListener(t, () => (byHand = true), { capture: true, passive: true });
 document.addEventListener('scroll', (e) => {
   const el = e.target === document ? document.scrollingElement : e.target;
   if (!el || !mobile() || el.closest?.('.nav') || el.id === 'pdf-scroll') return; // 作答畫面沒有下方選單
   const y = el.scrollTop;
   const prev = lastY.get(el) ?? 0;
-  if (y > prev + 8 && y > 60) showNav(false);
+  if (y > prev + 8 && y > 60) byHand && showNav(false);
   else if (y < 20 || (y < prev - 8 && y < el.scrollHeight - el.clientHeight - 2)) showNav(true); // 捲到底時高度變了被推回來的不算
   lastY.set(el, y);
 }, { capture: true, passive: true });
 document.addEventListener('click', (e) => {
+  byHand = false;
   if (e.target.closest('.nav button[data-tab]')) showNav(true);
 }, true);
 

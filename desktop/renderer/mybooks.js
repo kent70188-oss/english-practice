@@ -465,7 +465,7 @@ export function myState(b) {
   return { focus: focus === b.id, n: running && now?.id === b.id ? now.n : null, other: running && now && now.id !== b.id, wait: myBusy() ? Math.max(1, Math.ceil((busyUntil - Date.now()) / 60000)) : 0, mins: sp ? Math.max(1, Math.ceil(left / sp / 60000)) : 0 };
 }
 export const retryNow = () => { if (wake) wake(); else translateLoop(); };
-export const myBusy = () => busyUntil > Date.now(); // 翻譯服務暫時不讓連，正在等
+const myBusy = () => busyUntil > Date.now(); // 翻譯服務暫時不讓連，正在等
 const sleep = (ms) => new Promise((r) => { const t = setTimeout(done, ms); function done() { clearTimeout(t); wake = null; r(); } wake = done; });
 // 正在讀的那一章先翻
 export function translateFirst(id, n) { first = isMy(id) ? { id, n } : null; if (first) translateLoop(); }

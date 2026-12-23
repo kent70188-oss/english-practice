@@ -16,9 +16,10 @@ html.web [data-trauto] { display: none !important; }
   .nav button .ic { width: 24px; height: 24px; }
   .nav button[aria-current="page"] { background: transparent; color: var(--accent); }
   .nav button[aria-current="page"]::before { left: 18px; right: 18px; top: 0; bottom: auto; width: auto; height: 3px; }
-  .nav button .badge { display: block !important; position: absolute; top: 4px; right: 10px; font-size: 10px; }
   .nav .caret { display: none; }
   .page { padding: 16px 14px 40px; }
+  #view-listen.ep-mode { padding-bottom: 0; } /* 播放框要貼著下方選單，中間不要露出逐字稿 */
+  .pod-player.ep-sticky { bottom: 0; }
   .page-head { flex-wrap: wrap; gap: 8px; }
   .page-head .actions { flex-wrap: wrap; }
   .to-top { bottom: calc(76px + env(safe-area-inset-bottom)); }

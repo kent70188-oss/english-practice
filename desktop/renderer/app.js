@@ -34,7 +34,7 @@ import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
 import { weekReport } from './v7000.js';
 import { renderSpace, homeNewsCard, wsToday, wsStart } from './wordspace.js';
-import { initMyBooks, isMy, listMy, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate, translateFirst, redoChapter, bookNames, saveNames, myBusy, exportBook, renameMy, focusBook, myState, retryNow, dupeBooks, mergeDupes, wasDup } from './mybooks.js';
+import { initMyBooks, isMy, listMy, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate, translateFirst, redoChapter, bookNames, saveNames, exportBook, renameMy, focusBook, myState, retryNow, dupeBooks, mergeDupes, wasDup } from './mybooks.js';
 
 const PDF_OPTS = {
   cMapUrl: new URL('./vendor/pdfjs/cmaps/', location.href).href,
