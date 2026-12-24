@@ -103,6 +103,7 @@ FEEDS = [
     {"id": "night-untangling", "group": "night", "name": "Untangling Intimacy（兩位認證性治療師 Skye Henry Smith、Martha Kauppi 談性問題的諮商方法）", "level": "母語", "url": "itunes-search:Untangling Intimacy Build Your Therapy Toolkit|Untangling Intimacy"},
     {"id": "night-trouble", "group": "night", "name": "The Trouble with Sex（性與伴侶治療師 Dr. Tammy Nelson 回答性、愛與關係問題）", "level": "母語", "url": "itunes:1453446059"},
     {"id": "night-ziskind", "group": "night", "name": "All Things Love and Intimacy（婚姻家族治療師 Katie Ziskind 談伴侶親密與性）", "level": "母語", "url": "itunes-search:All Things Love and Intimacy Katie Ziskind|Love and Intimacy"},
+    {"id": "night-kort", "group": "night", "name": "Smart Sex, Smart Love（性治療師 Dr. Joe Kort 談性、伴侶關係和各種性傾向）", "level": "母語", "url": "itunes-search:Smart Sex Smart Love Joe Kort|Smart Sex"},
     {"id": "night-sexaddiction", "group": "night", "name": "Sex, Love & Addiction 2.0（治療師 Dr. Rob Weiss 談性成癮、外遇後的修復與親密關係）", "level": "母語", "url": "itunes-search:Sex Love and Addiction 2.0 Rob Weiss|Addiction"},
     {"id": "night-eroticphil", "group": "night", "name": "The Erotic Philosopher（澳洲性治療師 Cyndi Darnell 談現代關係裡的性與愉悅）", "level": "母語", "url": "itunes-search:The Erotic Philosopher Cyndi Darnell|Erotic Philosopher"},
     {"id": "nat-upfirst", "group": "native", "name": "NPR Up First（美國每日新聞重點，約 15 分鐘）", "level": "母語", "url": "itunes-search:Up First NPR|up first"},
