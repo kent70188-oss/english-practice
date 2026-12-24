@@ -826,3 +826,26 @@ TIP: 記法：多一個 s，就多加一些東西（besides＝加上）；沒有
 Q: 「我的位子在窗戶旁邊」 || *My seat is beside the window. || My seat is besides the window. || My seat is except the window. || 位置用 beside。
 Q: 「除了薪水，這份工作還有免費午餐」 || *Besides the pay, the job comes with free lunch. || Beside the pay, the job comes with free lunch. || Except the pay, the job comes with free lunch. || 加上去的「除了」用 besides。
 Q: I'm too tired to go. ___, I have work tomorrow. || *Besides || Beside || Except || 補充理由用 Besides。
+=== ago-before|ago 和 before（以前）|⏳|初級
+ago 和 before 中文都可以說「以前」，但 ago 是從「現在」往回算，before 是從「某個時間點」往回算，或單純指「以前曾經」。
+
+## ago：從現在往回算
+> I arrived in Brisbane three months ago. || 我三個月前到布里斯本。
+> She called ten minutes ago. || 她十分鐘前打來過。
+ago 放在時間後面，搭配過去簡單式。
+
+## before：在某件事之前
+> I worked in a café before I came to Australia. || 我來澳洲之前在咖啡店工作。
+> Wash your hands before dinner. || 晚餐前要洗手。
+
+## before 單獨用：以前曾經
+> Have you been here before? || 你以前來過這裡嗎？
+> I've never tried Vegemite before. || 我以前從來沒吃過 Vegemite。
+句尾的 before 意思是「以前、之前」，常跟現在完成式一起用。
+
+!: 不要說 I came here before three months.，要說 three months ago；ago 也不能跟現在完成式用，不要說 I have arrived two days ago.
+
+TIP: 說故事時用 two years before 表示「在那件事的兩年前」：He had moved to Perth two years before.（他在那之前兩年就搬到伯斯了。）
+Q: 「我兩週前開始這份工作」 || *I started this job two weeks ago. || I started this job before two weeks. || I have started this job two weeks ago. || 從現在往回算用 ago＋過去式。
+Q: Have you ever been to Uluru ___? || *before || ago || since || 句尾的 before＝以前曾經。
+Q: 「出門前記得鎖門」 || *Lock the door before you leave. || Lock the door ago you leave. || Lock the door before you will leave. || 在某件事之前用 before。

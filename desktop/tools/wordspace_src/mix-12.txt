@@ -1,0 +1,359 @@
+@ upset
+deck daily-talk
+pos adj./v.
+uk ʌpˈset
+us ʌpˈset
+zh 難過的、不高興的；打亂
+en unhappy or worried because something bad happened; to make someone unhappy; to spoil a plan
+pre —
+root —
+suf —
+ety 複合字：up（向上）＋set（放），原意「翻倒」，後來比喻「心情被打翻」；不拆字根。
+mem be upset about＝為……難過；upset stomach＝腸胃不舒服；upset the plans＝打亂計畫。
+col be upset about | 對……難過
+col an upset stomach | 腸胃不適
+col upset someone | 惹人不高興
+syn unhappy; hurt
+ant calm; pleased
+ex She was really {upset} when she lost her phone. | 她手機掉了，非常難過。 | 日常：安慰
+ex I think the prawns gave me an {upset} stomach. | 我覺得那些蝦讓我肚子不舒服。 | 健康：看醫生
+
+@ cheeky
+deck daily-talk
+pos adj.
+uk ˈtʃiːki
+us ˈtʃiːki
+zh 調皮的、厚臉皮的（帶點可愛）
+en slightly rude in a funny or playful way
+pre —
+root cheek | 臉頰；引申「無禮」
+suf -y | 形容詞字尾
+ety 由 cheek 加 -y；cheek 從「臉頰」引申為「厚臉皮的話」，十九世紀才有這個意思。
+mem 澳洲、英國常說 a cheeky beer＝偷偷喝一杯（輕鬆的意思）；cheeky grin＝調皮的笑。
+col a cheeky grin | 調皮的笑
+col a cheeky beer | 小酌一杯
+col don't be cheeky | 別沒大沒小
+syn naughty; playful
+ant polite
+ex Fancy a {cheeky} beer after work? | 下班要不要去小酌一杯？ | 澳洲：口語
+ex The kid gave me a {cheeky} smile. | 那個孩子對我調皮地笑了一下。 | 日常：家庭
+
+@ gutted
+deck daily-talk
+pos adj.
+uk ˈɡʌtɪd
+us ˈɡʌtɪd
+zh （英澳口語）非常失望、心碎
+en extremely disappointed or sad (informal)
+pre —
+root gut | 古英文 guttas「內臟」
+suf -ed | 形容詞字尾
+ety gut（取出內臟）的過去分詞，比喻像被掏空一樣；這個口語用法二十世紀後期才流行。
+mem I'm gutted.＝我超失望；gutted for someone＝替某人難過。
+col absolutely gutted | 超級失望
+col gutted for you | 替你難過
+col gutted that | 很失望……
+syn devastated; crushed
+ant thrilled
+ex I was {gutted} when the concert was cancelled. | 演唱會取消了，我超失望。 | 澳洲：口語
+ex You didn't get the job? I'm {gutted} for you. | 你沒錄取？真替你難過。 | 日常：安慰
+
+@ stoked
+deck daily-talk
+pos adj.
+uk stəʊkt
+us stoʊkt
+zh （澳洲、美國口語）超開心、超興奮
+en very happy and excited (informal)
+pre —
+root stoke | 往火裡添柴
+suf -ed | 形容詞字尾
+ety 來自 stoke（添燃料讓火更旺），比喻情緒被點燃；據說二十世紀中期衝浪圈開始流行。
+mem I'm stoked!＝我超開心；stoked about／with＝對……很興奮。
+col so stoked | 超開心
+col stoked about | 對……很興奮
+col stoked to be here | 很高興來到這裡
+syn thrilled; excited
+ant gutted
+ex I'm so {stoked} I got the job! | 我拿到這份工作，超開心！ | 澳洲：口語
+ex We were {stoked} with the waves this morning. | 今天早上的浪讓我們超滿意。 | 澳洲：衝浪
+
+@ keen
+deck daily-talk
+pos adj.
+uk kiːn
+us kiːn
+zh 熱衷的、很想要的；敏銳的
+en wanting to do something very much; very interested; sharp
+pre —
+root —
+suf —
+ety 古英文 cēne（勇敢、聰明），本土日耳曼字。
+mem 澳洲人常說 Are you keen?＝你想去嗎？；keen on＝很喜歡；a keen eye＝很敏銳的眼光。
+col keen on | 很喜歡
+col keen to | 很想
+col are you keen | 你想去嗎
+syn eager; enthusiastic
+ant unwilling
+ex We're going to the beach—are you {keen}? | 我們要去海邊，你想一起去嗎？ | 澳洲：邀約
+ex I'm {keen} to learn how to make coffee. | 我很想學怎麼煮咖啡。 | 工作：面試
+
+@ bond
+deck daily-life
+pos n.
+uk bɒnd
+us bɑːnd
+zh （租屋）押金；連結、情誼；債券
+en money paid before renting a place, returned at the end; a close connection; a type of investment
+pre —
+root —
+suf —
+ety 中古英文 band 的變體（綁住的東西），跟 bind、band 同源。
+mem 澳洲租屋 bond 通常是四週房租，由政府機關保管；bond refund＝退押金；a strong bond＝深厚的情誼。
+col pay the bond | 付押金
+col get your bond back | 拿回押金
+col bond refund | 押金退還
+syn deposit; connection
+ant —
+ex The {bond} is four weeks' rent. | 押金是四週房租。 | 澳洲：租屋
+ex Clean the oven or you might not get your {bond} back. | 烤箱要清乾淨，不然押金可能拿不回來。 | 澳洲：退租
+
+@ groceries
+deck daily-life
+pos n.
+uk ˈɡrəʊsəriz
+us ˈɡroʊsəriz
+zh 食品雜貨
+en food and other things you buy at a supermarket
+pre —
+root gross | 拉丁文 grossus「大、整批」
+suf -ery | 店、商品
+ety grocer 原指「整批（gross）販賣的商人」，經古法文 grossier 來自中古拉丁文 grossarius。
+mem do the groceries＝去買菜；grocery shopping＝採買日用品；grocery bill＝買菜的花費。
+col buy groceries | 買日用品
+col grocery shopping | 採買
+col grocery bill | 買菜錢
+syn food shopping
+ant —
+ex I do my {groceries} at Aldi on Sundays. | 我星期天去 Aldi 買菜。 | 澳洲：生活
+ex Our {grocery} bill has gone up a lot this year. | 我們今年的買菜錢漲了很多。 | 生活：理財
+
+@ payslip
+deck daily-life
+pos n.
+uk ˈpeɪslɪp
+us ˈpeɪslɪp
+zh 薪資單
+en a piece of paper or email showing how much you were paid and what was taken out
+pre —
+root —
+suf —
+ety 複合字：pay（薪水）＋slip（小紙條），不拆字根；美國多說 pay stub。
+mem 澳洲雇主依法要在發薪後一個工作天內給 payslip；check your payslip＝核對薪資單。
+col check your payslip | 核對薪資單
+col get a payslip | 拿到薪資單
+col payslip shows | 薪資單上寫著
+syn pay stub
+ant —
+ex Always check your {payslip} for the right hours. | 一定要核對薪資單上的時數對不對。 | 工作：權益
+ex My {payslip} shows tax and super. | 我的薪資單上有寫稅和退休金。 | 工作：薪水
+
+@ criteria
+deck academic-method
+pos n.
+uk kraɪˈtɪəriə
+us kraɪˈtɪriə
+zh 標準、準則（複數）
+en the standards used for judging or deciding something
+pre —
+root crit | 希臘文 kritēs「判斷者」
+suf -ion | 名詞字尾
+ety 來自希臘文 kritērion（判斷的工具），複數 kritēria；單數 criterion。同源字 critic、crisis。
+mem selection criteria＝評選標準（澳洲求職常要逐條回應）；meet the criteria＝符合標準。
+col selection criteria | 評選標準
+col meet the criteria | 符合標準
+col strict criteria | 嚴格的標準
+syn standards; requirements
+ant —
+ex Make sure your application addresses the selection {criteria}. | 申請時要逐條回應評選標準。 | 工作：求職
+ex What {criteria} did you use to choose the sample? | 你用什麼標準挑選樣本？ | 研究：方法
+
+@ dataset
+deck academic-method
+pos n.
+uk ˈdeɪtəset
+us ˈdeɪtəset
+zh 資料集
+en a collection of data, often used for research or computers
+pre —
+root —
+suf —
+ety 複合字：data（資料，來自拉丁文 datum「給予的東西」）＋set（一組），不拆字根。
+mem a large dataset＝大型資料集；clean the dataset＝清理資料；open dataset＝公開資料集。
+col a large dataset | 大型資料集
+col training dataset | 訓練資料
+col public dataset | 公開資料集
+syn data; database
+ant —
+ex The government released a new {dataset} on rental prices. | 政府公布了一份新的租金資料集。 | 新聞：數據
+ex We removed errors from the {dataset} before analysing it. | 分析之前我們先清掉資料集裡的錯誤。 | 研究：方法
+
+@ credible
+deck academic-argue
+pos adj.
+uk ˈkredəbl
+us ˈkredəbl
+zh 可信的
+en able to be believed or trusted
+pre —
+root cred | 拉丁文 credere「相信」
+suf -ible | 能……的
+ety 來自拉丁文 credibilis，源自 credere（相信）；同源字 credit、incredible、creed。
+mem a credible source＝可信的來源；credible evidence＝可信的證據；credibility＝可信度。
+col a credible source | 可靠的來源
+col credible evidence | 可信的證據
+col not credible | 不可信
+syn believable; reliable
+ant unbelievable
+ex Always check that your sources are {credible}. | 一定要確認你的資料來源可信。 | 學習：寫作
+ex Police said the threat was not {credible}. | 警方表示這個威脅並不可信。 | 新聞：社會
+
+@ counterargument
+deck academic-argue
+pos n.
+uk ˈkaʊntərɑːɡjumənt
+us ˈkaʊntərɑːrɡjumənt
+zh 反方論點、反論
+en an argument that opposes another argument
+pre counter- | 拉丁文 contra「相反」
+root argu | 拉丁文 arguere「說明、證明」
+suf -ment | 名詞字尾
+ety 由 counter-（反對）＋argument（論點）構成。
+mem address a counterargument＝回應反方論點；a strong counterargument＝有力的反論。
+col address a counterargument | 回應反方論點
+col consider counterarguments | 考慮反面意見
+col a strong counterargument | 有力的反論
+syn objection; rebuttal
+ant —
+ex A good essay deals with the main {counterargument}. | 好的文章會處理主要的反方論點。 | 學習：寫作
+ex What's the {counterargument} to a four-day work week? | 反對一週上四天班的理由是什麼？ | 討論：辯論
+
+@ shortfall
+deck academic-data
+pos n.
+uk ˈʃɔːtfɔːl
+us ˈʃɔːrtfɔːl
+zh 短缺、不足額
+en an amount that is less than what is needed or expected
+pre —
+root —
+suf —
+ety 複合字：short（不足）＋fall（落下），不拆字根。
+mem a funding shortfall＝資金缺口；a shortfall of＝短少……；make up the shortfall＝補足差額。
+col a shortfall of | 短少
+col funding shortfall | 資金缺口
+col make up the shortfall | 補差額
+syn deficit; gap
+ant surplus
+ex There's a {shortfall} of nurses in rural hospitals. | 鄉下醫院護理師不足。 | 新聞：醫療
+ex I had to use my savings to cover the {shortfall} in rent. | 我只好用存款補房租的差額。 | 生活：理財
+
+@ plateau
+deck academic-data
+pos n./v.
+uk ˈplætəʊ
+us plæˈtoʊ
+zh 高原；停滯期；持平
+en a flat high area of land; a period with little change after growth
+pre —
+root plat | 古法文 plat「平的」
+suf -eau | 法文小字尾
+ety 十八世紀借自法文 plateau（平的盤子），源自 plat；同源字 plate、platform。
+mem reach a plateau＝進入停滯期；prices have plateaued＝價格持平了；learning plateau＝學習高原期。
+col reach a plateau | 停滯不前
+col hit a plateau | 遇到瓶頸
+col prices plateaued | 價格持平
+syn levelling off; standstill
+ant rise
+ex House prices have {plateaued} this year. | 今年房價已經持平。 | 新聞：財經
+ex Everyone hits a {plateau} when learning a language. | 學語言每個人都會遇到停滯期。 | 學習：方法
+
+@ dip
+deck academic-data
+pos n./v.
+uk dɪp
+us dɪp
+zh 小幅下降；沾；泡一下水
+en a small drop in amount; to put something into liquid quickly; a quick swim
+pre —
+root —
+suf —
+ety 古英文 dyppan，本土日耳曼字，跟 deep 同源。
+mem a slight dip in sales＝銷量小幅下滑；go for a dip＝去泡一下水（澳洲常說）；dip into savings＝動用存款。
+col a dip in | ……下滑
+col go for a dip | 泡個水
+col dip into savings | 動用存款
+syn drop; fall
+ant rise
+ex There was a small {dip} in petrol prices this week. | 這週油價小幅下降。 | 新聞：生活
+ex It's so hot—let's go for a {dip}. | 好熱喔，我們去泡個水吧。 | 澳洲：海邊
+
+@ heatwave
+deck news
+pos n.
+uk ˈhiːtweɪv
+us ˈhiːtweɪv
+zh 熱浪
+en a period of unusually hot weather
+pre —
+root —
+suf —
+ety 複合字：heat（熱）＋wave（波），不拆字根；也寫作 heat wave。
+mem a severe heatwave＝嚴重熱浪；heatwave warning＝熱浪警報；during the heatwave＝熱浪期間。
+col a heatwave warning | 熱浪警報
+col a severe heatwave | 嚴重熱浪
+col heatwave conditions | 熱浪天氣
+syn hot spell
+ant cold snap
+ex The Bureau has issued a {heatwave} warning for the weekend. | 氣象局發布了週末的熱浪警報。 | 新聞：天氣
+ex Check on elderly neighbours during a {heatwave}. | 熱浪期間要關心年長的鄰居。 | 澳洲：安全
+
+@ capacity
+deck news
+pos n.
+uk kəˈpæsəti
+us kəˈpæsəti
+zh 容量、最大容納量；能力
+en the largest amount or number that something can hold; the ability to do something
+pre —
+root cap | 拉丁文 capere「拿、容納」
+suf -ity | 名詞字尾
+ety 經古法文來自拉丁文 capacitas，源自 capax（能容納的）；同源字 capable、capture。
+mem at capacity＝客滿、滿載；seating capacity＝座位數；in my capacity as＝以……的身分。
+col at capacity | 客滿
+col full capacity | 滿載
+col seating capacity | 座位數
+syn space; ability
+ant —
+ex The pool was at {capacity}, so we had to wait outside. | 泳池客滿了，我們只好在外面等。 | 澳洲：夏天
+ex The stadium has a {capacity} of fifty thousand. | 這座體育場可以容納五萬人。 | 新聞：體育
+
+@ recall
+deck news
+pos v./n.
+uk rɪˈkɔːl
+us rɪˈkɔːl
+zh 召回（產品）；回想起
+en to ask people to return a faulty product; to remember something
+pre re- | 回
+root call | 叫
+suf —
+ety 由 re-（回）＋call（叫）構成，字面就是「叫回來」。
+mem product recall＝產品召回；recall a product＝召回產品；as far as I recall＝就我記得。
+col product recall | 產品召回
+col recall notice | 召回公告
+col as I recall | 我記得
+syn withdraw; remember
+ant forget
+ex The company {recalled} the baby formula after safety concerns. | 這家公司因安全疑慮召回嬰兒奶粉。 | 新聞：消費
+ex I don't {recall} signing that form. | 我不記得我簽過那張表。 | 工作：溝通

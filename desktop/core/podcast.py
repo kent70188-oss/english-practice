@@ -60,6 +60,8 @@ FEEDS = [
     {"id": "au-latenightlive", "group": "au", "name": "Late Night Live（ABC RN：國際時事、歷史和思想訪談）", "level": "母語", "url": "itunes-search:Late Night Live ABC|Late Night Live"},
     {"id": "au-philosophers", "group": "au", "name": "The Philosopher's Zone（ABC RN：用日常問題談哲學，約 30 分鐘）", "level": "母語", "url": "itunes-search:The Philosopher's Zone ABC|Philosopher"},
     {"id": "au-lawreport", "group": "au", "name": "The Law Report（ABC RN：澳洲法律新聞和你的權利，約 30 分鐘）", "level": "母語", "url": "itunes-search:The Law Report ABC Radio National|Law Report"},
+    {"id": "au-blueprint", "group": "au", "name": "Blueprint for Living（ABC RN：住家、設計、飲食和城市生活，約 50 分鐘）", "level": "母語", "url": "itunes-search:Blueprint for Living ABC|Blueprint for Living"},
+    {"id": "au-minefield", "group": "au", "name": "The Minefield（ABC RN：兩位主持人討論時事背後的道德難題，約 50 分鐘）", "level": "母語", "url": "itunes-search:The Minefield ABC Radio National|Minefield"},
     {"id": "au-whv-wip", "group": "whv", "name": "Work in Progress（SBS：新移民在澳洲找工作、轉職、熱門行業）", "level": "打工度假", "url": "itunes:1843754931|Work in Progress Australia Explained|work in progress"},
     {"id": "au-whv-duc", "group": "whv", "name": "The DUC Migrating to Australia（移居澳洲：簽證、工作、生活）", "level": "打工度假", "url": "itunes:1749450998|Down Under Centre Migrating to Australia|migrating to australia"},
     {"id": "au-whv-expat", "group": "whv", "name": "The Expat Reality（打工度假、88 天農場、二簽）", "level": "打工度假", "url": "itunes:1642473786|Expat Reality Podcast|expat reality"},

@@ -1,0 +1,30 @@
+barbecue|We're having a barbecue at the park on Sunday. || 我們星期天要在公園烤肉。
+barbie|Come over for a barbie this arvo! || 今天下午來我家烤肉吧！
+sausage|Can you turn the sausages before they burn? || 香腸快焦了，可以幫忙翻一下嗎？
+sausage sizzle|There's a sausage sizzle outside Bunnings on Saturday. || 星期六 Bunnings 門口有香腸麵包攤。
+patty|I'll have a beef patty in my burger, please. || 我的漢堡要牛肉排，謝謝。
+steak|How do you like your steak, medium or well done? || 你的牛排要幾分熟？五分還是全熟？
+prawn|Throw some prawns on the barbie. || 丟一些蝦子到烤架上。
+onion|Fried onion goes on top of the sausage. || 炒洋蔥要放在香腸上面。
+bread roll|Do you want your sausage in a bread roll or a slice of bread? || 你的香腸要夾小餐包還是一片吐司？
+coleslaw|My housemate made a big bowl of coleslaw. || 我室友做了一大碗高麗菜沙拉。
+tomato sauce|Pass the tomato sauce, mate. || 兄弟，番茄醬遞給我一下。
+marinade|I left the chicken in the marinade overnight. || 我把雞肉泡在醃醬裡一整晚。
+tongs|Use the tongs, not your fingers! || 用夾子，別用手！
+hotplate|Clean the hotplate before you start cooking. || 開始烤之前先把烤盤清乾淨。
+grill|Put the corn on the grill for ten minutes. || 把玉米放在烤架上烤十分鐘。
+cooking oil|Spray some cooking oil on the plate first. || 先在烤盤上噴一點食用油。
+charcoal|The charcoal takes about twenty minutes to heat up. || 木炭大概要二十分鐘才會熱。
+gas bottle|We ran out of gas, so I need to swap the gas bottle. || 瓦斯用完了，我得去換瓦斯桶。
+esky|The drinks are in the esky. || 飲料在保冷箱裡。
+ice|Grab a bag of ice from the servo on the way. || 路上順便去加油站買一包冰塊。
+stubby holder|Keep your drink cold with a stubby holder. || 用保冷套讓飲料保持冰涼。
+BYO|It's BYO, so bring whatever you'd like to drink. || 酒水自備，想喝什麼就帶什麼。
+bring a plate|The invitation says to bring a plate. || 邀請上寫說要帶一道菜。
+paper towel|Can you grab some paper towel? I spilt the sauce. || 可以拿點廚房紙巾嗎？我把醬灑出來了。
+camping chair|Bring a camping chair—there aren't many seats. || 帶張露營椅來吧，位子不多。
+backyard|We set up the barbecue in the backyard. || 我們在後院架好烤肉架。
+picnic table|Let's grab that picnic table near the playground. || 我們去占遊樂場旁邊那張野餐桌。
+rubbish bin|Please put your plates in the rubbish bin. || 盤子請丟到垃圾桶。
+total fire ban|You can't use a charcoal barbecue on a total fire ban day. || 全面禁火令的日子不能用木炭烤肉。
+insect repellent|Put on some insect repellent—the mozzies are out. || 擦點防蚊液吧，蚊子出來了。

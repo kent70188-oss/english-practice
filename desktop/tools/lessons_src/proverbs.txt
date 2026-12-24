@@ -892,3 +892,36 @@ TIP: 這幾句很適合放在新年新希望裡用：This year I'll turn over a 
 Q: 「改過自新」的英文說法是？ || *turn over a new leaf || turn a new tree || change a new page || leaf 在這裡指書頁。
 Q: 申請被拒，要整個重來，可以說？ || *We're back to square one. || We're on a clean slate. || We have a new lease of life. || 回到原點用 back to square one。
 Q: start from scratch 的意思是？ || *從零開始 || 抓癢 || 小心開始 || scratch 一般認為指起跑線。
+=== farm-idioms|從農田和收成來的慣用語|🌾|初中級
+很多英文慣用語來自以前的農村生活：曬乾草、播種、收割。就算現在住在城市，這些說法還是天天聽得到；去農場打工時聽到會更有感覺。
+
+## make hay while the sun shines
+意思是趁機會還在的時候趕快做。以前割下的草要趁出太陽時曬乾，下雨就壞了；十六世紀英國作家 John Heywood 收集的諺語裡就有這句。中文可以對照「打鐵趁熱」「把握時機」。
+> The café is busy this month, so I'm taking extra shifts—make hay while the sun shines. || 這個月咖啡店很忙，我多排了班，要把握時機。
+
+## you reap what you sow
+意思是做什麼事就會得到什麼結果，好壞都是。出自《聖經・加拉太書》第六章「人種的是什麼，收的也是什麼」。中文可以對照「種瓜得瓜，種豆得豆」「自作自受」。
+> He never studied, and now he's failed the exam. You reap what you sow. || 他從不讀書，現在考不及格，真是自作自受。
+
+## separate the wheat from the chaff
+意思是把好的和沒用的分開、去蕪存菁。chaff 是穀殼，以前把麥子往上拋，風會把輕的殼吹走；《聖經・馬太福音》第三章也用過這個比喻。中文可以對照「去蕪存菁」。
+> The first interview helps us separate the wheat from the chaff. || 第一輪面試幫我們把合適的人篩出來。
+
+## the grass is always greener on the other side
+意思是總覺得別人的東西比較好。古羅馬詩人奧維德就寫過「別人田裡的收成總是比較好」，現在的英文說法在二十世紀才流行。中文可以對照「這山望著那山高」「外國的月亮比較圓」。
+> I keep thinking Melbourne would be better than Sydney, but maybe the grass is always greener. || 我一直覺得墨爾本會比雪梨好，不過可能只是這山望著那山高。
+
+## put the cart before the horse
+意思是做事順序顛倒、本末倒置。馬應該在前面拉車；這個比喻很古老，十六世紀的英文諺語集裡就有。中文可以對照「本末倒置」。
+> Buying a car before you have a job is putting the cart before the horse. || 還沒找到工作就先買車，是本末倒置。
+
+## bear fruit
+意思是努力有了成果、開花結果。從果樹結果子來的比喻，《聖經》裡常見。中文可以對照「開花結果」「有了成果」。
+> All those hours of listening practice are finally bearing fruit. || 那些聽力練習終於有成果了。
+
+!: you reap what you sow 常用在壞的結果，帶有「活該」的意思，對朋友說之前要想一想，安慰人時不要用。the grass is always greener 通常只說前半句，對方就懂了。
+
+TIP: 去農場打工時，可以跟同事開玩笑：Sun's out—time to make hay!（出太陽了，趕快做事吧！）
+Q: 「打鐵趁熱、把握時機」可以說？ || *make hay while the sun shines || make sun while the hay shines || cut hay in the rain || 曬乾草要趁出太陽。
+Q: 「本末倒置」的英文是？ || *put the cart before the horse || put the horse before the cart || ride the cart without a horse || 馬應該在車子前面。
+Q: you reap what you sow 比較常用在什麼情況？ || *做了壞事得到壞結果 || 收成很好的時候 || 稱讚別人努力 || 常帶有「自作自受」的意思。

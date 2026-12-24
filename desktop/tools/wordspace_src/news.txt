@@ -222,3 +222,13 @@ ex The state has {imposed a ban on} smart glasses in public schools. | 這個州
 s New South Wales, Australia's most populous state, has banned smart glasses in public schools. | 澳洲人口最多的新南威爾斯州，在公立學校禁用智慧眼鏡。
 s Many Australian schools already ban mobile phones during class time. | 澳洲很多學校本來就禁止上課時間用手機。
 s Some smart glasses can take photos and record video. | 有些智慧眼鏡可以拍照和錄影。
+
+date 2026-12-22
+topic 墨爾本 Fitzroy 游泳池熱天爆滿
+src Mirage News（轉載 Yarra 市政府公告），2026-12-22
+exp at capacity | 客滿、達到最大容量
+note at capacity 表示人或東西已經到上限，不能再進去了，常用在游泳池、餐廳、停車場、醫院。完全客滿可以說 at full capacity，快滿了是 near capacity。
+ex The pool was {at capacity} by eleven, so new swimmers had to queue outside. | 泳池十一點就客滿了，後來的人只好在外面排隊。
+s Fitzroy Pool is a popular outdoor pool in inner Melbourne. | Fitzroy 游泳池是墨爾本市中心附近很受歡迎的露天泳池。
+s The council asked people to check before they go on hot days. | 市政府請大家熱天出門前先查一下。
+s Many outdoor pools have a limit on how many people can swim at once. | 很多露天泳池會限制同時下水的人數。

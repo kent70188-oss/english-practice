@@ -128,8 +128,10 @@ export const QUOTES = [
   { q: 'He who knows other men is discerning; he who knows himself is intelligent.', who: 'Laozi（老子）', src: '《道德經》第 33 章（James Legge 1891 年英譯）；原文「知人者智，自知者明」', zh: '了解別人是聰明，了解自己才是真正的明白。', bg: '老子認為看懂別人不難，難的是誠實面對自己；同一章還說「勝人者有力，自勝者強」。', w: [['discerning', '有洞察力的'], ['intelligent', '明智的']] },
   { q: 'I do not wish them to have power over men; but over themselves.', who: 'Mary Wollstonecraft', src: '《女權辯護》第 4 章，1792', zh: '我不希望她們擁有支配男人的權力，而是能夠支配自己。', bg: '沃斯通克拉夫特主張女性受教育，不是為了跟男人爭權，而是讓女性能用理性做自己的主人。', w: [['wish', '希望'], ['power over', '支配……的權力']] },
   { q: 'It is better to be a human being dissatisfied than a pig satisfied; better to be Socrates dissatisfied than a fool satisfied.', who: 'John Stuart Mill', src: '《效益主義》第 2 章，1863', zh: '做一個不滿足的人，勝過做一隻滿足的豬；做不滿足的蘇格拉底，勝過做滿足的傻瓜。', bg: '彌爾回應「效益主義只追求快樂，跟豬沒兩樣」的批評，說明快樂有高低之分，思考和求知的快樂比較高。', w: [['dissatisfied', '不滿足的'], ['satisfied', '滿足的']] },
+  { q: "The great man is he who does not lose his child's-heart.", who: 'Mencius（孟子）', src: '《孟子・離婁下》（James Legge 英譯）；原文「大人者，不失赤子之心」', zh: '偉大的人，是沒有失去赤子之心的人。', bg: '孟子認為人天生有善心，長大後被利益和世故蓋住了；真正了不起的人能一直保有小孩那樣真誠、單純的心。', w: [['great man', '有德行的偉人（大人）'], ["child's-heart", '赤子之心']] },
+  { q: 'The world that we have to deal with politically is out of reach, out of sight, out of mind. It has to be explored, reported, and imagined.', who: 'Walter Lippmann', src: '《輿論》（Public Opinion）第一章，1922', zh: '我們在政治上必須面對的世界，伸手搆不著、眼睛看不見、腦子想不到。它必須靠探索、報導和想像才能了解。', bg: '美國記者李普曼發現，人對遠方發生的事只能靠新聞和別人的描述，在腦中拼出一幅圖像，再根據這幅圖像行動。這句話提醒我們：讀新聞時要知道自己看到的只是「報導出來的世界」。', w: [['out of reach', '搆不著'], ['out of mind', '想不到、被遺忘'], ['explore', '探索']] },
+  { q: 'Indifference is its natural environment, for laughter has no greater foe than emotion.', who: 'Henri Bergson', src: '《笑》（Laughter）第一章，1900；Brereton、Rothwell 1911 年英譯', zh: '冷眼旁觀是笑的天然環境，因為笑最大的敵人就是情感。', bg: '法國哲學家柏格森注意到：如果我們同情一個跌倒的人，就笑不出來；要先把感情放一邊，事情才會顯得好笑。its 指的是「滑稽、可笑的事」。', w: [['indifference', '漠不關心、冷眼旁觀'], ['foe', '敵人'], ['emotion', '情感']] },
 ];
-
 const todayIdx = (skip = 0) => {
   const d = new Date();
   const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
@@ -151,6 +153,7 @@ const COUNTRY = {
   'Leo Tolstoy': '俄國', 'Fyodor Dostoevsky': '俄國', 'Anton Chekhov': '俄國',
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
   'Laozi（老子）': '中國', 'Mary Wollstonecraft': '英國', 'John Stuart Mill': '英國',
+  'Mencius（孟子）': '中國', 'Walter Lippmann': '美國', 'Henri Bergson': '法國',
   'Epictetus': '古羅馬', 'Fukuzawa Yukichi（福澤諭吉）': '日本',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',
   'Swami Vivekananda': '印度', '佛陀（《法句經》）': '印度', '《奧義書》': '印度', 'Michel de Montaigne': '法國', 'Rabindranath Tagore': '印度', 'Kahlil Gibran': '黎巴嫩',

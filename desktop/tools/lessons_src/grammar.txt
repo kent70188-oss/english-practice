@@ -1086,3 +1086,26 @@ TIP: 口語最常聽到的是 I'd rather…，聽起來像「愛德瑞德」，�
 Q: 「我比較想搭火車」 || *I'd rather take the train. || I'd rather to take the train. || I'd rather taking the train. || would rather＋原形動詞。
 Q: She prefers ___ at night. || *working || work || to working || prefer＋doing 或 to do。
 Q: 「我不太想說」 || *I'd rather not say. || I'd not rather say. || I'd rather don't say. || 否定是 would rather not。
+=== plans-progressive|用現在進行式說已經安排好的事|📅|初級
+現在進行式（be＋動詞-ing）不只說「正在做」，也常用來說「已經安排好的未來計畫」，通常會加上時間。澳洲人約時間、排班時很常這樣說。
+
+## 已經約好、排好的事
+> I'm working on Saturday. || 我星期六要上班。
+> We're meeting at the café at ten. || 我們十點在咖啡店碰面。
+句子裡有時間（on Saturday、at ten、tonight），對方就知道是在說未來。
+
+## 問別人的計畫
+> What are you doing this weekend? || 你這個週末要做什麼？
+> Are you coming to the barbie tonight? || 你今晚會來烤肉嗎？
+
+## 跟 be going to 的差別
+> I'm flying to Cairns on Friday. || 我星期五要飛凱恩斯（機票已經買了）。
+> I'm going to visit Cairns one day. || 我總有一天要去凱恩斯（打算，還沒安排）。
+已經跟別人約好、買票、排班的用進行式；只是心裡的打算用 be going to。
+
+!: 時刻表、班表固定的事用現在簡單式：The train leaves at 7.15.（火車七點十五分開）；不要說 The train is leaving at 7.15 every day.
+
+TIP: 被問 Are you free on Sunday? 時，可以回 Sorry, I'm working.，比 I will work. 自然很多。
+Q: 「我明天晚上要跟 Tom 吃晚餐（已經約好）」 || *I'm having dinner with Tom tomorrow night. || I have dinner with Tom tomorrow night. || I having dinner with Tom tomorrow night. || 約好的事用 be＋動詞-ing。
+Q: What ___ this weekend? || *are you doing || do you doing || you are doing || 問計畫用 What are you doing…?
+Q: 火車每天七點開 || *The train leaves at seven every day. || The train is leaving at seven every day. || The train leaving at seven every day. || 時刻表用現在簡單式。

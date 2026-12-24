@@ -1896,4 +1896,36 @@ SCENES = [
 👥|lesson|n.|課程
 🏷️|board hire|n.|租衝浪板
 """),
+    ("bbq", "outdoor", "烤肉聚會", "🍖", "澳洲後院烤肉、公園烤肉台會用到的字", """
+🔥|barbecue|n./v.|烤肉；烤肉架
+🍖|barbie|n.|烤肉（澳洲口語）
+🌭|sausage|n.|香腸
+🥖|sausage sizzle|n.|香腸麵包（募款烤肉攤）
+🍔|patty|n.|漢堡肉排
+🥩|steak|n.|牛排
+🍤|prawn|n.|蝦子（澳洲說法）
+🧅|onion|n.|洋蔥
+🍞|bread roll|n.|小餐包
+🥗|coleslaw|n.|高麗菜沙拉
+🍅|tomato sauce|n.|番茄醬（澳洲說法）
+🍯|marinade|n.|醃醬
+🍴|tongs|n.|夾子
+🍳|hotplate|n.|烤盤
+🔥|grill|n./v.|烤架；燒烤
+🧴|cooking oil|n.|食用油
+🔥|charcoal|n.|木炭
+🧯|gas bottle|n.|瓦斯桶
+🧊|esky|n.|保冷箱（澳洲說法）
+🧊|ice|n.|冰塊
+🍺|stubby holder|n.|啤酒罐保冷套
+🍾|BYO|adj.|自備酒水
+🍽️|bring a plate|phr.|帶一道菜來
+🧻|paper towel|n.|廚房紙巾
+🪑|camping chair|n.|露營椅
+🧢|backyard|n.|後院
+🌳|picnic table|n.|野餐桌
+🚮|rubbish bin|n.|垃圾桶
+🔥|total fire ban|n.|全面禁火令
+🦟|insect repellent|n.|防蚊液
+"""),
 ]

@@ -734,3 +734,19 @@ O: Yes, if you cancel at least forty-eight hours before. Can I get a name and nu
 R: *Sure, it's Chen, C-H-E-N, and my number is 0412 345 678. || 好的，我姓陳，C-H-E-N，電話是 0412 345 678。 || My name is hard. || You can call me later. || 姓氏要拼出來，電話要慢慢唸，對方才記得對。
 O: Perfect. We'll send you a text to confirm. See you on the thirty-first! || 好的，我們會傳簡訊跟您確認。三十一號見！
 R: *Thanks so much. See you then! || 非常謝謝，到時見！ || Bye. || OK, send it. || 最後道謝並回應 See you then 就可以。
+
+=== toothache|牙痛：跟牙醫說明症狀、問費用|🦷|牙醫 Dr. Patel
+你這兩天吃東西時右邊的牙齒很痛，打電話預約後來到牙醫診所。
+
+O: Hi, come on in and have a seat. What brings you in today? || 你好，請進，坐吧。今天怎麼了？
+R: *I've had a sharp pain in one of my back teeth on the right for two days. || 我右邊後面一顆牙齒痛了兩天，是刺痛。 || My mouth is bad. || Tooth. Pain. Fix. || 說清楚位置、痛法和多久了，牙醫比較好判斷。
+O: Does it hurt more with hot or cold drinks, or when you bite down? || 喝冷熱飲料時比較痛，還是咬東西的時候？
+R: *Mostly when I drink something cold, and a bit when I chew. || 主要是喝冰的時候，咀嚼時也有一點。 || Yes. || I don't drink. || 照實回答觸發疼痛的情況，這是判斷蛀牙或敏感的線索。
+O: OK, I'll take a quick look and an X-ray. It looks like you've got a cavity. I'd recommend a filling. || 好，我先看一下並照 X 光。看起來是蛀牙了，我建議補牙。
+R: *How much will that cost, and is it covered by my insurance? || 那要多少錢？我的保險有給付嗎？ || Just do whatever. || Can you pull all my teeth? || 澳洲看牙很貴，處理前先問費用和保險。
+O: A filling is around two hundred dollars. Overseas visitor cover usually doesn't include dental, but you could check with your provider. || 補一顆大約兩百元。海外訪客保險通常不含牙科，不過你可以問問你的保險公司。
+R: *OK, I'd like to go ahead with the filling today, please. || 好，我想今天就補。 || Two hundred? That's a scam! || Maybe next year. || 了解費用後清楚表示要不要做；嫌貴可以禮貌地問有沒有比較便宜的選擇。
+O: No worries. I'll numb the area first, so you'll just feel a little pinch. || 沒問題，我會先幫你局部麻醉，只會有一點刺刺的感覺。
+R: *Thanks. Could you tell me if I need to avoid anything afterwards? || 謝謝。補完之後有什麼要注意的嗎？ || Don't touch me. || I'm scared, bye. || 先問術後注意事項，例如多久不能吃東西。
+O: Don't eat anything until the numbness wears off, so you don't bite your cheek. || 麻醉退之前先不要吃東西，免得咬到臉頰。
+R: *Got it. Thanks for your help, Dr. Patel. || 知道了，謝謝你，Patel 醫師。 || OK, I'll eat now. || Whatever. || 確認自己聽懂並道謝。

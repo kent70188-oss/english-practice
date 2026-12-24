@@ -643,6 +643,24 @@ export const STORIES = {
     ['Critics said his idea of "the greatest happiness" was only good enough for pigs.', '批評者說他「最大幸福」的想法只配給豬。'],
     ['In Utilitarianism (1863), he replied that some pleasures, like thinking and learning, are higher than others.', '他在 1863 年的《效益主義》裡回答：有些快樂，像思考和求知，比其他快樂更高級。'],
   ] },
+  "The great man is he who does not lose his child": { book: 'mencius', s: [
+    ['Mencius was a Chinese thinker who lived about one hundred years after Confucius.', '孟子是中國的思想家，大約比孔子晚一百年。'],
+    ['He believed that every person is born with a good heart, like a baby who has not learned to lie.', '他相信每個人生下來都有善良的心，就像還不會說謊的嬰兒。'],
+    ['As people grow up, they often cover this heart with greed and clever tricks.', '人長大以後，常常用貪心和小聰明把這顆心蓋住。'],
+    ['So Mencius said a truly great person is someone who keeps the honest heart of a child.', '所以孟子說，真正偉大的人是能保有小孩那顆真誠的心的人。'],
+  ] },
+  'The world that we have to deal with politically': { book: 'public-opinion', s: [
+    ['Walter Lippmann was an American journalist who wrote about news and politics for more than fifty years.', '李普曼是美國記者，寫新聞和政治評論超過五十年。'],
+    ['During the First World War, he saw how governments used news and posters to shape what people believed.', '第一次世界大戰期間，他看到政府怎麼用新聞和海報影響大家的想法。'],
+    ['In Public Opinion (1922), he explained that most people never see far-away events with their own eyes.', '他在 1922 年的《輿論》裡說明，大部分人從沒親眼看過遠方發生的事。'],
+    ['Instead, they act on "pictures in their heads" made from reports, so good journalism matters a lot.', '人們是根據報導在腦中形成的「圖像」來行動，所以好的新聞報導非常重要。'],
+  ] },
+  'Indifference is its natural environment': { book: 'laughter', s: [
+    ['Henri Bergson was a French philosopher who won the Nobel Prize in Literature in 1927.', '柏格森是法國哲學家，1927 年得到諾貝爾文學獎。'],
+    ['In 1900 he wrote a short book asking a simple question: why do we laugh?', '1900 年他寫了一本小書，問一個簡單的問題：我們為什麼會笑？'],
+    ['He noticed that if we feel sorry for someone who falls over, the scene stops being funny.', '他發現，如果我們同情跌倒的人，這個畫面就不好笑了。'],
+    ['So he said laughter needs a calm mind, and strong feelings get in its way.', '所以他說，笑需要平靜的心，強烈的情感會妨礙笑。'],
+  ] },
 };
 
 export const storyOf = (q) => {
