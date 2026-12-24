@@ -356,6 +356,7 @@ Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Mid
 - 12/24 22:33 使用者要再審第 11 輪排除的 3 本，重查原文：La Fontaine〈搖籃〉Coletta「Just fifteen summers」，當晚和 Pinucio 發生關係；Cent Nouvelles 第 80 篇新娘「about 15 or 16」，整篇講夫妻房事，第 86 篇新娘「aged fifteen」、新婚夜；Procopius 寫狄奧多拉「still too young」時被奴隸性侵。3 本都確定，維持排除。
 - 12/24 22:36 使用者問「有詳細描述還是稍微帶過？」→ 三本都是比喻或一句帶過、沒有露骨描寫；使用者說「加進去」：拉封丹故事詩集（5300）、百篇新故事（18575）、祕史（古騰堡 12916；Fordham 那頁抓不到）已加。之後回報未成年排除時，要一併說明是詳細描寫還是稍微帶過。
 - 12/24 22:39 使用者要求再審之前排除的 11 本：分成「詳細露骨」5 本（Fanny Hill、Romance of Lust、Laura Middleton、Convent School、Mutzenbacher，維持排除）和「帶過或含蓄」6 本；使用者對後 6 本說「都加」：Satyricon（5225，含男同志情節，使用者決定收）、Casanova（2981）、Heptameron 五冊（17701～17705）、The Monk（601）、Germinal（56528）、Maupassant 全集（3090）。排除名單剩 6 本。
+- 12/24 22:44 使用者「我想要更加全面」→「可以」：衝刺每輪成人書提高到 4～6 本，輪流找十八世紀法國放蕩派小說、維多利亞時代成人之間的情色作品、阿拉伯與波斯情詩和愛經、日本江戶好色物英譯、二十世紀初被禁過的現代小說、情色出版史／審查史、性學史。排除只限「以露骨描寫未成年性行為為主要內容」的書（目前 5 本，Claude 的底線，使用者要也不收）；其他有未成年情節的都列出年齡和描寫程度請使用者決定。
 - **手機版打開速度**（`tools/web_sw.js`）：App 檔案直接用手機裡的那一版，新版在背景裝（逐檔比 sha1，只下載有變的；對不上就不換），裝好時使用者還沒碰畫面才自動重新整理，否則下次打開生效。節目／影片清單（`LIST`）先給手機裡的，再去拿新的，有變才通知 `ep-data` 事件重畫。畫清單前不可以 `await EP_OFFLINE.list()`（iPhone 要數好幾秒）。測試 `_faststart.mjs`。
 - **匯入書籍的分章**：`bookfile.js` 的 `falseHeads`／`regroup` 判斷單獨的數字是不是章名；規則改了要把 `mybooks.js` 的 `SPLIT` 加 1，手機裡已匯入的書才會重新整理一次。測試 `_mybooks2.mjs`。
 - **匯入書籍的翻譯速度**：手機鎖屏或切走時網頁會被暫停，翻譯一定會停；`focusBook()` 用 wakeLock 讓螢幕亮著。瓶頸是免費 Google 翻譯的連線次數，所以一批 3500 字元、行數對不上就對半分；不要改成同時開很多連線，會被擋更久。
