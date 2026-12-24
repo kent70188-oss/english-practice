@@ -331,6 +331,7 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 
 
 ## 不收同性戀題材的書（2026-12-23 22:23 使用者：「同性戀的書先不要放進來」）
+- **12/24 21:40 使用者更正：「以後男同性戀的才不加」** → 只有以男同性戀為主題或有明顯男男情節的書不收；女同性戀情節不再排除（The Rainbow 已加）。不確定的列給使用者判斷，不要自己排除。
 - 12/24 20:23 使用者：Savage Lovecast「再放回去，以後只有書不要放同性戀」。已放回。**這條規則只管書**；Podcast（含深夜節目）不用排除同志主題。
 - 12/24 20:24 網站空間：data 約 821 MB（上限 1000 MB；書 527、考卷 125、Podcast 123）。使用者決定「25以後翻譯完的書都壓縮」＝維持現行規則（翻好、檢查過的章壓成 .json.gz），還沒翻的章不壓、Podcast 逐字稿不搬。衝刺每輪回報網站空間。12/24 20:25 使用者：「太滿就放另一個倉庫」——data 超過 950 MB 時不用再問，直接把最大、最少變動的部分（優先：已翻好壓縮的書章，其次考卷 PDF）搬到音檔倉庫 english-practice-media 或新開的資料倉庫（Public、不放任何權杖），App 照 ui.js exBase／bridge_web.js mediaMoved 的做法先讀主倉庫、讀不到再讀另一個倉庫，離線清單用 base 標出位置，搬完回報。
 - 12/24 20:25 使用者：「太滿就放另一個倉庫」→ data 超過 950 MB 時不用再問，直接把比較不會再變動的內容（例如已翻完壓縮好的書章、舊考卷 PDF）搬到另一個倉庫（先用音檔倉庫 english-practice-media，做法照例句語音：App 先讀主倉庫、讀不到再讀 ../english-practice-media/；自動更新流程和離線清單要一起改、測試要過），回報搬了什麼。
@@ -340,7 +341,9 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 
 ## 排除的書（涉及未成年，不收）
 
-Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）、Memoirs of Casanova（Giacomo Casanova）、Don Juan（Lord Byron）、Tess of the d'Urbervilles（Thomas Hardy）、Poems of Catullus（Catullus）、Notre-Dame de Paris（Victor Hugo）、Germinal（Émile Zola）、Pamela（Samuel Richardson）、The Rainbow（D. H. Lawrence）、The Monk（Matthew Lewis）、The Heptameron（Marguerite de Navarre，年齡不明）、Cousin Betty（Honoré de Balzac）、Thaïs（Anatole France，年齡不明）、Complete Original Short Stories（Guy de Maupassant，年齡不明）。（Poems of Catullus、The Rainbow 是因為同志題材，不是未成年）
+**12/24 21:38 使用者：「以後有不確定的都給我判斷，不要再自己排除了」** → 只有查過原文、確定寫明未成年而且有性情節的才排除（附原文的年紀當依據）；只憑記憶、查不到原文、年齡沒寫、只在背景提到的，列出書名和原因請使用者決定。使用者決定放進來或留著的書不可以自己刪除。
+
+Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）、Memoirs of Casanova（Giacomo Casanova）、Don Juan（Lord Byron）、Tess of the d'Urbervilles（Thomas Hardy）、Poems of Catullus（Catullus）、Notre-Dame de Paris（Victor Hugo）、Germinal（Émile Zola）、Pamela（Samuel Richardson）、The Monk（Matthew Lewis）、The Heptameron（Marguerite de Navarre，年齡不明）、Cousin Betty（Honoré de Balzac）、Thaïs（Anatole France，年齡不明）、Complete Original Short Stories（Guy de Maupassant，年齡不明）。（Poems of Catullus 是因為男同志題材，不是未成年）
 
 - 12/24 21:11 使用者要求重新審查（判斷要看內容：真的有未成年的性內容才排除，只提到孩子、交往或年齡沒寫但沒有性內容的不排除）。審查後放回 14 本：Resurrection、The Old Curiosity Shop、Mary Barton、The Mystery of Edwin Drood、The Vicar of Wakefield、Roxana、Bel-Ami、Green Mansions、Quo Vadis、Pan Tadeusz（Noyes 譯本）、Poor Folk、The Possessed（Garnett 譯本沒有「在吉洪那裡」那一章）、Tales and Traditions of the Eskimo、Kwakiutl Tales。其餘維持排除（重複的已合併）。
 - 12/24 21:15 使用者：審查後沒把握的 6 本「放進去」：Motherhood and the Relationships of the Sexes、Amores、The Laws of Manu、Salammbô、Madame Chrysanthème、Jurgen 已放回（排除名單剩 41 本）。Podcast 也審查過：之前拿掉的節目都是技術原因（沒有 RSS、403、轉址太多、根本沒有 podcast），沒有因內容排除的；12/24 一度因同志主題沒收的 Smart Sex, Smart Love（Joe Kort）補加為 night-kort。
