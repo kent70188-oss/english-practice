@@ -17689,3 +17689,804 @@ syn helpful; handy
 ant useless
 ex This map will be really {useful} on the hike. | 這張地圖健行時會很有用。 | 旅遊：健行
 ex Make yourself {useful} and set the table! | 來幫點忙，擺一下餐具！ | 日常：家庭
+
+
+@ usually
+deck v7-1
+pos adv.
+uk ˈjuːʒuəli
+us ˈjuːʒuəli
+zh 通常
+en in the way that most often happens
+pre —
+root usual 平常的
+suf -ly（副詞）
+ety usual（來自拉丁文 usus「使用、習慣」）加 -ly；常被習慣、照慣例做的事就是「通常」。
+mem usually＝通常；more than usually＝比平常更；as usual＝照常（用 usual）。
+col usually go | 通常去
+col not usually | 通常不
+col than usually | 比平常
+syn normally; generally
+ant rarely
+ex I {usually} take the bus to work. | 我通常搭公車上班。 | 工作：通勤
+ex The shop is {usually} quiet on Mondays. | 店裡星期一通常很冷清。 | 工作：打工
+
+@ vegetable
+deck v7-1
+pos n.
+uk ˈvedʒtəbl
+us ˈvedʒtəbl
+zh 蔬菜
+en a plant or part of a plant eaten as food, such as a carrot or cabbage
+pre —
+root veget 生長、有活力
+suf -able（能……的）
+ety 來自拉丁文 vegetabilis「有生長力的」，vegetus＝有活力；先指「植物」，十八世紀才專指「蔬菜」。澳洲口語常說 veggies／veg。
+mem fresh vegetables＝新鮮蔬菜；vegetable garden＝菜園；eat your vegetables＝要吃蔬菜。
+col fresh vegetables | 新鮮蔬菜
+col vegetable garden | 菜園
+col frozen vegetables | 冷凍蔬菜
+syn veggie
+ant —
+ex We need to buy some {vegetables} for dinner. | 我們要買點蔬菜煮晚餐。 | 日常：超市
+ex I picked {vegetables} on a farm in Queensland. | 我在昆士蘭的農場採蔬菜。 | 澳洲：農場打工
+
+@ very
+deck v7-1
+pos adv./adj.
+uk ˈveri
+us ˈveri
+zh 非常；正是那個
+en to a high degree; exactly the one
+pre —
+root ver 真實
+suf -y
+ety 經古法文 verai 來自拉丁文 verus「真實的」（同源 verify、verdict）；「真的」→「非常」。形容詞用法 the very＝正是。
+mem very much＝非常；not very＝不太；the very best＝最好的。
+col very much | 非常
+col not very | 不太
+col the very first | 第一個
+syn really; extremely
+ant slightly
+ex Thank you {very} much for your help. | 非常感謝你的幫忙。 | 日常：道謝
+ex It's not {very} far from here. | 離這裡不太遠。 | 日常：問路
+
+@ video
+deck v7-1
+pos n./v.
+uk ˈvɪdiəʊ
+us ˈvɪdioʊ
+zh 影片；錄影
+en a recording of moving pictures; to record with a camera
+pre —
+root vid 看
+suf -eo（我……）
+ety 拉丁文 video 就是「我看見」（vidēre 看，同源 vision、evidence），二十世紀造成電視、錄影用語。
+mem watch a video＝看影片；video call＝視訊通話；make a video＝拍影片。
+col video call | 視訊
+col watch a video | 看影片
+col post a video | 上傳影片
+syn clip; film
+ant —
+ex Let's do a {video} call this weekend. | 這週末視訊一下吧。 | 日常：家人
+ex I watched a {video} on how to change a tyre. | 我看了一支教換輪胎的影片。 | 日常：開車
+
+@ violin
+deck v7-1
+pos n.
+uk ˌvaɪəˈlɪn
+us ˌvaɪəˈlɪn
+zh 小提琴
+en a musical instrument with four strings, played with a bow
+pre —
+root viol 中提琴類古樂器
+suf -in（小）
+ety 來自義大利文 violino，是 viola（中提琴）加縮小字尾 -ino；字源可追到中世紀拉丁文 vitula（弦樂器）。
+mem play the violin＝拉小提琴；violin lessons＝小提琴課；first violin＝第一小提琴。
+col play the violin | 拉小提琴
+col violin lesson | 小提琴課
+col violin case | 琴盒
+syn fiddle
+ant —
+ex She has played the {violin} since she was six. | 她從六歲就開始拉小提琴。 | 日常：興趣
+ex A busker was playing the {violin} outside the station. | 有個街頭藝人在車站外拉小提琴。 | 旅遊：城市
+
+@ visit
+deck v7-1
+pos v./n.
+uk ˈvɪzɪt
+us ˈvɪzɪt
+zh 拜訪；參觀；看診
+en to go to see a person or place; an occasion of going to see someone or something
+pre —
+root vis 看
+suf -it（走、去）
+ety 來自拉丁文 visitare「去看」，vis- 是 vidēre（看）的變形；去看人＝拜訪。
+mem pay a visit＝拜訪；visit a doctor＝看醫生；visiting hours＝探病時間。
+col pay a visit | 拜訪
+col visit friends | 拜訪朋友
+col a short visit | 短暫拜訪
+syn see; call on
+ant —
+ex My parents are coming to {visit} me in Sydney. | 我爸媽要來雪梨看我。 | 日常：家人
+ex Is this your first {visit} to Melbourne? | 這是你第一次來墨爾本嗎？ | 旅遊：聊天
+
+@ visitor
+deck v7-1
+pos n.
+uk ˈvɪzɪtə
+us ˈvɪzɪtər
+zh 訪客；遊客
+en a person who visits a person or place
+pre —
+root visit 拜訪
+suf -or（人）
+ety visit 加表示「人」的 -or。
+mem visitor centre＝遊客中心；visitor visa＝觀光簽證；have visitors＝有客人。
+col visitor centre | 遊客中心
+col visitor visa | 觀光簽證
+col regular visitor | 常客
+syn guest; tourist
+ant host
+ex Ask at the {visitor} centre for a free map. | 去遊客中心要一份免費地圖。 | 旅遊：景點
+ex We're having {visitors} this weekend. | 我們這週末有客人要來。 | 日常：家庭
+
+@ voice
+deck v7-1
+pos n./v.
+uk vɔɪs
+us vɔɪs
+zh 聲音；意見；說出
+en the sound made when you speak or sing; an opinion; to express
+pre —
+root voc 聲音、呼喚
+suf —
+ety 經古法文 vois 來自拉丁文 vox, vocis（聲音），同源 vocal、vocabulary。
+mem lose your voice＝失聲；in a low voice＝小聲地；voice message＝語音訊息。
+col lose your voice | 失聲
+col raise your voice | 提高音量
+col voice message | 語音訊息
+syn tone; say
+ant —
+ex I've got a cold and lost my {voice}. | 我感冒失聲了。 | 健康：看醫生
+ex She left me a {voice} message. | 她留給我一則語音訊息。 | 日常：手機
+
+@ wait
+deck v7-1
+pos v./n.
+uk weɪt
+us weɪt
+zh 等；等待
+en to stay where you are or delay doing something until something happens; a period of waiting
+pre —
+root —
+suf —
+ety 經古北法文 waitier（守望）來自日耳曼語，和 wake、watch 同源，原意「守著看」。
+mem wait for＝等；can't wait＝等不及；a long wait＝等很久。
+col wait for | 等
+col can't wait | 等不及
+col wait a minute | 等一下
+syn stay; hang on
+ant leave
+ex Can you {wait} for me at the station? | 你可以在車站等我嗎？ | 日常：約見面
+ex There's a two-hour {wait} at the hospital. | 醫院要等兩個小時。 | 健康：急診
+
+@ wake
+deck v7-1
+pos v.
+uk weɪk
+us weɪk
+zh 醒來；叫醒
+en to stop sleeping; to make someone stop sleeping
+pre —
+root —
+suf —
+ety 古英文 wacian（醒著）、wacan（醒來），本土日耳曼字，同源 watch。過去式 woke，過去分詞 woken。
+mem wake up＝醒來；wake someone up＝叫醒某人；wake-up call＝警鐘、叫醒電話。
+col wake up | 醒來
+col wake me up | 叫醒我
+col wake-up call | 警訊
+syn awaken
+ant sleep
+ex What time do you {wake} up for work? | 你上班幾點起床？ | 工作：作息
+ex Please don't {wake} the baby. | 請不要吵醒寶寶。 | 日常：家庭
+
+@ walk
+deck v7-1
+pos v./n.
+uk wɔːk
+us wɔːk
+zh 走路；散步
+en to move on foot; a journey on foot
+pre —
+root —
+suf —
+ety 古英文 wealcan，原意「滾動、翻來覆去」，中古英語才變成「走路」。
+mem go for a walk＝去散步；walk to＝走路去；walking distance＝走路可到的距離。
+col go for a walk | 散步
+col walk the dog | 遛狗
+col within walking distance | 走路可到
+syn stroll; hike
+ant run
+ex It's a ten-minute {walk} to the beach. | 走路到海灘十分鐘。 | 旅遊：住宿
+ex I {walk} the dog every morning. | 我每天早上遛狗。 | 日常：寵物
+
+@ wall
+deck v7-1
+pos n.
+uk wɔːl
+us wɔːl
+zh 牆
+en a vertical structure that divides or surrounds an area
+pre —
+root vall 柵欄、堡壘
+suf —
+ety 古英文 weall 借自拉丁文 vallum（柵欄、城牆）。
+mem on the wall＝在牆上；brick wall＝磚牆；hit a wall＝碰壁。
+col on the wall | 在牆上
+col brick wall | 磚牆
+col hit a wall | 遇到瓶頸
+syn barrier
+ant —
+ex Can I hang a picture on the {wall}? | 我可以在牆上掛畫嗎？ | 澳洲：租屋
+ex The {walls} are so thin I can hear my neighbours. | 牆薄到聽得到鄰居的聲音。 | 澳洲：分租
+
+@ want
+deck v7-1
+pos v./n.
+uk wɒnt
+us wɑːnt
+zh 想要；缺乏
+en to wish to have or do something; a lack of something
+pre —
+root —
+suf —
+ety 來自古北歐語 vanta（缺少）；先是「缺」，後來「缺了就想要」。
+mem want to＝想要；if you want＝你想的話；for want of＝因缺乏。
+col want to | 想要
+col if you want | 如果你想
+col want someone to | 要某人
+syn wish; need
+ant —
+ex Do you {want} to grab a coffee? | 你想去喝杯咖啡嗎？ | 日常：朋友
+ex I {want} to save money for a road trip. | 我想存錢去自駕旅行。 | 澳洲：存錢
+
+@ warm
+deck v7-1
+pos adj./v.
+uk wɔːm
+us wɔːrm
+zh 溫暖的；熱情的；加熱
+en fairly hot; friendly; to make hotter
+pre —
+root —
+suf —
+ety 古英文 wearm，本土日耳曼字。
+mem keep warm＝保暖；warm up＝熱身、加熱；a warm welcome＝熱情歡迎。
+col keep warm | 保暖
+col warm up | 熱身、加熱
+col warm welcome | 熱情歡迎
+syn mild; heat
+ant cool
+ex Bring a {warm} jacket—it gets cold at night. | 帶件保暖外套，晚上會變冷。 | 旅遊：行前
+ex Can you {warm} up the leftovers? | 你可以把剩菜熱一下嗎？ | 日常：在家
+
+@ watch
+deck v7-1
+pos v./n.
+uk wɒtʃ
+us wɑːtʃ
+zh 看；注意；手錶
+en to look at something for a time; to be careful about; a small clock worn on the wrist
+pre —
+root —
+suf —
+ety 古英文 wæccan（守夜、醒著），和 wake 同源；守夜的人要「看著」，帶在身上「看時間」的東西就是錶。
+mem watch TV＝看電視；watch out＝小心；keep watch＝看守。
+col watch TV | 看電視
+col watch out | 小心
+col watch your step | 小心腳步
+syn look at; observe
+ant ignore
+ex {Watch} out for kangaroos on the road at night. | 晚上開車要小心路上的袋鼠。 | 澳洲：開車
+ex My {watch} stopped—what time is it? | 我的錶停了，現在幾點？ | 日常：時間
+
+@ water
+deck v7-1
+pos n./v.
+uk ˈwɔːtə
+us ˈwɔːtər
+zh 水；澆水
+en the clear liquid that falls as rain and is in rivers and seas; to give water to plants
+pre —
+root —
+suf —
+ety 古英文 wæter，本土日耳曼字，同源 wet、winter。
+mem tap water＝自來水；drink water＝喝水；water the plants＝澆花。
+col tap water | 自來水
+col bottled water | 瓶裝水
+col water the plants | 澆花
+syn —
+ant —
+ex Can I have a glass of {water}, please? | 可以給我一杯水嗎？ | 日常：餐廳
+ex Could you {water} my plants while I'm away? | 我不在時可以幫我澆花嗎？ | 日常：鄰居
+
+@ wave
+deck v7-1
+pos n./v.
+uk weɪv
+us weɪv
+zh 浪；揮手；一波
+en a moving line of water on the sea; to move your hand to say hello or goodbye; a sudden increase
+pre —
+root —
+suf —
+ety 動詞來自古英文 wafian（揮動）；名詞「浪」是十六世紀由動詞衍生，取代古字 wæg。
+mem catch a wave＝衝到浪；wave goodbye＝揮手道別；heat wave＝熱浪。
+col wave goodbye | 揮手道別
+col heat wave | 熱浪
+col catch a wave | 衝浪
+syn surge; signal
+ant —
+ex The {waves} are too big for swimming today. | 今天浪太大，不能游泳。 | 旅遊：海灘
+ex She {waved} at me from across the street. | 她從對街跟我揮手。 | 日常：街上
+
+@ way
+deck v7-1
+pos n.
+uk weɪ
+us weɪ
+zh 路；方法；方向
+en a road or path; a method; a direction
+pre —
+root —
+suf —
+ety 古英文 weg，本土日耳曼字。
+mem on my way＝在路上；by the way＝順便一提；no way＝不可能。
+col on my way | 在路上
+col by the way | 順便一提
+col the way to | 去……的路
+syn route; method
+ant —
+ex Is this the right {way} to the station? | 這是去車站的路嗎？ | 日常：問路
+ex I'm on my {way}—see you in ten. | 我在路上了，十分鐘後見。 | 日常：約見面
+
+@ weak
+deck v7-1
+pos adj.
+uk wiːk
+us wiːk
+zh 虛弱的；淡的；不擅長的
+en not physically strong; not strong in taste; not good at something
+pre —
+root —
+suf —
+ety 來自古北歐語 veikr（柔軟、易彎），取代古英文 wāc。
+mem feel weak＝覺得虛弱；weak coffee＝淡咖啡；a weak point＝弱點。
+col feel weak | 覺得虛弱
+col weak coffee | 淡咖啡
+col weak point | 弱點
+syn feeble; mild
+ant strong
+ex I still feel {weak} after the flu. | 感冒後我還是覺得很虛弱。 | 健康：生病
+ex This coffee is a bit {weak}. | 這杯咖啡有點淡。 | 日常：咖啡店
+
+@ wear
+deck v7-1
+pos v.
+uk weə
+us wer
+zh 穿；戴；磨損
+en to have clothes or jewellery on your body; to become damaged by use
+pre —
+root —
+suf —
+ety 古英文 werian（穿、覆蓋），本土日耳曼字。過去式 wore，過去分詞 worn。
+mem wear a hat＝戴帽子；wear out＝穿壞、累垮；wear sunscreen＝擦防曬。
+col wear a hat | 戴帽子
+col wear sunscreen | 擦防曬
+col wear out | 磨損
+syn put on; dress in
+ant —
+ex Always {wear} a hat in the sun here. | 在這裡曬太陽一定要戴帽子。 | 澳洲：防曬
+ex What should I {wear} to the interview? | 面試要穿什麼？ | 工作：面試
+
+@ weather
+deck v7-1
+pos n./v.
+uk ˈweðə
+us ˈweðər
+zh 天氣；度過
+en the conditions in the air, such as rain, sun or wind; to get through a difficult time
+pre —
+root —
+suf —
+ety 古英文 weder，本土日耳曼字，原意和 wind 相關。
+mem weather forecast＝天氣預報；under the weather＝不舒服；weather the storm＝度過難關。
+col weather forecast | 天氣預報
+col under the weather | 身體不舒服
+col hot weather | 熱天
+syn climate; survive
+ant —
+ex Check the {weather} before you go hiking. | 去健行前看一下天氣。 | 旅遊：健行
+ex I'm feeling a bit under the {weather} today. | 我今天有點不舒服。 | 健康：請假
+
+@ week
+deck v7-1
+pos n.
+uk wiːk
+us wiːk
+zh 星期、週
+en a period of seven days
+pre —
+root —
+suf —
+ety 古英文 wice，本土日耳曼字，原意可能是「輪替、更替」。
+mem this week＝這週；every week＝每週；a week off＝休一週。
+col this week | 這週
+col next week | 下週
+col a week off | 休一週
+syn —
+ant —
+ex I work five days a {week}. | 我一週工作五天。 | 工作：排班
+ex See you next {week}! | 下週見！ | 日常：道別
+
+@ weekend
+deck v7-1
+pos n.
+uk ˌwiːkˈend
+us ˈwiːkend
+zh 週末
+en Saturday and Sunday
+pre —
+root week＋end
+suf —
+ety week（週）加 end（尾）的合成字，十七世紀出現。注意澳、英說 at the weekend，美說 on the weekend。
+mem this weekend＝這個週末；long weekend＝連假；weekend rate＝週末費率。
+col this weekend | 這週末
+col long weekend | 連假
+col weekend shift | 週末班
+syn —
+ant weekday
+ex Any plans for the {weekend}? | 週末有什麼計畫？ | 日常：同事
+ex It's a long {weekend}, so the beach will be packed. | 連假海灘會很擠。 | 旅遊：假期
+
+@ welcome
+deck v7-1
+pos v./adj./n./int.
+uk ˈwelkəm
+us ˈwelkəm
+zh 歡迎；受歡迎的
+en to greet someone in a friendly way; received with pleasure
+pre —
+root well＋come
+suf —
+ety 古英文 wilcuma，由 wil（願望、令人高興的）加 cuma（來客）；後來被當成 well＋come。
+mem You're welcome.＝不客氣；welcome to＝歡迎來到；be welcome to＝隨時可以。
+col you're welcome | 不客氣
+col welcome to | 歡迎來到
+col warm welcome | 熱情歡迎
+syn greet
+ant unwelcome
+ex {Welcome} to Australia! | 歡迎來到澳洲！ | 旅遊：入境
+ex "Thanks for the lift." "You're {welcome}." | 「謝謝你載我。」「不客氣。」 | 日常：道謝
+
+@ well
+deck v7-1
+pos adv./adj./n./int.
+uk wel
+us wel
+zh 好地；健康的；井
+en in a good way; healthy; a deep hole for getting water
+pre —
+root —
+suf —
+ety 副詞來自古英文 wel（好）；名詞「井」來自古英文 wella（泉），是不同的字。
+mem as well＝也；well done＝做得好、全熟；get well soon＝早日康復。
+col as well | 也
+col well done | 做得好
+col get well soon | 早日康復
+syn nicely; healthy
+ant badly; ill
+ex You did really {well} in the interview. | 你面試表現得很好。 | 工作：面試
+ex I'm not feeling {well}—can I go home? | 我不太舒服，可以回家嗎？ | 工作：請假
+
+@ west
+deck v7-1
+pos n./adj./adv.
+uk west
+us west
+zh 西方；西邊的；向西
+en the direction where the sun goes down
+pre —
+root —
+suf —
+ety 古英文 west，本土日耳曼字，可能和「傍晚」的字根同源。
+mem in the west＝在西邊；head west＝往西走；Western Australia＝西澳。
+col head west | 往西
+col west coast | 西岸
+col Western Australia | 西澳
+syn —
+ant east
+ex Perth is on the {west} coast. | 伯斯在西海岸。 | 旅遊：地理
+ex Drive {west} for about two hours. | 往西開大約兩個小時。 | 澳洲：開車
+
+@ wet
+deck v7-1
+pos adj./v.
+uk wet
+us wet
+zh 濕的；弄濕
+en covered with water or liquid; to make something wet
+pre —
+root —
+suf —
+ety 古英文 wǣt，和 water 同源。過去式 wet 或 wetted。
+mem get wet＝淋濕；wet paint＝油漆未乾；wet season＝雨季。
+col get wet | 淋濕
+col wet paint | 油漆未乾
+col wet season | 雨季
+syn damp; soaked
+ant dry
+ex Bring an umbrella or you'll get {wet}. | 帶傘，不然會淋濕。 | 日常：天氣
+ex It's the {wet} season up in Darwin now. | 達爾文現在是雨季。 | 澳洲：北領地
+
+@ what
+deck v7-1
+pos pron./adj./det.
+uk wɒt
+us wɑːt
+zh 什麼；……的東西
+en used to ask about something; the thing that
+pre —
+root —
+suf —
+ety 古英文 hwæt，本土日耳曼字；wh- 開頭的疑問詞古英文都拼 hw-。
+mem What's up?＝怎麼了、近來好嗎；what about＝……怎麼樣；what if＝要是……怎麼辦。
+col what about | ……怎麼樣
+col what if | 要是……
+col what kind of | 哪一種
+syn —
+ant —
+ex {What} time does the shop close? | 商店幾點關門？ | 日常：購物
+ex {What} about Thai food tonight? | 今晚吃泰國菜怎麼樣？ | 日常：吃飯
+
+@ when
+deck v7-1
+pos adv./conj./pron.
+uk wen
+us wen
+zh 什麼時候；當……時
+en at what time; at the time that
+pre —
+root —
+suf —
+ety 古英文 hwænne，本土日耳曼字。
+mem since when＝從什麼時候；when it comes to＝說到……；when I was a kid＝我小時候。
+col since when | 從何時
+col when it comes to | 說到
+col say when | 夠了就說
+syn —
+ant —
+ex {When} does your visa expire? | 你的簽證什麼時候到期？ | 澳洲：簽證
+ex Call me {when} you get home. | 到家打給我。 | 日常：家人
+
+@ where
+deck v7-1
+pos adv./conj./pron.
+uk weə
+us wer
+zh 哪裡；在……的地方
+en in or to what place; at the place that
+pre —
+root —
+suf —
+ety 古英文 hwǣr，本土日耳曼字。
+mem Where are you from?＝你從哪裡來；where to＝去哪；the place where＝……的地方。
+col where to | 去哪
+col where from | 從哪裡
+col anywhere | 任何地方
+syn —
+ant —
+ex {Where} are you from? | 你是哪裡人？ | 日常：認識新朋友
+ex This is the café {where} I work. | 這就是我工作的咖啡店。 | 工作：打工
+
+@ whether
+deck v7-1
+pos conj.
+uk ˈweðə
+us ˈweðər
+zh 是否；不管
+en used when there are two possibilities; it does not matter if
+pre —
+root —
+suf —
+ety 古英文 hwæther（兩者中的哪一個），本土日耳曼字。注意和 weather 同音不同字。
+mem whether or not＝不論是否；I don't know whether＝不知道是否；whether you like it or not＝不管你喜不喜歡。
+col whether or not | 無論是否
+col ask whether | 問是否
+col decide whether | 決定是否
+syn if
+ant —
+ex I'm not sure {whether} the shop is open. | 我不確定店有沒有開。 | 日常：購物
+ex We're going, {whether} it rains or not. | 不管下不下雨我們都要去。 | 旅遊：計畫
+
+@ which
+deck v7-1
+pos pron./det.
+uk wɪtʃ
+us wɪtʃ
+zh 哪一個；那個（關係代名詞）
+en used to ask about one from a group; used to add information about a thing
+pre —
+root —
+suf —
+ety 古英文 hwilc，由 hwā（誰）加 līc（形狀、樣子），原意「什麼樣的」。
+mem which one＝哪一個；which way＝哪個方向；which means＝這表示。
+col which one | 哪一個
+col which way | 往哪走
+col which means | 也就是說
+syn —
+ant —
+ex {Which} bus goes to the city? | 哪一班公車去市區？ | 日常：交通
+ex The rent went up, {which} means I need a second job. | 房租漲了，表示我得兼第二份工作。 | 澳洲：租屋
+
+@ while
+deck v7-1
+pos conj./n./v.
+uk waɪl
+us waɪl
+zh 當……時；然而；一段時間
+en during the time that; although; a period of time
+pre —
+root —
+suf —
+ety 古英文 hwīl（一段時間），本土日耳曼字；名詞先出現，後來當連接詞。
+mem for a while＝一陣子；once in a while＝偶爾；worth your while＝值得。
+col for a while | 一陣子
+col once in a while | 偶爾
+col while away | 消磨時間
+syn whereas; during
+ant —
+ex I lived in Perth for a {while}. | 我在伯斯住過一陣子。 | 澳洲：聊天
+ex Can you hold this {while} I lock the door? | 我鎖門時可以幫我拿一下嗎？ | 日常：家裡
+
+@ white
+deck v7-1
+pos adj./n.
+uk waɪt
+us waɪt
+zh 白色的；白色；蛋白
+en having the colour of snow or milk
+pre —
+root —
+suf —
+ety 古英文 hwīt，本土日耳曼字。
+mem flat white＝（澳）小白咖啡；white wine＝白酒；egg white＝蛋白。
+col flat white | 小白咖啡
+col white wine | 白酒
+col egg white | 蛋白
+syn —
+ant black
+ex Can I get a large flat {white}, please? | 請給我一杯大杯小白咖啡。 | 澳洲：咖啡店
+ex We need to paint the walls {white} before we move out. | 搬走前要把牆漆白。 | 澳洲：租屋
+
+@ who
+deck v7-1
+pos pron.
+uk huː
+us huː
+zh 誰；……的人
+en used to ask which person; used to say which person you mean
+pre —
+root —
+suf —
+ety 古英文 hwā，本土日耳曼字。
+mem who's there＝誰在那；who knows＝誰知道；the person who＝……的人。
+col who knows | 誰知道
+col who else | 還有誰
+col the one who | ……的人
+syn —
+ant —
+ex {Who} is your manager? | 你的主管是誰？ | 工作：職場
+ex The guy {who} lives next door is really friendly. | 住隔壁的那個人很友善。 | 日常：鄰居
+
+@ whose
+deck v7-1
+pos pron./det.
+uk huːz
+us huːz
+zh 誰的；……的（所屬）
+en of which person; used to show who something belongs to
+pre —
+root who 誰
+suf -se（所有格）
+ety 古英文 hwæs，是 hwā（誰）的所有格。注意和 who's（who is）同音。
+mem whose turn＝輪到誰；whose is this＝這是誰的；a friend whose＝一個……的朋友。
+col whose turn | 輪到誰
+col whose is it | 是誰的
+col whose name | 名字是……的
+syn —
+ant —
+ex {Whose} phone is this? | 這是誰的手機？ | 日常：辦公室
+ex I have a friend {whose} brother works in mining. | 我有個朋友，他哥哥在礦業工作。 | 澳洲：工作機會
+
+@ why
+deck v7-1
+pos adv./n.
+uk waɪ
+us waɪ
+zh 為什麼；原因
+en for what reason; the reason
+pre —
+root —
+suf —
+ety 古英文 hwȳ，是 hwæt（什麼）的工具格，原意「因為什麼」。
+mem why not＝為何不、好啊；that's why＝所以；the whys and wherefores＝原因。
+col why not | 好啊
+col that's why | 所以
+col why don't you | 你何不
+syn —
+ant —
+ex {Why} don't we take the train? | 我們何不搭火車？ | 旅遊：交通
+ex "Want to come to the beach?" "{Why} not?" | 「要不要去海邊？」「好啊！」 | 日常：朋友
+
+@ wide
+deck v7-1
+pos adj./adv.
+uk waɪd
+us waɪd
+zh 寬的；廣泛的；張大地
+en large from side to side; including many things; fully open
+pre —
+root —
+suf —
+ety 古英文 wīd，本土日耳曼字。
+mem wide open＝大開；a wide range of＝各式各樣的；worldwide＝全世界的。
+col wide range | 範圍很廣
+col wide open | 全開
+col nationwide | 全國的
+syn broad
+ant narrow
+ex The road is {wide} enough for two trucks. | 這條路寬到兩台卡車可以並行。 | 澳洲：開車
+ex The shop sells a {wide} range of camping gear. | 這家店賣各式各樣的露營用品。 | 旅遊：露營
+
+@ wife
+deck v7-1
+pos n.
+uk waɪf
+us waɪf
+zh 妻子
+en the woman someone is married to
+pre —
+root —
+suf —
+ety 古英文 wīf 原指「女人」（同源 woman＝wīf＋man）；後來縮小為「妻子」。複數 wives。
+mem husband and wife＝夫妻；my wife＝我太太；ex-wife＝前妻。
+col husband and wife | 夫妻
+col his wife | 他太太
+col ex-wife | 前妻
+syn spouse; partner
+ant husband
+ex My boss and his {wife} run a farm. | 我老闆和他太太經營一座農場。 | 澳洲：農場打工
+ex This is my {wife}, Mei. | 這是我太太小美。 | 日常：介紹
+
+@ will
+deck v7-1
+pos aux./n.
+uk wɪl
+us wɪl
+zh 將會；意志；遺囑
+en used to talk about the future; determination; a legal document saying who gets your property after death
+pre —
+root —
+suf —
+ety 古英文 willan（想要）和 willa（意志），本土日耳曼字；「想要」→「將會」。
+mem I'll＝我會；free will＝自由意志；write a will＝立遺囑。
+col I'll see you | 到時見
+col free will | 自由意志
+col against your will | 違背你的意願
+syn shall; determination
+ant —
+ex I'{ll} call you tomorrow. | 我明天會打給你。 | 日常：電話
+ex Where there's a {will}, there's a way. | 有志者事竟成。 | 日常：鼓勵
