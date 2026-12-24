@@ -925,3 +925,41 @@ TIP: 去農場打工時，可以跟同事開玩笑：Sun's out—time to make ha
 Q: 「打鐵趁熱、把握時機」可以說？ || *make hay while the sun shines || make sun while the hay shines || cut hay in the rain || 曬乾草要趁出太陽。
 Q: 「本末倒置」的英文是？ || *put the cart before the horse || put the horse before the cart || ride the cart without a horse || 馬應該在車子前面。
 Q: you reap what you sow 比較常用在什麼情況？ || *做了壞事得到壞結果 || 收成很好的時候 || 稱讚別人努力 || 常帶有「自作自受」的意思。
+
+=== home-idioms|跟家有關的諺語和慣用語|🏠|初中級
+在國外住久了，常會聽到跟「家」有關的說法：歡迎朋友來家裡、想家、說某件事「打中要害」。這些說法有的來自老歌、法律，有的來源說法不一。
+
+## make yourself at home
+意思是「別客氣，當自己家」，主人招呼客人時說。from at home（在家般自在）來的日常說法，十九世紀就很常見。中文可以對照「別客氣、當自己家」。
+> Come in and make yourself at home. || 進來吧，當自己家就好。
+
+## home sweet home
+意思是「家最好、還是回家最舒服」，長途旅行回到家時常說。出自 1823 年英國歌劇《Clari》裡 John Howard Payne 寫的歌〈Home! Sweet Home!〉，歌詞說「不管多卑微，沒有地方比得上家」。中文可以對照「金窩銀窩，不如自己的狗窩」。
+> After three months on the farm, it's home sweet home. || 在農場待了三個月，回到家真好。
+
+## home is where the heart is
+意思是「心在哪裡，家就在哪裡」，家不一定是房子，而是你愛的人和地方。常有人說出自古羅馬的老普林尼，但查不到可靠的原文，說法不一；十九世紀英美已經很流行。
+> I miss Taiwan, but my partner is here—home is where the heart is. || 我很想台灣，但另一半在這裡，心在哪裡家就在哪裡。
+
+## a man's home is his castle
+意思是「自己的家神聖不可侵犯，別人不能隨便闖進來」。來自英國法律傳統，1628 年法學家 Edward Coke 寫過「一個人的房子就是他的城堡」。現在常說成 an Englishman's home is his castle。
+> My landlord can't just walk in—a man's home is his castle. || 房東不能隨便走進來，自己的家是神聖的。
+
+## hit close to home／hit home
+意思是「說到痛處、讓人很有感觸」，因為跟自己的經驗很像。hit home 原本是打中目標，十八世紀以後引申成「說中心事」。中文可以對照「說到心坎裡」「戳中痛處」。
+> The film about homesick backpackers really hit close to home. || 那部講背包客想家的電影真的說到我心坎裡。
+
+## nothing to write home about
+意思是「沒什麼特別、普普通通」，不值得寫信回家說。一般認為跟以前出遠門的人寫家書有關，十九世紀末開始出現，確切來源說法不一。中文可以對照「沒什麼了不起」「普普通通」。
+> The food was nothing to write home about, but the view was amazing. || 菜很普通，不過風景超棒。
+
+## bring home the bacon
+意思是「賺錢養家」。來源說法不一：有人說來自英國 Dunmow 小鎮把燻肉送給整年不吵架的夫妻的古老習俗，也有人說是鄉下比賽抓豬的獎品；二十世紀初美國報紙開始常用。
+> She works two jobs to bring home the bacon. || 她兼兩份工作賺錢養家。
+
+!: a man's home is his castle 是傳統說法，現在很多人會說 your home is your castle 比較中性。nothing to write home about 是委婉的負面評價，當面說別人煮的菜「nothing to write home about」會很失禮。
+
+TIP: 朋友來你的分租房玩，說一句 Make yourself at home! 很自然；朋友請你吃飯後問好不好吃，不要回 It was nothing to write home about。
+Q: 「當自己家，別客氣」 || *Make yourself at home. || Make your home at yourself. || Make yourself a home. || 招呼客人用 make yourself at home。
+Q: 「這部電影說到我心坎裡」 || *The film really hit close to home. || The film really hit the home. || The film really went home close. || hit close to home＝很有感觸。
+Q: The hostel was nothing to write home about. 是什麼意思？ || *那間青旅很普通 || 那間青旅不能寫信回家 || 那間青旅很棒 || nothing to write home about＝沒什麼特別。

@@ -849,3 +849,27 @@ TIP: 說故事時用 two years before 表示「在那件事的兩年前」：He 
 Q: 「我兩週前開始這份工作」 || *I started this job two weeks ago. || I started this job before two weeks. || I have started this job two weeks ago. || 從現在往回算用 ago＋過去式。
 Q: Have you ever been to Uluru ___? || *before || ago || since || 句尾的 before＝以前曾經。
 Q: 「出門前記得鎖門」 || *Lock the door before you leave. || Lock the door ago you leave. || Lock the door before you will leave. || 在某件事之前用 before。
+
+=== on-in-time|on time 和 in time（準時、及時）|⏰|初級
+on time 和 in time 中文都可能說「準時」，但 on time 是「照預定的時間、不早不晚」，in time 是「在來不及之前趕上」。
+
+## on time：照時間、準時
+> The train left on time. || 火車準時開了。
+> Please be on time for your shift. || 上班請準時。
+on time 強調跟時刻表、約好的時間一樣。
+
+## in time：及時、來得及
+> We got to the airport just in time. || 我們剛好及時趕到機場。
+> Will the parcel arrive in time for Christmas? || 包裹來得及在聖誕節前到嗎？
+in time for＋事情；in time to＋動詞：We arrived in time to see the fireworks.
+
+## just in time／right on time
+> You're just in time—we're about to start. || 你來得剛好，我們正要開始。
+> The bus came right on time. || 公車準準時時地來了。
+
+!: 「準時上班」說 be on time for work，不要說 be in time for work（這樣聽起來像是「差點來不及但趕上了」）。in time 還有「最後、終於」的意思：In time, you'll get used to the accent.（久了你就會習慣這口音。）
+
+TIP: 交報告、繳房租說 on time；說「好險趕上」用 just in time。
+Q: 「她每天都準時上班」 || *She's always on time for work. || She's always in time for work. || She's always at time for work. || 照時間不遲到用 on time。
+Q: 「我們及時趕上最後一班火車」 || *We got there in time to catch the last train. || We got there on time to catch the last train. || We got there in time catching the last train. || 來得及做某事用 in time to。
+Q: In time, you'll feel at home here. 的 in time 是什麼意思？ || *久了、最後 || 準時 || 剛好 || in time 也可以表示「經過一段時間之後」。

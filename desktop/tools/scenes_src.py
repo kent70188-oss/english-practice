@@ -1928,4 +1928,36 @@ SCENES = [
 🔥|total fire ban|n.|全面禁火令
 🦟|insect repellent|n.|防蚊液
 """),
+    ("fishing", "outdoor", "釣魚", "🎣", "在澳洲碼頭、海邊、河口釣魚會用到的字", """
+🎣|fishing rod|n.|釣竿
+🌀|reel|n./v.|捲線器；收線
+🧵|fishing line|n.|釣線
+🪝|hook|n.|魚鉤
+🪱|bait|n.|魚餌
+🐟|lure|n.|假餌
+⚓|sinker|n.|鉛墜
+🔴|float|n.|浮標
+🥅|net|n.|網子
+🪣|bucket|n.|水桶
+🧰|tackle box|n.|釣具箱
+🌉|jetty|n.|小碼頭、棧橋（澳洲常用）
+🌊|pier|n.|碼頭、突堤
+⛴️|wharf|n.|碼頭（停船的地方）
+🚤|boat ramp|n.|下水坡道
+🦺|life jacket|n.|救生衣
+🐠|catch|n./v.|漁獲；抓到
+😮|bite|n.|魚咬鉤
+🎯|cast|v.|拋竿
+🔄|reel in|phr.|收線把魚拉上來
+🔓|release|v.|放生
+📏|size limit|n.|尺寸限制（太小要放回去）
+🔢|bag limit|n.|每人每天可帶走的數量上限
+📄|fishing licence|n.|釣魚執照
+🐟|snapper|n.|笛鯛（澳洲常見的海魚）
+🐟|flathead|n.|牛尾魚（扁頭魚）
+🐟|bream|n.|鯛魚
+🦑|squid|n.|魷魚
+🌗|tide|n.|潮汐
+🪨|rock fishing|n.|磯釣（在岩岸釣魚）
+""")
 ]

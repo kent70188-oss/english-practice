@@ -1109,3 +1109,32 @@ TIP: 被問 Are you free on Sunday? 時，可以回 Sorry, I'm working.，比 I 
 Q: 「我明天晚上要跟 Tom 吃晚餐（已經約好）」 || *I'm having dinner with Tom tomorrow night. || I have dinner with Tom tomorrow night. || I having dinner with Tom tomorrow night. || 約好的事用 be＋動詞-ing。
 Q: What ___ this weekend? || *are you doing || do you doing || you are doing || 問計畫用 What are you doing…?
 Q: 火車每天七點開 || *The train leaves at seven every day. || The train is leaving at seven every day. || The train leaving at seven every day. || 時刻表用現在簡單式。
+
+=== shall-lets|Shall I…? 和 Let's…：主動幫忙、提議一起做|🙌|初級
+想主動幫忙或提議大家一起做某件事，英文最常用 Shall I…?、Shall we…?、Let's…。這幾個句型很短、很客氣，打工和跟室友相處時天天用得到。
+
+## Shall I…?：要不要我幫你……？
+> Shall I open the window? || 要不要我把窗戶打開？
+> Shall I make you a coffee? || 要不要我幫你泡杯咖啡？
+Shall I＋原形動詞，是在問「我來做好不好」。
+
+## Shall we…?：我們要不要……？
+> Shall we start? || 我們開始吧？
+> Shall we get a pizza tonight? || 我們今晚要不要叫披薩？
+
+## Let's…：我們來……吧
+> Let's take a break. || 我們休息一下吧。
+> Let's not argue about it. || 我們別為這個吵了。
+Let's＝Let us，後面接原形動詞；否定是 Let's not＋原形動詞。
+
+## 回答提議
+> Yes, please. / That'd be great. || 好啊，麻煩你了。／那太好了。
+> Good idea. / Sounds good. || 好主意。／聽起來不錯。
+> No thanks, I'm fine. || 不用了，謝謝，我可以。
+
+!: 美式英文和澳洲英文日常比較少用 shall，常改說 Do you want me to…?、Should I…? 或 How about…?；不過 Shall we? 在邀請別人時聽起來很有禮貌，用了不會錯。
+
+TIP: 看到同事很忙，說一句 Shall I give you a hand?（要不要我幫忙？）很加分。
+Q: 「要不要我幫你拿？」 || *Shall I carry it for you? || Shall I carrying it for you? || Let's I carry it for you? || Shall I＋原形動詞。
+Q: 「我們走吧」 || *Let's go. || Let's going. || Let's to go. || Let's＋原形動詞。
+Q: 「我們別遲到了」 || *Let's not be late. || Let's don't be late. || Don't let's late. || 否定用 Let's not。

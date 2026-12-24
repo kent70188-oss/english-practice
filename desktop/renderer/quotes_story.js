@@ -661,6 +661,24 @@ export const STORIES = {
     ['He noticed that if we feel sorry for someone who falls over, the scene stops being funny.', '他發現，如果我們同情跌倒的人，這個畫面就不好笑了。'],
     ['So he said laughter needs a calm mind, and strong feelings get in its way.', '所以他說，笑需要平靜的心，強烈的情感會妨礙笑。'],
   ] },
+  'Such friendship enhances prosperity': { book: 'cicero-friendship', s: [
+    ['Cicero was a Roman lawyer, politician and writer who lived in the last years of the Roman Republic.', '西塞羅是羅馬共和國末年的律師、政治家和作家。'],
+    ['In 44 BC, after losing his daughter and his place in politics, he wrote a short dialogue about friendship.', '西元前 44 年，他失去了女兒，也失去了政治地位，寫下一篇談友誼的短篇對話。'],
+    ['In it, an old man remembers his best friend, who had just died.', '對話裡，一位老人回憶剛過世的摯友。'],
+    ['He says good friends make happy times happier and share the weight of bad times.', '他說，好朋友讓快樂的時候更快樂，也一起分擔難過的時候。'],
+  ] },
+  'It takes life to love Life': { book: 'spoon-river', s: [
+    ['Edgar Lee Masters was an American lawyer and poet from Illinois.', '馬斯特斯是美國伊利諾州的律師和詩人。'],
+    ['In Spoon River Anthology, the dead people of a small town each speak a short poem from their graves.', '在《匙河集》裡，一個小鎮的死者各自從墳墓裡說一首短詩。'],
+    ['Lucinda Matlock worked hard, raised twelve children and lost eight of them, but she still loved her life.', 'Lucinda Matlock 一輩子辛勤工作，養了十二個孩子、失去其中八個，卻仍然熱愛她的人生。'],
+    ['At the end she tells the complaining younger people that you must really live to love life.', '最後她對愛抱怨的年輕人說：要真正去生活，才會熱愛生命。'],
+  ] },
+  'If I should die, think only this of me': { book: 'rupert-brooke', s: [
+    ['Rupert Brooke was a young English poet when the First World War began in 1914.', '1914 年第一次世界大戰爆發時，布魯克是一位年輕的英國詩人。'],
+    ['He joined the navy and wrote five sonnets about war; The Soldier is the most famous one.', '他加入海軍，寫了五首關於戰爭的十四行詩，〈士兵〉是最有名的一首。'],
+    ['The poem imagines that if he dies abroad, the ground where he lies will always hold a piece of England.', '詩裡想像，如果他死在國外，埋葬他的那片土地就會永遠有一部分是英格蘭。'],
+    ['Sadly, he died of an infection in 1915 on the way to battle and was buried on a Greek island.', '令人難過的是，他 1915 年在前往戰場途中因感染去世，葬在希臘的一座小島上。'],
+  ] },
 };
 
 export const storyOf = (q) => {

@@ -1,4 +1,15 @@
 # 每日時事表達：每則一段。內容要查證過（寫來源和日期），說明和例句自己寫，不照抄新聞原文；立場中立。
+date 2026-12-24
+topic 澳洲聖誕節天氣兩極：昆州暴雨、墨爾本偏冷、西澳熱浪
+src SBS News（Gabrielle Katanasho）；新華社／CGTN 2026-12-21（氣象局對五州發布熱浪警報）
+exp unseasonable | 不合時節的、反常的（天氣）
+note unseasonable 是「跟這個季節不相稱」：夏天卻很冷、冬天卻很熱都可以說。新聞常說 unseasonably cold（反常地冷）、unseasonable weather。相反詞 seasonal 是「合乎季節的」。sharply contrasting 是「差異非常大的」，用來形容各地天氣兩極。
+ex It's {unseasonably} cold for December—I need a jumper! | 十二月卻冷得反常，我得穿毛衣了！
+s Australians are facing very different weather on Christmas Day. | 澳洲人聖誕節當天面對的天氣差異非常大。
+s Severe storms are threatening Queensland, while Melbourne will be unseasonably cool. | 昆士蘭受到強烈暴風雨威脅，墨爾本則會冷得反常。
+s In Western Australia, extreme heat is raising the risk of bushfires. | 在西澳，極端高溫提高了野火的風險。
+s Earlier in the week, the weather bureau had issued heatwave warnings for five states. | 這週稍早，氣象局對五個州發布了熱浪警報。
+
 date 2026-12-22
 topic 美國聖誕週暴風雪，數百萬旅客受影響
 src WDBJ7／KY3（Gray 電視台新聞），2026-12-21～22

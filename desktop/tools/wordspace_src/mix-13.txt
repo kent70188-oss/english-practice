@@ -1,0 +1,299 @@
+@ procrastinate
+deck daily-talk
+pos v.
+uk prəˈkræstɪneɪt
+us proʊˈkræstɪneɪt
+zh 拖延、拖拖拉拉
+en to keep delaying something you should do, often because it is boring or hard
+pre pro- | 向前
+root crastin | 拉丁文 crastinus「明天的」
+suf -ate | 動詞字尾
+ety 來自拉丁文 procrastinare（推到明天），由 pro-（向前）加 crastinus（明天的，源自 cras「明天」）。
+mem stop procrastinating＝別再拖了；procrastinate on＝拖延（某事）；拖延症叫 procrastination。
+col stop procrastinating | 別再拖了
+col tend to procrastinate | 習慣拖延
+col procrastinate on | 拖著不做
+syn delay; put off
+ant —
+ex I always {procrastinate} when I have to do my tax return. | 每次要報稅我都一直拖。 | 澳洲：報稅
+ex Stop {procrastinating} and just send the email! | 別再拖了，直接把信寄出去！ | 工作：同事
+
+@ chuffed
+deck daily-talk
+pos adj.
+uk tʃʌft
+us tʃʌft
+zh （英澳口語）超開心、很得意
+en very pleased (informal, UK/Australia)
+pre —
+root —
+suf —
+ety 來源不明，十九世紀英國方言 chuff（胖嘟嘟、得意）的過去分詞；不拆字根。
+mem be chuffed with＝對……很滿意；chuffed to bits＝開心得不得了。
+col chuffed to bits | 開心得不得了
+col really chuffed | 超開心
+col chuffed with | 對……很滿意
+syn pleased; delighted
+ant disappointed
+ex I was so {chuffed} when I passed my driving test. | 考過駕照時我超開心。 | 澳洲：開車
+ex She's {chuffed} with her new job. | 她對新工作很滿意。 | 工作：聊天
+
+@ knackered
+deck daily-talk
+pos adj.
+uk ˈnækəd
+us ˈnækərd
+zh （英澳口語）累壞了
+en extremely tired (informal, UK/Australia)
+pre —
+root knacker | 收購老馬的人
+suf -ed
+ety 來自 knacker（收購老弱馬匹的人），引申為「把人操到精疲力盡」；十九世紀末的英國俚語。
+mem I'm knackered＝我累壞了；absolutely knackered＝累到不行。
+col absolutely knackered | 累到不行
+col feel knackered | 覺得累垮了
+col knackered after work | 下班累壞
+syn exhausted; worn out
+ant energetic
+ex I'm {knackered} after a ten-hour shift at the farm. | 在農場上完十小時的班，我累壞了。 | 澳洲：打工
+ex You look {knackered}—go to bed early tonight. | 你看起來累壞了，今晚早點睡。 | 日常：家人
+
+@ whinge
+deck daily-talk
+pos v./n.
+uk wɪndʒ
+us wɪndʒ
+zh （英澳口語）抱怨、發牢騷
+en to complain in an annoying way (informal, UK/Australia)
+pre —
+root —
+suf —
+ety 古英文 hwinsian（哀鳴），和 whine 同源，本土日耳曼字。澳洲人常說 whinge，美國人比較常說 whine。
+mem have a whinge＝抱怨一下；stop whinging＝別再抱怨了；whinger＝愛抱怨的人。
+col have a whinge | 發發牢騷
+col stop whinging | 別抱怨了
+col whinge about | 抱怨……
+syn complain; moan
+ant —
+ex Sorry, I just need to have a {whinge} about my landlord. | 抱歉，我只是想抱怨一下我的房東。 | 澳洲：租屋
+ex Stop {whinging} and help me carry these boxes. | 別再抱怨了，幫我搬箱子。 | 日常：搬家
+
+@ leftovers
+deck daily-life
+pos n.
+uk ˈleftəʊvəz
+us ˈleftoʊvərz
+zh 剩菜、剩飯
+en food that has not been eaten at the end of a meal
+pre —
+root —
+suf —
+ety 複合字：left（剩下的）＋over（多出來）＋-s，不拆字根；二十世紀初開始指剩菜。
+mem eat leftovers＝吃剩菜；Christmas leftovers＝聖誕大餐的剩菜；take the leftovers home＝把剩菜帶回家。
+col eat leftovers | 吃剩菜
+col Christmas leftovers | 聖誕節剩菜
+col heat up leftovers | 熱剩菜
+syn remains
+ant —
+ex We're having Christmas {leftovers} for lunch again. | 我們午餐又要吃聖誕大餐的剩菜。 | 日常：節日
+ex Can I take the {leftovers} home? | 我可以把剩菜帶回家嗎？ | 餐廳：打包
+
+@ rebate
+deck daily-life
+pos n.
+uk ˈriːbeɪt
+us ˈriːbeɪt
+zh 退款、回饋金
+en an amount of money paid back to you, for example by the government or a company
+pre re- | 回
+root bate | 古法文 abattre「減少」
+suf —
+ety 經古法文 rabattre（打折、減掉）而來，re-（回）加 abattre（打下、減少）。
+mem tax rebate＝退稅；Medicare rebate＝健保給付的退款；claim a rebate＝申請退款。
+col Medicare rebate | 健保退款
+col tax rebate | 退稅
+col claim a rebate | 申請退款
+syn refund
+ant —
+ex You can claim a Medicare {rebate} after seeing the GP. | 看完家醫後可以申請健保退款。 | 澳洲：看病
+ex The council offers a {rebate} for installing solar panels. | 市政府對裝太陽能板有補助退款。 | 澳洲：生活
+
+@ flatmate
+deck daily-life
+pos n.
+uk ˈflætmeɪt
+us ˈflætmeɪt
+zh （英澳）室友、合租的人
+en a person you share a flat or house with (UK/Australia; US: roommate)
+pre —
+root —
+suf —
+ety 複合字：flat（公寓）＋mate（夥伴），不拆字根。美式英文說 roommate；澳洲也常說 housemate。
+mem find a flatmate＝找室友；flatmate wanted＝徵室友（廣告用語）；live with flatmates＝跟室友合住。
+col flatmate wanted | 徵室友
+col find a flatmate | 找室友
+col get on with flatmates | 跟室友處得好
+syn housemate; roommate
+ant —
+ex I'm looking for a new {flatmate} to share the rent. | 我在找新室友一起分房租。 | 澳洲：租屋
+ex My {flatmate} always leaves dishes in the sink. | 我室友老是把碗盤留在水槽裡。 | 日常：室友
+
+@ baseline
+deck academic-method
+pos n.
+uk ˈbeɪslaɪn
+us ˈbeɪslaɪn
+zh 基準線、基線資料
+en a starting point used to compare later measurements
+pre —
+root —
+suf —
+ety 複合字：base（基礎）＋line（線），不拆字根。研究裡指「實驗前先量的數據」。
+mem baseline data＝基線資料；establish a baseline＝建立基準；compared with the baseline＝和基準相比。
+col baseline data | 基線資料
+col establish a baseline | 建立基準
+col above baseline | 高於基準
+syn starting point; reference point
+ant —
+ex We measured everyone's sleep for a week to get a {baseline}. | 我們先記錄大家一週的睡眠當作基準。 | 研究：實驗
+ex Scores improved by 20% compared with the {baseline}. | 分數比基準提高了 20%。 | 研究：報告
+
+@ benchmark
+deck academic-method
+pos n./v.
+uk ˈbentʃmɑːk
+us ˈbentʃmɑːrk
+zh 基準、標竿；拿來比較
+en a standard used to measure or compare things; to compare against a standard
+pre —
+root —
+suf —
+ety 複合字：bench（工作台）＋mark（記號），原本是測量員在石頭上刻的高度記號；不拆字根。
+mem set a benchmark＝立下標竿；benchmark against＝跟……比較；industry benchmark＝業界標準。
+col set a benchmark | 立下標竿
+col benchmark against | 以……為基準比較
+col industry benchmark | 業界標準
+syn standard; yardstick
+ant —
+ex This study has become a {benchmark} for later research. | 這項研究成了後來研究的標竿。 | 研究：文獻
+ex We {benchmark} our results against last year's. | 我們拿去年的結果來比較。 | 工作：報告
+
+@ anecdotal
+deck academic-argue
+pos adj.
+uk ˌænɪkˈdəʊtl
+us ˌænɪkˈdoʊtl
+zh 傳聞的、個人經驗的（不是正式研究）
+en based on personal stories rather than careful research
+pre an- | 希臘文否定
+root ecdot | 希臘文 ekdotos「發表的」
+suf -al | 形容詞字尾
+ety 來自 anecdote（軼事），源自希臘文 anekdota（沒發表過的事），由 an-（不）加 ekdotos（發表的）。
+mem anecdotal evidence＝個人經驗、傳聞式的證據；purely anecdotal＝純屬個人經驗。
+col anecdotal evidence | 傳聞證據
+col purely anecdotal | 只是個人經驗
+col anecdotal reports | 個案報告
+syn —
+ant scientific; systematic
+ex That's just {anecdotal} evidence—we need real data. | 那只是個人經驗，我們需要真正的數據。 | 研究：討論
+ex There are {anecdotal} reports of the drug helping, but no trials yet. | 有零星報告說這藥有效，但還沒有臨床試驗。 | 新聞：健康
+
+@ stalemate
+deck academic-argue
+pos n.
+uk ˈsteɪlmeɪt
+us ˈsteɪlmeɪt
+zh 僵局、陷入膠著
+en a situation in which neither side can win or make progress
+pre —
+root —
+suf —
+ety 原本是西洋棋術語：stale（可能來自古法文 estal「停住的位置」）＋mate（將軍），指無子可動、和局；不拆字根。
+mem reach a stalemate＝陷入僵局；break the stalemate＝打破僵局；political stalemate＝政治僵局。
+col reach a stalemate | 陷入僵局
+col break the stalemate | 打破僵局
+col end in stalemate | 以僵局收場
+syn deadlock; impasse
+ant breakthrough
+ex The talks ended in a {stalemate}. | 談判最後陷入僵局。 | 新聞：政治
+ex We need a new idea to break the {stalemate}. | 我們需要新點子來打破僵局。 | 工作：會議
+
+@ outnumber
+deck academic-data
+pos v.
+uk ˌaʊtˈnʌmbə
+us ˌaʊtˈnʌmbər
+zh 數量超過、比……多
+en to be more in number than another group
+pre out- | 超過
+root —
+suf —
+ety 由 out-（超過）加 number（數目）構成；同樣的構詞有 outlive、outweigh。
+mem be outnumbered＝人數居於劣勢；outnumber by two to one＝以二比一的比數超過。
+col outnumber by | 比……多
+col be heavily outnumbered | 人數遠遠落後
+col women outnumber men | 女性多於男性
+syn exceed
+ant —
+ex In this course, international students {outnumber} local students. | 這門課的國際學生比本地學生多。 | 學習：大學
+ex Sheep {outnumber} people in New Zealand by about five to one. | 紐西蘭的羊大約是人的五倍。 | 旅遊：冷知識
+
+@ skyrocket
+deck academic-data
+pos v.
+uk ˈskaɪrɒkɪt
+us ˈskaɪrɑːkɪt
+zh 飆漲、暴增
+en to increase very quickly to a high level
+pre —
+root —
+suf —
+ety 複合字：sky（天空）＋rocket（火箭），原本是煙火名稱，二十世紀初開始指物價「衝上天」；不拆字根。
+mem prices skyrocket＝價格飆漲；skyrocketing rents＝飆漲的房租。
+col rents skyrocket | 房租飆漲
+col skyrocketing demand | 需求暴增
+col skyrocket overnight | 一夜暴漲
+syn soar; surge
+ant plummet
+ex Rents have {skyrocketed} in Sydney over the past few years. | 過去幾年雪梨的房租飆漲。 | 澳洲：租屋
+ex Demand for air conditioners {skyrocketed} during the heatwave. | 熱浪期間冷氣需求暴增。 | 新聞：天氣
+
+@ backlog
+deck academic-data
+pos n.
+uk ˈbæklɒɡ
+us ˈbæklɔːɡ
+zh 積壓（的工作、案件）
+en a large amount of work that should have been done earlier
+pre —
+root —
+suf —
+ety 複合字：back（後面）＋log（木頭），原本指壁爐後面放的大木頭，十九世紀美國英文引申為「堆著還沒處理的事」；不拆字根。
+mem clear the backlog＝清掉積壓的工作；a backlog of applications＝積壓的申請案。
+col clear the backlog | 清掉積壓
+col a backlog of orders | 積壓的訂單
+col visa backlog | 簽證積案
+syn pile-up
+ant —
+ex There's a huge {backlog} of visa applications this year. | 今年積壓了很多簽證申請。 | 澳洲：簽證
+ex I spent the morning clearing my email {backlog}. | 我花了一早上清積壓的信。 | 工作：辦公
+
+@ outage
+deck news
+pos n.
+uk ˈaʊtɪdʒ
+us ˈaʊtɪdʒ
+zh 停電、（服務）中斷
+en a period when power, internet or another service is not available
+pre —
+root out | 出去
+suf -age | 名詞字尾
+ety 由 out（出、停）加 -age（名詞字尾）構成，二十世紀初開始用。
+mem power outage＝停電；internet outage＝網路中斷；a widespread outage＝大範圍停擺。
+col power outage | 停電
+col internet outage | 斷網
+col widespread outage | 大規模中斷
+syn blackout; cut
+ant —
+ex The storm caused a power {outage} across the suburb. | 暴風雨造成整個區停電。 | 新聞：天氣
+ex The bank's app is down because of an {outage}. | 銀行的 App 因為服務中斷不能用。 | 日常：手機

@@ -1,0 +1,30 @@
+fishing rod|Can I borrow your fishing rod this weekend? || 這個週末可以借你的釣竿嗎？
+reel|The reel is stuck—I think the line is tangled. || 捲線器卡住了，我想線纏在一起了。
+fishing line|The fish snapped my fishing line! || 魚把我的釣線扯斷了！
+hook|Be careful, the hook is really sharp. || 小心，魚鉤很利。
+bait|We bought some prawns for bait at the servo. || 我們在加油站買了蝦子當魚餌。
+lure|He prefers using a lure instead of live bait. || 他比較喜歡用假餌，不用活餌。
+sinker|Add a heavier sinker so the bait goes to the bottom. || 加一個重一點的鉛墜，餌才會沉到底。
+float|Watch the float—if it goes under, you've got a bite. || 看著浮標，沉下去就是有魚咬了。
+net|Grab the net, it's a big one! || 快拿網子，這條很大！
+bucket|Keep the fish in a bucket of seawater. || 把魚放在裝海水的水桶裡。
+tackle box|All my hooks are in the tackle box. || 我的魚鉤都在釣具箱裡。
+jetty|Lots of people fish off the jetty at sunset. || 傍晚很多人在棧橋上釣魚。
+pier|The pier is closed today because of the storm. || 碼頭今天因為暴風雨關閉。
+wharf|The ferry leaves from the wharf every half hour. || 渡輪每半小時從碼頭出發。
+boat ramp|There's a long queue at the boat ramp on Saturday mornings. || 星期六早上下水坡道大排長龍。
+life jacket|Everyone on the boat has to wear a life jacket. || 船上每個人都要穿救生衣。
+catch|What's the catch of the day? || 今天的漁獲是什麼？
+bite|I haven't had a single bite all morning. || 我一整個早上一隻魚都沒咬。
+cast|Cast the line out past the rocks. || 把線拋到礁石後面。
+reel in|Reel in slowly so the fish doesn't get away. || 慢慢收線，魚才不會跑掉。
+release|This one's too small, so we have to release it. || 這條太小了，我們要放生。
+size limit|Check the size limit before you keep any fish. || 留魚之前先看尺寸限制。
+bag limit|The bag limit for snapper is different in each state. || 每州的笛鯛數量上限都不一樣。
+fishing licence|You need a fishing licence to fish in New South Wales. || 在新南威爾斯州釣魚需要釣魚執照。
+snapper|We caught two snapper off the rocks this morning. || 我們今天早上在岩岸釣到兩條笛鯛。
+flathead|Flathead is great for fish and chips. || 牛尾魚做炸魚薯條很好吃。
+bream|Bream like to hang around the jetty pylons. || 鯛魚喜歡待在棧橋的柱子旁邊。
+squid|Squid come out at night under the jetty lights. || 晚上魷魚會游到棧橋的燈下。
+tide|The fishing is better when the tide is coming in. || 漲潮的時候比較好釣。
+rock fishing|Rock fishing can be dangerous—always wear a life jacket. || 磯釣很危險，一定要穿救生衣。

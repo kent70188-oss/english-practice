@@ -131,6 +131,9 @@ export const QUOTES = [
   { q: "The great man is he who does not lose his child's-heart.", who: 'Mencius（孟子）', src: '《孟子・離婁下》（James Legge 英譯）；原文「大人者，不失赤子之心」', zh: '偉大的人，是沒有失去赤子之心的人。', bg: '孟子認為人天生有善心，長大後被利益和世故蓋住了；真正了不起的人能一直保有小孩那樣真誠、單純的心。', w: [['great man', '有德行的偉人（大人）'], ["child's-heart", '赤子之心']] },
   { q: 'The world that we have to deal with politically is out of reach, out of sight, out of mind. It has to be explored, reported, and imagined.', who: 'Walter Lippmann', src: '《輿論》（Public Opinion）第一章，1922', zh: '我們在政治上必須面對的世界，伸手搆不著、眼睛看不見、腦子想不到。它必須靠探索、報導和想像才能了解。', bg: '美國記者李普曼發現，人對遠方發生的事只能靠新聞和別人的描述，在腦中拼出一幅圖像，再根據這幅圖像行動。這句話提醒我們：讀新聞時要知道自己看到的只是「報導出來的世界」。', w: [['out of reach', '搆不著'], ['out of mind', '想不到、被遺忘'], ['explore', '探索']] },
   { q: 'Indifference is its natural environment, for laughter has no greater foe than emotion.', who: 'Henri Bergson', src: '《笑》（Laughter）第一章，1900；Brereton、Rothwell 1911 年英譯', zh: '冷眼旁觀是笑的天然環境，因為笑最大的敵人就是情感。', bg: '法國哲學家柏格森注意到：如果我們同情一個跌倒的人，就笑不出來；要先把感情放一邊，事情才會顯得好笑。its 指的是「滑稽、可笑的事」。', w: [['indifference', '漠不關心、冷眼旁觀'], ['foe', '敵人'], ['emotion', '情感']] },
+  { q: 'Such friendship enhances prosperity, and relieves adversity of its burden by halving and sharing it.', who: 'Cicero', src: '《論友誼》（De Amicitia）第 6 章，西元前 44 年（E. S. Shuckburgh 英譯）', zh: '這樣的友誼讓順境更加美好，也把逆境的重擔分成兩半、一起承擔，讓它變輕。', bg: '古羅馬政治家西塞羅晚年借一位老人之口談友誼：真正的朋友在你得意時跟你一起高興，在你倒楣時幫你分擔。', w: [['enhance', '增進、使更好'], ['prosperity', '順境、興旺'], ['adversity', '逆境、困境'], ['halve', '減半']] },
+  { q: 'It takes life to love Life.', who: 'Edgar Lee Masters', src: '《匙河集》（Spoon River Anthology）〈Lucinda Matlock〉，1915', zh: '要真正活過，才懂得熱愛生命。', bg: '詩裡的老婦人活到九十六歲，生了十二個孩子、埋葬了八個，一輩子辛勤工作；她從墳墓裡對抱怨連連的晚輩說：生命很強大，是你們太軟弱了。', w: [['it takes', '需要……（才能）'], ['life', '生活的經歷；生命']] },
+  { q: "If I should die, think only this of me: That there's some corner of a foreign field That is for ever England.", who: 'Rupert Brooke', src: '十四行詩〈士兵〉（The Soldier），1914', zh: '如果我死了，只要這樣想我：在異國的田野某個角落，有一塊地方永遠屬於英格蘭。', bg: '英國詩人布魯克在第一次世界大戰剛開始時寫下這首詩，想像自己戰死埋在外國，那片土地也因此有了故鄉的一部分；他自己 1915 年在前往戰場途中病逝，葬在希臘的小島上。', w: [['should', '萬一（假設語氣）'], ['corner', '角落'], ['foreign', '外國的'], ['for ever', '永遠']] },
 ];
 const todayIdx = (skip = 0) => {
   const d = new Date();
@@ -182,7 +185,7 @@ const COUNTRY = {
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
   'Laozi（老子）': '中國', 'Mary Wollstonecraft': '英國', 'John Stuart Mill': '英國',
   'Mencius（孟子）': '中國', 'Walter Lippmann': '美國', 'Henri Bergson': '法國',
-  'Epictetus': '古羅馬', 'Fukuzawa Yukichi（福澤諭吉）': '日本',
+  'Epictetus': '古羅馬', 'Cicero': '古羅馬', 'Edgar Lee Masters': '美國', 'Rupert Brooke': '英國', 'Fukuzawa Yukichi（福澤諭吉）': '日本',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',
   'Swami Vivekananda': '印度', '佛陀（《法句經》）': '印度', '《奧義書》': '印度', 'Michel de Montaigne': '法國', 'Rabindranath Tagore': '印度', 'Kahlil Gibran': '黎巴嫩',
   '南非開普敦大學校訓': '南非', 'Benito Juárez': '墨西哥',

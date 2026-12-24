@@ -750,3 +750,19 @@ O: No worries. I'll numb the area first, so you'll just feel a little pinch. || 
 R: *Thanks. Could you tell me if I need to avoid anything afterwards? || 謝謝。補完之後有什麼要注意的嗎？ || Don't touch me. || I'm scared, bye. || 先問術後注意事項，例如多久不能吃東西。
 O: Don't eat anything until the numbness wears off, so you don't bite your cheek. || 麻醉退之前先不要吃東西，免得咬到臉頰。
 R: *Got it. Thanks for your help, Dr. Patel. || 知道了，謝謝你，Patel 醫師。 || OK, I'll eat now. || Whatever. || 確認自己聽懂並道謝。
+
+=== cleaning-roster|跟室友排打掃輪值表|🧹|室友 Ben
+新年過後，分租屋的廚房越來越亂，你想跟室友 Ben 一起排打掃輪值表。
+
+O: Hey, what's up? || 嘿，怎麼了？
+R: *Hey Ben, have you got a minute? I wanted to chat about the kitchen. || 嘿 Ben，你有空一下嗎？我想聊聊廚房的事。 || Ben, the kitchen is your fault. || You are dirty. || 先問對方有沒有空，再說明想聊什麼；一開口就怪人，對方只會防衛。
+O: Sure. Yeah, it's been a bit of a mess lately. || 好啊。對，最近是有點亂。
+R: *How about we make a cleaning roster, so everyone takes turns? || 我們要不要排個打掃輪值表，大家輪流？ || You clean it every day. || I never clean. || 用 How about we…? 提出建議，強調「大家輪流」，比較公平也比較好接受。
+O: Good idea. What did you have in mind? || 好主意。你想怎麼排？
+R: *Maybe each of us does one week—wiping benches, mopping and taking out the bins. || 也許每個人負責一週：擦檯面、拖地、倒垃圾。 || I do nothing, you do everything. || Clean is clean. || 具體說出要做哪些事，輪值表才不會吵架。bench 在澳洲是廚房檯面，bins 是垃圾桶。
+O: Works for me. Should we put it on the fridge? || 我可以。要不要把它貼在冰箱上？
+R: *Yes, let's put it on the fridge so we don't forget. || 好，貼在冰箱上，這樣才不會忘記。 || No, fridge is for food. || Let's to put it. || 答應並說明理由。Let's＋原形動詞，不加 to。
+O: Cool. Who's going first? || 好。誰先開始？
+R: *I'm happy to start this week. || 我這週可以先來。 || Not me. || You first, always. || 主動說自己先做，對方比較願意配合。I'm happy to…＝我願意……。
+O: Legend, thanks. I'll take next week then. || 你最棒了，謝啦。那我負責下週。
+R: *Sounds good. I'll text the others in the group chat. || 好。我來在群組跟其他人說。 || OK bye. || Legend is a story. || legend 在澳洲口語是稱讚人「你真好、你最棒」；最後說明你會通知其他室友，事情就安排完整了。
