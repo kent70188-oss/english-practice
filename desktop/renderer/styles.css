@@ -2093,3 +2093,5 @@ body.v7-open.np-video #view-video.hidden .vid-frame { visibility: hidden; }
 .ws-detail-body { border: 1px solid var(--line, #ddd); border-radius: 10px; padding: 12px; }
 .ws-detail > summary::before { content: '▸'; margin-right: 6px; }
 .ws-detail[open] > summary::before { content: '▾'; }
+
+.bk-zhsum { margin: 4px 0 10px; font-size: 14px; color: var(--text-2); }

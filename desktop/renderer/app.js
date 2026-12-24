@@ -1101,6 +1101,17 @@ function bookZh(b) {
   if (b.chapters.some((c) => c.orig)) return Math.round(100 * b.chapters.filter((c) => !c.orig).length / Math.max(1, b.chapters.length));  // 中文原文書：算英譯了幾回
   return Math.round(100 * b.chapters.reduce((a, c) => a + (c.done || 0) * c.lines, 0) / Math.max(1, b.chapters.reduce((a, c) => a + c.lines, 0)));
 }
+// 書的頁面上方：這本書翻譯完成幾 %（使用者 12/25 要求）
+function bkZhSum(b) {
+  const n = b.chapters.length, zh = bookZh(b);
+  if (!n) return '';
+  if (b.chapters.some((c) => c.orig)) {
+    const k = b.chapters.filter((c) => !c.orig).length;
+    return `<p class="bk-zhsum">${zh >= 100 ? '英譯：全書都翻好了' : `英譯：完成約 ${zh}%（${k}／${n} 回）`}</p>`;
+  }
+  const k = b.chapters.filter((c) => (c.done || 0) >= 1).length;
+  return `<p class="bk-zhsum">${k === n ? '中文翻譯：全書都翻好了' : `中文翻譯：完成約 ${Math.min(zh, 99)}%（${k}／${n} 章已翻完${k < n ? '，其餘會陸續補上' : ''}）`}</p>`;
+}
 // 全書讀了幾 %：讀完的章＋目前這一章讀到的位置（照字數算）
 function bookRead(b, at = bookPos()[b.id]) {
   const total = b.chapters.reduce((a, c) => a + (c.words || 0), 0) || 1;
@@ -1238,7 +1249,7 @@ async function renderBooks(box, chips) {
   } else if (!BK.ch) {
     const b = BK.book;
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← 書目</button></div>
-      <h2 class="bk-h">${esc(b.zh)}<small>${b.my && b.title === b.zh ? '' : `${esc(b.title)}｜`}${esc(b.author)}</small></h2><p class="muted">${esc(b.desc)}</p>
+      <h2 class="bk-h">${esc(b.zh)}<small>${b.my && b.title === b.zh ? '' : `${esc(b.title)}｜`}${esc(b.author)}</small></h2><p class="muted">${esc(b.desc)}</p>${b.my ? '' : bkZhSum(b)}
       ${b.my ? `${bkDupeHtml(b.id)}<div id="bk-prog">${bkProgHtml(b)}</div><div class="bk-acts"><button class="btn subtle" data-bkrename>✏️ 改書名</button><button class="btn subtle" data-bknames>👤 人名對照</button>${window.EP_WEB ? '<button class="btn subtle" data-bkexport>⬇️ 匯出這本書</button>' : ''}<button class="btn subtle" data-bkdel>🗑️ 刪除這本書</button></div><div id="bk-names"></div>` : ''}
       <button class="btn subtle sm bk-fav${bkFavs().includes(b.id) ? ' on' : ''}" data-bkfav aria-pressed="${bkFavs().includes(b.id)}">${bkFavs().includes(b.id) ? '★ 已放進我的書架' : '☆ 放進我的書架'}</button>
       ${(() => {

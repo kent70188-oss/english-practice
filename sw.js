@@ -2,8 +2,8 @@
 // 1. App 本身（程式、畫面、教學、單字表）安裝時就整包存進手機，沒有網路也能打開每一頁
 // 2. 看過的資料（考卷、逐字稿…）會順便存一份；「設定 → 離線使用」可以一次下載字典、發音、考卷
 // 3. 下載的音檔（單字發音、例句、Podcast 集數）沒網路時從手機播放，也支援拖動進度條（分段讀取）
-const BUILD = '96e570bad9';
-const VER = '3.9.174';
+const BUILD = '2adcd14af4';
+const VER = '3.9.175';
 const APP = 'ep-app-' + BUILD; // App 本身（每次更新換新的）
 const DATA = 'ep-data'; // 看過的資料
 const OFF = 'ep-offline'; // 使用者下載的離線資料
@@ -12,8 +12,8 @@ const APP_FILES = [["./", "d9852972d2"], ["dialogs.json.enc", "84be1ee74a"], ["d
 const LIST = /\/data\/(podcast\/(titles\/)?[\w-]+\.json|videos-\w+\.json|(catalog|corpus|s2t|news|books\/index|words\/index)\.json)$/;
 // App 的畫面和程式（文字檔）整包放在 sw-shell.js，跟著這支背景程式一起讀進來：打開 App 不用等手機的暫存（Cache Storage）。
 // 使用者下載了幾萬個離線檔案時，iPhone 第一次讀暫存要好幾秒，那段時間整片黑
-importScripts('sw-shell.js?v=d1ce479c86');
-if (self.SHELL?.id !== 'd1ce479c86') throw new Error('還不是新版 sw-shell.js'); // 網站剛更新、還拿到舊檔：這次不換
+importScripts('sw-shell.js?v=7090bc4177');
+if (self.SHELL?.id !== '7090bc4177') throw new Error('還不是新版 sw-shell.js'); // 網站剛更新、還拿到舊檔：這次不換
 const TYPE = { js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', html: 'text/html', json: 'application/json' };
 const BASE = new URL('./', self.location.href).pathname;
 const reply = (body, f) => new Response(body, { headers: { 'Content-Type': `${TYPE[f.split('.').pop()] || 'text/html'}; charset=utf-8` } });
@@ -223,4 +223,4 @@ self.addEventListener('fetch', (e) => {
   const slow = () => new Promise((ok) => setTimeout(async () => { const r = await saved().catch(() => null); if (r) ok(r); }, 2000));
   e.respondWith(Promise.race([answer, slow()]));
 });
-// const VERSION = '3.9.174（手機版 12/25 07:46 更新）'; // 11e389b758
+// const VERSION = '3.9.175（手機版 12/25 07:51 更新）'; // 22c027a191
