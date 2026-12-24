@@ -2,7 +2,7 @@
 // 自己的紀錄（錯題、單字、成績、設定）存在這支手機的瀏覽器裡（localStorage）。
 import { snapVersion, snapWarm } from './web_snap.js';
 window.EP_WEB = true;
-const VERSION = '3.9.163（手機版 12/24 23:41 更新）'; // 995df3c8b8
+const VERSION = '3.9.164（手機版 12/25 00:07 更新）'; // 419ced8fce
 snapVersion(VERSION);
 setTimeout(() => snapWarm(['data/books/index.json', 'lessons.json', 'drills.json', 'dialogs.json', 'wordspace.json', 'v7000.json', 'scenes.json', 'videos.json']), 6000);
 const DATA = 'data/';
