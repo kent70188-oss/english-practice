@@ -9,7 +9,7 @@ const DATA = 'ep-data'; // 看過的資料
 const OFF = 'ep-offline'; // 使用者下載的離線資料
 const APP_FILES = /*APP_FILES*/[]; // [檔名, 內容的 sha1 前 10 碼]
 // 節目、影片清單：手機裡有就馬上給，同時去網站拿新的，有變再通知畫面更新
-const LIST = /\/data\/(podcast\/(titles\/)?[\w-]+\.json|videos-\w+\.json|(catalog|corpus|s2t)\.json)$/;
+const LIST = /\/data\/(podcast\/(titles\/)?[\w-]+\.json|videos-\w+\.json|(catalog|corpus|s2t|news|books\/index|words\/index)\.json)$/;
 // App 的畫面和程式（文字檔）整包放在 sw-shell.js，跟著這支背景程式一起讀進來：打開 App 不用等手機的暫存（Cache Storage）。
 // 使用者下載了幾萬個離線檔案時，iPhone 第一次讀暫存要好幾秒，那段時間整片黑
 importScripts('sw-shell.js?v=__SHELL__');
@@ -106,7 +106,8 @@ self.addEventListener('fetch', (e) => {
   }
   const saved = async () => (await (await caches.open(OFF)).match(url.origin + url.pathname)) || (await caches.match(req)) || (await caches.match(req, { ignoreSearch: true }));
   if (req.headers.has('x-ep-off')) return void e.respondWith(fetch(req.url, { cache: 'no-cache' })); // 離線下載自己會存，這裡不要再存一份（以前每個檔案都占兩倍空間）
-  const quick = LIST.test(url.pathname) && req.cache !== 'no-store', old = quick ? saved().catch(() => null) : null;
+  const must = req.headers.has('x-ep-fresh'); // 畫面已經有清單、在背景要最新的（web_snap.js）：只給網站上的，慢也等，絕不拿手機裡的舊檔頂替
+  const quick = !must && LIST.test(url.pathname) && req.cache !== 'no-store', old = quick ? saved().catch(() => null) : null;
   const net = (quick ? old : Promise.resolve()).then(() => fetch(req, { cache: 'no-cache' })) // 每次都問一下網站有沒有新版（沒變就很快），更新後馬上看得到
     .then((res) => {
       if (res.ok) {
@@ -121,6 +122,7 @@ self.addEventListener('fetch', (e) => {
       }
       return res;
     });
+  if (must) return void e.respondWith(net);
   const answer = net.catch(async () => (await saved()) || Response.error());
   if (quick) {
     e.waitUntil(net.catch(() => {}));

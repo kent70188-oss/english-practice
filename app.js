@@ -1127,8 +1127,10 @@ const BK_REGIONS = ['中國', '日本・印度・亞洲', '歐洲', '美洲', '�
 const BK_LEVELS = ['初級', '初中級', '中級', '中高級', '高級'];
 const bkKind = (b) => (BK_KINDS.includes(b.kind) ? b.kind : '經典小說');
 function bkGroupOf(kind) { return (BK_GROUPS.find(([, ks]) => ks.includes(kind)) || BK_GROUPS[1])[0]; }
-function bkFilt() { try { return JSON.parse(localStorage.getItem('ep-bk-filter') || '{}'); } catch { return {}; } }
-function bkSetFilt(o) { const f = { ...bkFilt(), ...o }; try { localStorage.setItem('ep-bk-filter', JSON.stringify(f)); } catch {} return f; }
+// 篩選只在這次打開 App 時有效：以前會記住，下次打開只看到一部分的書，像是書不見了
+let bkF = {};
+const bkFilt = () => bkF;
+const bkSetFilt = (o) => (bkF = { ...bkF, ...o });
 function bkMatch(b, f, q) {
   if (f.group && bkGroupOf(bkKind(b)) !== f.group) return false;
   if (f.kind && bkKind(b) !== f.kind) return false;

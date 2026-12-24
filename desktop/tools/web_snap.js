@@ -32,7 +32,7 @@ const answer = (buf) => new Response(buf, { headers: { 'Content-Type': 'applicat
 async function refresh(k, url, opts, was) {
   fresh.set(k, Date.now());
   try {
-    const r = await real(url, opts);
+    const r = await real(url, { ...opts, cache: 'no-cache', headers: { 'x-ep-fresh': '1' } }); // 沒有這個標頭時，網路一慢 sw.js 會拿舊的離線檔頂替，清單就變舊、書變少
     if (!r.ok) return false;
     const buf = await r.arrayBuffer();
     if (same(was, buf)) return false;

@@ -370,3 +370,4 @@ Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Mid
 - **打開速度**：`sw-shell.js`（build_web.py 自動產生）裝著 App 所有程式文字，`sw.js` 用 importScripts 讀進來、不經過 Cache Storage（iPhone 離線檔很多時第一次讀要好幾秒＝黑屏）。不要在啟動時 `import` 大檔（PDF 用 `renderer/pdf.js` 的 `needPdf()`），首頁畫出來前不要多等資料。測試 `_boot.mjs [CPU 倍數] [暫存延遲毫秒]`。sw.js／bridge.js／sw-shell.js 衝突時重建即可。
 - **排版檢查**：`EP_WEB=… node tests/_layout.mjs [寬度,…] [截圖資料夾]`，每頁和常用內頁 × 亮深色，找左右滑、重疊、太小、切字、字太淡。刪程式碼前後都用 ESLint 的 `no-undef` 檢查一次（曾誤刪同檔案裡還在用的函式）。
 - **每一頁重開就有內容**：`tools/web_snap.js` 包住 `fetch`，清單（節目、影片、書單、單字例句）和最近看的 40 章／逐字稿存在 IndexedDB `ep-snap`，先給快照、背景抓新的，有變發 `ep-data`。新增一打開就要讀的資料檔時，要加進那裡的 LIST／APP。測試 `_tabs.mjs`（模擬手機暫存要 5 秒）。
+- **清單不可以變舊**：`web_snap.js` 背景更新要帶 `x-ep-fresh`，`sw.js` 看到就只給網站上的（不可以用離線檔頂替）；`sw.js` 的 LIST 要跟 `web_snap.js` 一致，才會通知畫面換新。測試 `_bklist.mjs`。
