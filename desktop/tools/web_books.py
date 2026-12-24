@@ -816,6 +816,7 @@ BOOKS = [
     ('seneca-myths', 0, 'Seneca Indian Myths', '塞內卡族神話', 'Jeremiah Curtin（1922）；sacred-texts.com', '中高級', '易洛魁塞內卡族老人口述的神話：人的創造、會說話的動物、巨人和巫師。'),
     ('navajo-gambler', 0, 'Noqoìlpi, the Gambler: A Navajo Myth', '賭徒：納瓦霍神話', 'Washington Matthews（1889）；sacred-texts.com', '中高級', '神話裡的大賭徒贏走所有人的財產和自由，最後被眾神派來的年輕人打敗。'),
     ('navajo-edwardy', 0, 'The Navajo Indians', '納瓦霍人', 'William M. Edwardy（1890）；sacred-texts.com', '中級', '十九世紀末記者對納瓦霍族生活、畜牧、編織和信仰的報導。'),
+    ('psychopathia', 64931, 'Psychopathia Sexualis', '性心理病態（18+）', 'Richard von Krafft-Ebing（1886）；Charles Gilbert Chaddock 英譯（1892）', '高級', '十九世紀奧地利精神科醫師的性學病例集，第一次有系統地記錄各種性偏好和性犯罪，是性學和司法精神醫學的開山之作（觀念屬於當時）。'),
     ('idiot', 2638, 'The Idiot', '白痴', 'Fyodor Dostoevsky（1869）；Eva Martin 英譯', '高級', '善良到被人當成傻子的梅什金公爵回到彼得堡，捲進兩個女人和一群貪婪的人之間；杜斯妥也夫斯基想寫一個「完全美好的人」。'),
     ('sentimental-education-1', 34828, 'Sentimental Education, Vol. 1', '情感教育（上）', 'Gustave Flaubert（1869）', '高級', '外省青年腓德烈到巴黎讀書，暗戀已婚的阿爾努夫人十幾年，背景是 1848 年革命前後的法國。'),
     ('sentimental-education-2', 27537, 'Sentimental Education, Vol. 2', '情感教育（下）', 'Gustave Flaubert（1869）', '高級', '《情感教育》下冊：革命爆發、理想破滅，腓德烈在幾段感情之間搖擺，最後一事無成。'),
@@ -2731,6 +2732,9 @@ REGION.update({'motherhood-sexes': '歐洲', 'lawrence-amores': '歐洲', 'salam
 
 KIND.update({'idiot': '社會寫實與成長小說', 'sentimental-education-1': '愛情與婚姻小說', 'sentimental-education-2': '愛情與婚姻小說', 'lazarillo': '社會寫實與成長小說', 'moll-flanders': '成人文學（18+）', 'adam-bede': '社會寫實與成長小說', 'une-vie': '成人文學（18+）', 'manon-lescaut': '成人文學（18+）', 'venus-adonis': '成人文學（18+）', 'aphrodite': '成人文學（18+）', 'freud-three': '心理學', 'forel-question': '成人文學（18+）', 'perfumed-garden': '成人文學（18+）'})
 REGION.update({'idiot': '歐洲', 'sentimental-education-1': '歐洲', 'sentimental-education-2': '歐洲', 'lazarillo': '歐洲', 'moll-flanders': '歐洲', 'adam-bede': '歐洲', 'une-vie': '歐洲', 'manon-lescaut': '歐洲', 'venus-adonis': '歐洲', 'aphrodite': '歐洲', 'freud-three': '歐洲', 'forel-question': '歐洲', 'perfumed-garden': '非洲與中東'})
+
+KIND.update({'psychopathia': '成人文學（18+）'})
+REGION.update({'psychopathia': '歐洲'})
 
 # 12/23 使用者要「更詳細的分類」：把「經典小說」拆成六類（新書沒指定分類時仍歸「經典小說」）
 NOVEL_SUB = {
