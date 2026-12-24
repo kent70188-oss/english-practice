@@ -1,0 +1,30 @@
+surfboard|I rented a surfboard for the whole day. || 我租了一整天的衝浪板。
+foam board|Beginners should start on a foam board. || 初學者應該從軟板開始。
+wetsuit|The water's cold, so wear a wetsuit. || 水很冷，記得穿防寒衣。
+leg rope|Always attach your leg rope before you paddle out. || 划出去之前一定要綁好腳繩。
+wax|Put some wax on the board so you don't slip. || 板子上打點蠟才不會滑。
+wave|That was the biggest wave I've ever caught! || 那是我抓過最大的浪！
+swell|There's a big swell coming in this afternoon. || 今天下午有大湧浪進來。
+wave height|Check the wave height before you go. || 出門前先看浪高。
+offshore wind|The offshore wind makes the waves really clean. || 離岸風讓浪型很漂亮。
+onshore wind|The onshore wind is making the waves messy. || 向岸風讓浪變得很亂。
+tide|What time is the tide coming in? || 幾點漲潮？
+high tide|This beach is better at high tide. || 這個海灘滿潮時比較好衝。
+low tide|Watch out for rocks at low tide. || 乾潮時小心礁石。
+rip current|Don't swim near the rip current. || 不要在離岸流附近游泳。
+flags|Always swim between the flags. || 一定要在紅黃旗中間游泳。
+lifeguard|Ask the lifeguard where it's safe to surf. || 問救生員哪裡衝浪比較安全。
+paddle|Paddle hard to catch the wave. || 用力划水才能抓到浪。
+pop up|Practise your pop up on the sand first. || 先在沙灘上練習起身。
+balance|Keep your knees bent for better balance. || 膝蓋彎曲才比較平衡。
+whitewash|Today we'll practise in the whitewash. || 今天我們先在白浪區練習。
+break|The waves break close to the shore here. || 這裡的浪在靠近岸邊的地方破碎。
+set|Wait for the next set before you paddle out. || 等下一組浪過後再划出去。
+drop in|Don't drop in on other surfers. || 不要搶別人的浪。
+wipe out|I wiped out on almost every wave. || 我幾乎每道浪都摔下來。
+reef|Be careful, there's a reef under the water. || 小心，水底下有礁石。
+sandbar|The waves are good over the sandbar. || 沙洲上方的浪很好。
+zinc|Put some zinc on your nose so it doesn't burn. || 鼻子擦點鋅膏才不會曬傷。
+instructor|Our instructor has been surfing for twenty years. || 我們的教練衝浪二十年了。
+lesson|The surf lesson goes for two hours. || 衝浪課上兩個小時。
+board hire|Board hire is included in the price. || 價格包含租衝浪板。

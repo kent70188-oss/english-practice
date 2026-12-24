@@ -1864,4 +1864,36 @@ SCENES = [
 🪜|stairs|n.|樓梯
 🅿️|loading zone|n.|卸貨區
 """),
+    ("surfing", "outdoor", "衝浪課", "🏄", "上衝浪課、租板、看海況會用到的字", """
+🏄|surfboard|n.|衝浪板
+🧽|foam board|n.|軟板（初學用）
+🩱|wetsuit|n.|防寒衣
+🦶|leg rope|n.|腳繩（澳洲說法）
+🕯️|wax|n./v.|衝浪蠟；上蠟
+🌊|wave|n.|浪
+🌊|swell|n.|湧浪
+📏|wave height|n.|浪高
+🌬️|offshore wind|n.|離岸風
+💨|onshore wind|n.|向岸風
+🌗|tide|n.|潮汐
+⬆️|high tide|n.|滿潮
+⬇️|low tide|n.|乾潮
+⚠️|rip current|n.|離岸流
+🚩|flags|n.|（海灘的）紅黃旗
+🧑‍🚒|lifeguard|n.|救生員
+🏄|paddle|v.|划水
+🤸|pop up|phr.|（從趴著）站起來
+⚖️|balance|n./v.|平衡
+🫧|whitewash|n.|白浪（碎浪後的白色泡沫）
+🌀|break|n./v.|浪頭破碎處；破浪
+🔁|set|n.|一組（大浪）
+🙅|drop in|phr.|搶浪（衝浪大忌）
+🌊|wipe out|phr.|摔下浪
+🪸|reef|n.|礁石
+🏖️|sandbar|n.|沙洲
+🧴|zinc|n.|防曬鋅膏
+🧑‍🏫|instructor|n.|教練
+👥|lesson|n.|課程
+🏷️|board hire|n.|租衝浪板
+"""),
 ]

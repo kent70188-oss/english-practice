@@ -125,6 +125,9 @@ export const QUOTES = [
   { q: 'If you shed tears when you miss the sun, you also miss the stars.', who: 'Rabindranath Tagore', src: '《漂鳥集》第 6 首，1916（作者自己英譯）', zh: '如果你因為錯過太陽而流淚，你也會錯過群星。', bg: '泰戈爾用很短的句子說：一直為失去的東西難過，就會看不見眼前還有的美好。', w: [['shed tears', '流淚'], ['miss', '錯過；想念']] },
   { q: 'Men are disturbed not by things, but by the views which they take of things.', who: 'Epictetus', src: '《手冊》第 5 節，約西元 125 年（T. W. Higginson 1865 年英譯）', zh: '讓人不安的不是事情本身，而是人對事情的看法。', bg: '當過奴隸的斯多噶哲學家愛比克泰德教學生：發生什麼事我們管不了，但怎麼看待它是自己可以決定的。', w: [['disturb', '使不安'], ['view', '看法']] },
   { q: 'Heaven does not create one person above another, nor one person below another.', who: 'Fukuzawa Yukichi（福澤諭吉）', src: '《勸學》（学問のすゝめ）初編，1872；日文原文「天は人の上に人を造らず人の下に人を造らずと言えり」，英文為本 App 自譯', zh: '天不在人之上造人，也不在人之下造人。', bg: '明治時代的教育家福澤諭吉用這句話開頭，接著說：人生來平等，後來的差別來自有沒有學問，所以要努力學習。', w: [['create', '創造'], ['above / below', '在……之上／之下']] },
+  { q: 'He who knows other men is discerning; he who knows himself is intelligent.', who: 'Laozi（老子）', src: '《道德經》第 33 章（James Legge 1891 年英譯）；原文「知人者智，自知者明」', zh: '了解別人是聰明，了解自己才是真正的明白。', bg: '老子認為看懂別人不難，難的是誠實面對自己；同一章還說「勝人者有力，自勝者強」。', w: [['discerning', '有洞察力的'], ['intelligent', '明智的']] },
+  { q: 'I do not wish them to have power over men; but over themselves.', who: 'Mary Wollstonecraft', src: '《女權辯護》第 4 章，1792', zh: '我不希望她們擁有支配男人的權力，而是能夠支配自己。', bg: '沃斯通克拉夫特主張女性受教育，不是為了跟男人爭權，而是讓女性能用理性做自己的主人。', w: [['wish', '希望'], ['power over', '支配……的權力']] },
+  { q: 'It is better to be a human being dissatisfied than a pig satisfied; better to be Socrates dissatisfied than a fool satisfied.', who: 'John Stuart Mill', src: '《效益主義》第 2 章，1863', zh: '做一個不滿足的人，勝過做一隻滿足的豬；做不滿足的蘇格拉底，勝過做滿足的傻瓜。', bg: '彌爾回應「效益主義只追求快樂，跟豬沒兩樣」的批評，說明快樂有高低之分，思考和求知的快樂比較高。', w: [['dissatisfied', '不滿足的'], ['satisfied', '滿足的']] },
 ];
 
 const todayIdx = (skip = 0) => {
@@ -147,6 +150,7 @@ const COUNTRY = {
   'Marcus Aurelius': '古羅馬', 'Confucius': '中國', 'Julius Caesar': '古羅馬', 'Pericles': '古希臘', 'Charles Darwin': '英國', 'Walt Whitman': '美國', 'John Milton': '英國', 'Jean-Jacques Rousseau': '法國（日內瓦出生）', 'Adam Smith': '英國（蘇格蘭）', 'Voltaire': '法國', 'Herman Melville': '美國', '《古蘭經》': '阿拉伯', 'Michael Faraday': '英國', 'Thomas Hobbes': '英國', 'Aristotle': '古希臘', '普塔霍特普（Ptah-hotep）': '古埃及', '《薄伽梵歌》': '印度', '老子': '中國', '莊子': '中國', '新渡戶稻造（引一位武士的話）': '日本', 'Francis Bacon': '英國', 'Hippocrates': '古希臘', 'Alexandre Dumas': '法國', 'Baruch Spinoza': '荷蘭', 'David Hume': '英國（蘇格蘭）', 'John Stuart Mill': '英國', 'Seneca': '古羅馬', 'Socrates': '古希臘', 'René Descartes': '法國',
   'Leo Tolstoy': '俄國', 'Fyodor Dostoevsky': '俄國', 'Anton Chekhov': '俄國',
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
+  'Laozi（老子）': '中國', 'Mary Wollstonecraft': '英國', 'John Stuart Mill': '英國',
   'Epictetus': '古羅馬', 'Fukuzawa Yukichi（福澤諭吉）': '日本',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',
   'Swami Vivekananda': '印度', '佛陀（《法句經》）': '印度', '《奧義書》': '印度', 'Michel de Montaigne': '法國', 'Rabindranath Tagore': '印度', 'Kahlil Gibran': '黎巴嫩',

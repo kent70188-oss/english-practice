@@ -859,3 +859,36 @@ TIP: 很多歐洲諺語都跟英文、中文有對應，背的時候三個一起
 Q: 「鴨子聽雷」對應的英文說法是？ || *It's all Greek to me. || Practice makes perfect. || Slow and steady wins the race. || 德文說「我只聽懂火車站」。
 Q: Little by little, the bird builds its nest. 意思是？ || *慢慢累積就能完成 || 鳥很會蓋房子 || 不要太早起床 || 中文可以對照「積少成多」。
 Q: Easier said than done. 對應的義大利諺語直譯是？ || *Between saying and doing, there's the sea. || Who goes slowly goes far. || Appetite comes with eating. || 說和做之間隔著一片海。
+=== fresh-start-idioms|重新開始的慣用語|🌱|初中級
+新年快到了，很多人想「重新開始」。英文有好幾個跟重新出發有關的說法，每個背後都有小故事。
+
+## turn over a new leaf
+意思是改過自新、重新開始。leaf 在這裡是書的「一頁」，翻到新的一頁就是重新開始；十六世紀就有人這樣說。中文可以對照「改過自新」「重新做人」。
+> This year I'm going to turn over a new leaf and save money. || 今年我要重新開始，好好存錢。
+
+## a clean slate
+意思是過去一筆勾銷、從頭開始。以前學生用石板（slate）寫字，擦乾淨就能重寫；店家也會在石板上記帳。中文可以對照「一筆勾銷」。
+> The new job gave me a clean slate. || 這份新工作讓我能重新開始。
+
+## start from scratch
+意思是從零開始、從頭做起。一般認為 scratch 是比賽時在地上畫的起跑線，從那條線出發的人沒有任何讓步優勢；確切來源說法不一。中文可以對照「從零開始」。
+> My laptop crashed, so I had to write the essay from scratch. || 我的筆電當機，只好從頭寫報告。
+
+## back to square one
+意思是回到原點、前功盡棄。來源說法不一，有人說來自早期英國足球廣播把球場畫成格子，也有人說來自桌遊。中文可以對照「回到原點」「白忙一場」。
+> The landlord said no, so we're back to square one. || 房東不答應，我們又回到原點了。
+
+## out with the old, in with the new
+意思是除舊布新，常在新年時說。中文可以對照「除舊布新」。
+> I threw away all my old notes—out with the old, in with the new! || 我把舊筆記都丟了，除舊布新！
+
+## a new lease of life
+意思是重新充滿活力、起死回生；美式說 a new lease on life。lease 是租約，好像生命又續約了一次。中文可以對照「重獲新生」。
+> The holiday gave me a new lease of life. || 這趟假期讓我重新充滿活力。
+
+!: turn over a new leaf 的 leaf 是「書頁」不是「葉子」；back to square one 是負面的，表示努力白費，不要拿來形容開心的新開始。
+
+TIP: 這幾句很適合放在新年新希望裡用：This year I'll turn over a new leaf and start my English from scratch.
+Q: 「改過自新」的英文說法是？ || *turn over a new leaf || turn a new tree || change a new page || leaf 在這裡指書頁。
+Q: 申請被拒，要整個重來，可以說？ || *We're back to square one. || We're on a clean slate. || We have a new lease of life. || 回到原點用 back to square one。
+Q: start from scratch 的意思是？ || *從零開始 || 抓癢 || 小心開始 || scratch 一般認為指起跑線。

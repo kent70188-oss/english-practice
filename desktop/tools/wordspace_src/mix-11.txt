@@ -1,0 +1,399 @@
+@ ashamed
+deck daily-talk
+pos adj.
+uk əˈʃeɪmd
+us əˈʃeɪmd
+zh 感到羞愧的、不好意思的
+en feeling bad because you have done something wrong or embarrassing
+pre a- | 古英文加強字首
+root sham | 古英文 scamu「羞恥」
+suf -ed | 形容詞字尾
+ety 來自古英文 āscamod，是 shame（羞恥）的過去分詞；同源 shame、shameless。
+mem a（加強）＋shame（羞恥）＋-ed＝覺得很羞恥；be ashamed of＋事情／人。
+col be ashamed of | 對……感到羞愧
+col feel ashamed | 覺得慚愧
+col nothing to be ashamed of | 沒什麼好丟臉的
+syn embarrassed; guilty
+ant proud
+ex I'm {ashamed} that I forgot her birthday. | 我忘了她的生日，覺得很慚愧。 | 日常：道歉
+ex Making mistakes in English is nothing to be {ashamed} of. | 說英文犯錯沒什麼好丟臉的。 | 學習：鼓勵
+
+@ jealous
+deck daily-talk
+pos adj.
+uk ˈdʒeləs
+us ˈdʒeləs
+zh 嫉妒的、羨慕的；吃醋的
+en unhappy because someone has something you want; worried that someone you love likes another person
+pre —
+root zel | 希臘文 zēlos「熱情、競爭」
+suf -ous | 形容詞字尾
+ety 經古法文 gelos 來自晚期拉丁文 zelosus，源自希臘文 zēlos；同源字 zeal（熱忱）、zealous。
+mem 口語 I'm so jealous!＝好羨慕喔（玩笑口吻）；jealous of＋人；jealousy＝嫉妒。
+col jealous of | 嫉妒……
+col get jealous | 吃醋
+col I'm so jealous | 好羨慕
+syn envious
+ant content
+ex You're going to Bali? I'm so {jealous}! | 你要去峇里島？好羨慕喔！ | 日常：聊天
+ex He gets {jealous} when she talks to other guys. | 她跟別的男生講話，他就會吃醋。 | 日常：感情
+
+@ grumpy
+deck daily-talk
+pos adj.
+uk ˈɡrʌmpi
+us ˈɡrʌmpi
+zh 脾氣不好的、愛發牢騷的
+en easily annoyed and in a bad mood
+pre —
+root grump | 不滿的咕噥聲
+suf -y | 形容詞字尾
+ety 十八世紀出現，grump 可能是模仿抱怨聲的擬聲字，來源不確定。
+mem grumpy in the morning＝早上起床氣；a grumpy old man＝脾氣暴躁的老人。
+col grumpy in the morning | 有起床氣
+col a grumpy customer | 難搞的客人
+col feel grumpy | 心情不好
+syn bad-tempered; cranky
+ant cheerful
+ex Don't talk to me before coffee—I'm {grumpy} in the morning. | 喝咖啡前別跟我說話，我早上有起床氣。 | 日常：分租
+ex A {grumpy} customer complained about the wait. | 一位心情不好的客人抱怨等太久。 | 工作：咖啡店
+
+@ reckon
+deck daily-talk
+pos v.
+uk ˈrekən
+us ˈrekən
+zh 認為、覺得；估計
+en to think or believe; to calculate roughly
+pre —
+root —
+suf —
+ety 古英文 gerecenian（說明、計算），本土日耳曼字，不拆字根。
+mem 澳洲人超常用：I reckon…＝我覺得……；What do you reckon?＝你覺得呢？
+col I reckon | 我覺得
+col what do you reckon | 你覺得呢
+col reckon on | 指望
+syn think; suppose
+ant —
+ex I {reckon} it's going to rain today. | 我覺得今天會下雨。 | 澳洲：口語
+ex What do you {reckon}? Should we go? | 你覺得呢？我們要去嗎？ | 澳洲：口語
+
+@ casual
+deck daily-life
+pos adj./n.
+uk ˈkæʒuəl
+us ˈkæʒuəl
+zh 臨時的；輕鬆隨意的；臨時工
+en not regular or permanent; relaxed and informal; a worker without a fixed contract
+pre —
+root cas | 拉丁文 casus「發生、偶然」
+suf -ual | 形容詞字尾
+ety 經古法文來自拉丁文 casualis，源自 casus（落下、偶然）；同源字 case、casualty。
+mem 澳洲打工常見 casual job＝臨時工（沒有固定時數，但有 casual loading 加給）；casual clothes＝便服。
+col casual job | 臨時工作
+col casual loading | 臨時工加給
+col smart casual | 商務休閒
+syn temporary; relaxed
+ant permanent; formal
+ex I'm employed as a {casual}, so my hours change every week. | 我是臨時工，每週時數都不一樣。 | 工作：打工
+ex The dress code is smart {casual}. | 服裝規定是商務休閒。 | 工作：面試
+
+@ lease
+deck daily-life
+pos n./v.
+uk liːs
+us liːs
+zh 租約；出租、租用
+en a legal agreement to rent a place for a period of time; to rent something
+pre —
+root lax | 拉丁文 laxare「放開」
+suf —
+ety 經古法文 lais 來自拉丁文 laxare（鬆開、放出）；同源字 release、relax。
+mem sign a lease＝簽租約；break a lease＝提前解約（通常要付違約金）；end of lease＝租約到期。
+col sign a lease | 簽租約
+col break the lease | 提前解約
+col a six-month lease | 六個月的租約
+syn tenancy agreement; rent
+ant —
+ex We signed a six-month {lease}. | 我們簽了六個月的租約。 | 生活：租屋
+ex If you break the {lease}, you may have to pay a fee. | 提前解約可能要付違約金。 | 生活：權益
+
+@ reimburse
+deck daily-life
+pos v.
+uk ˌriːɪmˈbɜːs
+us ˌriːɪmˈbɝːs
+zh 報銷、償還（費用）
+en to pay back money that someone has spent
+pre re- | 再、回
+root burs | 中古拉丁文 bursa「錢包」
+suf —
+ety 由 re-（回）＋古字 imburse（放進錢包）構成，bursa 來自希臘文 byrsa（皮革）；同源字 purse、bursar。
+mem re（回）＋im（進）＋burs（錢包）＝把錢放回你的錢包；名詞 reimbursement。
+col reimburse costs | 報銷費用
+col be reimbursed for | 獲得……的補償
+col fully reimbursed | 全額報銷
+syn refund; repay
+ant charge
+ex The company will {reimburse} your travel costs. | 公司會報銷你的交通費。 | 工作：福利
+ex Keep your receipts so you can be {reimbursed}. | 收據留著才能報帳。 | 工作：出差
+
+@ measure
+deck academic-method
+pos v./n.
+uk ˈmeʒə
+us ˈmeʒər
+zh 測量；措施；尺度
+en to find the size or amount of something; an action taken to deal with a problem
+pre —
+root mens | 拉丁文 mensura「量度」
+suf -ure | 名詞字尾
+ety 經古法文 mesure 來自拉丁文 mensura，源自 metiri（量）；同源字 dimension、immense。
+mem measure the effect＝衡量效果；safety measures＝安全措施；take measures＝採取措施。
+col measure the impact | 衡量影響
+col safety measures | 安全措施
+col take measures | 採取措施
+syn assess; step
+ant —
+ex How do you {measure} success in this job? | 你怎麼衡量這份工作做得好不好？ | 工作：面試
+ex The council took {measures} to stop flooding. | 市政府採取措施防止淹水。 | 新聞：地方
+
+@ trial
+deck academic-method
+pos n.
+uk ˈtraɪəl
+us ˈtraɪəl
+zh 試驗；審判；試用
+en a test of how well something works; a legal process in court; a period of trying something
+pre —
+root tri | 古法文 trier「試、挑選」
+suf -al | 名詞字尾
+ety 由 try（來自古法文 trier）加 -al 構成；跟數字 tri-（三）無關，不要混。
+mem clinical trial＝臨床試驗；trial shift＝試做班（澳洲找工作常見）；on trial＝受審中。
+col clinical trial | 臨床試驗
+col trial shift | 試做班
+col free trial | 免費試用
+syn test; experiment
+ant —
+ex The new drug is still in clinical {trials}. | 這種新藥還在臨床試驗階段。 | 新聞：醫療
+ex They asked me to do a two-hour {trial} shift. | 他們請我先試做兩小時。 | 工作：求職
+
+@ questionnaire
+deck academic-method
+pos n.
+uk ˌkwestʃəˈneə
+us ˌkwestʃəˈner
+zh 問卷
+en a written list of questions used to collect information from people
+pre —
+root quest | 拉丁文 quaerere「問、尋找」
+suf -naire | 法文名詞字尾
+ety 十九世紀借自法文 questionnaire，由 question 構成；同源字 quest、inquire。
+mem fill in a questionnaire＝填問卷；a short questionnaire＝簡短的問卷。
+col fill in a questionnaire | 填問卷
+col an online questionnaire | 線上問卷
+col design a questionnaire | 設計問卷
+syn survey; form
+ant —
+ex Please fill in this short {questionnaire} about our service. | 請填寫這份關於我們服務的簡短問卷。 | 生活：顧客回饋
+ex We sent the {questionnaire} to two hundred students. | 我們把問卷寄給兩百個學生。 | 研究：方法
+
+@ peer
+deck academic-method
+pos n./v.
+uk pɪə
+us pɪr
+zh 同儕、同輩；仔細看
+en a person of the same age or status; to look closely at something
+pre —
+root par | 拉丁文 par「相等」
+suf —
+ety 名詞經古法文 per 來自拉丁文 par（相等）；動詞「凝視」來源不確定，可能是另一個字。
+mem peer review＝同儕審查（學術論文）；peer pressure＝同儕壓力；peer at＝瞇著眼看。
+col peer review | 同儕審查
+col peer pressure | 同儕壓力
+col peer at | 仔細看
+syn equal; colleague
+ant —
+ex The study has not been {peer} reviewed yet. | 這項研究還沒經過同儕審查。 | 研究：學術
+ex She {peered} at the small print on the contract. | 她瞇著眼看合約上的小字。 | 生活：簽約
+
+@ biased
+deck academic-argue
+pos adj.
+uk ˈbaɪəst
+us ˈbaɪəst
+zh 有偏見的、偏頗的
+en unfairly preferring one person or side over another
+pre —
+root —
+suf -ed | 形容詞字尾
+ety 由 bias（來自古法文 biais「斜的」）加 -ed；bias 原指斜線，比喻「看法歪了一邊」。來源再往前不確定。
+mem biased against＝對……有偏見；a biased sample＝有偏誤的樣本；unbiased＝公正的。
+col biased against | 對……有偏見
+col a biased report | 偏頗的報導
+col a biased sample | 有偏誤的樣本
+syn prejudiced; one-sided
+ant fair; neutral
+ex The survey was {biased} because it only asked young people. | 這份調查有偏誤，因為只問了年輕人。 | 研究：方法
+ex Try to read news from sources that aren't {biased}. | 盡量看立場不偏頗的新聞來源。 | 日常：媒體
+
+@ rebut
+deck academic-argue
+pos v.
+uk rɪˈbʌt
+us rɪˈbʌt
+zh 反駁、駁斥
+en to argue that a statement or claim is not true
+pre re- | 回、反
+root but | 古法文 boter「推、撞」
+suf —
+ety 經古法文 reboter（推回去）而來；同源字 butt（撞）、button。名詞 rebuttal。
+mem rebut a claim＝反駁說法；rebuttal＝反駁、答辯。
+col rebut a claim | 反駁說法
+col rebut an argument | 駁斥論點
+col in rebuttal | 作為反駁
+syn refute; counter
+ant accept
+ex The minister {rebutted} the claims in a press conference. | 部長在記者會上反駁那些說法。 | 新聞：政治
+ex In your essay, {rebut} the other side's strongest point. | 在文章裡要反駁對方最有力的論點。 | 學習：寫作
+
+@ anecdote
+deck academic-argue
+pos n.
+uk ˈænɪkdəʊt
+us ˈænɪkdoʊt
+zh 軼事、小故事；個人經驗（不算證據）
+en a short interesting story about a real event; a personal story used as evidence
+pre an- | 希臘文「不」
+root dot | 希臘文 didonai「給」
+suf —
+ety 來自希臘文 anekdota（沒有發表過的東西）：an-（不）＋ek（出）＋dotos（給出）。
+mem anecdotal evidence＝個人經驗、不夠科學的證據；tell an anecdote＝說個小故事。
+col a funny anecdote | 有趣的小故事
+col anecdotal evidence | 個人經驗的說法
+col share an anecdote | 分享一段軼事
+syn story; tale
+ant —
+ex He told a funny {anecdote} about his first day in Sydney. | 他說了一個剛到雪梨第一天的趣事。 | 日常：聊天
+ex That's just an {anecdote}, not real evidence. | 那只是個人經驗，不是真正的證據。 | 討論：辯論
+
+@ stagnant
+deck academic-data
+pos adj.
+uk ˈstæɡnənt
+us ˈstæɡnənt
+zh 停滯的；（水）不流動的
+en not growing or changing; (of water) not flowing and often smelly
+pre —
+root stagn | 拉丁文 stagnum「池塘」
+suf -ant | 形容詞字尾
+ety 來自拉丁文 stagnare（形成死水），源自 stagnum（池塘）；同源字 stagnation（停滯）。
+mem stagnant wages＝薪資停滯；stagnant water＝死水（容易孳生蚊子）。
+col stagnant wages | 薪資停滯
+col a stagnant economy | 停滯的經濟
+col stagnant water | 死水
+syn static; still
+ant growing
+ex Wages have been {stagnant} for years. | 薪水好幾年都沒漲。 | 新聞：經濟
+ex Empty any {stagnant} water to stop mosquitoes. | 把積水倒掉，避免蚊子孳生。 | 生活：居家
+
+@ surplus
+deck academic-data
+pos n./adj.
+uk ˈsɜːpləs
+us ˈsɝːpləs
+zh 剩餘、盈餘；過剩的
+en an amount that is more than what is needed; more income than spending
+pre sur- | 法文「超過」
+root plus | 拉丁文「更多」
+suf —
+ety 經古法文來自中古拉丁文 superplus（超過更多）；同源字 plus、plural。反義 deficit（赤字）。
+mem budget surplus＝預算盈餘；trade surplus＝貿易順差；surplus stock＝庫存過剩。
+col budget surplus | 預算盈餘
+col trade surplus | 貿易順差
+col surplus food | 多出來的食物
+syn excess; extra
+ant deficit; shortage
+ex The government announced a budget {surplus}. | 政府宣布預算出現盈餘。 | 新聞：財經
+ex The café gives {surplus} food to a local charity. | 這家咖啡店把多出來的食物捐給當地慈善團體。 | 生活：社區
+
+@ slump
+deck academic-data
+pos n./v.
+uk slʌmp
+us slʌmp
+zh 暴跌、不景氣；癱坐
+en a sudden fall in prices or sales; to fall suddenly; to sit down heavily
+pre —
+root —
+suf —
+ety 十七世紀出現，可能是模仿東西掉進泥巴的擬聲字，來源不確定。
+mem a slump in sales＝銷售下滑；economic slump＝經濟衰退；slump into a chair＝癱坐在椅子上。
+col a slump in sales | 銷售下滑
+col house prices slumped | 房價暴跌
+col slump on the couch | 癱在沙發上
+syn drop; decline
+ant boom; surge
+ex Sales {slumped} after the price rise. | 漲價後銷量大跌。 | 工作：報告
+ex After work, I just {slumped} on the couch. | 下班後我就癱在沙發上。 | 日常：疲累
+
+@ spike
+deck academic-data
+pos n./v.
+uk spaɪk
+us spaɪk
+zh 激增、突然上升；尖釘
+en a sudden large increase; a thin pointed object
+pre —
+root —
+suf —
+ety 來自中古英文 spik（尖釘），可能跟拉丁文 spica（穗）有關，說法不一。
+mem a spike in prices＝價格突然飆升；spike in demand＝需求激增；spiked drink＝被下藥的飲料。
+col a spike in cases | 病例激增
+col prices spiked | 價格飆升
+col a sharp spike | 急遽上升
+syn surge; jump
+ant drop
+ex There was a {spike} in petrol prices before the long weekend. | 連假前油價突然大漲。 | 澳洲：生活
+ex Never leave your drink alone—it could be {spiked}. | 別讓你的飲料離開視線，可能被下藥。 | 生活：安全
+
+@ bushfire
+deck news
+pos n.
+uk ˈbʊʃfaɪə
+us ˈbʊʃfaɪər
+zh 叢林大火
+en a large fire in the countryside, especially in Australia
+pre —
+root —
+suf —
+ety 複合字：bush（澳洲指野外、灌木林）＋fire，不拆字根；美國多說 wildfire。
+mem bushfire season＝叢林火災季（澳洲夏天）；total fire ban＝全面禁火令；evacuate＝撤離。
+col bushfire season | 叢林火災季
+col a bushfire warning | 大火警報
+col total fire ban | 全面禁火
+syn wildfire
+ant —
+ex There's a total fire ban today because of the {bushfire} risk. | 因為叢林火災風險高，今天全面禁火。 | 澳洲：安全
+ex Thousands of homes were lost in the {bushfires}. | 有好幾千棟房子在叢林大火中燒毀。 | 新聞：災害
+
+@ treaty
+deck news
+pos n.
+uk ˈtriːti
+us ˈtriːti
+zh 條約
+en a formal written agreement between countries
+pre —
+root tract | 拉丁文 tractare「處理」
+suf -y | 名詞字尾
+ety 經古法文 traité 來自拉丁文 tractatus（處理、商議）；同源字 treat、tract。
+mem sign a treaty＝簽條約；peace treaty＝和約；澳洲原住民議題也常討論 treaty。
+col sign a treaty | 簽條約
+col a peace treaty | 和平條約
+col break a treaty | 違反條約
+syn agreement; pact
+ant —
+ex The two countries signed a peace {treaty}. | 兩國簽了和平條約。 | 新聞：國際
+ex Some states are discussing a {treaty} with Aboriginal people. | 有些州在討論和原住民簽訂條約。 | 新聞：澳洲

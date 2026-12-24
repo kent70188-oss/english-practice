@@ -1351,3 +1351,36 @@ TIP: 聖誕節當天很多超市、店家都不開，記得前一天把東西買
 Q: 朋友說 Merry Christmas! 你可以回？ || *Same to you! || Yes, I am. || No worries. || Same to you! 和 You too! 都是回祝福的說法。
 Q: 「我可以帶什麼？」 || *What can I bring? || What can I take you? || What do I bring it? || 去別人家作客時常問的一句。
 Q: penalty rates 是什麼？ || *假日或週末上班的加給 || 交通罰款 || 退休金 || 國定假日上班通常有加給。
+=== new-year-oz|跨年夜和新年新希望|🎆|初級
+澳洲的跨年（New Year's Eve）在夏天，雪梨港的煙火全世界最早播出之一，很多人一大早就去海邊卡位。這課整理跨年前後最常說的話，還有怎麼聊「新年新希望」。
+
+## 問跨年計畫
+> What are you doing for New Year's Eve? || 你跨年要做什麼？
+> We're going to watch the fireworks at the harbour. || 我們要去港邊看煙火。
+> I'm just staying in this year. || 我今年就待在家裡。
+澳洲人常把 New Year's Eve 簡稱 NYE；stay in 是「待在家不出門」，go out 是「出去玩」。
+
+## 倒數和祝福
+> Ten, nine, eight… Happy New Year! || 十、九、八……新年快樂！
+> All the best for the new year. || 祝新年一切順利。
+> Here's to a great year! || 敬美好的一年！
+Here's to… 是舉杯時說的話，後面接你要祝福的事，例如 Here's to us!
+
+## 新年新希望
+> Did you make any New Year's resolutions? || 你有訂新年新希望嗎？
+> My resolution is to speak more English every day. || 我的新希望是每天多說英文。
+> I gave up on my resolutions by February. || 我到二月就放棄新年新希望了。
+resolution 是「決心」，make a resolution＝訂下決心；stick to it＝堅持下去。
+
+## 上班和放假
+> Are you working on New Year's Day? || 你元旦要上班嗎？
+> The trains run all night on New Year's Eve. || 跨年夜火車整晚都有開。
+> Everything's closed on the first. || 一號大家都休息。
+跨年夜雪梨、墨爾本的大眾運輸通常會加開班次，但人非常多，記得先查好回家的路線。
+
+!: 澳洲很多地方在跨年夜有「禁酒區」（alcohol-free zone），在公共場所喝酒可能會被罰款或沒收，出門前先查清楚。另外 resolution 在電腦上是「解析度」，不要聽到就以為在聊螢幕。
+
+TIP: 如果想去雪梨港看煙火，熱門地點常常要提早好幾個小時入場，有些區域要買票，記得帶水、防曬和充電器。
+Q: 「你跨年要做什麼？」 || *What are you doing for New Year's Eve? || What do you make on New Year's Eve? || How is your New Year's Eve doing? || 問計畫用現在進行式表示未來。
+Q: stay in 的意思是？ || *待在家不出門 || 住在裡面 || 留下來加班 || stay in＝在家，go out＝出去。
+Q: 舉杯祝福時可以說？ || *Here's to a great year! || There's a great year! || Here is great year! || Here's to… 是敬酒的說法。

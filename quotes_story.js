@@ -628,6 +628,21 @@ export const STORIES = {
     ['It opens with this famous line about equality, but then explains that people become different because some study and others do not.', '文章用這句講平等的名言開頭，接著說明：人後來會不一樣，是因為有人學習、有人不學習。'],
     ['The series sold millions of copies and helped many Japanese people believe that learning could change their lives.', '這系列賣了好幾百萬本，讓很多日本人相信學習可以改變人生。'],
   ] },
+  'He who knows other men is discerning': { book: 'tao-te-ching', s: [
+    ['Laozi is the traditional author of the Tao Te Ching, a short Chinese book written more than two thousand years ago.', '傳統上認為老子是《道德經》的作者，這本中國短書寫成於兩千多年前。'],
+    ['Chapter 33 compares knowing others with knowing yourself, and winning over others with winning over yourself.', '第 33 章拿「了解別人」和「了解自己」、「戰勝別人」和「戰勝自己」做對比。'],
+    ['In 1891 the Scottish scholar James Legge translated the whole book into English.', '1891 年，蘇格蘭學者理雅各把整本書譯成英文。'],
+  ] },
+  'I do not wish them to have power over men': { book: 'vindication', s: [
+    ['Mary Wollstonecraft was an English writer who lived in London in the late 1700s.', '沃斯通克拉夫特是十八世紀末住在倫敦的英國作家。'],
+    ['In 1792 she wrote A Vindication of the Rights of Woman, saying girls should get the same education as boys.', '1792 年她寫了《女權辯護》，主張女孩應該受到和男孩一樣的教育。'],
+    ['Some people feared educated women would try to control men. She answered that she only wanted women to control their own lives.', '有人擔心受過教育的女人會想控制男人，她回答：她只希望女人能掌握自己的人生。'],
+  ] },
+  'It is better to be a human being dissatisfied': { book: 'utilitarianism', s: [
+    ['John Stuart Mill was a British philosopher and politician in the 1800s.', '彌爾是十九世紀的英國哲學家和政治人物。'],
+    ['Critics said his idea of "the greatest happiness" was only good enough for pigs.', '批評者說他「最大幸福」的想法只配給豬。'],
+    ['In Utilitarianism (1863), he replied that some pleasures, like thinking and learning, are higher than others.', '他在 1863 年的《效益主義》裡回答：有些快樂，像思考和求知，比其他快樂更高級。'],
+  ] },
 };
 
 export const storyOf = (q) => {

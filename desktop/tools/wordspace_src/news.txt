@@ -1,4 +1,14 @@
 # 每日時事表達：每則一段。內容要查證過（寫來源和日期），說明和例句自己寫，不照抄新聞原文；立場中立。
+date 2026-12-22
+topic 美國聖誕週暴風雪，數百萬旅客受影響
+src WDBJ7／KY3（Gray 電視台新聞），2026-12-21～22
+exp flash flood warning | 山洪（暴洪）警報
+note flash flood 是短時間大雨造成的「暴洪、山洪」，水來得非常快；warning 是「警報」，比 watch（注意、可能發生）更嚴重。新聞常說 threaten millions of travelers（威脅數百萬旅客），blizzard 是「暴風雪」。在澳洲夏天的雷雨季也常聽到 flash flooding。
+ex Don't drive through the water—there's a {flash flood warning} for this area. | 別開車涉水，這一區發布了暴洪警報。
+s A storm in Christmas week is threatening millions of travelers in the US. | 聖誕週的一場暴風雨正威脅美國數百萬旅客。
+s Some areas could see blizzard conditions, while others face flash flood warnings. | 有些地區可能出現暴風雪，有些地區則發布了暴洪警報。
+s Travelers should check their flights and road conditions before they leave. | 旅客出發前最好先查詢班機和路況。
+
 date 2026-12-21
 topic 美國參議院休會，國防授權法案沒能過關
 src WTOC（轉述 Associated Press 報導），2026-12-21

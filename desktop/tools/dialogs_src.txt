@@ -718,3 +718,19 @@ O: Of course. The fitting rooms are just over there. || 當然，試衣間就在
 R: *Thanks. It fits well—I'll take the navy one. || 謝謝，很合身，我就換深藍色的。 || OK. || It's fine I guess, whatever. || 說清楚決定，店員才知道怎麼處理。
 O: Great. Here's your new jacket. Happy holidays! || 好的，這是你的新外套，佳節愉快！
 R: *Thanks so much for your help. Happy holidays! || 非常謝謝你的幫忙，佳節愉快！ || Bye. || Merry Christmas, I mean Boxing Day. || 回同樣的祝福就好；Happy holidays 在節日期間很通用。
+
+=== table-booking|打電話訂位（跨年晚餐）|📞|餐廳 Liam
+你想訂跨年夜的晚餐，打電話到一家海邊的餐廳。
+
+O: Good afternoon, Harbour Kitchen, Liam speaking. || 午安，這裡是 Harbour Kitchen，我是 Liam。
+R: *Hi Liam. I'd like to book a table for New Year's Eve, please. || 你好，Liam，我想訂跨年夜的位子。 || Give me a table. || Is this a restaurant? || 先說清楚你要訂位和日期。
+O: Sure. How many people, and what time? || 好的，幾位、幾點？
+R: *There'll be four of us, around seven if possible. || 我們四個人，可以的話大約七點。 || Four. Seven. || Many people, night time. || 一次講清楚人數和時間，加 if possible 比較客氣。
+O: Seven is fully booked, I'm afraid. I can do six-thirty or eight-fifteen. || 七點恐怕滿了，六點半或八點十五可以。
+R: *Six-thirty works for us. || 六點半我們可以。 || No, I want seven. || Whatever. || 客滿時從對方給的選項中選一個，用 … works for us 很自然。
+O: Great. Just so you know, on New Year's Eve we only do a set menu, and there's a deposit of twenty dollars per person. || 好的，先跟您說明，跨年夜我們只供應套餐，每人要先付二十元訂金。
+R: *That's fine. Is the deposit refundable if we cancel? || 沒問題。如果取消，訂金可以退嗎？ || Why do I pay? || OK, no questions. || 付訂金前先問退款規定，避免之後有爭議。
+O: Yes, if you cancel at least forty-eight hours before. Can I get a name and number? || 可以，只要提前至少四十八小時取消。可以給我您的名字和電話嗎？
+R: *Sure, it's Chen, C-H-E-N, and my number is 0412 345 678. || 好的，我姓陳，C-H-E-N，電話是 0412 345 678。 || My name is hard. || You can call me later. || 姓氏要拼出來，電話要慢慢唸，對方才記得對。
+O: Perfect. We'll send you a text to confirm. See you on the thirty-first! || 好的，我們會傳簡訊跟您確認。三十一號見！
+R: *Thanks so much. See you then! || 非常謝謝，到時見！ || Bye. || OK, send it. || 最後道謝並回應 See you then 就可以。
