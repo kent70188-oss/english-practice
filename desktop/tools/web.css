@@ -101,13 +101,16 @@ html.web [data-pod="add"], html.web [data-pod="refresh"], html.web .pod-dl:empty
 /* 閱讀：往下滑時上面的標題列、按鈕和所有浮在文章上的東西都收起來，往上滑再出現 */
 @media (max-width: 760px) {
   #read-body .rd-bar { transition: transform .25s ease; }
+  .rd-bar .vid-ctl { gap: 6px; }
+  .rd-bar .rd-tool { flex: 1 1 52px; padding: 8px 2px; white-space: nowrap; }
+  .rd-bar .rd-tool:is([data-bkzh], [data-rzh], [data-bkredo]) { flex-basis: 70px; }
   body.nav-hidden #read-body .rd-bar { transform: translateY(calc(-100% - var(--rd-top, 0px) - 2px)); }
   body.rd-full .appbar { position: absolute; top: 0; left: 0; right: 0; box-sizing: border-box; transition: transform .25s ease; }
   body.rd-full.nav-hidden .appbar { transform: translateY(-101%); }
   body.rd-full .main { --rd-top: max(var(--appbar-h, 0px), var(--np-pad, 0px)); padding-top: 0 !important; padding-bottom: 0; }
   /* 用空白塊留位置，不用 padding：黏在上面的按鈕列會把 padding 多算一次 */
   body.rd-full #view-read::before { content: ''; display: block; height: var(--rd-top); }
-  body.rd-full #view-read { padding-top: 0; scroll-padding-top: calc(var(--rd-top) + 100px); }
+  body.rd-full #view-read { padding-top: 0; padding-left: 18px; padding-right: 18px; scroll-padding-top: calc(var(--rd-top) + 100px); }
   body.rd-full #read-body .rd-bar { top: var(--rd-top); padding-top: 6px; }
   /* 手機最上面的時間、電量底下墊一條底色，文章不會跟它疊在一起 */
   body.rd-full::before { content: ''; position: fixed; z-index: 19; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--layer); }

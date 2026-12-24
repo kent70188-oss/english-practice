@@ -1,5 +1,6 @@
 import { makeCloud } from './cloud.js';
-import { extraBreaks, cnQuotes } from './paras.js';
+import { extraBreaks, cnQuotes, pieces } from './paras.js';
+import { typeBtn, closeType } from './rdtype.js';
 import { pdfjsLib, needPdf } from './pdf.js';
 import { ready } from './bridge.js';
 import {
@@ -88,7 +89,7 @@ export function showTab(tab, { fromBack = false } = {}) {
   $('#to-top').classList.add('hidden');
   // 作答時隱藏左邊選單，整個版面只留考卷
   document.body.classList.toggle('exam-focus', tab === 'exam');
-  if (tab !== 'read') rdFull(false);  // 離開閱讀就結束閱讀全螢幕
+  if (tab !== 'read') { rdFull(false); closeType(); }  // 離開閱讀就結束閱讀全螢幕
   if (tab !== 'exam') setFull(false);
   if (tab === 'home') renderHome();
   if (tab === 'library') renderLibrary();
@@ -972,7 +973,7 @@ function renderArticle(box, f) {
     ${eps.length > 1 ? `<label class="rd-pick">${esc(f?.name || '文章')}<select class="pick" id="rd-pick" aria-label="換一篇文章">${eps.slice(0, Math.max(R.n || 15, cur + 1)).map((x, i) => `<option value="${i}" ${i === cur ? 'selected' : ''}>${esc(rTitleZh(x) || rTitle(x))}</option>`).join('')}</select></label>` : ''}
     <article class="rd-art"><h2>${esc(rTitle(ep))}</h2>${rTitleZh(ep) ? `<p class="muted">${esc(rTitleZh(ep))}</p>` : ''}
     <div class="rd-bar"><audio id="rd-audio" controls preload="auto" data-key="${esc(ep.audio)}" src="${esc(ep.audio)}"></audio>
-    <div class="vid-ctl">${rdFullBtns('data-rback')}${rdZhBtn('data-rzh', R.allZh)}<label class="au-rate">速度<select class="pick" id="rd-rate">${[0.75, 0.9, 1].map((r) => `<option value="${r}" ${r === (R.rate || 1) ? 'selected' : ''}>${r}×</option>`).join('')}</select></label></div></div>
+    <div class="vid-ctl">${rdFullBtns('data-rback')}${typeBtn()}${rdZhBtn('data-rzh', R.allZh)}<label class="au-rate">速度<select class="pick" id="rd-rate">${[0.75, 0.9, 1].map((r) => `<option value="${r}" ${r === (R.rate || 1) ? 'selected' : ''}>${r}×</option>`).join('')}</select></label></div></div>
     <div class="rd-text">${body}</div></article>`;
   const au = $('#rd-audio');
   if (R.pos) { const p = R.pos; au.addEventListener('loadedmetadata', () => (au.currentTime = p), { once: true }); }
@@ -1190,12 +1191,13 @@ function bkChapterPick(b, n) {
   return `<label class="rd-pick">跳到章節<select class="pick" id="bk-chpick" aria-label="跳到章節">${n ? '' : '<option value="">選一章…</option>'}${b.chapters.map((c) => `<option value="${c.n}" ${c.n === n ? 'selected' : ''}>${c.n}. ${esc(c.zh_title || c.title)}${isSeen(`bk:${b.id}:${c.n}`) ? '　✓' : at?.ch === c.n && at.pct ? `　讀到 ${at.pct}%` : ''}</option>`).join('')}</select></label>`;
 }
 // 閱讀的大按鈕：圖示在上、字在下，平均分滿一行
+const rdText = (s, cn) => pieces(s, cn).map(esc).join('<span class="rd-pb"></span><span class="rd-in"></span>');
 const rdBtn = (attr, ic, text, cls = '') => `<button class="rd-tool ${cls}" ${attr}><span class="ic">${icon(ic)}</span><span>${text}</span></button>`;
 const rdZhBtn = (attr, on) => rdBtn(`${attr} aria-pressed="${on}"`, 'words', on ? '收起中文' : '全部中文', on ? 'on' : '');
-const rdSay = (on) => `<span class="ic">${icon(on ? 'x' : 'speaker')}</span><span>${on ? '停止朗讀' : '從這裡朗讀'}</span>`;
+const rdSay = (on) => `<span class="ic">${icon(on ? 'x' : 'speaker')}</span><span>${on ? '停止' : '朗讀'}</span>`;
 // 閱讀全螢幕：打開文章或章節時預設放大到整個頁面（藏起選單、上面的選項），可以縮小
 function rdFullPref() { try { return localStorage.getItem('ep-rd-full') !== '0'; } catch { return true; } }
-function rdFull(on) { document.body.classList.toggle('rd-full', !!on); }
+function rdFull(on) { if (!(R.ep || BK.ch)) closeType(); document.body.classList.toggle('rd-full', !!on); }
 function rdFullBtns(back) {
   return rdBtn(back, 'back', '返回', 'rd-fullonly') + rdBtn(`data-rdfull aria-pressed="${rdFullPref()}"`, rdFullPref() ? 'shrink' : 'expand', rdFullPref() ? '縮小' : '全螢幕');
 }
@@ -1251,12 +1253,12 @@ async function renderBooks(box, chips) {
     const b = BK.book, c = BK.ch, d = BK.data;
     const cuts = d?.lines ? extraBreaks(d.lines) : null;
     const body = !d ? '<p class="muted">載入章節中…</p>' : d.error ? `<p class="muted">${esc(d.error)}</p>`
-      : d.lines.map((l, i) => !l.en ? `<span class="rd-s rd-cn" data-bs="${i}">${esc(cnQuotes(l.zh))}</span>${l.para || cuts.has(i) ? '<span class="rd-pb"></span>' : ''}` : `<span class="rd-s" data-bs="${i}">${esc(l.en)} </span>${BK.open[i] ? bkZhHtml(l, i) : ''}${l.para || cuts.has(i) ? '<span class="rd-pb"></span>' : ''}`).join('');
+      : d.lines.map((l, i) => !l.en ? `<span class="rd-s rd-cn" data-bs="${i}">${rdText(cnQuotes(l.zh), 1)}</span>${l.para || cuts.has(i) ? '<span class="rd-pb"></span>' : ''}` : `<span class="rd-s" data-bs="${i}">${rdText(l.en)} </span>${BK.open[i] ? bkZhHtml(l, i) : ''}${l.para || cuts.has(i) ? '<span class="rd-pb"></span>' : ''}`).join('');
     const prev = b.chapters.find((x) => x.n === c.n - 1), next = b.chapters.find((x) => x.n === c.n + 1);
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkhome>← 書目</button><button class="btn subtle bk-back" data-bkback>章節目錄</button></div>
       ${bkChapterPick(b, c.n)}
       <article class="rd-art"><h2>${esc(c.title)}</h2>${c.zh_title ? `<p class="muted">${esc(c.zh_title)}</p>` : ''}
-      <div class="rd-bar"><div class="vid-ctl">${rdFullBtns('data-bkback')}${d?.orig ? '' : rdZhBtn('data-bkzh', BK.allZh)}${b.my ? rdBtn('data-bkredo', 'refresh', '重翻這章') : ''}${d?.orig ? '' : `<button class="rd-tool play" data-bkread>${rdSay(BK.reading)}</button>`}</div></div>
+      <div class="rd-bar"><div class="vid-ctl">${rdFullBtns('data-bkback')}${typeBtn()}${d?.orig ? '' : rdZhBtn('data-bkzh', BK.allZh)}${b.my ? rdBtn('data-bkredo', 'refresh', '重翻這章') : ''}${d?.orig ? '' : `<button class="rd-tool play" data-bkread>${rdSay(BK.reading)}</button>`}</div></div>
       ${d?.cast?.length ? `<details class="rd-cast" open><summary>本段人物</summary><ul>${d.cast.map((p) => `<li><b>${esc(p.zh)}</b><span lang="en">${esc(p.en)}</span>${p.note ? `<small>${esc(p.note)}</small>` : ''}</li>`).join('')}</ul></details>` : ''}
       ${d?.orig ? '<div class="infobar"><span class="ic">ℹ️</span>這一回還沒英譯，先放中文原文；App 自譯翻好這一回，就會自動換成中英對照。</div>' : ''}
       <div class="rd-text">${body}</div>

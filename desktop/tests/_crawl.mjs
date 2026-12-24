@@ -8,7 +8,7 @@ const only = process.argv.slice(2).find((a) => a !== 'desk');
 const TABS = only ? only.split(',') : ['home', 'library', 'wrong', 'history', 'space', 'words', 'dict', 'listen', 'lessons', 'read', 'video', 'settings'];
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.pdf': 'application/pdf', '.png': 'image/png', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg' };
 const miss = new Set();
-const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) { miss.add(u); return res.writeHead(404).end(); } res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = u.startsWith('/english-practice-media/') ? path.resolve('../..' + u) : path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) { miss.add(u); return res.writeHead(404).end(); } res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
 await new Promise((r) => server.listen(0, r));
 const b = await chromium.launch();
 const SKIP = /刪除|清除|清空|重設|重置|匯入|還原|移除|登出|下載|匯出|備份|選擇檔案|開啟資料夾|全部重來|reset/i;

@@ -10,8 +10,8 @@ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile
 await ctx.route(/\.(mp3|mp4|m4a)(\?|$)/, (r) => r.request().url().startsWith('http://localhost') ? r.continue() : r.fulfill({ status: 200, contentType: 'audio/mp4', body: fs.readFileSync('/tmp/test70.mp4') }));
 await ctx.route(/translate\.googleapis|mymemory|dictionaryapi/, (r) => r.fulfill({ status: 200, contentType: 'text/plain', body: '' }));
 // 模擬「上次聽到快結束」（使用者回報 27:42／29:57 那兩集按播放沒反應）
-const pod = JSON.parse(fs.readFileSync('/home/claude/english-practice/data/podcast/voa-podcast.json', 'utf8'));
-const silent = JSON.parse(fs.readFileSync('/home/claude/english-practice/data/podcast/silent.json', 'utf8')).silent || [];
+const pod = JSON.parse(fs.readFileSync('../data/podcast/voa-podcast.json', 'utf8'));
+const silent = JSON.parse(fs.readFileSync('../data/podcast/silent.json', 'utf8')).silent || [];
 const live = pod.episodes.filter((e) => !silent.includes(e.audio));
 const a0 = live[0].audio, a1 = live[1].audio;
 await ctx.addInitScript(([a0, a1]) => { if (!localStorage.getItem('ep-kv-listen')) localStorage.setItem('ep-kv-listen', JSON.stringify({ eps: { [a0]: { t: 1651, dur: 1797, done: false, at: Date.now(), title: 'x' }, [a1]: { t: 300, dur: 1797, done: false, at: Date.now(), title: 'y' } }, last: a0 })); }, [a0, a1]);

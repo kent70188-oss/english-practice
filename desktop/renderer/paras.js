@@ -13,8 +13,8 @@ export function extraBreaks(lines) {
 }
 function split(lines, a, z, out) {
   const cn = !lines[a].en, text = (i) => (cn ? lines[i].zh : lines[i].en) || '';
-  // 中文約 6 行、英文約 15 行以內剛剛好；前後都不留太短的一小截
-  const [most, talk, full, least, hard] = cn ? [130, 45, 110, 25, 320] : [800, 9999, 420, 160, 1500];
+  // 手機上中文約 6 行、英文約 12 行剛剛好；前後都不留太短的一小截
+  const [most, talk, full, least, hard] = cn ? [110, 45, 90, 25, 200] : [700, 9999, 420, 160, 900];
   let left = 0;
   for (let i = a; i <= z; i++) left += text(i).length;
   if (left <= most) return;
@@ -28,6 +28,20 @@ function split(lines, a, z, out) {
     const said = /[”」]$/.test(t), next = TALK.test(text(i + 1));
     if (len >= full || (len >= talk && (said || next))) { out.add(i); len = 0; open = 0; }
   }
+}
+// 有些書「一句」就好幾百字（標點少，或整段對話算一句）：在句子裡的標點處再切開。回傳切好的幾截
+export function pieces(text, cn) {
+  const [most, want, least] = cn ? [220, 90, 25] : [900, 420, 120];
+  if (text.length <= most) return [text];
+  const out = [];
+  const cutBy = (t, re) => { // 滿了 want 個字之後，遇到的第一個標點
+    let a = 0;
+    const got = [];
+    for (const m of t.matchAll(re)) { const z = m.index + m[0].length; if (z - a >= want && t.length - z >= least) { got.push(t.slice(a, z)); a = z; } }
+    return [...got, t.slice(a)];
+  };
+  for (const p of cutBy(text, cn ? /[。！？]+[”」』]*/g : /[.?!]["”’']*\s+/g)) out.push(...(p.length <= most ? [p] : cutBy(p, cn ? /[；：，、\s]+/g : /[;:,—]\s*/g).flatMap((x) => (x.length > most * 2 ? cutBy(x, /\s+/g) : [x])))); // 完全沒標點的：切在空白
+  return out;
 }
 // 中文原文的引號統一用「」『』
 export const cnQuotes = (t) => t.replace(/“/g, '「').replace(/”/g, '」').replace(/‘/g, '『').replace(/’/g, '』');
