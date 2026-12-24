@@ -16,10 +16,10 @@ jobs:
     outputs:
       skip: ${{ steps.chk.outputs.skip }}
     steps:
-      - name: 過了 12/24 就不跑（使用者要求 12/24 前加速）
+      - name: 過了 1/5 就不跑（12/23 使用者要求衝刺到 1/5）
         id: chk
         run: |
-          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -gt 20261224 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -gt 20270105 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
         if: steps.chk.outputs.skip != '1'
       - uses: actions/setup-python@v5
@@ -109,4 +109,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -le 20261224 ]; then gh workflow run books-turbo.yml --ref main -R "$GITHUB_REPOSITORY" || true; fi
+          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -le 20270105 ]; then gh workflow run books-turbo.yml --ref main -R "$GITHUB_REPOSITORY" || true; fi

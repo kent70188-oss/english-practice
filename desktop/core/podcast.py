@@ -69,6 +69,7 @@ FEEDS = [
     {"id": "au-whv-brit", "group": "whv", "name": "BRITstralian（背包客、移居經驗）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/1649290.rss"},
     {"id": "au-whv-johnston", "group": "whv", "name": "That Johnston Life（移居澳洲訪談）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/2075123.rss"},
     {"id": "au-whv-oz", "group": "whv", "name": "Journey to Oz（移民故事）", "level": "打工度假", "url": "https://feeds.buzzsprout.com/1845612.rss"},
+    {"id": "au-whv-tara", "group": "whv", "name": "How to Move and Travel to New Zealand or Australia（美國人移居紐澳：簽證、打工度假、找工作）", "level": "中級", "url": "itunes:1601573930"},
     {"id": "bbc-work", "group": "bbc", "name": "BBC Learning English for Work（職場英文）", "level": "中級", "url": "itunes-search:Learning English For Work BBC|for work"},
     {"id": "bbc-vocab", "group": "bbc", "name": "BBC Learning English Vocabulary（單字片語短課）", "level": "初中級", "url": "itunes-search:Learning English Vocabulary BBC|vocabulary"},
     {"id": "bbc-conv", "group": "bbc", "name": "BBC Learning English Conversations（日常會話）", "level": "中級", "url": "itunes-search:Learning English Conversations BBC|conversations"},
@@ -104,6 +105,8 @@ FEEDS = [
     {"id": "night-trouble", "group": "night", "name": "The Trouble with Sex（性與伴侶治療師 Dr. Tammy Nelson 回答性、愛與關係問題）", "level": "母語", "url": "itunes:1453446059"},
     {"id": "night-ziskind", "group": "night", "name": "All Things Love and Intimacy（婚姻家族治療師 Katie Ziskind 談伴侶親密與性）", "level": "母語", "url": "itunes-search:All Things Love and Intimacy Katie Ziskind|Love and Intimacy"},
     {"id": "night-kort", "group": "night", "name": "Smart Sex, Smart Love（性治療師 Dr. Joe Kort 談性、伴侶關係和各種性傾向）", "level": "母語", "url": "itunes-search:Smart Sex Smart Love Joe Kort|Smart Sex"},
+    {"id": "night-inbedscience", "group": "night", "name": "In Bed with Science（瑞典性治療師 Leigh Norén 用研究談性、慾望和伴侶關係）", "level": "母語", "url": "itunes:1813871844"},
+    {"id": "night-mtr", "group": "night", "name": "Marriage Therapy Radio（高特曼認證伴侶治療師 Zach Brittle 談婚姻、溝通和親密）", "level": "母語", "url": "itunes:1295458667"},
     {"id": "night-sexaddiction", "group": "night", "name": "Sex, Love & Addiction 2.0（治療師 Dr. Rob Weiss 談性成癮、外遇後的修復與親密關係）", "level": "母語", "url": "itunes-search:Sex Love and Addiction 2.0 Rob Weiss|Addiction"},
     {"id": "night-eroticphil", "group": "night", "name": "The Erotic Philosopher（澳洲性治療師 Cyndi Darnell 談現代關係裡的性與愉悅）", "level": "母語", "url": "itunes-search:The Erotic Philosopher Cyndi Darnell|Erotic Philosopher"},
     {"id": "nat-upfirst", "group": "native", "name": "NPR Up First（美國每日新聞重點，約 15 分鐘）", "level": "母語", "url": "itunes-search:Up First NPR|up first"},
@@ -132,6 +135,7 @@ FEEDS = [
     {"id": "nat-desertisland", "group": "native", "name": "Desert Island Discs（BBC Radio 4：名人選八首歌、聊人生故事）", "level": "母語", "url": "itunes-search:Desert Island Discs BBC|Desert Island Discs"},
     {"id": "nat-shorthistory", "group": "native", "name": "A Short History Of（Noiser：每集講一個歷史事件或人物，像有聲紀錄片）", "level": "母語", "url": "itunes-search:A Short History Of Noiser|Short History Of"},
     {"id": "nat-deadtome", "group": "native", "name": "You're Dead to Me（BBC：歷史學家配喜劇演員，輕鬆講一段歷史）", "level": "母語", "url": "itunes-search:You're Dead to Me BBC Greg Jenner|Dead to Me"},
+    {"id": "nat-allusionist", "group": "native", "name": "The Allusionist（Helen Zaltzman：英文單字和語言背後的故事，約 25 分鐘）", "level": "母語", "url": "itunes:957430475"},
     {"id": "ted-daily", "group": "native", "name": "TED Talks Daily（TED 演講，每個平日一則）", "level": "中高級", "url": "itunes:160904630|TED Talks Daily|ted talks daily"},
     {"id": "curious", "group": "general", "name": "English Learning for Curious Minds（有趣的世界知識）", "level": "中高級", "url": "itunes:1489301603|English Learning for Curious Minds|curious minds"},
     {"id": "send7", "group": "general", "name": "Simple English News Daily（7 分鐘簡易英文新聞）", "level": "中級", "url": "itunes:1505603790"},
@@ -159,6 +163,7 @@ FEEDS = [
     {"id": "listening-time", "group": "general", "name": "Listening Time: English Practice（各種主題的聽力練習）", "level": "中級", "url": "itunes-search:Listening Time English Practice Sonoro|listening time"},
     {"id": "tofluency", "group": "general", "name": "To Fluency Podcast: English with Jack", "level": "中級", "url": "itunes:1561068311|To Fluency|fluency"},
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
+    {"id": "grammar-girl", "group": "general", "name": "Grammar Girl（Mignon Fogarty：英文文法、用字和字源小知識，約 15 分鐘）", "level": "中級", "url": "itunes:173429229"},
 ]
 GROUPS = {"general": "英語 Podcast", "native": "母語人士節目", "night": "深夜節目（18+）", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}
 

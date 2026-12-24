@@ -15206,3 +15206,804 @@ syn shortly
 ant later
 ex I'll call you as {soon} as I land. | 我一落地就打給你。 | 旅遊：搭機
 ex Get well {soon}! | 早日康復！ | 日常：關心
+
+
+@ sore
+deck v7-1
+pos adj./n.
+uk sɔː
+us sɔːr
+zh 痛的、痠痛的；惱火的；痛處
+en painful because of injury or too much use; upset (informal); a painful spot
+pre —
+root —
+suf —
+ety 古英文 sār（痛苦的、受傷的），本土日耳曼字；德文 sehr（非常）同源，原本也是「痛得厲害」的意思。
+mem sore throat＝喉嚨痛；sore muscles＝肌肉痠痛；a sore point＝痛處、敏感話題。
+col sore throat | 喉嚨痛
+col sore muscles | 肌肉痠痛
+col sore loser | 輸不起的人
+syn painful; aching
+ant —
+ex I've got a {sore} throat, so I'm staying home. | 我喉嚨痛，所以待在家。 | 健康：看病
+ex My legs are {sore} after yesterday's hike. | 昨天健行完，腿好痠。 | 日常：運動
+
+@ sorry
+deck v7-1
+pos adj.
+uk ˈsɒri
+us ˈsɑːri
+zh 抱歉的；難過的；可憐的
+en feeling regret or sadness; used to apologise
+pre —
+root sore 痛
+suf -y（形容詞）
+ety 古英文 sārig（悲傷的），由 sār（痛）加 -ig；跟 sorrow 長得像但詞源不同。
+mem I'm sorry＝對不起；sorry to hear that＝聽到這個很遺憾；feel sorry for＝同情。
+col I'm sorry | 對不起
+col sorry to hear that | 很遺憾聽到
+col feel sorry for | 同情
+syn apologetic; sad
+ant glad
+ex {Sorry}, I'm running ten minutes late. | 抱歉，我會晚十分鐘到。 | 工作：遲到
+ex I'm {sorry} to hear about your dog. | 聽到你的狗的事，我很難過。 | 日常：安慰
+
+@ sound
+deck v7-1
+pos n./v./adj.
+uk saʊnd
+us saʊnd
+zh 聲音；聽起來；健全的、合理的
+en something you hear; to seem when heard or described; healthy or sensible
+pre —
+root son 聲音
+suf —
+ety 名詞、動詞經古法文 son 來自拉丁文 sonus（聲音）；同源字 sonic、resonate。形容詞 sound（健全）是另一個字，來自古英文 gesund。
+mem sounds good＝聽起來不錯；make a sound＝發出聲音；safe and sound＝平安無事。
+col sounds good | 聽起來不錯
+col sound asleep | 睡得很熟
+col safe and sound | 平安無事
+syn noise; seem
+ant silence
+ex "Let's meet at six." "{Sounds} good." | 「我們六點見。」「好啊。」 | 日常：約時間
+ex The kids got home safe and {sound}. | 孩子們平安到家了。 | 日常：家庭
+
+@ soup
+deck v7-1
+pos n.
+uk suːp
+us suːp
+zh 湯
+en a liquid food made by cooking meat, fish or vegetables in water
+pre —
+root —
+suf —
+ety 經古法文 soupe 來自晚期拉丁文 suppa（泡湯的麵包），源自日耳曼語；同源字 supper、sop。
+mem chicken soup＝雞湯；pumpkin soup＝南瓜湯（澳洲很常見）；soup of the day＝今日例湯。
+col chicken soup | 雞湯
+col soup of the day | 今日例湯
+col pumpkin soup | 南瓜湯
+syn broth
+ant —
+ex What's the {soup} of the day? | 今天的例湯是什麼？ | 餐廳：點餐
+ex My mum always makes chicken {soup} when I'm sick. | 我生病時媽媽都會煮雞湯。 | 健康：生病
+
+@ south
+deck v7-1
+pos n./adj./adv.
+uk saʊθ
+us saʊθ
+zh 南方；南的；向南
+en the direction to the right of someone facing the sunrise
+pre —
+root —
+suf —
+ety 古英文 sūþ，本土日耳曼字，可能和 sun（太陽）有關（「太陽那邊」），但還沒定論。
+mem the south＝南部；South Australia＝南澳州；head south＝往南走。
+col South Australia | 南澳州
+col down south | 在南部
+col head south | 往南
+syn southern
+ant north
+ex We're driving {south} to Melbourne tomorrow. | 我們明天往南開去墨爾本。 | 澳洲：旅行
+ex It gets colder the further {south} you go in Australia. | 在澳洲越往南走越冷。 | 澳洲：天氣
+
+@ space
+deck v7-1
+pos n./v.
+uk speɪs
+us speɪs
+zh 空間；空位；太空；隔開
+en an empty area; the area beyond the Earth's atmosphere; to arrange with gaps
+pre —
+root spat 伸展
+suf —
+ety 經古法文 espace 來自拉丁文 spatium（空間、距離）；同源字 spacious、spatial。
+mem parking space＝停車位；personal space＝個人空間；outer space＝外太空。
+col parking space | 停車位
+col personal space | 個人空間
+col take up space | 佔空間
+syn room; gap
+ant —
+ex I couldn't find a parking {space} near the shop. | 我在店附近找不到停車位。 | 澳洲：開車
+ex Please give me some {space} — I need to think. | 請給我一點空間，我需要想一想。 | 感情：溝通
+
+@ speak
+deck v7-1
+pos v.
+uk spiːk
+us spiːk
+zh 說話；講（某種語言）；演講
+en to say words; to use a language; to give a speech
+pre —
+root —
+suf —
+ety 古英文 specan／sprecan（說話），本土日耳曼字；德文 sprechen 同源。過去式 spoke、過去分詞 spoken。
+mem speak English＝說英文；speak up＝大聲一點、說出意見；speaking of＝說到。
+col speak English | 說英文
+col speak up | 大聲說
+col generally speaking | 一般來說
+syn talk; say
+ant —
+ex Do you {speak} Chinese? | 你會說中文嗎？ | 日常：認識朋友
+ex Could you {speak} up a bit? I can't hear you. | 你可以大聲一點嗎？我聽不到。 | 工作：電話
+
+@ special
+deck v7-1
+pos adj./n.
+uk ˈspeʃəl
+us ˈspeʃəl
+zh 特別的；專門的；特價品
+en different from usual; for a particular purpose; a dish or product sold at a lower price
+pre —
+root spec 看、種類
+suf -ial（形容詞）
+ety 經古法文來自拉丁文 specialis（特定種類的），源自 species（種類、外觀）；同源字 species、specific、especially。
+mem on special＝特價中（澳洲說法）；special offer＝特惠；nothing special＝沒什麼特別。
+col on special | 特價中
+col special offer | 特惠
+col nothing special | 沒什麼特別
+syn particular; unusual
+ant ordinary
+ex Chicken is on {special} at Coles this week. | Coles 這週雞肉特價。 | 澳洲：購物
+ex Is there anything {special} you want for your birthday? | 你生日有想要什麼特別的嗎？ | 日常：家人
+
+@ spell
+deck v7-1
+pos v./n.
+uk spel
+us spel
+zh 拼字；一段時間；咒語
+en to say or write the letters of a word in order; a short period; magic words
+pre —
+root —
+suf —
+ety 「拼字」經古法文 espeller 來自日耳曼語（說、讀出）；「咒語」來自古英文 spell（話語、故事），gospel 的 -spel 也是。「一段時間」（a spell of）可能來自另一個字。
+mem spell your name＝拼你的名字；a dry spell＝一段乾旱期；cast a spell＝施咒。
+col how do you spell | 怎麼拼
+col a cold spell | 一陣寒流
+col cast a spell | 施咒
+syn —
+ant —
+ex Could you {spell} your surname, please? | 請問您的姓怎麼拼？ | 工作：電話
+ex We've had a long dry {spell} this summer. | 今年夏天乾了好一陣子。 | 澳洲：天氣
+
+@ spend
+deck v7-1
+pos v.
+uk spend
+us spend
+zh 花（錢）；花（時間）、度過
+en to pay money for things; to use time doing something
+pre ex- 出去
+root pend 秤、付
+suf —
+ety 古英文 -spendan，借自拉丁文 expendere（秤出去、付出），由 ex- 加 pendere；同源字 expend、expense、pension。過去式 spent。
+mem spend money on＝把錢花在；spend time＝花時間；spend the night＝過夜。
+col spend money | 花錢
+col spend time with | 陪伴
+col spend the night | 過夜
+syn use; pay
+ant save
+ex I {spend} about $150 a week on groceries. | 我每週買菜大概花 150 元。 | 澳洲：生活費
+ex We {spent} the weekend at the beach. | 我們週末在海邊度過。 | 日常：週末
+
+@ spring
+deck v7-1
+pos n./v.
+uk sprɪŋ
+us sprɪŋ
+zh 春天；彈簧；泉水；跳
+en the season after winter; a coiled piece of metal; a natural water source; to jump suddenly
+pre —
+root —
+suf —
+ety 古英文 springan（跳、湧出），本土日耳曼字；「春天」的意思是十六世紀才有，來自 springing time（草木冒出來的時候）。過去式 sprang。
+mem in spring＝在春天（澳洲是 9～11 月）；spring cleaning＝大掃除；hot spring＝溫泉。
+col spring cleaning | 大掃除
+col hot spring | 溫泉
+col spring to mind | 突然想到
+syn leap; source
+ant autumn
+ex In Australia, {spring} starts in September. | 在澳洲，春天從九月開始。 | 澳洲：季節
+ex Nothing {springs} to mind right now. | 我現在一時想不到。 | 工作：會議
+
+@ square
+deck v7-1
+pos n./adj.
+uk skweə
+us skwer
+zh 正方形；廣場；平方；方的
+en a shape with four equal sides; an open area in a town; the result of multiplying a number by itself
+pre ex- 出
+root quadr 四
+suf —
+ety 經古法文 esquarre 來自通俗拉丁文 exquadrare（弄成方的），源自 quadrus（方的），和 quattuor（四）有關；同源字 quarter、quadrant。
+mem town square＝城鎮廣場；square metre＝平方公尺；fair and square＝公平地。
+col square metre | 平方公尺
+col town square | 廣場
+col back to square one | 回到原點
+syn —
+ant —
+ex The flat is about 60 {square} metres. | 這間公寓大約 60 平方公尺。 | 澳洲：租屋
+ex The plan failed, so we're back to {square} one. | 計畫失敗了，所以我們回到原點。 | 工作：專案
+
+@ stair
+deck v7-1
+pos n.
+uk steə
+us ster
+zh 樓梯（的一階）；（複數）樓梯
+en one of a series of steps; stairs = a set of steps inside a building
+pre —
+root —
+suf —
+ety 古英文 stǣger（樓梯、階梯），本土日耳曼字，和 stīgan（往上爬）有關。注意和 stare（盯著看）同音。
+mem take the stairs＝走樓梯；upstairs／downstairs＝樓上／樓下；flight of stairs＝一段樓梯。
+col take the stairs | 走樓梯
+col go up the stairs | 上樓
+col flight of stairs | 一段樓梯
+syn step
+ant —
+ex The lift is broken, so take the {stairs}. | 電梯壞了，走樓梯吧。 | 日常：公寓
+ex Mind the {stairs} — they're slippery. | 小心樓梯，很滑。 | 日常：提醒
+
+@ stand
+deck v7-1
+pos v./n.
+uk stænd
+us stænd
+zh 站；忍受；位於；攤位
+en to be on your feet; to accept something unpleasant; a small stall or structure
+pre —
+root sta 站
+suf —
+ety 古英文 standan，本土日耳曼字，和拉丁文 stare（站）同出一源；同源字 state、station、stable。過去式 stood。
+mem stand up＝站起來；can't stand＝受不了；stand for＝代表。
+col stand up | 站起來
+col can't stand | 受不了
+col stand for | 代表
+syn bear; tolerate
+ant sit
+ex I can't {stand} the heat in Darwin. | 我受不了達爾文的熱。 | 澳洲：天氣
+ex What does "ABN" {stand} for? | ABN 是什麼的縮寫？ | 工作：報稅
+
+@ star
+deck v7-1
+pos n./v.
+uk stɑː
+us stɑːr
+zh 星星；明星；星級；主演
+en a bright point of light in the night sky; a famous performer; to have a main role
+pre —
+root —
+suf —
+ety 古英文 steorra，本土日耳曼字；和拉丁文 stella、希臘文 astēr 同出一源（同源字 astronomy、disaster）。
+mem five-star hotel＝五星級飯店；film star＝電影明星；thank your lucky stars＝慶幸。
+col five-star | 五星級
+col movie star | 電影明星
+col star sign | 星座
+syn celebrity
+ant —
+ex You can see so many {stars} in the outback. | 在內陸可以看到好多星星。 | 澳洲：旅行
+ex The app has a four-{star} rating. | 這個 App 評分四顆星。 | 日常：手機
+
+@ start
+deck v7-1
+pos v./n.
+uk stɑːt
+us stɑːrt
+zh 開始；出發；發動；開頭
+en to begin; to make a machine begin working; the beginning
+pre —
+root —
+suf —
+ety 古英文 styrtan（跳起來），本土日耳曼字；「嚇一跳」（with a start）保留了原意，「開始」是後來的意思。
+mem start work＝開始工作；start the car＝發動車子；from the start＝從一開始。
+col start work | 開始上班
+col start the car | 發動車子
+col get started | 開始
+syn begin
+ant finish; end
+ex When can you {start}? | 你什麼時候可以開始上班？ | 工作：面試
+ex The car won't {start} — I think the battery's flat. | 車子發不動，我想是電瓶沒電了。 | 澳洲：開車
+
+@ station
+deck v7-1
+pos n.
+uk ˈsteɪʃən
+us ˈsteɪʃən
+zh 車站；站、局；（澳洲）大牧場
+en a place where trains or buses stop; a building for a service; a large farm in Australia
+pre —
+root sta 站
+suf -ion（名詞）
+ety 經古法文來自拉丁文 statio（站立、停駐的地方），源自 stare（站）；同源字 state、stationary。
+mem train station＝火車站；police station＝警察局；cattle station＝（澳洲）養牛場。
+col train station | 火車站
+col police station | 警察局
+col cattle station | 養牛場
+syn stop; depot
+ant —
+ex Get off at Central {Station}. | 在中央車站下車。 | 澳洲：交通
+ex I did my 88 days on a cattle {station} in Queensland. | 我的 88 天是在昆州的養牛場做的。 | 澳洲：打工度假
+
+@ stay
+deck v7-1
+pos v./n.
+uk steɪ
+us steɪ
+zh 停留；暫住；保持；逗留
+en to remain in a place; to live somewhere for a short time; to continue to be
+pre —
+root sta 站
+suf —
+ety 經古法文 ester（站、停留）來自拉丁文 stare（站）。
+mem stay at a hotel＝住飯店；stay in＝待在家；stay calm＝保持冷靜。
+col stay at | 住在
+col stay in | 待在家
+col stay in touch | 保持聯絡
+syn remain
+ant leave
+ex How long are you {staying} in Sydney? | 你會在雪梨待多久？ | 旅遊：入境
+ex Let's {stay} in touch! | 我們保持聯絡吧！ | 日常：道別
+
+@ still
+deck v7-1
+pos adv./adj.
+uk stɪl
+us stɪl
+zh 仍然；還是；靜止的；不含氣泡的
+en continuing until now; even so; not moving; (of water) without bubbles
+pre —
+root —
+suf —
+ety 古英文 stille（不動的、安靜的），本土日耳曼字；「仍然」是從「保持不動」引申來的。
+mem still waiting＝還在等；sit still＝坐好別動；still water＝不含氣泡的水。
+col still water | 無氣泡水
+col keep still | 別動
+col still waiting | 還在等
+syn yet; motionless
+ant —
+ex Are you {still} at work? | 你還在上班嗎？ | 日常：傳訊息
+ex "{Still} or sparkling?" "{Still}, please." | 「一般水還是氣泡水？」「一般的，謝謝。」 | 餐廳：點餐
+
+@ stop
+deck v7-1
+pos v./n.
+uk stɒp
+us stɑːp
+zh 停止；阻止；車站
+en to end an action; to prevent; a place where a bus or train stops
+pre —
+root —
+suf —
+ety 古英文 -stoppian（塞住），借自通俗拉丁文 stuppare（用麻絮塞住）；「塞住」→「擋住」→「停止」。
+mem bus stop＝公車站；stop doing＝停止做；stop by＝順道去。
+col bus stop | 公車站
+col stop by | 順道去
+col non-stop | 不停的
+syn halt; quit
+ant start; continue
+ex Press the button before your {stop}. | 到站前要按鈴。 | 澳洲：搭公車
+ex Can you {stop} by the shop on your way home? | 你回家路上可以順道去一下商店嗎？ | 日常：家人
+
+@ store
+deck v7-1
+pos n./v.
+uk stɔː
+us stɔːr
+zh 商店；儲存；庫存
+en a shop, especially a large one; to keep for future use
+pre in- 在內
+root staur 修復、補充
+suf —
+ety 經古法文 estorer（供應、存放）來自拉丁文 instaurare（修復、補充）；同源字 restore。澳洲日常多說 shop，store 常見於大型店（department store）。
+mem department store＝百貨公司；in store＝即將發生；store data＝儲存資料。
+col department store | 百貨公司
+col convenience store | 便利商店
+col in store | 即將來臨
+syn shop; keep
+ant —
+ex Do you {store} the bikes inside at night? | 你們晚上會把腳踏車放在室內嗎？ | 日常：鄰居
+ex The app {stores} your data in the cloud. | 這個 App 把你的資料存在雲端。 | 科技：手機
+
+@ story
+deck v7-1
+pos n.
+uk ˈstɔːri
+us ˈstɔːri
+zh 故事；報導；（建築的）層
+en a description of events, real or imagined; a news article; a floor of a building (US)
+pre —
+root hist 歷史、探究
+suf -y
+ety 經盎格魯法文 estorie 來自拉丁文 historia（歷史、故事）；history 是同一個字的學術拼法。「樓層」英式多拼 storey。
+mem tell a story＝講故事；long story short＝長話短說；news story＝新聞報導。
+col bedtime story | 睡前故事
+col long story short | 長話短說
+col true story | 真實故事
+syn tale; account
+ant —
+ex Long {story} short, I missed my flight. | 長話短說，我沒趕上飛機。 | 旅遊：搭機
+ex Dad reads the kids a {story} every night. | 爸爸每天晚上唸故事給孩子聽。 | 日常：家庭
+
+@ straight
+deck v7-1
+pos adj./adv.
+uk streɪt
+us streɪt
+zh 直的；直接地；立刻；誠實的
+en not bent or curved; directly; immediately; honest
+pre —
+root stretch 拉
+suf —
+ety 古英文 streht，是 streccan（拉直、伸展）的過去分詞；同源字 stretch。注意 straight（直）和 strait（海峽）不同。
+mem go straight＝直走；straight away＝馬上；get straight to the point＝直接講重點。
+col go straight | 直走
+col straight away | 馬上
+col straight A's | 全拿 A
+syn direct
+ant crooked
+ex Go {straight} ahead and turn left at the lights. | 直走，到紅綠燈左轉。 | 日常：問路
+ex I'll send it to you {straight} away. | 我馬上寄給你。 | 工作：電郵
+
+@ strange
+deck v7-1
+pos adj.
+uk streɪndʒ
+us streɪndʒ
+zh 奇怪的；陌生的
+en unusual or surprising; not known or familiar
+pre ex- 外
+root extra 外面
+suf —
+ety 經古法文 estrange 來自拉丁文 extraneus（外面的、外來的）；同源字 stranger、extraneous。
+mem that's strange＝真奇怪；strange to say＝說來奇怪；a strange city＝陌生的城市。
+col strange noise | 奇怪的聲音
+col feel strange | 覺得怪
+col strangely enough | 說也奇怪
+syn odd; weird
+ant normal; familiar
+ex There's a {strange} noise coming from the car. | 車子傳出奇怪的聲音。 | 澳洲：開車
+ex It felt {strange} to be in a new city alone. | 一個人在新城市感覺很奇怪。 | 澳洲：新生活
+
+@ street
+deck v7-1
+pos n.
+uk striːt
+us striːt
+zh 街道
+en a public road in a town with buildings along it
+pre —
+root strat 鋪平
+suf —
+ety 古英文 strǣt，借自晚期拉丁文 strata（via strata＝鋪好的路），源自 sternere（鋪開）；同源字 stratum。
+mem main street＝大街；across the street＝對面；street parking＝路邊停車。
+col across the street | 街道對面
+col street parking | 路邊停車
+col the man in the street | 一般人
+syn road
+ant —
+ex The café is just across the {street}. | 咖啡店就在對面。 | 日常：問路
+ex Is there free {street} parking around here? | 這附近有免費路邊停車嗎？ | 澳洲：開車
+
+@ string
+deck v7-1
+pos n.
+uk strɪŋ
+us strɪŋ
+zh 細繩；弦；一連串
+en thin rope; a tight wire on a musical instrument; a series of things
+pre —
+root —
+suf —
+ety 古英文 streng（繩、弦），本土日耳曼字，和 strong（強壯）同源。
+mem a piece of string＝一條繩子；no strings attached＝沒有附加條件；pull strings＝走後門、動用關係。
+col piece of string | 一條繩子
+col no strings attached | 沒附帶條件
+col pull strings | 動用關係
+syn cord; series
+ant —
+ex Tie the box with some {string}. | 用一點繩子把箱子綁起來。 | 日常：搬家
+ex It's a free trial with no {strings} attached. | 這是免費試用，沒有任何附加條件。 | 日常：購物
+
+@ strong
+deck v7-1
+pos adj.
+uk strɒŋ
+us strɔːŋ
+zh 強壯的；堅固的；濃的；強烈的
+en having physical power; not easily broken; (of drinks) having a lot of flavour
+pre —
+root —
+suf —
+ety 古英文 strang，本土日耳曼字；同源字 string、strength。
+mem strong coffee＝濃咖啡；strong wind＝強風；strong accent＝很重的口音。
+col strong coffee | 濃咖啡
+col strong accent | 口音很重
+col strong point | 長處
+syn powerful; tough
+ant weak
+ex Can I get a {strong} flat white? | 可以給我一杯濃一點的白咖啡嗎？ | 澳洲：點咖啡
+ex He has a {strong} Scottish accent. | 他有很重的蘇格蘭口音。 | 日常：聊天
+
+@ student
+deck v7-1
+pos n.
+uk ˈstjuːdənt
+us ˈstuːdənt
+zh 學生；研究者
+en a person who is studying at a school or university
+pre —
+root stud 熱衷、努力
+suf -ent（人）
+ety 經古法文 estudiant 來自拉丁文 studens（努力學習的），源自 studere（熱衷、努力）；同源字 study、studio。
+mem international student＝國際學生；student visa＝學生簽證；student loan＝學貸。
+col international student | 國際學生
+col student visa | 學生簽證
+col student discount | 學生優惠
+syn pupil; learner
+ant teacher
+ex Do you have a {student} discount? | 你們有學生優惠嗎？ | 日常：購物
+ex She came to Australia on a {student} visa. | 她拿學生簽證來澳洲。 | 澳洲：簽證
+
+@ study
+deck v7-1
+pos v./n.
+uk ˈstʌdi
+us ˈstʌdi
+zh 讀書；研究；書房
+en to learn about a subject; a piece of research; a room for reading and working
+pre —
+root stud 熱衷、努力
+suf -y
+ety 經古法文 estudie 來自拉丁文 studium（熱衷、努力），源自 studere；同源字 student、studio。
+mem study for an exam＝準備考試；case study＝案例研究；a recent study＝最近的研究。
+col study for | 準備（考試）
+col case study | 案例研究
+col a recent study | 最新研究
+syn learn; research
+ant —
+ex I'm {studying} for my IELTS test. | 我在準備雅思考試。 | 學習：考試
+ex A new {study} shows that sleep helps memory. | 一項新研究顯示睡眠有助記憶。 | 新聞：科學
+
+@ stupid
+deck v7-1
+pos adj.
+uk ˈstjuːpɪd
+us ˈstuːpɪd
+zh 笨的；愚蠢的；討厭的（口語）
+en not intelligent or sensible; annoying (informal)
+pre —
+root stup 發呆
+suf -id（形容詞）
+ety 經法文來自拉丁文 stupidus（呆住的），源自 stupere（呆住、驚呆）；同源字 stupor、stupendous。
+mem a stupid mistake＝低級錯誤；don't be stupid＝別傻了；stupid question＝笨問題。
+col stupid mistake | 愚蠢的錯誤
+col feel stupid | 覺得自己很笨
+col stupid question | 笨問題
+syn silly; foolish
+ant clever; smart
+ex I made a {stupid} mistake on the form. | 我在表格上犯了一個低級錯誤。 | 工作：文件
+ex There's no such thing as a {stupid} question. | 沒有所謂的笨問題。 | 學習：上課
+
+@ subject
+deck v7-1
+pos n./adj.
+uk ˈsʌbdʒɪkt
+us ˈsʌbdʒɪkt
+zh 科目；主題；主詞；受……支配的
+en something you study; what something is about; the doer in a sentence; likely to be affected by
+pre sub- 下
+root ject 丟、投
+suf —
+ety 經古法文來自拉丁文 subjectus（放在下面的、臣服的），由 sub- 加 jacere（丟）；同源字 object、project、reject。
+mem favourite subject＝最喜歡的科目；change the subject＝換話題；subject to change＝可能會變動。
+col change the subject | 換話題
+col subject line | 郵件主旨
+col subject to change | 可能變動
+syn topic; course
+ant —
+ex What's the {subject} of the email? | 那封郵件的主旨是什麼？ | 工作：電郵
+ex Prices are {subject} to change. | 價格可能會變動。 | 日常：購物
+
+@ successful
+deck v7-1
+pos adj.
+uk səkˈsesfəl
+us səkˈsesfəl
+zh 成功的
+en achieving what you wanted or planned
+pre sub- 下、接著
+root cess 走
+suf -ful（充滿）
+ety 由 success 加 -ful；success 來自拉丁文 successus（接著來的事、結果），源自 succedere（接著走），由 sub- 加 cedere（走）；同源字 succeed、process、access。
+mem a successful business＝成功的生意；be successful in＝在……成功；highly successful＝非常成功。
+col successful business | 成功的事業
+col be successful in | 在……成功
+col successful applicant | 錄取者
+syn —
+ant unsuccessful
+ex Your visa application was {successful}. | 你的簽證申請通過了。 | 澳洲：簽證
+ex She runs a {successful} café in Fremantle. | 她在費里曼圖經營一家很成功的咖啡店。 | 工作：創業
+
+@ sugar
+deck v7-1
+pos n.
+uk ˈʃʊɡə
+us ˈʃʊɡər
+zh 糖；親愛的（口語）
+en a sweet substance from plants used in food and drinks
+pre —
+root —
+suf —
+ety 經古法文 sucre、義大利文 zucchero、阿拉伯文 sukkar、波斯文 shakar，最早來自梵文 śarkarā（砂糖顆粒）；同源字 saccharin。
+mem sugar-free＝無糖；brown sugar＝紅糖；no sugar, thanks＝不加糖，謝謝。
+col no sugar | 不加糖
+col sugar-free | 無糖
+col sugar cane | 甘蔗
+syn sweetener
+ant —
+ex Flat white, no {sugar}, thanks. | 白咖啡不加糖，謝謝。 | 澳洲：點咖啡
+ex Queensland grows most of Australia's {sugar} cane. | 澳洲大部分的甘蔗產在昆州。 | 澳洲：農業
+
+@ sun
+deck v7-1
+pos n./v.
+uk sʌn
+us sʌn
+zh 太陽；陽光；曬太陽
+en the star that gives light and heat to the Earth; its light
+pre —
+root —
+suf —
+ety 古英文 sunne，本土日耳曼字；和拉丁文 sol（同源字 solar）同出一源。
+mem in the sun＝在太陽下；sun cream＝防曬乳；the sun is out＝出太陽了。
+col in the sun | 在太陽底下
+col sun cream | 防曬乳
+col sunrise | 日出
+syn sunshine
+ant moon
+ex Don't sit in the {sun} too long without a hat. | 別不戴帽子在太陽下坐太久。 | 澳洲：防曬
+ex The {sun} sets really late in summer here. | 這裡夏天太陽很晚才下山。 | 澳洲：季節
+
+@ sunny
+deck v7-1
+pos adj.
+uk ˈsʌni
+us ˈsʌni
+zh 晴朗的；陽光充足的；開朗的
+en bright with sunlight; cheerful
+pre —
+root sun 太陽
+suf -y（形容詞）
+ety 由 sun 加 -y，「充滿太陽的」。
+mem sunny day＝晴天；sunny side up＝單面煎的荷包蛋；sunny personality＝開朗的個性。
+col sunny day | 晴天
+col sunny side up | 單面荷包蛋
+col sunny spell | 短暫放晴
+syn bright; cheerful
+ant cloudy
+ex It's going to be {sunny} all weekend. | 整個週末都會是晴天。 | 日常：天氣
+ex Two eggs, {sunny} side up, please. | 請給我兩顆單面煎的荷包蛋。 | 餐廳：早午餐
+
+@ supermarket
+deck v7-1
+pos n.
+uk ˈsuːpəmɑːkɪt
+us ˈsuːpərmɑːrkɪt
+zh 超級市場
+en a large shop that sells food and household goods
+pre super- 超、在上
+root merc 交易
+suf -et
+ety 1930 年代美國造的字：super-（超大的）加 market；market 來自拉丁文 mercatus（市場），源自 merx（貨物）；同源字 merchant、commerce。
+mem at the supermarket＝在超市；supermarket chain＝連鎖超市；supermarket checkout＝超市結帳台。
+col supermarket chain | 連鎖超市
+col go to the supermarket | 去超市
+col self-checkout | 自助結帳
+syn grocery store
+ant —
+ex Coles and Woolworths are the two biggest {supermarkets} in Australia. | Coles 和 Woolworths 是澳洲最大的兩家超市。 | 澳洲：購物
+ex I work night shifts stacking shelves at a {supermarket}. | 我在超市上夜班補貨。 | 澳洲：打工
+
+@ sure
+deck v7-1
+pos adj./adv.
+uk ʃɔː
+us ʃʊr
+zh 確定的；一定；當然
+en certain; definitely; used to say yes
+pre se- 分開、沒有
+root cura 擔心
+suf —
+ety 經古法文 sur 來自拉丁文 securus（不用擔心的），由 se-（沒有）加 cura（擔心）；secure 是同一個字的學術拼法。
+mem I'm sure＝我確定；make sure＝確保；sure thing＝沒問題。
+col make sure | 確保
+col for sure | 一定
+col sure thing | 沒問題
+syn certain
+ant unsure
+ex Make {sure} you bring your passport. | 記得一定要帶護照。 | 旅遊：出發
+ex "Can you help me?" "{Sure}!" | 「你可以幫我嗎？」「當然！」 | 日常：幫忙
+
+@ surprise
+deck v7-1
+pos n./v.
+uk səˈpraɪz
+us sərˈpraɪz
+zh 驚喜；意外；使驚訝
+en an unexpected event; to cause someone to feel surprised
+pre sur- 在上
+root pris 抓
+suf —
+ety 經古法文 surprendre（突然抓住）來自 sur-（在上）加 prendre（拿、抓），源自拉丁文 prehendere；同源字 prison、comprehend。
+mem surprise party＝驚喜派對；What a surprise!＝真意外！；take someone by surprise＝出其不意。
+col surprise party | 驚喜派對
+col what a surprise | 真意外
+col come as no surprise | 不意外
+syn shock
+ant —
+ex We're throwing a {surprise} party for Mia. | 我們要幫 Mia 辦驚喜派對。 | 日常：朋友
+ex It came as no {surprise} that rents went up again. | 房租又漲，一點也不意外。 | 澳洲：租屋
+
+@ surprised
+deck v7-1
+pos adj.
+uk səˈpraɪzd
+us sərˈpraɪzd
+zh 感到驚訝的
+en feeling surprise because something unexpected happened
+pre sur- 在上
+root pris 抓
+suf -ed（形容詞）
+ety surprise 的過去分詞當形容詞用。注意：人是 surprised（感到驚訝），事情是 surprising（令人驚訝）。
+mem be surprised at／by＝對……感到驚訝；pleasantly surprised＝又驚又喜；I wouldn't be surprised if＝如果……我也不意外。
+col pleasantly surprised | 驚喜
+col surprised to hear | 聽到很驚訝
+col wouldn't be surprised | 不意外
+syn amazed
+ant —
+ex I was {surprised} how friendly everyone was. | 大家都很友善，讓我很驚訝。 | 澳洲：新生活
+ex I wouldn't be {surprised} if it rained later. | 等一下要是下雨我也不意外。 | 日常：天氣
+
+@ sweet
+deck v7-1
+pos adj./n.
+uk swiːt
+us swiːt
+zh 甜的；可愛的；貼心的；（英式）糖果
+en tasting of sugar; pleasant or kind; a sweet food
+pre —
+root —
+suf —
+ety 古英文 swēte，本土日耳曼字；和拉丁文 suavis（同源字 suave）、希臘文 hēdys 同出一源。
+mem sweet tooth＝愛吃甜食；That's so sweet!＝好貼心！；sweet as＝（澳洲口語）沒問題、很好。
+col sweet tooth | 愛吃甜食
+col sweet as | （澳）沒問題
+col sweet potato | 地瓜
+syn sugary; kind
+ant bitter; sour
+ex "I'll pick you up at eight." "{Sweet} as!" | 「我八點去接你。」「好啊，沒問題！」 | 澳洲：口語
+ex I've got a real {sweet} tooth. | 我超愛吃甜食。 | 日常：飲食
