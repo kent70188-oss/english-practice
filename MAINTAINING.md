@@ -343,7 +343,7 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 
 **12/24 21:38 使用者：「以後有不確定的都給我判斷，不要再自己排除了」** → 只有查過原文、確定寫明未成年而且有性情節的才排除（附原文的年紀當依據）；只憑記憶、查不到原文、年齡沒寫、只在背景提到的，列出書名和原因請使用者決定。使用者決定放進來或留著的書不可以自己刪除。
 
-Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Satyricon（Petronius）、Memoirs of Casanova（Giacomo Casanova）、Poems of Catullus（Catullus）、Germinal（Émile Zola）、The Monk（Matthew Lewis）、The Heptameron（Marguerite de Navarre）、Complete Original Short Stories（Guy de Maupassant）。（Poems of Catullus 是因為男同志題材，不是未成年；Maupassant 全集只有〈小羅克〉一篇有問題）
+Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Middleton（作者不詳）、The Convent School（作者不詳）、Josefine Mutzenbacher（作者不詳）、Poems of Catullus（Catullus）。（這 5 本都是未成年性行為的詳細露骨描寫；Poems of Catullus 是因為男同志題材）
 
 - 12/24 21:11 使用者要求重新審查（判斷要看內容：真的有未成年的性內容才排除，只提到孩子、交往或年齡沒寫但沒有性內容的不排除）。審查後放回 14 本：Resurrection、The Old Curiosity Shop、Mary Barton、The Mystery of Edwin Drood、The Vicar of Wakefield、Roxana、Bel-Ami、Green Mansions、Quo Vadis、Pan Tadeusz（Noyes 譯本）、Poor Folk、The Possessed（Garnett 譯本沒有「在吉洪那裡」那一章）、Tales and Traditions of the Eskimo、Kwakiutl Tales。其餘維持排除（重複的已合併）。
 - 12/24 21:15 使用者：審查後沒把握的 6 本「放進去」：Motherhood and the Relationships of the Sexes、Amores、The Laws of Manu、Salammbô、Madame Chrysanthème、Jurgen 已放回（排除名單剩 41 本）。Podcast 也審查過：之前拿掉的節目都是技術原因（沒有 RSS、403、轉址太多、根本沒有 podcast），沒有因內容排除的；12/24 一度因同志主題沒收的 Smart Sex, Smart Love（Joe Kort）補加為 night-kort。
@@ -355,6 +355,7 @@ Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Mid
 - 12/24 22:32 使用者對第 11 輪「請你決定」的 7 本說「都加」：Brantôme 上下（67025、67026）、Ellis 第 4、6 冊（13613、13615）、莫班小姐上下（48893、48894）、女人與玩偶（51107）、Bloch（60968）、我的苦難史（古騰堡 14268，Bellows 譯；Fordham 那頁抓不到）、都蘭趣話（13260）。
 - 12/24 22:33 使用者要再審第 11 輪排除的 3 本，重查原文：La Fontaine〈搖籃〉Coletta「Just fifteen summers」，當晚和 Pinucio 發生關係；Cent Nouvelles 第 80 篇新娘「about 15 or 16」，整篇講夫妻房事，第 86 篇新娘「aged fifteen」、新婚夜；Procopius 寫狄奧多拉「still too young」時被奴隸性侵。3 本都確定，維持排除。
 - 12/24 22:36 使用者問「有詳細描述還是稍微帶過？」→ 三本都是比喻或一句帶過、沒有露骨描寫；使用者說「加進去」：拉封丹故事詩集（5300）、百篇新故事（18575）、祕史（古騰堡 12916；Fordham 那頁抓不到）已加。之後回報未成年排除時，要一併說明是詳細描寫還是稍微帶過。
+- 12/24 22:39 使用者要求再審之前排除的 11 本：分成「詳細露骨」5 本（Fanny Hill、Romance of Lust、Laura Middleton、Convent School、Mutzenbacher，維持排除）和「帶過或含蓄」6 本；使用者對後 6 本說「都加」：Satyricon（5225，含男同志情節，使用者決定收）、Casanova（2981）、Heptameron 五冊（17701～17705）、The Monk（601）、Germinal（56528）、Maupassant 全集（3090）。排除名單剩 6 本。
 - **手機版打開速度**（`tools/web_sw.js`）：App 檔案直接用手機裡的那一版，新版在背景裝（逐檔比 sha1，只下載有變的；對不上就不換），裝好時使用者還沒碰畫面才自動重新整理，否則下次打開生效。節目／影片清單（`LIST`）先給手機裡的，再去拿新的，有變才通知 `ep-data` 事件重畫。畫清單前不可以 `await EP_OFFLINE.list()`（iPhone 要數好幾秒）。測試 `_faststart.mjs`。
 - **匯入書籍的分章**：`bookfile.js` 的 `falseHeads`／`regroup` 判斷單獨的數字是不是章名；規則改了要把 `mybooks.js` 的 `SPLIT` 加 1，手機裡已匯入的書才會重新整理一次。測試 `_mybooks2.mjs`。
 - **匯入書籍的翻譯速度**：手機鎖屏或切走時網頁會被暫停，翻譯一定會停；`focusBook()` 用 wakeLock 讓螢幕亮著。瓶頸是免費 Google 翻譯的連線次數，所以一批 3500 字元、行數對不上就對半分；不要改成同時開很多連線，會被擋更久。

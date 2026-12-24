@@ -816,6 +816,16 @@ BOOKS = [
     ('seneca-myths', 0, 'Seneca Indian Myths', '塞內卡族神話', 'Jeremiah Curtin（1922）；sacred-texts.com', '中高級', '易洛魁塞內卡族老人口述的神話：人的創造、會說話的動物、巨人和巫師。'),
     ('navajo-gambler', 0, 'Noqoìlpi, the Gambler: A Navajo Myth', '賭徒：納瓦霍神話', 'Washington Matthews（1889）；sacred-texts.com', '中高級', '神話裡的大賭徒贏走所有人的財產和自由，最後被眾神派來的年輕人打敗。'),
     ('navajo-edwardy', 0, 'The Navajo Indians', '納瓦霍人', 'William M. Edwardy（1890）；sacred-texts.com', '中級', '十九世紀末記者對納瓦霍族生活、畜牧、編織和信仰的報導。'),
+    ('satyricon', 5225, 'The Satyricon', '愛情神話（18+）', 'Petronius（1 世紀）；W. C. Firebaugh 英譯', '高級', '古羅馬諷刺小說：落魄青年和朋友在義大利各地流浪，最有名的是暴發戶特里馬喬的豪華晚宴。'),
+    ('casanova', 2981, 'The Memoirs of Jacques Casanova de Seingalt', '卡薩諾瓦回憶錄（18+）', 'Giacomo Casanova（1798）；Arthur Machen 英譯', '高級', '十八世紀冒險家卡薩諾瓦的自傳：越獄、賭博、外交、周遊歐洲宮廷，以及無數段風流韻事。'),
+    ('monk', 601, 'The Monk: A Romance', '修道士', 'Matthew Gregory Lewis（1796）', '高級', '馬德里受人敬仰的修道院院長被慾望和魔鬼引誘，一步步墮落；英國哥德小說的經典。'),
+    ('germinal', 56528, 'Germinal', '萌芽', 'Émile Zola（1885）；Havelock Ellis 英譯', '高級', '法國北部煤礦的礦工生活和大罷工：飢餓、礦坑災難與階級衝突，左拉最有名的小說。'),
+    ('maupassant-complete', 3090, 'Complete Original Short Stories of Guy de Maupassant', '莫泊桑短篇小說全集', 'Guy de Maupassant；A. E. Henderson 等英譯', '高級', '法國短篇小說大師的全部短篇：〈項鍊〉〈羊脂球〉〈脂肪球〉之外，還有鄉村、戰爭、鬼怪和巴黎生活的幾百篇故事。'),
+    ('heptameron-1', 17701, 'The Tales of the Heptameron, Vol. 1', '七日談（一）（18+）', 'Marguerite de Navarre（1558）；George Saintsbury 英譯', '高級', '法國納瓦拉王后仿《十日談》的故事集：一群貴族被洪水困在修道院，輪流講愛情、偷情和教士的故事。'),
+    ('heptameron-2', 17702, 'The Tales of the Heptameron, Vol. 2', '七日談（二）（18+）', 'Marguerite de Navarre（1558）；George Saintsbury 英譯', '高級', '法國納瓦拉王后仿《十日談》的故事集：一群貴族被洪水困在修道院，輪流講愛情、偷情和教士的故事。'),
+    ('heptameron-3', 17703, 'The Tales of the Heptameron, Vol. 3', '七日談（三）（18+）', 'Marguerite de Navarre（1558）；George Saintsbury 英譯', '高級', '法國納瓦拉王后仿《十日談》的故事集：一群貴族被洪水困在修道院，輪流講愛情、偷情和教士的故事。'),
+    ('heptameron-4', 17704, 'The Tales of the Heptameron, Vol. 4', '七日談（四）（18+）', 'Marguerite de Navarre（1558）；George Saintsbury 英譯', '高級', '法國納瓦拉王后仿《十日談》的故事集：一群貴族被洪水困在修道院，輪流講愛情、偷情和教士的故事。'),
+    ('heptameron-5', 17705, 'The Tales of the Heptameron, Vol. 5', '七日談（五）（18+）', 'Marguerite de Navarre（1558）；George Saintsbury 英譯', '高級', '法國納瓦拉王后仿《十日談》的故事集：一群貴族被洪水困在修道院，輪流講愛情、偷情和教士的故事。'),
     ('lafontaine-tales', 5300, 'Tales and Novels of J. de La Fontaine', '拉封丹故事詩集（18+）', 'Jean de La Fontaine（1665–1685）', '高級', '《寓言》作者的另一面：改寫薄伽丘等人的風流故事成韻文，偷情、騙婚、修士和村姑的諧趣詩。'),
     ('cent-nouvelles', 18575, 'One Hundred Merrie and Delightsome Stories', '百篇新故事（18+）', '勃艮第宮廷（1460 年左右）；Robert B. Douglas 英譯', '高級', '十五世紀勃艮第公爵宮廷流傳的一百則葷笑話，模仿《十日談》，寫丈夫、妻子、教士之間的趣事。'),
     ('secret-history', 12916, 'The Secret History of the Court of Justinian', '祕史', 'Procopius（550 年左右）', '高級', '拜占庭史家普羅科匹厄斯偷偷寫下的宮廷黑幕：查士丁尼皇帝、皇后狄奧多拉和名將貝利撒留的醜聞與暴政。'),
@@ -2830,6 +2840,9 @@ REGION.update({'brantome-1': '歐洲', 'brantome-2': '歐洲', 'ellis-4': '歐�
 
 KIND.update({'lafontaine-tales': '成人文學（18+）', 'cent-nouvelles': '成人文學（18+）', 'secret-history': '歷史經典'})
 REGION.update({'lafontaine-tales': '歐洲', 'cent-nouvelles': '歐洲', 'secret-history': '歐洲'})
+
+KIND.update({'satyricon': '成人文學（18+）', 'casanova': '成人文學（18+）', 'monk': '推理、懸疑與恐怖', 'germinal': '社會寫實與成長小說', 'maupassant-complete': '短篇小說', 'heptameron-1': '成人文學（18+）', 'heptameron-2': '成人文學（18+）', 'heptameron-3': '成人文學（18+）', 'heptameron-4': '成人文學（18+）', 'heptameron-5': '成人文學（18+）'})
+REGION.update({'satyricon': '歐洲', 'casanova': '歐洲', 'monk': '歐洲', 'germinal': '歐洲', 'maupassant-complete': '歐洲', 'heptameron-1': '歐洲', 'heptameron-2': '歐洲', 'heptameron-3': '歐洲', 'heptameron-4': '歐洲', 'heptameron-5': '歐洲'})
 
 # 12/23 使用者要「更詳細的分類」：把「經典小說」拆成六類（新書沒指定分類時仍歸「經典小說」）
 NOVEL_SUB = {
