@@ -816,6 +816,9 @@ BOOKS = [
     ('seneca-myths', 0, 'Seneca Indian Myths', '塞內卡族神話', 'Jeremiah Curtin（1922）；sacred-texts.com', '中高級', '易洛魁塞內卡族老人口述的神話：人的創造、會說話的動物、巨人和巫師。'),
     ('navajo-gambler', 0, 'Noqoìlpi, the Gambler: A Navajo Myth', '賭徒：納瓦霍神話', 'Washington Matthews（1889）；sacred-texts.com', '中高級', '神話裡的大賭徒贏走所有人的財產和自由，最後被眾神派來的年輕人打敗。'),
     ('navajo-edwardy', 0, 'The Navajo Indians', '納瓦霍人', 'William M. Edwardy（1890）；sacred-texts.com', '中級', '十九世紀末記者對納瓦霍族生活、畜牧、編織和信仰的報導。'),
+    ('lafontaine-tales', 5300, 'Tales and Novels of J. de La Fontaine', '拉封丹故事詩集（18+）', 'Jean de La Fontaine（1665–1685）', '高級', '《寓言》作者的另一面：改寫薄伽丘等人的風流故事成韻文，偷情、騙婚、修士和村姑的諧趣詩。'),
+    ('cent-nouvelles', 18575, 'One Hundred Merrie and Delightsome Stories', '百篇新故事（18+）', '勃艮第宮廷（1460 年左右）；Robert B. Douglas 英譯', '高級', '十五世紀勃艮第公爵宮廷流傳的一百則葷笑話，模仿《十日談》，寫丈夫、妻子、教士之間的趣事。'),
+    ('secret-history', 12916, 'The Secret History of the Court of Justinian', '祕史', 'Procopius（550 年左右）', '高級', '拜占庭史家普羅科匹厄斯偷偷寫下的宮廷黑幕：查士丁尼皇帝、皇后狄奧多拉和名將貝利撒留的醜聞與暴政。'),
     ('brantome-1', 67025, 'Lives of Fair and Gallant Ladies, Vol. 1', '風流貴婦傳（一）（18+）', 'Brantôme（16 世紀）；A. R. Allinson 英譯', '高級', '法國宮廷侍臣布朗托姆蒐集的宮廷情史軼事：偷情、戴綠帽的丈夫和貴婦們的風流韻事。'),
     ('brantome-2', 67026, 'Lives of Fair and Gallant Ladies, Vol. 2', '風流貴婦傳（二）（18+）', 'Brantôme（16 世紀）；A. R. Allinson 英譯', '高級', '續集：寡婦、少女和已婚婦人誰最懂愛情，以及宮廷女性的美貌與手段。'),
     ('ellis-4', 13613, 'Studies in the Psychology of Sex, Volume 4: Sexual Selection in Man', '性心理學研究（四）：人類的性選擇（18+）', 'Havelock Ellis（1905）', '高級', '英國性學先驅靄理士談觸覺、嗅覺、聽覺、視覺怎樣影響人的性吸引力，附許多病例自述。'),
@@ -2824,6 +2827,9 @@ REGION.update({'josephus-wars': '非洲與中東', 'macaulay-england-1': '歐洲
 
 KIND.update({'brantome-1': '成人文學（18+）', 'brantome-2': '成人文學（18+）', 'ellis-4': '成人文學（18+）', 'ellis-6': '成人文學（18+）', 'maupin-1': '成人文學（18+）', 'maupin-2': '成人文學（18+）', 'woman-puppet': '成人文學（18+）', 'bloch-sexual-life': '成人文學（18+）', 'historia-calamitatum': '傳記與自傳', 'droll-stories': '成人文學（18+）'})
 REGION.update({'brantome-1': '歐洲', 'brantome-2': '歐洲', 'ellis-4': '歐洲', 'ellis-6': '歐洲', 'maupin-1': '歐洲', 'maupin-2': '歐洲', 'woman-puppet': '歐洲', 'bloch-sexual-life': '歐洲', 'historia-calamitatum': '歐洲', 'droll-stories': '歐洲'})
+
+KIND.update({'lafontaine-tales': '成人文學（18+）', 'cent-nouvelles': '成人文學（18+）', 'secret-history': '歷史經典'})
+REGION.update({'lafontaine-tales': '歐洲', 'cent-nouvelles': '歐洲', 'secret-history': '歐洲'})
 
 # 12/23 使用者要「更詳細的分類」：把「經典小說」拆成六類（新書沒指定分類時仍歸「經典小說」）
 NOVEL_SUB = {
