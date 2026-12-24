@@ -94,7 +94,6 @@ FEEDS = [
     {"id": "night-dearprudence", "group": "night", "name": "Dear Prudence（Slate 的感情與性生活諮詢專欄，聽眾來電討論）", "level": "母語", "url": "itunes-search:Dear Prudence Slate|Dear Prudence"},
     {"id": "night-berman", "group": "night", "name": "The Language of Love（性治療師 Dr. Laura Berman 談性、愛和伴侶關係）", "level": "母語", "url": "itunes-search:Language of Love Laura Berman|Language of Love"},
     {"id": "night-katemoyle", "group": "night", "name": "The Sexual Wellness Sessions（英國性心理治療師 Kate Moyle 訪談性與親密關係）", "level": "母語", "url": "itunes-search:Sexual Wellness Sessions Kate Moyle|Sexual Wellness Sessions"},
-    {"id": "night-pleasurekeys", "group": "night", "name": "Sex Talk Cafe（身心性治療師 Susan Morgan Taylor 談伴侶的性與親密）", "level": "母語", "url": "itunes:1803180396"},
     {"id": "night-erectioniq", "group": "night", "name": "Erectile Dysfunction Radio（Erection IQ：認證性治療師 Mark Goldberg 談男性性健康與勃起問題）", "level": "母語", "url": "itunes:1529816999"},
     {"id": "night-sexpsyche", "group": "night", "name": "Sex and the Psyche（兩位臨床性治療師夫妻談性、感情與心理）", "level": "母語", "url": "itunes:1647217147"},
     {"id": "night-sexelephants", "group": "night", "name": "Sex, Love & Elephants（心理師暨性治療師 Dr. Cheryl Fraser 談性和伴侶關係）", "level": "母語", "url": "itunes:1565891768"},
