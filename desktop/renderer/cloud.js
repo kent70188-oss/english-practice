@@ -113,12 +113,12 @@ export function makeCloud(o) {
         <ol class="cloud-steps"><li>到 <a href="https://github.com/new" data-open="https://github.com/new">github.com/new</a> 建一個 <b>Private（私人）</b>倉庫，例如 english-practice-backup</li>
         <li>到 <a href="https://github.com/settings/personal-access-tokens/new" data-open="https://github.com/settings/personal-access-tokens/new">產生權杖</a>：Repository access 選「Only select repositories」→ 這個倉庫；Permissions 的 Contents 選「Read and write」</li>
         <li>把倉庫名稱和權杖填在下面</li></ol>
-        <label class="cloud-f">倉庫<input id="cloud-repo" placeholder="帳號/english-practice-backup" value="${esc(cfg.repo || '')}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="cloud-f">倉庫<input id="cloud-repo" placeholder="english-practice-backup" value="${esc(cfg.repo || '')}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
         <label class="cloud-f">權杖<input id="cloud-token" type="password" placeholder="github_pat_…" autocomplete="off"></label>
         <div class="bk-btns"><button class="btn accent" data-cloud="save">連線並備份</button></div>
         <p class="muted cloud-note">權杖只存在這台裝置，不會放進備份檔，也不會傳到 GitHub 以外的地方。</p>`}
-      <p class="cloud-msg muted"></p></div>`;
-    const msg = (t, bad) => { const m = box.querySelector('.cloud-msg'); m.textContent = t; m.classList.toggle('cloud-err', !!bad); };
+      <p class="cloud-msg muted" role="status"></p></div>`;
+    const msg = (t, bad) => { const m = box.querySelector('.cloud-msg'); m.textContent = t; m.classList.toggle('cloud-err', !!bad); if (bad) m.scrollIntoView({ block: 'center' }); };
     box.onclick = async (e) => {
       const b = e.target.closest('[data-cloud]');
       if (!b) return;
@@ -126,12 +126,13 @@ export function makeCloud(o) {
       b.disabled = true;
       try {
         if (act === 'save') {
-          const repo = box.querySelector('#cloud-repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/+$/, '');
+          let repo = box.querySelector('#cloud-repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/+$/, '');
           const token = box.querySelector('#cloud-token').value.trim();
-          if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error('倉庫請填「帳號/倉庫名稱」，例如 kent70188-oss/english-practice-backup');
+          if (!/^[\w.-]+(\/[\w.-]+)?$/.test(repo)) throw new Error(repo ? '倉庫名稱不對，只能有英文、數字和 - _ .' : '請填倉庫名稱');
           if (!token) throw new Error('請貼上權杖');
-          const c = { repo, token };
           msg('連線中…');
+          if (!repo.includes('/')) repo = `${(await (await gh({ token }, '/user')).json()).login}/${repo}`; // 只填倉庫名稱：帳號用權杖查
+          const c = { repo, token };
           await test(c);
           msg('備份中…');
           await o.saveCfg(c);

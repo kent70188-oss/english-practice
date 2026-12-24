@@ -14,6 +14,7 @@ await ctx.route('https://api.github.com/**', async (route) => {
   if (auth !== 'Bearer github_pat_TEST') return route.fulfill({ status: 401, body: '{}' });
   const p = decodeURIComponent(u.pathname);
   log.push(`${m} ${p}`);
+  if (p === '/user') return route.fulfill({ status: 200, contentType: 'application/json', body: '{"login":"me"}' });
   if (p === '/repos/me/backup') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ private: isPrivate, permissions: { push: true } }) });
   if (p === '/repos/me/backup/contents/backups') { const l = Object.entries(files).map(([name, v]) => ({ type: 'file', name, sha: v.sha, size: v.content.length })); return route.fulfill({ status: l.length ? 200 : 404, contentType: 'application/json', body: JSON.stringify(l.length ? l : { message: 'Not Found' }) }); }
   const mm = p.match(/^\/repos\/me\/backup\/contents\/backups\/(.+)$/);
@@ -39,7 +40,10 @@ console.log('公開倉庫：', await page.evaluate(() => document.querySelector(
 isPrivate = true;
 await page.fill('#cloud-token', 'wrong'); await page.evaluate(() => document.querySelector('[data-cloud="save"]').click()); await page.waitForTimeout(1200);
 console.log('錯的權杖：', await page.evaluate(() => document.querySelector('.cloud-msg').textContent));
-// 正確
+const look = await page.evaluate(() => { const m = document.querySelector('.cloud-msg'), r = m.getBoundingClientRect(); return [getComputedStyle(m).color, getComputedStyle(m).fontSize, r.top > 0 && r.bottom < innerHeight]; }); console.log('錯誤訊息看得到：', look.join());
+await page.screenshot({ path: '/tmp/cloud0.png' });
+// 正確（只填倉庫名稱，帳號自己查）
+await page.fill('#cloud-repo', 'backup');
 await page.fill('#cloud-token', 'github_pat_TEST'); await page.evaluate(() => document.querySelector('[data-cloud="save"]').click()); await page.waitForTimeout(2000);
 console.log('連線後：', await page.evaluate(() => document.querySelector('.cloud-bk p').innerText), '｜雲端檔案', Object.keys(files));
 await page.screenshot({ path: '/tmp/cloud.png' });

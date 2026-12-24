@@ -823,8 +823,11 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .cloud-steps { margin: 6px 0; padding-left: 20px; font-size: 13px; line-height: 1.7; }
 .cloud-f { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; }
 .cloud-f input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--stroke, #ccc); font: inherit; background: var(--layer, #fff); color: inherit; }
-.cloud-err { color: #c0392b; }
-.cloud-note, .cloud-msg { font-size: 12px; }
+.cloud-err, .cloud-msg.cloud-err { color: #c0392b; }
+:root[data-theme=dark] :is(.cloud-err, .cloud-msg.cloud-err) { color: #ff9c92; }
+.cloud-note { font-size: 12px; }
+.cloud-msg { font-size: 15px; }
+.cloud-msg.cloud-err { font-weight: 700; }
 .cloud-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 .cloud-item { justify-content: space-between; }
 .cloud-item small { opacity: .7; margin-left: 8px; }
