@@ -12001,3 +12001,804 @@ syn —
 ant —
 ex A {pie} and a coffee is a classic Aussie lunch. | 肉派加咖啡是經典的澳洲午餐。 | 澳洲：飲食
 ex The {pie} chart shows where our money goes. | 這張圓餅圖顯示我們的錢花在哪裡。 | 工作：報告
+
+
+@ piece
+deck v7-1
+pos n./v.
+uk piːs
+us piːs
+zh 一塊、一片、一件
+en a part of something; a single item of a certain type
+pre —
+root —
+suf —
+ety 經古法文 piece 來自中古拉丁文 pecia，可能源自高盧語，來源不確定。
+mem a piece of cake＝一塊蛋糕（也指「很簡單」）；a piece of advice＝一則建議（advice 不可數要用 piece）。
+col a piece of paper | 一張紙
+col a piece of advice | 一個建議
+col in one piece | 完好無缺
+syn bit; part
+ant whole
+ex Can I have a {piece} of paper? | 可以給我一張紙嗎？ | 學習：上課
+ex The package arrived in one {piece}. | 包裹完好無缺地送到了。 | 生活：收件
+
+@ pig
+deck v7-1
+pos n./v.
+uk pɪɡ
+us pɪɡ
+zh 豬；（口語）貪吃的人
+en a farm animal with a flat nose and short legs; a greedy person
+pre —
+root —
+suf —
+ety 中古英文 pigge，原指小豬，來源不確定。
+mem pig out＝狂吃；make a pig of yourself＝吃太多。說人是 pig 很不禮貌。
+col pig out | 大吃特吃
+col pig farm | 養豬場
+col when pigs fly | 除非太陽打西邊出來
+syn hog
+ant —
+ex We {pigged} out on pizza last night. | 我們昨晚狂吃披薩。 | 日常：聚會
+ex He'll clean his room when {pigs} fly. | 他會打掃房間？除非太陽打西邊出來。 | 日常：抱怨
+
+@ pin
+deck v7-1
+pos n./v.
+uk pɪn
+us pɪn
+zh 大頭針、別針；密碼（PIN）；釘住
+en a small thin piece of metal with a point; to fasten with a pin
+pre —
+root —
+suf —
+ety 古英文 pinn（釘子），可能借自拉丁文 pinna（羽毛、尖端）；PIN 是 personal identification number 的縮寫，另一回事。
+mem PIN number＝金融卡密碼；pin down＝確定下來；pin on＝別在……上。
+col enter your PIN | 輸入密碼
+col safety pin | 安全別針
+col pin down a date | 敲定日期
+syn clip; fasten
+ant —
+ex Please enter your {PIN}. | 請輸入密碼。 | 澳洲：刷卡
+ex Let's {pin} down a date for the party. | 我們先把派對日期定下來。 | 日常：約時間
+
+@ pink
+deck v7-1
+pos adj./n.
+uk pɪŋk
+us pɪŋk
+zh 粉紅色（的）
+en a pale red color
+pre —
+root —
+suf —
+ety 十六世紀原是一種石竹花的名稱，顏色名稱由花而來，花名的來源不確定。
+mem in the pink＝身體很好（老派）；tickled pink＝高興極了。
+col bright pink | 亮粉紅
+col pink slip | 解僱通知（美）
+col tickled pink | 樂壞了
+syn rose
+ant —
+ex She dyed her hair {pink}. | 她把頭髮染成粉紅色。 | 日常：外表
+ex The sky turned {pink} at sunset. | 日落時天空變成粉紅色。 | 澳洲：海邊
+
+@ pipe
+deck v7-1
+pos n./v.
+uk paɪp
+us paɪp
+zh 管子；菸斗；用管子輸送
+en a tube that carries water or gas; a tube used for smoking tobacco
+pre —
+root —
+suf —
+ety 古英文 pīpe（笛子、管子），來自通俗拉丁文 pipa，原本模仿笛聲。
+mem water pipe＝水管；a burst pipe＝水管爆裂；pipe down＝安靜一點（口語）。
+col a burst pipe | 水管破裂
+col water pipe | 水管
+col pipe down | 小聲一點
+syn tube
+ant —
+ex A {pipe} burst in the bathroom. | 浴室的水管爆了。 | 生活：報修
+ex Can you {pipe} down? I'm on the phone. | 可以小聲點嗎？我在講電話。 | 生活：分租
+
+@ place
+deck v7-1
+pos n./v.
+uk pleɪs
+us pleɪs
+zh 地方；住處；放置
+en a particular area or position; someone's home; to put something somewhere
+pre —
+root plat 平的
+suf —
+ety 經古法文 place 來自拉丁文 platea（寬闊的街道），源自希臘文 plateia；同源字 plaza、plate。
+mem my place＝我家；take place＝舉行、發生；in place of＝代替。
+col come to my place | 來我家
+col take place | 舉行
+col in first place | 第一名
+syn location; spot
+ant —
+ex Do you want to come over to my {place}? | 你要不要來我家？ | 日常：邀約
+ex The festival takes {place} in March. | 這個音樂節在三月舉行。 | 澳洲：活動
+
+@ plan
+deck v7-1
+pos n./v.
+uk plæn
+us plæn
+zh 計畫；打算、規劃
+en a set of decisions about how to do something; to decide what you will do
+pre —
+root plan 平面
+suf —
+ety 十七世紀借自法文 plan（平面圖），源自拉丁文 planus（平的）；同源字 plain、plane。
+mem make plans＝做計畫；plan ahead＝提前規劃；phone plan＝手機方案。
+col make a plan | 訂計畫
+col plan ahead | 事先規劃
+col phone plan | 手機方案
+syn scheme; intend
+ant —
+ex What are your {plans} for the weekend? | 你週末有什麼計畫？ | 日常：聊天
+ex I'm on a prepaid phone {plan}. | 我用的是預付卡方案。 | 澳洲：手機
+
+@ planet
+deck v7-1
+pos n.
+uk ˈplænɪt
+us ˈplænɪt
+zh 行星；地球
+en a large round object that moves around a star; the Earth
+pre —
+root plan 漫遊
+suf -et
+ety 經古法文、拉丁文來自希臘文 planētēs（流浪者），因為行星在夜空中會移動。
+mem the planet＝地球、全世界；save the planet＝拯救地球。
+col save the planet | 拯救地球
+col the red planet | 火星
+col on the planet | 在世界上
+syn world
+ant —
+ex We need to look after the {planet}. | 我們要好好照顧地球。 | 新聞：環保
+ex Mars is called the red {planet}. | 火星被稱為紅色星球。 | 學習：科學
+
+@ plant
+deck v7-1
+pos n./v.
+uk plɑːnt
+us plænt
+zh 植物；工廠；種植
+en a living thing that grows in soil; a factory; to put seeds in the ground
+pre —
+root plant 嫩枝
+suf —
+ety 古英文 plante，借自拉丁文 planta（嫩枝、腳底）；「工廠」的意思十八世紀才出現。
+mem house plant＝室內植物；power plant＝發電廠；plant trees＝種樹。
+col water the plants | 澆花
+col power plant | 發電廠
+col plant a tree | 種樹
+syn vegetation; factory
+ant —
+ex Can you water my {plants} while I'm away? | 我不在時可以幫我澆花嗎？ | 生活：分租
+ex He works at a meat processing {plant}. | 他在肉品加工廠工作。 | 工作：打工度假
+
+@ plate
+deck v7-1
+pos n.
+uk pleɪt
+us pleɪt
+zh 盤子；車牌；（金屬）板
+en a flat dish for food; a flat piece of metal
+pre —
+root plat 平的
+suf —
+ety 經古法文 plate（平板）來自中古拉丁文 plata；同源字 platform、platypus（平足）。
+mem number plate＝車牌（澳洲）；have a lot on your plate＝事情很多。
+col a plate of food | 一盤食物
+col number plate | 車牌
+col on your plate | 要處理的事
+syn dish
+ant —
+ex Can you put the {plates} in the dishwasher? | 可以把盤子放進洗碗機嗎？ | 生活：分租
+ex I've got a lot on my {plate} this week. | 我這週事情很多。 | 工作：忙碌
+
+@ play
+deck v7-1
+pos v./n.
+uk pleɪ
+us pleɪ
+zh 玩；比賽；演奏；播放；戲劇
+en to do things for fun; to take part in a game; to make music; a piece of theatre
+pre —
+root —
+suf —
+ety 古英文 plegian（運動、玩耍），本土日耳曼字。
+mem play football＝踢足球；play the guitar＝彈吉他（樂器加 the）；play a role＝扮演角色。
+col play a game | 玩遊戲
+col play the guitar | 彈吉他
+col play a role | 扮演角色
+syn game; perform
+ant work
+ex Do you want to {play} footy this weekend? | 這週末要不要去踢足球？ | 澳洲：運動
+ex We saw a {play} at the Opera House. | 我們在雪梨歌劇院看了一齣戲。 | 澳洲：旅遊
+
+@ player
+deck v7-1
+pos n.
+uk ˈpleɪə
+us ˈpleɪər
+zh 選手；玩家；演奏者
+en a person who takes part in a game or sport; a person who plays music
+pre —
+root play 玩
+suf -er（人）
+ety play 加 -er；也指播放器（DVD player）。
+mem team player＝有團隊精神的人（求職常用）；football player＝足球員。
+col team player | 有團隊精神的人
+col football player | 足球員
+col CD player | CD 播放器
+syn athlete
+ant —
+ex I'm a good team {player}. | 我很有團隊精神。 | 工作：面試
+ex He's the best {player} in the club. | 他是俱樂部裡最好的選手。 | 運動：球隊
+
+@ please
+deck v7-1
+pos v./adv.
+uk pliːz
+us pliːz
+zh 請；使高興
+en used to ask politely; to make someone happy
+pre —
+root plac 使高興
+suf —
+ety 經古法文 plaisir 來自拉丁文 placere（使高興）；同源字 pleasure、pleasant、placebo。
+mem Yes, please.＝好的，麻煩了；please yourself＝隨你；hard to please＝很難取悅。
+col yes, please | 好的，麻煩了
+col please yourself | 隨便你
+col hard to please | 很難取悅
+syn delight
+ant annoy
+ex Can I have a flat white, {please}? | 請給我一杯白咖啡。 | 澳洲：咖啡店
+ex My boss is hard to {please}. | 我老闆很難討好。 | 工作：抱怨
+
+@ pleasure
+deck v7-1
+pos n.
+uk ˈpleʒə
+us ˈpleʒər
+zh 快樂、樂趣；榮幸
+en a feeling of happiness or enjoyment; something enjoyable
+pre —
+root plac 使高興
+suf -ure（名詞）
+ety 經古法文 plaisir 來自拉丁文 placere；跟 please 同字根。
+mem My pleasure.＝不客氣（比 You're welcome 更熱情）；with pleasure＝很樂意。
+col my pleasure | 不客氣
+col with pleasure | 樂意
+col business or pleasure | 出差還是玩
+syn enjoyment; delight
+ant pain
+ex "Thanks for your help." "My {pleasure}." | 「謝謝你的幫忙。」「不客氣。」 | 日常：道謝
+ex Is your trip for business or {pleasure}? | 你這趟是出差還是觀光？ | 旅遊：入境
+
+@ pocket
+deck v7-1
+pos n./v.
+uk ˈpɒkɪt
+us ˈpɑːkɪt
+zh 口袋；放進口袋；私吞
+en a small bag sewn into clothes; to put something in your pocket
+pre —
+root poke 袋子
+suf -et（小）
+ety 經盎格魯法文 pokete（小袋子）而來，跟 poke（袋子，老字）有關。
+mem pocket money＝零用錢；out of pocket＝自掏腰包、虧錢；pick-pocket＝扒手。
+col pocket money | 零用錢
+col out of pocket | 自掏腰包
+col in my pocket | 在我口袋裡
+syn pouch
+ant —
+ex My phone's in my back {pocket}. | 我的手機在後口袋。 | 日常：找東西
+ex I was fifty dollars out of {pocket} after the trip. | 這趟旅行讓我自掏腰包五十塊。 | 生活：花錢
+
+@ point
+deck v7-1
+pos n./v.
+uk pɔɪnt
+us pɔɪnt
+zh 點；要點；分數；指
+en a small dot; the main idea; a mark in a game; to show with your finger
+pre —
+root punct 刺、點
+suf —
+ety 經古法文 point 來自拉丁文 punctum（點），源自 pungere（刺）；同源字 punctual、puncture。
+mem What's the point?＝有什麼意義？；point out＝指出；good point＝說得好。
+col good point | 說得好
+col point out | 指出
+col what's the point | 有什麼意義
+syn dot; aim
+ant —
+ex That's a good {point}. | 你說得有道理。 | 討論：回應
+ex Can you {point} me to the toilets? | 可以告訴我廁所在哪嗎？ | 生活：問路
+
+@ police
+deck v7-1
+pos n./v.
+uk pəˈliːs
+us pəˈliːs
+zh 警察；維持秩序
+en the official organization that makes people obey the law
+pre —
+root polit 城邦
+suf —
+ety 經法文來自拉丁文 politia（公民權、政府），源自希臘文 polis（城邦）；同源字 policy、politics。
+mem the police 當複數：The police are coming.；police station＝警察局；call the police＝報警。
+col call the police | 報警
+col police station | 警察局
+col police officer | 警察
+syn officers; cops
+ant —
+ex Call the {police}! Someone broke into the car. | 快報警！有人闖進車子裡。 | 生活：緊急
+ex The {police} are looking for witnesses. | 警方正在找目擊者。 | 新聞：社會
+
+@ polite
+deck v7-1
+pos adj.
+uk pəˈlaɪt
+us pəˈlaɪt
+zh 有禮貌的
+en behaving in a way that respects other people
+pre —
+root polit 磨光
+suf —
+ety 來自拉丁文 politus（磨光的、精緻的），源自 polire（擦亮）；同源字 polish。
+mem be polite to＝對……有禮貌；politely＝禮貌地；impolite＝沒禮貌。
+col be polite to | 對……有禮貌
+col polite request | 客氣的請求
+col just being polite | 只是客套
+syn courteous
+ant rude
+ex It's {polite} to say "please" and "thank you." | 說「請」和「謝謝」是禮貌。 | 日常：禮儀
+ex She was just being {polite}. | 她只是客套而已。 | 日常：社交
+
+@ pond
+deck v7-1
+pos n.
+uk pɒnd
+us pɑːnd
+zh 池塘
+en a small area of still water
+pre —
+root —
+suf —
+ety 中古英文 ponde，是 pound（圍起來的地方）的變體；across the pond＝大西洋另一邊（英美之間的玩笑話）。
+mem duck pond＝鴨子池塘；across the pond＝在大西洋對岸。
+col a duck pond | 鴨子池塘
+col fish pond | 魚池
+col across the pond | 大西洋對岸
+syn pool
+ant —
+ex There are ducks in the {pond}. | 池塘裡有鴨子。 | 日常：公園
+ex Keep the kids away from the {pond}. | 讓孩子離池塘遠一點。 | 生活：安全
+
+@ pool
+deck v7-1
+pos n./v.
+uk puːl
+us puːl
+zh 游泳池；水坑；共用、集中
+en a hole filled with water for swimming; to put money or things together
+pre —
+root —
+suf —
+ety 「水池」來自古英文 pōl；「共用資金」來自法文 poule（賭注），兩個來源。
+mem swimming pool；car pool＝共乘；pool our money＝大家湊錢。
+col swimming pool | 游泳池
+col car pool | 共乘
+col pool money | 湊錢
+syn swimming bath; combine
+ant —
+ex The hostel has a rooftop {pool}. | 這間青旅有頂樓泳池。 | 旅遊：住宿
+ex Let's {pool} our money and buy one big gift. | 我們湊錢買一個大禮物吧。 | 日常：聚會
+
+@ poor
+deck v7-1
+pos adj.
+uk pɔː
+us pʊr
+zh 窮的；可憐的；差的
+en having little money; deserving sympathy; low in quality
+pre —
+root paup 少
+suf —
+ety 經古法文 povre 來自拉丁文 pauper（窮的）；同源字 poverty、pauper。
+mem the poor＝窮人；poor thing＝可憐的孩子；poor quality＝品質差。
+col poor quality | 品質差
+col poor thing | 真可憐
+col poor at | 不擅長
+syn broke; bad
+ant rich; good
+ex You {poor} thing! Are you OK? | 真可憐！你還好嗎？ | 日常：關心
+ex The phone signal is {poor} out here. | 這裡的手機訊號很差。 | 澳洲：偏鄉
+
+@ popcorn
+deck v7-1
+pos n.
+uk ˈpɒpkɔːn
+us ˈpɑːpkɔːrn
+zh 爆米花
+en corn that bursts open when heated, eaten as a snack
+pre —
+root —
+suf —
+ety 十九世紀美國複合字：pop（砰的聲音）＋corn（玉米），不拆字根。
+mem a bucket of popcorn＝一桶爆米花；popcorn movie＝娛樂大片。
+col a bucket of popcorn | 一桶爆米花
+col salted popcorn | 鹹爆米花
+col popcorn movie | 輕鬆的娛樂片
+syn —
+ant —
+ex Let's get some {popcorn} before the movie starts. | 電影開始前我們去買爆米花吧。 | 日常：看電影
+ex I prefer salted {popcorn} to sweet. | 比起甜的，我比較喜歡鹹爆米花。 | 日常：飲食
+
+@ popular
+deck v7-1
+pos adj.
+uk ˈpɒpjələ
+us ˈpɑːpjələr
+zh 受歡迎的；大眾的
+en liked by many people; of or for ordinary people
+pre —
+root popul 人民
+suf -ar（形容詞）
+ety 來自拉丁文 popularis（人民的），源自 populus；同源字 people、population。
+mem popular with＝受……歡迎；popular culture＝大眾文化。
+col popular with | 受……歡迎
+col popular culture | 流行文化
+col very popular | 很受歡迎
+syn well-liked
+ant unpopular
+ex This beach is {popular} with surfers. | 這個海灘很受衝浪客歡迎。 | 澳洲：旅遊
+ex It's a {popular} place, so book early. | 那地方很熱門，要早點訂。 | 生活：訂位
+
+@ possible
+deck v7-1
+pos adj.
+uk ˈpɒsəbl
+us ˈpɑːsəbl
+zh 可能的
+en able to happen or be done
+pre —
+root poss 能夠
+suf -ible（能……的）
+ety 來自拉丁文 possibilis，源自 posse（能夠）；同源字 potential、power。
+mem as soon as possible＝盡快（ASAP）；if possible＝可以的話；impossible＝不可能的。
+col as soon as possible | 盡快
+col if possible | 可以的話
+col the best possible | 最好的
+syn feasible
+ant impossible
+ex Please reply as soon as {possible}. | 請盡快回覆。 | 工作：email
+ex Is it {possible} to change my shift? | 有可能換班嗎？ | 工作：排班
+
+@ pot
+deck v7-1
+pos n./v.
+uk pɒt
+us pɑːt
+zh 鍋子；花盆；壺
+en a deep round container for cooking; a container for plants
+pre —
+root —
+suf —
+ety 古英文 pott，可能來自晚期拉丁文 pottus，來源不確定。
+mem a pot of tea＝一壺茶；pot plant＝盆栽；go to pot＝敗壞（口語）。注意 pot 口語也指大麻。
+col a pot of tea | 一壺茶
+col pot plant | 盆栽
+col pots and pans | 鍋碗瓢盆
+syn pan
+ant —
+ex Put the pasta in a big {pot} of boiling water. | 把義大利麵放進一大鍋滾水裡。 | 生活：做飯
+ex I bought a {pot} plant for my room. | 我買了一盆盆栽放房間。 | 生活：佈置
+
+@ potato
+deck v7-1
+pos n.
+uk pəˈteɪtəʊ
+us pəˈteɪtoʊ
+zh 馬鈴薯
+en a round vegetable that grows under the ground
+pre —
+root —
+suf —
+ety 來自西班牙文 patata，混合了泰諾語 batata（番薯）和蓋丘亞語 papa；複數 potatoes。
+mem mashed potato＝馬鈴薯泥；couch potato＝沙發馬鈴薯（整天看電視的人）；hot potato＝燙手山芋。
+col mashed potato | 馬鈴薯泥
+col couch potato | 懶骨頭
+col hot potato | 燙手山芋
+syn spud（口語）
+ant —
+ex I'd like the steak with mashed {potato}. | 我要牛排配馬鈴薯泥。 | 澳洲：餐廳
+ex Don't be a couch {potato}—let's go for a walk. | 別當沙發馬鈴薯了，我們去散步。 | 日常：勸人
+
+@ power
+deck v7-1
+pos n./v.
+uk ˈpaʊə
+us ˈpaʊər
+zh 權力；力量；電力
+en control over people; strength; electricity
+pre —
+root pot 能夠
+suf -er
+ety 經古法文 poeir 來自通俗拉丁文 potere（能夠）；同源字 possible、potent。
+mem power cut／outage＝停電；power point＝插座（澳洲說法）；in power＝執政中。
+col power cut | 停電
+col power point | 插座
+col in power | 執政
+syn electricity; strength
+ant weakness
+ex There's a {power} cut in our street. | 我們這條街停電了。 | 生活：報修
+ex Is there a {power} point near the bed? | 床邊有插座嗎？ | 旅遊：住宿
+
+@ practice
+deck v7-1
+pos n./v.
+uk ˈpræktɪs
+us ˈpræktɪs
+zh 練習；實踐；（醫生）診所
+en doing something regularly to improve; the way something is done; a doctor's business
+pre —
+root pract 做
+suf -ice（名詞）
+ety 經古法文、中古拉丁文來自希臘文 praktikos（實際的）；同源字 practical。英澳名詞 practice、動詞 practise。
+mem Practice makes perfect.；in practice＝實際上；medical practice＝診所。
+col practice makes perfect | 熟能生巧
+col in practice | 實際上
+col medical practice | 診所
+syn training; custom
+ant theory
+ex I need more {practice} speaking English. | 我需要多練習說英文。 | 學習：口說
+ex The GP {practice} opens at eight. | 這間家醫診所八點開。 | 健康：看醫生
+
+@ prepare
+deck v7-1
+pos v.
+uk prɪˈpeə
+us prɪˈper
+zh 準備
+en to make something ready; to get ready for something
+pre pre- 預先
+root par 準備
+suf —
+ety 經法文來自拉丁文 praeparare：prae-（預先）＋parare（準備）；同源字 repair、separate。
+mem prepare for＝為……做準備；be prepared to＝願意；preparation＝準備。
+col prepare for | 為……準備
+col prepare a meal | 準備一餐
+col be prepared to | 願意
+syn get ready
+ant —
+ex I'm {preparing} for my job interview. | 我在準備工作面試。 | 工作：求職
+ex Are you {prepared} to work weekends? | 你願意週末上班嗎？ | 工作：面試
+
+@ present
+deck v7-1
+pos adj./n./v.
+uk ˈpreznt（形、名）；prɪˈzent（動）
+us ˈpreznt（形、名）；prɪˈzent（動）
+zh 禮物；現在；出席的；呈現、報告
+en a gift; the time now; being in a place; to show or give formally
+pre pre- 在前
+root ens 存在
+suf —
+ety 經古法文來自拉丁文 praesens（在面前的）；名詞形容詞重音在前，動詞重音在後。
+mem birthday present＝生日禮物；at present＝目前；present a report＝做報告。
+col birthday present | 生日禮物
+col at present | 目前
+col present a report | 做報告
+syn gift; show
+ant absent; past
+ex I need to buy a {present} for my host family. | 我得買個禮物給寄宿家庭。 | 日常：送禮
+ex She will {present} the results at the meeting. | 她會在會議上報告結果。 | 工作：會議
+
+@ pretty
+deck v7-1
+pos adv./adj.
+uk ˈprɪti
+us ˈprɪti
+zh 漂亮的；相當、蠻
+en attractive; fairly or quite
+pre —
+root —
+suf —
+ety 古英文 prættig（狡猾的），意思一路轉變成「可愛、漂亮」；副詞「蠻」是口語常用。
+mem pretty good＝蠻好的；pretty much＝差不多；pretty sure＝蠻確定的。
+col pretty good | 蠻好的
+col pretty much | 差不多
+col pretty sure | 很確定
+syn quite; beautiful
+ant ugly
+ex The weather's {pretty} good today. | 今天天氣蠻好的。 | 日常：天氣
+ex I'm {pretty} sure the shop is closed. | 我蠻確定那家店關了。 | 日常：聊天
+
+@ price
+deck v7-1
+pos n./v.
+uk praɪs
+us praɪs
+zh 價格；代價；定價
+en the amount of money you pay for something; to decide the cost
+pre —
+root preti 價值
+suf —
+ety 經古法文 pris 來自拉丁文 pretium（價值、價格）；同源字 precious、appreciate。
+mem price tag＝價格標籤；half price＝半價；at any price＝不惜代價。
+col half price | 半價
+col price tag | 價格標籤
+col price rise | 漲價
+syn cost
+ant —
+ex Everything is half {price} on Boxing Day. | Boxing Day 全部半價。 | 澳洲：購物
+ex What's the {price} of a weekly ticket? | 週票多少錢？ | 生活：交通
+
+@ probably
+deck v7-1
+pos adv.
+uk ˈprɒbəbli
+us ˈprɑːbəbli
+zh 大概、很可能
+en almost certainly
+pre —
+root prob 證明
+suf -ably
+ety 來自 probable（來自拉丁文 probabilis「可證明的」，源自 probare「測試、證明」）；同源字 prove、probe。
+mem probably not＝大概不會；口語常唸成 /ˈprɒbli/。
+col probably not | 大概不會
+col most probably | 非常可能
+col will probably | 很可能會
+syn likely
+ant unlikely
+ex It'll {probably} rain this afternoon. | 今天下午大概會下雨。 | 日常：天氣
+ex I'll {probably} be a bit late. | 我大概會晚一點到。 | 日常：約見面
+
+@ problem
+deck v7-1
+pos n.
+uk ˈprɒbləm
+us ˈprɑːbləm
+zh 問題、困難
+en something that causes difficulty; a question to be solved
+pre pro- 向前
+root blem 丟
+suf —
+ety 經拉丁文來自希臘文 problēma（丟在前面的東西、障礙）：pro-（向前）＋ballein（丟）。
+mem No problem.＝沒問題、不客氣；What's the problem?＝怎麼了？；solve a problem＝解決問題。
+col no problem | 沒問題
+col solve a problem | 解決問題
+col have a problem with | 對……有意見
+syn issue; trouble
+ant solution
+ex "Thanks!" "No {problem}." | 「謝謝！」「不客氣。」 | 日常：道謝
+ex We have a {problem} with the hot water. | 我們的熱水有問題。 | 生活：報修
+
+@ program
+deck v7-1
+pos n./v.
+uk ˈprəʊɡræm
+us ˈproʊɡræm
+zh 節目；計畫；程式；編寫程式
+en a TV or radio show; a planned series of activities; a set of computer instructions
+pre pro- 預先
+root gram 寫
+suf —
+ety 經法文、拉丁文來自希臘文 programma（公告）：pro-（預先）＋graphein（寫）。英式節目多拼 programme，電腦程式拼 program。
+mem TV programme＝電視節目；training program＝訓練計畫；computer program＝電腦程式。
+col TV programme | 電視節目
+col training program | 訓練課程
+col run a program | 執行程式
+syn show; plan
+ant —
+ex There's a good {program} on ABC tonight. | 今晚 ABC 有個好節目。 | 澳洲：看電視
+ex The company has a training {program} for new staff. | 公司有新人訓練計畫。 | 工作：入職
+
+@ proud
+deck v7-1
+pos adj.
+uk praʊd
+us praʊd
+zh 驕傲的；自豪的
+en feeling pleased about something you or someone close to you has done
+pre —
+root —
+suf —
+ety 古英文 prūd，可能借自古法文 prud（勇敢的），來源說法不一；名詞 pride。
+mem be proud of＝以……為榮；I'm proud of you.＝我以你為榮。
+col proud of | 以……為傲
+col feel proud | 感到驕傲
+col too proud to | 太驕傲而不肯
+syn pleased; arrogant
+ant ashamed; humble
+ex My parents are {proud} of me. | 我爸媽以我為榮。 | 日常：家人
+ex He's too {proud} to ask for help. | 他太驕傲了，不肯求助。 | 日常：描述人
+
+@ public
+deck v7-1
+pos adj./n.
+uk ˈpʌblɪk
+us ˈpʌblɪk
+zh 公共的；公開的；大眾
+en for everyone; known by many people; people in general
+pre —
+root publ 人民
+suf -ic（形容詞）
+ety 來自拉丁文 publicus（人民的），跟 populus 有關；同源字 publish、republic。
+mem public transport＝大眾運輸；public holiday＝國定假日；in public＝公開場合。
+col public transport | 大眾運輸
+col public holiday | 國定假日
+col in public | 在公共場合
+syn common; open
+ant private
+ex Is {public} transport free on New Year's Eve? | 跨年夜大眾運輸免費嗎？ | 澳洲：交通
+ex Don't talk about it in {public}. | 不要在公開場合談這件事。 | 日常：提醒
+
+@ pull
+deck v7-1
+pos v./n.
+uk pʊl
+us pʊl
+zh 拉、拖
+en to move something toward you; an act of pulling
+pre —
+root —
+suf —
+ety 古英文 pullian（拔、扯），來源不確定。
+mem 門上寫 PULL＝拉；pull over＝靠邊停車；pull someone's leg＝開玩笑。
+col pull the door | 拉門
+col pull over | 靠邊停
+col pull out | 退出
+syn drag; tug
+ant push
+ex {Pull} the door, don't push it. | 門要用拉的，不是推的。 | 日常：小提醒
+ex The police asked me to {pull} over. | 警察要我靠邊停車。 | 澳洲：開車
+
+@ push
+deck v7-1
+pos v./n.
+uk pʊʃ
+us pʊʃ
+zh 推；催促；按
+en to move something away from you; to press; to try to make someone do something
+pre —
+root puls 推、打
+suf —
+ety 經古法文 pousser 來自拉丁文 pulsare（推、打）；同源字 pulse、repulse。
+mem push the button＝按按鈕；push yourself＝逼自己；don't push it＝別得寸進尺。
+col push the button | 按按鈕
+col push yourself | 鞭策自己
+col push for | 力爭
+syn press; shove
+ant pull
+ex {Push} the button to cross the road. | 按按鈕才能過馬路。 | 澳洲：交通
+ex Don't {push} yourself too hard. | 不要把自己逼太緊。 | 日常：關心
+
+@ put
+deck v7-1
+pos v.
+uk pʊt
+us pʊt
+zh 放；表達；使處於
+en to move something into a place; to express in words
+pre —
+root —
+suf —
+ety 古英文 putian（推），本土日耳曼字；三態都是 put。
+mem put on＝穿上；put off＝延後；put up with＝忍受；to put it simply＝簡單來說。
+col put on | 穿上
+col put off | 延後
+col put up with | 忍受
+syn place; set
+ant remove
+ex Where should I {put} my bag? | 我的包包要放哪裡？ | 日常：作客
+ex To {put} it simply, we need more staff. | 簡單來說，我們需要更多人手。 | 工作：會議
