@@ -111,6 +111,8 @@ FEEDS = [
     {"id": "night-mtr", "group": "night", "name": "Marriage Therapy Radio（高特曼認證伴侶治療師 Zach Brittle 談婚姻、溝通和親密）", "level": "母語", "url": "itunes:1295458667"},
     {"id": "night-rabbithole", "group": "night", "name": "Up the Rabbit Hole with a Sex Therapist（澳洲 Insight Psychological 的性治療師談性、慾望和伴侶關係）", "level": "母語", "url": "itunes:1545282861"},
     {"id": "night-pasciucco", "group": "night", "name": "Sex Therapy and Intimacy（婚姻家族治療師暨性治療師 Dr. Amanda Pasciucco 回答性與親密問題）", "level": "母語", "url": "itunes:6844400658"},
+    {"id": "night-finlayson", "group": "night", "name": "Conversations with Dr. Jennifer（心理師暨性治療師 Jennifer Finlayson-Fife 談婚姻、慾望和自我成長）", "level": "母語", "url": "itunes:1479472319"},
+    {"id": "night-rise", "group": "night", "name": "The RISE to Intimacy Podcast（性治療師暨伴侶治療師 Valerie McDonnell 談性與親密關係）", "level": "母語", "url": "itunes:1870979289"},
     {"id": "night-sexaddiction", "group": "night", "name": "Sex, Love & Addiction 2.0（治療師 Dr. Rob Weiss 談性成癮、外遇後的修復與親密關係）", "level": "母語", "url": "itunes-search:Sex Love and Addiction 2.0 Rob Weiss|Addiction"},
     {"id": "night-eroticphil", "group": "night", "name": "The Erotic Philosopher（澳洲性治療師 Cyndi Darnell 談現代關係裡的性與愉悅）", "level": "母語", "url": "itunes-search:The Erotic Philosopher Cyndi Darnell|Erotic Philosopher"},
     {"id": "nat-upfirst", "group": "native", "name": "NPR Up First（美國每日新聞重點，約 15 分鐘）", "level": "母語", "url": "itunes-search:Up First NPR|up first"},
@@ -135,6 +137,8 @@ FEEDS = [
     {"id": "nat-revisionist", "group": "native", "name": "Revisionist History（Malcolm Gladwell 重新檢視被誤解的歷史事件）", "level": "母語", "url": "itunes-search:Revisionist History Malcolm Gladwell|Revisionist History"},
     {"id": "nat-psychcentral", "group": "native", "name": "Inside Mental Health（Psych Central：心理健康話題，約 30 分鐘）", "level": "母語", "url": "https://feeds.megaphone.fm/RED2429845607"},
     {"id": "nat-inourtime", "group": "native", "name": "In Our Time（BBC Radio 4：三位學者聊一個歷史、科學或哲學主題）", "level": "母語", "url": "itunes-search:In Our Time BBC Radio 4|In Our Time"},
+    {"id": "nat-bbchistory", "group": "native", "name": "The History Podcast（BBC Radio 4：歷史專題，約 30 分鐘）", "level": "母語", "url": "itunes:1745306259"},
+    {"id": "nat-100objects", "group": "native", "name": "A History of the World in 100 Objects（BBC Radio 4 與大英博物館：用 100 件文物講世界史，每集 15 分鐘）", "level": "中級", "url": "itunes:351096296"},
     {"id": "nat-documentary", "group": "native", "name": "The Documentary（BBC World Service：世界各地的紀實報導，約 25 分鐘）", "level": "母語", "url": "https://podcasts.files.bbci.co.uk/p02nq0lx.rss"},
     {"id": "nat-desertisland", "group": "native", "name": "Desert Island Discs（BBC Radio 4：名人選八首歌、聊人生故事）", "level": "母語", "url": "itunes-search:Desert Island Discs BBC|Desert Island Discs"},
     {"id": "nat-shorthistory", "group": "native", "name": "A Short History Of（Noiser：每集講一個歷史事件或人物，像有聲紀錄片）", "level": "母語", "url": "itunes-search:A Short History Of Noiser|Short History Of"},
@@ -168,6 +172,7 @@ FEEDS = [
     {"id": "tofluency", "group": "general", "name": "To Fluency Podcast: English with Jack", "level": "中級", "url": "itunes:1561068311|To Fluency|fluency"},
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
     {"id": "grammar-girl", "group": "general", "name": "Grammar Girl（Mignon Fogarty：英文文法、用字和字源小知識，約 15 分鐘）", "level": "中級", "url": "itunes:173429229"},
+    {"id": "kayla-vocab", "group": "general", "name": "English Vocabulary Help（English With Kayla：每集教幾個實用單字和用法）", "level": "中級", "url": "itunes:1516187037"},
 ]
 GROUPS = {"general": "英語 Podcast", "native": "母語人士節目", "night": "深夜節目（18+）", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}
 

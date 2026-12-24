@@ -6,7 +6,8 @@ const root = process.env.EP_WEB || '/home/claude/ep-web', argv = process.argv.sl
 const out = argv.includes('--json') ? argv[argv.indexOf('--json') + 1] : '';
 const only = (argv.find((a) => !['desk', '--json', out].includes(a)) || '').split(',').filter(Boolean);
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.pdf': 'application/pdf', '.wasm': 'application/wasm' };
-const server = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), p = path.join(root, u.endsWith('/') ? u + 'index.html' : u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return r.writeHead(404).end(); r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
+const media = process.env.EP_MEDIA || '/home/claude/epm'; // 考卷 PDF 2026-12-25 起在音檔倉庫
+const server = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), mm = /^\/english-practice-media\/(.*)/.exec(u), p = mm ? path.join(media, mm[1]) : path.join(root, u.endsWith('/') ? u + 'index.html' : u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return r.writeHead(404).end(); r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
 await new Promise((r) => server.listen(0, r));
 const ids = JSON.parse(fs.readFileSync(path.join(root, 'data/catalog.json'), 'utf8')).papers.map((p) => p.id).filter((i) => !only.length || only.some((o) => i.startsWith(o)));
 const b = await chromium.launch(), res = {}, queue = [...ids];

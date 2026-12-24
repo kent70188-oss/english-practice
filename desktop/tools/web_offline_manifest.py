@@ -53,7 +53,7 @@ def main():
         files = [p for p in files if p.relative_to(data).as_posix() not in far]
         if files:
             out["packs"].append({"id": pid, "name": name, "desc": desc, "files": [p.relative_to(data).as_posix() for p in files], "sizes": [p.stat().st_size for p in files], "bytes": sum(p.stat().st_size for p in files)})
-    for pid, name, desc in (("exsay", "例句 AI 語音", "考古題例句、教學例句、場景例句的整句發音"), ("media", "考卷聽力", "聽力測驗語音檔")):
+    for pid, name, desc in (("exsay", "例句 AI 語音", "考古題例句、教學例句、場景例句的整句發音"), ("media", "考卷聽力", "聽力測驗語音檔"), ("papers", "考卷 PDF", "考卷和答案的 PDF 檔（2026-12-25 搬到音檔倉庫）")):
         files = sorted(f for f in far if f.startswith(pid + "/"))
         if files:
             out["packs"].append({"id": pid + "2", "name": name, "desc": desc, "base": BASE, "files": files, "sizes": [far[f] for f in files], "bytes": sum(far[f] for f in files)})

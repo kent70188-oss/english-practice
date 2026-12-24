@@ -49,7 +49,8 @@ def build_papers(b, out: Path, log):
             continue
         pid = p["id"]
         d = out / "papers" / pid
-        if (d / "paper.pdf").exists() and pid in keep:
+        # PDF 可能已經搬到音檔倉庫（2026-12-25），有 meta.json 就算下載過
+        if ((d / "paper.pdf").exists() or (d / "meta.json").exists()) and pid in keep:
             papers.append(keep[pid])
             continue
         try:
@@ -79,7 +80,7 @@ def build_papers(b, out: Path, log):
         log(f"  ✓ {pid}（{(d / 'paper.pdf').stat().st_size // 1024} KB，音檔 {len(audio)} 個）")
     # 考試網站暫時連不上時，清單會少掉一些考卷：已經下載好的舊考卷要留著，不能因此從網站消失
     have = {p["id"] for p in papers}
-    lost = [p for pid, p in keep.items() if pid not in have and (out / "papers" / pid / "paper.pdf").exists()]
+    lost = [p for pid, p in keep.items() if pid not in have and ((out / "papers" / pid / "paper.pdf").exists() or (out / "papers" / pid / "meta.json").exists())]
     if lost:
         log(f"  這次清單少了 {len(lost)} 份（考試網站可能暫時連不上），保留之前下載好的")
         papers += lost

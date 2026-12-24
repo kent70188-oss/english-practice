@@ -8,8 +8,8 @@
 人物: Gentleman Zhou || 周將仕 || 蘇州開當鋪的人，店裡丟了金珠寶物。
 人物: Yuan Ziming || 袁子明 || 蘇州府的緝捕使臣。
 人物: Li Ren (Clerk Li) || 李仁（李募事） || 許宣的姐夫，剛好到蘇州辦事。
-When there is a lot to tell, the story is long; when there is little, it is short. Time flew like an arrow, the days and months sped by like a weaver's shuttle, and Xu Xuan had lived at Mr. Wang's inn for more than half a year. || 有話即長，無話即短。不覺光陰似箭，日月如梭，又在王主人家住了半年之上。
-One day in late autumn, in the last part of the ninth month, Mr. Wang was standing idly at his door, watching people come and go in the street, when a sedan chair appeared in the distance with a maid walking beside it. || 忽遇九月下旬，那王主人正在門首閒立，看街上人來人往，只見遠遠一乘轎子，傍邊一個丫鬟跟著，
+Where there is much to tell, the tale runs long; where there is little, it runs short. Unawares, time flew like an arrow, the sun and moon sped by like a weaver's shuttle, and Xu Xuan had lived at Mr. Wang's for more than half a year. || 有話即長，無話即短。不覺光陰似箭，日月如梭，又在王主人家住了半年之上。
+Then came the last days of the ninth month. Mr. Wang was standing idly at his door, watching the people come and go in the street, when far off he saw a sedan chair, with a maid walking beside it. || 忽遇九月下旬，那王主人正在門首閒立，看街上人來人往，只見遠遠一乘轎子，傍邊一個丫鬟跟著，
 The maid said, "Excuse me, is this Mr. Wang's house?" || 道：「借問一聲：此間不是王主人家麼？」
 Mr. Wang quickly stood up and said, "Yes, it is. Who are you looking for?" || 王主人連忙起身，道：「此間便是。你尋誰人？」
 The maid said, "I'm looking for Master Xiao Yi from Lin'an." || 丫鬟道：「我尋臨安府來的許小乙官人。」
@@ -17,14 +17,14 @@ Mr. Wang said, "Wait a moment, and I'll call him out." || 主人道：「你等�
 The sedan chair was set down in front of the door. || 這乘轎子便歇在門前。
 Mr. Wang went in and called, "Xiao Yi, someone is looking for you." || 王主人便入去，叫道：「小乙哥，有人尋你。」
 Xu Xuan hurried out with Mr. Wang to the door. There was Qingqing, and sitting in the sedan chair was Lady White. || 許宣聽得，急走出來，同主人到門前看時，正是青青跟著，轎子裏坐著白娘子。
-When Xu Xuan saw her, he shouted, "You wretch! Ever since you stole the silver from the government storehouse, I've suffered so much because of you, and I could never clear my name. Look where I've ended up! Why have you followed me here? I could die of shame!" || 許宣見了，連聲叫道：「死冤家！自被你盜了官庫銀子，帶累我吃了多少苦，有屈無伸，如今到此地位，又趕來做甚麼？可羞死人！」
+When Xu Xuan saw her, he cried out again and again, "You accursed foe of mine! Ever since you stole the silver from the official treasury, you have dragged me through so much suffering, wronged with no way to set it right. Look what I have come to! And now you chase after me here, for what? I could die of shame!" || 許宣見了，連聲叫道：「死冤家！自被你盜了官庫銀子，帶累我吃了多少苦，有屈無伸，如今到此地位，又趕來做甚麼？可羞死人！」
 註: 「死冤家」本來是罵人的話，也常是情人之間又恨又愛的稱呼。
 Lady White said, "Master Xiao Yi, don't blame me. I've come specially to explain what happened. Let me go inside and tell you." || 那白娘子道：「小乙官人，不要怪我，今番特來與你分辯這件事。我且到主人家裏面與你說。」
 She told Qingqing to take the bundles and got out of the sedan chair. || 白娘子叫青青取了包裹下轎。
-Xu Xuan said, "You're a demon. I won't let you in." And he blocked the door. || 許宣道：「你是鬼怪，不許入來。」擋住了門不放他。
-Lady White gave Mr. Wang a deep curtsy and said, "Sir, I'll be honest with you. How could I be a demon? My clothes have seams, and I cast a shadow in the sun. || 那白娘子與主人深深道了個萬福，道：「奴家不相瞞，主人在上，我怎的是鬼怪？衣裳有縫，對日有影。
+Xu Xuan said, "You are a ghost, a demon. I won't let you in." And he blocked the door and would not let her pass. || 許宣道：「你是鬼怪，不許入來。」擋住了門不放他。
+Lady White bowed low and wished Mr. Wang ten thousand blessings, saying, "Sir, I will hide nothing from you. How could I be a ghost or a demon? My clothes have seams, and in the sun I cast a shadow. || 那白娘子與主人深深道了個萬福，道：「奴家不相瞞，主人在上，我怎的是鬼怪？衣裳有縫，對日有影。
 註: 民間相信鬼的衣服沒有縫，在太陽下也沒有影子，所以她用這兩點證明自己是人，不是鬼。
-My husband has died, and now people treat me like this! What happened was my late husband's doing, not mine. || 不幸先夫去世，教我如此被人欺負！做下的事是先夫日前所為，非干我事。
+By ill fortune my late husband has died, and now I am so abused by others! What was done was my late husband's doing, and none of mine. || 不幸先夫去世，教我如此被人欺負！做下的事是先夫日前所為，非干我事。
 I was afraid you would hold it against me, so I came specially to explain. Once it's all clear, I'll go away content." || 如今怕你怨暢我。特地來分說明白了，我去也甘心。」
 註: 「怨暢」就是「怨悵」，怨恨的意思。
 Mr. Wang said, "Let the lady come in and sit down to talk." || 主人道：「且教娘子入來，坐了說。」
@@ -42,44 +42,44 @@ Lady White said, "I put the silver on the bed hoping it would all turn out well.
 When I heard you had been sent here, I took some money for the journey and came by boat to find you. Now that I've explained everything, I'll go. I suppose it was never written in our past lives that we should be husband and wife!" || 我見你配在這裏，我便帶了些盤纏，搭船到這裏尋你。如今分說都明白了，我去也。敢是我和你前生沒有夫妻之分！」
 Mr. Wang said, "Madam, you've come all this way. Surely you won't leave right away? Stay here a few days, and then we'll see." || 那王主人道：「娘子許多路來到這裏，難道就去？且在此間住幾日，卻理會。」
 Qingqing said, "Since our host keeps asking, madam, why not stay for a couple of days? After all, you did once promise to marry Master Xiao Yi." || 青青道：「既是主人家再三勸解，娘子且住兩日。當初也曾許嫁小乙官人。」
-Lady White answered at once, "How embarrassing! Do you think nobody else would want me? I only came to set things straight." || 白娘子隨口便道：「羞殺人！終不成奴家沒人要？只為分別是非而來。」
+Lady White answered at once, "I would die of shame! Am I a woman no one else would have? I came only to sort out right from wrong." || 白娘子隨口便道：「羞殺人！終不成奴家沒人要？只為分別是非而來。」
 Mr. Wang said, "If you once promised to marry Xiao Yi, why go back now? Please stay here, madam." || 王主人道：「既然當初許嫁小乙哥，卻又回去！且留娘子在此。」
 He sent the sedan chair away, and that was that. || 打發了轎子，不在話下。
 
-A few days later, Lady White had already won over Mr. Wang's wife. The wife persuaded her husband to arrange the match with Xu Xuan, and they chose the eleventh day of the eleventh month for the wedding, so the two could grow old together. || 過了數日，白娘子先自奉承好了主人的媽媽，那媽媽勸主人與許宣說合，選定十一月十一日成親，共百年諧老。
-In the blink of an eye, the lucky day arrived. || 光陰一瞬，早到吉日良時。
+A few days later, Lady White had already won the favor of Mr. Wang's wife, and the wife urged her husband to make the match with Xu Xuan. They chose the eleventh day of the eleventh month for the wedding, that the two might grow old together in harmony for a hundred years. || 過了數日，白娘子先自奉承好了主人的媽媽，那媽媽勸主人與許宣說合，選定十一月十一日成親，共百年諧老。
+Time passed in the blink of an eye, and soon the auspicious day and lucky hour had come. || 光陰一瞬，早到吉日良時。
 Lady White took out some silver and asked Mr. Wang to prepare a wedding feast, and the two of them bowed to Heaven and Earth and were married. || 白娘子取出銀兩，央王主人辦備喜筵，二人拜堂結親。
 註: 「拜堂」是傳統婚禮中新人拜天地、拜父母、夫妻對拜的儀式。
-After the feast they went behind the bed curtains together. Lady White was so charming and loving that Xu Xuan felt as if he had met a goddess, and he only regretted not meeting her sooner. || 酒席散後，共入紗廚，白娘子放出迷人聲態，顛鸞倒鳳，百媚千嬌，喜得許宣如遇神仙，只恨相見之晚。
-註: 「紗廚」是掛著紗帳的床。「顛鸞倒鳳」是古典小說形容夫妻恩愛的說法。
-They were so happy that before they knew it the rooster had crowed three times and the east was growing light. || 正好歡娛，不覺金雞三唱，東方漸白。
-As the saying goes: "When you are happy, the night is too short; when you are lonely, every watch is too long." || 正是：歡娛嫌夜短，寂寞恨更長。
+When the feast was over, they went in together behind the gauze bed-curtains. Lady White let loose all her bewitching voice and ways; like the luan-bird and the phoenix they tumbled and turned, and she was a hundred charms and a thousand graces. Xu Xuan was as delighted as if he had met an immortal, and regretted only that they had not met sooner. || 酒席散後，共入紗廚，白娘子放出迷人聲態，顛鸞倒鳳，百媚千嬌，喜得許宣如遇神仙，只恨相見之晚。
+註: 「紗廚」是掛著紗帳的床。鸞和鳳都是傳說中的神鳥，常成雙比喻夫妻；「顛鸞倒鳳」是古典小說含蓄形容夫妻恩愛的說法。
+In the height of their joy, before they knew it the golden cock had crowed three times, and the east was growing pale. || 正好歡娛，不覺金雞三唱，東方漸白。
+Truly: "In joy, one resents the shortness of the night; in loneliness, one hates the length of every watch." || 正是：歡娛嫌夜短，寂寞恨更長。
 註: 「更」是古代夜裡的計時單位，一夜分五更。
-From that day on, the couple were as close as fish and water, and all day long they lived happily, lost in each other, at Mr. Wang's house. || 自此日為始，夫妻二人如魚似水，終日在王主人家快樂昏迷纏定。
+From that day on, husband and wife were like fish in water; all day long, at Mr. Wang's house, they lived in a daze of pleasure, inseparably entwined. || 自此日為始，夫妻二人如魚似水，終日在王主人家快樂昏迷纏定。
 
-The days and months went by, and another half year passed. Spring came, warm and mild; the flowers bloomed like brocade, carriages and horses came and went, and the streets were lively. || 日往月來，又早半年光景。時臨春氣融和，花開如錦，車馬往來，街坊熱鬧。
+The sun went and the moon came, and soon another half year had passed. Spring had come, its air mild and harmonious; the flowers bloomed like brocade, carriages and horses came and went, and the streets bustled with life. || 日往月來，又早半年光景。時臨春氣融和，花開如錦，車馬往來，街坊熱鬧。
 Xu Xuan asked Mr. Wang, "Why is everyone going out for a walk today? Why is it so noisy?" || 許宣問主人家道：「今日如何人人出去閒遊，如此喧嚷？」
 Mr. Wang said, "Today is the fifteenth of the second month. Men and women all go to see the Reclining Buddha. You should go for a walk around the Chengtian Temple too." || 主人道：「今日是二月半，男子婦人，都去看臥佛。你也好去承天寺裏閒走一遭。」
 註: 臥佛是側躺的佛像，表現釋迦牟尼涅槃（去世）的樣子。農曆二月十五日傳統上是佛陀涅槃的紀念日。
 Xu Xuan said, "I'll tell my wife and go and have a look." || 許宣見說，道：「我和妻說一聲，也去看一看。」
 He went upstairs and said to Lady White, "Today is the fifteenth of the second month, and everyone is going to see the Reclining Buddha. I'll go and have a look and come straight back. If anyone comes asking for me, say I'm not home. Don't go out and meet anyone." || 許宣上樓來，和白娘子說：「今日二月半，男子、婦人都去看臥佛，我也看一看就來。有人尋說話，回說不在家，不可出來見人。」
-Lady White said, "What's so good to see? Isn't it better to stay at home? Why go and look at it?" || 白娘子道：「有甚好看，只在家中卻不好？看他做甚麼？」
+Lady White said, "What is there worth seeing? Wouldn't it be better just to stay at home? Why go and look at it?" || 白娘子道：「有甚好看，只在家中卻不好？看他做甚麼？」
 Xu Xuan said, "I'll just go for a stroll and come right back. It's fine." || 許宣道：「我去閒耍一遭就回，不妨。」
 Xu Xuan left the inn and walked to the temple with a few friends to see the Reclining Buddha. They walked along the corridors and looked around all the halls. || 許宣離了店內，有幾個相識同走，到寺裏看臥佛。繞廊下各處殿上觀看了一遭。
-As they came out of the temple, they saw a Taoist priest in a robe and a loose cap, with a yellow silk cord around his waist and hemp sandals on his feet. He was sitting in front of the temple selling medicine and giving out charmed water. || 方出寺來，見一個先生，穿著道袍，頭戴逍遙巾，腰繫黃絲絛，腳著熟麻鞋，坐在寺前賣藥，散施符水。
+As they came out of the temple, they saw a Taoist in his robe, with a free-and-easy cap on his head, a yellow silk cord around his waist and shoes of dressed hemp on his feet. He sat before the temple selling medicine and giving out charmed water. || 方出寺來，見一個先生，穿著道袍，頭戴逍遙巾，腰繫黃絲絛，腳著熟麻鞋，坐在寺前賣藥，散施符水。
 註: 「符水」是燒了符咒、化在水裡的水，道士用來治病驅邪。
 Xu Xuan stopped to watch. || 許宣立定了看。
-The Taoist said, "I am a Taoist from Mount Zhongnan. I travel everywhere giving out charmed water to save people from sickness and disaster. If you have trouble, come forward!" || 那先生道：「貧道是終南山道士，到處雲遊，散施符水，救人病患災厄，有事的向前來。」
+The Taoist said, "This poor Taoist hails from Mount Zhongnan. I wander like the clouds, giving out charmed water to save folk from sickness, calamity and misfortune. Whoever is troubled, step forward!" || 那先生道：「貧道是終南山道士，到處雲遊，散施符水，救人病患災厄，有事的向前來。」
 
-In the crowd, the Taoist saw a streak of black vapor above Xu Xuan's head, a sure sign that a demon was haunting him. He called out, "Lately a demon has been haunting you, and it will do you great harm. I'll give you two magic charms to save your life. || 那先生在人叢中看見許宣頭上一道黑氣，必有妖怪纏他，叫道：「你近來有一妖怪纏你，其害非輕。我與你二道靈符，救你性命。
-Burn one at midnight, and put the other in your hair." || 一道符，三更燒，一道符放在自頭髮內。」
+From among the crowd, the Taoist saw a streak of black vapor above Xu Xuan's head, a sure sign that a demon was clinging to him. He called out, "Of late a demon has been clinging to you, and the harm it will do is no small thing. I will give you two spirit charms to save your life. || 那先生在人叢中看見許宣頭上一道黑氣，必有妖怪纏他，叫道：「你近來有一妖怪纏你，其害非輕。我與你二道靈符，救你性命。
+Burn one at the third watch, and put the other in your hair." || 一道符，三更燒，一道符放在自頭髮內。」
 註: 「三更」大約是晚上十一點到凌晨一點，就是半夜。
-Xu Xuan took the charms and bowed down to him, thinking, "I was already almost sure that woman was a demon. So it's true." || 許宣接了符，納頭便拜，肚內道：「我也八九分疑惑那婦人是妖怪，真個是實。」
+Xu Xuan took the charms, dropped his head and bowed to him, thinking, "Eight or nine parts in ten, I already suspected that woman was a demon. So it is really true." || 許宣接了符，納頭便拜，肚內道：「我也八九分疑惑那婦人是妖怪，真個是實。」
 He thanked the Taoist and went straight back to the inn. || 謝了先生，徑回店中。
 
 That night, when Lady White and Qingqing were asleep, Xu Xuan got up and said to himself, "It must be about midnight." || 至晚，白娘子與青青睡著了，許宣起來道：「料有三更了。」
 He put one charm in his hair, and he was just about to burn the other when Lady White sighed and said, || 將一道符放在自頭髮內，正欲將一道符燒化，只見白娘子嘆一口氣道：
-"Xiao Yi, we've been husband and wife for so long, and still you don't treat me as one of your own. Instead you believe what other people say, and in the middle of the night you burn charms to subdue me! Go on, burn the charm and see!" || 「小乙哥和我許多時夫妻，尚兀自不把我親熱，卻信別人言語，半夜三更，燒符來壓鎮我！你且把符來燒看！」
+"Xiao Yi, we have been husband and wife so long, and still you hold me at a distance. Instead you believe what others say, and in the dead of night, at the third watch, you burn charms to subdue me! Go on, burn the charm and let us see!" || 「小乙哥和我許多時夫妻，尚兀自不把我親熱，卻信別人言語，半夜三更，燒符來壓鎮我！你且把符來燒看！」
 She snatched the charm and burned it right away, but nothing happened at all. || 就奪過符來，一時燒化，全無動靜。
 Lady White said, "Well? You said I was a demon!" || 白娘子道：「卻如何？說我是妖怪！」
 Xu Xuan said, "It wasn't my idea. A wandering Taoist in front of the temple of the Reclining Buddha said you were a demon." || 許宣道：「不干我事，臥佛寺前一雲遊先生知你是妖怪。」
@@ -88,22 +88,22 @@ Lady White said, "Tomorrow I'll go with you and see what kind of Taoist he is." 
 
 The next day Lady White got up early, did her hair and makeup, put on her hairpins and earrings and a plain, neat dress, and told Qingqing to look after the rooms upstairs. Then husband and wife went to the Chengtian Temple, where the Reclining Buddha is. || 次日，白娘子清早起來，梳妝罷，戴了釵環，穿上素淨衣服，分付青青看管樓上。夫妻二人來到臥佛寺前。
 A crowd stood around the Taoist, who was giving out charmed water. || 只見一簇人團團圍著那先生，在那裏散符水。
-Lady White opened her bewitching eyes wide, walked up to the Taoist and shouted, "How rude you are! You're a man of religion, yet you falsely told my husband I'm a demon and wrote charms to catch me!" || 只見白娘子睜一雙妖眼，到先生面前喝一聲：「你好無禮！出家人枉在我丈夫面前說我是一個妖怪，書符來捉我！」
+Lady White opened wide a pair of demon eyes, strode up to the Taoist and shouted, "How dare you! You who have left the household life, slandering me before my husband as a demon, and writing charms to catch me!" || 只見白娘子睜一雙妖眼，到先生面前喝一聲：「你好無禮！出家人枉在我丈夫面前說我是一個妖怪，書符來捉我！」
 The Taoist answered, "I practice the orthodox Five Thunders Rite of the Heavenly Heart. Any demon that swallows one of my charms will show its true form at once." || 那先生回言：「我行的是五雷天心正法，凡有妖怪，吃了我的符，他即變出真形來。」
 註: 「天心正法」是宋代興起的道教天心派法術，「五雷法」是召雷驅邪的法術。道士這樣說是在誇自己的法術正統又高強。
 Lady White said, "With all these people here as witnesses, write a charm and I'll swallow it." || 那白娘子道：「眾人在此，你且書符來我吃看。」
 The Taoist wrote a charm and handed it to her. She took it and swallowed it. || 那先生書一道符，遞與白娘子；白娘子接過符來，便吞下去。
 Everyone watched, but nothing happened. || 眾人都看，沒些動靜。
 The people said, "How can a woman like this be a demon?" || 眾人道：「這等一個婦人，如何說是妖怪？」
-They all began to scold the Taoist, until he stood with his mouth open and his eyes staring, unable to say a word for a long time, his face full of fear. || 眾人把那先生齊罵，那先生罵得口睜眼呆，半晌無言，惶恐滿面。
+They all fell to scolding the Taoist together, until he stood with mouth agape and eyes staring, speechless for a long while, his face full of dread. || 眾人把那先生齊罵，那先生罵得口睜眼呆，半晌無言，惶恐滿面。
 Lady White said, "Gentlemen, you've seen that he can't catch me. When I was little I learned a magic trick. Let me try it on him for you all to see." || 白娘子道：「眾位官人在此，他捉我不得，我自小學得個戲術，且把先生試來與眾人看。」
 She muttered something under her breath that nobody could understand, and the Taoist curled up into a ball, as if someone had grabbed him, and rose into the air. || 只見白娘子口內喃喃的不知念些甚麼，把那先生卻似有人擒的一般，縮做一堆，懸空而起。
 Everyone was astonished, and Xu Xuan was struck dumb. || 眾人看了，齊吃一驚。許宣呆了。
 The lady said, "If it weren't for all of you, I'd leave him hanging up there for a year." || 娘子道：「若不是眾位面上，把這先生吊他一年。」
-She blew out a breath, and the Taoist came down again. He only wished his parents had given him a pair of wings, and he ran away as if flying. Then the crowd broke up. || 白娘子噴口氣，只見那先生依然放下，只恨爹孃少生兩翼，飛也似走了。眾人都散了。
+Lady White blew out a breath, and the Taoist came down as before. Hating only that his father and mother had not given him a pair of wings, he fled as if flying. Then the crowd broke up. || 白娘子噴口氣，只見那先生依然放下，只恨爹孃少生兩翼，飛也似走了。眾人都散了。
 Husband and wife went home as before. || 夫妻依舊回來。不在話下。
 All their daily expenses were paid with money that Lady White brought out. || 日逐盤纏，都是白娘子將出來用度。
-As the saying goes: "The husband sings and the wife follows; they are happy morning and night." || 正是：夫唱婦隨，朝歡暮樂。
+Truly: "The husband sings and the wife follows; joy at dawn and pleasure at dusk." || 正是：夫唱婦隨，朝歡暮樂。
 
 Time flew by like an arrow, and soon it was the eighth day of the fourth month, the birthday of Shakyamuni Buddha. || 不覺光陰似箭，又是四月初八日，釋迦佛生辰。
 People in the streets carried little cypress-wood pavilions to bathe the Buddha's statue, and every family gave offerings. || 只見街市上人抬著柏亭浴佛，家家佈施。
@@ -117,7 +117,7 @@ The lady said, "If you want to go, your clothes are old and don't look nice. Let
 She told Qingqing to bring new, fashionable clothes. || 叫青青取新鮮時樣衣服來。
 They fitted Xu Xuan perfectly, neither too long nor too short, as if they had been made for him. || 許宣著得不長不短，一似像體裁的，
 He wore a black lacquered cap with a pair of white jade rings at the back, a blue silk robe and black boots. In his hand he held a fine, many-folded spring-silk fan painted in gold with beautiful women, with a coral pendant hanging from it. || 戴一頂黑漆頭巾，腦後一雙白玉環，穿一領青羅道袍，腳著一雙皂靴，手中拿一把細巧百摺描金美人珊瑚墜上樣春羅扇。
-When he was dressed from head to toe, the lady said in a voice as sweet as an oriole's song, "Husband, come back early. Don't make me worry about you!" || 打扮得上下齊整，那娘子分付一聲，如鶯聲巧囀，道：「丈夫早早回來，切勿教奴記掛！」
+When he was dressed, neat from head to foot, the lady gave him a parting word, her voice as artful as an oriole's warbling: "Husband, come back early. Don't leave me pining for you!" || 打扮得上下齊整，那娘子分付一聲，如鶯聲巧囀，道：「丈夫早早回來，切勿教奴記掛！」
 Xu Xuan took Tietou with him and went straight to the Chengtian Temple to see the festival. || 許宣叫了鐵頭相伴，徑到承天寺來看佛會。
 Everyone praised him: "What a fine gentleman!" || 人人喝采：「好個官人！」
 Then he heard someone say, "Last night gold, pearls and valuables worth four or five thousand strings of cash disappeared from Gentleman Zhou's pawnshop. He has made a list and reported it to the officials, but they have no idea who to arrest." || 只聽得有人說道：「昨夜周將仕典當庫內，不見了四五千貫金珠細軟物件，見今開單告官挨查，沒捉人處。」
@@ -131,7 +131,7 @@ One of them who knew Xu Xuan said, "Master Xiao Yi, may I have a look at your fa
 
 Not knowing it was a trick, Xu Xuan handed the fan to the officer. || 許宣不知是計，將扇遞與公人。
 The officer said, "Look, this fan and its pendant are exactly like the ones on the list!" || 那公人道：「你們看這扇子扇墜，與單上開的一般！」
-The others shouted, "Seize him!" and tied Xu Xuan up with a rope, just like "a few black eagles chasing a purple swallow, a pack of hungry tigers devouring a lamb." || 從人喝聲：「拿了！」就把許宣一索子綁了，好似：數只皂雕追紫燕，一群餓虎啖羊羔。
+The others shouted, "Seize him!" and bound Xu Xuan with a single rope. It was just like: several black eagles chasing a purple swallow; a pack of starving tigers devouring a lamb. || 從人喝聲：「拿了！」就把許宣一索子綁了，好似：數只皂雕追紫燕，一群餓虎啖羊羔。
 Xu Xuan said, "Don't make a mistake, all of you. I'm innocent." || 許宣道：「眾人休要錯了，我是無罪之人。」
 The officers said, "Whether you are or not, come to Gentleman Zhou's house in front of the prefecture and sort it out! || 眾公人道：「是不是，且去府前周將仕家分解！
 Five thousand strings' worth of gold, pearls and valuables were stolen from his shop, along with a pair of white jade rings, a fine many-folded fan and a coral pendant. And you say you're innocent? || 他店中失去五千貫金珠細軟，白玉絛環，細巧百摺扇，珊瑚墜子，你還說無罪？
@@ -143,7 +143,7 @@ The officers said, "You can explain that yourself in the hall of Suzhou Prefectu
 
 The next day the prefect took his seat in the hall, and Xu Xuan was brought before him. || 次日大尹升廳，押過許宣見了。
 The prefect questioned him: "Where are the gold, pearls and treasures you stole from Gentleman Zhou's storeroom? Tell the truth, and you'll be spared a beating." || 大尹審問：「盜了周將仕庫內金珠寶物在於何處？從實供來，免受刑法拷打。」
-Xu Xuan said, "Please, sir, judge fairly. The clothes and things I was wearing all belong to my wife, Lady White. I don't know where they came from. I hope you will look into it with your clear judgment!" || 許宣道：「稟上相公做主，小人穿的衣服物件皆是妻子白娘子的，不知從何而來。望相公明鏡詳辨則個！」
+Xu Xuan said, "I beg you, sir, to judge my case. The clothes and things I wore all belong to my wife, Lady White, and I do not know where they came from. I pray you will examine it with the clarity of a bright mirror!" || 許宣道：「稟上相公做主，小人穿的衣服物件皆是妻子白娘子的，不知從何而來。望相公明鏡詳辨則個！」
 The prefect shouted, "Where is your wife now?" || 大尹喝道：「你妻子今在何處？」
 Xu Xuan said, "She's upstairs at Mr. Wang's inn by the Jili Bridge." || 許宣道：「見在吉利橋下王主人樓上。」
 The prefect at once sent the constable Yuan Ziming to take Xu Xuan along and arrest her as fast as possible. || 大尹即差緝捕使臣袁子明，押了許宣，火速捉來。

@@ -16808,3 +16808,884 @@ syn pass; fine
 ant —
 ex I got a parking {ticket} outside the hospital. | 我在醫院外面被開了停車罰單。 | 澳洲：開車
 ex Can I buy a {ticket} on the bus? | 可以在公車上買票嗎？ | 旅遊：交通
+
+
+@ tidy
+deck v7-1
+pos adj./v.
+uk ˈtaɪdi
+us ˈtaɪdi
+zh 整齊的；整理
+en neat and arranged in order; to make a place neat
+pre —
+root tide 時間
+suf -y
+ety 中古英語 tidy 原意「合時宜的、適時的」，由 tide（時間，同源字 tide 潮汐）加 -y；「整齊」是十八世紀才有的意思。
+mem tidy up＝收拾；keep it tidy＝保持整潔；a tidy sum＝一大筆錢。
+col tidy up | 收拾整理
+col keep tidy | 保持整潔
+col a tidy sum | 一大筆錢
+syn neat; clean up
+ant messy
+ex Please {tidy} up the kitchen before you go to bed. | 睡前請把廚房收拾好。 | 澳洲：分租
+ex She keeps her room really {tidy}. | 她的房間總是很整齊。 | 日常：室友
+
+@ tie
+deck v7-1
+pos n./v.
+uk taɪ
+us taɪ
+zh 領帶；平手；綁、繫
+en a strip of cloth worn around the neck; a result where both sides score the same; to fasten with string or rope
+pre —
+root —
+suf —
+ety 古英文 tīgan（綁）、tēag（繩子），本土日耳曼字。過去式 tied，現在分詞 tying。
+mem tie your shoelaces＝綁鞋帶；end in a tie＝打成平手；tie the knot＝結婚。
+col tie a knot | 打結
+col end in a tie | 平手
+col tie the knot | 結婚
+syn fasten; draw
+ant untie
+ex Can you help me {tie} this rope to the trailer? | 可以幫我把這條繩子綁在拖車上嗎？ | 日常：搬家
+ex The game ended in a {tie}. | 比賽最後打成平手。 | 運動：比賽
+
+@ tiger
+deck v7-1
+pos n.
+uk ˈtaɪɡə
+us ˈtaɪɡər
+zh 老虎
+en a large wild cat with orange fur and black stripes
+pre —
+root —
+suf —
+ety 經古法文、拉丁文來自希臘文 tigris，可能源自伊朗語，原意「尖的、快的」；底格里斯河 Tigris 據說同源。
+mem paper tiger＝紙老虎；Tiger Balm＝虎標萬金油；tiger mum＝虎媽。
+col paper tiger | 紙老虎
+col tiger mum | 虎媽
+col Year of the Tiger | 虎年
+syn —
+ant —
+ex We saw a {tiger} at Australia Zoo. | 我們在澳洲動物園看到老虎。 | 旅遊：動物園
+ex My mum was a real {tiger} mum about homework. | 我媽對功課是個標準的虎媽。 | 日常：家庭
+
+@ time
+deck v7-1
+pos n./v.
+uk taɪm
+us taɪm
+zh 時間；次數；為……計時
+en the thing measured in minutes, hours, days; an occasion; to measure how long something takes
+pre —
+root —
+suf —
+ety 古英文 tīma，本土日耳曼字，和 tide（潮汐、時期）同源。
+mem on time＝準時；have a good time＝玩得開心；three times＝三次。
+col on time | 準時
+col have a good time | 玩得愉快
+col spare time | 空閒時間
+syn —
+ant —
+ex What {time} does your shift finish? | 你幾點下班？ | 工作：排班
+ex We had a great {time} at the beach. | 我們在海邊玩得很開心。 | 日常：週末
+
+@ tip
+deck v7-1
+pos n./v.
+uk tɪp
+us tɪp
+zh 小費；訣竅；尖端；（澳）垃圾場
+en money given for good service; useful advice; the pointed end; (Aus) a rubbish dump
+pre —
+root —
+suf —
+ety 「尖端」來自中古英語 tip（可能借自北歐語）；「小費」「訣竅」出現在十七、十八世紀，來源說法不一。澳洲口語 the tip＝垃圾掩埋場。
+mem leave a tip＝留小費；a handy tip＝實用的訣竅；the tip of the iceberg＝冰山一角。
+col leave a tip | 留小費
+col a useful tip | 實用訣竅
+col take it to the tip | （澳）載去垃圾場
+syn advice; gratuity
+ant —
+ex A {tip} isn't expected in Australia, but it's nice for great service. | 在澳洲不一定要給小費，但服務很好時給一點不錯。 | 澳洲：文化
+ex Here's a {tip}: book the ferry online, it's cheaper. | 給你一個訣竅：渡輪上網訂比較便宜。 | 旅遊：建議
+
+@ tired
+deck v7-1
+pos adj.
+uk ˈtaɪəd
+us ˈtaɪərd
+zh 累的；厭倦的
+en needing rest or sleep; bored with something
+pre —
+root tire 疲倦
+suf -ed（形容詞）
+ety tire（使疲倦，古英文 tēorian「衰弱」）的過去分詞當形容詞用。
+mem feel tired＝覺得累；sick and tired of＝受夠了；tired out＝累壞了。
+col feel tired | 覺得累
+col tired of | 厭倦
+col sick and tired of | 受夠了
+syn exhausted; fed up
+ant energetic
+ex I'm too {tired} to cook tonight. | 我今晚累到不想煮飯。 | 日常：在家
+ex I'm sick and {tired} of the noise next door. | 隔壁的噪音我受夠了。 | 澳洲：租屋
+
+@ to
+deck v7-1
+pos prep.
+uk tuː
+us tuː
+zh 到、往；給；（不定詞）要……
+en in the direction of; used before a verb in the infinitive
+pre —
+root —
+suf —
+ety 古英文 tō，本土日耳曼字；和 too 原本是同一個字，後來拼法分開。
+mem go to＝去；give it to me＝給我；want to＝想要。
+col go to | 去
+col from…to… | 從……到……
+col want to | 想要
+syn toward
+ant from
+ex I'm going {to} the shops—need anything? | 我要去商店，要買什麼嗎？ | 日常：室友
+ex Can you send it {to} my email? | 可以寄到我的信箱嗎？ | 工作：文件
+
+@ today
+deck v7-1
+pos adv./n.
+uk təˈdeɪ
+us təˈdeɪ
+zh 今天；現今
+en on this day; at the present time
+pre —
+root —
+suf —
+ety 古英文 tō dæge（在這一天）合成，to＋day；不拆字根。
+mem today's date＝今天的日期；these days／today＝現在、當今；a week today＝下週的今天。
+col today's date | 今天日期
+col a week today | 下週今天
+col today's world | 當今世界
+syn nowadays
+ant —
+ex I'm working a double shift {today}. | 我今天要上兩班。 | 工作：打工
+ex Kids {today} spend a lot of time online. | 現在的小孩花很多時間上網。 | 日常：聊天
+
+@ toe
+deck v7-1
+pos n.
+uk təʊ
+us toʊ
+zh 腳趾
+en one of the five parts at the end of the foot
+pre —
+root —
+suf —
+ety 古英文 tā，本土日耳曼字。
+mem big toe＝大腳趾；stub your toe＝踢到腳趾；on your toes＝保持警覺。
+col big toe | 大拇趾
+col stub your toe | 踢到腳趾
+col tread on someone's toes | 冒犯別人
+syn —
+ant —
+ex I stubbed my {toe} on the bed. | 我的腳趾踢到床。 | 健康：受傷
+ex Wear closed {toe} shoes on the farm. | 在農場要穿包頭的鞋。 | 澳洲：打工安全
+
+@ together
+deck v7-1
+pos adv.
+uk təˈɡeðə
+us təˈɡeðər
+zh 一起；同時
+en with each other; at the same time
+pre —
+root —
+suf —
+ety 古英文 tōgædere，由 tō（到）加 gædere（聚集，和 gather 同源）；不拆字根。
+mem work together＝一起工作；get together＝聚會；put together＝組合起來。
+col work together | 合作
+col get together | 聚會
+col put together | 組裝
+syn jointly
+ant apart; separately
+ex Let's have dinner {together} on Friday. | 星期五一起吃晚餐吧。 | 日常：朋友
+ex Can you help me put this desk {together}? | 可以幫我組這張桌子嗎？ | 日常：搬家
+
+@ toilet
+deck v7-1
+pos n.
+uk ˈtɔɪlət
+us ˈtɔɪlət
+zh 馬桶；廁所
+en a bowl for getting rid of waste from the body; a room with this
+pre —
+root toile 布
+suf -et（小）
+ety 來自法文 toilette（小塊布、梳妝用的布），toile 是布；「梳妝」→「梳妝間」→「廁所」。澳洲常說 toilet、loo、dunny（俚語）。
+mem Where's the toilet?＝廁所在哪？；toilet paper＝衛生紙；flush the toilet＝沖馬桶。
+col toilet paper | 衛生紙
+col public toilet | 公廁
+col flush the toilet | 沖馬桶
+syn loo; bathroom
+ant —
+ex Excuse me, where's the {toilet}? | 不好意思，廁所在哪裡？ | 日常：問路
+ex We're out of {toilet} paper again. | 衛生紙又用完了。 | 澳洲：分租
+
+@ tomato
+deck v7-1
+pos n.
+uk təˈmɑːtəʊ
+us təˈmeɪtoʊ
+zh 番茄
+en a soft red fruit eaten raw or cooked as a vegetable
+pre —
+root —
+suf —
+ety 經西班牙文 tomate 來自墨西哥納瓦特爾語 tomatl。注意英澳音 /tɑː/、美音 /eɪ/。澳洲人把番茄醬叫 tomato sauce。
+mem tomato sauce＝（澳）番茄醬；cherry tomato＝小番茄；tinned tomatoes＝番茄罐頭。
+col tomato sauce | （澳）番茄醬
+col cherry tomatoes | 小番茄
+col tinned tomatoes | 番茄罐頭
+syn —
+ant —
+ex Pass the {tomato} sauce for my pie, please. | 請把番茄醬遞給我，我要配肉派。 | 澳洲：飲食
+ex These {tomatoes} are from our garden. | 這些番茄是我們自己種的。 | 日常：家庭
+
+@ tomorrow
+deck v7-1
+pos adv./n.
+uk təˈmɒrəʊ
+us təˈmɔːroʊ
+zh 明天；未來
+en on the day after today; the future
+pre —
+root —
+suf —
+ety 古英文 tō morgenne（在早上），to＋morrow（早上、隔天）；不拆字根。
+mem see you tomorrow＝明天見；tomorrow morning＝明天早上；the day after tomorrow＝後天。
+col see you tomorrow | 明天見
+col tomorrow night | 明晚
+col the day after tomorrow | 後天
+syn —
+ant yesterday
+ex Can we finish this {tomorrow}? | 這個可以明天再做完嗎？ | 工作：進度
+ex The day after {tomorrow} is a public holiday. | 後天是國定假日。 | 澳洲：假日
+
+@ tonight
+deck v7-1
+pos adv./n.
+uk təˈnaɪt
+us təˈnaɪt
+zh 今晚
+en this evening or tonight's night
+pre —
+root —
+suf —
+ety 古英文 tō niht（在這一晚），to＋night；不拆字根。
+mem tonight's the night＝就是今晚；see you tonight＝今晚見；free tonight＝今晚有空。
+col see you tonight | 今晚見
+col free tonight | 今晚有空
+col tonight only | 只限今晚
+syn —
+ant —
+ex Are you free {tonight}? Let's grab dinner. | 你今晚有空嗎？一起吃晚餐吧。 | 日常：朋友
+ex It's going to be cold {tonight}, so bring a jacket. | 今晚會很冷，帶件外套。 | 日常：天氣
+
+@ too
+deck v7-1
+pos adv.
+uk tuː
+us tuː
+zh 也；太
+en also; more than is needed or wanted
+pre —
+root —
+suf —
+ety 原本是 to 的強調用法，十六世紀拼法才固定成 too；和 to 同源。
+mem me too＝我也是；too much＝太多；too…to…＝太……而不能……。
+col me too | 我也是
+col too much | 太多
+col too late | 太晚
+syn also; excessively
+ant —
+ex "I love this place." "Me {too}!" | 「我好喜歡這裡。」「我也是！」 | 日常：聊天
+ex It's {too} hot to work outside today. | 今天太熱，不能在外面工作。 | 澳洲：熱浪
+
+@ tool
+deck v7-1
+pos n.
+uk tuːl
+us tuːl
+zh 工具
+en a piece of equipment you hold in your hand to do a job
+pre —
+root —
+suf —
+ety 古英文 tōl，本土日耳曼字，和 taw（加工皮革）有關。
+mem power tool＝電動工具；tool box＝工具箱；a useful tool＝有用的工具。
+col power tools | 電動工具
+col tool box | 工具箱
+col a useful tool | 有用的工具
+syn instrument; device
+ant —
+ex Put the {tools} back in the shed when you're done. | 用完把工具放回小屋。 | 澳洲：農場
+ex This app is a great {tool} for learning words. | 這個 App 是學單字的好工具。 | 學習：方法
+
+@ tooth
+deck v7-1
+pos n.
+uk tuːθ
+us tuːθ
+zh 牙齒
+en one of the hard white things in your mouth used for biting
+pre —
+root —
+suf —
+ety 古英文 tōþ，複數 tēþ（teeth），本土日耳曼字；和拉丁文 dens（同源字 dentist）同出一源。
+mem brush your teeth＝刷牙；sweet tooth＝愛吃甜食；wisdom tooth＝智齒。
+col brush your teeth | 刷牙
+col sweet tooth | 愛吃甜食
+col wisdom tooth | 智齒
+syn —
+ant —
+ex I need to get my wisdom {tooth} out. | 我需要拔智齒。 | 健康：看牙醫
+ex Don't forget to brush your {teeth}. | 別忘了刷牙。 | 日常：家庭
+
+@ top
+deck v7-1
+pos n./adj./v.
+uk tɒp
+us tɑːp
+zh 頂端；上衣；最好的；超過
+en the highest part; a piece of clothing for the upper body; best; to be higher than
+pre —
+root —
+suf —
+ety 古英文 topp，本土日耳曼字。澳洲口語 top bloke＝很棒的人。
+mem on top of＝在……上面；top up＝加值、補滿；over the top＝太誇張。
+col top up | 加值
+col on top of | 在……之上
+col over the top | 太誇張
+syn summit; best
+ant bottom
+ex I need to {top} up my Opal card. | 我要幫 Opal 卡加值。 | 澳洲：交通
+ex That's a nice {top}—where did you get it? | 那件上衣很好看，在哪裡買的？ | 日常：購物
+
+@ topic
+deck v7-1
+pos n.
+uk ˈtɒpɪk
+us ˈtɑːpɪk
+zh 話題；主題
+en a subject that people talk or write about
+pre —
+root top 地方
+suf -ic
+ety 來自希臘文 ta topika（亞里斯多德《論題篇》），源自 topos（地方，引申為「論點的出處」）；同源字 utopia。
+mem change the topic＝換話題；hot topic＝熱門話題；off topic＝離題。
+col change the topic | 換話題
+col hot topic | 熱門話題
+col off topic | 離題
+syn subject; theme
+ant —
+ex Housing is a hot {topic} in Australia. | 房價在澳洲是熱門話題。 | 新聞：社會
+ex Let's get back to the {topic}. | 我們回到主題吧。 | 工作：會議
+
+@ total
+deck v7-1
+pos adj./n./v.
+uk ˈtəʊtl
+us ˈtoʊtl
+zh 總共的；完全的；總數；總計
+en complete; the whole amount; to add up to
+pre —
+root tot 全部
+suf -al
+ety 經法文來自拉丁文 totalis，源自 totus（全部的）。
+mem in total＝總共；a total of＝總共……；total stranger＝完全陌生的人。
+col in total | 總共
+col a total of | 共計
+col total stranger | 完全陌生人
+syn whole; sum
+ant partial
+ex That comes to $45 in {total}. | 總共 45 元。 | 日常：結帳
+ex He's a {total} stranger to me. | 他對我來說完全是陌生人。 | 日常：聊天
+
+@ touch
+deck v7-1
+pos n./v.
+uk tʌtʃ
+us tʌtʃ
+zh 觸摸；聯絡；一點點
+en to put your hand on something; contact; a small amount
+pre —
+root —
+suf —
+ety 經古法文 tochier 來自通俗拉丁文，可能源自擬聲字 toc（敲）。
+mem keep in touch＝保持聯絡；touch base＝聯絡一下；a touch of＝一點點。
+col keep in touch | 保持聯絡
+col get in touch | 聯絡
+col a touch of | 一點點
+syn contact; feel
+ant —
+ex Let's keep in {touch} after you leave. | 你走了之後我們保持聯絡。 | 日常：道別
+ex Don't {touch} the stove—it's hot! | 別碰爐子，很燙！ | 日常：廚房
+
+@ towel
+deck v7-1
+pos n./v.
+uk ˈtaʊəl
+us ˈtaʊəl
+zh 毛巾
+en a piece of cloth used for drying your body or things
+pre —
+root —
+suf —
+ety 經古法文 toaille 來自日耳曼語（洗）。
+mem beach towel＝海灘巾；tea towel＝擦碗布；throw in the towel＝認輸。
+col beach towel | 海灘巾
+col tea towel | 擦碗布
+col throw in the towel | 放棄認輸
+syn —
+ant —
+ex Don't forget your beach {towel}! | 別忘了帶海灘巾！ | 澳洲：海邊
+ex Can you dry the dishes with a tea {towel}? | 可以用擦碗布把碗擦乾嗎？ | 日常：廚房
+
+@ town
+deck v7-1
+pos n.
+uk taʊn
+us taʊn
+zh 城鎮；市區
+en a place with many houses and shops, smaller than a city; the centre of a town
+pre —
+root —
+suf —
+ety 古英文 tūn（圍起來的地方、農莊），本土日耳曼字；很多英國地名的 -ton 也是它。
+mem go into town＝去市區；small town＝小鎮；country town＝（澳）鄉下小鎮。
+col go into town | 進城
+col small town | 小鎮
+col country town | 鄉間小鎮
+syn —
+ant city
+ex I'm heading into {town} to do some shopping. | 我要進城去買東西。 | 日常：週末
+ex Mildura is a country {town} with lots of fruit-picking jobs. | 米爾杜拉是有很多採果工作的鄉下小鎮。 | 澳洲：打工度假
+
+@ toy
+deck v7-1
+pos n.
+uk tɔɪ
+us tɔɪ
+zh 玩具
+en an object for children to play with
+pre —
+root —
+suf —
+ety 中古英語 toye（開玩笑、小玩意），來源不明；不拆字根。
+mem toy shop＝玩具店；soft toy＝絨毛玩具；toy with＝隨便想想、把玩。
+col soft toy | 絨毛玩具
+col toy shop | 玩具店
+col toy with an idea | 考慮著某個想法
+syn plaything
+ant —
+ex The kids got heaps of {toys} for Christmas. | 孩子們聖誕節收到好多玩具。 | 澳洲：節日
+ex I'm {toying} with the idea of moving to Perth. | 我在考慮要不要搬去伯斯。 | 澳洲：計畫
+
+@ traffic
+deck v7-1
+pos n./v.
+uk ˈtræfɪk
+us ˈtræfɪk
+zh 交通；車流；非法交易
+en vehicles on roads; illegal trading
+pre —
+root —
+suf —
+ety 經法文 trafique、義大利文 traffico 來自中世紀的貿易用語，來源說法不一；「車流」是十九世紀以後的意思。
+mem traffic jam＝塞車；traffic lights＝紅綠燈；heavy traffic＝車很多。
+col traffic jam | 塞車
+col traffic lights | 紅綠燈
+col stuck in traffic | 卡在車陣
+syn congestion
+ant —
+ex Sorry I'm late—I got stuck in {traffic}. | 抱歉遲到了，我卡在車陣裡。 | 工作：遲到
+ex Turn left at the {traffic} lights. | 在紅綠燈左轉。 | 日常：問路
+
+@ train
+deck v7-1
+pos n./v.
+uk treɪn
+us treɪn
+zh 火車；訓練
+en a vehicle that runs on rails; to teach or practise skills
+pre —
+root trah 拉
+suf —
+ety 經古法文 trahiner 來自拉丁文 trahere（拉）；「拉著一長串」→「火車」，「拉著成長」→「訓練」。同源字 tractor、attract。
+mem catch a train＝搭火車；train station＝火車站；train for＝為……訓練。
+col catch a train | 搭火車
+col miss the train | 錯過火車
+col train for | 為……受訓
+syn coach; rail
+ant —
+ex I catch the {train} to work every day. | 我每天搭火車上班。 | 澳洲：通勤
+ex They'll {train} you on the coffee machine on your first day. | 第一天他們會教你用咖啡機。 | 工作：上班第一天
+
+@ treat
+deck v7-1
+pos v./n.
+uk triːt
+us triːt
+zh 對待；治療；請客；款待
+en to behave towards someone; to give medical care; to pay for something nice for someone; something special
+pre —
+root tract 拉
+suf —
+ety 經古法文 traitier 來自拉丁文 tractare（處理、對待），源自 trahere（拉）；同源字 treaty、treatment。
+mem treat someone to＝請某人；my treat＝我請客；treat well＝好好對待。
+col my treat | 我請客
+col treat someone to | 請某人
+col be treated for | 接受治療
+syn handle; cure
+ant —
+ex Put your wallet away—it's my {treat}. | 把錢包收起來，我請客。 | 日常：朋友
+ex The nurse {treated} the cut on my hand. | 護理師處理了我手上的傷口。 | 健康：急診
+
+@ tree
+deck v7-1
+pos n.
+uk triː
+us triː
+zh 樹
+en a tall plant with a wooden trunk and branches
+pre —
+root —
+suf —
+ety 古英文 trēow，本土日耳曼字；和 true（忠實的，原意「像樹一樣堅固」）可能同源。
+mem Christmas tree＝聖誕樹；gum tree＝尤加利樹；family tree＝家譜。
+col gum tree | 尤加利樹
+col Christmas tree | 聖誕樹
+col family tree | 家譜
+syn —
+ant —
+ex Koalas live in gum {trees}. | 無尾熊住在尤加利樹上。 | 澳洲：動物
+ex We sat under a big {tree} for some shade. | 我們坐在大樹下乘涼。 | 日常：公園
+
+@ trip
+deck v7-1
+pos n./v.
+uk trɪp
+us trɪp
+zh 旅行；絆倒
+en a journey to a place and back; to fall because your foot hits something
+pre —
+root —
+suf —
+ety 經古法文 treper（跳、踏）來自日耳曼語；「輕快走動」→「短程旅行」。
+mem road trip＝自駕旅行；day trip＝一日遊；business trip＝出差。
+col road trip | 公路旅行
+col day trip | 一日遊
+col trip over | 絆倒
+syn journey; stumble
+ant —
+ex We're doing a road {trip} along the Great Ocean Road. | 我們要沿著大洋路自駕旅行。 | 澳洲：旅遊
+ex Be careful not to {trip} over the cables. | 小心別被電線絆倒。 | 工作：安全
+
+@ trouble
+deck v7-1
+pos n./v.
+uk ˈtrʌbəl
+us ˈtrʌbəl
+zh 麻煩；困擾；使煩惱
+en problems or difficulties; to worry or bother someone
+pre —
+root turb 攪亂
+suf -le
+ety 經古法文 truble 來自通俗拉丁文 turbidare，源自拉丁文 turbidus（混亂的），turba「騷動」；同源字 disturb、turbulent。
+mem be in trouble＝有麻煩；no trouble＝不麻煩；have trouble doing＝做……有困難。
+col in trouble | 有麻煩
+col no trouble | 不麻煩
+col have trouble with | 在……有困難
+syn problem; bother
+ant —
+ex I'm having {trouble} understanding the Aussie accent. | 我聽澳洲口音有困難。 | 澳洲：語言
+ex "Thanks for the lift!" "No {trouble} at all." | 「謝謝你載我！」「一點都不麻煩。」 | 日常：道謝
+
+@ truck
+deck v7-1
+pos n.
+uk trʌk
+us trʌk
+zh 卡車
+en a large road vehicle for carrying goods
+pre —
+root —
+suf —
+ety 可能來自拉丁文 trochus（輪子），源自希臘文 trokhos；十八世紀指小輪子，後來才指卡車。英式也說 lorry，澳洲多說 truck。
+mem truck driver＝卡車司機；fire truck＝消防車；ute＝（澳）小貨卡。
+col truck driver | 卡車司機
+col fire truck | 消防車
+col truck licence | 卡車駕照
+syn lorry
+ant —
+ex He got a job driving {trucks} in the mines. | 他找到在礦區開卡車的工作。 | 澳洲：打工
+ex A {truck} was blocking the driveway. | 一台卡車擋住了車道。 | 日常：鄰居
+
+@ try
+deck v7-1
+pos v./n.
+uk traɪ
+us traɪ
+zh 試；嘗試；審判
+en to attempt to do something; to test something; to judge in court
+pre —
+root —
+suf —
+ety 經古法文 trier（挑選、篩）而來，來源不明；「篩選」→「試驗」→「嘗試」。
+mem try on＝試穿；try out＝試用；give it a try＝試試看。
+col try on | 試穿
+col try out | 試用
+col give it a try | 試試看
+syn attempt; test
+ant —
+ex Can I {try} this on? | 這件可以試穿嗎？ | 日常：購物
+ex Never had a meat pie? Give it a {try}! | 沒吃過肉派？試試看吧！ | 澳洲：飲食
+
+@ T-shirt
+deck v7-1
+pos n.
+uk ˈtiːʃɜːt
+us ˈtiːʃɜːrt
+zh T 恤
+en a short-sleeved cotton shirt without buttons
+pre —
+root —
+suf —
+ety 因為攤開時像字母 T 而得名，1920 年代開始用；也寫作 tee shirt。
+mem white T-shirt＝白 T 恤；T-shirt and jeans＝T 恤配牛仔褲。
+col plain T-shirt | 素色 T 恤
+col T-shirt weather | 穿短袖的天氣
+col band T-shirt | 樂團 T 恤
+syn tee
+ant —
+ex It's {T-shirt} weather today. | 今天是穿短袖的天氣。 | 日常：天氣
+ex I bought a souvenir {T-shirt} at Bondi. | 我在邦代海灘買了一件紀念 T 恤。 | 旅遊：購物
+
+@ turn
+deck v7-1
+pos v./n.
+uk tɜːn
+us tɜːrn
+zh 轉；變成；輪到
+en to move around; to change direction; to become; a chance to do something in order
+pre —
+root torn 車床
+suf —
+ety 古英文 turnian，借自拉丁文 tornare（在車床上轉），源自希臘文 tornos（車床）；同源字 return、tour。
+mem turn left＝左轉；turn on／off＝開／關；It's your turn.＝輪到你了。
+col turn left | 左轉
+col turn off | 關掉
+col take turns | 輪流
+syn rotate; become
+ant —
+ex {Turn} left at the roundabout. | 在圓環左轉。 | 澳洲：開車
+ex Whose {turn} is it to take out the bins? | 輪到誰倒垃圾？ | 澳洲：分租
+
+@ twice
+deck v7-1
+pos adv.
+uk twaɪs
+us twaɪs
+zh 兩次；兩倍
+en two times
+pre —
+root two 二
+suf -s
+ety 古英文 twiga 加副詞字尾 -es，和 two 同源。
+mem twice a week＝一週兩次；think twice＝三思；twice as much＝兩倍。
+col twice a week | 一週兩次
+col think twice | 三思
+col twice as much | 兩倍
+syn —
+ant once
+ex I go to the gym {twice} a week. | 我一週去健身房兩次。 | 日常：運動
+ex Rent here is {twice} as much as back home. | 這裡的房租是家鄉的兩倍。 | 澳洲：生活費
+
+@ type
+deck v7-1
+pos n./v.
+uk taɪp
+us taɪp
+zh 類型；打字
+en a kind or sort; to write using a keyboard
+pre —
+root typ 印記
+suf —
+ety 經拉丁文來自希臘文 typos（敲出的印記、形狀）；同源字 typical、prototype。
+mem blood type＝血型；not my type＝不是我的菜；type in＝輸入。
+col blood type | 血型
+col not my type | 不是我喜歡的類型
+col type in | 輸入
+syn kind; sort
+ant —
+ex What {type} of work are you looking for? | 你在找哪一類的工作？ | 工作：求職
+ex {Type} your password again. | 請再輸入一次密碼。 | 日常：手機
+
+@ uncle
+deck v7-1
+pos n.
+uk ˈʌŋkəl
+us ˈʌŋkəl
+zh 叔叔、伯伯、舅舅、姑丈、姨丈
+en the brother of your father or mother, or the husband of your aunt
+pre —
+root avunculus 舅舅
+suf —
+ety 經古法文 oncle 來自拉丁文 avunculus（舅舅，原指母親的兄弟）；英文一個字涵蓋中文的叔伯舅姑丈姨丈。
+mem my uncle＝我叔叔；Bob's your uncle＝（英澳口語）就這麼簡單。
+col my uncle | 我的叔叔
+col Bob's your uncle | 就這麼簡單
+col favourite uncle | 最喜歡的叔叔
+syn —
+ant aunt
+ex My {uncle} lives in Melbourne. | 我舅舅住在墨爾本。 | 日常：家人
+ex Press this button, and Bob's your {uncle}—it works. | 按這個按鈕，就這麼簡單，好了。 | 澳洲：口語
+
+@ under
+deck v7-1
+pos prep./adv.
+uk ˈʌndə
+us ˈʌndər
+zh 在……下面；少於；在……之下（管理、狀態）
+en below something; less than; controlled or affected by
+pre —
+root —
+suf —
+ety 古英文 under，本土日耳曼字。
+mem under the table＝在桌子底下；under 18＝未滿 18 歲；under construction＝施工中。
+col under 18 | 未滿十八歲
+col under pressure | 有壓力
+col under construction | 施工中
+syn below; beneath
+ant over; above
+ex The keys are {under} the doormat. | 鑰匙在門口地墊下面。 | 日常：鄰居
+ex The road is {under} construction, so take a detour. | 那條路在施工，請繞道。 | 澳洲：開車
+
+@ understand
+deck v7-1
+pos v.
+uk ˌʌndəˈstænd
+us ˌʌndərˈstænd
+zh 理解；了解；聽說
+en to know the meaning of something; to know why something happens
+pre under- 在……之間（古義）
+root stand 站
+suf —
+ety 古英文 understandan，由 under（古義可能是「在……之間」）加 standan（站）組成，「站在中間」→「明白」；字義演變說法不一。過去式 understood。
+mem I understand＝我明白；Do you understand?＝你懂嗎？；make yourself understood＝讓別人聽懂你。
+col I understand | 我明白
+col understand each other | 互相理解
+col make yourself understood | 讓人聽懂
+syn get; comprehend
+ant misunderstand
+ex Sorry, I don't {understand}. Could you say that again? | 抱歉，我聽不懂，可以再說一次嗎？ | 學習：口說
+ex I {understand} why you're upset. | 我明白你為什麼不高興。 | 感情：溝通
+
+@ uniform
+deck v7-1
+pos n./adj.
+uk ˈjuːnɪfɔːm
+us ˈjuːnɪfɔːrm
+zh 制服；一致的
+en special clothes worn by members of a group; the same in all parts
+pre uni- 一
+root form 形狀
+suf —
+ety 經法文來自拉丁文 uniformis（一種形狀的），由 unus（一）加 forma（形狀）；同源字 unit、formal。
+mem school uniform＝學校制服；work uniform＝工作制服；uniform size＝尺寸一致。
+col school uniform | 學校制服
+col in uniform | 穿制服
+col work uniform | 工作服
+syn outfit; consistent
+ant varied
+ex You'll get your work {uniform} on your first day. | 你上班第一天會拿到制服。 | 工作：新工作
+ex Most Australian schools have a {uniform}. | 大部分澳洲學校都有制服。 | 澳洲：教育
+
+@ until
+deck v7-1
+pos conj./prep.
+uk ənˈtɪl
+us ənˈtɪl
+zh 直到……為止
+en up to the time when
+pre —
+root —
+suf —
+ety 中古英語借自古北歐語 und（到）加 till（到）；till 也可以單獨用。
+mem until now＝到現在為止；not until＝直到……才；wait until＝等到。
+col until now | 到現在
+col not until | 直到……才
+col wait until | 等到
+syn till
+ant —
+ex The shop is open {until} 9 pm on Thursdays. | 那家店星期四開到晚上九點。 | 日常：購物
+ex I didn't know {until} you told me. | 你告訴我之前我都不知道。 | 日常：聊天
+
+@ up
+deck v7-1
+pos adv./prep./adj./v./n.
+uk ʌp
+us ʌp
+zh 向上；起床；完了；增加
+en towards a higher place; out of bed; finished; increased
+pre —
+root —
+suf —
+ety 古英文 up／uppe，本土日耳曼字。英文很多片語動詞都靠它：give up、pick up、set up。
+mem What's up?＝怎麼了？；time's up＝時間到；up to you＝由你決定。
+col what's up | 怎麼了
+col up to you | 你決定
+col time's up | 時間到
+syn —
+ant down
+ex "Where do you want to eat?" "It's {up} to you." | 「你想去哪吃？」「你決定就好。」 | 日常：朋友
+ex Prices have gone {up} again. | 物價又上漲了。 | 新聞：經濟
+
+@ use
+deck v7-1
+pos v./n.
+uk juːz（v.）／juːs（n.）
+us juːz（v.）／juːs（n.）
+zh 使用；用途
+en to do something with an object for a purpose; the purpose something is for
+pre —
+root us 用
+suf —
+ety 經古法文 user 來自拉丁文 uti（用），過去分詞 usus；同源字 usual、utility。注意動詞念 /z/、名詞念 /s/。
+mem use up＝用完；make use of＝利用；It's no use.＝沒用的。
+col use up | 用完
+col make use of | 善用
+col it's no use | 沒有用
+syn employ; purpose
+ant —
+ex Can I {use} your phone charger? | 我可以用你的充電器嗎？ | 日常：室友
+ex It's no {use} complaining—just fix it. | 抱怨沒用，直接修好吧。 | 日常：家庭
+
+@ useful
+deck v7-1
+pos adj.
+uk ˈjuːsfəl
+us ˈjuːsfəl
+zh 有用的
+en helpful for doing something
+pre —
+root use 用
+suf -ful（充滿）
+ety 由 use（用處）加 -ful（充滿……的）。
+mem very useful＝很有用；come in useful＝派上用場；useful tips＝實用的建議。
+col useful tips | 實用建議
+col come in useful | 派上用場
+col make yourself useful | 幫點忙
+syn helpful; handy
+ant useless
+ex This map will be really {useful} on the hike. | 這張地圖健行時會很有用。 | 旅遊：健行
+ex Make yourself {useful} and set the table! | 來幫點忙，擺一下餐具！ | 日常：家庭
