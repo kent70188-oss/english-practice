@@ -816,6 +816,12 @@ BOOKS = [
     ('seneca-myths', 0, 'Seneca Indian Myths', '塞內卡族神話', 'Jeremiah Curtin（1922）；sacred-texts.com', '中高級', '易洛魁塞內卡族老人口述的神話：人的創造、會說話的動物、巨人和巫師。'),
     ('navajo-gambler', 0, 'Noqoìlpi, the Gambler: A Navajo Myth', '賭徒：納瓦霍神話', 'Washington Matthews（1889）；sacred-texts.com', '中高級', '神話裡的大賭徒贏走所有人的財產和自由，最後被眾神派來的年輕人打敗。'),
     ('navajo-edwardy', 0, 'The Navajo Indians', '納瓦霍人', 'William M. Edwardy（1890）；sacred-texts.com', '中級', '十九世紀末記者對納瓦霍族生活、畜牧、編織和信仰的報導。'),
+    ('don-juan', 21700, 'Don Juan', '唐璜', 'Lord Byron（1819–1824）', '高級', '拜倫未完成的長篇敘事詩：西班牙少年唐璜一路被捲入私情、船難、戰爭和宮廷，詩人邊說故事邊嘲諷英國社會。'),
+    ('tess', 110, "Tess of the d'Urbervilles", '黛絲姑娘', 'Thomas Hardy（1891）', '高級', '貧窮農家女黛絲被富家子侵犯，之後愛上牧師之子安吉爾，卻因過去被拋棄；哈代對維多利亞道德的控訴。'),
+    ('cousin-betty', 1749, 'Cousin Betty', '貝姨', 'Honoré de Balzac（1846）；James Waring 英譯', '高級', '窮親戚貝姨暗中報復富有的親戚，好色的男爵為了情婦敗光家產；巴爾札克《人間喜劇》晚期代表作。'),
+    ('notre-dame', 2610, 'Notre-Dame de Paris', '鐘樓怪人', 'Victor Hugo（1831）；Isabel F. Hapgood 英譯', '高級', '十五世紀巴黎：吉普賽舞女愛絲梅拉達、駝背敲鐘人加西莫多和副主教弗侯洛之間的悲劇，也是雨果寫給聖母院的情書。'),
+    ('pamela', 6124, 'Pamela, or Virtue Rewarded', '帕美拉', 'Samuel Richardson（1740）', '高級', '書信體小說：女僕帕美拉一再拒絕主人的追求與脅迫，最後主人被感動而娶她；英國早期小說的代表。'),
+    ('thais', 2078, 'Thais', '黛依絲', 'Anatole France（1890）；Robert B. Douglas 英譯', '高級', '埃及沙漠的苦修士決心感化亞歷山大城的名妓黛依絲，她皈依了，他卻陷入慾望；法朗士諷刺信仰與禁慾。'),
     ('rainbow', 28948, 'The Rainbow', '虹（18+）', 'D. H. Lawrence（1915）', '高級', '勞倫斯寫英國諾丁漢郡布朗溫家族三代人的婚姻和慾望，最後一代的厄蘇拉追求自由和自我；出版後因內容大膽被查禁。'),
     ('japanese-lit-genji', 19264, 'Japanese Literature: Genji Monogatari and Classical Poetry and Drama', '日本文學選：源氏物語與古典詩劇', '紫式部等；末松謙澄等英譯（1900）', '高級', '收末松謙澄英譯的《源氏物語》前十七帖，以及日本古典和歌、能劇和俳句選譯。'),
     ('liaisons', 45512, 'Dangerous Connections', '危險關係（18+）', 'Choderlos de Laclos（1782）', '高級', '書信體小說：兩個貴族用情慾當遊戲，一個設計勾引修道院剛出來的少女，一個誘惑虔誠的已婚夫人，最後兩敗俱傷。'),
@@ -2749,6 +2755,9 @@ REGION.update({'japanese-lit-genji': '日本・印度・亞洲', 'liaisons': '�
 
 KIND.update({'rainbow': '成人文學（18+）'})
 REGION.update({'rainbow': '歐洲'})
+
+KIND.update({'don-juan': '經典詩歌', 'tess': '愛情與婚姻小說', 'cousin-betty': '社會寫實與成長小說', 'notre-dame': '冒險與歷史小說', 'pamela': '愛情與婚姻小說', 'thais': '科幻、奇幻與諷刺'})
+REGION.update({'don-juan': '歐洲', 'tess': '歐洲', 'cousin-betty': '歐洲', 'notre-dame': '歐洲', 'pamela': '歐洲', 'thais': '歐洲'})
 
 # 12/23 使用者要「更詳細的分類」：把「經典小說」拆成六類（新書沒指定分類時仍歸「經典小說」）
 NOVEL_SUB = {
