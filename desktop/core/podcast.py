@@ -117,6 +117,8 @@ FEEDS = [
     {"id": "night-rise", "group": "night", "name": "The RISE to Intimacy Podcast（性治療師暨伴侶治療師 Valerie McDonnell 談性與親密關係）", "level": "母語", "url": "itunes:1870979289"},
     {"id": "night-betito", "group": "night", "name": "Passion with Dr. Laurie Betito（加拿大臨床心理師暨性學家 Laurie Betito 回答聽眾的性與親密關係問題）", "level": "母語", "url": "itunes:1565004078"},
     {"id": "night-kinsey", "group": "night", "name": "Just Married: Stories from the Heartland（美國金賽研究所製作：夫妻談婚姻、親密與性，已停更）", "level": "母語", "url": "itunes:1453643279"},
+    {"id": "night-showup", "group": "night", "name": "The Way You Show Up（關係心理學博士 Kimberly Beam Holmes 談婚姻、溝通、外遇修復與親密）", "level": "母語", "url": "itunes:1510016468"},
+    {"id": "night-intimatejud", "group": "night", "name": "Intimate Judaism（性治療師 Talli Rosenbaum 和拉比對談宗教、婚姻與性）", "level": "母語", "url": "itunes:1416582200"},
     {"id": "night-sexaddiction", "group": "night", "name": "Sex, Love & Addiction 2.0（治療師 Dr. Rob Weiss 談性成癮、外遇後的修復與親密關係）", "level": "母語", "url": "itunes-search:Sex Love and Addiction 2.0 Rob Weiss|Addiction"},
     {"id": "night-eroticphil", "group": "night", "name": "The Erotic Philosopher（澳洲性治療師 Cyndi Darnell 談現代關係裡的性與愉悅）", "level": "母語", "url": "itunes-search:The Erotic Philosopher Cyndi Darnell|Erotic Philosopher"},
     {"id": "nat-upfirst", "group": "native", "name": "NPR Up First（美國每日新聞重點，約 15 分鐘）", "level": "母語", "url": "itunes-search:Up First NPR|up first"},
@@ -149,6 +151,7 @@ FEEDS = [
     {"id": "nat-deadtome", "group": "native", "name": "You're Dead to Me（BBC：歷史學家配喜劇演員，輕鬆講一段歷史）", "level": "母語", "url": "itunes-search:You're Dead to Me BBC Greg Jenner|Dead to Me"},
     {"id": "nat-allusionist", "group": "native", "name": "The Allusionist（Helen Zaltzman：英文單字和語言背後的故事，約 25 分鐘）", "level": "母語", "url": "itunes:957430475"},
     {"id": "nat-sciencevs", "group": "native", "name": "Science Vs（用研究證據檢驗流行說法：減肥、睡眠、手機、疫苗等，節奏輕快）", "level": "高級", "url": "itunes:1051557000"},
+    {"id": "nat-apa", "group": "native", "name": "Speaking of Psychology（美國心理學會 APA 訪問心理學家：睡眠、焦慮、人際、育兒）", "level": "高級", "url": "itunes:705934263"},
     {"id": "ted-daily", "group": "native", "name": "TED Talks Daily（TED 演講，每個平日一則）", "level": "中高級", "url": "itunes:160904630|TED Talks Daily|ted talks daily"},
     {"id": "curious", "group": "general", "name": "English Learning for Curious Minds（有趣的世界知識）", "level": "中高級", "url": "itunes:1489301603|English Learning for Curious Minds|curious minds"},
     {"id": "send7", "group": "general", "name": "Simple English News Daily（7 分鐘簡易英文新聞）", "level": "中級", "url": "itunes:1505603790"},
@@ -178,6 +181,7 @@ FEEDS = [
     {"id": "luke", "group": "general", "name": "Luke's English Podcast", "level": "中高級", "url": "https://feeds.acast.com/public/shows/teacherluke"},
     {"id": "grammar-girl", "group": "general", "name": "Grammar Girl（Mignon Fogarty：英文文法、用字和字源小知識，約 15 分鐘）", "level": "中級", "url": "itunes:173429229"},
     {"id": "kayla-vocab", "group": "general", "name": "English Vocabulary Help（English With Kayla：每集教幾個實用單字和用法）", "level": "中級", "url": "itunes:1516187037"},
+    {"id": "luke-phrasal", "group": "general", "name": "A Phrasal Verb a Day（Luke Thompson 每集講一個片語動詞，已停更）", "level": "中級", "url": "itunes:895725104"},
 ]
 GROUPS = {"general": "英語 Podcast", "native": "母語人士節目", "night": "深夜節目（18+）", "au": "澳洲 Podcast", "whv": "澳洲打工度假", "bbc": "BBC", "voa": "VOA"}
 

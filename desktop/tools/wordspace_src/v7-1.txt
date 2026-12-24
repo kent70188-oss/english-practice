@@ -18490,3 +18490,804 @@ syn shall; determination
 ant —
 ex I'{ll} call you tomorrow. | 我明天會打給你。 | 日常：電話
 ex Where there's a {will}, there's a way. | 有志者事竟成。 | 日常：鼓勵
+
+
+@ win
+deck v7-1
+pos v./n.
+uk wɪn
+us wɪn
+zh 贏；獲得；勝利
+en to be the best in a game or competition; to get something as a result of effort; a victory
+pre —
+root —
+suf —
+ety 古英文 winnan（努力、奮鬥），本土日耳曼字；「努力爭取」→「贏得」。過去式 won。
+mem win a game＝贏比賽；win a prize＝得獎；win-win＝雙贏。
+col win a game | 贏比賽
+col win a prize | 得獎
+col win-win | 雙贏
+syn beat; gain
+ant lose
+ex Who do you think will {win} the match? | 你覺得誰會贏這場比賽？ | 日常：看球
+ex She {won} a free trip to Bali. | 她贏得一趟免費的峇里島之旅。 | 日常：抽獎
+
+@ wind
+deck v7-1
+pos n.
+uk wɪnd
+us wɪnd
+zh 風；氣息
+en air moving naturally across the earth
+pre —
+root —
+suf —
+ety 古英文 wind，本土日耳曼字，和拉丁文 ventus（風，同源 ventilate）同一個印歐字根。另有動詞 wind /waɪnd/（纏繞、上發條）是不同的字。
+mem strong wind＝強風；wind farm＝風力發電場；get wind of＝風聞。
+col strong wind | 強風
+col wind farm | 風力發電場
+col get wind of | 聽到風聲
+syn breeze; gale
+ant —
+ex The {wind} is too strong for the ferry today. | 今天風太大，渡輪停駛。 | 旅遊：交通
+ex Wellington is famous for its {wind}. | 威靈頓以風大出名。 | 旅遊：紐西蘭
+
+@ window
+deck v7-1
+pos n.
+uk ˈwɪndəʊ
+us ˈwɪndoʊ
+zh 窗戶；視窗
+en an opening in a wall or vehicle with glass, for letting in light and air
+pre —
+root wind 風＋ow 眼
+suf —
+ety 來自古北歐語 vindauga，vindr（風）加 auga（眼睛）：「讓風進來的眼」。
+mem open the window＝開窗；window seat＝靠窗座位；a window of opportunity＝機會之窗。
+col open the window | 開窗
+col window seat | 靠窗座位
+col shop window | 櫥窗
+syn —
+ant —
+ex Could I have a {window} seat, please? | 可以給我靠窗的位子嗎？ | 旅遊：搭機
+ex Please close the {windows} before you leave. | 離開前請關窗。 | 澳洲：分租
+
+@ wise
+deck v7-1
+pos adj.
+uk waɪz
+us waɪz
+zh 明智的；有智慧的
+en having or showing good judgement and knowledge from experience
+pre —
+root wis 知道
+suf —
+ety 古英文 wīs，和 wit（智力）、wisdom 同源，原意「知道的」。
+mem a wise choice＝明智的選擇；it's wise to＝……是明智的；older and wiser＝年紀大了也更懂事。
+col wise decision | 明智的決定
+col it's wise to | ……是明智的
+col wise words | 金玉良言
+syn sensible; smart
+ant foolish
+ex It's {wise} to book your hostel early in summer. | 夏天最好早點訂青年旅館。 | 旅遊：住宿
+ex That was a {wise} decision. | 那是個明智的決定。 | 日常：建議
+
+@ wish
+deck v7-1
+pos v./n.
+uk wɪʃ
+us wɪʃ
+zh 希望；但願；願望
+en to want something that is unlikely or impossible; to express hope for someone; a desire
+pre —
+root —
+suf —
+ety 古英文 wȳscan，本土日耳曼字。注意 I wish 後面接過去式表示「但願（現在不是這樣）」。
+mem make a wish＝許願；best wishes＝祝福；I wish I could＝但願我能。
+col make a wish | 許願
+col best wishes | 祝好
+col wish you luck | 祝你好運
+syn hope; want
+ant —
+ex I {wish} I could stay longer in Australia. | 真希望能在澳洲多待一陣子。 | 澳洲：簽證
+ex Make a {wish} and blow out the candles! | 許個願，吹蠟燭！ | 日常：生日
+
+@ with
+deck v7-1
+pos prep.
+uk wɪð
+us wɪð
+zh 和……一起；用；帶有
+en together with; using; having
+pre —
+root —
+suf —
+ety 古英文 wið 原意「對抗」（保留在 fight with、withstand），後來取代 mid（一起）變成「和」。
+mem with friends＝和朋友；with a pen＝用筆；with milk＝加牛奶。
+col with friends | 和朋友一起
+col with milk | 加牛奶
+col with pleasure | 樂意
+syn alongside
+ant without
+ex I live {with} three flatmates. | 我和三個室友住。 | 澳洲：分租
+ex Can I get a coffee {with} oat milk? | 可以給我一杯加燕麥奶的咖啡嗎？ | 澳洲：咖啡店
+
+@ without
+deck v7-1
+pos prep./adv.
+uk wɪˈðaʊt
+us wɪˈðaʊt
+zh 沒有；不
+en not having; not doing something
+pre —
+root with＋out
+suf —
+ety with（在……旁）加 out（外面），原意「在……外面」，後來變成「沒有」。
+mem without doubt＝無疑；go without＝將就、不用；without a word＝一句話也沒說。
+col without doubt | 毫無疑問
+col go without | 沒有也行
+col without asking | 沒問就
+syn lacking
+ant with
+ex You can't work here {without} a tax file number. | 沒有稅號不能在這裡工作。 | 澳洲：打工
+ex He left {without} saying goodbye. | 他沒說再見就走了。 | 日常：朋友
+
+@ woman
+deck v7-1
+pos n.
+uk ˈwʊmən
+us ˈwʊmən
+zh 女人；婦女
+en an adult female person
+pre —
+root wif 女人＋man 人
+suf —
+ety 古英文 wīfmann：wīf（女人）加 mann（人）；發音慢慢變成 woman。複數 women /ˈwɪmɪn/。
+mem a young woman＝年輕女子；women's rights＝女權；businesswoman＝女企業家。
+col young woman | 年輕女子
+col women's rights | 女權
+col businesswoman | 女企業家
+syn lady
+ant man
+ex The {woman} at the front desk was very helpful. | 櫃台那位女士很熱心。 | 旅遊：住宿
+ex More {women} are working in mining now. | 現在有更多女性在礦業工作。 | 澳洲：工作
+
+@ wonderful
+deck v7-1
+pos adj.
+uk ˈwʌndəfl
+us ˈwʌndərfl
+zh 極好的；奇妙的
+en extremely good; causing delight
+pre —
+root wonder 驚奇
+suf -ful（充滿）
+ety wonder（驚奇）加 -ful：「充滿驚奇的」→「好極了」。
+mem a wonderful time＝很愉快的時光；wonderful news＝好消息；It's wonderful to＝很高興……。
+col wonderful time | 美好時光
+col wonderful news | 好消息
+col look wonderful | 看起來很棒
+syn great; amazing
+ant terrible
+ex We had a {wonderful} time in Tasmania. | 我們在塔斯馬尼亞玩得很愉快。 | 旅遊：分享
+ex What {wonderful} news! | 真是好消息！ | 日常：恭喜
+
+@ word
+deck v7-1
+pos n.
+uk wɜːd
+us wɜːrd
+zh 字；話；承諾
+en a single unit of language; something said; a promise
+pre —
+root —
+suf —
+ety 古英文 word，本土日耳曼字，和拉丁文 verbum（同源 verb）同一字根。
+mem in other words＝換句話說；keep your word＝守信；have a word with＝找……談一下。
+col in other words | 換句話說
+col keep your word | 守信
+col have a word | 談一談
+syn term; promise
+ant —
+ex What's the {word} for this in English? | 這個英文怎麼說？ | 日常：學英文
+ex Can I have a {word} with you after work? | 下班後可以跟你談一下嗎？ | 工作：主管
+
+@ work
+deck v7-1
+pos v./n.
+uk wɜːk
+us wɜːrk
+zh 工作；運作；作品
+en to do a job; to function properly; a job or effort; something produced
+pre —
+root —
+suf —
+ety 古英文 weorc（名詞）、wyrcan（動詞），本土日耳曼字，和希臘文 ergon（同源 energy）同一字根。
+mem go to work＝去上班；work out＝解決、健身；It doesn't work.＝壞了、行不通。
+col go to work | 上班
+col work out | 想出、健身
+col work part-time | 打工
+syn job; function
+ant rest
+ex I {work} part-time at a café. | 我在咖啡店打工。 | 澳洲：打工
+ex My phone charger doesn't {work}. | 我的充電器壞了。 | 日常：電器
+
+@ worker
+deck v7-1
+pos n.
+uk ˈwɜːkə
+us ˈwɜːrkər
+zh 工人；工作者
+en a person who works, especially one who does a particular kind of job
+pre —
+root work 工作
+suf -er（人）
+ety work 加表示人的 -er。
+mem farm worker＝農場工人；hard worker＝勤奮的人；social worker＝社工。
+col farm worker | 農場工人
+col hard worker | 勤奮的人
+col social worker | 社工
+syn employee; labourer
+ant employer
+ex The farm needs ten {workers} for the harvest. | 農場收成需要十個工人。 | 澳洲：農場打工
+ex She's a really hard {worker}. | 她工作很認真。 | 工作：同事
+
+@ world
+deck v7-1
+pos n.
+uk wɜːld
+us wɜːrld
+zh 世界；領域
+en the earth and all its people; a particular area of activity
+pre —
+root wer 人＋ald 時代
+suf —
+ety 古英文 weorold，由 wer（人，同源 werewolf）加 ald（時代）：「人的時代」→「人間」→「世界」。
+mem around the world＝世界各地；the best in the world＝世界第一；out of this world＝好得不得了。
+col around the world | 世界各地
+col world-famous | 舉世聞名
+col the real world | 現實社會
+syn earth; globe
+ant —
+ex I met people from all over the {world} at the hostel. | 我在青年旅館遇到來自世界各地的人。 | 旅遊：交朋友
+ex This pie is out of this {world}! | 這個派好吃得不得了！ | 日常：美食
+
+@ worry
+deck v7-1
+pos v./n.
+uk ˈwʌri
+us ˈwɜːri
+zh 擔心；煩惱
+en to keep thinking about problems or bad things that might happen; a problem that makes you anxious
+pre —
+root —
+suf —
+ety 古英文 wyrgan 原意「勒住、咬死」（狗咬羊），後來變成「折磨」，再變成「擔心」。
+mem don't worry＝別擔心；worry about＝擔心……；No worries.＝（澳）沒問題、不客氣。
+col worry about | 擔心
+col don't worry | 別擔心
+col no worries | 沒問題
+syn be anxious; concern
+ant relax
+ex "Sorry I'm late." "No {worries}!" | 「抱歉我遲到了。」「沒事！」 | 澳洲：口語
+ex Don't {worry} about the rent—I'll cover it this week. | 房租別擔心，這週我先付。 | 澳洲：分租
+
+@ write
+deck v7-1
+pos v.
+uk raɪt
+us raɪt
+zh 寫；寫作
+en to make letters or words on a surface; to create a book, song, etc.
+pre —
+root —
+suf —
+ety 古英文 wrītan 原意「刻、劃」（早期在木頭石頭上刻字）。過去式 wrote，過去分詞 written。
+mem write down＝寫下來；write to＝寫信給；write a review＝寫評論。
+col write down | 寫下來
+col write an email | 寫電子郵件
+col write back | 回信
+syn note; compose
+ant read
+ex Can you {write} down your address for me? | 你可以把地址寫給我嗎？ | 日常：交換資料
+ex I need to {write} a cover letter for this job. | 我得為這份工作寫一封求職信。 | 工作：求職
+
+@ writer
+deck v7-1
+pos n.
+uk ˈraɪtə
+us ˈraɪtər
+zh 作家；寫的人
+en a person who writes books, articles, etc. as a job
+pre —
+root write 寫
+suf -er（人）
+ety write 加 -er。
+mem a famous writer＝名作家；travel writer＝旅遊作家；the writer of＝……的作者。
+col famous writer | 名作家
+col travel writer | 旅遊作家
+col writer's block | 寫作瓶頸
+syn author
+ant reader
+ex Tim Winton is my favourite Australian {writer}. | 提姆・溫頓是我最喜歡的澳洲作家。 | 澳洲：文化
+ex She works as a travel {writer}. | 她是旅遊作家。 | 工作：職業
+
+@ wrong
+deck v7-1
+pos adj./adv./n.
+uk rɒŋ
+us rɔːŋ
+zh 錯的；有毛病的
+en not correct; not suitable; causing problems
+pre —
+root —
+suf —
+ety 來自古北歐語 rangr（彎曲、歪的）；「不直」→「不對」。
+mem What's wrong?＝怎麼了；go wrong＝出錯；the wrong way＝錯的方向。
+col what's wrong | 怎麼了
+col go wrong | 出問題
+col wrong number | 打錯電話
+syn incorrect; mistaken
+ant right
+ex Sorry, I think you have the {wrong} number. | 抱歉，你好像打錯了。 | 日常：電話
+ex Something's {wrong} with the washing machine. | 洗衣機有點問題。 | 澳洲：租屋
+
+@ yard
+deck v7-1
+pos n.
+uk jɑːd
+us jɑːrd
+zh 院子；碼
+en an area of land next to a house; a unit of length (about 0.91 m)
+pre —
+root —
+suf —
+ety 「院子」來自古英文 geard（圍起來的地，同源 garden）；「碼」來自古英文 gierd（棍子），是不同的字。澳洲口語多說 backyard。
+mem backyard＝後院；front yard＝前院；a few yards away＝幾碼外。
+col backyard | 後院
+col front yard | 前院
+col shipyard | 造船廠
+syn garden
+ant —
+ex We had a barbie in the back{yard}. | 我們在後院烤肉。 | 澳洲：生活
+ex The kids are playing in the {yard}. | 孩子們在院子裡玩。 | 日常：家庭
+
+@ year
+deck v7-1
+pos n.
+uk jɪə
+us jɪr
+zh 年；年度
+en a period of twelve months
+pre —
+root —
+suf —
+ety 古英文 gēar，本土日耳曼字，同源 hour（來自希臘文 hōra）是遠親。
+mem last year＝去年；all year round＝一整年；New Year's Eve＝跨年夜。
+col last year | 去年
+col all year round | 一整年
+col New Year's Eve | 跨年夜
+syn —
+ant —
+ex My working holiday visa lasts one {year}. | 我的打工度假簽證是一年。 | 澳洲：簽證
+ex Happy New {Year}! | 新年快樂！ | 日常：節日
+
+@ yellow
+deck v7-1
+pos adj./n.
+uk ˈjeləʊ
+us ˈjeloʊ
+zh 黃色的；黃色
+en having the colour of lemons or butter
+pre —
+root —
+suf —
+ety 古英文 geolu，本土日耳曼字，和 gold、gall（膽汁）同字根。
+mem yellow card＝黃牌；yellow light＝黃燈；egg yolk＝蛋黃（yolk 也同源）。
+col yellow card | 黃牌
+col yellow light | 黃燈
+col bright yellow | 亮黃色
+syn —
+ant —
+ex Slow down when the light turns {yellow}. | 燈變黃時要減速。 | 澳洲：開車
+ex The wattle flowers are bright {yellow}. | 金合歡花是亮黃色的。 | 澳洲：自然
+
+@ yes
+deck v7-1
+pos adv./n.
+uk jes
+us jes
+zh 是；對；好
+en used to answer a question positively or to agree
+pre —
+root —
+suf —
+ety 古英文 gēse，可能是 gēa（是）加 sī（就這樣吧）。口語常說 yeah /jeə/。
+mem say yes＝答應；yes or no＝是或不是；Yes, please.＝好，麻煩你。
+col say yes | 答應
+col yes or no | 是不是
+col yes please | 好的麻煩了
+syn yeah; sure
+ant no
+ex "Would you like a bag?" "{Yes}, please." | 「需要袋子嗎？」「要，麻煩你。」 | 日常：超市
+ex She said {yes} to the job offer. | 她接受了那份工作。 | 工作：錄取
+
+@ yesterday
+deck v7-1
+pos adv./n.
+uk ˈjestədeɪ
+us ˈjestərdeɪ
+zh 昨天
+en on the day before today
+pre —
+root yester 前一個＋day
+suf —
+ety 古英文 geostran dæg：geostran（前一天的）加 dæg（天）。
+mem yesterday morning＝昨天早上；the day before yesterday＝前天；not born yesterday＝沒那麼好騙。
+col yesterday morning | 昨天早上
+col the day before yesterday | 前天
+col not born yesterday | 不好騙
+syn —
+ant tomorrow
+ex I got paid {yesterday}. | 我昨天領薪水了。 | 工作：薪水
+ex I wasn't born {yesterday}! | 我可沒那麼好騙！ | 日常：口語
+
+@ yet
+deck v7-1
+pos adv./conj.
+uk jet
+us jet
+zh 還（沒）；已經；然而
+en until now (in questions and negatives); but at the same time
+pre —
+root —
+suf —
+ety 古英文 gīet，本土日耳曼字。not yet＝還沒；問句的 yet＝已經了嗎。
+mem not yet＝還沒；yet another＝又一個；and yet＝然而。
+col not yet | 還沒
+col yet again | 又一次
+col and yet | 但是
+syn still; but
+ant already
+ex Have you found a job {yet}? | 你找到工作了嗎？ | 澳洲：找工作
+ex "Is the food ready?" "Not {yet}." | 「飯好了嗎？」「還沒。」 | 日常：在家
+
+@ young
+deck v7-1
+pos adj./n.
+uk jʌŋ
+us jʌŋ
+zh 年輕的；幼小的；（動物的）幼崽
+en having lived for a short time; not old; baby animals
+pre —
+root —
+suf —
+ety 古英文 geong，本土日耳曼字，和拉丁文 juvenis（同源 junior、juvenile）同一字根。
+mem young people＝年輕人；when I was young＝我年輕時；a kangaroo and its young＝袋鼠和小袋鼠。
+col young people | 年輕人
+col young adult | 青少年
+col look young | 看起來年輕
+syn youthful
+ant old
+ex The working holiday visa is for {young} people aged 18 to 30. | 打工度假簽證給 18 到 30 歲的年輕人。 | 澳洲：簽證
+ex A mother kangaroo carries her {young} in her pouch. | 袋鼠媽媽把小袋鼠放在育兒袋裡。 | 澳洲：動物
+
+@ zero
+deck v7-1
+pos n./adj.
+uk ˈzɪərəʊ
+us ˈzɪroʊ
+zh 零
+en the number 0; nothing at all
+pre —
+root —
+suf —
+ety 經義大利文 zefiro 來自阿拉伯文 ṣifr（空），同源 cipher；阿拉伯數字傳到歐洲時一起傳來。
+mem below zero＝零度以下；zero tolerance＝零容忍；from zero＝從零開始。
+col below zero | 零度以下
+col zero tolerance | 零容忍
+col start from zero | 從零開始
+syn nil; nothing
+ant —
+ex It drops below {zero} at night in the Snowy Mountains. | 雪山區晚上會降到零度以下。 | 澳洲：天氣
+ex There's {zero} chance of rain today. | 今天完全不會下雨。 | 日常：天氣
+
+@ zoo
+deck v7-1
+pos n.
+uk zuː
+us zuː
+zh 動物園
+en a place where wild animals are kept for people to see
+pre —
+root —
+suf —
+ety zoological garden（動物學園）的縮寫，十九世紀倫敦人先這樣叫倫敦動物園；zoo- 來自希臘文 zōion（動物）。
+mem go to the zoo＝去動物園；Taronga Zoo＝塔隆加動物園；It's a zoo in here.＝這裡亂成一團。
+col go to the zoo | 去動物園
+col zoo keeper | 動物園管理員
+col petting zoo | 寵物動物園
+syn —
+ant —
+ex We saw koalas at Taronga {Zoo}. | 我們在塔隆加動物園看到無尾熊。 | 旅遊：雪梨
+ex The supermarket was a {zoo} on Christmas Eve. | 平安夜的超市亂成一團。 | 日常：購物
+
+@ piano
+deck v7-1
+pos n.
+uk piˈænəʊ
+us piˈænoʊ
+zh 鋼琴
+en a large musical instrument with black and white keys
+pre —
+root —
+suf —
+ety pianoforte 的縮寫，義大利文 piano（輕）＋forte（強）：能彈出輕聲和強聲的琴。
+mem play the piano＝彈鋼琴；piano lessons＝鋼琴課；grand piano＝平台鋼琴。
+col play the piano | 彈鋼琴
+col piano lesson | 鋼琴課
+col grand piano | 平台鋼琴
+syn keyboard
+ant —
+ex I've played the {piano} since I was five. | 我五歲開始彈鋼琴。 | 日常：興趣
+ex There's a free {piano} at the train station. | 火車站有一台免費彈的鋼琴。 | 旅遊：城市
+
+@ pick
+deck v7-1
+pos v./n.
+uk pɪk
+us pɪk
+zh 挑選；採摘；接人
+en to choose; to take flowers or fruit from a plant; to collect someone
+pre —
+root —
+suf —
+ety 中古英語 piken（啄、刺），可能和 pike（矛）有關；「用尖東西挑」→「挑選、摘」。
+mem pick up＝接人、撿起、學會；pick fruit＝採水果；take your pick＝隨你挑。
+col pick up | 接、撿、學會
+col pick fruit | 採水果
+col take your pick | 隨你挑
+syn choose; collect
+ant —
+ex I {picked} strawberries for three months in Victoria. | 我在維多利亞州採了三個月草莓。 | 澳洲：農場打工
+ex Can you {pick} me up from the airport? | 你可以來機場接我嗎？ | 旅遊：接機
+
+@ both
+deck v7-1
+pos det./pron.
+uk bəʊθ
+us boʊθ
+zh 兩者都
+en used to refer to two people or things together
+pre —
+root —
+suf —
+ety 來自古北歐語 bāðir，古英文是 bā（兩個）。
+mem both of us＝我們兩個；both A and B＝A 和 B 都；on both sides＝兩邊。
+col both of us | 我們兩個都
+col both sides | 兩邊
+col both A and B | A和B都
+syn the two
+ant neither
+ex {Both} of my flatmates work night shifts. | 我兩個室友都上夜班。 | 澳洲：分租
+ex I speak {both} Chinese and English at work. | 我上班中英文都會用。 | 工作：職場
+
+@ nobody
+deck v7-1
+pos pron.
+uk ˈnəʊbədi
+us ˈnoʊbɑːdi
+zh 沒有人；小人物
+en no person; an unimportant person
+pre —
+root no＋body
+suf —
+ety no（沒有）加 body（人、身體）。
+mem nobody knows＝沒人知道；nobody else＝沒有別人；a nobody＝無名小卒。
+col nobody knows | 沒人知道
+col nobody else | 沒有別人
+col nobody's perfect | 人無完人
+syn no one
+ant everybody
+ex {Nobody} was at the bus stop. | 公車站一個人也沒有。 | 日常：交通
+ex Don't worry—{nobody}'s perfect. | 別擔心，人無完人。 | 日常：安慰
+
+@ nothing
+deck v7-1
+pos pron.
+uk ˈnʌθɪŋ
+us ˈnʌθɪŋ
+zh 什麼也沒有
+en not anything
+pre —
+root no＋thing
+suf —
+ety 古英文 nān thing（沒有東西）。
+mem nothing much＝沒什麼；for nothing＝免費、白費；nothing like＝完全不像。
+col nothing much | 沒什麼
+col for nothing | 免費、白費
+col nothing to do | 沒事做
+syn zero
+ant everything
+ex "What's new?" "{Nothing} much." | 「最近怎樣？」「沒什麼。」 | 日常：寒暄
+ex There's {nothing} in the fridge. | 冰箱裡什麼都沒有。 | 日常：在家
+
+@ any
+deck v7-1
+pos det./pron./adv.
+uk ˈeni
+us ˈeni
+zh 任何；一些
+en some (in questions and negatives); it does not matter which
+pre —
+root —
+suf —
+ety 古英文 ǣnig，由 ān（一）衍生，原意「任何一個」。
+mem any time＝隨時；any questions＝有沒有問題；not any more＝不再。
+col any time | 隨時
+col any questions | 有問題嗎
+col any more | 再、還
+syn some; whichever
+ant none
+ex Do you have {any} job openings? | 你們有職缺嗎？ | 澳洲：找工作
+ex Call me {any} time. | 隨時打給我。 | 日常：朋友
+
+@ anything
+deck v7-1
+pos pron.
+uk ˈeniθɪŋ
+us ˈeniθɪŋ
+zh 任何事物；什麼東西
+en any thing at all
+pre —
+root any＋thing
+suf —
+ety any（任何）加 thing（東西）。
+mem anything else＝還要別的嗎；anything but＝絕不是；if anything＝如果有什麼不同的話。
+col anything else | 還要什麼
+col anything but | 絕不
+col anything goes | 怎樣都行
+syn something
+ant nothing
+ex Will that be {anything} else? | 還需要別的嗎？ | 工作：收銀
+ex I'll eat {anything}—I'm starving. | 我什麼都吃，快餓死了。 | 日常：吃飯
+
+@ must
+deck v7-1
+pos aux.
+uk mʌst
+us mʌst
+zh 必須；一定是
+en used to say something is necessary; used to say something is very likely
+pre —
+root —
+suf —
+ety 古英文 mōste，是 mōtan（可以、必須）的過去式，後來當現在式用。
+mem must not＝絕不可以；You must be＝你一定是；a must＝必做的事。
+col must not | 絕對不可以
+col must be | 一定是
+col a must-see | 必看
+syn have to
+ant —
+ex You {must} wear a seatbelt in Australia. | 在澳洲一定要繫安全帶。 | 澳洲：交通規則
+ex You {must} be tired after the long flight. | 坐了那麼久飛機你一定很累。 | 旅遊：接機
+
+@ now
+deck v7-1
+pos adv./conj.
+uk naʊ
+us naʊ
+zh 現在；立刻
+en at the present time; immediately
+pre —
+root —
+suf —
+ety 古英文 nū，本土日耳曼字，和拉丁文 nunc 同一字根。
+mem right now＝現在、馬上；for now＝暫時；now and then＝偶爾。
+col right now | 現在、馬上
+col for now | 暫時
+col from now on | 從現在起
+syn currently
+ant then
+ex I'm a bit busy right {now}. | 我現在有點忙。 | 工作：同事
+ex Let's leave it here for {now}. | 我們暫時先這樣。 | 工作：會議
+
+@ off
+deck v7-1
+pos adv./prep./adj.
+uk ɒf
+us ɔːf
+zh 離開；關掉；休假
+en away from a place; not working or switched on; not at work
+pre —
+root —
+suf —
+ety 原本就是 of 的強調形式，十七世紀才分開拼寫。
+mem day off＝休假日；turn off＝關掉；get off＝下車。
+col day off | 休假
+col turn off | 關掉
+col get off | 下車
+syn away; out
+ant on
+ex Tomorrow is my day {off}. | 明天是我的休假日。 | 工作：排班
+ex Please turn {off} the lights when you leave. | 離開時請關燈。 | 澳洲：分租
+
+@ over
+deck v7-1
+pos prep./adv.
+uk ˈəʊvə
+us ˈoʊvər
+zh 在……上方；超過；結束
+en above; more than; finished
+pre —
+root —
+suf —
+ety 古英文 ofer，本土日耳曼字，和希臘文 hyper（同源 hyperactive）同一字根。
+mem over there＝在那邊；over 18＝18 歲以上；It's over.＝結束了。
+col over there | 在那邊
+col all over | 到處
+col game over | 結束了
+syn above; finished
+ant under
+ex You must be {over} 18 to buy alcohol. | 要滿 18 歲才能買酒。 | 澳洲：規定
+ex The bus stop is just {over} there. | 公車站就在那邊。 | 日常：問路
+
+@ into
+deck v7-1
+pos prep.
+uk ˈɪntə
+us ˈɪntu
+zh 進入；變成；對……著迷
+en to the inside of; changing to; very interested in
+pre —
+root in＋to
+suf —
+ety in（在裡面）加 to（往）。
+mem get into＝進入、迷上；turn into＝變成；be into＝很喜歡。
+col get into | 進入、迷上
+col turn into | 變成
+col be into something | 熱衷
+syn inside
+ant out of
+ex Get {into} the car—it's starting to rain. | 上車吧，開始下雨了。 | 日常：天氣
+ex I'm really {into} surfing now. | 我現在很迷衝浪。 | 澳洲：興趣
+
+@ may
+deck v7-1
+pos aux.
+uk meɪ
+us meɪ
+zh 可以；可能
+en used to ask or give permission; used to say something is possible
+pre —
+root —
+suf —
+ety 古英文 mæg（能夠），本土日耳曼字，同源 might、main。另 May（五月）是不同的字。
+mem may I＝我可以……嗎；may be＝可能是；may well＝很可能。
+col may I | 我可以嗎
+col may be | 可能是
+col may as well | 不妨
+syn might; can
+ant —
+ex {May} I use your bathroom? | 我可以借用洗手間嗎？ | 日常：禮貌
+ex It {may} rain later, so take a jacket. | 晚點可能下雨，帶件外套。 | 日常：天氣
+
+@ out
+deck v7-1
+pos adv./prep.
+uk aʊt
+us aʊt
+zh 出去；外面；用完
+en away from the inside; not at home; used up
+pre —
+root —
+suf —
+ety 古英文 ūt，本土日耳曼字。
+mem go out＝出去；run out of＝用完；out of order＝故障。
+col go out | 出去
+col run out of | 用完
+col out of order | 故障
+syn outside; away
+ant in
+ex We've run {out} of milk. | 牛奶喝完了。 | 日常：在家
+ex The lift is {out} of order. | 電梯故障了。 | 澳洲：公寓
