@@ -1895,6 +1895,7 @@ body.rd-full .rd-tool.rd-fullonly { display: flex; }
 .bk-search { display: flex; gap: 8px; margin: 14px 0 10px; }
 .bk-search input { flex: 1; min-width: 0; min-height: 44px; }
 .bk-search { align-items: stretch; }
+.bk-search input::-webkit-search-cancel-button { display: none; } /* 旁邊已經有 ✕ */
 .bk-search .bk-qbtn { min-width: 48px; min-height: 48px; justify-content: center; padding: 0 12px; font-size: 18px; }
 .bk-filt { flex: 0 0 auto; min-height: 48px; padding: 0 18px; border: 1px solid var(--stroke-strong); border-radius: 12px; font-weight: 600; }
 .bk-filt.on { border-color: var(--accent); color: var(--accent); }

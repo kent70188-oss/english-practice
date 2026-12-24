@@ -1174,7 +1174,7 @@ function bkListHtml(books) {
   return `${last ? `<button class="bk-last" data-bk="${esc(last.id)}">${bkCover(last)}<span><small class="hm-accent">繼續閱讀</small><b>${esc(last.zh)}</b><small>${esc(lastCh?.zh_title || lastCh?.title || '')}・讀了 ${bookRead(last, pos[last.id])}%</small></span></button>` : ''}
     ${onShelf.length || other.length ? `<details class="bk-mine"${BK.mineOpen ? ' open' : ''}><summary>我的書架和讀過的書<small>${onShelf.length + other.length} 本</small></summary>
       ${onShelf.length ? `<div class="bk-shelf">${onShelf.map(row).join('')}</div>` : ''}${other.length ? `<div class="bk-recent">${other.map(row).join('')}</div>` : ''}</details>` : ''}
-    <div class="bk-search">${BK.qOpen || BK.q ? `<input id="bk-q" type="search" placeholder="搜尋書名、作者" aria-label="搜尋書名或作者（中英文都可以）" value="${esc(BK.q || '')}" autocomplete="off">` : `<button class="btn subtle bk-qbtn" data-bkq aria-label="搜尋書名或作者">🔍</button>`}<button class="btn subtle bk-filt${nf ? ' on' : ''}" data-bkfilt aria-expanded="${!!BK.filtOpen}">篩選${nf ? ` ${nf}` : ''}</button></div>
+    <div class="bk-search">${BK.qOpen || BK.q ? `<input id="bk-q" type="search" placeholder="搜尋書名、作者" aria-label="搜尋書名或作者（中英文都可以）" value="${esc(BK.q || '')}" autocomplete="off"><button class="btn subtle bk-qbtn" data-bkqx aria-label="關閉搜尋">✕</button>` : `<button class="btn subtle bk-qbtn" data-bkq aria-label="搜尋書名或作者">🔍</button>`}<button class="btn subtle bk-filt${nf ? ' on' : ''}" data-bkfilt aria-expanded="${!!BK.filtOpen}">篩選${nf ? ` ${nf}` : ''}</button></div>
     <div class="bk-sort${BK.filtOpen ? '' : ' hidden'}">
       <label class="rd-pick">地區<select class="pick" id="bk-region" aria-label="地區"><option value="">全部地區</option>${regions.map((r) => `<option ${f.region === r ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
       <label class="rd-pick">程度<select class="pick" id="bk-level" aria-label="程度"><option value="">全部程度</option>${BK_LEVELS.filter((l) => books.some((b) => b.level === l)).map((l) => `<option ${f.level === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
@@ -1402,6 +1402,7 @@ async function bookClick(e) {
   if (kb) { bkSetFilt({ kind: kb.dataset.bkkind }); renderRead(); return; }
   const ab = e.target.closest('[data-bkallkind]');
   if (ab) { bkSetFilt({ group: bkGroupOf(ab.dataset.bkallkind), kind: ab.dataset.bkallkind }); await renderRead(); $('.bk-search')?.scrollIntoView({ block: 'start' }); return; }
+  if (e.target.closest('[data-bkqx]')) { BK.q = ''; BK.qOpen = false; renderRead(); return; }
   if (e.target.closest('[data-bkq]')) { BK.qOpen = true; await renderRead(); $('#bk-q')?.focus(); return; }
   if (e.target.closest('[data-bkfilt]')) { BK.filtOpen = !BK.filtOpen; renderRead(); return; }
   if (e.target.closest('.bk-mine > summary')) { BK.mineOpen = !BK.mineOpen; return; }
