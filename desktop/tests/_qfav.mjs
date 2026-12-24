@@ -1,0 +1,28 @@
+// 今日名言的收藏：首頁按收藏、我的收藏清單、由來頁也能收藏／取消、重新整理後還在、手機寬度不超出
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = process.env.EP_WEB || '/home/claude/ep-web';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) return res.writeHead(404).end(); res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+await new Promise((r) => server.listen(8852, r));
+const b = await chromium.launch(), bad = [];
+const ck = (n, ok, x = '') => { console.log(ok ? '✓' : '✗', n, ok ? '' : JSON.stringify(x)); ok || bad.push(n); };
+const page = await (await b.newContext({ viewport: { width: 360, height: 800 } })).newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+await page.goto('http://localhost:8852/'); await page.waitForTimeout(2500);
+const q = await page.evaluate(() => document.querySelector('.quote-card .qt-en')?.innerText);
+await page.evaluate(() => document.querySelector('.quote-card [data-qfav]').click()); await page.waitForTimeout(200);
+ck('首頁按收藏', await page.evaluate(() => document.querySelector('.quote-card [data-qfav]')?.textContent.includes('已收藏') && !!document.querySelector('.quote-card [data-qfavlist]')));
+await page.reload(); await page.waitForTimeout(2500);
+ck('重新整理後還在', await page.evaluate(() => document.querySelector('.quote-card [data-qfav]')?.textContent.includes('已收藏')));
+await page.evaluate(() => document.querySelector('.quote-card [data-qfavlist]').click()); await page.waitForTimeout(250);
+const list = await page.evaluate(() => [...document.querySelectorAll('#quote-sheet .qs-item')].map((e) => e.textContent));
+ck('我的收藏有這句', list.length === 1 && q && list[0].startsWith(q.slice(0, 20)), list);
+await page.evaluate(() => document.querySelector('#quote-sheet .qs-item').click()); await page.waitForTimeout(200);
+ck('由來頁顯示已收藏', await page.evaluate(() => document.querySelector('#quote-sheet [data-qfav]')?.textContent.includes('已收藏')));
+await page.evaluate(() => document.querySelector('#quote-sheet [data-qfav]').click()); await page.waitForTimeout(200);
+ck('由來頁取消收藏、首頁跟著變', await page.evaluate(() => document.querySelector('#quote-sheet [data-qfav]')?.textContent.includes('☆') && document.querySelector('.quote-card [data-qfav]')?.textContent.includes('☆')));
+ck('沒有超出畫面', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+ck('沒有錯誤', !errs.length, errs);
+await b.close(); server.close();
+console.log(bad.length ? 'FAIL ' + bad.join('、') : 'OK');

@@ -138,6 +138,34 @@ const todayIdx = (skip = 0) => {
   return (((n + skip) % QUOTES.length) + QUOTES.length) % QUOTES.length;
 };
 let skip = 0, sheetIdx = -1, sheetZh = true, listOpen = false;
+// 收藏的名言：用英文原句當代號（加新名言、順序改變也不會亂掉）；存在手機和 kv-qfav（會一起備份）
+let fav = new Set();
+try { fav = new Set(JSON.parse(localStorage.getItem('ep-qfav') || '[]')); } catch {}
+let favSynced = false;
+function favSync(redraw) {
+  if (favSynced || !window.api?.kvGet) return;
+  favSynced = true;
+  Promise.resolve(window.api.kvGet('qfav')).then((v) => {
+    if (!Array.isArray(v)) return;
+    const n = fav.size;
+    v.forEach((q) => fav.add(q));
+    if (fav.size !== n) favSave(), redraw?.();
+  }).catch(() => {});
+}
+function favSave() {
+  const a = [...fav];
+  try { localStorage.setItem('ep-qfav', JSON.stringify(a)); } catch {}
+  try { window.api?.kvSet?.('qfav', a); } catch {}
+}
+const isFav = (i) => fav.has(QUOTES[i]?.q);
+function favToggle(i) {
+  const q = QUOTES[i]?.q;
+  if (!q) return;
+  fav.has(q) ? fav.delete(q) : fav.add(q);
+  favSave();
+}
+const favBtn = (i) => `<button class="btn subtle sm qt-fav${isFav(i) ? ' on' : ''}" data-qfav="${i}" aria-pressed="${isFav(i)}">${isFav(i) ? '★ 已收藏' : '☆ 收藏'}</button>`;
+const favList = () => QUOTES.map((x, i) => [x, i]).filter(([x]) => fav.has(x.q));
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // 名言的國家或地區（由來頁「同一個國家的其他名言」用）
@@ -165,18 +193,24 @@ const COUNTRY = {
 export const countryOf = (x) => x.c || COUNTRY[x.who] || '';
 
 export function quoteHtml() {
+  favSync(() => { const h = document.getElementById('home-quote'); if (h) h.innerHTML = quoteHtml(); });
   const i = todayIdx(skip), x = QUOTES[i];
   return `<section class="quote-card"><div class="today-head"><b>今日名言</b><span>${esc(x.who)}</span></div>
     <blockquote class="qt-en" data-qopen="${i}">${esc(x.q)}</blockquote>
     <p class="qt-zh">${esc(x.zh)}</p>
     <p class="qt-src">— ${esc(x.who)}，${esc(x.src)}</p>
-    <div class="qt-act"><button class="btn primary sm" data-qopen="${i}">看由來（中英對照）</button><button class="btn subtle sm" data-qsay>🔊 聽這句</button><button class="btn subtle sm" data-qnext>換一句</button></div></section>`;
+    <div class="qt-act"><button class="btn primary sm" data-qopen="${i}">看由來（中英對照）</button><button class="btn subtle sm" data-qsay>🔊 聽這句</button><button class="btn subtle sm" data-qnext>換一句</button>${favBtn(i)}${fav.size ? `<button class="btn subtle sm" data-qfavlist>我的收藏（${fav.size}）</button>` : ''}</div></section>`;
 }
 
 const qsItem = (y, i) => `<button class="qs-item" data-qopen="${i}"><span>${esc(y.q.length > 70 ? y.q.slice(0, 68) + '…' : y.q)}</span><small>${esc(y.who)}｜${esc(y.zh.length > 30 ? y.zh.slice(0, 29) + '…' : y.zh)}</small></button>`;
 
 // 點進去的頁面：原文、翻譯、出處、由來（英文一句、中文一句）、重點字、讀全文
 function sheetHtml() {
+  if (listOpen === 'fav') {
+    const f = favList();
+    return `<div class="qs-top"><button class="btn subtle sm" data-qclose>✕ 關閉</button><b>我的收藏（${f.length}）</b><button class="btn subtle sm" data-qlist>所有名言</button></div>
+      ${f.length ? `<div class="qs-list">${f.map(([y, i]) => qsItem(y, i)).join('')}</div>` : '<p class="muted">還沒有收藏的名言。在名言下面按「☆ 收藏」，就會出現在這裡。</p>'}`;
+  }
   if (listOpen) {
     return `<div class="qs-top"><button class="btn subtle sm" data-qclose>✕ 關閉</button><b>所有名言（${QUOTES.length}）</b></div>
       <div class="qs-list">${QUOTES.map((x, i) => `<button class="qs-item" data-qopen="${i}"><span>${esc(x.q.length > 70 ? x.q.slice(0, 68) + '…' : x.q)}</span><small>${esc(x.who)}｜${esc(x.zh.length > 30 ? x.zh.slice(0, 29) + '…' : x.zh)}</small></button>`).join('')}</div>`;
@@ -184,11 +218,11 @@ function sheetHtml() {
   const x = QUOTES[sheetIdx], st = storyOf(x.q);
   // 同一本書（由來頁的 book 一樣）或同一位作者的其他名言
   const sameBook = QUOTES.map((y, i) => [y, i]).filter(([y, i]) => i !== sheetIdx && (y.who === x.who || (st?.book && storyOf(y.q)?.book === st.book)));
-  return `<div class="qs-top"><button class="btn subtle sm" data-qclose>✕ 關閉</button><button class="btn subtle sm" data-qlist>所有名言</button></div>
+  return `<div class="qs-top"><button class="btn subtle sm" data-qclose>✕ 關閉</button><button class="btn subtle sm" data-qlist>所有名言</button>${fav.size ? `<button class="btn subtle sm" data-qfavlist>我的收藏（${fav.size}）</button>` : ''}</div>
     <blockquote class="qt-en qs-q">${esc(x.q)}</blockquote>
     <p class="qt-zh">${esc(x.zh)}</p>
     <p class="qt-src">— ${esc(x.who)}，${esc(x.src)}</p>
-    <div class="qt-act"><button class="btn subtle sm" data-qsay>🔊 聽這句</button>${st?.book ? `<button class="btn subtle sm" data-qbook="${esc(st.book)}">📖 讀全文</button>` : ''}</div>
+    <div class="qt-act"><button class="btn subtle sm" data-qsay>🔊 聽這句</button>${favBtn(sheetIdx)}${st?.book ? `<button class="btn subtle sm" data-qbook="${esc(st.book)}">📖 讀全文</button>` : ''}</div>
     <h3 class="qs-h">由來 The Story<button class="btn subtle sm" data-qzh>${sheetZh ? '只看英文' : '顯示中文'}</button></h3>
     ${st ? `<div class="qs-story">${st.s.map(([en, zh]) => `<p><span class="qs-en" data-qsent="${esc(en)}">${esc(en)} <button class="say-mini" data-speak="${esc(en)}" aria-label="聽這句">🔊</button></span>${sheetZh ? `<span class="qs-zh">${esc(zh)}</span>` : ''}</p>`).join('')}</div>` : ''}
     <h3 class="qs-h">小知識</h3><p class="qs-bg">${esc(x.bg)}</p>
@@ -213,6 +247,9 @@ function sheet(speak) {
       if (o) { sheetIdx = +o.dataset.qopen; listOpen = false; el.innerHTML = sheetHtml(); el.scrollTop = 0; return; }
       if (e.target.closest('[data-qclose]')) { el.remove(); document.body.classList.remove('qs-lock'); return; }
       if (e.target.closest('[data-qlist]')) { listOpen = true; el.innerHTML = sheetHtml(); el.scrollTop = 0; return; }
+      if (e.target.closest('[data-qfavlist]')) { listOpen = 'fav'; el.innerHTML = sheetHtml(); el.scrollTop = 0; return; }
+      const fv = e.target.closest('[data-qfav]');
+      if (fv) { favToggle(+fv.dataset.qfav); el.innerHTML = sheetHtml(); const h = document.getElementById('home-quote'); if (h) h.innerHTML = quoteHtml(); return; }
       if (e.target.closest('[data-qzh]')) { sheetZh = !sheetZh; el.innerHTML = sheetHtml(); return; }
       if (e.target.closest('[data-qsay]')) return speak(QUOTES[sheetIdx].q);
       const sn = e.target.closest('[data-qsent]');
@@ -231,5 +268,8 @@ export function quoteClick(e, box, speak) {
   if (o) return (sheetIdx = +o.dataset.qopen), (listOpen = false), sheet(speak), true;
   if (e.target.closest('[data-qsay]')) return speak(QUOTES[todayIdx(skip)].q), true;
   if (e.target.closest('[data-qnext]')) return skip++, (box.innerHTML = quoteHtml()), true;
+  const fv = e.target.closest('[data-qfav]');
+  if (fv) return favToggle(+fv.dataset.qfav), (box.innerHTML = quoteHtml()), true;
+  if (e.target.closest('[data-qfavlist]')) return (listOpen = 'fav'), sheet(speak), true;
   return false;
 }

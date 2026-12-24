@@ -1090,6 +1090,7 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .qt-words{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px}
 .qt-words span{font-size:13px}
 .qt-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qt-fav.on{color:#b07800;border-color:currentColor}
 .bk-kind{margin:18px 0 8px;font-size:16px}
 .quote-card .qt-en{cursor:pointer}
 .quote-sheet{position:fixed;inset:0;z-index:1000;overflow-y:auto;background:var(--bg, #111);color:inherit;padding:16px 18px calc(24px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
