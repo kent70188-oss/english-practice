@@ -10399,3 +10399,804 @@ syn error
 ant —
 ex Sorry, I made a {mistake} with your order. | 抱歉，我把你的餐點弄錯了。 | 工作：咖啡店
 ex I took your umbrella by {mistake}. | 我不小心拿走了你的傘。 | 日常：道歉
+
+
+@ modern
+deck v7-1
+pos adj.
+uk ˈmɒdn
+us ˈmɑːdərn
+zh 現代的、新式的
+en relating to the present time; using the newest ideas or methods
+pre —
+root mod 尺度
+suf -ern（形容詞）
+ety 經法文來自晚期拉丁文 modernus，源自 modo（剛才、現在）；同源字 mode、model。
+mem modern art＝現代藝術；modern languages＝現代外語（學科名）；modernise＝現代化。
+col modern art | 現代藝術
+col modern technology | 現代科技
+col the modern world | 現代世界
+syn contemporary; up-to-date
+ant ancient; old-fashioned
+ex The apartment has a {modern} kitchen. | 這間公寓有現代化的廚房。 | 生活：看房
+ex She studies {modern} history at uni. | 她在大學念近代史。 | 學習：科系
+
+@ moment
+deck v7-1
+pos n.
+uk ˈməʊmənt
+us ˈmoʊmənt
+zh 片刻、時刻；此刻
+en a very short period of time; a particular point in time
+pre —
+root mov 移動
+suf -ment（名詞）
+ety 經古法文來自拉丁文 momentum（移動、瞬間），源自 movere（移動）；同源字 momentum。
+mem Just a moment.＝等一下；at the moment＝目前；for the moment＝暫時。
+col just a moment | 稍等一下
+col at the moment | 目前、現在
+col the right moment | 恰當的時機
+syn instant; minute
+ant —
+ex He's not here at the {moment}. | 他現在不在。 | 工作：電話
+ex Wait a {moment}, I'll check. | 等一下，我查查看。 | 工作：櫃台
+
+@ money
+deck v7-1
+pos n.
+uk ˈmʌni
+us ˈmʌni
+zh 錢、金錢
+en coins and notes used to buy things
+pre —
+root —
+suf —
+ety 經古法文來自拉丁文 moneta，羅馬女神 Juno Moneta 的神廟是鑄幣廠，所以變成「錢」；同源字 mint（鑄幣）。
+mem 不可數：much money、a lot of money；save money＝存錢；make money＝賺錢。
+col save money | 存錢
+col make money | 賺錢
+col spend money on | 花錢在
+syn cash; funds
+ant —
+ex I'm trying to save {money} for a car. | 我在存錢買車。 | 生活：理財
+ex You'll make good {money} on the farm. | 你在農場可以賺不少錢。 | 工作：打工度假
+
+@ monkey
+deck v7-1
+pos n.
+uk ˈmʌŋki
+us ˈmʌŋki
+zh 猴子；調皮鬼
+en an animal with a long tail that climbs trees; a naughty child
+pre —
+root —
+suf —
+ety 十六世紀出現，可能來自中古低地德語的動物故事角色名 Moneke，來源說法不一。
+mem monkey business＝胡鬧、搞鬼；cheeky monkey＝小調皮（說小孩）。
+col monkey around | 胡鬧
+col monkey business | 搗蛋、不正當的事
+col cheeky monkey | 小調皮
+syn ape; rascal
+ant —
+ex The kids were {monkeying} around in the pool. | 孩子們在泳池裡胡鬧。 | 日常：家庭
+ex We saw {monkeys} at the zoo. | 我們在動物園看到猴子。 | 旅遊：動物園
+
+@ month
+deck v7-1
+pos n.
+uk mʌnθ
+us mʌnθ
+zh 月、一個月
+en one of the twelve periods into which a year is divided
+pre —
+root —
+suf —
+ety 古英文 mōnaþ，跟 moon（月亮）同源，因為一個月大約是月亮繞一圈。
+mem last month＝上個月；a month's notice＝一個月前通知；monthly＝每月的。
+col last month | 上個月
+col once a month | 一個月一次
+col a month's rent | 一個月的房租
+syn —
+ant —
+ex The rent is due at the start of each {month}. | 房租每個月初要付。 | 生活：租屋
+ex I've been in Australia for six {months}. | 我來澳洲六個月了。 | 日常：自我介紹
+
+@ moon
+deck v7-1
+pos n.
+uk muːn
+us muːn
+zh 月亮
+en the round object that shines in the sky at night
+pre —
+root —
+suf —
+ety 古英文 mōna，本土日耳曼字；Monday＝月亮的日子。
+mem full moon＝滿月；over the moon＝高興得不得了；once in a blue moon＝很少。
+col full moon | 滿月
+col over the moon | 非常高興
+col once in a blue moon | 千載難逢
+syn —
+ant sun
+ex There's a full {moon} tonight. | 今晚是滿月。 | 日常：天氣
+ex She was over the {moon} about the job offer. | 她拿到工作機會高興極了。 | 工作：求職
+
+@ more
+deck v7-1
+pos adj./pron./adv.
+uk mɔː
+us mɔːr
+zh 更多的；更
+en a larger amount or number; to a greater degree
+pre —
+root —
+suf —
+ety 古英文 māra，是 much／many 的比較級；最高級 most。
+mem more and more＝越來越；more or less＝差不多；any more＝再也（不）。
+col more and more | 越來越多
+col once more | 再一次
+col no more | 不再
+syn extra; further
+ant less; fewer
+ex Can I have some {more} coffee? | 可以再給我一點咖啡嗎？ | 日常：吃飯
+ex English is getting {more} and more important. | 英文越來越重要。 | 學習：聊天
+
+@ morning
+deck v7-1
+pos n.
+uk ˈmɔːnɪŋ
+us ˈmɔːrnɪŋ
+zh 早上、上午
+en the part of the day from sunrise until noon
+pre —
+root morn 早晨
+suf -ing（名詞）
+ety 中古英文 morwening，由 morn（早晨）加 -ing，仿 evening 構成。
+mem Good morning!；in the morning＝早上；tomorrow morning（不加 in）。
+col in the morning | 在早上
+col tomorrow morning | 明天早上
+col early morning | 清晨
+syn —
+ant evening
+ex I start work at six in the {morning}. | 我早上六點開始上班。 | 工作：排班
+ex Good {morning}! How are you? | 早安！你好嗎？ | 日常：打招呼
+
+@ most
+deck v7-1
+pos adv./pron./adj.
+uk məʊst
+us moʊst
+zh 最多的；大部分；最
+en the largest amount; nearly all; to the greatest degree
+pre —
+root —
+suf —
+ety 古英文 mǣst，是 much／many 的最高級。
+mem most people＝大部分的人；most of the time＝大多時候；make the most of＝充分利用。
+col most of | 大部分的
+col at most | 最多
+col make the most of | 充分利用
+syn majority
+ant least
+ex {Most} shops close at five on Sundays. | 大部分的店星期天五點關門。 | 澳洲：購物
+ex Make the {most} of your time in Australia. | 好好把握在澳洲的時間。 | 日常：鼓勵
+
+@ mother
+deck v7-1
+pos n.
+uk ˈmʌðə
+us ˈmʌðər
+zh 母親
+en a female parent
+pre —
+root —
+suf —
+ety 古英文 mōdor，跟拉丁文 mater、希臘文 mētēr 同源，是印歐語很古老的字。
+mem 口語 mum（英澳）、mom（美）；mother tongue＝母語；Mother's Day＝母親節。
+col mother tongue | 母語
+col single mother | 單親媽媽
+col Mother's Day | 母親節
+syn mum; mom
+ant father
+ex My {mother} calls me every Sunday. | 我媽每個星期天打給我。 | 日常：家人
+ex Chinese is my {mother} tongue. | 中文是我的母語。 | 日常：自我介紹
+
+@ mountain
+deck v7-1
+pos n.
+uk ˈmaʊntən
+us ˈmaʊntn
+zh 山
+en a very high hill
+pre —
+root mont 山
+suf -ain
+ety 經古法文 montaigne 來自拉丁文 mons／montis（山）；同源字 mount、Montana。
+mem mountain range＝山脈；the Blue Mountains＝雪梨附近的藍山；make a mountain out of a molehill＝小題大作。
+col climb a mountain | 爬山
+col mountain range | 山脈
+col mountain bike | 登山車
+syn peak; hill
+ant valley
+ex We went hiking in the Blue {Mountains}. | 我們去藍山健行。 | 澳洲：旅遊
+ex Don't make a {mountain} out of a molehill. | 別小題大作。 | 日常：勸人
+
+@ mouse
+deck v7-1
+pos n.
+uk maʊs
+us maʊs
+zh 老鼠；滑鼠
+en a small animal with a long tail; a device used to move a pointer on a computer
+pre —
+root —
+suf —
+ety 古英文 mūs，本土日耳曼字；複數 mice，滑鼠的複數也可以說 mouses。
+mem mouse 是小老鼠，rat 是大老鼠；computer mouse＝電腦滑鼠。
+col a computer mouse | 電腦滑鼠
+col a field mouse | 田鼠
+col quiet as a mouse | 非常安靜
+syn —
+ant —
+ex I think there's a {mouse} in the kitchen. | 我覺得廚房有老鼠。 | 生活：分租
+ex My {mouse} isn't working. | 我的滑鼠壞了。 | 工作：電腦
+
+@ mouth
+deck v7-1
+pos n./v.
+uk maʊθ
+us maʊθ
+zh 嘴巴；（河）口；用嘴型說
+en the part of the face used for eating and speaking; to form words without sound
+pre —
+root —
+suf —
+ety 古英文 mūþ，本土日耳曼字。
+mem word of mouth＝口耳相傳；mouth-watering＝令人流口水的；river mouth＝河口。
+col open your mouth | 張開嘴
+col word of mouth | 口碑、口耳相傳
+col mouth-watering | 令人垂涎的
+syn —
+ant —
+ex Open your {mouth} and say "ah". | 張開嘴說「啊」。 | 健康：看醫生
+ex I found this job by word of {mouth}. | 我是靠別人介紹找到這份工作的。 | 工作：求職
+
+@ move
+deck v7-1
+pos v./n.
+uk muːv
+us muːv
+zh 移動；搬家；感動
+en to change position; to change where you live; to cause strong feelings
+pre —
+root mov 移動
+suf —
+ety 經古法文來自拉丁文 movere（移動）；同源字 motion、motor、moment。
+mem move house／move out＝搬家；Get a move on!＝快點！；be moved＝被感動。
+col move house | 搬家
+col move in | 搬進來
+col get a move on | 快一點
+syn shift; relocate
+ant stay
+ex I'm {moving} to Melbourne next month. | 我下個月要搬去墨爾本。 | 生活：搬家
+ex Can you {move} your car, please? | 可以請你移一下車嗎？ | 生活：停車
+
+@ movie
+deck v7-1
+pos n.
+uk ˈmuːvi
+us ˈmuːvi
+zh 電影
+en a story shown as moving pictures in a cinema or on TV
+pre —
+root move 移動
+suf -ie（小）
+ety 二十世紀初美國口語，由 moving picture 縮短；英澳也常說 film，去電影院說 go to the cinema／the movies。
+mem watch a movie＝看電影；movie theatre＝電影院；horror movie＝恐怖片。
+col watch a movie | 看電影
+col go to the movies | 去看電影
+col a horror movie | 恐怖片
+syn film
+ant —
+ex Do you want to watch a {movie} tonight? | 你今晚想看電影嗎？ | 日常：邀約
+ex Cheap {movie} tickets are on Tuesdays. | 星期二電影票比較便宜。 | 澳洲：省錢
+
+@ much
+deck v7-1
+pos adj./pron./adv.
+uk mʌtʃ
+us mʌtʃ
+zh 許多的（不可數）；很
+en a large amount; to a great degree
+pre —
+root —
+suf —
+ety 中古英文 muche，源自古英文 micel（大的）。
+mem much＋不可數名詞；How much is it?＝多少錢？；Thanks very much.＝非常謝謝。
+col how much | 多少（錢）
+col too much | 太多
+col thank you very much | 非常謝謝
+syn a lot; greatly
+ant little
+ex How {much} is this jacket? | 這件外套多少錢？ | 購物：問價
+ex I don't have {much} time today. | 我今天時間不多。 | 日常：忙碌
+
+@ mud
+deck v7-1
+pos n.
+uk mʌd
+us mʌd
+zh 泥、泥巴
+en soft wet earth
+pre —
+root —
+suf —
+ety 十四世紀從中古低地德語 mudde 借來。
+mem muddy＝泥濘的；mud cake＝澳洲常見的濃巧克力蛋糕；Here's mud in your eye.＝乾杯（老派）。
+col covered in mud | 滿身是泥
+col mud cake | 濃巧克力蛋糕
+col stuck in the mud | 陷在泥裡
+syn dirt
+ant —
+ex My boots are covered in {mud} after the farm work. | 農場工作完我的靴子滿是泥巴。 | 工作：農場
+ex The car got stuck in the {mud}. | 車子卡在泥巴裡。 | 澳洲：自駕
+
+@ museum
+deck v7-1
+pos n.
+uk mjuˈziːəm
+us mjuˈziːəm
+zh 博物館
+en a building where important objects are kept and shown to the public
+pre —
+root muse 繆思
+suf -um
+ety 經拉丁文來自希臘文 mouseion（繆思女神的殿堂）；同源字 music、amuse。
+mem art museum＝美術館（澳洲多叫 gallery）；museum piece＝老古董。
+col visit a museum | 參觀博物館
+col art museum | 美術館
+col free entry museum | 免費入場的博物館
+syn gallery
+ant —
+ex The {museum} is free on weekdays. | 博物館平日免費。 | 旅遊：景點
+ex We spent the afternoon at the Australian {Museum}. | 我們下午都在澳洲博物館。 | 澳洲：雪梨
+
+@ music
+deck v7-1
+pos n.
+uk ˈmjuːzɪk
+us ˈmjuːzɪk
+zh 音樂
+en sounds arranged in a way that is pleasant to listen to
+pre —
+root mus 繆思
+suf -ic
+ety 經拉丁文來自希臘文 mousikē（繆思的藝術）；同源字 museum、amuse。
+mem listen to music；live music＝現場音樂；face the music＝承擔後果。
+col listen to music | 聽音樂
+col live music | 現場音樂
+col face the music | 面對後果
+syn —
+ant silence
+ex What kind of {music} do you like? | 你喜歡什麼音樂？ | 日常：聊天
+ex There's live {music} every Friday. | 每星期五都有現場音樂。 | 澳洲：酒吧
+
+@ name
+deck v7-1
+pos n./v.
+uk neɪm
+us neɪm
+zh 名字；命名、說出名字
+en the word that someone or something is called; to give a name to
+pre —
+root —
+suf —
+ety 古英文 nama，跟拉丁文 nomen 同源；同源字 noun、nominate。
+mem first name＝名、surname／last name＝姓；name after＝以……命名；You name it.＝應有盡有。
+col first name | 名字
+col full name | 全名
+col name after | 以……命名
+syn title; call
+ant —
+ex Can I get your {name} for the order? | 可以給我你的名字登記點單嗎？ | 澳洲：咖啡店
+ex Please write your full {name} here. | 請在這裡寫全名。 | 生活：填表格
+
+@ national
+deck v7-1
+pos adj./n.
+uk ˈnæʃnəl
+us ˈnæʃnəl
+zh 國家的、全國的；國民
+en relating to a whole country; a citizen of a country
+pre —
+root nat 出生
+suf -al（形容詞）
+ety nation 加 -al；nation 經古法文來自拉丁文 natio（出生、民族），源自 nasci（出生）；同源字 native、nature。
+mem national park＝國家公園；national holiday＝國定假日；a Taiwanese national＝台灣國民。
+col national park | 國家公園
+col national anthem | 國歌
+col public holiday | 國定假日
+syn countrywide
+ant local; international
+ex We camped in a {national} park. | 我們在國家公園露營。 | 澳洲：戶外
+ex Is Australia Day a {national} holiday? | 澳洲國慶日是全國的國定假日嗎？ | 澳洲：文化
+
+@ nature
+deck v7-1
+pos n.
+uk ˈneɪtʃə
+us ˈneɪtʃər
+zh 大自然；本性
+en plants, animals and the world not made by people; the basic character of a person or thing
+pre —
+root nat 出生
+suf -ure（名詞）
+ety 經古法文來自拉丁文 natura（出生、天性），源自 nasci（出生）；同源字 natural、native。
+mem in nature＝在大自然中；by nature＝天性上；human nature＝人性。
+col close to nature | 接近大自然
+col human nature | 人性
+col by nature | 天生地
+syn environment; character
+ant —
+ex I love being out in {nature}. | 我喜歡待在大自然裡。 | 澳洲：戶外
+ex She's shy by {nature}. | 她天生害羞。 | 日常：描述人
+
+@ near
+deck v7-1
+pos prep./adj./adv./v.
+uk nɪə
+us nɪr
+zh 在……附近；近的；接近
+en not far away in distance or time
+pre —
+root —
+suf —
+ety 古英文 nēar，原本是 nigh（近）的比較級，後來本身就變成「近」。
+mem near here＝這附近；in the near future＝不久的將來；nearly＝幾乎。
+col near here | 這附近
+col the nearest | 最近的
+col in the near future | 不久的將來
+syn close to
+ant far
+ex Is there a supermarket {near} here? | 這附近有超市嗎？ | 生活：問路
+ex Where's the {nearest} train station? | 最近的火車站在哪裡？ | 旅遊：問路
+
+@ neck
+deck v7-1
+pos n.
+uk nek
+us nek
+zh 脖子；（衣服）領口
+en the part of the body between the head and shoulders
+pre —
+root —
+suf —
+ety 古英文 hnecca，本土日耳曼字。
+mem a pain in the neck＝很煩的人或事；neck and neck＝不分上下；V-neck＝V 領。
+col a stiff neck | 脖子僵硬
+col a pain in the neck | 很煩的人或事
+col neck and neck | 不相上下
+syn —
+ant —
+ex I slept badly and now I've got a stiff {neck}. | 我沒睡好，現在脖子很僵。 | 健康：不舒服
+ex Doing paperwork is a pain in the {neck}. | 填文件真的很煩。 | 日常：抱怨
+
+@ need
+deck v7-1
+pos v./n.
+uk niːd
+us niːd
+zh 需要；需求
+en to have to have something; something that you must have
+pre —
+root —
+suf —
+ety 古英文 nēodian，本土日耳曼字。
+mem need to＋原形；You don't need to＝你不必；in need＝有困難的。
+col need help | 需要幫忙
+col no need to | 不必
+col in need | 有困難的
+syn require; want
+ant —
+ex Do you {need} any help? | 你需要幫忙嗎？ | 工作：店員
+ex There's no {need} to bring anything. | 什麼都不用帶。 | 日常：邀約
+
+@ net
+deck v7-1
+pos n./v./adj.
+uk net
+us net
+zh 網子；網路；淨額的
+en a material with holes used for catching things; the internet; remaining after costs are taken away
+pre —
+root —
+suf —
+ety 名詞來自古英文 net（網）；「淨額」來自法文 net（乾淨的），兩個不同字。
+mem the Net＝網路；net income／net pay＝淨收入、實領薪水；safety net＝安全網、保障。
+col net pay | 實領薪水
+col fishing net | 漁網
+col safety net | 保障、安全網
+syn web; after tax
+ant gross
+ex My {net} pay is about nine hundred a week. | 我每週實領大約九百元。 | 工作：薪水
+ex Use the {net} to get the leaves out of the pool. | 用網子把泳池裡的葉子撈出來。 | 生活：打掃
+
+@ never
+deck v7-1
+pos adv.
+uk ˈnevə
+us ˈnevər
+zh 從不、永不
+en not at any time
+pre —
+root —
+suf —
+ety 古英文 nǣfre，由 ne（不）＋ǣfre（曾經、總是）合成，所以不拆字根。
+mem never＝not ever；Never mind.＝沒關係；Better late than never.＝晚做總比不做好。
+col never mind | 沒關係
+col never again | 再也不
+col now or never | 機不可失
+syn not ever
+ant always
+ex I've {never} seen a kangaroo in the wild. | 我從沒在野外看過袋鼠。 | 澳洲：聊天
+ex {Never} leave your bag on the beach. | 千萬不要把包包留在海灘上。 | 旅遊：安全
+
+@ new
+deck v7-1
+pos adj.
+uk njuː
+us nuː
+zh 新的；新來的
+en recently made, bought, or started; not known before
+pre —
+root —
+suf —
+ety 古英文 nīwe，跟拉丁文 novus 同源；同源字 novel、renew。
+mem brand new＝全新；new to＝剛接觸；What's new?＝最近怎樣？
+col brand new | 全新的
+col new to | 剛接觸
+col Happy New Year | 新年快樂
+syn fresh; recent
+ant old
+ex I'm {new} here. Where's the staff room? | 我是新來的，員工休息室在哪？ | 工作：第一天
+ex What's {new} with you? | 你最近怎麼樣？ | 日常：打招呼
+
+@ news
+deck v7-1
+pos n.
+uk njuːz
+us nuːz
+zh 新聞；消息
+en information about recent events
+pre —
+root new 新的
+suf -s
+ety 中古英文由 new 的複數形變來，意思是「新的事」；不可數名詞，動詞用單數。
+mem The news is…（單數）；good news＝好消息；watch the news＝看新聞。
+col watch the news | 看新聞
+col good news | 好消息
+col breaking news | 即時新聞
+syn information; report
+ant —
+ex I have some good {news}! I got the job. | 我有好消息！我拿到那份工作了。 | 工作：求職
+ex I usually listen to the {news} on the way to work. | 我通常在上班途中聽新聞。 | 學習：英文
+
+@ newspaper
+deck v7-1
+pos n.
+uk ˈnjuːzpeɪpə
+us ˈnuːzpeɪpər
+zh 報紙
+en a set of printed pages with news, published every day or week
+pre —
+root —
+suf —
+ety 複合字：news＋paper，十七世紀出現，不拆字根。
+mem read the newspaper；local newspaper＝地方報；口語簡稱 paper。
+col read the newspaper | 看報紙
+col a local newspaper | 地方報紙
+col in the newspaper | 在報紙上
+syn paper
+ant —
+ex I saw the job ad in the local {newspaper}. | 我在地方報紙上看到這則徵人廣告。 | 工作：求職
+ex My grandpa still reads the {newspaper} every morning. | 我爺爺每天早上還是會看報紙。 | 日常：家人
+
+@ next
+deck v7-1
+pos adj./adv.
+uk nekst
+us nekst
+zh 下一個的；緊鄰的；接下來
+en coming straight after; nearest in position
+pre —
+root —
+suf —
+ety 古英文 nēhst，是 nēah（近）的最高級，原意「最近的」。
+mem next week（不加 the）；next to＝在旁邊；Who's next?＝下一位？
+col next week | 下週
+col next to | 在……旁邊
+col next time | 下次
+syn following
+ant previous; last
+ex Who's {next}, please? | 下一位是誰？ | 澳洲：排隊
+ex The bank is {next} to the post office. | 銀行在郵局旁邊。 | 旅遊：問路
+
+@ nice
+deck v7-1
+pos adj.
+uk naɪs
+us naɪs
+zh 好的、令人愉快的；親切的
+en pleasant or enjoyable; kind and friendly
+pre —
+root —
+suf —
+ety 經古法文來自拉丁文 nescius（無知的，ne-「不」＋scire「知道」）；中古英文原意「愚蠢的」，幾百年來意思一路變好，現在是「好的」。
+mem Nice to meet you.；have a nice day；Nice one!＝做得好（英澳口語）。
+col nice to meet you | 很高興認識你
+col have a nice day | 祝你有美好的一天
+col nice and warm | 暖暖的很舒服
+syn pleasant; kind
+ant nasty; mean
+ex It's a {nice} day for the beach. | 今天很適合去海灘。 | 澳洲：天氣
+ex That's really {nice} of you. | 你人真好。 | 日常：道謝
+
+@ night
+deck v7-1
+pos n.
+uk naɪt
+us naɪt
+zh 夜晚
+en the time when it is dark, between evening and morning
+pre —
+root —
+suf —
+ety 古英文 niht，跟拉丁文 nox 同源；gh 不發音。
+mem at night＝晚上；last night＝昨晚；Good night.＝晚安（道別用）；night shift＝夜班。
+col at night | 在晚上
+col last night | 昨晚
+col night shift | 夜班
+syn evening
+ant day
+ex I'm working the {night} shift this week. | 我這週上夜班。 | 工作：排班
+ex Don't walk alone in the park at {night}. | 晚上不要一個人在公園走。 | 生活：安全
+
+@ noise
+deck v7-1
+pos n.
+uk nɔɪz
+us nɔɪz
+zh 噪音、聲音
+en a sound, especially one that is loud or unpleasant
+pre —
+root —
+suf —
+ety 經古法文 noise（吵鬧、爭吵）而來，再往前來源不確定，有人說跟拉丁文 nausea 有關，說法不一。
+mem make a noise＝發出聲音；background noise＝背景噪音；noise complaint＝噪音投訴。
+col make a noise | 發出聲音
+col background noise | 背景噪音
+col a strange noise | 奇怪的聲音
+syn sound; racket
+ant silence
+ex Please don't make {noise} after ten p.m. | 晚上十點後請不要製造噪音。 | 生活：分租規定
+ex The car is making a strange {noise}. | 車子發出奇怪的聲音。 | 生活：修車
+
+@ noisy
+deck v7-1
+pos adj.
+uk ˈnɔɪzi
+us ˈnɔɪzi
+zh 吵鬧的
+en making a lot of noise
+pre —
+root noise 噪音
+suf -y（形容詞）
+ety noise 加形容詞字尾 -y。
+mem noisy neighbours＝吵鬧的鄰居；a noisy street＝很吵的街道。
+col noisy neighbours | 吵的鄰居
+col a noisy room | 很吵的房間
+col too noisy | 太吵
+syn loud
+ant quiet
+ex The hostel was too {noisy} to sleep. | 青年旅館太吵睡不著。 | 旅遊：住宿
+ex Our {noisy} neighbours had a party again. | 我們吵鬧的鄰居又開派對了。 | 生活：鄰居
+
+@ noon
+deck v7-1
+pos n.
+uk nuːn
+us nuːn
+zh 中午、正午
+en twelve o'clock in the middle of the day
+pre —
+root non 第九
+suf —
+ety 古英文 nōn，來自拉丁文 nona hora（第九個小時，約下午三點的禱告），後來時間往前移到中午。
+mem at noon＝中午；midday 同義；afternoon＝下午。
+col at noon | 在中午
+col around noon | 中午左右
+col noon to five | 中午到五點
+syn midday
+ant midnight
+ex Check-out is at {noon}. | 退房時間是中午十二點。 | 旅遊：住宿
+ex Let's meet around {noon}. | 我們中午左右見。 | 日常：約時間
+
+@ north
+deck v7-1
+pos n./adj./adv.
+uk nɔːθ
+us nɔːrθ
+zh 北方；北方的；向北
+en the direction on the left when you face the rising sun
+pre —
+root —
+suf —
+ety 古英文 north，本土日耳曼字。
+mem up north＝在北邊；the Northern Territory＝澳洲北領地；north of＝在……以北。
+col up north | 在北部
+col north of | 在……北方
+col the north coast | 北海岸
+syn —
+ant south
+ex We're driving {north} to Queensland. | 我們往北開到昆士蘭。 | 澳洲：自駕
+ex Darwin is in the {north} of Australia. | 達爾文在澳洲北部。 | 澳洲：常識
+
+@ nose
+deck v7-1
+pos n.
+uk nəʊz
+us noʊz
+zh 鼻子
+en the part of the face used for smelling and breathing
+pre —
+root —
+suf —
+ety 古英文 nosu，本土日耳曼字。
+mem blow your nose＝擤鼻涕；runny nose＝流鼻水；under your nose＝就在眼前。
+col blow your nose | 擤鼻涕
+col a runny nose | 流鼻水
+col under your nose | 就在眼前
+syn —
+ant —
+ex I've got a sore throat and a runny {nose}. | 我喉嚨痛又流鼻水。 | 健康：看醫生
+ex My keys were right under my {nose}. | 我的鑰匙就在眼前。 | 日常：找東西
+
+@ note
+deck v7-1
+pos n./v.
+uk nəʊt
+us noʊt
+zh 筆記；便條；紙鈔；注意到
+en a short piece of writing; a piece of paper money; to notice
+pre —
+root not 記號
+suf —
+ety 經古法文來自拉丁文 nota（記號）；同源字 notice、notation。
+mem take notes＝做筆記；a ten-dollar note＝十元紙鈔（美式說 bill）；Please note…＝請注意。
+col take notes | 做筆記
+col leave a note | 留紙條
+col a fifty-dollar note | 五十元紙鈔
+syn message; notice
+ant —
+ex I left a {note} on the fridge for my flatmate. | 我在冰箱上留了紙條給室友。 | 生活：分租
+ex Do you have change for a fifty-dollar {note}? | 你有五十元紙鈔的零錢嗎？ | 澳洲：購物
+
+@ notice
+deck v7-1
+pos v./n.
+uk ˈnəʊtɪs
+us ˈnoʊtɪs
+zh 注意到；通知、告示
+en to see or become aware of something; a written announcement or warning
+pre —
+root not 知道
+suf -ice（名詞）
+ety 經古法文來自拉丁文 notitia（知道、認識），源自 noscere（知道）。
+mem give notice＝提出辭職；two weeks' notice＝兩週前通知；notice board＝布告欄。
+col give notice | 提出離職通知
+col two weeks' notice | 兩週前告知
+col notice board | 布告欄
+syn see; announcement
+ant ignore
+ex Did you {notice} anything strange? | 你有注意到什麼奇怪的地方嗎？ | 日常：詢問
+ex I gave my boss two weeks' {notice}. | 我提前兩週跟老闆說要離職。 | 工作：辭職
