@@ -65,9 +65,10 @@
 
 ```
 cd desktop
-python3 tools/build_web.py ../../ep-web        # 建到倉庫外面的資料夾
+python3 tools/build_web.py ../../ep-web --plain   # 測試用（沒加密），建到倉庫外面的資料夾
 cd ../../ep-web && ln -sfn ../english-practice/data data   # 測試時把資料接上（不要把這個連結複製進倉庫）
-# 把 ep-web 裡 data 以外的檔案複製到倉庫根目錄
+# 上傳：sh desktop/tools/publish.sh <另一個資料夾>（加密、複製到倉庫根目錄、清掉沒加密的檔案），再 commit。
+# **絕對不要把 --plain 建的檔案複製到倉庫根目錄**：使用者設了密碼，這樣做等於把鎖拿掉
 ```
 
 ## 電腦版
@@ -371,3 +372,4 @@ Fanny Hill（John Cleland）、The Romance of Lust（作者不詳）、Laura Mid
 - **排版檢查**：`EP_WEB=… node tests/_layout.mjs [寬度,…] [截圖資料夾]`，每頁和常用內頁 × 亮深色，找左右滑、重疊、太小、切字、字太淡。刪程式碼前後都用 ESLint 的 `no-undef` 檢查一次（曾誤刪同檔案裡還在用的函式）。
 - **每一頁重開就有內容**：`tools/web_snap.js` 包住 `fetch`，清單（節目、影片、書單、單字例句）和最近看的 40 章／逐字稿存在 IndexedDB `ep-snap`，先給快照、背景抓新的，有變發 `ep-data`。新增一打開就要讀的資料檔時，要加進那裡的 LIST／APP。測試 `_tabs.mjs`（模擬手機暫存要 5 秒）。
 - **清單不可以變舊**：`web_snap.js` 背景更新要帶 `x-ep-fresh`，`sw.js` 看到就只給網站上的（不可以用離線檔頂替）；`sw.js` 的 LIST 要跟 `web_snap.js` 一致，才會通知畫面換新。測試 `_bklist.mjs`。
+- **密碼鎖**（2026-12-24 使用者要求：路人不能用、程式不要被抄走）：`tools/web_lock.txt` 是使用者自己在 `data/lock/`（設定密碼頁）產生的鎖，只含公鑰和「用密碼加密的私鑰」，沒有密碼誰也打不開，我們也不行。`lock.py` 上鎖、`web_lock.js` 密碼畫面、`web_sw.js` 的 unseal 解開。每台裝置只輸入一次，更新不用再輸入。換密碼或忘記密碼：使用者重新產生一段，換掉 web_lock.txt 再發布（紀錄不受影響）。測試 `node tests/_lock.mjs <暫存資料夾>`；其他測試都用 `--plain` 的版本。需要 `pip install cryptography`。

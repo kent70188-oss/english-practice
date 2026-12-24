@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-page="__PAGE__">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light dark" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  __HEAD__
+  <title>英文練習</title>
+  <style>
+    :root { --bg: #f3f3f3; --card: #fff; --text: #1b1b1b; --text2: #5f5f5f; --line: #c9c9c9; --accent: #005fb8; --on: #fff; --bad: #b3261e; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #141416; --card: #202022; --text: #f2f2f2; --text2: #b4b4b4; --line: #4a4a4d; --accent: #60cdff; --on: #111; --bad: #ff99a4; } }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); background: var(--bg); color: var(--text); font: 17px/1.7 system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    main { width: 100%; max-width: 420px; }
+    h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; }
+    p { margin: 0 0 16px; color: var(--text2); }
+    form, #done { display: grid; gap: 14px; padding: 20px; border-radius: 20px; background: var(--card); }
+    label.f { display: grid; gap: 6px; font-weight: 600; }
+    input.pw, textarea { width: 100%; min-height: 52px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--text); font: 17px/1.5 inherit; font-family: inherit; }
+    textarea { min-height: 132px; font: 16px/1.5 ui-monospace, monospace; word-break: break-all; resize: none; }
+    label.c { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+    label.c input { width: 22px; height: 22px; accent-color: var(--accent); }
+    button { min-height: 54px; border: 0; border-radius: 14px; background: var(--accent); color: var(--on); font: 700 18px system-ui, sans-serif; }
+    button:disabled { opacity: .55; }
+    :is(input, textarea, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    #msg { min-height: 30px; margin: 14px 4px 0; } #msg.bad { color: var(--bad); }
+    #done p, #done h2 { margin: 0; } #done h2 { font-size: 20px; }
+  </style>
+</head>
+<body><main>__BODY__<p id="msg" role="status" aria-live="polite"></p></main>
+<script src="lock.js"></script></body>
+</html>

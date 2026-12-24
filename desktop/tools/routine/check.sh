@@ -31,13 +31,11 @@ echo "=== 2. 資料完整性 ==="
 python3 $SRC/tools/routine/data_audit.py $REPO/data $REPO
 
 echo "=== 3. 重新建置手機版並測試 ==="
-cd $SRC && python3 tools/build_web.py $WEB > /dev/null && echo "建置 OK"
+cd $SRC && python3 tools/build_web.py $WEB --plain > /dev/null && echo "建置 OK"
 [ -L $WEB/data ] || { rm -rf $WEB/data; ln -s $REPO/data $WEB/data; }
 # 網站上的檔案跟原始碼建出來的一樣嗎（避免有改了沒上傳）
-for f in app.js bridge.js web.js web.css styles.css words.js v7000.js wrong.js ui.js pop.js corpus.js align.js mybooks.js bookfile.js titletabs.js lessons.js wordspace.js index.html; do
-  # bridge.js 裡有建置時間，比對時忽略那一行
-  diff -q <(grep -v "手機版 .* 更新" $WEB/$f) <(grep -v "手機版 .* 更新" $REPO/$f) >/dev/null || echo "  ⚠ 網站上的 $f 跟原始碼不同（要上傳）"
-done
+# 最後一行是內容代號；網站可能是加密的，所以比代號不比檔案
+python3 tools/build_web.py $OUT/dist > /dev/null && [ "$(tail -1 $OUT/dist/sw.js)" = "$(tail -1 $REPO/sw.js)" ] || echo "  ⚠ 網站上的程式跟原始碼不同（要跑 tools/publish.sh 再上傳）"
 cd $SRC/tests
 timeout 1500 node _crawl.mjs > $OUT/crawl.json 2>/dev/null
 [ -s $OUT/crawl.json ] && cat $OUT/crawl.json || echo "  ⚠ 全頁測試沒跑完"

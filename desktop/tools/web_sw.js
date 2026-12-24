@@ -16,7 +16,32 @@ importScripts('sw-shell.js?v=__SHELL__');
 if (self.SHELL?.id !== '__SHELL__') throw new Error('還不是新版 sw-shell.js'); // 網站剛更新、還拿到舊檔：這次不換
 const TYPE = { js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', html: 'text/html', json: 'application/json' };
 const BASE = new URL('./', self.location.href).pathname;
-const shell = (f) => (SHELL.f[f] == null ? null : new Response(SHELL.f[f], { headers: { 'Content-Type': `${TYPE[f.split('.').pop()] || 'text/html'}; charset=utf-8` } }));
+const reply = (body, f) => new Response(body, { headers: { 'Content-Type': `${TYPE[f.split('.').pop()] || 'text/html'}; charset=utf-8` } });
+// ---- 密碼鎖：SHELL.e 是加密過的程式。鑰匙是輸入密碼後（web_lock.js）存在這支裝置的 IndexedDB，沒有鑰匙就只看得到密碼畫面 ----
+const NAMES = new Set(SHELL.n || Object.keys(SHELL.f)), LOCKED = new Set(/*LOCKED*/[]); // LOCKED：另外加密的 json（<檔名>.enc）
+/*INFLATE*/
+const lockKey = () => new Promise((ok) => {
+  const r = indexedDB.open('ep-lock', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('k');
+  r.onerror = () => ok(null);
+  r.onsuccess = () => { const q = r.result.transaction('k', 'readonly').objectStore('k').get('key'); q.onsuccess = () => { ok(q.result || null); r.result.close(); }; q.onerror = () => { ok(null); r.result.close(); }; };
+});
+async function unseal(u) { // 格式見 tools/lock.py
+  const jwk = await lockKey();
+  if (!jwk) throw new Error('還沒輸入密碼');
+  const EC = { name: 'ECDH', namedCurve: 'P-256' }, eph = u.slice(12, 77);
+  const mine = await crypto.subtle.importKey('jwk', jwk, EC, false, ['deriveBits']), other = await crypto.subtle.importKey('raw', eph, EC, false, []);
+  const sec = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: other }, mine, 256)), mix = new Uint8Array(97);
+  mix.set(sec); mix.set(eph, 32);
+  const key = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', mix), 'AES-GCM', false, ['decrypt']);
+  const gz = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(77, 89) }, key, u.slice(89)));
+  if (self.DecompressionStream) return new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  return new TextDecoder().decode(inflate(gz.subarray(10), new DataView(gz.buffer).getUint32(gz.length - 4, true)));
+}
+let opened = SHELL.f ? Promise.resolve(SHELL.f) : null;
+const files = () => (opened ||= unseal(Uint8Array.from(atob(SHELL.e), (c) => c.charCodeAt(0))).then(JSON.parse).catch(() => (opened = null)));
+if (SHELL.e) files(); // 先解好，等一下馬上拿得到
+const shell = async (f) => { const all = NAMES.has(f) && (await files()); return all ? reply(all[f], f) : null; };
 const sha = async (buf) => [...new Uint8Array(await crypto.subtle.digest('SHA-1', buf))].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 10);
 
 // 新版安裝：內容沒變的檔案從手機裡的舊版複製，只下載有變的（以前每次更新都重新下載整包 8 MB）
@@ -55,6 +80,7 @@ self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
 self.addEventListener('message', (e) => {
   if (e.data === 'ep-skip') self.skipWaiting();
   if (e.data === 'ep-ver') e.ports[0]?.postMessage(VER);
+  if (e.data === 'ep-open') e.waitUntil(files().then((f) => e.ports[0]?.postMessage(!!f))); // 密碼畫面問：開得了嗎
   // 新版真的打開了，才刪舊版的檔案
   if (e.data === 'ep-ready' && self.registration.active?.scriptURL && !self.registration.waiting && !self.registration.installing) e.waitUntil((async () => {
     if (!(await (await caches.open(APP)).match('./'))) return;
@@ -93,10 +119,15 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return;
   const isData = /\/data\/|\/english-practice-media\//.test(url.pathname);
   if (!isData) {
-    const now = shell(req.mode === 'navigate' ? './' : url.pathname.slice(BASE.length));
-    if (now) return void e.respondWith(now);
+    const name = req.mode === 'navigate' ? './' : url.pathname.slice(BASE.length);
     // App 本身：直接用手機裡的這一版，打開不用等網路（有新版時 sw.js 會在背景裝好，web.js 再換過去）
     e.respondWith((async () => {
+      const now = await shell(name); // 還沒輸入密碼時是 null：打開頁面會拿到密碼畫面
+      if (now) return now;
+      if (LOCKED.has(name)) {
+        const enc = (await Promise.race([caches.open(APP).then((app) => app.match(name + '.enc')).catch(() => null), new Promise((ok) => setTimeout(ok, 3000))])) || (await fetch(name + '.enc', { cache: 'no-cache' }));
+        return reply(await unseal(new Uint8Array(await enc.arrayBuffer())), name);
+      }
       const find = caches.open(APP).then((app) => (req.mode === 'navigate' ? app.match('./') : app.match(url.origin + url.pathname))).catch(() => null);
       // 手機的儲存空間卡住：最多等 3 秒就改從網站拿，不要一直黑著
       const hit = await Promise.race([find, new Promise((ok) => setTimeout(ok, 3000))]);
@@ -128,7 +159,8 @@ self.addEventListener('fetch', (e) => {
     e.waitUntil(net.catch(() => {}));
     const first = old.then((r) => (r ? r.clone() : answer));
     // 試題清單：首頁要等它才畫得出來，暫存半秒還沒讀到就先用 App 裡附的那份
-    if (SHELL.f[url.pathname.slice(BASE.length)]) return void e.respondWith(Promise.race([first.then((r) => (r.ok ? r : shell(url.pathname.slice(BASE.length)))), new Promise((ok) => setTimeout(() => ok(shell(url.pathname.slice(BASE.length))), 400))]));
+    const name = url.pathname.slice(BASE.length), spare = async () => (await shell(name)) || first;
+    if (NAMES.has(name)) return void e.respondWith(Promise.race([first.then((r) => (r.ok ? r : spare())), new Promise((ok) => setTimeout(() => ok(spare()), 400))]));
     return void e.respondWith(first);
   }
   // 網路很慢：資料等 2 秒還沒來，手機裡存過的先拿出來用

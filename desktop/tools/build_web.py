@@ -1,5 +1,6 @@
 """做手機網頁版：renderer 複製一份，換成網頁版的資料連接（bridge_web.js），加上手機排版。
-用法：python tools/build_web.py <輸出資料夾>（資料 data/ 由 build_web_data.py 另外產生）"""
+用法：python tools/build_web.py <輸出資料夾> [--plain]（資料 data/ 由 build_web_data.py 另外產生）
+有 tools/web_lock.txt（使用者的密碼鎖）時，建出來的程式是加密的，只能拿來上傳；測試用 --plain 建沒上鎖的，絕對不要上傳 --plain 的版本"""
 import json
 import re
 import shutil
@@ -12,6 +13,9 @@ from core.version import VERSION  # noqa: E402
 
 out = Path(sys.argv[1]).resolve()
 out.mkdir(parents=True, exist_ok=True)
+for item in out.iterdir():  # 上次建的（可能是另一種：有鎖／沒鎖）先清掉，data 和其他資料夾不動
+    if item.is_file() and item.suffix in (".js", ".css", ".json", ".enc", ".html"):
+        item.unlink()
 for item in (ROOT / "renderer").iterdir():
     if item.name in ("media",):
         continue
@@ -89,11 +93,13 @@ shutil.copyfile(ROOT / "tools" / "web_offline.js", out / "web_offline.js")
 shutil.copyfile(ROOT / "tools" / "web_snap.js", out / "web_snap.js")
 # 離線：App 本身的所有檔案（data 以外）安裝時就存進手機；檔案內容變了就換新的快取名稱
 import hashlib as _h, json as _j
+import lock as _lk
+_lock, _locked = "" if "--plain" in sys.argv else _lk.lock_text(), []
 _files = sorted(str(p.relative_to(out)).replace("\\", "/") for p in out.rglob("*") if p.is_file() and p.parts[len(out.parts)] not in ("data",) and p.name not in ("sw.js", "sw-shell.js", ".nojekyll") and p.suffix != ".map")
 _files = ["./"] + _files
-# 版本：3.9.第幾版。內容有變才加 1；上一版的號碼記在倉庫根目錄的 bridge.js（重複建置不會一直加）
-_core = _h.sha1(b"".join((out / f).read_bytes() for f in _files[1:])).hexdigest()[:10]
-_old = (ROOT.parent / "bridge.js").read_text("utf-8") if (ROOT.parent / "bridge.js").exists() else ""
+# 版本：3.9.第幾版。內容有變才加 1；上一版的號碼記在倉庫根目錄的 sw.js 最後一行（重複建置不會一直加）
+_core = _h.sha1(b"".join((out / f).read_bytes() for f in _files[1:]) + _lock.encode()).hexdigest()[:10]
+_old = "".join((ROOT.parent / f).read_text("utf-8") for f in ("sw.js", "bridge.js") if (ROOT.parent / f).exists())
 _m = re.search(r"const VERSION = '\d+\.\d+\.(\d+)（手機版 ([^）]*) 更新）'; // (\w{10})", _old)
 _n, _stamp = (int(_m[1]), _m[2]) if _m and _m[3] == _core else ((int(_m[1]) if _m else 132) + 1, stamp)
 _ver = ".".join(VERSION.split(".")[:2]) + f".{_n}"
@@ -101,6 +107,7 @@ _b = (out / "bridge.js").read_text("utf-8")
 assert _b.count("const VERSION = '__VERSION__';") == 1
 (out / "bridge.js").write_text(_b.replace("const VERSION = '__VERSION__';", f"const VERSION = '{_ver}（手機版 {_stamp} 更新）'; // {_core}"), "utf-8")
 _hash = _h.sha1(b"".join((out / f).read_bytes() for f in _files[1:])).hexdigest()[:10]
+_line = re.search(r"const VERSION = '.*", (out / "bridge.js").read_text("utf-8"))[0]
 _files = [[f, _h.sha1((out / ("index.html" if f == "./" else f)).read_bytes()).hexdigest()[:10]] for f in _files]
 # App 的文字檔整包放進 sw-shell.js（背景程式一起讀進記憶體，打開不用等手機的暫存）。大資料、PDF 工具照舊放暫存
 _shell = {f: (out / ("index.html" if f == "./" else f)).read_text("utf-8") for f, _ in _files if f == "./" or ("/" not in f and f.endswith((".js", ".css")))}
@@ -110,8 +117,18 @@ if _cat.exists():
 _body = _j.dumps(_shell, ensure_ascii=False).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 _sid = _h.sha1(_body.encode()).hexdigest()[:10]
 (out / "sw-shell.js").write_text(f'self.SHELL = {{ id: "{_sid}", f: {_body} }};\n', "utf-8")
-_sw = (ROOT / "tools" / "web_sw.js").read_text("utf-8").replace("__BUILD__", _hash).replace("__VER__", _ver).replace("__SHELL__", _sid).replace("/*APP_FILES*/[]", _j.dumps(_files, ensure_ascii=False))
+if _lock:  # 使用者設了密碼：程式加密，網站上只剩密碼畫面
+    _sid, _locked = _lk.lock_dir(out, ROOT.parent, _lock, _body)
+    _files = sorted(str(p.relative_to(out)).replace("\\", "/") for p in out.rglob("*") if p.is_file() and p.parts[len(out.parts)] != "data" and p.name not in ("sw.js", "sw-shell.js", ".nojekyll") and p.suffix != ".map")
+    _files = [[f, _h.sha1((out / ("index.html" if f == "./" else f)).read_bytes()).hexdigest()[:10]] for f in ["./"] + _files]
+    _hash = _h.sha1((_hash + _lock).encode()).hexdigest()[:10]
+_sw = (ROOT / "tools" / "web_sw.js").read_text("utf-8").replace("__BUILD__", _hash).replace("__VER__", _ver).replace("__SHELL__", _sid).replace("/*APP_FILES*/[]", _j.dumps(_files, ensure_ascii=False)).replace("/*LOCKED*/[]", _j.dumps(_locked))
+if _lock:
+    _bw = (ROOT / "tools" / "bridge_web.js").read_text("utf-8")
+    _i = _bw.index("function inflate(")
+    _sw = _sw.replace("/*INFLATE*/", _bw[_i:_bw.index("\n}\n", _i) + 2])
+_sw += f"// {_line}\n"
 (out / "sw.js").write_text(_sw, "utf-8")
 print("離線：App 檔案", len(_files), "個")
-print("版本", _ver)
+print("版本", _ver, "（已上鎖）" if _lock else "（沒上鎖）" if _lk.lock_text() else "")
 print("ok", out)
