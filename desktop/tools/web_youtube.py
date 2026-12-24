@@ -30,9 +30,13 @@ CHANNELS = [
      "伴侶治療師 Esther Perel 的官方頻道：慾望、外遇、長期關係裡的親密感，有真實諮商片段和問答。18 歲以上。"),
     ("yt-sexplanations", "night", "Sexplanations（18+）", "UCkxMlA7rt-mnIc1AjbyAsPw", "中級",
      "臨床性學家 Lindsey Doe 博士的性教育頻道：用科學、直接的方式回答各種性與身體的問題，每支幾分鐘。18 歲以上。"),
+    ("yt-drjess", "night", "Sex with Dr. Jess（18+）", "UCJxRSLUEy_zK0YWaH1iiiUQ", "中級",
+     "加拿大性學家 Jess O'Reilly 博士的頻道：伴侶溝通、性生活、關係建議（頻道 2023 年後沒有新影片，以前的影片都可以看）。18 歲以上。"),
     ("yt-fraser", "night", "Dr. Cheryl Fraser（18+）", "UCxUrfX3mFzjTmu2WtdSOeYw", "中級",
      "加拿大心理學家、性治療師 Cheryl Fraser 博士的頻道：長期伴侶怎麼維持熱情、性慾不合、溝通技巧。18 歲以上。"),
 ]
+# 不放的影片（例如跟未成年有關的主題）
+SKIP_VIDEOS = {'IVUVvlHZT7U'}
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
 UA = {"User-Agent": "Mozilla/5.0 (english-practice; +https://github.com/kent70188-oss/english-practice)", "Accept-Language": "en"}
 
@@ -113,6 +117,7 @@ def main(data):
             if not vids:
                 raise ValueError("頻道沒有影片")
             # 留住以前抓過的影片（RSS 只有最新 15 支），最多 40 支
+            vids = [v for v in vids if v["id"] not in SKIP_VIDEOS]
             seen = {v["id"] for v in vids}
             vids += [v for v in old_ch.get(cid_, {}).get("videos", []) if v["id"] not in seen]
             oldzh = {v["id"]: v.get("zh") for v in old_ch.get(cid_, {}).get("videos", []) if v.get("zh")}
