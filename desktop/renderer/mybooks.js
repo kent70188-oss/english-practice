@@ -9,33 +9,40 @@ let api = null, pdfjs = null;
 export function initMyBooks(a, p) { api = a; pdfjs = p; }
 
 // ---------- IndexedDB ----------
+// iPhone 把 App 放到背景時會切斷資料庫連線，之後用舊連線一定失敗：重新連一次再做。
+// 每件事都包在一個交易裡，失敗就是什麼都沒存，所以重做是安全的
 let dbp = null;
 function db() {
   dbp ||= new Promise((ok, no) => {
     const r = indexedDB.open('ep-mybooks', 1);
     r.onupgradeneeded = () => { r.result.createObjectStore('books', { keyPath: 'id' }); r.result.createObjectStore('ch'); };
-    r.onsuccess = () => ok(r.result);
+    r.onsuccess = () => { r.result.onclose = () => (dbp = null); ok(r.result); };
     r.onerror = () => no(r.error);
+    setTimeout(() => no(new Error('資料庫沒有回應')), 15000);
   });
   return dbp;
 }
-async function tx(store, mode, fn) {
-  const d = await db();
-  return new Promise((ok, no) => {
-    const t = d.transaction(store, mode);
-    const s = t.objectStore(store);
-    const res = fn(s);
-    t.oncomplete = () => ok(res?.result ?? res);
-    t.onerror = () => no(t.error);
-  });
+async function withDb(fn) {
+  try { return await fn(await db()); } catch (e) {
+    if (e?.name === 'QuotaExceededError') throw e;
+    dbp?.then((d) => d.close(), () => {});
+    dbp = null;
+    await new Promise((r) => setTimeout(r, 300));
+    try { return await fn(await db()); } catch (e2) { dbp = null; throw e2; }
+  }
 }
+const tx = (store, mode, fn) => withDb((d) => new Promise((ok, no) => {
+  const t = d.transaction(store, mode), res = fn(t.objectStore(store));
+  t.oncomplete = () => ok(res?.result ?? res);
+  t.onerror = t.onabort = () => no(t.error || new Error('資料庫連線中斷'));
+}));
 const idbAll = () => tx('books', 'readonly', (s) => s.getAll());
 const idbPutBook = (b) => tx('books', 'readwrite', (s) => s.put(b));
 const idbGetCh = (k) => tx('ch', 'readonly', (s) => s.get(k));
 
 // 讀出來、改、存回去放在同一個交易：背景翻譯和自己改的翻譯不會互相蓋掉；已經刪掉的書也不會又存回來
 function modify(store, k, fn) {
-  return db().then((d) => new Promise((ok, no) => {
+  return withDb((d) => new Promise((ok, no) => {
     const t = d.transaction(store, 'readwrite'), s = t.objectStore(store), r = s.get(k);
     let out;
     r.onsuccess = () => {
@@ -54,9 +61,9 @@ export const isMy = (id) => typeof id === 'string' && id.startsWith('my-');
 // 以前匯入的書：表格、註腳的數字被當成章，自動併回去（翻譯、校正、讀到哪裡都保留）。每本只做一次
 const SPLIT = 1;
 async function fixSplit(id) {
-  const d = await db();
   let map = null;
-  await new Promise((ok, no) => {
+  await withDb((d) => new Promise((ok, no) => {
+    map = null;
     const t = d.transaction(['books', 'ch'], 'readwrite'), B = t.objectStore('books'), C = t.objectStore('ch'), r = B.get(id);
     r.onsuccess = () => {
       const b = r.result;
@@ -78,7 +85,7 @@ async function fixSplit(id) {
       b.chapters.forEach((c, i) => { C.get(`${id}/${c.n}`).onsuccess = (e) => { got[i] = e.target.result; if (!--left) done(); }; });
     };
     t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error);
-  });
+  }));
   if (!map) return;
   remapSeen(`bk:${id}:`, map);
   try {
@@ -102,7 +109,7 @@ const fixAll = () => (fixing ||= (async () => {
       await modify('books', b.id, (x) => { x.sig = sigOf(chs); });
     } catch {}
   }
-})().catch(() => {}));
+})().catch(() => { fixing = null; }));
 // 重複匯入的書：[[要留的, 重複的…], …]。留最近在讀的，其次翻得多的
 const posAll = () => { try { return JSON.parse(localStorage.getItem('ep-books') || '{}'); } catch { return {}; } };
 export function dupeBooks() {
@@ -144,12 +151,24 @@ export async function mergeDupes() {
   }
   return n;
 }
-let CACHE = null;
-export async function listMy() {
+let CACHE = null, failed = false;
+// 讀不到（資料庫連線斷了）跟「沒有書」不一樣：保留上次的書單，畫面上會說明；must：備份、匯入時一定要讀得到，不然會存成沒有書
+export async function listMy(must) {
   await fixAll();
-  try { CACHE = (await idbAll()).sort((a, b) => (b.added || 0) - (a.added || 0)); } catch { CACHE = []; }
-  return CACHE;
+  try { CACHE = (await idbAll()).sort((a, b) => (b.added || 0) - (a.added || 0)); failed = false; } catch {
+    failed = true;
+    if (must) throw new Error('暫時讀不到你匯入的書，請把 App 關掉再打開一次');
+  }
+  return CACHE || [];
 }
+export const myFailed = () => failed;
+// 打開 App、切回 App 時重新讀一次，有變就更新畫面
+export async function syncMy() {
+  const was = CACHE && !failed ? CACHE.map((b) => b.id).join() : null;
+  await listMy();
+  if (failed || (was ?? '') !== CACHE.map((b) => b.id).join()) fire();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && CACHE) syncMy(); });
 export const myCached = () => CACHE || [];
 export async function getMyChapter(id, n) {
   const c = await idbGetCh(`${id}/${n}`);
@@ -168,12 +187,12 @@ export async function deleteMy(id) {
 // 每本 { b: 書的資料, ch: [每一章] }；備份檔和雲端備份共用（tools/web.js、cloud.js）
 export async function dumpBooks() {
   const out = [];
-  for (const b of await listMy()) out.push({ b, ch: await Promise.all(b.chapters.map((c) => idbGetCh(`${b.id}/${c.n}`))) });
+  for (const b of await listMy(true)) out.push({ b, ch: await Promise.all(b.chapters.map((c) => idbGetCh(`${b.id}/${c.n}`))) });
   return out.filter((x) => x.ch.length && x.ch.every((c) => Array.isArray(c?.lines)));
 }
 // 還原：手機上沒有的書加回來；已經有的只補上還沒翻的句子和校正，不會被比較舊的備份蓋掉。回傳加回來幾本
 export async function restoreBooks(list) {
-  const str = (x) => (typeof x === 'string' ? x : ''), have = new Map((await listMy()).map((b) => [b.id, b]));
+  const str = (x) => (typeof x === 'string' ? x : ''), have = new Map((await listMy(true)).map((b) => [b.id, b]));
   let n = 0;
   for (const x of Array.isArray(list) ? list : []) {
     const b = x?.b;
@@ -222,7 +241,7 @@ export async function importFile(file, onStep = () => {}) {
   again = false;
   if (/\.json$/i.test(file.name)) return importTranslated(file);
   const { title, author, chapters: out, words } = await readBook(file, { pdfjs: /\.pdf$/i.test(file.name) ? await pdfjs?.() : null, onStep });
-  const chs = regroup(out, title)?.chapters || out, sig = sigOf(chs), had = sig && (await listMy()).find((b) => b.sig === sig);
+  const chs = regroup(out, title)?.chapters || out, sig = sigOf(chs), had = sig && (await listMy(true)).find((b) => b.sig === sig);
   if (had) { again = true; return had.id; } // 已經有這本了：不再存一份
   const id = 'my-' + Date.now().toString(36);
   onStep('存進這台裝置…');

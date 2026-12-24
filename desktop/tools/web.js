@@ -55,6 +55,9 @@ fab.innerHTML = '<span>☰</span>選單';
 document.body.append(fab);
 const showNav = (show) => document.body.classList.toggle('nav-hidden', !show && mobile());
 fab.onclick = () => showNav(true);
+// 閱讀全螢幕時最上面那一條浮在文章上（收起、出現時文章不會跳動），所以要知道它多高
+const appbar = $('.appbar');
+if (appbar && window.ResizeObserver) new ResizeObserver(() => document.body.style.setProperty('--appbar-h', `${appbar.offsetHeight}px`)).observe(appbar);
 const lastY = new WeakMap();
 let byHand = false; // 手指滑的才收起選單；按按鈕後程式自己捲動（例如點教學分類）不收
 for (const t of ['touchstart', 'wheel']) document.addEventListener(t, () => (byHand = true), { capture: true, passive: true });

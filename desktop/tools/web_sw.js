@@ -27,7 +27,7 @@ const lockKey = () => new Promise((ok) => {
   r.onsuccess = () => { const q = r.result.transaction('k', 'readonly').objectStore('k').get('key'); q.onsuccess = () => { ok(q.result || null); r.result.close(); }; q.onerror = () => { ok(null); r.result.close(); }; };
 });
 async function unseal(u) { // 格式見 tools/lock.py
-  const jwk = await lockKey();
+  const jwk = (await lockKey()) || (await new Promise((r) => setTimeout(r, 300)), await lockKey()); // 剛切回來時資料庫偶爾讀不到，再試一次
   if (!jwk) throw new Error('還沒輸入密碼');
   const EC = { name: 'ECDH', namedCurve: 'P-256' }, eph = u.slice(12, 77);
   const mine = await crypto.subtle.importKey('jwk', jwk, EC, false, ['deriveBits']), other = await crypto.subtle.importKey('raw', eph, EC, false, []);

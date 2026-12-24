@@ -10,12 +10,12 @@ const db = () => (dbWait ||= new Promise((ok) => {
   try {
     const r = indexedDB.open('ep-snap', 1);
     r.onupgradeneeded = () => r.result.createObjectStore('s');
-    r.onsuccess = () => ok(r.result);
-    r.onerror = r.onblocked = () => ok(null);
+    r.onsuccess = () => { r.result.onclose = () => (dbWait = null); ok(r.result); };
+    r.onerror = r.onblocked = () => { dbWait = null; ok(null); };
   } catch { ok(null); }
 }));
 const req = (mode, f) => db().then((d) => d && new Promise((ok) => {
-  try { const q = f(d.transaction('s', mode).objectStore('s')); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); } catch { ok(null); }
+  try { const q = f(d.transaction('s', mode).objectStore('s')); q.onsuccess = () => ok(q.result); q.onerror = () => { dbWait = null; ok(null); }; } catch { dbWait = null; ok(null); } // iPhone 切到背景會斷線：下次重新連
 }));
 const load = (k) => req('readonly', (s) => s.get(k));
 const same = (a, b) => { if (a?.byteLength !== b.byteLength) return false; const x = new Uint8Array(a), y = new Uint8Array(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return false; return true; };

@@ -1,4 +1,5 @@
 import { makeCloud } from './cloud.js';
+import { extraBreaks, cnQuotes } from './paras.js';
 import { pdfjsLib, needPdf } from './pdf.js';
 import { ready } from './bridge.js';
 import {
@@ -34,7 +35,7 @@ import './pop.js';
 import { loadCorpus, scanAll } from './corpus.js';
 import { weekReport } from './v7000.js';
 import { renderSpace, homeNewsCard, wsToday, wsStart } from './wordspace.js';
-import { initMyBooks, isMy, listMy, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate, translateFirst, redoChapter, bookNames, saveNames, exportBook, renameMy, focusBook, myState, retryNow, dupeBooks, mergeDupes, wasDup } from './mybooks.js';
+import { initMyBooks, isMy, listMy, syncMy, myFailed, myCached, getMyChapter, deleteMy, importFile, translateLoop, loadFixes, fixOf, saveLine, retranslate, translateFirst, redoChapter, bookNames, saveNames, exportBook, renameMy, focusBook, myState, retryNow, dupeBooks, mergeDupes, wasDup } from './mybooks.js';
 
 const PDF_OPTS = {
   cMapUrl: new URL('./vendor/pdfjs/cmaps/', location.href).href,
@@ -1231,7 +1232,7 @@ async function renderBooks(box, chips) {
   const pos = bookPos();
   let html;
   if (!BK.book) {
-    html = BK.err ? `<p class="muted">${esc(BK.err)}</p>` : bkDupeHtml() + bkListHtml(books);
+    html = BK.err ? `<p class="muted">${esc(BK.err)}</p>` : (myFailed() ? '<div class="bk-prog"><p>你自己上傳的書暫時讀不到，書還在這支手機裡，沒有被刪掉。</p><button class="btn primary" data-bkagain>再讀一次</button></div>' : '') + bkDupeHtml() + bkListHtml(books);
   } else if (!BK.ch) {
     const b = BK.book;
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkback>← 書目</button></div>
@@ -1248,13 +1249,14 @@ async function renderBooks(box, chips) {
       <div class="vid-eps">${b.chapters.map((c) => `<button class="vid-ep${isSeen(`bk:${b.id}:${c.n}`) ? ' seen' : ''}" data-bkch="${c.n}"><span class="vid-play">${isSeen(`bk:${b.id}:${c.n}`) ? '✓' : c.n}</span><span><b>${esc(c.title)}</b>${c.zh_title ? `<small>${esc(c.zh_title)}</small>` : ''}<small>${c.orig ? `中文原文 ${c.lines} 句　英譯準備中` : `約 ${c.words} 字　<span data-zhst>${chZhTxt(c)}</span>`}</small></span></button>`).join('')}</div>`;
   } else {
     const b = BK.book, c = BK.ch, d = BK.data;
+    const cuts = d?.lines ? extraBreaks(d.lines) : null;
     const body = !d ? '<p class="muted">載入章節中…</p>' : d.error ? `<p class="muted">${esc(d.error)}</p>`
-      : d.lines.map((l, i) => !l.en ? `<span class="rd-s rd-cn" data-bs="${i}">${esc(l.zh)}</span>${l.para ? '<span class="rd-pb"></span>' : ''}` : `<span class="rd-s" data-bs="${i}">${esc(l.en)} </span>${BK.open[i] ? bkZhHtml(l, i) : ''}${l.para ? '<span class="rd-pb"></span>' : ''}`).join('');
+      : d.lines.map((l, i) => !l.en ? `<span class="rd-s rd-cn" data-bs="${i}">${esc(cnQuotes(l.zh))}</span>${l.para || cuts.has(i) ? '<span class="rd-pb"></span>' : ''}` : `<span class="rd-s" data-bs="${i}">${esc(l.en)} </span>${BK.open[i] ? bkZhHtml(l, i) : ''}${l.para || cuts.has(i) ? '<span class="rd-pb"></span>' : ''}`).join('');
     const prev = b.chapters.find((x) => x.n === c.n - 1), next = b.chapters.find((x) => x.n === c.n + 1);
     html = `<div class="ls-top"><button class="btn subtle bk-back" data-bkhome>← 書目</button><button class="btn subtle bk-back" data-bkback>章節目錄</button></div>
       ${bkChapterPick(b, c.n)}
       <article class="rd-art"><h2>${esc(c.title)}</h2>${c.zh_title ? `<p class="muted">${esc(c.zh_title)}</p>` : ''}
-      <div class="rd-bar"><div class="vid-ctl">${rdFullBtns('data-bkback')}${rdZhBtn('data-bkzh', BK.allZh)}${b.my ? rdBtn('data-bkredo', 'refresh', '重翻這章') : ''}<button class="rd-tool play" data-bkread>${rdSay(BK.reading)}</button></div></div>
+      <div class="rd-bar"><div class="vid-ctl">${rdFullBtns('data-bkback')}${d?.orig ? '' : rdZhBtn('data-bkzh', BK.allZh)}${b.my ? rdBtn('data-bkredo', 'refresh', '重翻這章') : ''}${d?.orig ? '' : `<button class="rd-tool play" data-bkread>${rdSay(BK.reading)}</button>`}</div></div>
       ${d?.cast?.length ? `<details class="rd-cast" open><summary>本段人物</summary><ul>${d.cast.map((p) => `<li><b>${esc(p.zh)}</b><span lang="en">${esc(p.en)}</span>${p.note ? `<small>${esc(p.note)}</small>` : ''}</li>`).join('')}</ul></details>` : ''}
       ${d?.orig ? '<div class="infobar"><span class="ic">ℹ️</span>這一回還沒英譯，先放中文原文；App 自譯翻好這一回，就會自動換成中英對照。</div>' : ''}
       <div class="rd-text">${body}</div>
@@ -1395,6 +1397,7 @@ async function bookClick(e) {
   const card = e.target.closest('[data-bk]');
   if (card) { BK.book = [...myCached(), ...(BK.idx?.books || [])].find((b) => b.id === card.dataset.bk); BK.ch = null; renderRead(); return bkTop(); }
   if (e.target.closest('[data-rdfull]')) { try { localStorage.setItem('ep-rd-full', rdFullPref() ? '0' : '1'); } catch {} renderRead(); return; }
+  if (e.target.closest('[data-bkagain]')) { await syncMy(); renderRead(); return; }
   if (e.target.closest('[data-bkfav]')) { bkFavToggle(BK.book.id); renderRead(); return; }
   const gb = e.target.closest('[data-bkgroup]');
   if (gb) { bkSetFilt({ group: gb.dataset.bkgroup, kind: '' }); renderRead(); return; }
@@ -4016,7 +4019,7 @@ document.addEventListener('keydown', (e) => {
   fillIcons();
   api = ctx.api = await ready;
   initMyBooks(api, needPdf);
-  listMy().then(() => { loadFixes(); setTimeout(translateLoop, 8000); }).catch(() => {});
+  syncMy().then(() => { loadFixes(); setTimeout(translateLoop, 8000); }).catch(() => {});
   initDeskCloud();
   api.onProgress(setStatus);
   [state.catalog, state.history, state.settings, state.allProgress, state.book, state.vocab] = await Promise.all([

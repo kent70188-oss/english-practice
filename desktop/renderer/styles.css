@@ -934,7 +934,7 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .rd-bar { position: sticky; top: 0; z-index: 2; background: var(--card); padding: 6px 0 8px; border-bottom: 1px solid var(--stroke); margin-bottom: 10px; }
 .rd-bar audio { width: 100%; }
 .rd-text { font-size: 17px; line-height: 1.6; }
-.rd-pb { display: block; height: 0.5em; }  /* 段落間距（原本是兩個空行，太寬） */
+.rd-pb { display: block; height: 0.8em; }  /* 段落間距（原本是兩個空行，太寬） */
 .rd-s { cursor: pointer; border-radius: 4px; transition: background 0.2s; }
 .rd-s.on { background: color-mix(in srgb, var(--accent) 26%, transparent); }
 .rd-zh { display: block; font-size: 15px; line-height: 1.5; color: var(--muted); margin: 1px 0 5px; padding-left: 10px; border-left: 3px solid var(--accent); }
@@ -1645,6 +1645,9 @@ body { font: 16px/1.7 var(--font); letter-spacing: .01em; }
 .upd-card li:first-child { border-top: 0; }
 .upd-card li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .upd-card li small { flex: none; }
+.upd-card .upd-t:not(.all) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.upd-card li.long { flex-wrap: wrap; cursor: pointer; row-gap: 0; }
+.upd-more { flex: 0 0 100%; min-height: 44px; margin-bottom: -10px; padding: 0; border: 0; background: none; color: var(--accent); font: 600 15px var(--font); text-align: left; cursor: pointer; }
 .upd-card i { margin-right: 6px; padding: 1px 7px; border-radius: 99px; background: #d92d20; color: #fff; font: 700 12px/18px var(--font); }
 .upd-btn { min-height: 44px; margin-top: 4px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--card2); color: var(--accent); font: 600 16px var(--font); cursor: pointer; }
 .cat-bar { background: var(--ring-track); }
