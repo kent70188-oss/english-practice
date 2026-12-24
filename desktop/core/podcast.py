@@ -75,7 +75,6 @@ FEEDS = [
     {"id": "bbc-easy", "group": "bbc", "name": "BBC Learning Easy English（短、簡單）", "level": "初級", "url": "itunes-search:Learning Easy English BBC|easy english"},
     {"id": "night-emily", "group": "night", "name": "Sex With Emily（性學家 Emily Morse 回答聽眾的性與感情問題）", "level": "18+", "url": "itunes-search:Sex With Emily|sex with emily"},
     {"id": "night-lehmiller", "group": "night", "name": "Sex and Psychology Podcast（金賽研究所學者 Justin Lehmiller，用研究談性）", "level": "18+", "url": "itunes-search:Sex and Psychology Podcast Justin Lehmiller|sex and psychology"},
-    {"id": "night-savage", "group": "night", "name": "Savage Lovecast（Dan Savage 的老牌性與感情 call-in 節目）", "level": "18+", "url": "itunes-search:Savage Lovecast Dan Savage|savage lovecast"},
     {"id": "night-perel", "group": "night", "name": "Where Should We Begin?（伴侶治療師 Esther Perel 的真實諮商錄音）", "level": "18+", "url": "itunes-search:Where Should We Begin Esther Perel|where should we begin"},
     {"id": "night-laidbare", "group": "night", "name": "Laid Bare（英國主持人 Oloni 聊性與感情，英式口語）", "level": "18+", "url": "itunes-search:Laid Bare Oloni|laid bare"},
     {"id": "night-multiamory", "group": "night", "name": "Multiamory（現代關係：約會、溝通、開放式關係，聽眾問答）", "level": "母語", "url": "itunes-search:Multiamory Rethinking Modern Relationships|multiamory"},
