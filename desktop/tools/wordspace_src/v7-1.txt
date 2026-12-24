@@ -14405,3 +14405,804 @@ syn brief; small
 ant long; tall
 ex "Arvo" is {short} for afternoon. | Arvo 是 afternoon 的簡稱。 | 澳洲：俚語
 ex Sorry for the {short} notice. | 抱歉這麼臨時才通知。 | 工作：email
+
+
+@ shorts
+deck v7-1
+pos n.
+uk ʃɔːts
+us ʃɔːrts
+zh 短褲
+en short trousers that end above the knee
+pre —
+root short 短的
+suf -s（複數）
+ety short 加 -s，跟 trousers 一樣永遠用複數。
+mem a pair of shorts＝一件短褲；board shorts＝海灘褲（澳洲）；footy shorts＝運動短褲。
+col a pair of shorts | 一件短褲
+col board shorts | 海灘褲
+col wear shorts | 穿短褲
+syn —
+ant trousers
+ex It's too hot for jeans—I'm wearing {shorts}. | 太熱了穿不了牛仔褲，我穿短褲。 | 日常：天氣
+ex Grab your board {shorts}, we're going surfing. | 帶你的海灘褲，我們要去衝浪。 | 澳洲：海邊
+
+@ shoulder
+deck v7-1
+pos n./v.
+uk ˈʃəʊldə
+us ˈʃoʊldər
+zh 肩膀；承擔
+en the part of the body between the neck and the arm; to accept a responsibility
+pre —
+root —
+suf —
+ety 古英文 sculdor，本土日耳曼字。
+mem shoulder to cry on＝可以哭訴的人；give the cold shoulder＝冷淡對待；shoulder the cost＝負擔費用。
+col shoulder pain | 肩膀痛
+col cold shoulder | 冷落
+col shoulder the blame | 承擔責任
+syn —
+ant —
+ex I hurt my {shoulder} lifting boxes. | 我搬箱子傷到肩膀。 | 工作：倉庫
+ex She gave me the cold {shoulder} all day. | 她整天都對我很冷淡。 | 日常：人際
+
+@ shout
+deck v7-1
+pos v./n.
+uk ʃaʊt
+us ʃaʊt
+zh 大叫；（澳洲口語）請客
+en to say something very loudly; (Australian) to buy something for someone
+pre —
+root —
+suf —
+ety 中古英文 shoute，來源不確定，可能跟 shoot 有關。澳洲說 It's my shout＝這次我請。
+mem shout at＝對……吼；It's my shout＝我請客；shout someone a coffee＝請某人喝咖啡。
+col shout at | 對……大叫
+col my shout | 我請
+col shout a drink | 請喝一杯
+syn yell; treat
+ant whisper
+ex Don't {shout} at me—I can hear you. | 別對我吼，我聽得到。 | 日常：吵架
+ex Put your wallet away, it's my {shout}. | 把錢包收起來，這次我請。 | 澳洲：口語
+
+@ show
+deck v7-1
+pos v./n.
+uk ʃəʊ
+us ʃoʊ
+zh 給……看；顯示；節目；展覽
+en to let someone see something; to explain; a TV programme or performance
+pre —
+root —
+suf —
+ety 古英文 scēawian（看），後來變成「讓人看」；三態 show, showed, shown。
+mem show someone around＝帶某人參觀；show up＝出現；TV show＝電視節目。
+col show around | 帶人參觀
+col show up | 出現
+col TV show | 電視節目
+syn display; programme
+ant hide
+ex Can you {show} me how to use the coffee machine? | 可以教我怎麼用咖啡機嗎？ | 工作：打工
+ex He didn't {show} up for his shift. | 他沒來上班。 | 工作：排班
+
+@ shower
+deck v7-1
+pos n./v.
+uk ˈʃaʊə
+us ˈʃaʊər
+zh 淋浴；陣雨；淋浴設備
+en washing your body under running water; a short period of rain
+pre —
+root —
+suf -er
+ety 古英文 scūr（陣雨），本土日耳曼字；淋浴的意思從「像雨一樣淋下」來。
+mem have a shower＝洗澡（澳洲人多半淋浴）；four-minute shower＝四分鐘淋浴（省水宣導）；scattered showers＝零星陣雨。
+col have a shower | 洗澡
+col scattered showers | 零星陣雨
+col shower head | 蓮蓬頭
+syn rain; wash
+ant —
+ex Please keep your {shower} under five minutes. | 洗澡請在五分鐘內。 | 生活：分租
+ex There'll be a few {showers} this afternoon. | 今天下午會有幾場陣雨。 | 日常：天氣
+
+@ sick
+deck v7-1
+pos adj.
+uk sɪk
+us sɪk
+zh 生病的；想吐的；（澳洲口語）超棒的
+en ill; wanting to vomit; (slang) very good
+pre —
+root —
+suf —
+ety 古英文 sēoc，本土日耳曼字。年輕人說 That's sick! 是「超酷」。
+mem call in sick＝請病假；sick leave＝病假；sick of＝受夠了。
+col call in sick | 打電話請病假
+col sick leave | 病假
+col sick of | 受夠了
+syn ill; unwell
+ant healthy
+ex I need to call in {sick} today. | 我今天要請病假。 | 工作：請假
+ex That wave was {sick}! | 那道浪超讚！ | 澳洲：衝浪
+
+@ side
+deck v7-1
+pos n.
+uk saɪd
+us saɪd
+zh 邊；側面；一方
+en a part to the left or right; one of two opposing groups
+pre —
+root —
+suf —
+ety 古英文 sīde，本土日耳曼字。
+mem on the other side＝在另一邊；side by side＝並肩；on my side＝站在我這邊；side effect＝副作用。
+col on the left side | 在左邊
+col side effect | 副作用
+col take sides | 選邊站
+syn edge; team
+ant —
+ex The café is on the other {side} of the road. | 咖啡店在馬路對面。 | 生活：問路
+ex Are there any {side} effects? | 有任何副作用嗎？ | 健康：藥局
+
+@ sight
+deck v7-1
+pos n.
+uk saɪt
+us saɪt
+zh 視力；景象；名勝
+en the ability to see; something you see; famous places
+pre —
+root —
+suf -t（名詞）
+ety 古英文 gesiht，跟 see 同源。
+mem see the sights＝觀光；out of sight＝看不見；at first sight＝第一眼。
+col see the sights | 觀光
+col out of sight | 看不見
+col love at first sight | 一見鍾情
+syn vision; view
+ant —
+ex We spent the day seeing the {sights} in Sydney. | 我們花一天在雪梨觀光。 | 旅遊：雪梨
+ex Keep your bag in {sight} at all times. | 隨時注意你的包包。 | 生活：安全
+
+@ sign
+deck v7-1
+pos n./v.
+uk saɪn
+us saɪn
+zh 標誌；跡象；簽名
+en a notice giving information; something that shows something is happening; to write your name
+pre —
+root sign 記號
+suf —
+ety 經古法文 signe 來自拉丁文 signum（記號）；同源字 signal、signature。g 不發音。
+mem sign up＝報名；sign here＝在這裡簽名；a good sign＝好兆頭。
+col sign a contract | 簽合約
+col sign up for | 報名
+col road sign | 路標
+syn notice; signal
+ant —
+ex Please {sign} here and here. | 請在這裡和這裡簽名。 | 工作：入職
+ex The {sign} says no parking after 4 p.m. | 標示寫著下午四點後禁止停車。 | 澳洲：開車
+
+@ simple
+deck v7-1
+pos adj.
+uk ˈsɪmpl
+us ˈsɪmpl
+zh 簡單的；樸素的
+en easy to understand or do; plain
+pre —
+root simpl 單一
+suf —
+ety 經古法文來自拉丁文 simplex（單一的）；同源字 simplify。
+mem keep it simple＝保持簡單；simple as that＝就這麼簡單；simply＝只是、簡直。
+col keep it simple | 簡單就好
+col simple question | 簡單問題
+col simple life | 簡樸生活
+syn easy; plain
+ant complicated
+ex The instructions are pretty {simple}. | 說明很簡單。 | 日常：組裝
+ex I like a {simple} life by the beach. | 我喜歡在海邊過簡單的生活。 | 日常：聊天
+
+@ since
+deck v7-1
+pos conj./prep./adv.
+uk sɪns
+us sɪns
+zh 自從；既然
+en from a time in the past until now; because
+pre —
+root —
+suf —
+ety 中古英文 sithens，來自古英文 siþþan（之後）。表示時間常配現在完成式。
+mem since then＝從那時起；ever since＝自從……一直；since you're here＝既然你在這裡。
+col since then | 從那時起
+col ever since | 自從……一直
+col since last year | 從去年開始
+syn because
+ant —
+ex I've lived in Melbourne {since} March. | 我從三月開始住在墨爾本。 | 日常：自我介紹
+ex {Since} you're free, can you help me move? | 既然你有空，可以幫我搬家嗎？ | 日常：請求
+
+@ sing
+deck v7-1
+pos v.
+uk sɪŋ
+us sɪŋ
+zh 唱歌
+en to make music with your voice
+pre —
+root —
+suf —
+ety 古英文 singan，本土日耳曼字；三態 sing, sang, sung。
+mem sing along＝跟著唱；sing karaoke＝唱卡拉 OK；sing someone's praises＝大力稱讚。
+col sing a song | 唱歌
+col sing along | 跟著唱
+col sing karaoke | 唱卡拉OK
+syn —
+ant —
+ex Everyone {sang} along at the concert. | 演唱會上大家都跟著唱。 | 日常：娛樂
+ex Let's {sing} karaoke on Friday night. | 我們星期五晚上去唱卡拉 OK 吧。 | 日常：邀約
+
+@ singer
+deck v7-1
+pos n.
+uk ˈsɪŋə
+us ˈsɪŋər
+zh 歌手
+en a person who sings
+pre —
+root sing 唱
+suf -er（人）
+ety sing 加 -er，注意 ng 不發 g 的音。
+mem lead singer＝主唱；a famous singer＝知名歌手。
+col lead singer | 主唱
+col pop singer | 流行歌手
+col favourite singer | 最喜歡的歌手
+syn vocalist
+ant —
+ex Who's your favourite {singer}? | 你最喜歡的歌手是誰？ | 日常：聊天
+ex The band's lead {singer} is from Perth. | 這個樂團的主唱來自伯斯。 | 日常：音樂
+
+@ sir
+deck v7-1
+pos n.
+uk sɜː
+us sɝː
+zh 先生（尊稱）
+en a polite way to address a man you don't know, or a customer
+pre —
+root —
+suf —
+ety 中古英文由 sire 縮短，經古法文來自拉丁文 senior（年長者）；同源字 senior、sire。
+mem 澳洲日常比較少說 sir，服務業會用；Dear Sir or Madam＝敬啟者。
+col excuse me sir | 先生不好意思
+col yes sir | 是的先生
+col Dear Sir or Madam | 敬啟者
+syn —
+ant madam
+ex Excuse me, {sir}, you dropped your wallet. | 先生不好意思，您的錢包掉了。 | 日常：提醒
+ex Can I take your order, {sir}? | 先生，可以幫您點餐嗎？ | 工作：餐廳
+
+@ sister
+deck v7-1
+pos n.
+uk ˈsɪstə
+us ˈsɪstər
+zh 姊妹；（英澳）護理長
+en a girl or woman with the same parents as you; a senior nurse
+pre —
+root —
+suf -er
+ety 古英文 sweostor，受古北歐語 systir 影響，本土日耳曼字。
+mem older sister＝姊姊；younger sister＝妹妹；sister city＝姊妹市。
+col older sister | 姊姊
+col little sister | 妹妹
+col sister city | 姊妹市
+syn —
+ant brother
+ex My older {sister} lives in Kaohsiung. | 我姊姊住在高雄。 | 日常：家人
+ex Taipei and Brisbane? Are they {sister} cities? | 台北和布里斯本是姊妹市嗎？ | 日常：聊天
+
+@ sit
+deck v7-1
+pos v.
+uk sɪt
+us sɪt
+zh 坐；（考試）參加
+en to rest on a chair or seat; to take an exam
+pre —
+root —
+suf —
+ety 古英文 sittan，本土日耳曼字；三態 sit, sat, sat。
+mem sit down＝坐下；sit an exam＝參加考試（英澳）；sit tight＝稍安勿躁。
+col sit down | 坐下
+col sit next to | 坐在……旁邊
+col sit an exam | 考試
+syn —
+ant stand
+ex Please {sit} anywhere you like. | 請隨便坐。 | 澳洲：餐廳
+ex I'm {sitting} the IELTS test next month. | 我下個月要考雅思。 | 學習：考試
+
+@ size
+deck v7-1
+pos n./v.
+uk saɪz
+us saɪz
+zh 尺寸；大小
+en how big or small something is
+pre —
+root —
+suf —
+ety 中古英文 sise，經古法文 assise（規定的量）而來。
+mem What size are you?＝你穿幾號？；one size fits all＝單一尺寸；king-size＝特大號。
+col what size | 幾號
+col medium size | 中號
+col the right size | 合適的尺寸
+syn measurement
+ant —
+ex Do you have this in a smaller {size}? | 這件有小一號的嗎？ | 購物：服飾
+ex What {size} coffee would you like? | 你要什麼尺寸的咖啡？ | 澳洲：咖啡店
+
+@ skirt
+deck v7-1
+pos n./v.
+uk skɜːt
+us skɝːt
+zh 裙子；繞過、迴避
+en a piece of clothing that hangs from the waist; to go around the edge of something
+pre —
+root —
+suf —
+ety 中古英文借自古北歐語 skyrta（襯衫），跟 shirt 同源；英文把同一個字分成兩個意思。
+mem a long skirt＝長裙；skirt around the issue＝迴避問題。
+col a long skirt | 長裙
+col mini skirt | 迷你裙
+col skirt around | 迴避
+syn dress; avoid
+ant —
+ex She wore a long {skirt} to the wedding. | 她穿長裙去參加婚禮。 | 日常：服裝
+ex Stop {skirting} around the issue. | 別再迴避問題了。 | 工作：溝通
+
+@ sky
+deck v7-1
+pos n.
+uk skaɪ
+us skaɪ
+zh 天空
+en the space above the earth where you see the sun, clouds and stars
+pre —
+root —
+suf —
+ety 中古英文借自古北歐語 ský（雲），本土日耳曼字。
+mem the sky's the limit＝沒有極限；blue sky＝藍天；night sky＝夜空。
+col blue sky | 藍天
+col night sky | 夜空
+col the sky's the limit | 前途無量
+syn heavens
+ant —
+ex The night {sky} in the outback is amazing. | 內陸的夜空美得不得了。 | 澳洲：旅遊
+ex With hard work, the {sky}'s the limit. | 只要努力，就沒有極限。 | 日常：鼓勵
+
+@ sleep
+deck v7-1
+pos n./v.
+uk sliːp
+us sliːp
+zh 睡覺；睡眠
+en the state of resting with your eyes closed; to be asleep
+pre —
+root —
+suf —
+ety 古英文 slǣpan，本土日耳曼字；三態 sleep, slept, slept。
+mem go to sleep＝去睡；sleep in＝睡晚一點；sleep on it＝考慮一晚再決定。
+col go to sleep | 入睡
+col sleep in | 睡懶覺
+col sleep on it | 考慮一晚
+syn rest
+ant wake
+ex I'm going to {sleep} in on Sunday. | 星期天我要睡晚一點。 | 日常：休息
+ex Let me {sleep} on it and tell you tomorrow. | 讓我想一晚，明天告訴你。 | 工作：決定
+
+@ slim
+deck v7-1
+pos adj./v.
+uk slɪm
+us slɪm
+zh 苗條的；微小的
+en thin in an attractive way; very small
+pre —
+root —
+suf —
+ety 十七世紀借自荷蘭文 slim（不好的、狡猾的），意思後來改變。
+mem a slim chance＝機會渺茫；slim down＝瘦身、縮減。
+col slim chance | 機會渺茫
+col slim down | 縮減
+col slim figure | 苗條身材
+syn thin; small
+ant fat; wide
+ex There's only a {slim} chance of rain. | 下雨的機率很小。 | 日常：天氣
+ex The company plans to {slim} down its staff. | 公司打算精簡人力。 | 新聞：經濟
+
+@ slow
+deck v7-1
+pos adj./v./adv.
+uk sləʊ
+us sloʊ
+zh 慢的；減速
+en not fast; to make or become slower
+pre —
+root —
+suf —
+ety 古英文 slāw（遲鈍的），本土日耳曼字。
+mem slow down＝放慢；slow internet＝網路很慢；go slow＝慢慢來。
+col slow down | 放慢
+col slow internet | 網速慢
+col slow cooker | 慢燉鍋
+syn unhurried
+ant fast; quick
+ex Could you speak a bit more {slowly}? | 可以說慢一點嗎？ | 日常：聽不懂
+ex {Slow} down—there's a school zone. | 慢一點，這裡是學校區。 | 澳洲：開車
+
+@ small
+deck v7-1
+pos adj./n./adv.
+uk smɔːl
+us smɔːl
+zh 小的；少的
+en little in size or amount
+pre —
+root —
+suf —
+ety 古英文 smæl（窄的），本土日耳曼字。
+mem small talk＝閒聊；small world＝世界真小；a small flat white＝小杯白咖啡。
+col small talk | 閒聊
+col small business | 小生意
+col it's a small world | 世界真小
+syn little
+ant big; large
+ex I'm not good at {small} talk. | 我不太會閒聊。 | 日常：社交
+ex Can I get a {small} flat white? | 我要一杯小杯白咖啡。 | 澳洲：咖啡店
+
+@ smart
+deck v7-1
+pos adj.
+uk smɑːt
+us smɑːrt
+zh 聰明的；整齊體面的
+en clever; neat and well dressed
+pre —
+root —
+suf —
+ety 古英文 smeortan（刺痛），後來指「敏捷、聰明」；英澳的「穿著體面」跟美國的「聰明」重點不同。
+mem smart casual＝商務休閒；smartphone＝智慧型手機；smart move＝聰明的做法。
+col smart casual | 商務休閒
+col smart move | 明智之舉
+col street smart | 懂人情世故
+syn clever; neat
+ant stupid; scruffy
+ex The dress code is {smart} casual. | 服裝規定是商務休閒。 | 工作：面試
+ex Saving money first was a {smart} move. | 先存錢是很聰明的做法。 | 生活：理財
+
+@ smell
+deck v7-1
+pos n./v.
+uk smel
+us smel
+zh 聞；氣味；有……的味道
+en the ability to notice things with your nose; to have a particular smell
+pre —
+root —
+suf —
+ety 中古英文 smellen，來源不確定，不拆字根。
+mem smell good＝聞起來很香；smell a rat＝覺得可疑；What's that smell?＝那是什麼味道？
+col smell good | 很香
+col bad smell | 臭味
+col smell a rat | 覺得有詐
+syn scent; odour
+ant —
+ex Something {smells} amazing in here! | 這裡有東西好香！ | 日常：廚房
+ex What's that {smell}? Is something burning? | 那是什麼味道？有東西燒焦了嗎？ | 生活：安全
+
+@ smile
+deck v7-1
+pos n./v.
+uk smaɪl
+us smaɪl
+zh 微笑
+en to make a happy expression by turning up the corners of your mouth
+pre —
+root —
+suf —
+ety 中古英文 smilen，可能借自北歐語，跟 smirk 有關。
+mem smile at＝對……微笑；big smile＝燦爛的笑；Say cheese—smile!＝笑一個！
+col smile at | 對……微笑
+col big smile | 燦爛笑容
+col keep smiling | 保持微笑
+syn grin
+ant frown
+ex She always {smiles} at the customers. | 她總是對客人微笑。 | 工作：服務
+ex {Smile} for the photo! | 拍照笑一個！ | 日常：拍照
+
+@ smoke
+deck v7-1
+pos n./v.
+uk sməʊk
+us smoʊk
+zh 煙；抽菸；煙燻
+en the grey gas from something burning; to use cigarettes
+pre —
+root —
+suf —
+ety 古英文 smoca，本土日耳曼字。
+mem no smoking＝禁止吸菸；smoke alarm＝煙霧偵測器；bushfire smoke＝森林大火的煙霾。
+col smoke alarm | 煙霧偵測器
+col quit smoking | 戒菸
+col no smoking | 禁止吸菸
+syn fumes
+ant —
+ex You can't {smoke} anywhere on the property. | 這裡任何地方都不能抽菸。 | 生活：分租
+ex Test your {smoke} alarm every month. | 每個月測試一次煙霧偵測器。 | 澳洲：安全
+
+@ snake
+deck v7-1
+pos n./v.
+uk sneɪk
+us sneɪk
+zh 蛇；蜿蜒
+en a long animal with no legs; to move in a winding way
+pre —
+root —
+suf —
+ety 古英文 snaca，本土日耳曼字。
+mem snake bite＝被蛇咬；a snake in the grass＝表面友好的小人；the queue snaked around＝隊伍蜿蜒排開。
+col snake bite | 蛇咬
+col brown snake | 棕蛇
+col snake in the grass | 暗箭傷人者
+syn serpent
+ant —
+ex If a {snake} bites you, stay still and call 000. | 被蛇咬要保持不動，打 000。 | 澳洲：安全
+ex The queue {snaked} around the block. | 隊伍沿著街區蜿蜒排開。 | 日常：排隊
+
+@ snow
+deck v7-1
+pos n./v.
+uk snəʊ
+us snoʊ
+zh 雪；下雪
+en soft white pieces of frozen water that fall from the sky
+pre —
+root —
+suf —
+ety 古英文 snāw，本土日耳曼字。
+mem the snowy mountains＝雪山（新州）；snow season＝雪季；snowed under＝忙到不行。
+col snow season | 雪季
+col heavy snow | 大雪
+col snowed under | 忙翻了
+syn —
+ant —
+ex It sometimes {snows} in the Blue Mountains. | 藍山偶爾會下雪。 | 澳洲：天氣
+ex I'm {snowed} under with work this week. | 我這週工作忙到不行。 | 工作：忙碌
+
+@ so
+deck v7-1
+pos adv./conj.
+uk səʊ
+us soʊ
+zh 所以；非常；這樣
+en therefore; very; in this way
+pre —
+root —
+suf —
+ety 古英文 swā，本土日耳曼字；口語常放句首當開場。
+mem so far＝到目前為止；I think so＝我想是的；so-so＝普普通通。
+col so far | 目前為止
+col I think so | 我想是
+col or so | 大約
+syn therefore; very
+ant —
+ex It was raining, {so} we stayed home. | 下雨了，所以我們待在家。 | 日常：說明
+ex "Did you like it?" "It was {so}-so." | 「你喜歡嗎？」「普普通通。」 | 日常：聊天
+
+@ sofa
+deck v7-1
+pos n.
+uk ˈsəʊfə
+us ˈsoʊfə
+zh 沙發
+en a long soft seat for two or more people
+pre —
+root —
+suf —
+ety 十七世紀經法文借自土耳其文 sofa，源自阿拉伯文 ṣuffa（長凳）。
+mem sofa bed＝沙發床；on the sofa＝在沙發上；crash on the sofa＝借睡沙發。
+col sofa bed | 沙發床
+col on the sofa | 在沙發上
+col crash on the sofa | 睡沙發
+syn couch
+ant —
+ex You can sleep on the {sofa} bed tonight. | 你今晚可以睡沙發床。 | 日常：作客
+ex We bought a second-hand {sofa} online. | 我們在網路上買了二手沙發。 | 生活：搬家
+
+@ soldier
+deck v7-1
+pos n.
+uk ˈsəʊldʒə
+us ˈsoʊldʒər
+zh 士兵、軍人
+en a person in an army
+pre —
+root sold 錢幣
+suf -ier（人）
+ety 經古法文 soudier（領軍餉的人）來自晚期拉丁文 solidus（金幣）；同源字 solid。
+mem Anzac soldiers＝澳紐軍團士兵；soldier on＝繼續撐下去。
+col Anzac soldiers | 澳紐軍團
+col former soldier | 退伍軍人
+col soldier on | 硬撐
+syn —
+ant civilian
+ex Anzac Day remembers Australian and New Zealand {soldiers}. | 澳紐軍團日紀念澳洲和紐西蘭的軍人。 | 澳洲：節日
+ex I had a cold but I {soldiered} on at work. | 我感冒了，但還是撐著上班。 | 工作：生病
+
+@ some
+deck v7-1
+pos adj./pron.
+uk sʌm
+us sʌm
+zh 一些；某個
+en an amount or number that is not exact; a particular but unknown
+pre —
+root —
+suf —
+ety 古英文 sum，本土日耳曼字。肯定句和請求用 some，否定句和問句多用 any。
+mem some of＝其中一些；some day＝將來某天；Would you like some?＝要來一點嗎？
+col some of | 一些
+col some day | 總有一天
+col for some reason | 不知為何
+syn a few; several
+ant none
+ex Would you like {some} more tea? | 要再來一點茶嗎？ | 日常：作客
+ex {Some} of my friends work in Darwin. | 我有些朋友在達爾文工作。 | 澳洲：打工度假
+
+@ someone
+deck v7-1
+pos pron.
+uk ˈsʌmwʌn
+us ˈsʌmwʌn
+zh 某人
+en a person who is not named or known
+pre —
+root —
+suf —
+ety 複合字：some＋one，不拆字根；也說 somebody，意思一樣。
+mem someone else＝別人；someone special＝重要的人。
+col someone else | 別人
+col someone special | 特別的人
+col ask someone | 問人
+syn somebody
+ant no one
+ex {Someone} left their umbrella here. | 有人把雨傘留在這裡。 | 日常：失物
+ex Can {someone} help me with this box? | 誰可以幫我搬這個箱子？ | 工作：同事
+
+@ something
+deck v7-1
+pos pron./n.
+uk ˈsʌmθɪŋ
+us ˈsʌmθɪŋ
+zh 某事、某物
+en a thing that is not named or known
+pre —
+root —
+suf —
+ety 複合字：some＋thing，不拆字根。
+mem something else＝別的東西；or something＝之類的；something like＝大約。
+col something else | 別的
+col or something | 之類的
+col something to eat | 吃的東西
+syn —
+ant nothing
+ex I'd like {something} to drink, please. | 我想喝點東西。 | 日常：點餐
+ex Let's grab a pizza or {something}. | 我們去買個披薩之類的吧。 | 日常：邀約
+
+@ sometimes
+deck v7-1
+pos adv.
+uk ˈsʌmtaɪmz
+us ˈsʌmtaɪmz
+zh 有時候
+en on some occasions but not always
+pre —
+root —
+suf -s
+ety 複合字：some＋time＋-s，不拆字根；注意跟 sometime（某個時候）不同。
+mem sometimes I＝有時候我……；放在句首、句中、句尾都可以。
+col sometimes | 有時候
+col only sometimes | 只是偶爾
+col sometimes I feel | 有時候我覺得
+syn occasionally
+ant always; never
+ex I {sometimes} work weekends. | 我有時候週末要上班。 | 工作：排班
+ex {Sometimes} I miss Taiwanese food. | 有時候我很想念台灣菜。 | 日常：想家
+
+@ somewhere
+deck v7-1
+pos adv.
+uk ˈsʌmweə
+us ˈsʌmwer
+zh 某處
+en in or to a place that is not named or known
+pre —
+root —
+suf —
+ety 複合字：some＋where，不拆字根。
+mem somewhere else＝別的地方；somewhere around＝大約。
+col somewhere else | 別處
+col somewhere near | 附近某處
+col get somewhere | 有進展
+syn someplace
+ant nowhere
+ex Let's go {somewhere} quiet. | 我們去個安靜的地方吧。 | 日常：約會
+ex I left my keys {somewhere} in the house. | 我把鑰匙放在家裡某個地方了。 | 日常：找東西
+
+@ son
+deck v7-1
+pos n.
+uk sʌn
+us sʌn
+zh 兒子
+en a male child
+pre —
+root —
+suf —
+ety 古英文 sunu，本土日耳曼字；跟 sun（太陽）同音不同字。
+mem eldest son＝長子；only son＝獨子；like father, like son＝有其父必有其子。
+col only son | 獨子
+col eldest son | 長子
+col like father like son | 有其父必有其子
+syn —
+ant daughter
+ex Their {son} just started school. | 他們的兒子剛開始上學。 | 日常：家人
+ex Like father, like {son}. | 有其父必有其子。 | 日常：諺語
+
+@ song
+deck v7-1
+pos n.
+uk sɒŋ
+us sɔːŋ
+zh 歌曲
+en a short piece of music with words
+pre —
+root —
+suf —
+ety 古英文 sang，跟 sing 同源。
+mem for a song＝很便宜；favourite song＝最喜歡的歌；song lyrics＝歌詞。
+col favourite song | 最愛的歌
+col sing a song | 唱歌
+col for a song | 超便宜
+syn tune
+ant —
+ex This {song} reminds me of Taiwan. | 這首歌讓我想起台灣。 | 日常：音樂
+ex I bought the bike for a {song} at a garage sale. | 我在車庫拍賣用超低價買到這台腳踏車。 | 澳洲：購物
+
+@ soon
+deck v7-1
+pos adv.
+uk suːn
+us suːn
+zh 很快；不久
+en in a short time from now
+pre —
+root —
+suf —
+ety 古英文 sōna（立刻），本土日耳曼字；意思後來變成「不久」。
+mem see you soon＝待會見；as soon as＝一……就；sooner or later＝遲早。
+col see you soon | 很快見
+col as soon as | 一……就
+col sooner or later | 遲早
+syn shortly
+ant later
+ex I'll call you as {soon} as I land. | 我一落地就打給你。 | 旅遊：搭機
+ex Get well {soon}! | 早日康復！ | 日常：關心
