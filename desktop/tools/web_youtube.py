@@ -36,7 +36,7 @@ CHANNELS = [
      "加拿大心理學家、性治療師 Cheryl Fraser 博士的頻道：長期伴侶怎麼維持熱情、性慾不合、溝通技巧。18 歲以上。"),
 ]
 # 不放的影片（例如跟未成年有關的主題）
-SKIP_VIDEOS = {'IVUVvlHZT7U'}
+SKIP_VIDEOS = set()
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
 UA = {"User-Agent": "Mozilla/5.0 (english-practice; +https://github.com/kent70188-oss/english-practice)", "Accept-Language": "en"}
 
