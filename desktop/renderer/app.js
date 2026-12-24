@@ -581,7 +581,9 @@ function vSources() {
   const voa = (app?.items || []).filter((v) => (L.feeds || []).some((f) => f.id === v.feed))
     .map((v) => ({ key: 'voa:' + v.feed, feed: v.feed, name: v.name.replace(/^VOA /, ''), sub: `VOA・${v.level}`, level: v.level, desc: v.desc, len: v.len }));
   const order = (VIDEOS?.groups || []).map((g) => g.id);
-  const yt = (YT?.channels || []).filter((c) => c.videos.length).sort((x, y) => order.indexOf(x.group) - order.indexOf(y.group))
+  const gi = (g) => (order.includes(g) ? order.indexOf(g) : g === 'night' ? 999 : 500); // 成人（18+）頻道排最後
+  const bad = ytBad();
+  const yt = (YT?.channels || []).map((c) => (bad.size ? { ...c, videos: c.videos.filter((v) => !bad.has(v.id)) } : c)).filter((c) => c.videos.length).sort((x, y) => gi(x.group) - gi(y.group))
     .map((c) => ({ key: 'yt:' + c.id, ch: c, name: c.name, sub: `YouTube・${c.level}`, level: c.level, desc: c.desc }));
   return [...yt, ...voa];
 }
@@ -746,6 +748,16 @@ async function playYt(v, ch) {
   $('#yt-rate').onchange = (e) => ytCmd('setPlaybackRate', [+e.target.value]);
   if (curTab === 'video') renderVideos();
 }
+// YouTube 不讓在 App 裡播的影片（成人頻道常有年齡限制）：記在手機裡，清單不再顯示，並提供到 YouTube 看的連結
+const ytBad = () => { try { return new Set(JSON.parse(localStorage.getItem('ep-ytbad') || '[]')); } catch { return new Set(); } };
+function ytBlocked(p) {
+  if (!p?.id) return;
+  const s = ytBad();
+  s.add(p.id);
+  try { localStorage.setItem('ep-ytbad', JSON.stringify([...s].slice(-500))); } catch {}
+  const f = document.querySelector('.yt-frame');
+  if (f) f.innerHTML = `<div class="yt-blocked"><p>這支影片 YouTube 不允許在 App 裡播放（可能有年齡限制），之後清單裡不會再出現。</p><a href="#" class="btn" data-open="https://www.youtube.com/watch?v=${encodeURIComponent(p.id)}">到 YouTube 看</a></div>`;
+}
 const ytSend = (m) => $('#yt-if')?.contentWindow?.postMessage(JSON.stringify(m), '*');
 const ytCmd = (func, args = []) => ytSend({ event: 'command', func, args });
 // ---------- TED 雙字幕：TED 官方的中英字幕（手機直接向 hls.ted.com 讀，不存在我們這裡），固定顯示在影片下面 ----------
@@ -832,9 +844,11 @@ addEventListener('message', (e) => {
   if (!V.yt || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin) || e.source !== $('#yt-if')?.contentWindow) return;
   let m;
   try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+  if (m?.event === 'onError') return void ytBlocked(V.playing); // 例如有年齡限制、頻道不允許嵌入：YouTube 不讓它在 App 裡播
   const i = m?.info;
   if (!i || typeof i !== 'object') return;
   const y = V.yt;
+  if (!y.got) ytCmd('addEventListener', ['onError']);
   y.got = true;
   if (Array.isArray(i.captions?.tracklist) && i.captions.tracklist.length) y.tracks = i.captions.tracklist; // 這支影片有哪些字幕
   if (i.duration > 0) y.dur = i.duration;
