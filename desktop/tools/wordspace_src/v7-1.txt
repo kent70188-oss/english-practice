@@ -12802,3 +12802,806 @@ syn place; set
 ant remove
 ex Where should I {put} my bag? | 我的包包要放哪裡？ | 日常：作客
 ex To {put} it simply, we need more staff. | 簡單來說，我們需要更多人手。 | 工作：會議
+
+
+@ quarter
+deck v7-1
+pos n.
+uk ˈkwɔːtə
+us ˈkwɔːrtər
+zh 四分之一；一刻鐘；季度；（美加）二十五分硬幣
+en one of four equal parts; fifteen minutes; three months of a year
+pre —
+root quart 第四
+suf -er
+ety 經古法文 quartier 來自拉丁文 quartarius（四分之一），源自 quartus（第四）；同源字 quart、quarterly。
+mem a quarter past three＝三點十五分；a quarter to six＝差十五分六點；first quarter＝第一季。
+col a quarter past | ……點十五分
+col a quarter to | 差十五分……點
+col first quarter | 第一季
+syn fourth; term
+ant —
+ex The bus leaves at a {quarter} past nine. | 公車九點十五分開。 | 澳洲：交通
+ex Sales went up in the last {quarter}. | 上一季業績成長了。 | 工作：會議
+
+@ queen
+deck v7-1
+pos n.
+uk kwiːn
+us kwiːn
+zh 女王；王后；（撲克）皇后
+en a female ruler; the wife of a king; a playing card
+pre —
+root —
+suf —
+ety 古英文 cwēn（女人、王后），本土日耳曼字。
+mem the Queen＝女王；queen-size bed＝大號雙人床；drama queen＝愛小題大作的人（口語）。
+col queen-size bed | 大號雙人床
+col drama queen | 小題大作的人
+col the Queen's Birthday | 女王誕辰假期（舊稱）
+syn monarch
+ant king
+ex We booked a room with a {queen} bed. | 我們訂了一間有大號雙人床的房間。 | 旅遊：住宿
+ex Don't be such a drama {queen}! | 別那麼愛小題大作！ | 日常：開玩笑
+
+@ question
+deck v7-1
+pos n./v.
+uk ˈkwestʃən
+us ˈkwestʃən
+zh 問題；疑問；質問、懷疑
+en a sentence that asks for information; doubt; to ask or doubt
+pre —
+root quest 尋求
+suf -ion（名詞）
+ety 經古法文來自拉丁文 quaestio（尋求、詢問），源自 quaerere；同源字 quest、query、request。
+mem ask a question＝問問題；out of the question＝不可能；in question＝討論中的。
+col ask a question | 問問題
+col good question | 好問題
+col out of the question | 不可能
+syn query; doubt
+ant answer
+ex Can I ask you a {question}? | 我可以問你一個問題嗎？ | 日常：開口
+ex Taking a day off next week is out of the {question}. | 下週請假是不可能的。 | 工作：排班
+
+@ quick
+deck v7-1
+pos adj./adv.
+uk kwɪk
+us kwɪk
+zh 快的；迅速的
+en fast; taking only a short time
+pre —
+root —
+suf —
+ety 古英文 cwic（活的），後來才有「快」的意思；the quick and the dead 的 quick 就是「活人」。
+mem a quick question＝問個簡單的問題；quick learner＝學得快的人；be quick＝快一點。
+col quick question | 快問一下
+col quick learner | 學得快的人
+col quick look | 快速看一下
+syn fast; rapid
+ant slow
+ex Can I ask you a {quick} question? | 可以快問你一個問題嗎？ | 工作：同事
+ex I'm a {quick} learner. | 我學東西很快。 | 工作：面試
+
+@ quiet
+deck v7-1
+pos adj./n./v.
+uk ˈkwaɪət
+us ˈkwaɪət
+zh 安靜的；平靜；使安靜
+en making little noise; peaceful; calm
+pre —
+root qui 休息
+suf —
+ety 經古法文來自拉丁文 quietus（休息的、平靜的）；同源字 quit、quite、tranquil。注意 quiet（安靜）和 quite（相當）拼法不同。
+mem keep quiet＝保持安靜、保密；quiet time＝安靜時段；a quiet night in＝待在家的平靜夜晚。
+col keep quiet | 保持安靜
+col quiet street | 安靜的街道
+col quiet night in | 在家放鬆的晚上
+syn silent; calm
+ant noisy; loud
+ex Please keep {quiet} after 10 p.m. | 晚上十點後請保持安靜。 | 生活：分租
+ex I just want a {quiet} night in. | 我只想在家安靜度過一晚。 | 日常：休息
+
+@ quite
+deck v7-1
+pos adv.
+uk kwaɪt
+us kwaɪt
+zh 相當；完全
+en fairly but not very; completely
+pre —
+root qui 休息
+suf —
+ety 中古英文，由 quit（無拘束的、完全的）變來，源自拉丁文 quietus；同源字 quiet。英式 quite good 常是「還可以」，美式偏「很好」。
+mem quite a lot＝蠻多的；not quite＝不完全；quite right＝完全正確。
+col quite a lot | 相當多
+col not quite | 不太
+col quite sure | 很確定
+syn fairly; completely
+ant —
+ex It's {quite} hot today. | 今天蠻熱的。 | 日常：天氣
+ex I'm not {quite} ready yet. | 我還沒完全準備好。 | 日常：出門
+
+@ rabbit
+deck v7-1
+pos n./v.
+uk ˈræbɪt
+us ˈræbɪt
+zh 兔子；（英澳口語）喋喋不休
+en a small animal with long ears; to talk a lot (informal)
+pre —
+root —
+suf -it（小）
+ety 中古英文 rabet，可能借自古法文或荷蘭文，來源不確定。兔子在澳洲是外來種、造成嚴重生態問題。
+mem rabbit on＝嘮叨不停；go down the rabbit hole＝鑽進某個主題出不來。
+col rabbit hole | 鑽牛角尖的主題
+col rabbit on | 嘮叨
+col pet rabbit | 寵物兔
+syn bunny
+ant —
+ex {Rabbits} are a pest in Australia. | 兔子在澳洲是害獸。 | 澳洲：自然
+ex I went down a {rabbit} hole reading about history. | 我讀歷史讀到停不下來。 | 日常：上網
+
+@ race
+deck v7-1
+pos n./v.
+uk reɪs
+us reɪs
+zh 賽跑、比賽；種族；競賽、急忙
+en a competition to be fastest; a group of people with shared ancestry; to compete or hurry
+pre —
+root —
+suf —
+ety 「比賽」來自古北歐語 rás（奔跑）；「種族」是另一個字，經法文來自義大利文 razza，兩個來源。
+mem the Melbourne Cup＝澳洲「讓全國停下來的賽馬」；race against time＝和時間賽跑。
+col horse race | 賽馬
+col race against time | 與時間賽跑
+col arms race | 軍備競賽
+syn contest; rush
+ant —
+ex The whole office stops for the Melbourne Cup {race}. | 墨爾本盃賽馬時整個辦公室都停下來看。 | 澳洲：文化
+ex We {raced} to catch the last train. | 我們衝去趕末班火車。 | 生活：交通
+
+@ radio
+deck v7-1
+pos n./v.
+uk ˈreɪdiəʊ
+us ˈreɪdioʊ
+zh 收音機；廣播；用無線電聯絡
+en a device for listening to broadcasts; sending messages by radio waves
+pre —
+root radi 光線
+suf —
+ety 二十世紀初由 radiotelegraphy 縮短而來，源自拉丁文 radius（光線、輪輻）；同源字 radiation、radius。
+mem on the radio＝在廣播上；radio station＝電台；radio for help＝用無線電求救。
+col on the radio | 在廣播中
+col radio station | 電台
+col turn on the radio | 打開收音機
+syn broadcast; wireless
+ant —
+ex I heard it on the {radio} this morning. | 我今天早上在廣播上聽到的。 | 日常：聊天
+ex The ABC {radio} gives bushfire warnings. | ABC 電台會發布森林大火警報。 | 澳洲：安全
+
+@ rain
+deck v7-1
+pos n./v.
+uk reɪn
+us reɪn
+zh 雨；下雨
+en water that falls from clouds; to fall as rain
+pre —
+root —
+suf —
+ety 古英文 regn，本土日耳曼字。
+mem heavy rain＝大雨；rain check＝改天（口語）；it's pouring＝下傾盆大雨。
+col heavy rain | 大雨
+col take a rain check | 改天再約
+col rain or shine | 不管晴雨
+syn shower; downpour
+ant —
+ex It's going to {rain} this afternoon. | 今天下午會下雨。 | 日常：天氣
+ex Can I take a {rain} check on dinner? | 晚餐可以改天嗎？ | 日常：婉拒
+
+@ rainbow
+deck v7-1
+pos n.
+uk ˈreɪnbəʊ
+us ˈreɪnboʊ
+zh 彩虹
+en a curve of colours in the sky after rain
+pre —
+root —
+suf —
+ety 古英文 regnboga：rain（雨）＋bow（弓），不拆字根。
+mem a double rainbow＝雙彩虹；the colours of the rainbow＝彩虹的顏色。
+col double rainbow | 雙彩虹
+col over the rainbow | 彩虹的另一端
+col rainbow lorikeet | 彩虹吸蜜鸚鵡
+syn —
+ant —
+ex Look, there's a double {rainbow}! | 你看，是雙彩虹！ | 日常：驚喜
+ex {Rainbow} lorikeets are everywhere in Brisbane. | 布里斯本到處都是彩虹吸蜜鸚鵡。 | 澳洲：自然
+
+@ rainy
+deck v7-1
+pos adj.
+uk ˈreɪni
+us ˈreɪni
+zh 下雨的；多雨的
+en having a lot of rain
+pre —
+root rain 雨
+suf -y（形容詞）
+ety rain 加 -y。
+mem rainy day＝雨天；save for a rainy day＝存錢以備不時之需；rainy season＝雨季。
+col rainy day | 雨天
+col save for a rainy day | 未雨綢繆
+col rainy season | 雨季
+syn wet
+ant dry; sunny
+ex What do you do on {rainy} days? | 下雨天你都做什麼？ | 日常：聊天
+ex I'm saving some money for a {rainy} day. | 我存了一點錢以備不時之需。 | 生活：理財
+
+@ raise
+deck v7-1
+pos v./n.
+uk reɪz
+us reɪz
+zh 舉起；提高；養育；籌募；（美）加薪
+en to lift up; to increase; to bring up a child; to collect money
+pre —
+root —
+suf —
+ety 中古英文借自古北歐語 reisa（使升起），跟 rise 同源；raise 要接受詞、rise 不接。
+mem raise your hand＝舉手；raise money＝募款；raise a question＝提出問題；raise kids＝養小孩。
+col raise your hand | 舉手
+col raise money | 募款
+col raise a concern | 提出疑慮
+syn lift; increase
+ant lower
+ex {Raise} your hand if you have a question. | 有問題請舉手。 | 學習：上課
+ex We {raised} $500 for the bushfire appeal. | 我們為森林大火募款活動籌了五百元。 | 澳洲：社區
+
+@ reach
+deck v7-1
+pos v./n.
+uk riːtʃ
+us riːtʃ
+zh 到達；伸手拿；聯絡上；範圍
+en to arrive at; to stretch your arm to get something; to contact someone
+pre —
+root —
+suf —
+ety 古英文 rǣcan（伸出），本土日耳曼字。
+mem reach out＝主動聯絡；out of reach＝搆不到；within reach＝可及的。
+col reach out | 聯絡
+col out of reach | 搆不著
+col reach a decision | 做出決定
+syn arrive at; contact
+ant —
+ex You can {reach} me on this number. | 你可以打這個號碼找我。 | 工作：聯絡
+ex Keep medicine out of {reach} of children. | 藥品要放在孩子拿不到的地方。 | 生活：安全
+
+@ read
+deck v7-1
+pos v.
+uk riːd
+us riːd
+zh 讀、看；唸出；顯示
+en to look at words and understand them; to say written words aloud; to show a measurement
+pre —
+root —
+suf —
+ety 古英文 rǣdan（建議、解讀），本土日耳曼字；過去式 read 唸 /red/。
+mem read out＝唸出來；read between the lines＝讀出言外之意；the sign reads...＝標示寫著……。
+col read a book | 看書
+col read out | 唸出來
+col read between the lines | 看出弦外之音
+syn —
+ant write
+ex I like to {read} before bed. | 我喜歡睡前看書。 | 日常：習慣
+ex Can you {read} the address out for me? | 你可以幫我把地址唸出來嗎？ | 生活：問路
+
+@ ready
+deck v7-1
+pos adj./v.
+uk ˈredi
+us ˈredi
+zh 準備好的；願意的；迅速的
+en prepared; willing; quick
+pre —
+root —
+suf -y
+ety 古英文 rǣde（準備好的），本土日耳曼字。
+mem get ready＝做準備；ready to go＝可以出發了；ready-made＝現成的。
+col get ready | 準備
+col ready to go | 準備出發
+col ready to order | 準備點餐
+syn prepared
+ant unprepared
+ex Are you {ready} to order? | 您準備好點餐了嗎？ | 澳洲：餐廳
+ex I'll be {ready} in five minutes. | 我五分鐘後就好。 | 日常：出門
+
+@ real
+deck v7-1
+pos adj.
+uk rɪəl
+us ˈriːəl
+zh 真的；真實的；實在的
+en actually existing; not fake; true
+pre —
+root re 東西
+suf -al（形容詞）
+ety 經古法文來自晚期拉丁文 realis（實物的），源自 res（東西）；同源字 reality、realise。
+mem for real＝真的嗎、認真的；real estate＝房地產；get real＝現實一點。
+col real estate | 房地產
+col for real | 真的
+col in real life | 在現實生活中
+syn genuine; true
+ant fake
+ex Is this {real} leather? | 這是真皮嗎？ | 購物：詢問
+ex She works in {real} estate. | 她在房地產業工作。 | 工作：行業
+
+@ really
+deck v7-1
+pos adv.
+uk ˈrɪəli
+us ˈriːəli
+zh 真的；非常；（驚訝）真的嗎
+en in fact; very; used to show surprise
+pre —
+root real 真的
+suf -ly（副詞）
+ety real 加 -ly。
+mem Really?＝真的嗎？；not really＝不太是；really good＝非常好。
+col not really | 不太是
+col really good | 非常好
+col do you really | 你真的……
+syn truly; very
+ant —
+ex "I'm moving to Perth." "{Really}?" | 「我要搬去伯斯。」「真的嗎？」 | 日常：驚訝
+ex I {really} like this café. | 我真的很喜歡這家咖啡店。 | 日常：聊天
+
+@ reason
+deck v7-1
+pos n./v.
+uk ˈriːzn
+us ˈriːzn
+zh 原因；理由；理性；推論
+en why something happens; good sense; to think logically
+pre —
+root rat 計算、思考
+suf -on
+ety 經古法文 raison 來自拉丁文 ratio（計算、理性）；同源字 rational、ratio。
+mem for some reason＝不知為何；the reason why＝……的原因；within reason＝合理範圍內。
+col for some reason | 不知道為什麼
+col good reason | 好理由
+col reason with | 跟……講道理
+syn cause; logic
+ant —
+ex What's the {reason} for your visit? | 你此行的目的是什麼？ | 旅遊：入境
+ex For some {reason}, my card isn't working. | 不知為何我的卡不能用。 | 生活：付款
+
+@ red
+deck v7-1
+pos adj./n.
+uk red
+us red
+zh 紅色（的）
+en the colour of blood
+pre —
+root —
+suf —
+ety 古英文 rēad，本土日耳曼字。
+mem red wine＝紅酒；in the red＝赤字；red tape＝繁文縟節；see red＝氣炸。
+col red wine | 紅酒
+col in the red | 虧損
+col red tape | 官僚程序
+syn scarlet; crimson
+ant —
+ex A glass of {red}, please. | 請給我一杯紅酒。 | 澳洲：餐廳
+ex There's so much {red} tape for a visa. | 辦簽證的手續好繁瑣。 | 生活：簽證
+
+
+@ remember
+deck v7-1
+pos v.
+uk rɪˈmembə
+us rɪˈmembər
+zh 記得；想起；記住
+en to keep something in your mind; to bring back to your mind
+pre re- 再
+root memor 記得
+suf —
+ety 經古法文來自晚期拉丁文 rememorari：re-（再）＋memor（記得）；同源字 memory、memorial。
+mem remember to do＝記得要做；remember doing＝記得做過。
+col remember to | 記得要
+col if I remember rightly | 如果我沒記錯
+col remember me to | 代我問候
+syn recall
+ant forget
+ex {Remember} to bring your ID. | 記得帶身分證件。 | 生活：提醒
+ex I don't {remember} his name. | 我不記得他的名字。 | 日常：社交
+
+@ repeat
+deck v7-1
+pos v./n.
+uk rɪˈpiːt
+us rɪˈpiːt
+zh 重複；再說一次；重播
+en to say or do something again; something that happens again
+pre re- 再
+root pet 尋求、去
+suf —
+ety 經古法文來自拉丁文 repetere（再去、再求）：re-（再）＋petere；同源字 compete、appetite。
+mem Could you repeat that?＝可以再說一次嗎？；repeat after me＝跟著我唸。
+col could you repeat that | 可以再說一次嗎
+col repeat after me | 跟我唸
+col on repeat | 重複播放
+syn say again
+ant —
+ex Sorry, could you {repeat} that? | 不好意思，可以再說一次嗎？ | 日常：聽不懂
+ex I've had this song on {repeat} all day. | 我整天都在重複聽這首歌。 | 日常：音樂
+
+@ report
+deck v7-1
+pos n./v.
+uk rɪˈpɔːt
+us rɪˈpɔːrt
+zh 報告；報導；舉報；報到
+en a spoken or written account; to tell people about something; to tell the authorities
+pre re- 回
+root port 搬運
+suf —
+ety 經古法文來自拉丁文 reportare（帶回來）：re-（回）＋portare（搬運）；同源字 import、transport。
+mem report to＝向……報告、報到；write a report＝寫報告；report a crime＝報案。
+col write a report | 寫報告
+col report to | 向……報告
+col news report | 新聞報導
+syn account; tell
+ant —
+ex I need to {report} a lost wallet. | 我要報失錢包。 | 生活：報案
+ex Please {report} to the front desk on your first day. | 上班第一天請到櫃台報到。 | 工作：入職
+
+@ reporter
+deck v7-1
+pos n.
+uk rɪˈpɔːtə
+us rɪˈpɔːrtər
+zh 記者
+en a person who collects and reports news
+pre re- 回
+root port 搬運
+suf -er（人）
+ety report 加 -er。
+mem news reporter＝新聞記者；court reporter＝法庭記者、速記員。
+col news reporter | 新聞記者
+col TV reporter | 電視記者
+col local reporter | 地方記者
+syn journalist
+ant —
+ex A {reporter} asked me a few questions. | 一位記者問了我幾個問題。 | 日常：街訪
+ex She wants to be a sports {reporter}. | 她想當體育記者。 | 工作：志向
+
+@ rest
+deck v7-1
+pos n./v.
+uk rest
+us rest
+zh 休息；其餘的；放著
+en a time of relaxing or sleeping; the part that is left; to relax
+pre —
+root —
+suf —
+ety 「休息」來自古英文 rest；「其餘」經法文來自拉丁文 restare（留下），兩個來源。
+mem have a rest＝休息一下；the rest of＝其餘的；rest assured＝請放心。
+col have a rest | 休息一下
+col the rest of | 其餘的
+col rest day | 休息日
+syn break; remainder
+ant work
+ex Let's stop and have a {rest}. | 我們停下來休息一下吧。 | 澳洲：健行
+ex I'll do the {rest} tomorrow. | 其餘的我明天做。 | 工作：進度
+
+@ restaurant
+deck v7-1
+pos n.
+uk ˈrestrɒnt
+us ˈrestərɑːnt
+zh 餐廳
+en a place where you buy and eat meals
+pre —
+root rest 恢復
+suf -ant
+ety 十九世紀借自法文 restaurant（使恢復元氣的食物），源自 restaurer（恢復）；同源字 restore。
+mem BYO restaurant＝可自帶酒水的餐廳（澳洲常見）；book a restaurant＝訂餐廳。
+col book a restaurant | 訂餐廳
+col BYO restaurant | 可自帶酒的餐廳
+col fast-food restaurant | 速食店
+syn eatery
+ant —
+ex This {restaurant} is BYO, so bring a bottle. | 這家餐廳可以自帶酒，帶一瓶去吧。 | 澳洲：餐廳
+ex I work part-time in a Thai {restaurant}. | 我在一家泰國餐廳打工。 | 工作：打工度假
+
+@ rice
+deck v7-1
+pos n.
+uk raɪs
+us raɪs
+zh 米；飯
+en small white or brown grains eaten as food
+pre —
+root —
+suf —
+ety 經古法文 ris、義大利文 riso，來自希臘文 oruza，可能源於東方語言。
+mem fried rice＝炒飯；brown rice＝糙米；rice cooker＝電子鍋。
+col fried rice | 炒飯
+col brown rice | 糙米
+col rice cooker | 電鍋
+syn —
+ant —
+ex I'll have the chicken with steamed {rice}. | 我要雞肉配白飯。 | 日常：點餐
+ex Do we have a {rice} cooker in the share house? | 分租的房子有電鍋嗎？ | 生活：分租
+
+@ rich
+deck v7-1
+pos adj.
+uk rɪtʃ
+us rɪtʃ
+zh 有錢的；豐富的；（食物）油膩濃郁的
+en having a lot of money; full of something; heavy with butter or cream
+pre —
+root —
+suf —
+ety 古英文 rīce（有權勢的），跟德文 reich 同源；「有錢」的意思後來才強化。
+mem get rich＝致富；rich in＝富含；too rich＝太膩。
+col get rich | 致富
+col rich in | 富含
+col the rich | 有錢人
+syn wealthy; full
+ant poor
+ex This cake is too {rich} for me. | 這個蛋糕對我來說太膩了。 | 日常：飲食
+ex Bananas are {rich} in potassium. | 香蕉富含鉀。 | 健康：營養
+
+@ ride
+deck v7-1
+pos n./v.
+uk raɪd
+us raɪd
+zh 騎；搭乘；乘車
+en to sit on and control a bike or horse; to travel in a vehicle; a journey
+pre —
+root —
+suf —
+ety 古英文 rīdan，本土日耳曼字；三態 ride, rode, ridden。
+mem give someone a ride／lift＝載某人（澳洲多說 lift）；ride a bike＝騎腳踏車。
+col ride a bike | 騎腳踏車
+col give a ride | 載一程
+col bus ride | 搭公車
+syn cycle; trip
+ant —
+ex I {ride} my bike to work. | 我騎腳踏車上班。 | 日常：通勤
+ex It's a short {ride} from the city. | 從市區過去車程很短。 | 旅遊：交通
+
+@ right
+deck v7-1
+pos adv./adj./n.
+uk raɪt
+us raɪt
+zh 對的；右邊；權利；正好
+en correct; on the side of your right hand; something you are allowed by law
+pre —
+root rect 直的
+suf —
+ety 古英文 riht（直的、正確的），跟拉丁文 rectus 同源；同源字 correct、direct。
+mem turn right＝右轉；right now＝馬上；all right＝好、沒事；you're right＝你說得對。
+col turn right | 右轉
+col right now | 現在馬上
+col the right to | ……的權利
+syn correct; proper
+ant wrong; left
+ex Turn {right} at the lights. | 紅綠燈右轉。 | 澳洲：問路
+ex You have the {right} to a payslip. | 你有權拿到薪資單。 | 工作：權益
+
+@ ring
+deck v7-1
+pos n./v.
+uk rɪŋ
+us rɪŋ
+zh 戒指；圓圈；鈴響；打電話
+en a small circle worn on a finger; to make a bell sound; to phone
+pre —
+root —
+suf —
+ety 「戒指、圓圈」來自古英文 hring；「鈴響」來自古英文 hringan（模仿聲音），兩個來源；三態 ring, rang, rung。
+mem give someone a ring＝打電話給某人（英澳）；ring a bell＝聽起來耳熟。
+col give me a ring | 打給我
+col ring a bell | 聽起來耳熟
+col wedding ring | 婚戒
+syn call; band
+ant —
+ex Give me a {ring} when you get home. | 到家打給我。 | 澳洲：日常
+ex That name {rings} a bell. | 那個名字聽起來很耳熟。 | 日常：聊天
+
+@ rise
+deck v7-1
+pos n./v.
+uk raɪz
+us raɪz
+zh 上升；起來；增加；（英澳）加薪
+en to go up; to get up; an increase
+pre —
+root —
+suf —
+ety 古英文 rīsan，本土日耳曼字；三態 rise, rose, risen；不接受詞（比較 raise）。
+mem the sun rises＝太陽升起；price rise＝漲價；pay rise＝加薪（英澳）。
+col price rise | 漲價
+col pay rise | 加薪
+col on the rise | 上升中
+syn go up; increase
+ant fall
+ex Rents are {rising} again in Sydney. | 雪梨的房租又在漲了。 | 澳洲：租屋
+ex I asked my boss for a pay {rise}. | 我向老闆要求加薪。 | 工作：薪水
+
+@ river
+deck v7-1
+pos n.
+uk ˈrɪvə
+us ˈrɪvər
+zh 河、江
+en a large natural stream of water
+pre —
+root rip 河岸
+suf -er
+ety 經古法文 riviere 來自通俗拉丁文 riparia（河岸），源自 ripa；同源字 arrive（原意靠岸）。
+mem the Yarra River＝墨爾本的亞拉河；river bank＝河岸；down the river＝順流而下。
+col river bank | 河岸
+col cross the river | 過河
+col river cruise | 遊河
+syn stream
+ant —
+ex Let's walk along the {river}. | 我們沿著河邊散步吧。 | 澳洲：墨爾本
+ex Don't swim in the {river}—there might be crocs. | 別在河裡游泳，可能有鱷魚。 | 澳洲：安全
+
+@ road
+deck v7-1
+pos n.
+uk rəʊd
+us roʊd
+zh 道路；路
+en a wide way for vehicles
+pre —
+root —
+suf —
+ety 古英文 rād（騎行、旅程），跟 ride 同源。
+mem road trip＝公路旅行；on the road＝在路上、巡迴中；road rules＝交通規則。
+col road trip | 公路旅行
+col main road | 大路
+col road rules | 交通規則
+syn street; route
+ant —
+ex We're going on a {road} trip to Uluru. | 我們要開車去烏魯魯公路旅行。 | 澳洲：旅遊
+ex Learn the {road} rules before you drive. | 開車前先了解交通規則。 | 澳洲：開車
+
+@ robot
+deck v7-1
+pos n.
+uk ˈrəʊbɒt
+us ˈroʊbɑːt
+zh 機器人
+en a machine that can do work automatically
+pre —
+root —
+suf —
+ety 1920 年捷克作家恰佩克劇本 R.U.R. 創造的字，來自捷克文 robota（苦工）。
+mem robot vacuum＝掃地機器人；like a robot＝像機器人一樣（沒感情）。
+col robot vacuum | 掃地機器人
+col industrial robot | 工業機器人
+col like a robot | 像機器人
+syn machine
+ant —
+ex Our {robot} vacuum keeps getting stuck. | 我們的掃地機器人一直卡住。 | 生活：家電
+ex Some jobs may be done by {robots} in future. | 未來有些工作可能由機器人做。 | 新聞：科技
+
+@ rock
+deck v7-1
+pos n./v.
+uk rɒk
+us rɑːk
+zh 岩石；搖滾樂；搖晃
+en a large hard piece of stone; a type of loud music; to move gently from side to side
+pre —
+root —
+suf —
+ety 「岩石」經古法文 roque 來自中古拉丁文 rocca；「搖晃」來自古英文 roccian，兩個來源。
+mem Ayers Rock＝艾爾斯岩（烏魯魯舊稱）；rock music＝搖滾樂；rock the boat＝惹事。
+col rock music | 搖滾樂
+col rock pool | 潮池
+col don't rock the boat | 別惹麻煩
+syn stone; sway
+ant —
+ex We looked for crabs in the {rock} pools. | 我們在潮池裡找螃蟹。 | 澳洲：海邊
+ex She {rocked} the baby to sleep. | 她搖著寶寶讓他睡著。 | 日常：家庭
+
+@ roll
+deck v7-1
+pos v./n.
+uk rəʊl
+us roʊl
+zh 滾動；捲；小圓麵包；名冊
+en to move by turning over; to make into a tube shape; a small round bread
+pre —
+root rot 輪子
+suf —
+ety 經古法文 roller 來自拉丁文 rotulus（小輪子），源自 rota；同源字 rotate、role（原指寫角色台詞的卷軸）。
+mem sausage roll＝香腸捲（澳洲國民小吃）；roll call＝點名；roll up＝捲起來。
+col sausage roll | 香腸捲
+col bread roll | 小麵包
+col roll up | 捲起
+syn turn; bun
+ant —
+ex I'll grab a sausage {roll} from the bakery. | 我去麵包店買個香腸捲。 | 澳洲：飲食
+ex {Roll} up your sleeves. | 把袖子捲起來。 | 日常：做事
+
+@ room
+deck v7-1
+pos n./v.
+uk ruːm
+us ruːm
+zh 房間；空間；（美）同住
+en a part of a building with walls; space
+pre —
+root —
+suf —
+ety 古英文 rūm（空間），本土日耳曼字；「房間」的意思後來才有。
+mem room for＝有空間容納；make room＝騰出空間；room to rent＝房間出租。
+col make room | 騰出空間
+col spare room | 空房
+col room for improvement | 進步空間
+syn space; chamber
+ant —
+ex I'm looking for a {room} to rent. | 我在找房間出租。 | 澳洲：租屋
+ex Is there {room} for one more? | 還坐得下一個人嗎？ | 日常：聚會
+
+@ root
+deck v7-1
+pos n./v.
+uk ruːt
+us ruːt
+zh 根；根源；（澳俚）粗俗用語
+en the part of a plant under the ground; the cause or origin
+pre —
+root —
+suf —
+ety 晚期古英文借自古北歐語 rót（根），跟拉丁文 radix 同源。⚠ 在澳洲口語中 root 可當粗俗的性暗示用語，支持球隊要說 barrack for，不要說 root for。
+mem the root of the problem＝問題的根源；take root＝紮根；roots＝出身、根。
+col root cause | 根本原因
+col take root | 生根
+col family roots | 家族淵源
+syn origin; source
+ant —
+ex We need to find the {root} cause of the problem. | 我們要找出問題的根本原因。 | 工作：檢討
+ex In Australia, say "barrack for" a team, not "{root} for". | 在澳洲支持球隊要說 barrack for，別說 root for。 | 澳洲：用語
+
+
+@ rope
+deck v7-1
+pos n./v.
+uk rəʊp
+us roʊp
+zh 繩子；用繩子綁
+en a strong thick string made of twisted threads; to tie with a rope
+pre —
+root —
+suf —
+ety 古英文 rāp，本土日耳曼字。
+mem know the ropes＝熟悉門道；show someone the ropes＝帶新人上手；skipping rope＝跳繩。
+col know the ropes | 熟悉竅門
+col show someone the ropes | 教新人上手
+col tie with a rope | 用繩子綁
+syn cord; line
+ant —
+ex Sam will show you the {ropes} on your first day. | 你第一天上班由 Sam 帶你熟悉環境。 | 工作：入職
+ex Tie the tent down with this {rope}. | 用這條繩子把帳篷固定好。 | 澳洲：露營
