@@ -1,0 +1,30 @@
+footy|Are you going to the footy on Saturday? || 你星期六要去看球賽嗎？
+stadium|The stadium was packed with seventy thousand people. || 體育場擠滿了七萬人。
+ticket|I bought our tickets online last night. || 我昨晚在網路上買好票了。
+seat|Our seats are right behind the goals. || 我們的座位就在球門後面。
+gate|Let's meet at Gate 3 before the game. || 比賽前在三號門見。
+supporter|My housemate is a huge Collingwood supporter. || 我室友是 Collingwood 的超級球迷。
+scarf|Don't forget your team scarf—it gets cold at night games. || 別忘了你的球隊圍巾，晚上的比賽會變冷。
+jersey|He wears the same jersey to every game. || 他每場比賽都穿同一件球衣。
+grand final|The grand final is the biggest game of the year. || 總決賽是一年裡最大的一場比賽。
+fixture|Check the fixture to see when they play next. || 看一下賽程表，他們下一場什麼時候比。
+scoreboard|Look at the scoreboard—we're winning by ten points! || 看記分板，我們領先十分！
+quarter|They scored three goals in the last quarter. || 他們在最後一節進了三球。
+half-time|Let's grab a pie at half-time. || 中場休息去買個肉派吧。
+goal|What a goal! The crowd went crazy. || 這球進得太漂亮了！觀眾都瘋了。
+kick|He missed an easy kick right in front of the posts. || 他在球柱正前方踢偏了一個很簡單的球。
+mark|That was an amazing mark—he jumped right over the other player. || 那個接球太厲害了，他直接跳過對方球員。
+umpire|The umpire gave a free kick to the other team. || 裁判判給對方一個自由球。
+cheer|Everyone stood up and cheered when they won. || 他們贏的時候大家都站起來歡呼。
+chant|The fans started a chant behind the goals. || 球迷在球門後面開始齊聲喊口號。
+rival|Tonight they're playing their biggest rival. || 今晚他們對上最大的死對頭。
+cricket|In summer, Aussies watch cricket instead of footy. || 夏天澳洲人看板球，不看足球。
+test match|A test match can go for five days. || 一場板球對抗賽可以比五天。
+pie|A meat pie with tomato sauce is a classic at the footy. || 加番茄醬的肉派是看球的經典小吃。
+beer garden|We watched the game on the big screen in the beer garden. || 我們在戶外啤酒區看大螢幕轉播。
+match-day train|Take the match-day train—parking is a nightmare. || 搭比賽日的加班火車吧，停車超困難。
+replay|They showed the replay on the big screen. || 大螢幕播了重播。
+draw|The game ended in a draw. || 比賽最後平手。
+ladder|Our team is second on the ladder. || 我們的球隊在積分榜排第二。
+send off|He was sent off for hitting another player. || 他因為打人被罰下場。
+win|Do you reckon we'll win tonight? || 你覺得我們今晚會贏嗎？

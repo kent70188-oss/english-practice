@@ -8,7 +8,7 @@ const only = process.argv.slice(2).find((a) => a !== 'desk');
 const TABS = only ? only.split(',') : ['home', 'library', 'wrong', 'history', 'space', 'words', 'dict', 'listen', 'lessons', 'read', 'video', 'settings'];
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.pdf': 'application/pdf', '.png': 'image/png', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg' };
 const miss = new Set();
-const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = u.startsWith('/english-practice-media/') ? path.resolve('../..' + u) : path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) { miss.add(u); return res.writeHead(404).end(); } res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
+const server = http.createServer((req, res) => { let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const p = u.startsWith('/english-practice-media/') ? path.join(process.env.EP_MEDIA || '/home/claude/epm', u.slice('/english-practice-media'.length)) : path.join(root, u); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) { miss.add(u); return res.writeHead(404).end(); } res.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
 await new Promise((r) => server.listen(0, r));
 const b = await chromium.launch();
 const SKIP = /刪除|清除|清空|重設|重置|匯入|還原|移除|登出|下載|匯出|備份|選擇檔案|開啟資料夾|全部重來|reset/i;
@@ -39,7 +39,7 @@ async function runTab(t) {
       for (const e of page_.querySelectorAll('*')) {
         if (!seen(e)) continue;
         if (e.getBoundingClientRect().right > vw + 2 && !inScroll(e)) wide.push(`${e.tagName}.${e.className?.baseVal ?? e.className} "${(e.textContent || '').trim().slice(0, 14)}"`);
-        if (mobile && e.matches('button:not(.blank-bub), select, summary') && e.getBoundingClientRect().height < 36) small.add(`${e.className || e.tagName}「${(e.innerText || e.ariaLabel || '').trim().slice(0, 10)}」${Math.round(e.getBoundingClientRect().height)}`);
+        if (mobile && e.matches('button:not(.blank-bub), select, summary') && e.getBoundingClientRect().height < 36 && !(parseFloat(getComputedStyle(e, '::after').height) >= 36)) small.add(`${e.className || e.tagName}「${(e.innerText || e.ariaLabel || '').trim().slice(0, 10)}」${Math.round(e.getBoundingClientRect().height)}`);
       }
       const odd = (page_.innerText.match(/.{0,12}(undefined|NaN|\[object Object\]).{0,12}/g) || []).slice(0, 4);
       const n = {}; for (const e of page_.querySelectorAll('button[data-gotab], button[data-go], button.accent')) if (seen(e)) { const k = e.innerText.trim(); if (k) n[k] = (n[k] || 0) + 1; }

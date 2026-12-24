@@ -1440,3 +1440,39 @@ TIP: 同事問 How was your break? 時，回一兩句就好，再反問 How abou
 Q: 「你有出去哪裡玩嗎？」 || *Did you get away anywhere? || Did you get out anywhere? || Did you go away anything? || get away＝出門度假。
 Q: 「我放假的時候有錯過什麼嗎？」 || *Did I miss anything while I was off? || Did I lose anything while I was off? || Did I miss anything while I was on? || be off＝休假。
 Q: 「我要補完這些信」 || *I need to catch up on these emails. || I need to catch up with these emails. || I need to catch these emails up with. || 補「事情」用 catch up on。
+=== utilities|租屋的水電瓦斯帳單：power bill、direct debit|💡|初中級
+在澳洲租房子，電費、瓦斯、網路常要自己申請和繳費（水費多半房東付，用水超量才分攤）。跟室友分帳、打給電力公司時，這些說法很常用。
+
+## connect／set up the power
+> I'd like to connect electricity at my new address. || 我想幫新住址開通電力。
+> When can you set up the gas? || 瓦斯什麼時候可以開通？
+搬家前打給電力公司（energy retailer）說 connect；搬走時說 disconnect 或 move out。
+
+## the power bill、the gas bill
+> The power bill came in—it's $420 for the quarter. || 電費帳單來了，這一季 420 元。
+澳洲口語把電叫 power，帳單多半一季（quarter，三個月）寄一次。
+
+## split the bill、my share
+> Let's split the bill four ways. || 我們四個人平分帳單。
+> How much is my share? || 我要付多少？
+四個人分就說 four ways；按住的天數分可以說 split it by days。
+
+## direct debit、due date
+> You can pay by direct debit so you never miss the due date. || 你可以設定自動扣款，就不會錯過繳費期限。
+direct debit 是從帳戶自動扣款；due date 是繳費期限；overdue 是過期沒繳。
+
+## Why is it so high?
+> Our bill is much higher than last quarter. Can you check the meter reading? || 我們的帳單比上一季高很多，可以幫忙查一下電表讀數嗎？
+> Is it an estimated reading? || 這是估計的讀數嗎？
+帳單上寫 estimated（估計）表示沒有真的去抄表，可以要求重新抄表。
+
+## Can I get a payment plan?
+> I can't pay it all at once. Can I set up a payment plan? || 我沒辦法一次付清，可以分期嗎？
+電力公司通常有分期付款或困難補助（hardship program），可以直接問。
+
+!: 澳洲說 power 是「電」，Power's out. 是停電；不要以為是在說「權力」。另外 bill 在美國口語也可以指鈔票（a ten-dollar bill），在澳洲鈔票通常說 note。
+
+TIP: 跟室友說 The power bill's due on Friday—can everyone transfer me their share? 就很清楚。
+Q: 「電費帳單來了」 || *The power bill came in. || The power paper arrived. || The electric money came. || 澳洲口語：power bill。
+Q: 「我們四個人平分」 || *Let's split it four ways. || Let's cut it four pieces. || Let's split four people. || split something four ways＝四個人平分。
+Q: direct debit 是什麼？ || *從帳戶自動扣款 || 直接借錢 || 現金付款 || direct debit＝自動扣款。

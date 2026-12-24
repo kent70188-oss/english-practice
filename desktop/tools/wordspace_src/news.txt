@@ -243,3 +243,13 @@ ex The pool was {at capacity} by eleven, so new swimmers had to queue outside. |
 s Fitzroy Pool is a popular outdoor pool in inner Melbourne. | Fitzroy 游泳池是墨爾本市中心附近很受歡迎的露天泳池。
 s The council asked people to check before they go on hot days. | 市政府請大家熱天出門前先查一下。
 s Many outdoor pools have a limit on how many people can swim at once. | 很多露天泳池會限制同時下水的人數。
+
+date 2026-12-24
+topic 澳洲 Boxing Day 特賣：預估花 37 億澳幣
+src Finder（澳洲比價網站消費者調查），2026-12-21
+exp hold off (on) | 先等等、暫緩（買或做某事）
+note hold off 是「先不要做，等更好的時機」，常用在購物、決定、宣布：hold off on buying a TV＝先不買電視。後面接動詞要用 -ing：hold off buying。新聞也常說 hold off on a decision（暫緩決定）。
+ex Many shoppers {held off} on buying a new TV until the Boxing Day sales. | 很多人先不買新電視，等 Boxing Day 特賣。
+s A survey found about one in three Australians plan to shop the Boxing Day sales. | 一項調查發現大約三分之一的澳洲人打算去逛 Boxing Day 特賣。
+s The average shopper expects to spend almost five hundred dollars. | 平均每個人預計花將近五百元。
+s TVs, laptops and whitegoods are often heavily discounted on Boxing Day. | 電視、筆電和大型家電在 Boxing Day 常常打很低的折扣。

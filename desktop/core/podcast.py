@@ -66,6 +66,7 @@ FEEDS = [
     {"id": "au-sundayextra", "group": "au", "name": "Sunday Extra（ABC RN：週日長篇訪談、講座和時事分析）", "level": "母語", "url": "itunes:499806486"},
     {"id": "au-fearandgreed", "group": "au", "name": "Fear & Greed（澳洲每日商業新聞，約 20 分鐘，講股市、利率、公司和經濟）", "level": "高級", "url": "itunes:1513859159"},
     {"id": "au-britishstole", "group": "au", "name": "Stuff The British Stole（ABC 與 CBC 合製：一件件大英帝國帶走的文物和背後的故事）", "level": "高級", "url": "itunes:1540218461"},
+    {"id": "au-countryhour", "group": "au", "name": "ABC NSW Country Hour（新州鄉村與農業新聞：收成、牲畜、天氣，想去農場打工可以先聽）", "level": "高級", "url": "https://www.abc.net.au/feeds/9722320/podcast.xml"},
     {"id": "au-whv-wip", "group": "whv", "name": "Work in Progress（SBS：新移民在澳洲找工作、轉職、熱門行業）", "level": "打工度假", "url": "itunes:1843754931|Work in Progress Australia Explained|work in progress"},
     {"id": "au-whv-duc", "group": "whv", "name": "The DUC Migrating to Australia（移居澳洲：簽證、工作、生活）", "level": "打工度假", "url": "itunes:1749450998|Down Under Centre Migrating to Australia|migrating to australia"},
     {"id": "au-whv-expat", "group": "whv", "name": "The Expat Reality（打工度假、88 天農場、二簽）", "level": "打工度假", "url": "itunes:1642473786|Expat Reality Podcast|expat reality"},

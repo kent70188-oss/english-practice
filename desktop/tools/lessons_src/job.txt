@@ -285,3 +285,39 @@ TIP: 離開一份工作前，就先問主管能不能當你的推薦人，比之
 Q: 澳洲履歷上的「推薦人」怎麼說？ || *referees || refunds || referrals || 求職的推薦人是 referees。
 Q: 下面誰最適合當推薦人？ || *以前打工的店長 || 你的媽媽 || 室友 || 推薦人要是以前的主管或老闆。
 Q: 「你願意當我的推薦人嗎？」 || *Would you be happy to be a referee for me? || Can you be my referral? || Please refund me. || 開口前要先禮貌地問。
+=== job-ads|看懂徵人廣告：casual、award rate、ASAP|📰|初中級
+在澳洲找工作，大多會在求職網站或店門口看到徵人廣告。廣告很短，常用縮寫和固定說法，看懂了才知道適不適合自己。
+
+## casual、part-time、full-time
+> This is a casual position with 15 to 25 hours a week. || 這是臨時工的職位，每週 15 到 25 小時。
+> We are looking for a full-time barista. || 我們在找全職咖啡師。
+casual 沒有固定時數、沒有特休，但時薪通常比較高（多了 casual loading）；part-time 有固定時數；full-time 一週大約 38 小時。
+
+## award rate、hourly rate、above award
+> Pay is above award, depending on experience. || 薪水高於法定標準，依經驗調整。
+award 是澳洲各行業的法定最低工資和條件；above award 就是比法定標準還高。看到 cash only 或時薪遠低於 award，要小心可能是違法打工。
+
+## ASAP start、immediate start
+> Immediate start available for the right person. || 適合的人可以馬上上班。
+ASAP 是 as soon as possible（越快越好），表示店家很缺人。
+
+## RSA、white card、police check
+> RSA required. || 需要 RSA 證照。
+RSA 是賣酒必備的證照，white card 是工地安全證照，police check 是無犯罪紀錄證明。廣告寫 required 就是一定要有，寫 desirable 是有的話加分。
+
+## must have、experience preferred
+> Must have own transport. || 一定要有自己的交通工具。
+> Experience preferred but not essential. || 有經驗佳，但不是必要。
+preferred、desirable 是「加分」，must、essential、required 是「一定要」。
+
+## How to apply
+> Please send your resume to the email below. || 請把履歷寄到下面的信箱。
+> Apply in person with your resume. || 請帶履歷親自來應徵。
+apply in person 就是直接帶履歷去店裡找經理。
+
+!: 廣告裡的 casual 是「臨時工」，不是「隨便、輕鬆」的意思；casual dress 才是「便服」。另外看到 cash in hand（付現金、不報稅）要小心，可能領不到退休金、受傷也沒有保險。
+
+TIP: 看廣告先找三樣：工作類型（casual／part-time）、薪水（award 或時薪）、一定要有的條件（must／required）。
+Q: Experience preferred but not essential. 是什麼意思？ || *有經驗佳，但沒有也可以 || 一定要有經驗 || 不收有經驗的人 || preferred＝加分，not essential＝不是必要。
+Q: 「需要 RSA 證照」 || *RSA required. || RSA preferring. || RSA casual. || required＝一定要有。
+Q: casual position 指的是？ || *臨時工職位（時數不固定） || 穿便服的工作 || 很輕鬆的工作 || casual job＝臨時工。

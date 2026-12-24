@@ -766,3 +766,19 @@ O: Cool. Who's going first? || 好。誰先開始？
 R: *I'm happy to start this week. || 我這週可以先來。 || Not me. || You first, always. || 主動說自己先做，對方比較願意配合。I'm happy to…＝我願意……。
 O: Legend, thanks. I'll take next week then. || 你最棒了，謝啦。那我負責下週。
 R: *Sounds good. I'll text the others in the group chat. || 好。我來在群組跟其他人說。 || OK bye. || Legend is a story. || legend 在澳洲口語是稱讚人「你真好、你最棒」；最後說明你會通知其他室友，事情就安排完整了。
+
+=== power-bill|打給電力公司：電費帳單太高|💡|電力公司客服 Megan
+分租屋這一季的電費帳單比上一季高了快一倍，你打電話給電力公司問清楚。
+
+O: Thanks for calling. You're speaking with Megan. How can I help? || 謝謝來電，我是 Megan。有什麼可以幫你？
+R: *Hi Megan, I'm calling about our latest power bill. It's much higher than usual. || 嗨 Megan，我打來是想問最新一期的電費帳單，比平常高很多。 || Your company stole my money. || Bill. High. Why. || 先說明打來的原因和問題，語氣冷靜，客服比較願意幫你查。
+O: I'm sorry to hear that. Can I get the account number and the name on the account? || 很抱歉。可以給我帳號和帳戶上的名字嗎？
+R: *Sure, the account number is 4471 2280, and it's under my name, Wei-Lin Chen. || 好的，帳號是 4471 2280，用我的名字陳威霖登記。 || I don't know my account. || Why do you need that? || 客服要先確認身分；先把帳單上的帳號準備好，一次講清楚。
+O: Thanks, Wei-Lin. I can see the bill was based on an estimated reading. || 謝謝，威霖。我看到這張帳單是用估計的讀數算的。
+R: *Oh, I see. Could someone come and do an actual meter reading? || 原來如此。可以請人來實際抄一次電表嗎？ || Estimated is fine, I'll pay. || What is a meter? || estimated reading 是沒有實際抄表、用估計的；可以要求 actual reading，帳單常常會變正確。
+O: Yes, I can book that in. Or you can send us a photo of your meter. || 可以，我幫你預約。或者你也可以拍電表的照片傳給我們。
+R: *A photo sounds easier. Where should I send it? || 拍照比較方便。要傳到哪裡？ || I don't have a phone. || Photo of what? || 選比較方便的方法，並問清楚要怎麼傳。
+O: You can upload it through the app, and we'll reissue the bill within five business days. || 你可以用 App 上傳，我們會在五個工作天內重新開帳單。
+R: *Great. And will the due date change too? || 太好了。那繳費期限也會跟著改嗎？ || Five days is too long. || OK whatever. || 重新開帳單時順便確認 due date，才不會因為逾期被收滯納金。
+O: Yes, the new bill will have a new due date. Is there anything else? || 會的，新帳單會有新的繳費期限。還有其他問題嗎？
+R: *No, that's everything. Thanks so much for your help, Megan. || 沒有了，就這樣。非常謝謝你的幫忙，Megan。 || No. Bye. || You should check better next time. || 最後叫對方名字道謝，結束得很有禮貌。

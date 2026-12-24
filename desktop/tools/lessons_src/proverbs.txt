@@ -963,3 +963,40 @@ TIP: 朋友來你的分租房玩，說一句 Make yourself at home! 很自然；
 Q: 「當自己家，別客氣」 || *Make yourself at home. || Make your home at yourself. || Make yourself a home. || 招呼客人用 make yourself at home。
 Q: 「這部電影說到我心坎裡」 || *The film really hit close to home. || The film really hit the home. || The film really went home close. || hit close to home＝很有感觸。
 Q: The hostel was nothing to write home about. 是什麼意思？ || *那間青旅很普通 || 那間青旅不能寫信回家 || 那間青旅很棒 || nothing to write home about＝沒什麼特別。
+=== music-idioms|從音樂來的慣用語|🎵|初中級
+很多日常說法其實來自音樂：唱歌、樂器、樂團。這些說法聽起來很生動，聊天和上班都常聽到。
+
+## play it by ear
+意思是「見機行事、到時候再看」，不先計畫。原本是指不看樂譜、用耳朵聽著彈奏，十六世紀就有 play by ear 的說法，二十世紀才引申成「臨機應變」。中文可以對照「見機行事」「走一步算一步」。
+> We don't have a plan for Saturday—let's play it by ear. || 星期六還沒計畫，到時候再看吧。
+
+## ring a bell
+意思是「聽起來有點耳熟、好像有印象」。一般認為跟鐘聲喚起記憶有關（例如教堂鐘聲、學校上課鐘），二十世紀初開始流行，確切來源說法不一。中文可以對照「有點印象」。
+> His name rings a bell, but I can't remember where we met. || 他的名字有點耳熟，但我想不起來在哪裡見過。
+
+## music to my ears
+意思是「正是我想聽的好消息」。字面是「我耳裡的音樂」，十九世紀就有類似說法。中文可以對照「聽了真高興」「正中下懷」。
+> "You can start on Monday." That was music to my ears. || 「你星期一可以開始上班。」這句話我聽了好開心。
+
+## change your tune
+意思是「改變說法、態度轉變」，通常是因為情況對自己有利或不利了。字面是「換一首曲子」，十六世紀就有。中文可以對照「改口」「態度大轉變」。
+> He said the job was boring, but he changed his tune when he saw the pay. || 他說這份工作很無聊，看到薪水就改口了。
+
+## face the music
+意思是「面對後果、接受批評或懲罰」。來源說法不一：有人說是演員上台要面對樂團席，也有人說跟軍隊開除士兵時打鼓有關；十九世紀美國開始常用。中文可以對照「一人做事一人當」「面對現實」。
+> I broke the coffee machine, so I had to face the music and tell my manager. || 我弄壞了咖啡機，只好硬著頭皮去跟經理說。
+
+## blow your own trumpet／blow your own horn
+意思是「自吹自擂、誇自己」。來自以前用號角宣告重要人物到來，自己替自己吹號就是自誇，十六世紀就有。英、澳多說 trumpet，美國多說 horn。中文可以對照「自吹自擂」「老王賣瓜」。
+> I don't want to blow my own trumpet, but I was the fastest picker on the farm. || 不是我自誇，我是農場裡採得最快的。
+
+## call the tune
+意思是「做主、說了算」。來自諺語 he who pays the piper calls the tune（付錢給吹笛手的人決定吹什麼曲子），十七世紀就有。中文可以對照「出錢的是老大」。
+> It's the owner's café, so she calls the tune. || 這是老闆娘的店，她說了算。
+
+!: blow your own horn 在美式口語裡是一般的「自誇」，但 horny 是「性慾很強」的粗俗說法，不要把 horn 隨便改成 horny。另外 face the music 是要「承擔後果」，不是「去聽音樂」。
+
+TIP: 朋友問你週末要做什麼，還沒決定就說 Let's play it by ear. 很自然。
+Q: 「到時候再看吧」 || *Let's play it by ear. || Let's play it by eye. || Let's listen it by ear. || play it by ear＝見機行事。
+Q: Her name rings a bell. 是什麼意思？ || *她的名字有點耳熟 || 她在按門鈴 || 她的名字很響亮 || ring a bell＝好像有印象。
+Q: 「我只好去面對後果」 || *I had to face the music. || I had to face the song. || I had to listen the music. || face the music＝承擔後果。

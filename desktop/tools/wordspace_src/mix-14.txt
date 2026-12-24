@@ -1,0 +1,319 @@
+@ hilarious
+deck daily-talk
+pos adj.
+uk hɪˈleəriəs
+us hɪˈleriəs
+zh 超好笑的、爆笑的
+en extremely funny
+pre —
+root hilar | 拉丁文 hilaris「快樂的」
+suf -ious | 形容詞字尾
+ety 來自拉丁文 hilaris、希臘文 hilaros（快樂的），同源 exhilarate（使興奮）。原本是「快樂的」，十九世紀才變成「爆笑的」。
+mem absolutely hilarious＝笑死人；find something hilarious＝覺得……超好笑。
+col absolutely hilarious | 好笑死了
+col find it hilarious | 覺得超好笑
+col hilarious story | 爆笑的故事
+syn very funny
+ant boring
+ex The comedy show last night was {hilarious}. | 昨晚的喜劇表演超好笑。 | 日常：週末
+ex My housemate told a {hilarious} story about his first day on the farm. | 室友講了他第一天去農場的爆笑故事。 | 澳洲：分租
+
+@ gobsmacked
+deck daily-talk
+pos adj.
+uk ˈɡɒbsmækt
+us ˈɡɑːbsmækt
+zh （英澳口語）嚇呆了、驚訝得說不出話
+en so surprised that you cannot speak (informal, UK/Australia)
+pre —
+root gob＋smack
+suf —
+ety 複合字：gob（口語「嘴巴」）加 smack（拍打），像是驚訝到用手拍嘴巴；二十世紀英格蘭北部方言，不拆字根。
+mem I was gobsmacked＝我傻眼了；absolutely gobsmacked＝完全嚇呆。
+col absolutely gobsmacked | 完全嚇呆
+col gobsmacked by | 被……嚇到
+col left gobsmacked | 讓人傻眼
+syn astonished; stunned
+ant unsurprised
+ex I was {gobsmacked} when I saw the rent for that tiny flat. | 看到那間小公寓的房租我整個傻眼。 | 澳洲：租屋
+ex She was {gobsmacked} that they offered her the job on the spot. | 他們當場錄取她，她驚訝得說不出話。 | 工作：面試
+
+@ sheepish
+deck daily-talk
+pos adj.
+uk ˈʃiːpɪʃ
+us ˈʃiːpɪʃ
+zh 不好意思的、尷尬的
+en embarrassed because you have done something silly or wrong
+pre —
+root sheep | 羊
+suf -ish | 有……樣子的
+ety sheep（羊）加 -ish（像……的）：像羊一樣害羞、怯生生；十七世紀起多指做錯事後「不好意思」。
+mem a sheepish grin＝不好意思的笑；look sheepish＝一臉尷尬。
+col sheepish grin | 尷尬的笑
+col look sheepish | 一臉不好意思
+col feel sheepish | 覺得不好意思
+syn embarrassed; awkward
+ant confident
+ex He gave me a {sheepish} smile after he forgot my name again. | 他又忘了我的名字，對我尷尬地笑了笑。 | 日常：朋友
+ex I felt a bit {sheepish} about being late on my first day. | 第一天就遲到，我有點不好意思。 | 工作：上班
+
+@ flustered
+deck daily-talk
+pos adj.
+uk ˈflʌstəd
+us ˈflʌstərd
+zh 慌張的、手忙腳亂的
+en nervous and confused because you are in a hurry or under pressure
+pre —
+root fluster | 使慌亂
+suf -ed | 形容詞（被……）
+ety 來自 fluster（使慌亂），可能來自古北歐語 flaustr（匆忙），來源不完全確定。
+mem get flustered＝慌了手腳；look flustered＝看起來很慌。
+col get flustered | 慌了
+col a bit flustered | 有點慌
+col flustered by | 被……弄得慌張
+syn rattled; nervous
+ant calm
+ex I got {flustered} when the customer started shouting. | 客人開始大吼的時候我慌了。 | 工作：打工
+ex She looked {flustered} after running to catch the train. | 她跑去趕火車，看起來手忙腳亂的。 | 日常：交通
+
+@ arvo
+deck daily-talk
+pos n.
+uk ˈɑːvəʊ
+us ˈɑːrvoʊ
+zh （澳洲口語）下午
+en afternoon (informal, Australian)
+pre —
+root —
+suf -o | 澳洲口語縮寫字尾
+ety afternoon 縮短再加澳洲口語常見的 -o（像 servo、bottle-o），1920 年代出現；不是字根。
+mem this arvo＝今天下午；Sunday arvo＝星期天下午；See you this arvo!＝下午見！
+col this arvo | 今天下午
+col Saturday arvo | 星期六下午
+col arvo tea | 下午茶
+syn afternoon
+ant morning
+ex Do you want to go to the beach this {arvo}? | 你今天下午想去海邊嗎？ | 澳洲：口語
+ex I'm working a short shift on Sunday {arvo}. | 我星期天下午排了一個短班。 | 工作：排班
+
+@ thrifty
+deck daily-life
+pos adj.
+uk ˈθrɪfti
+us ˈθrɪfti
+zh 節儉的、會省錢的
+en careful about spending money and not wasting things
+pre —
+root thrift | 節儉
+suf -y | 形容詞字尾
+ety thrift 來自古北歐語 þrift（興旺、繁榮），原意「過得好」，後來變成「靠節儉過得好」。thrift shop＝二手店。
+mem thrifty shopper＝會省錢的人；thrift shop＝二手店。
+col thrifty shopper | 會精打細算的人
+col thrifty habits | 節儉習慣
+col thrift shop | 二手商店
+syn frugal; economical
+ant wasteful
+ex Backpackers learn to be {thrifty}—we cook every meal at the hostel. | 背包客都學會省錢，我們每餐都在青旅自己煮。 | 澳洲：存錢
+ex My {thrifty} flatmate buys everything at op shops. | 我那個很節儉的室友什麼都在二手店買。 | 澳洲：分租
+
+@ rapport
+deck daily-life
+pos n.
+uk ræˈpɔː
+us ræˈpɔːr
+zh 融洽的關係、默契
+en a friendly relationship in which people understand each other well
+pre re- | 再、回
+root port | 拉丁文 portare「帶、搬」
+suf —
+ety 來自法文 rapport（關係），動詞 rapporter 是 re-＋apporter（帶來），字根 portare（帶），同源 report、transport；英文的 t 不發音。
+mem build rapport with＝跟……建立關係；good rapport＝關係融洽。
+col build rapport | 建立關係
+col good rapport | 關係融洽
+col rapport with customers | 跟客人的默契
+syn connection; understanding
+ant hostility
+ex Good baristas build {rapport} with their regulars. | 好的咖啡師會跟常客建立好關係。 | 工作：咖啡店
+ex We had a great {rapport} from the first day. | 我們第一天就很有默契。 | 工作：同事
+
+@ burnout
+deck daily-life
+pos n.
+uk ˈbɜːnaʊt
+us ˈbɜːrnaʊt
+zh 過勞、身心倦怠
+en extreme tiredness caused by working too hard for too long
+pre —
+root burn＋out
+suf —
+ety 來自片語動詞 burn out（燒光），1970 年代心理學家 Herbert Freudenberger 用來描述工作過度的倦怠；複合字，不拆字根。
+mem avoid burnout＝避免過勞；suffer from burnout＝過勞。
+col avoid burnout | 避免過勞
+col job burnout | 職業倦怠
+col signs of burnout | 過勞的徵兆
+syn exhaustion
+ant energy
+ex Working seven days a week on the farm led to {burnout}. | 在農場一週做七天，最後累垮了。 | 澳洲：農場打工
+ex Take a day off before you hit {burnout}. | 在累垮之前先休一天假吧。 | 工作：休假
+
+@ workload
+deck daily-life
+pos n.
+uk ˈwɜːkləʊd
+us ˈwɜːrkloʊd
+zh 工作量
+en the amount of work a person has to do
+pre —
+root work＋load
+suf —
+ety 複合字：work（工作）加 load（負荷、裝載），二十世紀出現。
+mem heavy workload＝工作量很大；manage your workload＝安排工作量。
+col heavy workload | 工作量大
+col reduce the workload | 減輕工作量
+col share the workload | 分擔工作
+syn duties
+ant —
+ex My {workload} doubles during the Christmas rush. | 聖誕節旺季我的工作量變兩倍。 | 工作：零售
+ex Can we share the {workload} more evenly? | 我們可以把工作分得平均一點嗎？ | 工作：同事
+
+@ outsource
+deck daily-life
+pos v.
+uk ˈaʊtsɔːs
+us ˈaʊtsɔːrs
+zh 外包
+en to pay another company or person to do work for you
+pre out- | 向外
+root source | 來源
+suf —
+ety 複合字：out（向外）加 source（來源），1980 年代美國商業用語，意思是從公司外部取得服務。
+mem outsource to＝外包給；outsource the cleaning＝把清潔外包。
+col outsource to | 外包給
+col outsource jobs | 把工作外包
+col outsourced services | 外包的服務
+syn contract out
+ant do in-house
+ex The hotel {outsources} its laundry to another company. | 那間飯店把洗衣外包給別的公司。 | 工作：飯店
+ex Many companies {outsource} customer service overseas. | 很多公司把客服外包到海外。 | 新聞：經濟
+
+@ cohort
+deck academic-method
+pos n.
+uk ˈkəʊhɔːt
+us ˈkoʊhɔːrt
+zh （研究的）同期群、一群人
+en a group of people with something in common, such as the same age, who are studied over time
+pre co- | 一起
+root hort | 拉丁文 hortus「圍起來的地方」
+suf —
+ety 來自拉丁文 cohors（圍起來的場地，後來指羅馬軍隊的一個步兵大隊），同源 court、garden；研究上指一起被追蹤的一群人。
+mem birth cohort＝同年出生的一群人；cohort study＝世代研究。
+col cohort study | 世代研究
+col birth cohort | 同年出生群
+col a cohort of students | 一屆學生
+syn group; generation
+ant —
+ex The study followed a {cohort} of 5,000 children for twenty years. | 這項研究追蹤了 5000 名兒童二十年。 | 學術：研究方法
+ex This year's {cohort} of working holiday makers is larger than ever. | 今年這批打工度假的人數比以往都多。 | 新聞：簽證
+
+@ longitudinal
+deck academic-method
+pos adj.
+uk ˌlɒŋɡɪˈtjuːdɪnl
+us ˌlɑːndʒəˈtuːdənl
+zh 縱向的、長期追蹤的
+en following the same people or things over a long period of time
+pre —
+root longitud | 拉丁文 longitudo「長度」
+suf -al | 形容詞字尾
+ety 來自拉丁文 longitudo（長度），源自 longus（長的）；地理上的 longitude 是經度，研究上 longitudinal 是「長時間追蹤」。
+mem longitudinal study＝縱向研究；longitudinal data＝長期追蹤資料。
+col longitudinal study | 縱向研究
+col longitudinal data | 長期追蹤資料
+col longitudinal survey | 長期調查
+syn long-term
+ant cross-sectional
+ex A {longitudinal} study tracks the same people for many years. | 縱向研究會追蹤同一群人很多年。 | 學術：研究方法
+ex The {longitudinal} data showed that sleep affects mood over time. | 長期追蹤資料顯示睡眠會慢慢影響情緒。 | 學術：心理學
+
+@ skewed
+deck academic-data
+pos adj.
+uk skjuːd
+us skjuːd
+zh 偏斜的、失真的
+en not balanced or accurate, often because of one unusual group or factor
+pre —
+root skew | 歪斜
+suf -ed | 形容詞
+ety 來自中古英語 skewen（斜著走），可能經北法文來自古法文 eschiver（閃避），來源說法不一；統計上指資料分布不對稱。
+mem skewed results＝失真的結果；skewed towards＝偏向……。
+col skewed results | 失真的結果
+col skewed towards | 偏向
+col skewed distribution | 偏態分布
+syn biased; distorted
+ant balanced
+ex The survey results were {skewed} because only young people answered. | 調查結果失真，因為只有年輕人回答。 | 學術：統計
+ex Average rent is {skewed} by a few luxury apartments. | 平均房租被幾間豪華公寓拉高了。 | 新聞：房市
+
+@ extrapolate
+deck academic-data
+pos v.
+uk ɪkˈstræpəleɪt
+us ɪkˈstræpəleɪt
+zh 推斷、外推
+en to use known facts to guess what will happen or what is true in a wider situation
+pre extra- | 在外
+root pol | 來自 interpolate 的 -pol-
+suf -ate | 動詞字尾
+ety 十九世紀由 extra-（在外）仿 interpolate（內插）造出來的字，interpolate 來自拉丁文 interpolare（修整）；外推就是「推到已知範圍之外」。
+mem extrapolate from＝從……推斷；extrapolate the trend＝推估趨勢。
+col extrapolate from | 從……推斷
+col extrapolate the data | 外推資料
+col extrapolate trends | 推估趨勢
+syn infer; project
+ant —
+ex You can't {extrapolate} from one bad day to the whole job. | 不能因為一天不順就推斷整份工作都很糟。 | 工作：心態
+ex Scientists {extrapolated} the data to predict future temperatures. | 科學家用資料外推，預測未來的氣溫。 | 學術：氣候
+
+@ caveat
+deck academic-argue
+pos n.
+uk ˈkæviæt
+us ˈkæviæt
+zh 附帶說明、但書
+en a warning or condition that limits what you have just said
+pre —
+root cave | 拉丁文 cavere「小心」
+suf -at | 拉丁文動詞變化
+ety 來自拉丁文 caveat「讓他小心」（cavere 的第三人稱命令形），出自法律用語 caveat emptor（買者自負）。
+mem with one caveat＝有一個但書；add a caveat＝加上附帶說明。
+col one caveat | 一個但書
+col with the caveat that | 但要注意
+col add a caveat | 補充說明
+syn warning; condition
+ant —
+ex The deal looks great, with one {caveat}: you must pay upfront. | 這筆交易看起來很好，但有一個但書：要先付款。 | 日常：購物
+ex The researcher added a {caveat} that the sample was small. | 研究人員補充說明樣本數很小。 | 學術：論文
+
+@ levy
+deck news
+pos n./v.
+uk ˈlevi
+us ˈlevi
+zh 徵稅、附加費；課徵
+en a tax or extra charge; to officially demand payment of a tax
+pre —
+root lev | 拉丁文 levare「舉起」
+suf -y | 名詞字尾
+ety 經古法文 levée（舉起、徵收）來自拉丁文 levare（舉起），同源 lever、elevate；「把錢收上來」就是徵稅。
+mem impose a levy＝徵收附加費；a levy on＝對……徵稅。
+col impose a levy | 徵收附加稅
+col a levy on | 對……課稅
+col tourist levy | 觀光稅
+syn tax; charge
+ant exemption
+ex The state plans to introduce a tourist {levy} on hotel stays. | 這個州計畫對住宿徵收觀光稅。 | 新聞：政策
+ex A small {levy} is added to every bottle to fund recycling. | 每瓶飲料都加了一點附加費來支持回收。 | 澳洲：生活

@@ -679,6 +679,24 @@ export const STORIES = {
     ['The poem imagines that if he dies abroad, the ground where he lies will always hold a piece of England.', '詩裡想像，如果他死在國外，埋葬他的那片土地就會永遠有一部分是英格蘭。'],
     ['Sadly, he died of an infection in 1915 on the way to battle and was buried on a Greek island.', '令人難過的是，他 1915 年在前往戰場途中因感染去世，葬在希臘的一座小島上。'],
   ] },
+  'All that we see or seem': { book: 'poe-poems', s: [
+    ['Edgar Allan Poe wrote this short poem in 1849, the year he died.', '愛倫坡在 1849 年寫下這首短詩，也就是他去世的那一年。'],
+    ['The speaker stands on a stormy beach holding a handful of golden sand.', '詩中的人站在風浪很大的海邊，手裡握著一把金色的沙。'],
+    ['However tightly he holds it, the sand slips through his fingers back into the sea.', '不管他握得多緊，沙子還是從指縫流回大海。'],
+    ['He asks whether everything we see is only a dream inside another dream.', '他問：我們看到的一切，是不是只是夢中的另一場夢？'],
+  ] },
+  'The hero of my tale': { book: 'sevastopol', s: [
+    ['As a young army officer, Tolstoy fought in the siege of Sevastopol during the Crimean War.', '托爾斯泰年輕時是軍官，在克里米亞戰爭中參加了塞瓦斯托波爾圍城戰。'],
+    ['He wrote three sketches about the city, and they made him famous in Russia.', '他寫了三篇關於這座城市的故事，讓他在俄國一舉成名。'],
+    ['Instead of glorious heroes, he showed soldiers who were afraid, proud and very human.', '他寫的不是光榮的英雄，而是會害怕、愛面子、非常有人性的士兵。'],
+    ['At the end of the May sketch he says the only hero of his story is the truth.', '在〈五月〉那篇的結尾，他說故事唯一的主角就是真實。'],
+  ] },
+  'The chess-board is the world': { book: 'lay-sermons', s: [
+    ['Thomas Henry Huxley was a biologist famous for defending Darwin, so people called him "Darwin\'s Bulldog".', '赫胥黎是生物學家，因為大力為達爾文辯護，被稱為「達爾文的鬥牛犬」。'],
+    ['In 1868 he gave a talk at a college for working men in South London.', '1868 年，他在倫敦南區一所工人學院演講。'],
+    ['He compared life to a game of chess against a hidden player who never breaks the rules.', '他把人生比作跟一個看不見的對手下棋，對手從來不犯規。'],
+    ['A good education, he said, means learning the rules of that game—the laws of Nature.', '他說，好的教育就是學會這盤棋的規則，也就是自然定律。'],
+  ] },
 };
 
 export const storyOf = (q) => {

@@ -766,6 +766,8 @@ body.v7-open .nav, body.v7-open #nav-fab, body.v7-open #exam-fab, body.v7-open .
 .tr-btns { display: flex; gap: 4px; margin: 0 0 2px; }
 .tr-btns .tr-go { position: static; opacity: .85; font-size: 14px; padding: 2px 6px; border-radius: 6px; background: var(--layer); color: var(--text-2); }
 .tr-btns .tr-go:hover { opacity: 1; }
+.tr-btns .tr-go { position: relative; }
+.tr-btns .tr-go::after { content: ''; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; transform: translate(-50%, -50%); } /* 手機上按鈕看起來小，但點的範圍有 40px */
 @media (max-width: 760px) {
   .tr-btns { display: inline-flex; margin: 0 4px 0 0; }
   .tr-btns .tr-go { padding: 0 4px; font-size: 12px; background: none; }

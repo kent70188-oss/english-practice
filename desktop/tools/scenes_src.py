@@ -1959,5 +1959,37 @@ SCENES = [
 🦑|squid|n.|魷魚
 🌗|tide|n.|潮汐
 🪨|rock fishing|n.|磯釣（在岩岸釣魚）
-""")
+"""),
+    ("footy", "au", "看球賽（footy）", "🏉", "去球場看澳式足球、橄欖球、板球會用到的字", """
+🏉|footy|n.|足球賽（澳洲口語，多指澳式足球或橄欖球）
+🏟️|stadium|n.|體育場
+🎫|ticket|n.|票
+🪑|seat|n.|座位
+🚪|gate|n.|入口（幾號門）
+🧢|supporter|n.|球迷、支持者
+🧣|scarf|n.|圍巾（球隊圍巾）
+🎽|jersey|n.|球衣
+🏆|grand final|n.|總決賽
+📅|fixture|n.|賽程表
+🔢|scoreboard|n.|記分板
+⏱️|quarter|n.|一節（比賽分四節）
+⏸️|half-time|n.|中場休息
+🥅|goal|n.|得分、球門
+🎯|kick|v./n.|踢
+✋|mark|n.|接住高球（澳式足球術語）
+👨‍⚖️|umpire|n.|裁判（澳式足球、板球用）
+🙌|cheer|v.|歡呼、加油
+📣|chant|n./v.|口號；齊聲喊
+🔥|rival|n.|對手、死對頭
+🏏|cricket|n.|板球
+🧺|test match|n.|國際板球對抗賽
+🌭|pie|n.|肉派（球場經典小吃）
+🍺|beer garden|n.|戶外啤酒區
+🚆|match-day train|n.|比賽日加開的火車
+📺|replay|n.|重播
+🤝|draw|n.|平手
+🏅|ladder|n.|積分榜（澳洲說法）
+🚫|send off|phr.|（被裁判）罰下場
+🎉|win|v.|贏
+"""),
 ]

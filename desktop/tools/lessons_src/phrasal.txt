@@ -652,3 +652,38 @@ TIP: 背片語時連同例句一起背，看到 bring up 先想「提起」，�
 Q: 「她在台北長大」 || *She was brought up in Taipei. || She brought in Taipei. || She was brought back in Taipei. || be brought up＝被養大。
 Q: This photo ___ so many memories. || *brings back || brings in || brings forward || bring back memories＝勾起回憶。
 Q: 「會議提前到週一」 || *The meeting was brought forward to Monday. || The meeting was brought about to Monday. || The meeting was brought up to Monday. || 提前是 bring forward。
+=== pay-phrasal|pay 的片語：pay back、pay off、pay for、pay up|💳|初中級
+pay 是「付錢」，加上不同的介系詞或副詞，可以表示還錢、努力有回報、付出代價等意思。
+
+## pay back：還錢；報復
+> I'll pay you back on Friday when I get paid. || 我星期五領薪水就還你。
+> He wanted to pay them back for the joke. || 他想報復他們開的玩笑。
+pay someone back＝還錢給某人；借錢的時候最常用。
+
+## pay off：還清（債）；（努力）有回報
+> It took me two years to pay off my car loan. || 我花了兩年才還清車貸。
+> All that practice finally paid off. || 那些練習終於有了回報。
+努力有回報時主詞是「努力、練習」本身：Hard work pays off.
+
+## pay for：付……的錢；為……付出代價
+> Who's paying for the petrol? || 油錢誰出？
+> You'll pay for this mistake later. || 這個錯誤你以後會付出代價。
+付錢給「人」用 pay someone，付「東西」的錢用 pay for something。
+
+## pay up：（不情願地）把欠的錢付清
+> The customer finally paid up after three emails. || 客人寄了三封信後終於把錢付了。
+口氣比較強，常用在催人還錢。
+
+## pay in／pay into：把錢存進（帳戶）
+> My boss pays my wages into my bank account every Thursday. || 老闆每週四把薪水匯進我的帳戶。
+澳洲常說 wages are paid into your account；存現金也可以說 pay in cash at the bank。
+
+## pay out：支付（大筆錢、理賠）
+> The insurance company paid out five thousand dollars. || 保險公司理賠了五千元。
+
+!: pay someone back 除了「還錢」也有「報復」的意思，要看上下文：I'll pay you back! 如果語氣很兇，可能是「你給我記住」。
+
+TIP: 跟朋友借錢時說 I'll pay you back tomorrow. 最自然；說努力有成果用 It paid off.
+Q: 「我明天還你錢」 || *I'll pay you back tomorrow. || I'll pay you off tomorrow. || I'll pay you up tomorrow. || 還錢給某人是 pay someone back。
+Q: All my hard work finally ___. || *paid off || paid in || paid out || 努力有回報是 pay off。
+Q: 「油錢誰付？」 || *Who's paying for the petrol? || Who's paying the petrol for? || Who's paying up the petrol? || 付某樣東西的錢用 pay for。

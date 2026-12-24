@@ -9,7 +9,7 @@ from kk import kk  # noqa: E402
 from scenes_src import GROUPS, SCENES  # noqa: E402
 
 v7 = {x["w"].lower(): x.get("l") for x in json.loads((ROOT / "renderer" / "v7000.json").read_text("utf-8"))}
-MANUAL_KK = {"pavlova": "[pævˋlovə]", "hairbrush": "[ˋhɛrˏbrʌʃ]", "housemate": "[ˋhaʊsˏmet]", "dustpan": "[ˋdʌstˏpæn]", "clothesline": "[ˋkloðzˏlaɪn]",
+MANUAL_KK = {"footy": "[ˋfʊtɪ]", "pavlova": "[pævˋlovə]", "hairbrush": "[ˋhɛrˏbrʌʃ]", "housemate": "[ˋhaʊsˏmet]", "dustpan": "[ˋdʌstˏpæn]", "clothesline": "[ˋkloðzˏlaɪn]",
     "beanbag": "[ˋbinˏbæg]", "unfurnished": "[ʌnˋfɝnɪʃt]", "hoodie": "[ˋhʊdɪ]", "singlet": "[ˋsɪŋglɪt]", "thongs": "[θɔŋz]",
     "smashed avo": "[smæʃt ˋævo]", "BYO": "[ˏbiwaɪˋo]", "GP": "[ˏdʒiˋpi]", "stomachache": "[ˋstʌməkˏek]", "toothache": "[ˋtuθˏek]",
     "bushfire": "[ˋbʊʃˏfaɪr]", "heatwave": "[ˋhitˏwev]", "rideshare": "[ˋraɪdˏʃɛr]", "ute": "[jut]", "campervan": "[ˋkæmpɚˏvæn]",

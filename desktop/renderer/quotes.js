@@ -134,6 +134,9 @@ export const QUOTES = [
   { q: 'Such friendship enhances prosperity, and relieves adversity of its burden by halving and sharing it.', who: 'Cicero', src: '《論友誼》（De Amicitia）第 6 章，西元前 44 年（E. S. Shuckburgh 英譯）', zh: '這樣的友誼讓順境更加美好，也把逆境的重擔分成兩半、一起承擔，讓它變輕。', bg: '古羅馬政治家西塞羅晚年借一位老人之口談友誼：真正的朋友在你得意時跟你一起高興，在你倒楣時幫你分擔。', w: [['enhance', '增進、使更好'], ['prosperity', '順境、興旺'], ['adversity', '逆境、困境'], ['halve', '減半']] },
   { q: 'It takes life to love Life.', who: 'Edgar Lee Masters', src: '《匙河集》（Spoon River Anthology）〈Lucinda Matlock〉，1915', zh: '要真正活過，才懂得熱愛生命。', bg: '詩裡的老婦人活到九十六歲，生了十二個孩子、埋葬了八個，一輩子辛勤工作；她從墳墓裡對抱怨連連的晚輩說：生命很強大，是你們太軟弱了。', w: [['it takes', '需要……（才能）'], ['life', '生活的經歷；生命']] },
   { q: "If I should die, think only this of me: That there's some corner of a foreign field That is for ever England.", who: 'Rupert Brooke', src: '十四行詩〈士兵〉（The Soldier），1914', zh: '如果我死了，只要這樣想我：在異國的田野某個角落，有一塊地方永遠屬於英格蘭。', bg: '英國詩人布魯克在第一次世界大戰剛開始時寫下這首詩，想像自己戰死埋在外國，那片土地也因此有了故鄉的一部分；他自己 1915 年在前往戰場途中病逝，葬在希臘的小島上。', w: [['should', '萬一（假設語氣）'], ['corner', '角落'], ['foreign', '外國的'], ['for ever', '永遠']] },
+  { q: 'All that we see or seem Is but a dream within a dream.', who: 'Edgar Allan Poe', src: '詩〈夢中之夢〉（A Dream Within a Dream），1849', zh: '我們所見、所顯現的一切，不過是夢中的一場夢。', bg: '愛倫坡晚年寫的短詩：詩人站在海浪拍打的岸邊，手裡握著一把金色的沙，怎麼握都留不住，沙從指縫流回大海；他問，難道一切都只是夢中之夢嗎？', w: [['seem', '看起來、顯得'], ['but', '只不過（＝only）'], ['within', '在……之中']] },
+  { q: 'The hero of my tale, whom I love with all the strength of my soul, … is—the truth.', who: 'Leo Tolstoy', src: '《塞瓦斯托波爾故事》〈五月的塞瓦斯托波爾〉，1855；Isabel F. Hapgood 英譯', zh: '我這個故事的主角——我用盡靈魂全部力量去愛的那一位——是真實。', bg: '年輕的托爾斯泰親身在克里米亞戰爭的塞瓦斯托波爾圍城當砲兵軍官，他寫戰爭不美化、不寫英雄，只寫士兵的恐懼、虛榮和死亡；這篇最後他說，故事裡沒有壞人也沒有英雄，唯一的主角是「真實」。', w: [['tale', '故事'], ['strength', '力量'], ['soul', '靈魂、內心']] },
+  { q: 'The chess-board is the world, the pieces are the phenomena of the universe, the rules of the game are what we call the laws of Nature.', who: 'Thomas Henry Huxley', src: '演講〈博雅教育，以及在哪裡找到它〉（A Liberal Education），1868，收在《世俗講道集》', zh: '棋盤就是世界，棋子是宇宙中的種種現象，遊戲規則就是我們所說的自然定律。', bg: '「達爾文的鬥牛犬」赫胥黎對倫敦的工人學院演講：人生就像一盤跟看不見的對手下的棋，對手從不犯規，但也從不手下留情；所謂教育，就是學會這盤棋的規則。', w: [['phenomena', '現象（phenomenon 的複數）'], ['universe', '宇宙'], ['laws of Nature', '自然定律']] },
 ];
 const todayIdx = (skip = 0) => {
   const d = new Date();
@@ -185,7 +188,7 @@ const COUNTRY = {
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
   'Laozi（老子）': '中國', 'Mary Wollstonecraft': '英國', 'John Stuart Mill': '英國',
   'Mencius（孟子）': '中國', 'Walter Lippmann': '美國', 'Henri Bergson': '法國',
-  'Epictetus': '古羅馬', 'Cicero': '古羅馬', 'Edgar Lee Masters': '美國', 'Rupert Brooke': '英國', 'Fukuzawa Yukichi（福澤諭吉）': '日本',
+  'Epictetus': '古羅馬', 'Cicero': '古羅馬', 'Edgar Lee Masters': '美國', 'Rupert Brooke': '英國', 'Edgar Allan Poe': '美國', 'Thomas Henry Huxley': '英國', 'Fukuzawa Yukichi（福澤諭吉）': '日本',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',
   'Swami Vivekananda': '印度', '佛陀（《法句經》）': '印度', '《奧義書》': '印度', 'Michel de Montaigne': '法國', 'Rabindranath Tagore': '印度', 'Kahlil Gibran': '黎巴嫩',
   '南非開普敦大學校訓': '南非', 'Benito Juárez': '墨西哥',
