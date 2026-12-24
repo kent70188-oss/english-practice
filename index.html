@@ -1,240 +1,35 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="web">
+<html lang="zh-Hant" data-page="open">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https:  https://api.github.com https://translate.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; frame-src https://www.youtube-nocookie.com; media-src 'self' data: blob: https: http:" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="英文練習" />
-  <meta name="theme-color" content="#0f6cbd" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-180.png" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="color-scheme" content="light dark" />
-  <style>html{background:#f3f3f3}html[data-theme=dark]{background:#1c1c1c}</style>
-  <script src="sw-reg.js"></script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="apple-mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-title" content="英文練習" /><link rel="manifest" href="manifest.json" /><link rel="apple-touch-icon" href="icon-180.png" />
   <title>英文練習</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="web.css" />
+  <style>
+    :root { --bg: #f3f3f3; --card: #fff; --text: #1b1b1b; --text2: #5f5f5f; --line: #c9c9c9; --accent: #005fb8; --on: #fff; --bad: #b3261e; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #141416; --card: #202022; --text: #f2f2f2; --text2: #b4b4b4; --line: #4a4a4d; --accent: #60cdff; --on: #111; --bad: #ff99a4; } }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); background: var(--bg); color: var(--text); font: 17px/1.7 system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    main { width: 100%; max-width: 420px; }
+    h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; }
+    p { margin: 0 0 16px; color: var(--text2); }
+    form, #done { display: grid; gap: 14px; padding: 20px; border-radius: 20px; background: var(--card); }
+    label.f { display: grid; gap: 6px; font-weight: 600; }
+    input.pw, textarea { width: 100%; min-height: 52px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--text); font: 17px/1.5 inherit; font-family: inherit; }
+    textarea { min-height: 132px; font: 16px/1.5 ui-monospace, monospace; word-break: break-all; resize: none; }
+    label.c { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+    label.c input { width: 22px; height: 22px; accent-color: var(--accent); }
+    button { min-height: 54px; border: 0; border-radius: 14px; background: var(--accent); color: var(--on); font: 700 18px system-ui, sans-serif; }
+    button:disabled { opacity: .55; }
+    :is(input, textarea, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    #msg { min-height: 30px; margin: 14px 4px 0; } #msg.bad { color: var(--bad); }
+    #done p, #done h2 { margin: 0; } #done h2 { font-size: 20px; }
+  </style>
 </head>
-<body>
-  <nav class="nav" aria-label="主選單">
-    <div class="app-title"><span class="app-icon" aria-hidden="true">E</span><span>英文練習</span></div>
-    <button class="nav-back" id="nav-back" disabled title="回到上一個看的頁面或單字（Alt＋←）"><span class="ic" data-icon="back"></span>返回上一筆</button>
-    <div class="nav-items" id="nav">
-      <button data-tab="home" aria-current="page"><span class="ic" data-icon="home"></span>首頁</button>
-      <button data-tab="library"><span class="ic" data-icon="paper"></span>試卷</button>
-      <button data-tab="wrong" hidden>錯題</button>
-      <button data-tab="space"><span class="ic" data-icon="words"></span>單字</button>
-      <button data-tab="words" hidden>單字本</button>
-      <button data-tab="dict" hidden>字典</button>
-      <button data-tab="listen" aria-expanded="false"><span class="ic" data-icon="headphones"></span>聽力<span class="caret" aria-hidden="true">▾</span></button>
-      <div class="nav-sub hidden" id="listen-sub" role="group" aria-label="聽力分類">
-        <button data-lsub="exam">測驗</button>
-        <button data-lsub="general">英語 Podcast</button>
-        <button data-lsub="au">澳洲 Podcast</button>
-        <button data-lsub="whv">澳洲打工度假</button>
-        <button data-lsub="native">母語人士節目</button>
-        <button data-lsub="night">深夜節目 18+</button>
-        <button data-lsub="bbc">BBC</button>
-        <button data-lsub="voa">VOA</button>
-      </div>
-      <button data-tab="lessons"><span class="ic" data-icon="lesson"></span>教學</button>
-      <button data-tab="read"><span class="ic" data-icon="read"></span>閱讀</button>
-      <button data-tab="video"><span class="ic" data-icon="video"></span>影片</button>
-    </div>
-    <div class="nav-items bottom">
-      <button data-tab="settings"><span class="ic" data-icon="gear"></span>設定</button>
-    </div>
-  </nav>
-
-  <header class="appbar" aria-label="英文練習"><span class="appbar-logo" aria-hidden="true">E</span><b class="appbar-name">英文練習</b><span class="appbar-ver" id="appbar-ver"></span><span class="spacer"></span><span class="appbar-st" id="appbar-st"><i aria-hidden="true"></i><span>可離線使用</span></span></header>
-  <div class="main">
-    <div class="status" id="status" role="status" aria-live="polite"></div>
-
-    <!-- 首頁 -->
-    <section id="view-home" class="page">
-      <div id="home-body"></div>
-    </section>
-
-    <!-- 題庫 -->
-    <section id="view-library" class="page hidden">
-      <header class="page-head">
-        <div id="ttl-library"></div>
-        <div class="actions">
-          <button class="btn" id="btn-zh-all" title="把所有考卷的文章和題目翻成中文存起來，交卷後按「全卷中文翻譯」就能馬上看">全部考卷翻成中文</button>
-          <button class="btn" id="btn-import"><span class="ic" data-icon="import"></span>匯入 PDF</button>
-          <button class="btn accent" id="btn-refresh"><span class="ic" data-icon="refresh"></span>上網更新題庫</button>
-        </div>
-      </header>
-      <p class="page-sub" id="lib-sub">點一份試卷就能開始寫。試題是從官方網站下載的。</p>
-      <div id="resume"></div>
-      <div class="pivot" id="level-filters" role="tablist" aria-label="考試分類"></div>
-      <div class="chips" id="exam-filters"></div>
-      <div id="lib-errors"></div>
-      <div id="shelves"></div>
-    </section>
-
-    <!-- 錯題 -->
-    <section id="view-wrong" class="page hidden">
-      <header class="page-head">
-        <div id="ttl-wrong"></div>
-        <div class="actions"><button class="btn accent big" id="btn-practice">開始練習</button></div>
-      </header>
-      <p class="page-sub" id="wrong-sub"></p>
-      <div id="wrong-body"></div>
-    </section>
-
-    <!-- 單字 -->
-    <section id="view-words" class="page words-page hidden">
-      <div id="words-body"></div>
-    </section>
-
-    <!-- 詞彙空間 -->
-    <section id="view-space" class="page space-page hidden">
-      <div id="space-body"></div>
-    </section>
-
-    <!-- 成績 -->
-    <section id="view-history" class="page hidden">
-      <header class="page-head">
-        <div id="ttl-history"></div>
-        <div class="actions"><button class="btn" id="btn-clear-history"><span class="ic" data-icon="trash"></span>清除全部紀錄</button></div>
-      </header>
-      <p class="page-sub" id="hist-sub"></p>
-      <div id="history-list"></div>
-    </section>
-
-    <!-- 聽力 -->
-    <section id="view-lessons" class="page hidden">
-      <header class="page-head"><h1>教學</h1></header>
-      <p class="page-sub">用繁體中文講解。點例句可以聽發音，每課最後有小測驗。</p>
-      <div id="lessons-body"></div>
-    </section>
-
-    <section id="view-read" class="page hidden">
-      <header class="page-head"><h1>閱讀</h1></header>
-      <div id="read-body"></div>
-    </section>
-
-    <section id="view-video" class="page hidden">
-      <header class="page-head"><h1>影片</h1></header>
-      <div id="vid-live"></div>
-      <div id="video-body"></div>
-    </section>
-
-    <section id="view-listen" class="page hidden">
-      <header class="page-head"><h1 id="listen-title">聽力</h1></header>
-      <p class="page-sub" id="listen-sub-desc"></p>
-      <div id="listen-body"></div>
-      <div id="media-park" hidden></div>
-    </section>
-
-    <!-- 設定 -->
-    <section id="view-settings" class="page hidden">
-      <header class="page-head"><h1>設定</h1></header>
-      <div id="upd-status" class="upd-status hidden" role="status"></div>
-      <div class="setting-list web-only" id="upd-box" hidden>
-        <div class="setting"><div><b id="upd-now">目前版本</b><p>打開或切回 App 時會自動檢查並更新，不用關掉重開。<span id="upd-check-msg"></span></p><p id="upd-boot"></p></div><button class="btn subtle" id="upd-check">檢查更新</button></div>
-      </div>
-      <h2 class="group-title">匯入書籍</h2>
-      <div class="setting-list">
-        <div class="setting"><div><b>匯入英文原文書</b><p>可以一次選很多本。txt、epub、pdf、html、md 都可以，會自動翻成繁體中文，放在「閱讀 → 經典好書 → 自己上傳」。想要更準，用 <a href="https://claude.ai/artifact/2DrH3sN7hnGBRoePPRAQnU" target="_blank" rel="noopener">AI 書籍翻譯</a>（自己的 Claude 帳號）翻好、匯出，再從這裡匯入。</p></div>
-          <button class="btn accent" data-setimport>＋ 匯入書籍</button><input type="file" id="set-bkfile" multiple accept=".txt,.md,.epub,.pdf,.html,.htm,.xhtml,.json,application/json,text/plain,application/epub+zip,application/pdf,text/html" hidden></div>
-        <p class="muted set-imp-msg" id="set-imp-msg"></p>
-      </div>
-      <h2 class="group-title desk-only">全部資料下載</h2>
-      <div class="setting-list big-dl desk-only" id="big-dl">
-        <p class="muted" style="margin:0 0 8px;font-size:13px">一次把所有資料下載到電腦，之後不用一個一個點進去等下載，沒有網路也能用。已經下載過的會跳過，可以隨時停止、之後再接著下載。</p>
-        <label><input type="checkbox" data-big="papers" checked> 所有考卷和聽力測驗語音檔</label>
-        <label><input type="checkbox" data-big="zh" checked> 所有考卷的中文翻譯</label>
-        <label><input type="checkbox" data-big="pod" checked> 所有 Podcast 節目的每一集（音檔、逐字稿、中文翻譯）</label>
-        <label><input type="checkbox" data-big="asr"> Podcast 同時用語音辨識對時；沒有逐字稿的用語音辨識產生（很花時間，每集要幾分鐘）</label>
-        <div class="big-dl-row"><button class="btn accent" id="big-dl-go">開始全部下載</button><span class="muted" id="big-dl-msg"></span></div>
-      </div>
-      <h2 class="group-title">外觀</h2>
-      <div class="theme-pick" id="theme-pick" role="radiogroup" aria-label="主題">
-        <button data-theme-opt="light" role="radio"><span class="swatch light"></span>亮色</button>
-        <button data-theme-opt="dark" role="radio"><span class="swatch dark"></span>深色</button>
-        <button data-theme-opt="system" role="radio"><span class="swatch system"></span>跟隨系統</button>
-      </div>
-      <div class="color-pick" id="color-pick" role="radiogroup" aria-label="主題色">
-        <button data-color="blue" role="radio"><i style="background:#005fb8"></i>海洋藍</button>
-        <button data-color="teal" role="radio"><i style="background:#00807a"></i>湖水綠</button>
-        <button data-color="green" role="radio"><i style="background:#2b8a3e"></i>森林綠</button>
-        <button data-color="purple" role="radio"><i style="background:#7048c8"></i>薰衣草紫</button>
-        <button data-color="pink" role="radio"><i style="background:#c2336f"></i>櫻花粉</button>
-        <button data-color="orange" role="radio"><i style="background:#c75a12"></i>暖陽橘</button>
-        <button data-color="red" role="radio"><i style="background:#b8323a"></i>莓果紅</button>
-        <button data-color="gray" role="radio"><i style="background:#4b5563"></i>石墨灰</button>
-      </div>
-      <h2 class="group-title">發音</h2>
-      <div class="setting-list">
-        <div class="setting"><div><b>唸英文的速度</b><p>覺得太快就往左拉，按「試聽」聽聽看。</p></div>
-          <div class="rate-ctl"><span>慢</span><input type="range" id="speech-rate" min="0.4" max="1.2" step="0.1" aria-label="唸英文的速度"><span>快</span><b id="speech-rate-val"></b><button class="btn" id="speech-test">試聽</button><button class="btn" id="speech-test-word">試聽單字</button></div></div>
-        <div class="setting voice-setting"><div><b>選擇聲音</b><p>點一下選擇，按喇叭先聽。</p></div>
-          <div class="voice-list" id="voice-list" role="radiogroup" aria-label="聲音"></div>
-          <div class="voice-more"><span id="voice-note"></span><button class="btn subtle" id="voice-add">新增英文語音</button></div></div>
-      </div>
-
-      <h2 class="group-title">資料</h2>
-      <div class="setting-list" id="data-list">
-        <div class="setting desk-only" id="bk-desk"><div><b>備份／跟手機互通</b><p>匯出的檔案跟手機版的備份格式一樣：電腦匯出、手機「設定 → 備份 → 匯入備份」就能接著用；手機匯出的檔案也能在這裡匯入。匯入會取代這台電腦的成績、錯題、單字進度（匯入前會先自動另存一份）。AI 金鑰不會放進備份。</p></div>
-          <div class="bk-btns"><button class="btn accent" data-bk="out">匯出備份</button><button class="btn" data-bk="in">匯入備份</button></div></div>
-        <div class="setting desk-only" id="cloud-box-desk"></div>
-      </div>
-      <details class="set-more"><summary>清除資料</summary>
-      <div class="setting-list" id="clear-list">
-        <div class="setting"><div><b>成績紀錄</b><p>刪除所有交卷分數。</p></div><button class="btn" data-clear="history">清除</button></div>
-        <div class="setting"><div><b>作答進度</b><p>刪除還沒交卷的試卷進度。</p></div><button class="btn" data-clear="progress">清除</button></div>
-        <div class="setting"><div><b>錯題與單字</b><p>清空錯題列表和單字本。</p></div><button class="btn" data-clear="wrong">清除</button></div>
-        <div class="setting"><div><b>下載的檔案</b><p>刪除已下載的試卷、詳解與字典資料，需要時會重新下載。自行匯入的試卷會保留。</p></div><button class="btn" data-clear="cache">清除</button></div>
-      </div>
-      </details>
-      <details class="set-more"><summary>關於、資料來源</summary>
-      <div class="setting-list">
-        <div class="setting"><div><b id="about-ver">英文練習</b>
-          <p>試題來源：心測中心（會考）、大考中心（學測、指考、高中英聽）、技專校院招生委員會聯合會（統測）、臺灣警察專科學校（警專）。7000 單字：大考中心《高中英文參考詞彙表》（111 學年度起適用），著作權屬大考中心，僅供非營利使用；KK 音標由卡內基美隆大學 CMU Pronouncing Dictionary（BSD 授權）轉換。Podcast 音檔從各節目官方網站串流，逐字稿來自節目網頁，中文為機器翻譯。內建離線字典來自 ECDICT（MIT 授權），繁體轉換使用 OpenCC（Apache-2.0）。版權屬於原作者，僅供個人練習。</p></div></div>
-      </div>
-      </details>
-      <details class="set-more"><summary>免費英文資源（托福、雅思、Duolingo…）</summary>
-      <div class="links" id="free-links"></div>
-      </details>
-    </section>
-
-    <!-- 作答 -->
-    <section id="view-exam" class="exam hidden">
-      <div class="cmdbar" id="cmdbar"></div>
-      <div class="audio-bar hidden" id="audio-bar"></div>
-      <div class="exam-body">
-        <div class="pdf-scroll" id="pdf-scroll"><div id="pdf-pages"></div></div>
-        <aside class="result-pane hidden" id="result-pane" aria-label="成績與講解"></aside>
-      </div>
-      <div class="flyout hidden" id="flyout"></div>
-      <div class="coach hidden" id="coach"></div>
-    </section>
-  </div>
-
-  <button class="to-top hidden" id="to-top" title="回到最上面" aria-label="回到最上面"><span class="ic" data-icon="back"></span></button>
-
-  <dialog id="dlg-import">
-    <form method="dialog">
-      <h2>匯入自己的試題 PDF</h2>
-      <p class="muted">適合學校段考、模擬考、補習班或出版社的試卷。檔案只存在這支手機裡，不會上傳。PDF 裡的字可以選取的（電子檔）最好用；掃描檔要先做文字辨識才能直接點選項作答。</p>
-      <label>試卷 PDF<input type="file" id="imp-file" accept="application/pdf,.pdf" /></label>
-      <label>答案 PDF（選填，或在下面直接輸入答案）<input type="file" id="imp-ans" accept="application/pdf,.pdf" /></label>
-      <label>名稱<input id="imp-title" placeholder="例如：第一次模擬考" /></label>
-      <label>程度<select id="imp-exam"><option value="cap">國中（四選一）</option><option value="gsat">高中</option></select></label>
-      <label>答案（選填）<textarea id="imp-key" rows="3" placeholder="例如：1 A 2 C 3 D，或連續輸入 ACDB"></textarea></label>
-      <div class="dlg-actions">
-        <button class="btn" value="cancel">取消</button>
-        <button class="btn accent" value="ok">匯入</button>
-      </div>
-    </form>
-  </dialog>
-
-  <div class="pop hidden" id="pop" role="dialog" aria-label="翻譯"></div>
-  <script type="module" src="app.js"></script>
-  <script type="module" src="web.js"></script>
-</body>
+<body><main><h1>英文練習</h1><p>這是私人的 App，需要密碼。每支手機只要輸入一次。</p><form hidden><label class="f">密碼<input class="pw" id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" /></label><label class="c"><input type="checkbox" id="show" />顯示密碼</label><button id="go">打開</button></form><p id="msg" role="status" aria-live="polite"></p></main>
+<script src="lock.js"></script></body>
 </html>
