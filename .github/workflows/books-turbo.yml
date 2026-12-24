@@ -44,8 +44,8 @@ jobs:
 
   translate:
     needs: prep
-    # 12/23 15:37 使用者：「優先抓書並上架，12/25後再執行翻譯」→ 翻譯先停；要恢復就把 false && 拿掉
-    if: false && needs.prep.outputs.skip != '1'
+    # 12/23 15:37 使用者：「優先抓書並上架，12/25後再執行翻譯」→ 12/25 已恢復翻譯（拿掉 false &&）
+    if: needs.prep.outputs.skip != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -77,7 +77,7 @@ jobs:
 
   merge:
     needs: [prep, translate]
-    if: false && always() && needs.prep.outputs.skip != '1'  # 翻譯暫停期間不用合併、也不接力
+    if: always() && needs.prep.outputs.skip != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

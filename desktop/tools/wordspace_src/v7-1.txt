@@ -16007,3 +16007,804 @@ syn sugary; kind
 ant bitter; sour
 ex "I'll pick you up at eight." "{Sweet} as!" | 「我八點去接你。」「好啊，沒問題！」 | 澳洲：口語
 ex I've got a real {sweet} tooth. | 我超愛吃甜食。 | 日常：飲食
+
+
+@ table
+deck v7-1
+pos n./v.
+uk ˈteɪbəl
+us ˈteɪbəl
+zh 桌子；表格；提出討論
+en a piece of furniture with a flat top; a list of facts in rows and columns; to present for discussion
+pre —
+root tabul 木板
+suf -le
+ety 經古法文來自拉丁文 tabula（木板、寫字板）；同源字 tablet、tabulate。
+mem book a table＝訂位；set the table＝擺餐具；table of contents＝目錄。
+col book a table | 訂位
+col set the table | 擺餐具
+col on the table | 提出討論中
+syn desk; chart
+ant —
+ex Can I book a {table} for four at seven? | 我可以訂七點四個人的位子嗎？ | 餐廳：訂位
+ex The results are shown in {Table} 2. | 結果列在表 2。 | 學習：報告
+
+@ tail
+deck v7-1
+pos n./v.
+uk teɪl
+us teɪl
+zh 尾巴；尾部；跟蹤
+en the part at the back of an animal's body; the end part of something; to follow secretly
+pre —
+root —
+suf —
+ety 古英文 tægl（尾巴），本土日耳曼字。tails 也指硬幣的反面。
+mem heads or tails＝正面還是反面；tail end＝末尾；tail light＝車尾燈。
+col heads or tails | 正面還反面
+col tail end | 尾聲
+col tail light | 車尾燈
+syn end
+ant head
+ex The dog wagged its {tail} when it saw me. | 狗看到我就搖尾巴。 | 日常：寵物
+ex Heads or {tails}? Loser pays for coffee. | 正面還是反面？輸的請咖啡。 | 日常：朋友
+
+@ take
+deck v7-1
+pos v.
+uk teɪk
+us teɪk
+zh 拿；帶走；搭乘；花（時間）；接受
+en to get hold of; to carry or lead somewhere; to use transport; to need time
+pre —
+root —
+suf —
+ety 古英文晚期 tacan，借自古北歐語 taka（抓、拿）；取代了古英文本來的 niman。過去式 took、過去分詞 taken。
+mem take a bus＝搭公車；take time＝花時間；take a break＝休息一下。
+col take a bus | 搭公車
+col take a break | 休息一下
+col take care | 保重
+syn get; carry
+ant give
+ex It {takes} about 40 minutes to get to the city. | 到市區大約要 40 分鐘。 | 澳洲：通勤
+ex Let's {take} a five-minute break. | 我們休息五分鐘吧。 | 工作：開會
+
+@ talk
+deck v7-1
+pos v./n.
+uk tɔːk
+us tɔːk
+zh 說話；談；演講
+en to speak to someone; a conversation; a speech to an audience
+pre —
+root —
+suf —
+ety 中古英語 talken，跟 tale（故事）、tell 同源，本土日耳曼字。
+mem talk to＝跟……說話；small talk＝閒聊；give a talk＝做演講。
+col talk to | 跟……說話
+col small talk | 閒聊
+col give a talk | 演講
+syn speak; chat
+ant —
+ex Can I {talk} to you for a minute? | 可以跟你談一下嗎？ | 工作：同事
+ex Aussies are great at small {talk}. | 澳洲人很會閒聊。 | 澳洲：文化
+
+@ tall
+deck v7-1
+pos adj.
+uk tɔːl
+us tɔːl
+zh 高的；（數量）多的
+en having greater height than average; of a stated height
+pre —
+root —
+suf —
+ety 古英文 getæl（敏捷的、能幹的），意思後來才變成「高」。
+mem How tall are you?＝你多高？；a tall order＝很難辦到的事；tall tale＝誇張的故事。
+col how tall | 多高
+col tall order | 很難的要求
+col tall tale | 吹牛的故事
+syn high
+ant short
+ex He's about 180 centimetres {tall}. | 他大概 180 公分高。 | 日常：描述人
+ex Finishing it by Friday is a {tall} order. | 星期五前做完是很難的要求。 | 工作：專案
+
+@ tape
+deck v7-1
+pos n./v.
+uk teɪp
+us teɪp
+zh 膠帶；錄音帶；錄下
+en a narrow strip of material; a strip used for recording sound or pictures; to record
+pre —
+root —
+suf —
+ety 古英文 tæppe（布條），來源不明；「錄音帶」是二十世紀的意思。
+mem sticky tape＝透明膠帶；tape measure＝捲尺；red tape＝繁文縟節。
+col sticky tape | 膠帶
+col tape measure | 捲尺
+col red tape | 官僚程序
+syn strip
+ant —
+ex Do you have any sticky {tape}? | 你有透明膠帶嗎？ | 工作：辦公室
+ex There's a lot of red {tape} when you apply for a visa. | 申請簽證有很多繁瑣的程序。 | 澳洲：簽證
+
+@ taste
+deck v7-1
+pos n./v.
+uk teɪst
+us teɪst
+zh 味道；品味；嚐
+en the flavour of something; the ability to judge what is good; to try food or drink
+pre —
+root tax 摸、評價
+suf —
+ety 經古法文 taster（摸、嚐）來自通俗拉丁文 taxitare，和 tangere（摸）有關；同源字 tact。
+mem taste good＝好吃；good taste＝有品味；a taste of＝嚐一點、體驗。
+col taste good | 好吃
+col good taste | 好品味
+col a taste of | 體驗一下
+syn flavour
+ant —
+ex This soup {tastes} amazing! | 這湯好好喝！ | 餐廳：用餐
+ex She has great {taste} in clothes. | 她穿衣服很有品味。 | 日常：稱讚
+
+@ taxicab
+deck v7-1
+pos n.
+uk ˈtæksikæb
+us ˈtæksikæb
+zh 計程車
+en a car with a driver that you pay to take you somewhere (usually just "taxi" or "cab")
+pre —
+root tax 收費
+suf —
+ety 由 taximeter（計費表）的 taxi 加 cabriolet（輕便馬車）的 cab 組成；taxi 來自希臘文 taxis（排列、收費）。日常多說 taxi 或 cab。
+mem take a taxi＝搭計程車；taxi rank＝計程車招呼站（澳英）；call a cab＝叫車。
+col take a taxi | 搭計程車
+col taxi rank | 計程車招呼站
+col call a cab | 叫車
+syn taxi; cab
+ant —
+ex The {taxicab} rank is outside the terminal. | 計程車招呼站在航廈外面。 | 旅遊：機場
+ex Is it cheaper to take a {taxicab} or an Uber? | 搭計程車還是 Uber 比較便宜？ | 澳洲：交通
+
+@ tea
+deck v7-1
+pos n.
+uk tiː
+us tiː
+zh 茶；（澳英）晚餐
+en a hot drink made from dried leaves; (Aus/UK) the evening meal
+pre —
+root —
+suf —
+ety 經荷蘭文 thee 來自閩南語「茶」（tê）；從海路傳入的語言多說 tea 類，從陸路傳入的多說 chai 類。
+mem a cup of tea＝一杯茶；What's for tea?＝晚餐吃什麼？；not my cup of tea＝不是我的菜。
+col cup of tea | 一杯茶
+col cuppa | （澳）一杯茶
+col not my cup of tea | 不是我喜歡的
+syn —
+ant —
+ex "What's for {tea}?" "Spag bol." | 「晚餐吃什麼？」「波隆那肉醬麵。」 | 澳洲：家庭
+ex Want a cuppa? I'm making {tea}. | 要喝杯茶嗎？我在泡茶。 | 日常：同事
+
+@ teach
+deck v7-1
+pos v.
+uk tiːtʃ
+us tiːtʃ
+zh 教；教導
+en to give lessons; to help someone learn
+pre —
+root —
+suf —
+ety 古英文 tǣcan（指示、教），和 token（記號）同源，本土日耳曼字。過去式 taught。
+mem teach English＝教英文；teach someone a lesson＝給某人一點教訓；teach yourself＝自學。
+col teach English | 教英文
+col teach a lesson | 給教訓
+col self-taught | 自學的
+syn instruct
+ant learn
+ex Could you {teach} me how to make a flat white? | 你可以教我怎麼做白咖啡嗎？ | 澳洲：咖啡店打工
+ex My mum {taught} me to cook. | 我媽媽教我煮飯。 | 日常：家庭
+
+@ teacher
+deck v7-1
+pos n.
+uk ˈtiːtʃə
+us ˈtiːtʃər
+zh 老師；教師
+en a person whose job is to teach
+pre —
+root teach 教
+suf -er（人）
+ety 由 teach 加表示「人」的 -er。
+mem English teacher＝英文老師；primary school teacher＝小學老師；relief teacher＝代課老師（澳洲）。
+col English teacher | 英文老師
+col relief teacher | （澳）代課老師
+col teacher's pet | 老師的寵兒
+syn instructor; tutor
+ant student
+ex She works as a primary school {teacher} in Perth. | 她在伯斯當小學老師。 | 工作：職業
+ex My English {teacher} always made us read aloud. | 我的英文老師總是要我們大聲朗讀。 | 學習：課堂
+
+@ team
+deck v7-1
+pos n./v.
+uk tiːm
+us tiːm
+zh 隊；團隊；合作
+en a group of people who work or play together; to work together
+pre —
+root —
+suf —
+ety 古英文 tēam（一套拉車的牲口、一家子），本土日耳曼字；「一起拉車」→「一起做事的人」。
+mem team member＝隊員；team up with＝和……合作；teamwork＝團隊合作。
+col team up | 合作
+col team player | 有團隊精神的人
+col footy team | （澳）足球隊
+syn group; squad
+ant —
+ex I'm a good {team} player. | 我很有團隊精神。 | 工作：面試
+ex Which footy {team} do you go for? | 你支持哪一隊足球隊？ | 澳洲：運動
+
+@ teenager
+deck v7-1
+pos n.
+uk ˈtiːneɪdʒə
+us ˈtiːneɪdʒər
+zh 青少年
+en a person between 13 and 19 years old
+pre —
+root teen 十
+suf -age、-er
+ety 由 teen-age（十幾歲的）加 -er；teen 來自 -teen（thirteen 到 nineteen 的字尾），二十世紀美國英文開始常用。
+mem as a teenager＝青少年時期；teenage years＝青春期；typical teenager＝典型的青少年。
+col as a teenager | 青少年時
+col teenage years | 十幾歲的時候
+col typical teenager | 典型青少年
+syn adolescent; teen
+ant adult
+ex I lived in Taichung as a {teenager}. | 我青少年時住在台中。 | 日常：聊天
+ex Our neighbour has two {teenagers}. | 我們鄰居有兩個十幾歲的孩子。 | 日常：鄰居
+
+@ telephone
+deck v7-1
+pos n./v.
+uk ˈtelɪfəʊn
+us ˈtelɪfoʊn
+zh 電話；打電話
+en a device for talking to someone far away; to call someone
+pre tele- 遠
+root phon 聲音
+suf —
+ety 十九世紀用希臘文 tēle（遠）加 phōnē（聲音）造的字；同源字 television、symphony。日常多說 phone。
+mem telephone number＝電話號碼；on the telephone＝在講電話；telephone interview＝電話面試。
+col telephone number | 電話號碼
+col telephone interview | 電話面試
+col answer the telephone | 接電話
+syn phone
+ant —
+ex I have a {telephone} interview at ten. | 我十點有電話面試。 | 工作：求職
+ex Please write your {telephone} number here. | 請在這裡寫你的電話號碼。 | 日常：填表
+
+@ television
+deck v7-1
+pos n.
+uk ˈtelɪvɪʒən
+us ˈtelɪvɪʒən
+zh 電視
+en a system or device for receiving moving pictures and sound
+pre tele- 遠
+root vis 看
+suf -ion（名詞）
+ety 二十世紀初用希臘文 tēle（遠）加拉丁文 visio（看）造的混合字；同源字 vision、visit。日常多說 TV、telly（英澳）。
+mem watch television＝看電視；on television＝在電視上；reality television＝實境秀。
+col watch television | 看電視
+col on television | 在電視上播
+col television series | 電視影集
+syn TV; telly
+ant —
+ex There's nothing good on {television} tonight. | 今晚電視沒什麼好看的。 | 日常：在家
+ex The cricket is on free-to-air {television}. | 板球在免費電視台播。 | 澳洲：運動
+
+@ tell
+deck v7-1
+pos v.
+uk tel
+us tel
+zh 告訴；講述；分辨
+en to give information to someone; to say a story; to know or recognise
+pre —
+root —
+suf —
+ety 古英文 tellan（數、敘述），和 tale、talk 同源；bank teller（數錢的人）保留「數」的意思。過去式 told。
+mem tell me＝告訴我；tell the truth＝說實話；tell the difference＝分辨差別。
+col tell the truth | 說實話
+col tell the difference | 分辨
+col I can tell | 我看得出來
+syn inform; say
+ant —
+ex Can you {tell} me where the bathroom is? | 可以告訴我廁所在哪裡嗎？ | 日常：問路
+ex I can't {tell} the difference between the two. | 我分不出這兩個的差別。 | 日常：購物
+
+@ temple
+deck v7-1
+pos n.
+uk ˈtempəl
+us ˈtempəl
+zh 寺廟；神殿；太陽穴
+en a building for worship; the flat part on each side of the forehead
+pre —
+root templ 劃出的聖地
+suf -le
+ety 「寺廟」來自拉丁文 templum（劃出來的聖地）；「太陽穴」來自通俗拉丁文 tempula，源自 tempus（時間、太陽穴），是另一個字。
+mem Buddhist temple＝佛寺；visit a temple＝參拜寺廟；at the temples＝在太陽穴。
+col Buddhist temple | 佛寺
+col temple fair | 廟會
+col rub your temples | 揉太陽穴
+syn shrine
+ant —
+ex There's a big Buddhist {temple} in Wollongong. | 臥龍崗有一座大佛寺。 | 澳洲：旅遊
+ex I've got a headache right here at my {temples}. | 我太陽穴這裡很痛。 | 健康：看病
+
+@ tennis
+deck v7-1
+pos n.
+uk ˈtenɪs
+us ˈtenɪs
+zh 網球
+en a game in which two or four players hit a ball over a net with rackets
+pre —
+root —
+suf —
+ety 經盎格魯法文 tenetz（拿著！接球！），是發球時的喊聲，源自法文 tenir（拿）；同源字 tenant。
+mem play tennis＝打網球；tennis court＝網球場；the Australian Open＝澳網（網球）。
+col play tennis | 打網球
+col tennis court | 網球場
+col table tennis | 桌球
+syn —
+ant —
+ex Do you want to play {tennis} on Saturday? | 星期六要不要打網球？ | 日常：運動
+ex The Australian Open {tennis} is on in January. | 澳洲網球公開賽在一月舉行。 | 澳洲：運動
+
+@ terrible
+deck v7-1
+pos adj.
+uk ˈterəbəl
+us ˈterəbəl
+zh 糟糕的；可怕的；非常嚴重的
+en very bad or unpleasant; causing fear; very great
+pre —
+root terr 驚嚇
+suf -ible（能……的）
+ety 經古法文來自拉丁文 terribilis（令人害怕的），源自 terrere（驚嚇）；同源字 terror、terrify。
+mem terrible weather＝很糟的天氣；feel terrible＝覺得很不舒服、很愧疚；a terrible mistake＝很嚴重的錯。
+col feel terrible | 很難受
+col terrible traffic | 很糟的交通
+col terrible at | 很不擅長
+syn awful; dreadful
+ant great; wonderful
+ex I feel {terrible} — I think I've got the flu. | 我好難受，好像感冒了。 | 健康：生病
+ex I'm {terrible} at remembering names. | 我很不會記名字。 | 日常：自我介紹
+
+@ test
+deck v7-1
+pos n./v.
+uk test
+us test
+zh 測驗；檢驗；測試
+en an exam; a medical check; to check how something works
+pre —
+root test 陶罐
+suf —
+ety 經古法文 test 來自拉丁文 testum（陶罐），原指試金用的小罐子，後來才有「檢驗」的意思。
+mem driving test＝駕照考試；blood test＝驗血；test drive＝試駕。
+col driving test | 駕照考試
+col blood test | 驗血
+col put to the test | 考驗
+syn exam; check
+ant —
+ex I passed my driving {test} today! | 我今天考過駕照了！ | 澳洲：開車
+ex The doctor wants me to do a blood {test}. | 醫生要我去驗血。 | 健康：看病
+
+@ than
+deck v7-1
+pos conj./prep.
+uk ðæn
+us ðæn
+zh 比（用在比較）
+en used to compare two things
+pre —
+root —
+suf —
+ety 古英文 þanne／þonne，原本和 then 是同一個字，後來拼法分開。注意 than（比）和 then（然後）不同。
+mem more than＝超過；rather than＝而不是；less than＝少於。
+col more than | 超過
+col rather than | 而不是
+col other than | 除了
+syn —
+ant —
+ex Rent in Sydney is higher {than} in Adelaide. | 雪梨的房租比阿德雷德高。 | 澳洲：租屋
+ex I'd rather walk {than} wait for the bus. | 我寧可走路也不要等公車。 | 日常：通勤
+
+@ thank
+deck v7-1
+pos v./n.
+uk θæŋk
+us θæŋk
+zh 感謝；謝謝
+en to tell someone you are grateful
+pre —
+root —
+suf —
+ety 古英文 þancian，和 think（想）同源，本土日耳曼字：「感謝」原本就是「記在心上」。
+mem thank you＝謝謝你；thanks to＝多虧；Thank God＝謝天謝地。
+col thank you | 謝謝
+col thanks to | 多虧
+col thanks a lot | 非常感謝
+syn —
+ant —
+ex {Thank} you so much for your help. | 非常謝謝你的幫忙。 | 日常：道謝
+ex {Thanks} to you, I found a job. | 多虧你，我找到工作了。 | 工作：道謝
+
+@ that
+deck v7-1
+pos pron./conj./adj./adv.
+uk ðæt
+us ðæt
+zh 那個；那；（引導子句）……的
+en used for something farther away; used to introduce a clause
+pre —
+root —
+suf —
+ety 古英文 þæt，本土日耳曼字，和 the、this 同源。
+mem that one＝那個；so that＝以便；that's it＝就這樣、好了。
+col that one | 那一個
+col so that | 以便
+col that's right | 沒錯
+syn —
+ant this
+ex Can I try {that} one on? | 我可以試穿那件嗎？ | 日常：購物
+ex I think {that} the meeting is at three. | 我想會議是三點。 | 工作：開會
+
+@ theater
+deck v7-1
+pos n.
+uk ˈθɪətə
+us ˈθiːətər
+zh 劇院；戲劇；（醫院）手術室
+en a building where plays are performed; plays as an art; (UK/Aus) a room for operations
+pre —
+root thea 看
+suf -er
+ety 經法文來自希臘文 theatron（看的地方），源自 theasthai（觀看）；同源字 theory。英澳拼 theatre，美式拼 theater。
+mem go to the theatre＝去看戲；movie theater＝（美）電影院；operating theatre＝手術室。
+col go to the theatre | 去看戲
+col movie theater | （美）電影院
+col operating theatre | 手術室
+syn playhouse
+ant —
+ex We're going to the {theater} to see a musical. | 我們要去劇院看音樂劇。 | 日常：休閒
+ex He's still in the operating {theatre}. | 他還在手術室裡。 | 健康：醫院
+
+@ then
+deck v7-1
+pos adv./adj.
+uk ðen
+us ðen
+zh 那時；然後；那麼
+en at that time; next; in that case
+pre —
+root —
+suf —
+ety 古英文 þanne，和 than 原本是同一個字；同源字 that、the。
+mem back then＝那時候；and then＝然後；see you then＝到時見。
+col back then | 那時候
+col see you then | 到時見
+col now and then | 偶爾
+syn next; afterwards
+ant now
+ex Turn left, {then} go straight for 200 metres. | 左轉，然後直走 200 公尺。 | 日常：問路
+ex "Monday at ten?" "OK, see you {then}." | 「星期一十點？」「好，到時見。」 | 工作：約時間
+
+@ there
+deck v7-1
+pos adv./n.
+uk ðeə
+us ðer
+zh 那裡；有（there is／are）
+en in or to that place; used to say something exists
+pre —
+root —
+suf —
+ety 古英文 þǣr，本土日耳曼字，和 that、then 同源。
+mem over there＝在那邊；there is／are＝有；there you go＝給你、你看吧。
+col over there | 在那邊
+col there is | 有
+col there you go | 給你
+syn —
+ant here
+ex The toilets are over {there}. | 廁所在那邊。 | 日常：問路
+ex "Here's your change." "{There} you go." | 「這是找你的錢。」「給你。」 | 日常：購物
+
+@ these
+deck v7-1
+pos pron./adj.
+uk ðiːz
+us ðiːz
+zh 這些
+en plural of this; the things or people near you
+pre —
+root —
+suf —
+ety this 的複數，古英文 þās；現代拼法 these 從中古英語來。
+mem these days＝最近；one of these days＝總有一天；these ones＝這些。
+col these days | 最近
+col one of these days | 總有一天
+col these ones | 這幾個
+syn —
+ant those
+ex How much are {these} apples? | 這些蘋果多少錢？ | 日常：市場
+ex {These} days I work from home on Fridays. | 最近我星期五在家上班。 | 工作：遠距
+
+@ thick
+deck v7-1
+pos adj.
+uk θɪk
+us θɪk
+zh 厚的；濃的；粗的；笨的（口語）
+en having a large distance between two sides; dense; (informal) not clever
+pre —
+root —
+suf —
+ety 古英文 þicce，本土日耳曼字。
+mem thick fog＝濃霧；thick accent＝很重的口音；through thick and thin＝不論好壞、同甘共苦。
+col thick fog | 濃霧
+col thick accent | 口音重
+col through thick and thin | 同甘共苦
+syn dense; heavy
+ant thin
+ex The walls are really {thick}, so it's quiet. | 牆很厚，所以很安靜。 | 澳洲：租屋
+ex They've stuck together through {thick} and thin. | 他們一路同甘共苦。 | 感情：友情
+
+@ thin
+deck v7-1
+pos adj.
+uk θɪn
+us θɪn
+zh 薄的；瘦的；稀的
+en having a small distance between two sides; not fat; not thick (of liquids)
+pre —
+root —
+suf —
+ety 古英文 þynne，本土日耳曼字；和拉丁文 tenuis（細的，同源字 tenuous）同出一源。
+mem thin crust＝薄皮（披薩）；thin air＝稀薄的空氣；vanish into thin air＝消失得無影無蹤。
+col thin crust | 薄皮
+col thin air | 稀薄空氣
+col wear thin | （耐心）快用完
+syn slim; slender
+ant thick; fat
+ex Can I get a {thin} crust pizza? | 可以給我一個薄皮披薩嗎？ | 餐廳：點餐
+ex My patience is wearing {thin}. | 我快沒耐心了。 | 日常：抱怨
+
+@ thing
+deck v7-1
+pos n.
+uk θɪŋ
+us θɪŋ
+zh 東西；事情
+en an object; a matter, fact or idea
+pre —
+root —
+suf —
+ety 古英文 þing，原本指「集會、議事」，後來變成「討論的事」→「事情」→「東西」；北歐議會 Althing 保留原意。
+mem the thing is＝問題是；first thing＝一大早；not a big thing＝沒什麼大不了。
+col the thing is | 問題是
+col first thing | 一大早
+col one thing at a time | 一次一件事
+syn object; matter
+ant —
+ex I'll call you first {thing} tomorrow. | 我明天一早就打給你。 | 工作：電話
+ex The {thing} is, I don't have a car. | 問題是，我沒有車。 | 日常：解釋
+
+@ think
+deck v7-1
+pos v.
+uk θɪŋk
+us θɪŋk
+zh 想；認為；考慮
+en to have an opinion; to use your mind; to consider
+pre —
+root —
+suf —
+ety 古英文 þencan，本土日耳曼字，和 thank、thought 同源。過去式 thought。
+mem I think so＝我想是吧；think about＝考慮；think twice＝三思。
+col I think so | 我想是
+col think about | 考慮
+col think twice | 三思
+syn believe; consider
+ant —
+ex I {think} it's going to rain. | 我覺得會下雨。 | 日常：天氣
+ex Let me {think} about it and get back to you. | 讓我想一想再回覆你。 | 工作：決定
+
+@ third
+deck v7-1
+pos adj./n./adv.
+uk θɜːd
+us θɜːrd
+zh 第三的；三分之一
+en coming after the second; one of three equal parts
+pre —
+root three 三
+suf -d（序數）
+ety 古英文 þridda，three 的序數；r 和母音換位置（þrid → third）是語音演變。
+mem third time lucky＝第三次總會成功；a third＝三分之一；third party＝第三方。
+col third time lucky | 第三次就會成功
+col a third of | 三分之一
+col third party | 第三方
+syn —
+ant —
+ex Our flat is on the {third} floor. | 我們的公寓在三樓。 | 澳洲：租屋
+ex About a {third} of my pay goes on rent. | 我的薪水大約三分之一付房租。 | 澳洲：生活費
+
+@ this
+deck v7-1
+pos pron./adj./adv.
+uk ðɪs
+us ðɪs
+zh 這個；這
+en used for something near you or happening now
+pre —
+root —
+suf —
+ety 古英文 þis，本土日耳曼字，和 that、the 同源。
+mem this one＝這個；this week＝這星期；like this＝像這樣。
+col this one | 這個
+col this week | 這星期
+col like this | 像這樣
+syn —
+ant that
+ex Is {this} seat taken? | 這個位子有人坐嗎？ | 日常：搭車
+ex I'm off work {this} Friday. | 我這個星期五休假。 | 工作：排班
+
+@ those
+deck v7-1
+pos pron./adj.
+uk ðəʊz
+us ðoʊz
+zh 那些
+en plural of that; the things or people farther away
+pre —
+root —
+suf —
+ety that 的複數；古英文原本的複數是 þā，中古英語才改用 those。
+mem those days＝那些日子；one of those days＝倒楣的一天；those who＝那些……的人。
+col those days | 那些日子
+col one of those days | 倒楣的一天
+col those who | ……的人
+syn —
+ant these
+ex Can I see {those} shoes in the window? | 我可以看看櫥窗裡那雙鞋嗎？ | 日常：購物
+ex It's just one of {those} days. | 今天就是那種倒楣的日子。 | 日常：抱怨
+
+@ though
+deck v7-1
+pos conj./adv.
+uk ðəʊ
+us ðoʊ
+zh 雖然；不過（放句尾）
+en despite the fact that; however
+pre —
+root —
+suf —
+ety 中古英語借自古北歐語 þó（雖然），取代了古英文的 þēah。口語常放句尾當「不過」。
+mem even though＝即使；as though＝好像；..., though.＝……不過。
+col even though | 即使
+col as though | 好像
+col thanks, though | 還是謝謝
+syn although; however
+ant —
+ex {Though} it was raining, we went to the beach. | 雖然在下雨，我們還是去了海邊。 | 日常：週末
+ex It's expensive. Worth it, {though}. | 很貴，不過值得。 | 日常：購物
+
+@ thousand
+deck v7-1
+pos n./adj.
+uk ˈθaʊzənd
+us ˈθaʊzənd
+zh 一千；成千的
+en the number 1,000
+pre —
+root —
+suf —
+ety 古英文 þūsend，本土日耳曼字，可能原意是「很多個一百」。
+mem a thousand dollars＝一千元；thousands of＝成千上萬的；a thousand times＝無數次。
+col thousands of | 成千上萬的
+col a thousand thanks | 萬分感謝
+col one in a thousand | 千中選一
+syn —
+ant —
+ex The bond is two {thousand} dollars. | 押金是兩千元。 | 澳洲：租屋
+ex {Thousands} of people went to the fireworks. | 成千上萬的人去看煙火。 | 澳洲：跨年
+
+@ throat
+deck v7-1
+pos n.
+uk θrəʊt
+us θroʊt
+zh 喉嚨；咽喉
+en the passage at the back of the mouth; the front part of the neck
+pre —
+root —
+suf —
+ety 古英文 þrote，本土日耳曼字；同源字 throttle（掐住）。
+mem sore throat＝喉嚨痛；clear your throat＝清喉嚨；at each other's throats＝吵得不可開交。
+col sore throat | 喉嚨痛
+col clear your throat | 清喉嚨
+col a lump in your throat | 喉嚨哽住
+syn —
+ant —
+ex I've had a sore {throat} for three days. | 我喉嚨痛三天了。 | 健康：看病
+ex He cleared his {throat} and started the speech. | 他清了清喉嚨開始演講。 | 工作：簡報
+
+@ through
+deck v7-1
+pos prep./adv.
+uk θruː
+us θruː
+zh 穿過；通過；從頭到尾；透過
+en from one side to the other; from start to end; by means of
+pre —
+root —
+suf —
+ety 古英文 þurh，本土日耳曼字；拼法 through 很不規則，因為 gh 原本有發音，後來不念了。
+mem go through＝經過、經歷；Monday through Friday＝（美）星期一到五；get through＝撐過、打通電話。
+col go through | 經歷
+col get through | 撐過
+col through the window | 從窗戶
+syn via; across
+ant —
+ex Go {through} the gate and turn right. | 穿過大門後右轉。 | 日常：問路
+ex I found this job {through} a friend. | 我透過朋友找到這份工作。 | 工作：求職
+
+@ throw
+deck v7-1
+pos v./n.
+uk θrəʊ
+us θroʊ
+zh 丟；扔；舉辦（派對）
+en to send something through the air with your hand; to organise a party
+pre —
+root —
+suf —
+ety 古英文 þrāwan（扭、轉），本土日耳曼字；「丟」是後來的意思。過去式 threw、過去分詞 thrown。
+mem throw away＝丟掉；throw a party＝辦派對；throw up＝吐。
+col throw away | 丟掉
+col throw a party | 辦派對
+col throw up | 嘔吐
+syn toss; chuck
+ant catch
+ex Don't {throw} it away — you can recycle it. | 別丟掉，可以回收。 | 澳洲：垃圾分類
+ex We're {throwing} a party for Ben on Saturday. | 我們星期六要幫 Ben 辦派對。 | 日常：朋友
+
+@ ticket
+deck v7-1
+pos n.
+uk ˈtɪkɪt
+us ˈtɪkɪt
+zh 票；罰單
+en a piece of paper or card that lets you travel or enter; a notice of a fine
+pre —
+root —
+suf -et（小）
+ety 經古法文 estiquet（貼上的標籤）來自 estiquier（貼、黏），源自日耳曼語；同源字 etiquette。
+mem buy a ticket＝買票；parking ticket＝停車罰單；return ticket＝來回票。
+col buy a ticket | 買票
+col parking ticket | 停車罰單
+col one-way ticket | 單程票
+syn pass; fine
+ant —
+ex I got a parking {ticket} outside the hospital. | 我在醫院外面被開了停車罰單。 | 澳洲：開車
+ex Can I buy a {ticket} on the bus? | 可以在公車上買票嗎？ | 旅遊：交通
