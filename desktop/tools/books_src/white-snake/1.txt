@@ -5,15 +5,15 @@
 人物: Li Ren (Clerk Li) || 李仁（李募事） || 許宣的姐夫，在官府管錢糧。
 人物: Gentleman Li || 李將仕 || 許宣的表叔，生藥鋪的老闆。
 人物: Grandpa Zhang || 張阿公 || 西湖上划船的老船夫，認得許宣。
-Beyond the green hills lie more green hills, beyond the towers more towers; when will the songs and dances on West Lake ever end? || 山外青山樓外樓，西湖歌舞幾時休？
-The warm breeze makes the visitors drunk, until they mistake Hangzhou for Bianzhou. || 暖風薰得遊人醉，直把杭州作汴州。 || 南宋時人們在杭州享樂，好像把它當成被金人占去的舊都汴州（開封），忘了收復失土。
+Beyond the green hills, green hills; beyond the towers, towers. When will the songs and dances of West Lake ever cease? || 山外青山樓外樓，西湖歌舞幾時休？
+The warm wind breathes on the revelers till they are drunk, and they take Hangzhou for Bianzhou. || 暖風薰得遊人醉，直把杭州作汴州。 || 南宋時人們在杭州享樂，好像把它當成被金人占去的舊都汴州（開封），忘了收復失土。
 註: 這首是南宋林升的〈題臨安邸〉，說書人拿來當開場。
 
-Our story begins with the scenery of West Lake, where the hills and water are bright and clear. || 話說西湖景緻，山水鮮明。
+Our tale begins with the scenery of West Lake, its hills bright and its waters clear. || 話說西湖景緻，山水鮮明。
 In the Xianhe years of the Jin dynasty, a great flood came down from the hills and poured in through the western gate of the city. || 晉朝咸和年間，山水大發，洶湧流入西門。
-Suddenly an ox appeared in the water, its whole body shining gold. || 忽然水內有牛一頭見渾身金色。
+Suddenly an ox appeared in the waters, its whole body gleaming gold. || 忽然水內有牛一頭見渾身金色。
 When the water went down, the ox walked off to the Northern Hills, and nobody knew where it went. || 後水退，其牛隨行至北山，不知去向。
-The people of Hangzhou were amazed, and they all believed it was a sign from the gods. || 鬨動杭州市上之人，皆以為顯化。
+All Hangzhou was in a stir, and everyone held it to be a divine manifestation. || 鬨動杭州市上之人，皆以為顯化。
 So they built a temple and called it the Temple of the Golden Ox. || 所以建立一寺，名曰金牛寺。
 At the western gate, which is today's Yongjin Gate, they built a shrine to the Golden Flower General. || 西門，即今之湧金門，立一座廟，號金華將軍。
 At that time a foreign monk named Hunshouluo came wandering to this region and enjoyed the views of the hills. || 當時有一番僧，法名渾壽羅，到此武林郡雲遊，玩其山景，
@@ -31,19 +31,19 @@ Again and again it was washed away by floods from the hills, and each time it wa
 註: 白樂天就是唐代詩人白居易。
 Later, in the Song dynasty, Su Dongpo came to Hangzhou as governor. Seeing that both roads had been damaged by water, he bought wood and stone, hired workers, and built them strong. || 後宋時蘇東坡來做太守，因見有這兩條路被水沖壞，就買木石，起人夫築得堅固。
 The six bridges had bright red railings, and peach trees and willows were planted along the causeway. || 六橋上硃紅欄杆，堤上栽種桃柳，
-When spring came and the weather turned warm, it was truly a lovely sight, beautiful enough to paint. || 到春景融和，端的十分好景，堪描入畫，
+When spring came, mild and warm, it was truly a glorious sight, fit to be painted. || 到春景融和，端的十分好景，堪描入畫，
 So later people simply called it Lord Su's Causeway. || 後人因此只喚做蘇公堤。
 Beside the Solitary Hill Road, two stone bridges were built to divide the water: the eastern one was called the Broken Bridge, and the western one the Xining Bridge. || 又孤山路畔，起造兩條石橋，分開水勢，東邊喚做斷橋，西邊喚做西寧橋。
 註: 西寧橋就是今天的西泠橋，話本原文寫作「西寧」。
-Truly, as the saying goes: "Three hundred temples hide faintly in the hills; two high peaks are wrapped in drifting clouds." || 真乃：隱隱山藏三百寺，依稀雲鎖二高峰。
+Truly: "Faintly the hills conceal three hundred temples; dimly the clouds lock in the twin high peaks." || 真乃：隱隱山藏三百寺，依稀雲鎖二高峰。
 
 But enough about the beauty of the lake and the old places of the immortals. || 說話的，只說西湖美景，仙人古蹟。
 Today I will tell you about a handsome young man who, just because he went for a walk by West Lake, met two women and set tongues wagging in the streets of several cities. || 俺今日且說一個俊俏後生，只因遊玩西湖，遇著兩個婦人，直惹得幾處州城，鬧動了花街柳巷。 || 說書人說：今天要講一個帥氣的年輕人，因為遊西湖遇到兩個女人，在好幾座城的大街小巷鬧得滿城風雨。
 And so it came about that writers took up their brushes and made it into a romantic tale. || 有分教才人把筆，編成一本風流話本。
 So who was this young man? What kind of women did he meet? And what kind of trouble followed? || 單說那子弟，姓甚名誰？遇著甚般樣的婦人？惹出甚般樣事？
 There is a poem to prove it: || 有詩為證：
-"In the Qingming season the rain falls on and on; the travelers on the road feel their hearts break. || 清明時節雨紛紛，路上行人欲斷魂。
-I ask where I can find a wine shop; a herd boy points far off to Apricot Blossom Village." || 借問酒家何處有，牧童遙指杏花村。
+"Rain falls and falls in the Qingming season; the wayfarer on the road is near to losing his soul. || 清明時節雨紛紛，路上行人欲斷魂。
+I ask where a wine shop may be found; a herd boy points far off to Apricot Blossom Village." || 借問酒家何處有，牧童遙指杏花村。
 註: 這首是杜牧的〈清明〉。清明節正是故事開始的時候。
 
 Now, after Emperor Gaozong of the Song moved the court south, in the Shaoxing years, there lived an official's family in Black Pearl Lane, near the Guojun Bridge in Lin'an, which is Hangzhou. || 話說宋高宗南渡，紹興年間，杭州臨安府過軍橋黑珠巷內，有一個宦家，
@@ -73,8 +73,8 @@ Xu Xuan left the shop and walked through the city, over bridges and along street
 He found the monk who had brought the buns, read his prayer of repentance, burned his offerings, and watched the monks chanting in the Buddha hall. || 尋見送饅頭的和尚，懺悔過疏頭，燒了菴子，到佛殿上看眾僧唸經。
 After a vegetarian meal, he said goodbye to the monk and wandered slowly away from the temple. || 吃齋罷，別了和尚，離寺迤邐閒走，
 He crossed the Xining Bridge, walked along the Solitary Hill Road past the Temple of the Four Sages, visited Lin Hejing's grave, and strolled to the Liuyi Spring. || 過西寧橋、孤山路、四聖觀，來看林和靖墳，到六一泉閒走。
-Unexpectedly, clouds rose in the northwest and mist covered the southeast. A light rain began to fall, and slowly it grew heavier. || 不期雲生西北，霧鎖東南，落下微微細雨，漸大起來。
-It was the Qingming season, and as usual the sky sent down rain to make the flowers bloom. The rain went on and on without stopping. || 正是清明時節，少不得天公應時，催花雨下，那陣雨下得綿綿不絕。
+Unexpectedly, clouds rose in the northwest and mist locked the southeast; a fine drizzle began to fall, and little by little it grew heavier. || 不期雲生西北，霧鎖東南，落下微微細雨，漸大起來。
+It was the Qingming season, and Heaven above, as it must at that time of year, sent down the rain that hastens the flowers; on and on it fell, without end. || 正是清明時節，少不得天公應時，催花雨下，那陣雨下得綿綿不絕。
 Seeing his feet getting wet, Xu Xuan took off his new shoes and socks and came out of the Temple of the Four Sages to look for a boat, but there was none. || 許宣見腳下溼，脫下了新鞋襪，走出四聖觀來尋船，不見一隻。
 Just when he didn't know what to do, an old man came rowing a boat toward him. || 正沒擺佈處，只見一個老兒搖著一隻船過來。
 Xu Xuan was secretly glad, because he recognized him: it was old Grandpa Zhang. || 許宣暗喜，認時，正是張阿公。
@@ -84,17 +84,17 @@ Xu Xuan said, "At Yongjin Gate." || 許宣道：「湧金門上岸。」
 
 The old man helped Xu Xuan into the boat, pushed away from the shore, and rowed toward the Fengle Tower. || 這老兒扶許宣下船，離了岸，搖近豐樂樓來。
 They had gone less than a few dozen yards when someone on the shore called out, "Grandpa, can we get a ride?" || 搖不上十數丈水面，只見岸上有人叫道：「公公，搭船則個。」
-Xu Xuan looked and saw a woman. She wore a white mourning headdress, with plain hairpins and combs in her dark hair, a white silk jacket and a skirt of fine linen. || 許宣看時，是一個婦人，頭戴孝頭髻，烏雲畔插著些素釵梳，穿一領白絹衫兒，下穿一條細麻布裙。
+Xu Xuan looked and saw a woman. She wore a white mourning headdress, with plain hairpins and combs set in the dark clouds of her hair, a white silk jacket, and below it a skirt of fine linen. || 許宣看時，是一個婦人，頭戴孝頭髻，烏雲畔插著些素釵梳，穿一領白絹衫兒，下穿一條細麻布裙。
 註: 「烏雲」比喻女子烏黑的頭髮。她穿白衣、戴孝，表示她在守喪。
 Beside her stood a maid dressed in blue, with her hair in two buns tied with bright red ribbons and two hair ornaments. She held a bundle in her hands and wanted a ride too. || 這婦人肩下一個丫鬟，身上穿著青衣服，頭上一雙角髻，戴兩條大紅頭須，插著兩件首飾，手中捧著一個包兒，要搭船。
-Grandpa Zhang said to Xu Xuan, "It's like letting the wind fan the fire: no extra effort. Let's take them too." || 那老張對小乙官道：「因風吹火，用力不多，一發搭了他去。」 || 順風吹火不用費力，意思是順便一起載，不麻煩。
+Grandpa Zhang said to Xu Xuan, "Fanning a fire with the wind takes little strength. Let's take them along too." || 那老張對小乙官道：「因風吹火，用力不多，一發搭了他去。」 || 順風吹火不用費力，意思是順便一起載，不麻煩。
 Xu Xuan said, "Go ahead and call them aboard." || 許宣道：「你便叫他下來。」
 The old man brought the boat alongside the bank, and the woman and her maid stepped in. || 老兒見說，將船傍了岸邊，那婦人同丫鬟下船，
-Seeing Xu Xuan, the woman parted her red lips, showing two rows of teeth like small pieces of jade, and gave him a polite bow. || 見了許宣，起一點朱唇，露兩行碎玉，向前道一個萬福。
+Seeing Xu Xuan, the woman parted her vermilion lips, revealing two rows of teeth like little chips of jade, and stepped forward to wish him ten thousand blessings. || 見了許宣，起一點朱唇，露兩行碎玉，向前道一個萬福。
 註: 「道萬福」是古代女子行禮問安。
 Xu Xuan quickly stood up and bowed back. || 許宣慌忙起身答禮。
-The lady and her maid sat down in the cabin, and the lady kept turning her bright eyes to look at Xu Xuan. || 那娘子和丫鬟艙中坐定了，娘子把秋波頻轉，瞧著許宣。
-Xu Xuan had always been an honest, simple young man, but seeing such a beautiful woman, as beautiful as flowers and jade, with a pretty maid beside her, he could not help being moved. || 許宣平生是個老實之人，見了此等如花似玉的美婦人，傍邊又是個俊俏美女樣的丫鬟，也不免動念。
+The lady and her maid sat down in the cabin, and again and again the lady turned her eyes, clear as autumn water, upon Xu Xuan. || 那娘子和丫鬟艙中坐定了，娘子把秋波頻轉，瞧著許宣。
+Xu Xuan had always been an honest man, but before so lovely a woman, fair as flowers and jade, and beside her a maid so comely she might have been a beauty herself, he could not help being stirred. || 許宣平生是個老實之人，見了此等如花似玉的美婦人，傍邊又是個俊俏美女樣的丫鬟，也不免動念。
 The woman said, "May I ask your honorable name, sir?" || 那婦人道：「不敢動問官人，高姓尊諱？」
 Xu Xuan answered, "My family name is Xu, my given name is Xuan, and I'm the eldest in my family." || 許宣答道：「在下姓許，名宣，排行第一。」
 The woman asked, "And where is your home?" || 婦人道：「宅上何處？」
@@ -132,8 +132,8 @@ Xu Xuan said, "Madam, I'm going to the Guojun Bridge, and it's not far. Why don'
 Lady White said, "That's really too much trouble for you. Thank you for your kindness!" || 白娘子道：「卻是不當，感謝官人厚意！」
 Xu Xuan walked home in the rain under the eaves of the houses. His brother-in-law's servant, Wang An, had gone out with hobnailed rain boots and an umbrella to meet him. They missed each other, and Wang An got back just as he did. || 許宣沿人家屋簷下冒雨回來，只見姐夫家當直王安拿著釘靴雨傘來接不著，卻好歸來。
 He ate dinner at home. || 到家內吃了飯。
-That night he kept thinking about the woman, and he tossed and turned and couldn't sleep. || 當夜思量那婦人，翻來覆去睡不著。
-In his dream he saw her just as he had seen her that day, and they were deeply in love. || 夢中共日間見的一般，情意相濃。
-But when the rooster crowed, he woke up, and it was only a dream. || 不想金雞叫一聲，卻是南柯一夢。
+That night he thought of the woman, and he tossed and turned, unable to sleep. || 當夜思量那婦人，翻來覆去睡不著。
+In his dreams she was just as he had seen her by day, and their love ran deep. || 夢中共日間見的一般，情意相濃。
+But at a single crow of the golden cock he awoke, and it was all a Nanke dream. || 不想金雞叫一聲，卻是南柯一夢。
 註: 「南柯一夢」出自唐代〈南柯太守傳〉，比喻一場空夢。
-As the saying goes: "His restless heart, like a monkey or a galloping horse, runs a thousand miles; like wild butterflies and bees, his thoughts buzz all night long." || 正是：心猿意馬馳千里，浪蝶狂蜂鬧五更。 || 心思像猴子、野馬一樣停不下來，整夜胡思亂想。
+Truly: "The monkey of the heart, the horse of the mind, gallop a thousand miles; wanton butterflies and wild bees make riot till the fifth watch." || 正是：心猿意馬馳千里，浪蝶狂蜂鬧五更。 || 心思像猴子、野馬一樣停不下來，整夜胡思亂想。

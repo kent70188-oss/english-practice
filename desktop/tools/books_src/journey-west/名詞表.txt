@@ -225,3 +225,21 @@ Reviving Grass Elixir || 草還丹 || 人參果的別名（第24回）
 golden striker || 金擊子 || 敲人參果用的金器（第24回）
 Celestial Worthy of Primal Beginning || 元始天尊 || 三清之首（第24回）
 Ullambana Festival || 蘭盆會（盂蘭盆會） || 鎮元子與金蟬子相識處（第24回）
+Sun the Novice || 孫行者 || 第14回起已這樣譯，補進名詞表；「名悟空行者」譯 Wukong the Novice
+Heavenly King Virudhaka || 增長天王 || 四大天王之一（第4回起已用此譯名）
+Eastern Heavenly Gate || 東天門 || 悟空在此與增長天王猜枚贏得瞌睡蟲（第25回）
+sleep-bugs || 瞌睡蟲 || 悟空的法寶，放在人臉上就沉睡（第5回起）
+Palace of Primal Beginning || 元始宮 || 元始天尊的宮，鎮元大仙聽講處（第25回）
+Tight-Hoop Sutra || 緊箍兒經 || 緊箍兒咒的別名（第25回）
+Old-Words Sutra || 舊話兒經（舊話經兒） || 三藏對緊箍兒咒的隱語（第25回）
+lock-opening spell || 解鎖法 || 悟空開鎖的法術（第25回）
+Universe in the Sleeve || 袖裏乾坤 || 鎮元大仙用袖子收人的法術（第25回）
+Seven-Star Whip || 七星鞭 || 五莊觀用龍皮做的鞭（第25回）
+Surangama Sutra || 《楞嚴經》 || 佛經（第25回；第8回註中已提及）
+Lotus Sutra || 《法華經》 || 佛經（第13回起）
+Peacock Sutra || 《孔雀經》 || 佛經（第13回起）
+Guanyin Sutra || 《觀音經》 || 佛經（第13回起）
+Diamond Sutra || 《金剛經》 || 佛經（第13回起）
+"The Moon Rides High" || 《月兒高》 || 曲牌名（第25回）
+sash in the style of Master Lü || 呂公絛 || 仿呂洞賓樣式的絲絛（第25回）
+Nine-Yang turban || 九陽巾 || 道士頭巾（第25回）
