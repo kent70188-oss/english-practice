@@ -11200,3 +11200,804 @@ syn see; announcement
 ant ignore
 ex Did you {notice} anything strange? | 你有注意到什麼奇怪的地方嗎？ | 日常：詢問
 ex I gave my boss two weeks' {notice}. | 我提前兩週跟老闆說要離職。 | 工作：辭職
+
+
+@ number
+deck v7-1
+pos n./v.
+uk ˈnʌmbə
+us ˈnʌmbər
+zh 數字；號碼；數量
+en a word or symbol for an amount; a series of numbers used to call or identify; an amount
+pre —
+root numer 數
+suf -ber
+ety 經古法文來自拉丁文 numerus（數）；同源字 numeral、enumerate；縮寫 No.。
+mem phone number＝電話號碼；a number of＋複數＝一些；the number of＋複數＝……的數目（動詞用單數）。
+col phone number | 電話號碼
+col a number of | 一些、許多
+col wrong number | 打錯電話
+syn figure; amount
+ant —
+ex Can I get your phone {number}? | 可以給我你的電話號碼嗎？ | 日常：交朋友
+ex A {number} of people asked about the room. | 有好幾個人來問這個房間。 | 生活：分租
+
+@ nurse
+deck v7-1
+pos n./v.
+uk nɜːs
+us nɝːs
+zh 護理師、護士；照顧（病人）
+en a person whose job is to care for sick people; to look after someone who is ill
+pre —
+root nutr 養育
+suf —
+ety 經古法文 nurice 來自拉丁文 nutricia（奶媽），源自 nutrire（餵養）；同源字 nutrition、nourish。
+mem registered nurse＝註冊護理師（澳洲缺工職業）；nurse a cold＝養感冒。
+col a registered nurse | 註冊護理師
+col night nurse | 夜班護理師
+col nurse someone back to health | 照顧某人到康復
+syn carer
+ant —
+ex The {nurse} will take your blood pressure first. | 護理師會先幫你量血壓。 | 健康：看醫生
+ex She's {nursing} a bad cold. | 她在養一場重感冒。 | 健康：生病
+
+@ office
+deck v7-1
+pos n.
+uk ˈɒfɪs
+us ˈɑːfɪs
+zh 辦公室；（政府）機構；職位
+en a room or building where people work at desks; a government department; an official position
+pre —
+root —
+suf —
+ety 經古法文來自拉丁文 officium（職責、服務）；同源字 official、officer。
+mem post office＝郵局；head office＝總公司；take office＝上任。
+col post office | 郵局
+col head office | 總公司
+col office hours | 上班時間
+syn workplace; bureau
+ant —
+ex The {office} is on the third floor. | 辦公室在三樓。 | 工作：第一天
+ex Send it to our head {office} in Sydney. | 請寄到我們在雪梨的總公司。 | 工作：寄文件
+
+@ officer
+deck v7-1
+pos n.
+uk ˈɒfɪsə
+us ˈɑːfɪsər
+zh 官員；警官；軍官
+en a person with authority in the police, army or government
+pre —
+root office 職務
+suf -er（人）
+ety office 加 -er；口語叫警察可以說 officer。
+mem police officer＝警察；customs officer＝海關人員；Excuse me, officer.＝警察先生，請問一下。
+col police officer | 警察
+col customs officer | 海關人員
+col an army officer | 軍官
+syn official; police
+ant —
+ex The customs {officer} asked to see my passport. | 海關人員要看我的護照。 | 旅遊：入境
+ex Excuse me, {officer}, I've lost my wallet. | 警察先生，我的錢包不見了。 | 生活：報案
+
+@ often
+deck v7-1
+pos adv.
+uk ˈɒfn
+us ˈɑːfn
+zh 常常、經常
+en many times; frequently
+pre —
+root —
+suf —
+ety 中古英文由 oft（常常）加 -en 變來；t 通常不發音，也有人唸出來。
+mem How often…?＝多常……？；every so often＝偶爾；more often than not＝通常。
+col how often | 多常
+col quite often | 蠻常
+col every so often | 偶爾
+syn frequently
+ant rarely; seldom
+ex How {often} do the buses run? | 公車多久一班？ | 生活：交通
+ex I {often} go to the beach after work. | 我下班後常去海邊。 | 澳洲：生活
+
+@ oil
+deck v7-1
+pos n./v.
+uk ɔɪl
+us ɔɪl
+zh 油；石油；上油
+en a thick liquid used for cooking, fuel or making machines run smoothly; to put oil on something
+pre —
+root ole 橄欖
+suf —
+ety 經古法文來自拉丁文 oleum（橄欖油），源自希臘文 elaion；同源字 olive。
+mem olive oil＝橄欖油；check the oil＝檢查機油；oil price＝油價。
+col olive oil | 橄欖油
+col oil change | 換機油
+col oil price | 油價
+syn petrol; grease
+ant —
+ex Fry the onions in a little olive {oil}. | 用一點橄欖油炒洋蔥。 | 生活：做飯
+ex Don't forget to check the {oil} before a long drive. | 長途開車前別忘了檢查機油。 | 澳洲：自駕
+
+@ old
+deck v7-1
+pos adj.
+uk əʊld
+us oʊld
+zh 老的；舊的；……歲的；以前的
+en having lived or existed for a long time; of a particular age; former
+pre —
+root —
+suf —
+ety 古英文 ald／eald，本土日耳曼字；比較級 older／elder。
+mem How old are you?；an old friend＝老朋友；my old job＝我以前的工作。
+col old friend | 老朋友
+col years old | ……歲
+col old-fashioned | 過時的
+syn elderly; former
+ant young; new
+ex I'm twenty-six years {old}. | 我二十六歲。 | 日常：自我介紹
+ex I met an {old} friend from Taiwan in Melbourne. | 我在墨爾本遇到台灣的老朋友。 | 日常：聊天
+
+@ once
+deck v7-1
+pos adv./conj./n.
+uk wʌns
+us wʌns
+zh 一次；曾經；一旦
+en one time; at some time in the past; as soon as
+pre —
+root one 一
+suf -ce
+ety 中古英文 ones，是 one 的副詞形；o 唸 /w/。
+mem once a week＝一週一次；at once＝立刻；once upon a time＝從前從前；Once you finish, …＝一旦你做完……
+col once a week | 一週一次
+col at once | 立刻
+col once in a while | 偶爾
+syn one time; formerly
+ant —
+ex I call my parents {once} a week. | 我一週打一次電話給爸媽。 | 日常：家人
+ex {Once} you get your tax file number, you can start work. | 你一拿到稅號就可以開始工作。 | 工作：打工度假
+
+@ online
+deck v7-1
+pos adj./adv.
+uk ˌɒnˈlaɪn
+us ˌɑːnˈlaɪn
+zh 線上的、網路上
+en connected to or done on the internet
+pre —
+root —
+suf —
+ety 複合字 on＋line，二十世紀電腦用語，不拆字根。
+mem go online＝上網；shop online＝網購；apply online＝線上申請。
+col apply online | 線上申請
+col online shopping | 網購
+col online banking | 網路銀行
+syn on the internet
+ant offline
+ex You can apply for the job {online}. | 你可以在網路上應徵這份工作。 | 工作：求職
+ex I bought my train ticket {online}. | 我在網路上買了火車票。 | 生活：交通
+
+@ only
+deck v7-1
+pos adv./adj./conj.
+uk ˈəʊnli
+us ˈoʊnli
+zh 只、僅僅；唯一的
+en no more than; the single one
+pre —
+root one 一
+suf -ly
+ety 古英文 ānlic（單一的），由 ān（一）加 -lic 構成。
+mem only child＝獨生子女；not only… but also…＝不但……而且……；if only＝要是……就好了。
+col only child | 獨生子女
+col not only... but also | 不但……而且
+col if only | 要是……就好了
+syn just; sole
+ant —
+ex I'm an {only} child. | 我是獨生子女。 | 日常：自我介紹
+ex It {only} takes five minutes to walk there. | 走過去只要五分鐘。 | 生活：問路
+
+@ open
+deck v7-1
+pos adj./v.
+uk ˈəʊpən
+us ˈoʊpən
+zh 開著的；營業中的；打開；開始
+en not closed; ready for business; to make something not closed
+pre —
+root —
+suf —
+ety 古英文 open，本土日耳曼字。
+mem open 24 hours＝24 小時營業；open an account＝開戶；open-minded＝心胸開放的。
+col open an account | 開戶
+col open late | 開到很晚
+col open-minded | 心胸開放
+syn unlocked; start
+ant closed; shut
+ex What time does the bank {open}? | 銀行幾點開門？ | 生活：辦事
+ex I need to {open} a bank account. | 我需要開一個銀行帳戶。 | 生活：打工度假
+
+@ orange
+deck v7-1
+pos adj./n.
+uk ˈɒrɪndʒ
+us ˈɔːrɪndʒ
+zh 柳橙；橘色（的）
+en a round citrus fruit with a thick skin; the color of this fruit
+pre —
+root —
+suf —
+ety 經古法文、阿拉伯文 nāranj 從波斯文、梵文傳來；原本是 a norange，n 被分到冠詞變成 an orange。
+mem orange juice＝柳橙汁；英文沒有字和 orange 押韻。
+col orange juice | 柳橙汁
+col bright orange | 亮橘色
+col peel an orange | 剝橘子
+syn —
+ant —
+ex Can I get a fresh {orange} juice, please? | 請給我一杯現榨柳橙汁。 | 澳洲：咖啡店
+ex Workers have to wear {orange} vests on site. | 工地的工人要穿橘色背心。 | 工作：工地
+
+@ order
+deck v7-1
+pos n./v.
+uk ˈɔːdə
+us ˈɔːrdər
+zh 點餐；訂購；命令；順序
+en a request for food or goods; an instruction; the way things are arranged
+pre —
+root ord 排列
+suf —
+ety 經古法文來自拉丁文 ordo（排、順序）；同源字 ordinary、coordinate。
+mem Can I take your order?＝您要點什麼？；in order＝按順序；out of order＝故障；in order to＝為了。
+col take an order | 點餐
+col in alphabetical order | 依字母順序
+col out of order | 故障
+syn request; command
+ant disorder
+ex Are you ready to {order}? | 你準備好點餐了嗎？ | 澳洲：餐廳
+ex The lift is out of {order}. | 電梯故障了。 | 生活：大樓
+
+@ other
+deck v7-1
+pos adj./pron.
+uk ˈʌðə
+us ˈʌðər
+zh 其他的；另一個
+en different from the one already mentioned; the remaining one
+pre —
+root —
+suf —
+ety 古英文 ōþer，本土日耳曼字。
+mem the other day＝前幾天；each other＝彼此；on the other hand＝另一方面。
+col each other | 彼此
+col the other day | 前幾天
+col on the other hand | 另一方面
+syn another; different
+ant same
+ex I saw her at the market the {other} day. | 我前幾天在市場看到她。 | 日常：聊天
+ex We help each {other} with the cooking. | 我們煮飯時會互相幫忙。 | 生活：分租
+
+@ outside
+deck v7-1
+pos prep./adv./adj./n.
+uk ˌaʊtˈsaɪd
+us ˌaʊtˈsaɪd
+zh 在外面；外面的；外部
+en not inside a building or place; the outer part
+pre —
+root —
+suf —
+ety 複合字 out＋side，中古英文出現，不拆字根。
+mem wait outside＝在外面等；outside of work＝工作之外；the outside world＝外面的世界。
+col wait outside | 在外面等
+col outside work hours | 上班時間以外
+col go outside | 出去
+syn out; exterior
+ant inside
+ex I'll wait for you {outside} the station. | 我在車站外面等你。 | 日常：約見面
+ex Smoking is only allowed {outside}. | 只能在外面抽菸。 | 生活：規定
+
+@ own
+deck v7-1
+pos adj./pron./v.
+uk əʊn
+us oʊn
+zh 自己的；擁有
+en belonging to a particular person; to have something as your property
+pre —
+root —
+suf —
+ety 古英文 āgen，是 āgan（擁有）的過去分詞；同源字 owe。
+mem my own room＝我自己的房間；on my own＝獨自；owner＝主人。
+col on your own | 獨自
+col your own room | 自己的房間
+col owner | 主人
+syn possess
+ant share
+ex I'd like a room of my {own}. | 我想要自己的房間。 | 生活：租屋
+ex Who {owns} this car? | 這台車是誰的？ | 生活：停車
+
+@ pack
+deck v7-1
+pos n./v.
+uk pæk
+us pæk
+zh 一包；背包；打包
+en a container of things together; to put things into a bag or box
+pre —
+root —
+suf —
+ety 中古英文 pak，來自中古荷蘭文或低地德語。
+mem pack your bags＝收行李；a pack of cards＝一副牌；backpacker＝背包客；fruit packing＝水果包裝（打工度假常見工作）。
+col pack your bags | 收行李
+col a six-pack | 六罐裝
+col packing shed | 包裝廠
+syn bundle; fill
+ant unpack
+ex I got a job in a fruit {packing} shed. | 我在水果包裝廠找到工作。 | 工作：打工度假
+ex Have you {packed} for the trip yet? | 你旅行的行李收好了嗎？ | 旅遊：出發
+
+@ package
+deck v7-1
+pos n.
+uk ˈpækɪdʒ
+us ˈpækɪdʒ
+zh 包裹；套裝方案
+en something wrapped in paper or a box to be sent; a set of things offered together
+pre —
+root pack 包
+suf -age（名詞）
+ety pack 加 -age；美式多用 package，英澳也常說 parcel。
+mem pick up a package＝領包裹；package holiday＝套裝旅遊；salary package＝薪資福利方案。
+col pick up a package | 領包裹
+col a package deal | 套裝方案
+col salary package | 薪資福利
+syn parcel; bundle
+ant —
+ex There's a {package} for you at the front desk. | 櫃台有你的包裹。 | 生活：收件
+ex The {package} includes flights and hotels. | 這個套裝包含機票和飯店。 | 旅遊：訂行程
+
+@ page
+deck v7-1
+pos n./v.
+uk peɪdʒ
+us peɪdʒ
+zh 頁；（廣播）呼叫
+en one side of a sheet of paper in a book; to call someone over a speaker system
+pre —
+root —
+suf —
+ety 經古法文來自拉丁文 pagina（一頁、葡萄藤架），源自 pangere（固定）。
+mem on page 10＝在第十頁；home page＝首頁；be on the same page＝想法一致。
+col turn the page | 翻頁
+col home page | 首頁
+col on the same page | 想法一致
+syn leaf; sheet
+ant —
+ex Please open your books to {page} twenty. | 請翻到第二十頁。 | 學習：上課
+ex Let's make sure we're on the same {page}. | 我們先確認想法一致。 | 工作：開會
+
+@ paint
+deck v7-1
+pos n./v.
+uk peɪnt
+us peɪnt
+zh 油漆；顏料；油漆、畫
+en a colored liquid put on surfaces; to cover with paint; to make a picture with paint
+pre —
+root pict 畫
+suf —
+ety 經古法文 peint 來自拉丁文 pingere（畫）；同源字 picture、depict。
+mem wet paint＝油漆未乾；paint the town red＝出去狂歡。
+col wet paint | 油漆未乾
+col paint a picture | 畫畫
+col a coat of paint | 一層油漆
+syn colour; decorate
+ant —
+ex Careful, the {paint} is still wet. | 小心，油漆還沒乾。 | 生活：搬家
+ex We {painted} the fence on the weekend. | 我們週末油漆了圍籬。 | 工作：打零工
+
+@ pair
+deck v7-1
+pos n.
+uk peə
+us per
+zh 一雙、一對
+en two things of the same kind that are used together
+pre —
+root par 相等
+suf —
+ety 經古法文 paire 來自拉丁文 paria（相等的東西），源自 par；同源字 compare。
+mem a pair of shoes／jeans／scissors（兩件組成的東西都用 a pair of）；in pairs＝兩兩一組。
+col a pair of shoes | 一雙鞋
+col a pair of jeans | 一條牛仔褲
+col work in pairs | 兩人一組
+syn couple; set
+ant —
+ex I need a new {pair} of work boots. | 我需要一雙新的工作靴。 | 工作：裝備
+ex Please work in {pairs} for this activity. | 這個活動請兩人一組。 | 學習：上課
+
+@ pants
+deck v7-1
+pos n.
+uk pænts
+us pænts
+zh （美）長褲；（英澳）內褲
+en (US) trousers; (UK and Australia) underwear
+pre —
+root —
+suf —
+ety pantaloons 的縮短，源自義大利喜劇角色 Pantalone 穿的長褲。
+mem 英澳的 pants 常指內褲，長褲說 trousers；美式 pants＝長褲。不要在澳洲說「我的 pants 濕了」。
+col a pair of pants | 一條褲子
+col wear the pants | 當家作主
+col fancy pants | 愛現的人
+syn trousers; underwear
+ant —
+ex In the UK, people usually say "trousers," not "{pants}." | 在英國，大家通常說 trousers，不說 pants。 | 學習：英美差異
+ex These {pants} are too long for me. | 這條褲子我穿太長了。 | 購物：衣服
+
+@ paper
+deck v7-1
+pos n./v.
+uk ˈpeɪpə
+us ˈpeɪpər
+zh 紙；報紙；論文；考卷
+en thin material for writing on; a newspaper; an academic article; an exam
+pre —
+root papyr 莎草
+suf —
+ety 經古法文來自拉丁文 papyrus（莎草紙）；同源字 papyrus。
+mem a piece of paper＝一張紙（不可數）；the paper＝報紙；papers＝文件、證件。
+col a piece of paper | 一張紙
+col toilet paper | 衛生紙
+col read the paper | 看報紙
+syn newspaper; document
+ant —
+ex Can I have a piece of {paper}? | 可以給我一張紙嗎？ | 學習：上課
+ex Bring your visa {papers} to the interview. | 面試時帶你的簽證文件。 | 工作：面試
+
+@ parent
+deck v7-1
+pos n.
+uk ˈpeərənt
+us ˈperənt
+zh 父親或母親；父母
+en a mother or father
+pre —
+root par 生產
+suf -ent
+ety 經古法文來自拉丁文 parens，源自 parere（生產）。
+mem parents＝父母（複數）；single parent＝單親；parenting＝養育孩子。
+col my parents | 我爸媽
+col single parent | 單親家長
+col parents-in-law | 公婆、岳父母
+syn mother; father
+ant child
+ex My {parents} are coming to visit in March. | 我爸媽三月要來看我。 | 日常：家人
+ex She's a single {parent} with two kids. | 她是單親，有兩個孩子。 | 日常：描述人
+
+@ park
+deck v7-1
+pos n./v.
+uk pɑːk
+us pɑːrk
+zh 公園；停車
+en a public area with grass and trees; to leave a vehicle somewhere for a time
+pre —
+root —
+suf —
+ety 經古法文 parc 而來，原指圍起來的獵場，來源可能是日耳曼語；「停車」的意思是二十世紀才有。
+mem car park＝停車場（英澳）；Can I park here?＝這裡可以停車嗎？；national park＝國家公園。
+col car park | 停車場
+col park the car | 停車
+col national park | 國家公園
+syn garden; stop
+ant —
+ex Can I {park} here for an hour? | 我可以在這裡停一小時嗎？ | 生活：停車
+ex Let's have lunch in the {park}. | 我們在公園吃午餐吧。 | 日常：休閒
+
+@ part
+deck v7-1
+pos n./v.
+uk pɑːt
+us pɑːrt
+zh 部分；零件；角色；分開
+en a piece of something; a piece of a machine; a role; to separate
+pre —
+root part 部分
+suf —
+ety 經古法文來自拉丁文 pars／partis（部分）；同源字 particle、partner、depart。
+mem part-time＝兼職；take part in＝參加；spare parts＝備用零件。
+col part-time job | 兼職工作
+col take part in | 參加
+col for the most part | 大致上
+syn piece; section
+ant whole
+ex I'm looking for a {part}-time job. | 我在找兼職工作。 | 工作：求職
+ex Everyone took {part} in the clean-up. | 大家都參加了打掃。 | 生活：社區
+
+@ party
+deck v7-1
+pos n./v.
+uk ˈpɑːti
+us ˈpɑːrti
+zh 派對；政黨；一方；開派對
+en a social event; a political organization; a person or group in an agreement
+pre —
+root part 部分
+suf -y
+ety 經古法文 partie（分出的一部分）來自拉丁文 pars；「派對」是十八世紀才有的意思。
+mem have a party＝辦派對；the Labor Party＝工黨；third party＝第三方。
+col have a party | 開派對
+col birthday party | 生日派對
+col political party | 政黨
+syn celebration; group
+ant —
+ex We're having a {party} on Saturday. Want to come? | 我們星期六要開派對，要來嗎？ | 日常：邀約
+ex Which {party} won the election? | 哪個政黨贏了選舉？ | 新聞：選舉
+
+@ pass
+deck v7-1
+pos v./n.
+uk pɑːs
+us pæs
+zh 經過；通過（考試）；傳遞；通行證
+en to go past; to succeed in a test; to give something to someone; a document that allows entry
+pre —
+root pass 步
+suf —
+ety 經古法文 passer 來自通俗拉丁文 passare（走過），源自 passus（步）；同源字 passenger、passport。
+mem pass the test＝考過；Can you pass the salt?＝可以把鹽遞給我嗎？；boarding pass＝登機證。
+col pass a test | 考過
+col pass the salt | 把鹽遞過來
+col boarding pass | 登機證
+syn go by; succeed
+ant fail
+ex I {passed} my driving test! | 我考過駕照了！ | 生活：考駕照
+ex Have your boarding {pass} ready, please. | 請準備好登機證。 | 旅遊：搭機
+
+@ past
+deck v7-1
+pos adj./n./prep./adv.
+uk pɑːst
+us pæst
+zh 過去的；過去；經過；超過
+en gone by in time; the time before now; beyond in place or time
+pre —
+root —
+suf —
+ety 是 pass 的舊過去分詞；passed 是動詞過去式，past 是形容詞、介系詞。
+mem in the past＝以前；half past six＝六點半；walk past＝走過。
+col in the past | 過去、以前
+col half past | ……點半
+col the past few days | 過去幾天
+syn previous; beyond
+ant future
+ex It's ten {past} nine. | 現在九點十分。 | 日常：問時間
+ex Walk {past} the church and turn left. | 走過教堂後左轉。 | 旅遊：問路
+
+@ pay
+deck v7-1
+pos v./n.
+uk peɪ
+us peɪ
+zh 付錢；薪水
+en to give money for something; money received for work
+pre —
+root pac 和平
+suf —
+ety 經古法文 paier 來自拉丁文 pacare（安撫），源自 pax（和平），原意「用錢讓人滿意」。過去式 paid。
+mem pay for＝付……的錢；pay by card＝刷卡付款；pay rate＝時薪；payday＝發薪日。
+col pay by card | 刷卡
+col pay rent | 付房租
+col pay rate | 薪資標準
+syn wage; salary
+ant —
+ex Can I {pay} by card? | 可以刷卡嗎？ | 購物：結帳
+ex What's the {pay} rate for this job? | 這份工作的時薪是多少？ | 工作：求職
+
+@ pen
+deck v7-1
+pos n./v.
+uk pen
+us pen
+zh 筆；（動物）圍欄；寫
+en a tool for writing with ink; a small area for animals
+pre —
+root penn 羽毛
+suf —
+ety 經古法文來自拉丁文 penna（羽毛），因為以前用羽毛筆；「圍欄」是另一個古英文字。
+mem ballpoint pen＝原子筆；pen pal＝筆友；sheep pen＝羊圈。
+col a pen and paper | 紙筆
+col pen pal | 筆友
+col sheep pen | 羊圈
+syn —
+ant —
+ex Can I borrow a {pen}? | 可以借我一支筆嗎？ | 生活：填表格
+ex Move the sheep into the {pen}. | 把羊趕進圍欄。 | 工作：農場
+
+@ pencil
+deck v7-1
+pos n.
+uk ˈpensl
+us ˈpensl
+zh 鉛筆
+en a thin wooden tool with a grey center used for writing or drawing
+pre —
+root —
+suf —
+ety 經古法文來自拉丁文 penicillum（小刷子），原意是畫畫用的細毛筆。
+mem pencil case＝鉛筆盒；pencil in＝暫定（行程）。
+col pencil case | 鉛筆盒
+col sharpen a pencil | 削鉛筆
+col pencil in | 暫定
+syn —
+ant —
+ex Fill in the form with a {pencil}. | 用鉛筆填表格。 | 學習：考試
+ex Let's {pencil} in Friday for the meeting. | 會議先暫定星期五。 | 工作：排時間
+
+@ people
+deck v7-1
+pos n./v.
+uk ˈpiːpl
+us ˈpiːpl
+zh 人們；民族
+en men, women and children; the citizens of a country
+pre —
+root popul 人民
+suf —
+ety 經古法文 peuple 來自拉丁文 populus（人民）；同源字 popular、population。
+mem people 是 person 的複數，動詞用複數；a people＝一個民族（可數）。
+col many people | 很多人
+col local people | 當地人
+col young people | 年輕人
+syn persons; public
+ant —
+ex Most {people} here are really friendly. | 這裡大部分的人都很友善。 | 澳洲：生活
+ex How many {people} are coming to dinner? | 有幾個人要來吃晚餐？ | 日常：聚餐
+
+@ perhaps
+deck v7-1
+pos adv.
+uk pəˈhæps
+us pərˈhæps
+zh 也許、或許
+en possibly; maybe
+pre —
+root —
+suf —
+ety 複合字：per（透過）＋haps（hap 的複數，運氣），意思是「碰運氣」；比 maybe 正式一點。
+mem Perhaps we could…＝也許我們可以……（委婉提議）。
+col perhaps not | 也許不要
+col perhaps later | 也許晚點
+col perhaps you could | 也許你可以
+syn maybe; possibly
+ant definitely
+ex {Perhaps} we could meet next week instead. | 也許我們可以改下週見面。 | 工作：約時間
+ex {Perhaps} you're right. | 也許你是對的。 | 討論：讓步
+
+@ person
+deck v7-1
+pos n.
+uk ˈpɜːsn
+us ˈpɝːsn
+zh 人
+en a human being
+pre —
+root —
+suf -on
+ety 經古法文來自拉丁文 persona（面具、角色）；同源字 personal、personality。
+mem in person＝親自；a people person＝善於與人相處的人；複數通常用 people。
+col in person | 親自
+col per person | 每人
+col a people person | 很會跟人相處的人
+syn individual; human
+ant —
+ex It's twenty dollars per {person}. | 每人二十塊。 | 旅遊：買票
+ex You need to apply in {person}. | 你必須親自去申請。 | 生活：辦事
+
+@ pet
+deck v7-1
+pos n./v.
+uk pet
+us pet
+zh 寵物；撫摸
+en an animal kept at home as a companion; to touch an animal gently
+pre —
+root —
+suf —
+ety 十六世紀蘇格蘭和英格蘭北部方言，來源不確定。
+mem No pets allowed.＝禁止寵物；pet-friendly＝可帶寵物的；pet hate＝最討厭的事。
+col no pets allowed | 禁止寵物
+col pet-friendly | 寵物友善
+col pet hate | 最討厭的事
+syn animal companion
+ant —
+ex Are {pets} allowed in the apartment? | 公寓可以養寵物嗎？ | 生活：租屋
+ex My {pet} hate is people talking loudly on the train. | 我最討厭有人在火車上大聲講話。 | 日常：抱怨
+
+@ photograph
+deck v7-1
+pos n./v.
+uk ˈfəʊtəɡrɑːf
+us ˈfoʊtəɡræf
+zh 照片；拍照
+en a picture made with a camera; to take a picture
+pre —
+root photo 光
+suf graph 寫、畫
+ety 十九世紀英國科學家赫歇爾用希臘文 phōs（光）＋graphein（寫）造的字；口語多說 photo。
+mem take a photograph／photo＝拍照；photographer＝攝影師（重音在第二音節）。
+col take a photograph | 拍照
+col passport photograph | 證件照
+col photographer | 攝影師
+syn photo; picture
+ant —
+ex You need two passport {photographs}. | 你需要兩張證件照。 | 生活：辦證件
+ex Could you take a {photograph} of us? | 可以幫我們拍張照嗎？ | 旅遊：景點
+
+@ picnic
+deck v7-1
+pos n./v.
+uk ˈpɪknɪk
+us ˈpɪknɪk
+zh 野餐；去野餐
+en a meal eaten outdoors; to have such a meal
+pre —
+root —
+suf —
+ety 十七世紀借自法文 pique-nique，來源說法不一，可能是押韻的重複詞。過去式 picnicked。
+mem have a picnic＝野餐；no picnic＝不輕鬆；picnic table＝野餐桌。
+col have a picnic | 野餐
+col picnic area | 野餐區
+col no picnic | 不輕鬆
+syn outing
+ant —
+ex Let's have a {picnic} by the river. | 我們去河邊野餐吧。 | 澳洲：週末
+ex Fruit picking in summer is no {picnic}. | 夏天採水果一點都不輕鬆。 | 工作：打工度假
+
+@ picture
+deck v7-1
+pos n./v.
+uk ˈpɪktʃə
+us ˈpɪktʃər
+zh 圖畫；照片；想像
+en a painting, drawing or photograph; to imagine
+pre —
+root pict 畫
+suf -ure（名詞）
+ety 來自拉丁文 pictura，源自 pingere（畫）；同源字 paint、depict。
+mem take a picture＝拍照；get the picture＝明白了；the big picture＝大局。
+col take a picture | 拍照
+col get the picture | 明白了
+col the big picture | 大局
+syn image; imagine
+ant —
+ex Can I take a {picture} of the menu? | 我可以拍菜單嗎？ | 澳洲：餐廳
+ex {Picture} yourself on the beach in Byron Bay. | 想像你在拜倫灣的海灘上。 | 旅遊：想像
+
+@ pie
+deck v7-1
+pos n.
+uk paɪ
+us paɪ
+zh 派、餡餅
+en a dish of meat, fruit or vegetables baked in pastry
+pre —
+root —
+suf —
+ety 中古英文 pie，來源不確定，有人認為跟鵲（magpie）收集雜物一樣，指裡面包了各種東西，說法不一。
+mem meat pie＝澳洲國民美食；pie chart＝圓餅圖；easy as pie＝非常簡單。
+col meat pie | 肉派
+col apple pie | 蘋果派
+col pie chart | 圓餅圖
+syn —
+ant —
+ex A {pie} and a coffee is a classic Aussie lunch. | 肉派加咖啡是經典的澳洲午餐。 | 澳洲：飲食
+ex The {pie} chart shows where our money goes. | 這張圓餅圖顯示我們的錢花在哪裡。 | 工作：報告
