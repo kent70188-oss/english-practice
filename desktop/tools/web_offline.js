@@ -7,6 +7,13 @@ const mb = (n) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : `${Math.max(1, Math
 const MEDIA = '../english-practice-media/'; // 音檔倉庫（例句語音、考卷聽力）
 const dataUrl = (f) => new URL(f.split('/').map(encodeURIComponent).join('/'), location.href).href;
 
+// 自動更新一次只抓一個、手指停下來才抓、每次打開最多抓這麼多：書庫一天可能換上萬個檔案，
+// 以前一打開就同時抓 4 個、幾百 MB，看書看到一半 iPhone 記憶體不夠會把 App 關掉（使用者 2026-12-25 回報閃退）
+const SOFT = { files: 1500, bytes: 60e6 };
+let touched = 0;
+for (const t of ['touchstart', 'touchmove', 'scroll', 'keydown']) addEventListener(t, () => (touched = Date.now()), { capture: true, passive: true });
+const calm = async () => { while (!job.stop && (document.hidden || Date.now() - touched < 2500)) await new Promise((r) => setTimeout(r, 700)); };
+
 let manifest = null;
 const job = { pack: null, stop: false, done: 0, total: 0, fail: 0 };
 
@@ -66,7 +73,7 @@ async function tidy(m) {
 }
 
 // ---------- 整包下載 ----------
-async function downloadPack(p, { quiet = false, refresh = false } = {}) {
+async function downloadPack(p, { quiet = false, refresh = false, soft = null } = {}) {
   const sz = await sizeMap(), want = new Map(p.files.map((f, i) => [f, p.sizes?.[i]]));
   // 基本資料（節目清單等）一天會變很多次，半天更新一次就好，不看大小
   const changed = (f) => p.id !== 'core' && want.get(f) != null && sz[dataUrl(f)] != null && sz[dataUrl(f)] !== want.get(f);
@@ -79,14 +86,16 @@ async function downloadPack(p, { quiet = false, refresh = false } = {}) {
   navigator.storage?.persist?.().catch(() => {});
   render();
   let i = 0;
+  const seen = await caches.open('ep-data');
   const worker = async () => {
     while (i < todo.length && !job.stop) {
+      if (soft) { await calm(); if (soft.files-- <= 0 || soft.bytes <= 0) return; soft.bytes -= want.get(todo[i]) || 0; }
       const f = todo[i++];
       try {
         const res = await fetch(dataUrl(f), { cache: 'no-cache', headers: { 'x-ep-off': '1' } });
         if (!res.ok) throw new Error(res.status);
         await c.put(dataUrl(f), res);
-        await caches.open('ep-data').then((d) => d.delete(dataUrl(f)));
+        await seen.delete(dataUrl(f));
         have.add(dataUrl(f));
         if (want.get(f) != null) sz[dataUrl(f)] = want.get(f);
       } catch (e) {
@@ -97,7 +106,7 @@ async function downloadPack(p, { quiet = false, refresh = false } = {}) {
       if (job.done % 20 === 0 || job.done === job.total) progress();
     }
   };
-  await Promise.all([worker(), worker(), worker(), worker()]); // 同時下載 4 個檔案
+  await Promise.all(soft ? [worker()] : [worker(), worker(), worker(), worker()]); // 自己按下載：同時抓 4 個
   await saveSizes();
   const stopped = job.stop;
   job.pack = null;
@@ -196,13 +205,14 @@ async function autoSync() {
     await tidy(m).catch(() => {});
     await render();
     let last = 0;
+    const soft = { ...SOFT };
     try { last = Number(localStorage.getItem('ep-off-core-at')) || 0; } catch {}
     // 小的先下載：基本資料 → 字典 → 單字發音 → 例句語音 → 考卷
     for (const p of [...m.packs].sort((a, b) => a.bytes - b.bytes)) {
-      if (!autoOn() || auto.off || navigator.onLine === false) break;
+      if (!autoOn() || auto.off || navigator.onLine === false || soft.files <= 0 || soft.bytes <= 0) break;
       while (job.pack) await new Promise((r) => setTimeout(r, 2000)); // 使用者自己按的下載先跑完
       const refresh = p.id === 'core' && Date.now() - last > 12 * 3600e3;
-      const ok = await downloadPack(p, { quiet: true, refresh });
+      const ok = await downloadPack(p, { quiet: true, refresh, soft });
       if (ok === false) break; // 被按了「停止」
       if (refresh) try { localStorage.setItem('ep-off-core-at', String(Date.now())); } catch {}
     }
@@ -216,8 +226,8 @@ document.addEventListener('change', (e) => {
   else job.stop = true;
 });
 window.addEventListener('online', () => setTimeout(autoSync, 3000));
-// 打開 App 後等幾秒再開始，不影響一開始的畫面
-setTimeout(autoSync, 4000);
+// 打開 App 後過一下再開始，不影響一開始的畫面；上次就是在下載時閃退的，這次等 10 分鐘
+setTimeout(autoSync, window.EP_OFF_WAIT || (window.EP_CRASH?.off ? 600000 : 20000));
 
 function mount() {
   const view = $('#view-settings');
@@ -240,6 +250,7 @@ mount();
 // ---------- Podcast：一集一集下載（音檔 + 逐字稿 + 翻譯） ----------
 // 有些節目的伺服器不允許從別的網站下載音檔（SBS、BBC 等），這種就沒辦法存
 window.EP_OFFLINE = {
+  busy: () => !!job.pack || auto.running,
   async has(audio) {
     const c = await caches.open(OFF);
     return !!(await c.match(audio));

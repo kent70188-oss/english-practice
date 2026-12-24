@@ -10,7 +10,7 @@ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile
 await ctx.route((u) => u.protocol === 'https:' && !/googleapis|mymemory|dictionaryapi|github|youtube|ytimg/.test(u.host), (r) => r.fulfill({ status: 200, headers: { 'content-type': 'audio/mpeg', 'access-control-allow-origin': '*' }, body: fs.readFileSync('/tmp/test70.mp4') }));
 const page = await ctx.newPage();
 const errs = []; page.on('pageerror', (e) => errs.push(e.message));
-await page.goto('http://localhost:8863/'); await page.waitForTimeout(2000);
+await page.addInitScript(() => (window.EP_OFF_WAIT = 3000)); await page.goto('http://localhost:8863/'); await page.waitForTimeout(2000);
 await page.evaluate(() => navigator.serviceWorker.ready); await page.reload();
 // 不按任何按鈕，等自動下載
 let st = [];

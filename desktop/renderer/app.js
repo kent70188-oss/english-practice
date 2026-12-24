@@ -4050,6 +4050,8 @@ document.addEventListener('keydown', (e) => {
     setTimeout(() => {
       const nv = performance.getEntriesByType('navigation')[0], fp = performance.getEntriesByName('first-contentful-paint')[0], s = (x) => (x / 1000).toFixed(1);
       $('#upd-boot').textContent = `這次打開花了 ${s(bootMs)} 秒（讀到程式 ${s(nv?.responseEnd || 0)}、出現畫面 ${s(fp?.startTime || 0)}）`;
+      let cr = []; try { cr = JSON.parse(localStorage.getItem('run-crash')) || []; } catch {}
+      if (cr[0]) $('#upd-boot').textContent += `　上次不正常關閉：${new Date(cr[0].t).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}，在「${$(`.nav button[data-tab="${cr[0].tab}"]`)?.textContent.trim() || '？'}」${cr[0].at ? `（${cr[0].at}）` : ''}，開了 ${Math.max(1, Math.round(cr[0].up / 60))} 分鐘${cr[0].off ? '，正在下載離線資料' : ''}`;
     }, 1500);
     initWebUpdate(v[0], {
       where: () => ({ tab: curTab, ...(curTab === 'read' && R.feed === 'books' && BK.book ? { book: BK.book.id, ch: BK.ch?.n } : {}) }),
