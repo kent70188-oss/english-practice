@@ -13605,3 +13605,803 @@ syn cord; line
 ant —
 ex Sam will show you the {ropes} on your first day. | 你第一天上班由 Sam 帶你熟悉環境。 | 工作：入職
 ex Tie the tent down with this {rope}. | 用這條繩子把帳篷固定好。 | 澳洲：露營
+
+
+@ rose
+deck v7-1
+pos n.
+uk rəʊz
+us roʊz
+zh 玫瑰；玫瑰色
+en a flower with a sweet smell and thorns on its stem; a pink colour
+pre —
+root —
+suf —
+ety 古英文 rōse，借自拉丁文 rosa，可能源自希臘文；rise 的過去式也是 rose，兩個字無關。
+mem a bunch of roses＝一束玫瑰；rose-coloured glasses＝過度樂觀的看法；not a bed of roses＝不是輕鬆的事。
+col a bunch of roses | 一束玫瑰
+col rose garden | 玫瑰園
+col bed of roses | 輕鬆愉快的處境
+syn —
+ant —
+ex He bought her a bunch of red {roses}. | 他買了一束紅玫瑰送她。 | 日常：約會
+ex Life on a farm isn't a bed of {roses}. | 在農場生活可不輕鬆。 | 澳洲：打工度假
+
+@ round
+deck v7-1
+pos adj./n./adv./prep./v.
+uk raʊnd
+us raʊnd
+zh 圓的；一輪；（請客的）一輪酒；繞著
+en shaped like a circle; one stage of a competition; drinks bought for a group
+pre —
+root rot 輪子
+suf —
+ety 經古法文 roont 來自拉丁文 rotundus（圓的），源自 rota（輪子）；同源字 rotate、rotunda。
+mem It's my round.＝這輪我請（澳洲酒吧文化）；all year round＝一年到頭；round trip＝來回。
+col my round | 這輪我請
+col all year round | 一整年
+col first round | 第一輪
+syn circular; around
+ant —
+ex It's my {round}—what are you drinking? | 這輪我請，你喝什麼？ | 澳洲：酒吧
+ex It's warm here all year {round}. | 這裡一年到頭都很暖和。 | 澳洲：天氣
+
+@ row
+deck v7-1
+pos n./v.
+uk rəʊ（排、划船）；raʊ（吵架）
+us roʊ（排、划船）；raʊ（吵架）
+zh 一排；划船；（英澳口語）吵架
+en a line of people or things; to move a boat with oars; a noisy argument
+pre —
+root —
+suf —
+ety 「一排」來自古英文 rāw；「划船」來自古英文 rōwan；「吵架」唸 /raʊ/，十八世紀才出現，來源不明。
+mem in a row＝連續；front row＝第一排；have a row＝吵架。
+col in a row | 連續
+col front row | 前排
+col have a row | 吵架
+syn line; argument
+ant —
+ex I've worked six days in a {row}. | 我已經連續上六天班了。 | 工作：排班
+ex We sat in the front {row}. | 我們坐在第一排。 | 日常：看表演
+
+@ rule
+deck v7-1
+pos n./v.
+uk ruːl
+us ruːl
+zh 規則；統治；規定
+en an instruction about what is allowed; to control a country
+pre —
+root reg 直、統治
+suf —
+ety 經古法文 riule 來自拉丁文 regula（尺、規則），源自 regere（統治）；同源字 regular、regulate。
+mem break the rules＝違反規定；as a rule＝通常；rule out＝排除。
+col follow the rules | 遵守規定
+col break the rules | 違規
+col rule out | 排除
+syn regulation; govern
+ant —
+ex The house {rules} say no guests after 10 p.m. | 房規說晚上十點後不能帶客人。 | 生活：分租
+ex We can't {rule} out more rain this week. | 這週還可能會再下雨。 | 新聞：天氣
+
+@ ruler
+deck v7-1
+pos n.
+uk ˈruːlə
+us ˈruːlər
+zh 尺；統治者
+en a flat stick for measuring; a person who controls a country
+pre —
+root reg 直、統治
+suf -er
+ety rule 加 -er，兩個意思都來自 rule。
+mem a 30 cm ruler＝三十公分的尺；absolute ruler＝專制君主。
+col use a ruler | 用尺
+col draw with a ruler | 用尺畫
+col ruler of | ……的統治者
+syn measure; monarch
+ant —
+ex Can I borrow your {ruler}? | 可以借我你的尺嗎？ | 學習：上課
+ex He was the {ruler} of a large empire. | 他是一個大帝國的統治者。 | 學習：歷史
+
+@ run
+deck v7-1
+pos v.
+uk rʌn
+us rʌn
+zh 跑；經營；運行；（車）行駛
+en to move fast on foot; to manage a business; to operate
+pre —
+root —
+suf —
+ety 古英文 rinnan／irnan，本土日耳曼字；三態 run, ran, run。
+mem run a business＝經營生意；run out of＝用完；run late＝遲到；the bus runs every 10 minutes＝公車每十分鐘一班。
+col go for a run | 去跑步
+col run out of | 用完
+col run a business | 開店
+syn jog; manage
+ant walk
+ex I'm {running} late—sorry! | 我要遲到了，抱歉！ | 日常：約見面
+ex We've {run} out of milk. | 牛奶喝完了。 | 生活：分租
+
+@ sad
+deck v7-1
+pos adj.
+uk sæd
+us sæd
+zh 難過的；可悲的
+en unhappy; making you feel unhappy
+pre —
+root —
+suf —
+ety 古英文 sæd（滿足的、吃飽的），後來才變成「沉重、難過」。
+mem feel sad＝覺得難過；sad news＝令人難過的消息；sadly＝可惜地。
+col feel sad | 難過
+col sad news | 壞消息
+col sad to say | 說來遺憾
+syn unhappy; down
+ant happy
+ex I'm {sad} to leave Australia. | 要離開澳洲我很難過。 | 日常：道別
+ex That's really {sad} news. | 那真是令人難過的消息。 | 日常：安慰
+
+@ safe
+deck v7-1
+pos adj./n.
+uk seɪf
+us seɪf
+zh 安全的；保險箱
+en not in danger; a strong box for keeping money
+pre —
+root salv 完整、健康
+suf —
+ety 經古法文 sauf 來自拉丁文 salvus（完好的）；同源字 save、salvation。
+mem safe and sound＝平安無事；stay safe＝注意安全；play it safe＝保守一點。
+col stay safe | 注意安全
+col safe and sound | 平安
+col play it safe | 求穩
+syn secure
+ant dangerous
+ex Is this area {safe} at night? | 這一區晚上安全嗎？ | 生活：租屋
+ex Text me when you get home {safe}. | 平安到家傳訊息給我。 | 日常：關心
+
+@ salad
+deck v7-1
+pos n.
+uk ˈsæləd
+us ˈsæləd
+zh 沙拉
+en a dish of mixed raw vegetables
+pre —
+root sal 鹽
+suf —
+ety 經古法文 salade 來自通俗拉丁文 salata（加鹽的），源自 sal（鹽）。
+mem side salad＝配菜沙拉；fruit salad＝水果沙拉；salad dressing＝沙拉醬。
+col green salad | 生菜沙拉
+col side salad | 配菜沙拉
+col salad dressing | 沙拉醬
+syn —
+ant —
+ex Can I get a side {salad} instead of chips? | 薯條可以換成配菜沙拉嗎？ | 澳洲：餐廳
+ex I bring a {salad} to work every day. | 我每天帶沙拉上班。 | 日常：飲食
+
+@ sale
+deck v7-1
+pos n.
+uk seɪl
+us seɪl
+zh 出售；拍賣；特價
+en the act of selling; a time when things are sold cheaply
+pre —
+root —
+suf —
+ety 晚期古英文 sala，借自古北歐語，跟 sell 同源。
+mem for sale＝出售中；on sale＝特價中（美）／開賣；Boxing Day sales＝節禮日大拍賣。
+col for sale | 待售
+col on sale | 特價
+col Boxing Day sales | 節禮日特賣
+syn selling; discount
+ant —
+ex The Boxing Day {sales} start at 7 a.m. | 節禮日特賣早上七點開始。 | 澳洲：購物
+ex Is this car for {sale}? | 這輛車要賣嗎？ | 生活：買車
+
+@ salt
+deck v7-1
+pos n./v./adj.
+uk sɔːlt
+us sɔːlt
+zh 鹽；加鹽
+en a white substance used to flavour food
+pre —
+root sal 鹽
+suf —
+ety 古英文 sealt，本土日耳曼字，跟拉丁文 sal 同源；salary 原指羅馬士兵買鹽的錢（說法有爭議）。
+mem salt and pepper＝鹽和胡椒；take it with a grain of salt＝聽聽就好；salt water＝海水。
+col salt and pepper | 鹽和胡椒
+col a pinch of salt | 一小撮鹽
+col with a grain of salt | 半信半疑
+syn —
+ant sugar
+ex Could you pass the {salt}, please? | 可以把鹽遞給我嗎？ | 日常：吃飯
+ex Take online reviews with a grain of {salt}. | 網路評論聽聽就好。 | 日常：購物
+
+@ same
+deck v7-1
+pos adj./pron./adv.
+uk seɪm
+us seɪm
+zh 相同的；同樣
+en exactly like another; not different
+pre —
+root —
+suf —
+ety 中古英文借自古北歐語 same，跟希臘文 homos 同源。
+mem the same as＝跟……一樣；Same here.＝我也是；all the same＝還是一樣。
+col the same as | 跟……一樣
+col same here | 我也是
+col at the same time | 同時
+syn identical
+ant different
+ex "I'm so tired." "{Same} here." | 「我好累。」「我也是。」 | 日常：聊天
+ex We work at the {same} café. | 我們在同一家咖啡店工作。 | 工作：同事
+
+@ save
+deck v7-1
+pos v.
+uk seɪv
+us seɪv
+zh 救；存（錢）；節省；儲存（檔案）
+en to keep someone safe; to keep money for later; to use less; to store data
+pre —
+root salv 完整
+suf —
+ety 經古法文 sauver 來自拉丁文 salvare（使安全），源自 salvus；同源字 safe。
+mem save money＝存錢；save time＝省時間；save the file＝存檔。
+col save money | 存錢
+col save time | 省時
+col save a seat | 留位子
+syn rescue; keep
+ant waste; spend
+ex I'm {saving} up for a car. | 我在存錢買車。 | 生活：理財
+ex Can you {save} me a seat? | 可以幫我留個位子嗎？ | 日常：聚會
+
+@ say
+deck v7-1
+pos v.
+uk seɪ
+us seɪ
+zh 說；（標示）寫著
+en to speak words; to show information
+pre —
+root —
+suf —
+ety 古英文 secgan，本土日耳曼字；三態 say, said, said。
+mem say hello to＝代問好；that is to say＝也就是說；the sign says...＝告示寫著……。
+col say hello | 問好
+col say sorry | 道歉
+col to say the least | 至少可以說
+syn tell; state
+ant —
+ex {Say} hi to your mum for me. | 幫我跟你媽問好。 | 日常：道別
+ex The sign {says} no swimming. | 告示上寫著禁止游泳。 | 澳洲：海邊
+
+@ school
+deck v7-1
+pos n./v.
+uk skuːl
+us skuːl
+zh 學校；（大學裡的）學院；一群魚
+en a place where children learn; a part of a university; a large group of fish
+pre —
+root —
+suf —
+ety 經拉丁文 schola 來自希臘文 skholē（閒暇、討論），因為讀書原是有閒的人做的事。「魚群」是另一個字。
+mem high school＝高中；school holidays＝學校假期；a school of fish＝一群魚。
+col high school | 高中
+col school holidays | 學校假期
+col after school | 放學後
+syn college
+ant —
+ex The beaches are busy during school {holidays}. | 學校放假時海灘人很多。 | 澳洲：假期
+ex We saw a {school} of fish while snorkelling. | 我們浮潛時看到一群魚。 | 澳洲：大堡礁
+
+@ science
+deck v7-1
+pos n.
+uk ˈsaɪəns
+us ˈsaɪəns
+zh 科學；學科
+en knowledge about the world based on tests and facts
+pre —
+root sci 知道
+suf -ence（名詞）
+ety 經古法文來自拉丁文 scientia（知識），源自 scire（知道）；同源字 conscious、conscience。
+mem science fiction＝科幻；computer science＝資訊科學；the science behind＝背後的科學原理。
+col science fiction | 科幻
+col computer science | 資工
+col science teacher | 理化老師
+syn —
+ant art
+ex She studied computer {science} at uni. | 她大學念資訊科學。 | 日常：自我介紹
+ex I love {science} fiction movies. | 我很愛科幻電影。 | 日常：興趣
+
+@ sea
+deck v7-1
+pos n.
+uk siː
+us siː
+zh 海；大量
+en the salt water that covers much of the Earth
+pre —
+root —
+suf —
+ety 古英文 sǣ，本土日耳曼字。
+mem by the sea＝在海邊；at sea＝在海上、茫然；a sea of＝一大片。
+col by the sea | 在海邊
+col sea level | 海平面
+col at sea | 在海上
+syn ocean
+ant land
+ex We stayed in a cottage by the {sea}. | 我們住在海邊的小屋。 | 旅遊：住宿
+ex I felt a bit at {sea} on my first day. | 上班第一天我有點茫然。 | 工作：新人
+
+@ season
+deck v7-1
+pos n./v.
+uk ˈsiːzn
+us ˈsiːzn
+zh 季節；（球賽、節目）季；調味
+en one of the four parts of the year; a period for an activity; to add salt or spices
+pre —
+root sat 播種
+suf -on
+ety 經古法文 seison 來自拉丁文 satio（播種的時節）；「調味」來自「讓食物成熟」的意思。
+mem peak season＝旺季；fruit picking season＝採果季；season to taste＝依口味調味。
+col peak season | 旺季
+col off season | 淡季
+col picking season | 採收季
+syn period
+ant —
+ex Mango picking {season} starts in October. | 芒果採收季十月開始。 | 澳洲：打工度假
+ex {Season} the soup with salt and pepper. | 用鹽和胡椒幫湯調味。 | 生活：做飯
+
+@ seat
+deck v7-1
+pos n./v.
+uk siːt
+us siːt
+zh 座位；讓……坐
+en a thing to sit on; to give someone a place to sit
+pre —
+root —
+suf —
+ety 中古英文借自古北歐語 sæti，跟 sit 同源。
+mem Is this seat taken?＝這位子有人坐嗎？；take a seat＝請坐；window seat＝靠窗座位。
+col take a seat | 請坐
+col window seat | 靠窗座位
+col seat belt | 安全帶
+syn chair; place
+ant —
+ex Excuse me, is this {seat} taken? | 請問這個位子有人坐嗎？ | 生活：交通
+ex Please fasten your {seat} belt. | 請繫好安全帶。 | 旅遊：搭機
+
+@ second
+deck v7-1
+pos adj./n./adv.
+uk ˈsekənd
+us ˈsekənd
+zh 第二的；秒；一下子；二手的
+en coming after the first; a very short unit of time
+pre —
+root sequ 跟隨
+suf -ond
+ety 經古法文來自拉丁文 secundus（跟隨的、第二的），源自 sequi；「秒」是「第二次細分」一小時。
+mem Just a second.＝等一下；second-hand＝二手的；second year visa＝二簽（澳洲打工度假）。
+col just a second | 等一下
+col second-hand | 二手
+col second year visa | 第二年簽證
+syn moment
+ant first
+ex Just a {second}, I'll be right there. | 等一下，我馬上來。 | 日常：回應
+ex I did 88 days of farm work for my {second} year visa. | 我為了二簽做了 88 天農場工作。 | 澳洲：打工度假
+
+@ secretary
+deck v7-1
+pos n.
+uk ˈsekrətri
+us ˈsekrəteri
+zh 祕書；（政府）部長
+en a person who types letters and organizes work in an office; a government minister
+pre —
+root secret 祕密
+suf -ary（人）
+ety 經中古拉丁文 secretarius（處理機密的人），源自 secretum（祕密）。
+mem personal secretary＝私人祕書；Secretary of State＝（美）國務卿。
+col personal secretary | 私人祕書
+col school secretary | 學校行政人員
+col Secretary of State | 國務卿
+syn assistant
+ant —
+ex Please leave the form with the {secretary}. | 請把表格交給祕書。 | 工作：行政
+ex The {Secretary} of State visited Australia. | 美國國務卿訪問澳洲。 | 新聞：外交
+
+@ see
+deck v7-1
+pos v.
+uk siː
+us siː
+zh 看見；明白；見面；看醫生
+en to notice with your eyes; to understand; to meet; to visit a doctor
+pre —
+root —
+suf —
+ety 古英文 sēon，本土日耳曼字；三態 see, saw, seen。
+mem I see.＝我懂了；See you!＝再見；see a doctor／GP＝看醫生；let me see＝讓我想想。
+col see you | 再見
+col I see | 我懂了
+col see a doctor | 看醫生
+syn notice; understand
+ant —
+ex You should {see} a GP about that cough. | 那個咳嗽你應該去看家醫。 | 健康：看醫生
+ex {See} you tomorrow! | 明天見！ | 日常：道別
+
+@ seed
+deck v7-1
+pos n./v.
+uk siːd
+us siːd
+zh 種子；種子選手
+en a small part of a plant from which a new plant grows
+pre —
+root —
+suf —
+ety 古英文 sǣd，本土日耳曼字，跟 sow（播種）同源。
+mem plant seeds＝播種；sesame seeds＝芝麻；top seed＝頭號種子（網球）。
+col plant seeds | 播種
+col sesame seeds | 芝麻
+col top seed | 頭號種子
+syn grain
+ant —
+ex We planted tomato {seeds} in the garden. | 我們在院子裡種了番茄種子。 | 生活：園藝
+ex She's the top {seed} at the Australian Open. | 她是澳網頭號種子。 | 新聞：體育
+
+@ sell
+deck v7-1
+pos v.
+uk sel
+us sel
+zh 賣；銷售；說服接受
+en to give something in exchange for money; to persuade someone
+pre —
+root —
+suf —
+ety 古英文 sellan（給），本土日耳曼字；三態 sell, sold, sold。
+mem sell out＝賣完；sell well＝暢銷；sold out＝售罄。
+col sell out | 賣光
+col sell well | 賣得好
+col sell online | 網路賣
+syn —
+ant buy
+ex The concert {sold} out in ten minutes. | 演唱會十分鐘就賣完了。 | 日常：買票
+ex I'm {selling} my car before I leave. | 我離開前要把車賣掉。 | 澳洲：打工度假
+
+@ send
+deck v7-1
+pos v.
+uk send
+us send
+zh 寄；送；傳送
+en to make something go to another place; to make someone go
+pre —
+root —
+suf —
+ety 古英文 sendan，本土日耳曼字；三態 send, sent, sent。
+mem send a message＝傳訊息；send off＝寄出、送行；send for＝派人去請。
+col send an email | 寄信
+col send a text | 傳簡訊
+col send off | 寄出
+syn post; dispatch
+ant receive
+ex Can you {send} me the address? | 可以把地址傳給我嗎？ | 日常：約見面
+ex I need to {send} this parcel to Taiwan. | 我要把這個包裹寄回台灣。 | 生活：郵局
+
+@ sentence
+deck v7-1
+pos n./v.
+uk ˈsentəns
+us ˈsentəns
+zh 句子；判決、刑期；判刑
+en a group of words with a complete meaning; a punishment given by a court
+pre —
+root sent 感覺
+suf -ence（名詞）
+ety 經古法文來自拉丁文 sententia（意見、判斷），源自 sentire（感覺）；同源字 sense、sentiment。
+mem make a sentence＝造句；a life sentence＝無期徒刑；be sentenced to＝被判……。
+col write a sentence | 寫一個句子
+col prison sentence | 刑期
+col sentenced to | 被判
+syn —
+ant —
+ex Make a {sentence} with this word. | 用這個字造句。 | 學習：上課
+ex He was {sentenced} to five years in prison. | 他被判五年徒刑。 | 新聞：社會
+
+@ serious
+deck v7-1
+pos adj.
+uk ˈsɪəriəs
+us ˈsɪriəs
+zh 嚴重的；認真的；嚴肅的
+en bad or dangerous; not joking; thinking carefully
+pre —
+root seri 沉重
+suf -ous（形容詞）
+ety 經古法文來自晚期拉丁文 seriosus，源自 serius（沉重的、嚴肅的）。
+mem Are you serious?＝你是認真的嗎？；serious injury＝重傷；take it seriously＝認真看待。
+col are you serious | 你認真的嗎
+col serious problem | 嚴重問題
+col take seriously | 認真看待
+syn severe; sincere
+ant minor; joking
+ex Are you {serious}? That's amazing! | 你是認真的嗎？太棒了！ | 日常：驚訝
+ex Bushfires are a {serious} danger in summer. | 森林大火是夏天的嚴重威脅。 | 澳洲：安全
+
+@ service
+deck v7-1
+pos n./v.
+uk ˈsɜːvɪs
+us ˈsɜːrvɪs
+zh 服務；公共服務；（車）保養
+en help given to customers; a system that provides something people need; a check of a car
+pre —
+root serv 服侍
+suf -ice（名詞）
+ety 經古法文來自拉丁文 servitium（奴役、服侍），源自 servus（奴僕）；同源字 serve、servant。
+mem customer service＝客服；service station＝加油站（澳洲）；get the car serviced＝送車保養。
+col customer service | 客服
+col service station | 加油站
+col bus service | 公車服務
+syn help; maintenance
+ant —
+ex The {service} at this café is great. | 這家咖啡店的服務很好。 | 澳洲：咖啡店
+ex I need to get my car {serviced}. | 我得送車去保養。 | 生活：開車
+
+@ set
+deck v7-1
+pos v./n.
+uk set
+us set
+zh 放置；設定；（太陽）落下；一組
+en to put something somewhere; to fix a time or level; a group of things that belong together
+pre —
+root —
+suf —
+ety 古英文 settan（使坐下），是 sit 的使役形；三態都是 set；英文裡意思最多的字之一。
+mem set an alarm＝設鬧鐘；set the table＝擺餐具；the sun sets＝日落；a set of keys＝一串鑰匙。
+col set an alarm | 設鬧鐘
+col set up | 設立
+col a set of | 一組
+syn put; group
+ant rise
+ex I {set} my alarm for 5 a.m. | 我把鬧鐘設在早上五點。 | 日常：早起
+ex Let's watch the sun {set} over the beach. | 我們來看海灘的日落吧。 | 澳洲：伯斯
+
+@ several
+deck v7-1
+pos adj./pron.
+uk ˈsevrəl
+us ˈsevrəl
+zh 幾個的；數個
+en more than two but not many
+pre —
+root separ 分開
+suf -al
+ety 經盎格魯法文來自中古拉丁文 separalis（分開的），源自 separ；原本意思是「各自的」。
+mem several times＝好幾次；several of＝其中幾個。
+col several times | 好幾次
+col several weeks | 幾個星期
+col several of us | 我們其中幾個
+syn a few; some
+ant —
+ex I've been to Sydney {several} times. | 我去過雪梨好幾次。 | 日常：聊天
+ex {Several} of my friends work on farms. | 我有幾個朋友在農場工作。 | 澳洲：打工度假
+
+@ shake
+deck v7-1
+pos v./n.
+uk ʃeɪk
+us ʃeɪk
+zh 搖；顫抖；握（手）；奶昔
+en to move quickly up and down or side to side; a cold milk drink
+pre —
+root —
+suf —
+ety 古英文 sceacan，本土日耳曼字；三態 shake, shook, shaken。
+mem shake hands＝握手；shake your head＝搖頭；milkshake＝奶昔。
+col shake hands | 握手
+col shake your head | 搖頭
+col thick shake | 濃奶昔（澳洲）
+syn tremble; shiver
+ant —
+ex In Australia people usually {shake} hands when they meet. | 在澳洲人們見面通常會握手。 | 日常：禮儀
+ex {Shake} the bottle before you use it. | 使用前請搖一搖瓶子。 | 生活：說明
+
+@ shall
+deck v7-1
+pos aux.
+uk ʃæl
+us ʃæl
+zh （提議）……好嗎；將
+en used to make a suggestion or offer; will (formal)
+pre —
+root —
+suf —
+ety 古英文 sceal（必須、欠），本土日耳曼字；現代主要用在 Shall we...? / Shall I...?。
+mem Shall we go?＝我們走吧？；Shall I help?＝要我幫忙嗎？
+col shall we | 我們要不要
+col shall I | 要我……嗎
+syn will
+ant —
+ex {Shall} we grab a coffee? | 我們去喝杯咖啡好嗎？ | 日常：邀約
+ex {Shall} I open the window? | 要我開窗嗎？ | 日常：提議
+
+@ shape
+deck v7-1
+pos n./v.
+uk ʃeɪp
+us ʃeɪp
+zh 形狀；狀態；塑造
+en the outer form of something; condition; to give form to
+pre —
+root —
+suf —
+ety 古英文 gesceap（創造物、形狀），本土日耳曼字。
+mem in good shape＝狀態好、身材好；get in shape＝健身；out of shape＝身體變差。
+col in good shape | 狀況好
+col get in shape | 健身
+col shape of | ……的形狀
+syn form; condition
+ant —
+ex I want to get in {shape} this summer. | 這個夏天我想練好身材。 | 健康：運動
+ex The car's in good {shape} for its age. | 以車齡來說這輛車狀況很好。 | 生活：買車
+
+@ share
+deck v7-1
+pos v./n.
+uk ʃeə
+us ʃer
+zh 分享；共用；股份；一份
+en to use or have something together with others; a part of a company you can buy
+pre —
+root —
+suf —
+ety 古英文 scearu（切分），本土日耳曼字，跟 shear（剪）同源。
+mem share house＝分租房（澳洲）；share a room＝同住一間；buy shares＝買股票。
+col share house | 分租房
+col share a room | 同房
+col fair share | 應得的一份
+syn split; portion
+ant —
+ex I live in a {share} house with four people. | 我跟四個人住分租房。 | 澳洲：租屋
+ex Let's {share} a pizza. | 我們合吃一個披薩吧。 | 日常：吃飯
+
+@ sheep
+deck v7-1
+pos n.
+uk ʃiːp
+us ʃiːp
+zh 羊、綿羊
+en a farm animal kept for its wool and meat
+pre —
+root —
+suf —
+ety 古英文 scēap，本土日耳曼字；單複數同形 sheep。
+mem black sheep＝害群之馬；count sheep＝數羊（睡不著）；sheep station＝大型牧羊場（澳洲）。
+col count sheep | 數羊
+col black sheep | 害群之馬
+col sheep farm | 牧羊場
+syn —
+ant —
+ex Australia has more {sheep} than people. | 澳洲的羊比人還多。 | 澳洲：知識
+ex I worked as a {sheep} shearer's helper. | 我當過剪羊毛工的助手。 | 澳洲：打工度假
+
+@ ship
+deck v7-1
+pos n./v.
+uk ʃɪp
+us ʃɪp
+zh 船；運送、寄送
+en a large boat; to send goods
+pre —
+root —
+suf —
+ety 古英文 scip，本土日耳曼字；「運送」從「用船運」延伸。
+mem cruise ship＝郵輪；free shipping＝免運費；ship overseas＝寄海外。
+col cruise ship | 郵輪
+col free shipping | 免運
+col ship to | 寄送到
+syn vessel; send
+ant —
+ex Do you {ship} to Taiwan? | 你們寄送到台灣嗎？ | 購物：網購
+ex A huge cruise {ship} docked at Circular Quay. | 一艘巨大的郵輪停靠在環形碼頭。 | 澳洲：雪梨
+
+@ shirt
+deck v7-1
+pos n.
+uk ʃɜːt
+us ʃɜːrt
+zh 襯衫
+en a piece of clothing for the upper body with a collar and buttons
+pre —
+root —
+suf —
+ety 古英文 scyrte，跟 short、skirt 同源（原意「短的衣服」）。
+mem T-shirt＝T 恤；polo shirt＝POLO 衫；keep your shirt on＝別生氣。
+col T-shirt | T恤
+col work shirt | 工作襯衫
+col iron a shirt | 燙襯衫
+syn top
+ant —
+ex Wear a black {shirt} for your first shift. | 第一次上班請穿黑色襯衫。 | 工作：打工
+ex I need to iron my {shirt}. | 我得燙一下襯衫。 | 日常：出門
+
+@ shoe
+deck v7-1
+pos n.
+uk ʃuː
+us ʃuː
+zh 鞋子
+en a covering for your foot, usually made of leather
+pre —
+root —
+suf —
+ety 古英文 scōh，本土日耳曼字；常用複數 shoes。
+mem a pair of shoes＝一雙鞋；take off your shoes＝脫鞋；in someone's shoes＝站在別人立場。
+col a pair of shoes | 一雙鞋
+col running shoes | 跑鞋
+col in my shoes | 站在我的立場
+syn footwear
+ant —
+ex Do I need to take my {shoes} off? | 我需要脫鞋嗎？ | 日常：作客
+ex Put yourself in my {shoes}. | 設身處地替我想想。 | 日常：溝通
+
+@ shop
+deck v7-1
+pos n./v.
+uk ʃɒp
+us ʃɑːp
+zh 商店；購物
+en a building where you buy things; to go buying things
+pre —
+root —
+suf —
+ety 古英文 sceoppa（棚子、攤位），本土日耳曼字。
+mem go shopping＝去購物；shop around＝貨比三家；the shops＝附近的商店街（澳洲）。
+col go shopping | 去購物
+col shop around | 比價
+col corner shop | 街角小店
+syn store
+ant —
+ex I'm just popping down to the {shops}. | 我去一下附近的商店。 | 澳洲：日常
+ex It pays to {shop} around for phone plans. | 手機方案多比價比較划算。 | 生活：手機
+
+@ short
+deck v7-1
+pos adj.
+uk ʃɔːt
+us ʃɔːrt
+zh 短的；矮的；不足的
+en not long; not tall; not having enough
+pre —
+root —
+suf —
+ety 古英文 sceort，本土日耳曼字；同源字 shirt、skirt。
+mem in short＝簡單說；short of＝缺少；short for＝……的簡稱；short notice＝臨時通知。
+col short for | ……的簡稱
+col short of | 缺少
+col at short notice | 臨時
+syn brief; small
+ant long; tall
+ex "Arvo" is {short} for afternoon. | Arvo 是 afternoon 的簡稱。 | 澳洲：俚語
+ex Sorry for the {short} notice. | 抱歉這麼臨時才通知。 | 工作：email
