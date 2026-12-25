@@ -477,3 +477,784 @@ syn similar
 ant different
 ex My brother and I look very {alike}. | 我和我哥長得很像。 | 日常：家庭
 ex The festival is fun for kids and adults {alike}. | 這個節慶大人小孩都覺得好玩。 | 旅遊：活動
+
+
+@ alive
+deck v7-2
+pos adj.
+uk əˈlaɪv
+us əˈlaɪv
+zh 活著的；有活力的
+en living, not dead; full of energy
+pre a- | 在
+root live 生活
+suf —
+ety 古英文 on līfe（在生命中），on 弱化成 a-；所以 alive 不放在名詞前：the fish is alive，不說 an alive fish。
+mem stay alive＝活下去；come alive＝活起來、變熱鬧；keep something alive＝讓……延續。
+col stay alive | 活下去
+col come alive | 熱鬧起來
+col keep alive | 保持活著
+syn living
+ant dead
+ex The city really comes {alive} at night. | 這座城市到晚上才真正熱鬧起來。 | 旅遊：城市
+ex Keep the yabbies {alive} in a bucket of water. | 把淡水小龍蝦放在水桶裡養著。 | 澳洲：釣魚
+
+@ alone
+deck v7-2
+pos adj./adv.
+uk əˈləʊn
+us əˈloʊn
+zh 獨自的；單獨
+en without other people
+pre —
+root all＋one
+suf —
+ety 中古英語 al one（完全一個人）合在一起。leave me alone＝別管我；let alone＝更別說。
+mem live alone＝獨居；leave someone alone＝別打擾；let alone＝更不用說。
+col live alone | 一個人住
+col leave me alone | 別煩我
+col let alone | 更別說
+syn by yourself
+ant together
+ex I travelled {alone} around Tasmania. | 我一個人環遊塔斯馬尼亞。 | 旅遊：獨旅
+ex I can't afford a car, let {alone} a house. | 我連車都買不起，更別說房子。 | 澳洲：存錢
+
+@ aloud
+deck v7-2
+pos adv.
+uk əˈlaʊd
+us əˈlaʊd
+zh 出聲地
+en in a voice that others can hear
+pre a- | 在
+root loud 大聲
+suf —
+ety a-（在）加 loud（大聲）：「出聲地」；read aloud＝朗讀。
+mem read aloud＝唸出來；think aloud＝邊想邊說；laugh aloud＝笑出聲。
+col read aloud | 朗讀
+col think aloud | 邊想邊說出來
+col laugh aloud | 笑出聲
+syn out loud
+ant silently
+ex Reading {aloud} helps your pronunciation. | 唸出聲音有助於練發音。 | 學習：英文
+ex Sorry, I was just thinking {aloud}. | 抱歉，我只是邊想邊說出來。 | 日常：聊天
+
+@ altogether
+deck v7-2
+pos adv.
+uk ˌɔːltəˈɡeðə
+us ˌɔːltəˈɡeðər
+zh 總共；完全
+en in total; completely
+pre —
+root all＋together
+suf —
+ety 古英文 al（全部）加 together；注意 all together（大家一起）是兩個字、意思不同。
+mem altogether different＝完全不同；That's $50 altogether.＝總共五十元。
+col altogether different | 完全不同
+col stop altogether | 完全停止
+col $40 altogether | 總共四十元
+syn in total; completely
+ant partly
+ex That's eighty dollars {altogether}. | 總共八十元。 | 工作：收銀
+ex I stopped drinking soft drinks {altogether}. | 我完全不喝汽水了。 | 健康：飲食
+
+@ among
+deck v7-2
+pos prep.
+uk əˈmʌŋ
+us əˈmʌŋ
+zh 在……之中
+en in a group of three or more; surrounded by
+pre a- | 在
+root mong 古英文 gemang「人群」
+suf —
+ety 古英文 on gemang（在人群中）。兩者之間用 between，三者以上用 among。
+mem among friends＝在朋友之間；among others＝等等之中；popular among＝在……之中很受歡迎。
+col among friends | 朋友之間
+col among other things | 除了別的以外
+col popular among | 受……歡迎
+syn amid
+ant —
+ex Surfing is popular {among} backpackers. | 衝浪在背包客之間很受歡迎。 | 澳洲：興趣
+ex We shared the pizza {among} the five of us. | 我們五個人分了披薩。 | 日常：吃飯
+
+@ amount
+deck v7-2
+pos n./v.
+uk əˈmaʊnt
+us əˈmaʊnt
+zh 數量；金額；總計達
+en a quantity of something; to add up to
+pre a- | 拉丁文 ad「向」
+root mount 拉丁文 mons「山」
+suf —
+ety 經古法文 amonter（往上爬）來自 a mont（往山上），引申成「加起來達到」。amount 用在不可數名詞，可數用 number。
+mem a large amount of＝大量的；the total amount＝總額；amount to＝總計。
+col a large amount of | 大量的
+col total amount | 總金額
+col amount to | 總計達
+syn quantity; sum
+ant —
+ex What's the total {amount} of the bill? | 帳單總金額是多少？ | 日常：付款
+ex Pickers earn a different {amount} depending on the fruit. | 採果工依水果種類賺的錢不一樣。 | 澳洲：農場打工
+
+@ ancient
+deck v7-2
+pos adj.
+uk ˈeɪnʃənt
+us ˈeɪnʃənt
+zh 古代的；古老的
+en very old; belonging to a time long ago
+pre —
+root ante 拉丁文「之前」
+suf -ent
+ety 經古法文 ancien 來自通俗拉丁文 anteanus（以前的），源自 ante（之前，同源 ancestor 的 an-）。
+mem ancient history＝古代史、過去的事；ancient Greece＝古希臘；ancient rainforest＝古老雨林。
+col ancient history | 陳年往事
+col ancient times | 古代
+col ancient forest | 古老森林
+syn old; antique
+ant modern
+ex The Daintree is one of the world's most {ancient} rainforests. | 戴恩樹是世界上最古老的雨林之一。 | 旅遊：昆士蘭
+ex That argument is {ancient} history now. | 那次吵架早就過去了。 | 日常：朋友
+
+@ anger
+deck v7-2
+pos n./v.
+uk ˈæŋɡə
+us ˈæŋɡər
+zh 憤怒；激怒
+en a strong feeling of being upset and annoyed
+pre —
+root —
+suf —
+ety 來自古北歐語 angr（痛苦、悲傷），和 anxious、anguish 同一個印歐字根「勒緊」。
+mem in anger＝在氣頭上；control your anger＝控制脾氣；public anger＝民怨。
+col in anger | 在氣頭上
+col control your anger | 控制怒氣
+col public anger | 民眾的不滿
+syn rage; fury
+ant calm
+ex He said it in {anger}, not because he meant it. | 他是氣頭上說的，不是真心的。 | 日常：吵架
+ex There was public {anger} over the price rise. | 漲價引起民眾不滿。 | 新聞：物價
+
+@ angle
+deck v7-2
+pos n./v.
+uk ˈæŋɡl
+us ˈæŋɡl
+zh 角度；觀點；釣魚
+en the space between two lines that meet; a way of looking at something; to fish with a rod
+pre —
+root angulus 拉丁文「角」
+suf —
+ety 「角」來自拉丁文 angulus（角落）；動詞「釣魚」來自古英文 angel（魚鉤），是不同的字（angler＝釣客）。
+mem from a different angle＝從另一個角度；a right angle＝直角；at an angle＝斜斜地。
+col different angle | 不同角度
+col right angle | 直角
+col camera angle | 鏡頭角度
+syn corner; viewpoint
+ant —
+ex Try looking at the problem from a different {angle}. | 試著從另一個角度看這個問題。 | 工作：討論
+ex The picture is hanging at an {angle}. | 那幅畫掛歪了。 | 日常：在家
+
+@ ankle
+deck v7-2
+pos n.
+uk ˈæŋkl
+us ˈæŋkl
+zh 腳踝
+en the joint between your foot and your leg
+pre —
+root —
+suf —
+ety 古英文 ancléow，後來受古北歐語 ankula 影響變成 ankle；字根和 angle（彎）有關。
+mem sprain your ankle＝扭到腳踝；ankle boots＝短靴；ankle-deep＝及踝深。
+col sprain your ankle | 扭傷腳踝
+col ankle socks | 短襪
+col ankle-deep | 到腳踝深
+syn —
+ant —
+ex I sprained my {ankle} playing touch footy. | 我玩觸身橄欖球扭到腳踝。 | 健康：受傷
+ex The water was only {ankle}-deep. | 水只到腳踝那麼深。 | 旅遊：海灘
+
+@ anytime
+deck v7-2
+pos adv.
+uk ˈenitaɪm
+us ˈenitaɪm
+zh 任何時候；不客氣
+en at any time; used to reply to thanks
+pre —
+root any＋time
+suf —
+ety any time 合寫成一個字，美式和澳洲口語常用；Anytime! 也是「不客氣、隨時樂意」。
+mem call me anytime＝隨時打給我；anytime soon＝很快（多用在否定）；Anytime!＝不客氣。
+col call anytime | 隨時打來
+col not anytime soon | 不會很快
+col anytime you like | 你想什麼時候都行
+syn whenever
+ant never
+ex "Thanks for the lift!" "{Anytime}!" | 「謝謝你載我！」「不客氣！」 | 日常：道謝
+ex The bus won't come {anytime} soon. | 公車不會那麼快來。 | 日常：交通
+
+@ anyway
+deck v7-2
+pos adv.
+uk ˈeniweɪ
+us ˈeniweɪ
+zh 無論如何；反正；話說回來
+en despite something; used to change the subject or end a conversation
+pre —
+root any＋way
+suf —
+ety any way 合寫；口語常用來換話題或結束聊天：Anyway, I'd better go.
+mem anyway＝反正；Anyway, …＝總之、話說回來；thanks anyway＝還是謝謝你。
+col thanks anyway | 還是謝謝
+col anyway | 總之
+col do it anyway | 還是做了
+syn anyhow; regardless
+ant —
+ex It was raining, but we went to the beach {anyway}. | 下雨了，但我們還是去了海邊。 | 旅遊：海灘
+ex {Anyway}, I'd better get back to work. | 總之，我得回去工作了。 | 工作：聊天
+
+@ anywhere
+deck v7-2
+pos adv.
+uk ˈeniweə
+us ˈeniwer
+zh 任何地方
+en in, at or to any place
+pre —
+root any＋where
+suf —
+ety any 加 where；美式也說 anyplace。否定句和問句常用。
+mem anywhere else＝別的地方；not anywhere near＝差得遠；go anywhere＝去哪都行。
+col anywhere else | 別的地方
+col anywhere near | 接近
+col not going anywhere | 哪兒也不去
+syn everywhere
+ant nowhere
+ex I can't find my keys {anywhere}. | 我到處都找不到鑰匙。 | 日常：在家
+ex You can sit {anywhere} you like. | 你想坐哪裡都可以。 | 日常：餐廳
+
+@ ape
+deck v7-2
+pos n./v.
+uk eɪp
+us eɪp
+zh 猿；模仿
+en a large animal like a monkey with no tail; to copy someone
+pre —
+root —
+suf —
+ety 古英文 apa，本土日耳曼字；動詞「模仿」是因為猿會學人。go ape＝（口語）抓狂。
+mem great ape＝大猩猩等類人猿；go ape＝氣瘋了。
+col great apes | 類人猿
+col go ape | 抓狂
+col ape someone | 模仿某人
+syn primate; imitate
+ant —
+ex Orangutans are great {apes} that live in Borneo. | 紅毛猩猩是住在婆羅洲的類人猿。 | 旅遊：動物園
+ex My boss went {ape} when he saw the mess. | 我老闆看到那團亂整個抓狂。 | 工作：口語
+
+@ appearance
+deck v7-2
+pos n.
+uk əˈpɪərəns
+us əˈpɪrəns
+zh 外表；出現
+en the way someone or something looks; the act of appearing
+pre ap- | 拉丁文 ad「向」
+root par 拉丁文 parere「出現」
+suf -ance | 名詞字尾
+ety 來自 appear，拉丁文 apparere（出現），ad-＋parere；同源 apparent、transparent。
+mem physical appearance＝外表；make an appearance＝露面；keep up appearances＝撐場面。
+col physical appearance | 外表
+col make an appearance | 露面
+col keep up appearances | 撐門面
+syn look; arrival
+ant disappearance
+ex Don't judge people by their {appearance}. | 不要以貌取人。 | 日常：建議
+ex The band made a surprise {appearance} at the pub. | 那個樂團突然出現在酒吧。 | 日常：娛樂
+
+@ appetite
+deck v7-2
+pos n.
+uk ˈæpɪtaɪt
+us ˈæpɪtaɪt
+zh 食慾；渴望
+en the feeling of wanting food; a strong desire for something
+pre ap- | 拉丁文 ad「向」
+root pet 拉丁文 petere「追求」
+suf -ite
+ety 來自拉丁文 appetitus（渴望），ad-＋petere（尋求，同源 compete、petition）。
+mem lose your appetite＝沒胃口；a big appetite＝食量大；appetite for＝對……的渴望。
+col lose your appetite | 沒胃口
+col big appetite | 食量大
+col appetite for risk | 冒險的胃口
+syn hunger; desire
+ant —
+ex Farm work gives you a huge {appetite}. | 農場工作讓人食慾大開。 | 澳洲：農場打工
+ex I lost my {appetite} when I was sick. | 我生病的時候沒胃口。 | 健康：生病
+
+@ apply
+deck v7-2
+pos v.
+uk əˈplaɪ
+us əˈplaɪ
+zh 申請；應用；塗抹
+en to ask officially for something; to use; to put on a surface
+pre ap- | 拉丁文 ad「向」
+root ply 拉丁文 plicare「折、貼」
+suf —
+ety 經古法文 aplier 來自拉丁文 applicare（貼上去），ad-＋plicare（折，同源 reply、complicate）。
+mem apply for a job＝應徵工作；apply to＝適用於；apply sunscreen＝擦防曬。
+col apply for | 申請
+col apply to | 適用於
+col apply sunscreen | 擦防曬
+syn request; use
+ant —
+ex I {applied} for ten jobs this week. | 我這週應徵了十份工作。 | 澳洲：找工作
+ex {Apply} sunscreen every two hours. | 每兩個小時擦一次防曬。 | 澳洲：防曬
+
+@ army
+deck v7-2
+pos n.
+uk ˈɑːmi
+us ˈɑːrmi
+zh 軍隊；陸軍；一大群
+en the military force of a country that fights on land; a large group
+pre —
+root arm 拉丁文 arma「武器」
+suf -y
+ety 經古法文 armee 來自拉丁文 armata（武裝的），源自 arma（武器，同源 arms、alarm）。
+mem join the army＝從軍；an army of＝一大群；army base＝軍事基地。
+col join the army | 從軍
+col an army of | 一大群
+col army base | 軍營
+syn military; troops
+ant —
+ex My grandfather served in the {army}. | 我爺爺當過兵。 | 日常：家庭
+ex An {army} of volunteers cleaned up the beach. | 一大群志工把海灘清乾淨了。 | 新聞：社區
+
+@ arrange
+deck v7-2
+pos v.
+uk əˈreɪndʒ
+us əˈreɪndʒ
+zh 安排；整理
+en to plan or organise something; to put things in order
+pre ar- | 拉丁文 ad「向」
+root range 古法文 rang「排、列」
+suf —
+ety 經古法文 arangier（排成一列）來自 a-＋rang（行列，同源 rank、range）。名詞 arrangement。
+mem arrange a meeting＝安排會議；arrange for＝安排……；flower arrangement＝插花。
+col arrange a meeting | 安排會議
+col arrange for | 安排
+col make arrangements | 做安排
+syn organise; plan
+ant —
+ex Can we {arrange} a time to inspect the room? | 可以約個時間看房間嗎？ | 澳洲：租屋
+ex I'll {arrange} for someone to pick you up. | 我會安排人去接你。 | 工作：同事
+
+@ arrival
+deck v7-2
+pos n.
+uk əˈraɪvl
+us əˈraɪvl
+zh 抵達；新來的人
+en the act of coming to a place; a new person or thing
+pre ar- | 拉丁文 ad「向」
+root riv 拉丁文 ripa「岸」
+suf -al | 名詞字尾
+ety 來自 arrive，通俗拉丁文 arripare（靠岸），ad-＋ripa（河岸，同源 river）。
+mem on arrival＝一到達就；arrivals hall＝入境大廳；new arrival＝新來的。
+col on arrival | 抵達時
+col arrivals hall | 入境大廳
+col new arrivals | 新到的人或貨
+syn coming
+ant departure
+ex Pay for the room on {arrival}. | 到了再付房錢。 | 旅遊：住宿
+ex Meet me in the {arrivals} hall at Sydney Airport. | 在雪梨機場入境大廳等我。 | 旅遊：機場
+
+@ arrow
+deck v7-2
+pos n.
+uk ˈærəʊ
+us ˈæroʊ
+zh 箭；箭頭符號
+en a thin stick shot from a bow; a sign showing direction
+pre —
+root —
+suf —
+ety 古英文 earh、arwe，本土日耳曼字，和拉丁文 arcus（弓，同源 arc）同一字根。
+mem follow the arrows＝照箭頭走；bow and arrow＝弓箭；arrow key＝方向鍵。
+col follow the arrows | 照箭頭走
+col bow and arrow | 弓箭
+col arrow keys | 方向鍵
+syn pointer
+ant —
+ex Just follow the yellow {arrows} to the lookout. | 照黃色箭頭走就能到觀景台。 | 旅遊：健行
+ex Use the {arrow} keys to move. | 用方向鍵移動。 | 日常：電腦
+
+@ article
+deck v7-2
+pos n.
+uk ˈɑːtɪkl
+us ˈɑːrtɪkl
+zh 文章；物品；冠詞；條款
+en a piece of writing in a newspaper; a particular thing; a, an or the; a section of a legal document
+pre —
+root art 拉丁文 artus「關節」
+suf -icle | 小
+ety 來自拉丁文 articulus（小關節、小段），源自 artus（關節）；「一段」→「一篇文章、一條條款、一件物品」。
+mem news article＝新聞報導；an article of clothing＝一件衣服；definite article＝定冠詞。
+col news article | 新聞文章
+col article of clothing | 一件衣物
+col definite article | 定冠詞
+syn piece; item
+ant —
+ex I read an {article} about working holiday scams. | 我讀了一篇關於打工度假詐騙的文章。 | 澳洲：新聞
+ex Please list every {article} of clothing in the bag. | 請列出包包裡的每一件衣物。 | 旅遊：行李
+
+@ artist
+deck v7-2
+pos n.
+uk ˈɑːtɪst
+us ˈɑːrtɪst
+zh 藝術家；畫家
+en a person who creates art, especially paintings
+pre —
+root art 藝術
+suf -ist（人）
+ety art（來自拉丁文 ars「技藝」）加 -ist；同源 artisan、artificial。
+mem street artist＝街頭藝術家；makeup artist＝化妝師；con artist＝騙子。
+col street artist | 街頭藝術家
+col makeup artist | 化妝師
+col con artist | 騙子
+syn painter
+ant —
+ex Melbourne's laneways are full of street {artists}. | 墨爾本的巷弄到處都是街頭藝術家。 | 旅遊：墨爾本
+ex Watch out for con {artists} offering cheap rooms online. | 小心網路上用便宜房間騙人的騙子。 | 澳洲：租屋
+
+@ asleep
+deck v7-2
+pos adj.
+uk əˈsliːp
+us əˈsliːp
+zh 睡著的
+en sleeping
+pre a- | 在
+root sleep 睡
+suf —
+ety 古英文 on slǣpe（在睡眠中），on 弱化成 a-；和 alive 一樣不放在名詞前。
+mem fall asleep＝睡著；fast asleep＝睡得很熟；My leg's asleep.＝腳麻了。
+col fall asleep | 睡著
+col fast asleep | 睡得很熟
+col half asleep | 半睡半醒
+syn sleeping
+ant awake
+ex I fell {asleep} on the bus and missed my stop. | 我在公車上睡著，坐過站了。 | 日常：交通
+ex Shh, the baby's {asleep}. | 噓，寶寶睡著了。 | 日常：家庭
+
+@ attempt
+deck v7-2
+pos n./v.
+uk əˈtempt
+us əˈtempt
+zh 嘗試
+en an act of trying to do something difficult; to try
+pre at- | 拉丁文 ad「向」
+root tempt 拉丁文 temptare「試探」
+suf —
+ety 經古法文 attempter 來自拉丁文 attemptare（試試），ad-＋temptare（試，同源 tempt）。
+mem make an attempt＝嘗試；first attempt＝第一次嘗試；attempt to＝試圖。
+col make an attempt | 試試看
+col first attempt | 第一次嘗試
+col attempt to | 試圖
+syn try; effort
+ant —
+ex I passed my driving test on the second {attempt}. | 我第二次考駕照才過。 | 澳洲：開車
+ex Police said the man {attempted} to steal a car. | 警方說那名男子企圖偷車。 | 新聞：社會
+
+@ attend
+deck v7-2
+pos v.
+uk əˈtend
+us əˈtend
+zh 出席；上（學）；照顧
+en to go to an event or place; to deal with or look after
+pre at- | 拉丁文 ad「向」
+root tend 拉丁文 tendere「伸展」
+suf —
+ety 來自拉丁文 attendere（把心思伸向），ad-＋tendere（伸，同源 tension、extend）；attend to＝處理。
+mem attend a meeting＝出席會議；attend school＝上學；attend to＝處理、照顧。
+col attend a meeting | 開會
+col attend school | 上學
+col attend to | 處理
+syn go to; look after
+ant miss
+ex All staff must {attend} the safety training. | 所有員工都必須參加安全訓練。 | 工作：訓練
+ex A nurse will {attend} to you shortly. | 護士馬上會來處理。 | 健康：醫院
+
+@ attention
+deck v7-2
+pos n.
+uk əˈtenʃn
+us əˈtenʃn
+zh 注意；關注
+en the act of watching, listening or thinking carefully
+pre at- | 向
+root tent 拉丁文 tendere「伸」
+suf -ion | 名詞
+ety 來自 attend 的拉丁文名詞 attentio（心思伸向某處）。
+mem pay attention to＝注意；attention to detail＝注重細節；get attention＝引起注意。
+col pay attention | 注意
+col attention to detail | 注重細節
+col medical attention | 醫療照護
+syn focus; notice
+ant neglect
+ex Please pay {attention} to the safety rules. | 請注意安全規定。 | 工作：職場安全
+ex He needed medical {attention} after the snake bite. | 他被蛇咬後需要就醫。 | 澳洲：野外安全
+
+@ author
+deck v7-2
+pos n./v.
+uk ˈɔːθə
+us ˈɔːθər
+zh 作者；撰寫
+en a person who writes books or articles; to write
+pre —
+root auct 拉丁文 augere「增加、創造」
+suf -or（人）
+ety 經古法文 autor 來自拉丁文 auctor（創造者），源自 augere（使增長，同源 augment）；th 是後來仿希臘文拼法加的。
+mem the author of＝……的作者；best-selling author＝暢銷作家；co-author＝合著者。
+col the author of | 作者
+col best-selling author | 暢銷作家
+col co-author | 共同作者
+syn writer
+ant reader
+ex Who's the {author} of this book? | 這本書的作者是誰？ | 日常：閱讀
+ex She {authored} a guide for working holiday makers. | 她寫了一本給打工度假者的指南。 | 澳洲：資訊
+
+@ avoid
+deck v7-2
+pos v.
+uk əˈvɔɪd
+us əˈvɔɪd
+zh 避免；避開
+en to stay away from; to prevent something from happening
+pre a- | 古法文 es-「出去」
+root void 空的
+suf —
+ety 經英法文 avoider（使變空、清出去）來自古法文 esvuidier，es-（出）＋vuidier（倒空，同源 void）。後面接動詞用 -ing。
+mem avoid doing＝避免做；avoid the traffic＝避開車潮；avoid at all costs＝千方百計避免。
+col avoid traffic | 避開車潮
+col avoid doing | 避免做
+col avoid mistakes | 避免錯誤
+syn prevent; dodge
+ant face
+ex Leave early to {avoid} the traffic. | 早點出門避開車潮。 | 日常：交通
+ex {Avoid} swimming outside the flags. | 不要在旗子範圍外游泳。 | 澳洲：海灘安全
+
+@ backpack
+deck v7-2
+pos n./v.
+uk ˈbækpæk
+us ˈbækpæk
+zh 背包；自助旅行
+en a bag carried on your back; to travel with a backpack
+pre —
+root back＋pack
+suf —
+ety 複合字：back（背）加 pack（包），二十世紀美國用語；backpacker＝背包客。
+mem backpack around＝背包旅行；backpacker hostel＝背包客棧。
+col backpack around | 背包旅行
+col backpacker hostel | 背包客棧
+col heavy backpack | 很重的背包
+syn rucksack
+ant —
+ex I {backpacked} around Australia for a year. | 我在澳洲背包旅行了一年。 | 旅遊：背包客
+ex Don't leave your {backpack} on the bus. | 別把背包忘在公車上。 | 旅遊：交通
+
+@ backward
+deck v7-2
+pos adj./adv.
+uk ˈbækwəd
+us ˈbækwərd
+zh 向後的；落後的
+en towards the back; less developed
+pre —
+root back 後
+suf -ward（方向）
+ety back 加表示方向的 -ward（同 forward、toward）；副詞英澳常說 backwards。
+mem step backward＝往後退；backwards and forwards＝來來回回；know something backwards＝滾瓜爛熟。
+col step backward | 往後退
+col backwards and forwards | 來回
+col a backward glance | 回頭一望
+syn back
+ant forward
+ex Take a step {backward}, please. | 請往後退一步。 | 日常：排隊
+ex I know this route {backwards}—I drive it every day. | 這條路我熟到不行，每天都開。 | 澳洲：開車
+
+@ badminton
+deck v7-2
+pos n.
+uk ˈbædmɪntən
+us ˈbædmɪntən
+zh 羽毛球
+en a game in which players hit a shuttlecock over a high net
+pre —
+root Badminton 地名
+suf —
+ety 以英國格洛斯特郡的 Badminton House 命名：十九世紀博福特公爵在那裡玩這種遊戲而流行；地名，不拆字根。
+mem play badminton＝打羽毛球；badminton court＝羽毛球場；badminton racket＝羽球拍。
+col play badminton | 打羽毛球
+col badminton court | 羽毛球場
+col badminton racket | 羽球拍
+syn —
+ant —
+ex We play {badminton} at the community centre on Tuesdays. | 我們每週二在社區中心打羽毛球。 | 日常：運動
+ex {Badminton} is huge in Taiwan. | 羽毛球在台灣很熱門。 | 日常：聊天
+
+@ bake
+deck v7-2
+pos v.
+uk beɪk
+us beɪk
+zh 烘烤
+en to cook food in an oven with dry heat
+pre —
+root —
+suf —
+ety 古英文 bacan，本土日耳曼字，同源 batch（一爐）。
+mem bake a cake＝烤蛋糕；freshly baked＝剛出爐的；baking hot＝熱得要命。
+col bake a cake | 烤蛋糕
+col freshly baked | 剛出爐
+col baking hot | 熱得像烤爐
+syn roast
+ant —
+ex We {baked} Anzac biscuits for the morning tea. | 我們烤了澳紐軍團餅乾當早茶點心。 | 澳洲：生活
+ex It's {baking} hot out there today! | 今天外面熱得要命！ | 澳洲：天氣
+
+@ bakery
+deck v7-2
+pos n.
+uk ˈbeɪkəri
+us ˈbeɪkəri
+zh 麵包店
+en a place where bread and cakes are made or sold
+pre —
+root bake 烘烤
+suf -ery（場所）
+ety bake 加表示場所的 -ery。
+mem local bakery＝附近的麵包店；bakery café＝麵包咖啡店。
+col local bakery | 附近的麵包店
+col bakery café | 麵包咖啡店
+col bakery job | 麵包店工作
+syn baker's
+ant —
+ex I start at the {bakery} at 4 a.m. | 我凌晨四點就在麵包店上班。 | 工作：打工
+ex The {bakery} sells cheap pies after 5 p.m. | 那家麵包店五點後肉派會便宜賣。 | 澳洲：省錢
+
+@ balance
+deck v7-2
+pos n./v.
+uk ˈbæləns
+us ˈbæləns
+zh 平衡；餘額；使平衡
+en a state where things are equal; the amount of money left in an account; to keep steady
+pre bi- | 二
+root lanx 拉丁文「盤子」
+suf —
+ety 經古法文 balance 來自拉丁文 bilanx（有兩個盤子的秤），bi-（二）＋lanx（盤）。
+mem lose your balance＝失去平衡；account balance＝帳戶餘額；work-life balance＝工作與生活平衡。
+col lose your balance | 失去平衡
+col account balance | 帳戶餘額
+col work-life balance | 工作與生活平衡
+syn equilibrium; remainder
+ant imbalance
+ex Check your {balance} before you pay the rent. | 付房租前先查一下帳戶餘額。 | 澳洲：銀行
+ex I'm trying to get a better work-life {balance}. | 我在努力讓工作和生活更平衡。 | 工作：心態
+
+@ balcony
+deck v7-2
+pos n.
+uk ˈbælkəni
+us ˈbælkəni
+zh 陽台；（劇院）樓座
+en a platform on the outside of a building; the upper seats in a theatre
+pre —
+root balco 義大利文「鷹架」
+suf —
+ety 來自義大利文 balcone，源自 balco（鷹架、平台），可能來自日耳曼語的「樑」（同源 balk）。
+mem on the balcony＝在陽台上；balcony seats＝樓座。
+col on the balcony | 在陽台
+col sea-view balcony | 海景陽台
+col balcony door | 陽台門
+syn terrace
+ant —
+ex The flat has a small {balcony} with a view of the harbour. | 那間公寓有個看得到港灣的小陽台。 | 澳洲：租屋
+ex No smoking on the {balcony}, please. | 陽台請勿吸菸。 | 澳洲：公寓規定
+
+@ balloon
+deck v7-2
+pos n./v.
+uk bəˈluːn
+us bəˈluːn
+zh 氣球；暴增
+en a small rubber bag filled with air or gas; to increase quickly
+pre —
+root balla 義大利文「球」
+suf -oon（大）
+ety 來自義大利文 ballone（大球），balla（球）加表示「大」的字尾；同源 ball、ballot。
+mem hot-air balloon＝熱氣球；blow up a balloon＝吹氣球；costs ballooned＝費用暴增。
+col hot-air balloon | 熱氣球
+col blow up a balloon | 吹氣球
+col balloon payment | 尾款
+syn —
+ant —
+ex We took a hot-air {balloon} ride over the Yarra Valley. | 我們在雅拉河谷搭了熱氣球。 | 旅遊：維多利亞
+ex The project's costs {ballooned} to ten million. | 這項計畫的費用暴增到一千萬。 | 新聞：政策
+
+@ bar
+deck v7-2
+pos n./v.
+uk bɑː
+us bɑːr
+zh 酒吧；條；禁止
+en a place that serves drinks; a long piece of something; to stop someone from doing something
+pre —
+root barra 通俗拉丁文「橫木」
+suf —
+ety 經古法文 barre 來自通俗拉丁文 barra（橫杆），「擋住的橫木」→「禁止」；「櫃台」→「酒吧」；同源 barrier、barrister。
+mem work behind the bar＝當酒保；a bar of soap＝一塊肥皂；be barred from＝被禁止。
+col behind the bar | 在吧檯工作
+col a bar of chocolate | 一條巧克力
+col barred from | 被禁止進入
+syn pub; block
+ant —
+ex You need an RSA to work behind the {bar}. | 要有 RSA 證照才能在吧檯工作。 | 工作：酒吧
+ex He was {barred} from the club after the fight. | 他打架後被禁止進那家夜店。 | 日常：新聞
+
+@ barbecue
+deck v7-2
+pos n./v.
+uk ˈbɑːbɪkjuː
+us ˈbɑːrbɪkjuː
+zh 烤肉；烤肉架；烤
+en a meal cooked outdoors over a fire; the equipment used; to cook this way
+pre —
+root barbacoa 西班牙文「木架」
+suf —
+ety 來自西班牙文 barbacoa，源自加勒比海泰諾語的「木頭烤架」；澳洲口語說 barbie 或 BBQ。
+mem have a barbecue＝烤肉；barbecue area＝烤肉區；public barbecue＝公共烤肉台。
+col have a barbecue | 烤肉
+col free barbecues | 免費烤肉台
+col barbecue sauce | 烤肉醬
+syn barbie; BBQ
+ant —
+ex Most parks in Australia have free electric {barbecues}. | 澳洲大部分公園都有免費的電烤肉台。 | 澳洲：生活
+ex We're having a {barbecue} on Australia Day. | 我們澳洲國慶日要烤肉。 | 澳洲：節日

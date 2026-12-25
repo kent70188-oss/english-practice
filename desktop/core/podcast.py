@@ -124,6 +124,8 @@ FEEDS = [
     {"id": "night-intimatejud", "group": "night", "name": "Intimate Judaism（性治療師 Talli Rosenbaum 和拉比對談宗教、婚姻與性）", "level": "母語", "url": "itunes:1416582200"},
     {"id": "night-renamalik", "group": "night", "name": "Rena Malik, MD Podcast（泌尿科醫師 Rena Malik 談性健康、勃起、更年期與親密關係的醫學知識）", "level": "母語", "url": "itunes:1709412238"},
     {"id": "night-marriedther", "group": "night", "name": "The Married Therapists（一對當伴侶治療師的夫妻談婚姻、溝通與性）", "level": "母語", "url": "itunes:1806241694"},
+    {"id": "night-relsmart", "group": "night", "name": "The Relationship-Smart Podcast（澳洲伴侶諮商師 Nicole Mathieson 談感情、溝通和親密關係）", "level": "母語", "url": "itunes:1164382713"},
+    {"id": "night-healingrel", "group": "night", "name": "Healing Relationships（心理治療師 Claire Ratcliffe 談依附、伴侶關係和自我療癒）", "level": "母語", "url": "itunes:1839908625"},
     {"id": "night-sexaddiction", "group": "night", "name": "Sex, Love & Addiction 2.0（治療師 Dr. Rob Weiss 談性成癮、外遇後的修復與親密關係）", "level": "母語", "url": "itunes-search:Sex Love and Addiction 2.0 Rob Weiss|Addiction"},
     {"id": "night-eroticphil", "group": "night", "name": "The Erotic Philosopher（澳洲性治療師 Cyndi Darnell 談現代關係裡的性與愉悅）", "level": "母語", "url": "itunes-search:The Erotic Philosopher Cyndi Darnell|Erotic Philosopher"},
     {"id": "nat-upfirst", "group": "native", "name": "NPR Up First（美國每日新聞重點，約 15 分鐘）", "level": "母語", "url": "itunes-search:Up First NPR|up first"},
