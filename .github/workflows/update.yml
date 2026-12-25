@@ -74,7 +74,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -q -m "自動更新：逐字稿對時（$(date +%F)）"
           # 跟別人剛推上去的資料衝突時，以這次新產生的為準；推不上去就重試
-          for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 5; done || true
+          sh .github/sync-push.sh 4 || true
       - name: 翻譯考卷和逐字稿
         # 12/23 使用者：「抓節目一樣上去，但先不用翻譯中文」「Podcast也是加強抓取，25之後翻譯」→ 台灣時間 12/25 起自動恢復
         run: |
@@ -102,5 +102,4 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -q -m "自動更新（$(date +%F)）"
           git stash -u -q || true  # 沒加進去的暫存檔先收起來，免得 pull --rebase 失敗
-          for i in 1 2 3 4; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
-          exit 1
+          sh .github/sync-push.sh 6
