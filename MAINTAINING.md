@@ -163,6 +163,7 @@ Actions 也會推資料上來，推之前先 `pull --rebase`。
 - 已在 App（經典小說）：見 `desktop/tools/web_books.py` 的 BOOKS。
 - 中國名著英譯：西遊記、水滸傳在古騰堡沒有公共領域英譯本（Waley 的 Monkey 1942、賽珍珠的 All Men Are Brothers 1933 都還有版權），只能推薦書名。
 - 有版權、只推薦過書名：Wonder（奇蹟男孩）、Holes（洞）、The Rosie Project（擁抱羅西計畫）、Oxford Bookworms／Penguin Readers 分級讀本、The Little Prince（小王子，英譯本）、Tuesdays with Morrie（最後14堂星期二的課）、Educated（Tara Westover 的自傳）、Man's Search for Meaning（活出意義來）。
+- 12/25 13:30 推薦：Cloudstreet（Tim Winton，澳洲伯斯兩家人二十年的故事）、The Remains of the Day（石黑一雄，英國老管家回顧一生）。
 - 文章網站：News in Levels、Breaking News English、SBS News in Easy English。
 
 ## 小心歧義（粗話、歧視字、各國意思不同）
