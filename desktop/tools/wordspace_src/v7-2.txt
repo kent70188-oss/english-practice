@@ -2059,3 +2059,804 @@ syn improved
 ant worse
 ex I hope you feel {better} soon. | 希望你早日康復。 | 健康：問候
 ex You'd {better} leave now or you'll miss the bus. | 你最好現在就走，不然會趕不上公車。 | 日常：提醒
+
+
+@ brush
+deck v7-2
+pos n./v.
+uk brʌʃ
+us brʌʃ
+zh 刷子；刷
+en a tool with hairs or bristles for cleaning, painting or tidying hair; to clean or tidy with a brush
+pre —
+root —
+suf —
+ety 經古法文 broisse（灌木叢、樹枝）來的，最早的刷子是用小樹枝綁成；來源再往前不確定。
+mem brush your teeth＝刷牙；paintbrush＝畫筆；brush off＝不理會。
+col brush your teeth | 刷牙
+col hair brush | 梳子
+col brush off | 不理會
+syn comb; sweep
+ant —
+ex Don't forget to {brush} your teeth before bed. | 睡前別忘了刷牙。 | 日常：在家
+ex She {brushed} off my question and kept walking. | 她對我的問題不理不睬，繼續往前走。 | 日常：人際
+
+@ building
+deck v7-2
+pos n.
+uk ˈbɪldɪŋ
+us ˈbɪldɪŋ
+zh 建築物；建造
+en a structure with walls and a roof; the work of making houses
+pre —
+root build 建造
+suf -ing（名詞）
+ety 古英文 byldan（蓋房子），來自 bold（住所）；加 -ing 變名詞。
+mem apartment building＝公寓大樓；building site＝工地；the tallest building＝最高的建築。
+col apartment building | 公寓大樓
+col building site | 工地
+col office building | 辦公大樓
+syn structure
+ant —
+ex Our {building} has a pool on the roof. | 我們這棟樓頂樓有游泳池。 | 澳洲：租屋
+ex I'm doing labouring work on a {building} site. | 我在工地做粗工。 | 澳洲：打工
+
+@ bun
+deck v7-2
+pos n.
+uk bʌn
+us bʌn
+zh 小圓麵包；（頭髮）髮髻
+en a small round bread or sweet cake; hair twisted into a round shape on the head
+pre —
+root —
+suf —
+ety 中古英語 bunne，來源不確定，可能來自古法文 bugne（腫塊）。hot cross bun＝復活節十字麵包。
+mem hot cross bun＝十字麵包；burger bun＝漢堡麵包；hair in a bun＝綁包頭。
+col burger bun | 漢堡麵包
+col hot cross bun | 十字麵包
+col wear a bun | 綁包頭
+syn roll
+ant —
+ex Supermarkets start selling hot cross {buns} straight after Christmas. | 超市聖誕節一過就開始賣十字麵包。 | 澳洲：超市
+ex Tie your hair in a {bun} when you work in the kitchen. | 在廚房工作時要把頭髮綁成包頭。 | 工作：餐廳
+
+@ burden
+deck v7-2
+pos n./v.
+uk ˈbɜːdn
+us ˈbɜːrdn
+zh 負擔；使負擔
+en something heavy that you carry; a duty or problem that causes worry; to give someone a difficult load
+pre —
+root bear 承受
+suf -den
+ety 古英文 byrthen，和 bear（承受、扛）同源：「扛著的東西」。
+mem a burden on＝……的負擔；financial burden＝經濟負擔；burden of proof＝舉證責任。
+col a burden on | ……的負擔
+col financial burden | 經濟負擔
+col share the burden | 分擔
+syn load; weight
+ant relief
+ex I don't want to be a {burden} on my host family. | 我不想給寄宿家庭添麻煩。 | 澳洲：住宿
+ex Rising rent is a heavy {burden} for young people. | 房租上漲是年輕人沉重的負擔。 | 新聞：房市
+
+@ burn
+deck v7-2
+pos v./n.
+uk bɜːn
+us bɜːrn
+zh 燃燒；燒傷；曬傷
+en to be on fire; to damage or hurt with fire or heat; an injury caused by heat
+pre —
+root —
+suf —
+ety 古英文 beornan／bærnan，本土日耳曼字。過去式 burned／burnt（英澳常用 burnt）。
+mem get sunburnt＝曬傷；burn calories＝燃燒熱量；burn down＝燒毀。
+col get burnt | 曬傷
+col burn calories | 消耗熱量
+col burn down | 燒光
+syn scorch
+ant freeze
+ex You'll {burn} in twenty minutes without sunscreen. | 不擦防曬乳二十分鐘就會曬傷。 | 澳洲：海灘
+ex Run cold water over the {burn} for twenty minutes. | 燙傷的地方用冷水沖二十分鐘。 | 健康：急救
+
+@ burst
+deck v7-2
+pos v./n.
+uk bɜːst
+us bɜːrst
+zh 爆裂；突然……；一陣
+en to break open suddenly; to suddenly start doing something; a short sudden amount
+pre —
+root —
+suf —
+ety 古英文 berstan，本土日耳曼字；過去式、過去分詞都是 burst。
+mem burst into tears＝突然大哭；burst out laughing＝突然大笑；a burst pipe＝爆裂的水管。
+col burst into tears | 突然哭出來
+col burst pipe | 水管爆裂
+col a burst of energy | 一陣精神
+syn explode; break
+ant —
+ex A pipe {burst} and flooded the kitchen. | 水管爆裂，廚房淹水了。 | 澳洲：租屋
+ex She {burst} out laughing when she saw my hat. | 她看到我的帽子就突然大笑。 | 日常：朋友
+
+@ businessman
+deck v7-2
+pos n.
+uk ˈbɪznəsmæn
+us ˈbɪznəsmæn
+zh 商人
+en a man who works in business, especially one who runs a company
+pre —
+root business＋man
+suf —
+ety 複合字：business（生意，來自 busy 加 -ness）加 man；現在常用不分性別的 businessperson。
+mem successful businessman＝成功的商人；local businessman＝當地商人。
+col successful businessman | 成功商人
+col local businessman | 當地商人
+col businessman and investor | 商人兼投資者
+syn entrepreneur
+ant —
+ex The café is owned by a local {businessman}. | 這家咖啡店的老闆是當地一位商人。 | 澳洲：打工
+ex He's a {businessman}, not a politician. | 他是商人，不是政治人物。 | 新聞：人物
+
+@ cabbage
+deck v7-2
+pos n.
+uk ˈkæbɪdʒ
+us ˈkæbɪdʒ
+zh 高麗菜、包心菜
+en a large round vegetable with thick green or purple leaves
+pre —
+root caboche 古北法文「頭」
+suf —
+ety 中古英語 caboche，來自古北法文 caboche（頭），因為形狀像一顆頭。
+mem red cabbage＝紫高麗菜；cabbage roll＝高麗菜捲。
+col red cabbage | 紫高麗菜
+col chinese cabbage | 大白菜
+col shredded cabbage | 切絲高麗菜
+syn —
+ant —
+ex {Cabbage} is cheap at the market in winter. | 冬天市場的高麗菜很便宜。 | 澳洲：省錢
+ex Coleslaw is made with shredded {cabbage}. | 涼拌高麗菜是用切絲的高麗菜做的。 | 日常：煮飯
+
+@ cage
+deck v7-2
+pos n./v.
+uk keɪdʒ
+us keɪdʒ
+zh 籠子；關進籠子
+en a box made of wire or bars for keeping birds or animals; to put in a cage
+pre —
+root cavea 拉丁文「空洞、圍欄」
+suf —
+ety 經古法文 cage 來自拉丁文 cavea（圍起來的地方），同源 cave（洞）。
+mem bird cage＝鳥籠；shark cage diving＝籠中看鯊魚；feel caged＝覺得被困住。
+col bird cage | 鳥籠
+col shark cage | 鯊魚籠
+col in a cage | 在籠子裡
+syn enclosure
+ant —
+ex You can go shark {cage} diving in South Australia. | 在南澳可以去潛水籠裡看鯊魚。 | 澳洲：旅遊
+ex I felt like a bird in a {cage} at that job. | 那份工作讓我覺得像籠中鳥。 | 工作：心情
+
+@ calendar
+deck v7-2
+pos n.
+uk ˈkælɪndə
+us ˈkælɪndər
+zh 日曆；行事曆
+en a page or set of pages showing the days, weeks and months of a year; a list of planned events
+pre —
+root calendae 拉丁文「每月第一天」
+suf -ar
+ety 經古法文來自拉丁文 calendarium（帳簿），源自 calendae（每月一號，古羅馬那天要繳債）。
+mem mark it on the calendar＝記在日曆上；school calendar＝學校行事曆。
+col mark the calendar | 記在日曆上
+col calendar year | 日曆年
+col shared calendar | 共用行事曆
+syn schedule
+ant —
+ex I'll put the dentist appointment in my {calendar}. | 我把看牙醫的時間記到行事曆裡。 | 日常：安排
+ex Public holidays are different in each state—check the {calendar}. | 各州的國定假日不一樣，查一下日曆。 | 澳洲：假日
+
+@ calm
+deck v7-2
+pos adj./v./n.
+uk kɑːm
+us kɑːm
+zh 平靜的；使平靜
+en not excited, nervous or angry; (of the sea or weather) without strong wind; to make quiet
+pre —
+root cauma 希臘文「熱、正午休息」
+suf —
+ety 經法文、義大利文 calma 來自晚期拉丁文 cauma（中午最熱的時候），那時大家停下來休息，引申為「平靜」。l 不發音。
+mem calm down＝冷靜下來；stay calm＝保持冷靜；calm sea＝平靜的海。
+col calm down | 冷靜下來
+col stay calm | 保持冷靜
+col calm water | 平靜的水面
+syn peaceful; relaxed
+ant nervous
+ex Stay {calm} and wave for help if you get caught in a rip. | 如果被離岸流捲走，要保持冷靜並揮手求救。 | 澳洲：海灘安全
+ex The water is {calm} in the morning—perfect for kayaking. | 早上海面很平靜，最適合划獨木舟。 | 旅遊：海邊
+
+@ camel
+deck v7-2
+pos n.
+uk ˈkæml
+us ˈkæml
+zh 駱駝
+en a large desert animal with a long neck and one or two humps
+pre —
+root kamēlos 希臘文
+suf —
+ety 經拉丁文 camelus、希臘文 kamēlos，源自閃族語（希伯來文 gāmāl）。澳洲內陸有世界最多的野生單峰駱駝。
+mem camel ride＝騎駱駝；wild camels＝野生駱駝。
+col camel ride | 騎駱駝
+col wild camels | 野生駱駝
+col camel trek | 駱駝隊旅行
+syn dromedary
+ant —
+ex We went on a {camel} ride at sunset on Cable Beach. | 我們傍晚在凱布爾海灘騎駱駝。 | 澳洲：旅遊
+ex Australia has the largest wild {camel} population in the world. | 澳洲有全世界最多的野生駱駝。 | 澳洲：動物
+
+@ cancer
+deck v7-2
+pos n.
+uk ˈkænsə
+us ˈkænsər
+zh 癌症
+en a serious disease in which cells in the body grow in an uncontrolled way
+pre —
+root cancer 拉丁文「螃蟹」
+suf —
+ety 直接來自拉丁文 cancer（螃蟹），希臘醫生希波克拉底說腫瘤四周腫脹的血管像螃蟹腳。
+mem skin cancer＝皮膚癌；cancer treatment＝癌症治療；beat cancer＝戰勝癌症。
+col skin cancer | 皮膚癌
+col breast cancer | 乳癌
+col cancer treatment | 癌症治療
+syn tumour
+ant —
+ex Australia has one of the highest rates of skin {cancer} in the world. | 澳洲是全世界皮膚癌比例最高的國家之一。 | 澳洲：健康
+ex My aunt is recovering from {cancer}. | 我阿姨正在從癌症中康復。 | 健康：家人
+
+@ candle
+deck v7-2
+pos n.
+uk ˈkændl
+us ˈkændl
+zh 蠟燭
+en a stick of wax with a string in the middle that you burn to give light
+pre —
+root candere 拉丁文「發白光」
+suf -le
+ety 古英文從拉丁文 candela 借來，源自 candere（發亮，同源 candid、incandescent）。
+mem light a candle＝點蠟燭；blow out the candles＝吹蠟燭；candlelight＝燭光。
+col light a candle | 點蠟燭
+col blow out candles | 吹蠟燭
+col by candlelight | 在燭光下
+syn —
+ant —
+ex Make a wish and blow out the {candles}! | 許個願，吹蠟燭吧！ | 日常：生日
+ex We had dinner by {candle}light during the blackout. | 停電時我們點著蠟燭吃晚餐。 | 日常：停電
+
+@ capital
+deck v7-2
+pos n./adj.
+uk ˈkæpɪtl
+us ˈkæpɪtl
+zh 首都；大寫字母；資本
+en the city where the government is; a large letter; money used to start a business
+pre —
+root caput 拉丁文「頭」
+suf -al
+ety 經古法文來自拉丁文 capitalis（頭的），源自 caput（頭，同源 captain、chapter）：國家的「頭」城、字的「頭」字母、生意的「本錢」。
+mem capital city＝首都；capital letters＝大寫；capital punishment＝死刑。
+col capital city | 首都
+col capital letters | 大寫字母
+col start-up capital | 創業資金
+syn —
+ant —
+ex Canberra, not Sydney, is the {capital} of Australia. | 澳洲的首都是坎培拉，不是雪梨。 | 澳洲：知識
+ex Write your surname in {capital} letters. | 姓氏請用大寫字母寫。 | 澳洲：填表
+
+@ cartoon
+deck v7-2
+pos n.
+uk kɑːˈtuːn
+us kɑːrˈtuːn
+zh 卡通；漫畫
+en a film made from drawings; a funny drawing in a newspaper
+pre —
+root carta 拉丁文「紙」
+suf -oon（義大利文放大）
+ety 經法文來自義大利文 cartone（厚紙），原指畫在厚紙上的草圖，十九世紀起指報紙上的諷刺漫畫。
+mem watch cartoons＝看卡通；political cartoon＝政治漫畫；cartoon character＝卡通人物。
+col watch cartoons | 看卡通
+col political cartoon | 政治漫畫
+col cartoon character | 卡通人物
+syn animation; comic
+ant —
+ex I learnt a lot of English from watching {cartoons} as a kid. | 我小時候看卡通學了很多英文。 | 學習：英文
+ex The newspaper's {cartoon} made fun of the prime minister. | 報紙的漫畫在取笑總理。 | 新聞：媒體
+
+@ cash
+deck v7-2
+pos n./v.
+uk kæʃ
+us kæʃ
+zh 現金；兌現
+en money in coins or notes; to exchange a cheque for money
+pre —
+root capsa 拉丁文「盒子」
+suf —
+ety 經中古法文 casse（錢箱）來自拉丁文 capsa（盒子，同源 case），原意「放錢的箱子」。
+mem pay in cash＝付現金；cash only＝只收現金；cash in hand＝現金工資（常是不合法的黑工）。
+col pay in cash | 付現金
+col cash only | 只收現金
+col cash in hand | 現金付工資
+syn money
+ant credit
+ex Some market stalls are {cash} only. | 有些市集攤位只收現金。 | 澳洲：購物
+ex Be careful of {cash}-in-hand jobs—you won't get super or insurance. | 小心付現金的工作，你不會有退休金也沒有保險。 | 澳洲：打工權益
+
+@ castle
+deck v7-2
+pos n.
+uk ˈkɑːsl
+us ˈkæsl
+zh 城堡
+en a large strong building with thick walls and towers, built in the past to protect people
+pre —
+root castellum 拉丁文「小堡壘」
+suf —
+ety 古英文從拉丁文 castellum 借來，是 castrum（軍營）的小字形；英國地名 -chester、-caster 也來自 castrum。t 不發音。
+mem sandcastle＝沙堡；build castles in the air＝空中樓閣。
+col sand castle | 沙堡
+col medieval castle | 中世紀城堡
+col castles in the air | 白日夢
+syn fortress
+ant —
+ex The kids built a huge sand{castle} at Bondi. | 孩子們在邦代海灘堆了一個超大沙堡。 | 澳洲：海灘
+ex Edinburgh {Castle} sits on top of an old volcano. | 愛丁堡城堡建在一座古老的火山上。 | 旅遊：歐洲
+
+@ cause
+deck v7-2
+pos n./v.
+uk kɔːz
+us kɔːz
+zh 原因；目標；造成
+en the reason something happens; an aim people support; to make something happen
+pre —
+root causa 拉丁文「原因、訴訟」
+suf —
+ety 經古法文來自拉丁文 causa（原因、案子），同源 because、accuse、excuse。
+mem cause of＝……的原因；cause problems＝造成問題；a good cause＝公益。
+col cause problems | 造成問題
+col the main cause | 主要原因
+col for a good cause | 做公益
+syn reason; lead to
+ant effect
+ex Bushfires are a major {cause} of air pollution in summer. | 森林大火是夏天空氣污染的主要原因。 | 澳洲：天氣
+ex The sausage sizzle raises money for a good {cause}. | 烤香腸攤是在為公益募款。 | 澳洲：社區
+
+@ ceiling
+deck v7-2
+pos n.
+uk ˈsiːlɪŋ
+us ˈsiːlɪŋ
+zh 天花板；上限
+en the inside surface of the top of a room; an upper limit
+pre —
+root ceil 蓋上天花板
+suf -ing
+ety 中古英語 ceilen（蓋上內層），可能來自拉丁文 caelare（雕刻）或 caelum（天空），說法不一。
+mem ceiling fan＝吊扇；glass ceiling＝玻璃天花板（升遷障礙）；hit the ceiling＝勃然大怒。
+col ceiling fan | 吊扇
+col high ceilings | 挑高天花板
+col glass ceiling | 升遷障礙
+syn top; limit
+ant floor
+ex Turn on the {ceiling} fan—it's so humid. | 開吊扇吧，好悶熱。 | 澳洲：天氣
+ex There's a mouldy patch on the bathroom {ceiling}. | 浴室天花板有一塊發霉了。 | 澳洲：租屋
+
+@ cell
+deck v7-2
+pos n.
+uk sel
+us sel
+zh 細胞；牢房；小格
+en the smallest unit of a living thing; a small room in a prison; one box in a table
+pre —
+root cella 拉丁文「小房間」
+suf —
+ety 古英文從拉丁文 cella（小房間、儲藏室）借來；修道院的小房間→牢房→生物「細胞」（十七世紀虎克用顯微鏡看到像小房間）。cell phone＝手機（美式）。
+mem blood cells＝血球；prison cell＝牢房；cell phone＝手機。
+col blood cell | 血球
+col prison cell | 牢房
+col spreadsheet cell | 儲存格
+syn unit
+ant —
+ex Type the total in the last {cell} of the spreadsheet. | 把總數打在試算表最後一格。 | 工作：電腦
+ex Sunburn damages your skin {cells}. | 曬傷會傷害皮膚細胞。 | 健康：防曬
+
+@ centimeter
+deck v7-2
+pos n.
+uk ˈsentɪmiːtə
+us ˈsentɪmiːtər
+zh 公分
+en a unit for measuring length; 100 centimetres = 1 metre
+pre centi- | 百分之一
+root metre 公尺
+suf —
+ety 法文 centimètre：centi-（拉丁文 centum，一百）加 mètre（希臘文 metron，量度）。英澳拼 centimetre，美式 centimeter。
+mem five centimetres long＝五公分長；cm＝公分。
+col ten centimetres | 十公分
+col centimetres tall | 公分高
+col square centimetre | 平方公分
+syn cm
+ant —
+ex The cut is about two {centimeters} long. | 傷口大約兩公分長。 | 健康：受傷
+ex How tall are you in {centimeters}? | 你身高幾公分？ | 日常：聊天
+
+@ central
+deck v7-2
+pos adj.
+uk ˈsentrəl
+us ˈsentrəl
+zh 中央的；主要的
+en in the middle; most important
+pre —
+root centrum 拉丁文「中心」
+suf -al
+ety 來自拉丁文 centralis，源自 centrum（中心，希臘文 kentron＝圓規的尖腳）。
+mem Central Station＝中央車站；central heating＝中央暖氣；central role＝重要角色。
+col central location | 市中心的位置
+col central heating | 中央暖氣
+col central role | 關鍵角色
+syn main; middle
+ant outer
+ex The hostel is in a {central} location, close to everything. | 這家青旅在市中心，到哪都近。 | 旅遊：住宿
+ex Take the train to {Central} Station. | 搭火車到中央車站。 | 澳洲：交通
+
+@ century
+deck v7-2
+pos n.
+uk ˈsentʃəri
+us ˈsentʃəri
+zh 世紀；（板球）一百分
+en a period of 100 years; (cricket) 100 runs scored by one batter
+pre —
+root centum 拉丁文「一百」
+suf -ury
+ety 來自拉丁文 centuria（一百個一組，羅馬百人隊），源自 centum（一百）。板球打到一百分也叫 century。
+mem the 21st century＝二十一世紀；for centuries＝好幾百年；score a century＝打出一百分。
+col 21st century | 二十一世紀
+col for centuries | 幾百年來
+col score a century | 得一百分
+syn hundred years
+ant —
+ex The pub has been open for more than a {century}. | 這家酒吧已經開了一百多年。 | 澳洲：歷史
+ex Travis Head scored a {century} in the Test. | Travis Head 在對抗賽打出一百分。 | 澳洲：板球
+
+@ cereal
+deck v7-2
+pos n.
+uk ˈsɪəriəl
+us ˈsɪriəl
+zh 麥片；穀類
+en a breakfast food made from grain, eaten with milk; a grain crop such as wheat or rice
+pre —
+root Ceres 羅馬穀物女神
+suf -al
+ety 來自拉丁文 cerealis（穀物女神 Ceres 的），十九世紀才指早餐麥片。和 serial（連續的）同音。
+mem breakfast cereal＝早餐麥片；cereal crops＝穀類作物；a bowl of cereal＝一碗麥片。
+col breakfast cereal | 早餐麥片
+col bowl of cereal | 一碗麥片
+col cereal crops | 穀物
+syn grain
+ant —
+ex I just have a bowl of {cereal} before work. | 上班前我只吃一碗麥片。 | 日常：早餐
+ex Wheat is Australia's biggest {cereal} crop. | 小麥是澳洲最大宗的穀物作物。 | 澳洲：農業
+
+@ chain
+deck v7-2
+pos n./v.
+uk tʃeɪn
+us tʃeɪn
+zh 鏈子；連鎖店；用鏈子鎖
+en a row of metal rings joined together; a group of shops owned by one company; to fasten with a chain
+pre —
+root catena 拉丁文「鏈子」
+suf —
+ety 經古法文 chaeine 來自拉丁文 catena（鏈子，同源 concatenate）。
+mem bike chain＝腳踏車鏈條；supermarket chain＝連鎖超市；chain reaction＝連鎖反應。
+col bike chain | 腳踏車鏈
+col restaurant chain | 連鎖餐廳
+col chain reaction | 連鎖反應
+syn series; link
+ant —
+ex Coles and Woolworths are the two biggest supermarket {chains}. | Coles 和 Woolworths 是兩大連鎖超市。 | 澳洲：超市
+ex {Chain} your bike to the rack, or it'll get stolen. | 把腳踏車用鏈子鎖在車架上，不然會被偷。 | 日常：交通
+
+@ chalk
+deck v7-2
+pos n.
+uk tʃɔːk
+us tʃɔːk
+zh 粉筆；白堊
+en a soft white rock; a stick of it used for writing on a blackboard
+pre —
+root calx 拉丁文「石灰」
+suf —
+ety 古英文 cealc 從拉丁文 calx（石灰岩，同源 calcium、calculate）借來。l 不發音。like chalk and cheese＝天差地遠。
+mem a piece of chalk＝一支粉筆；like chalk and cheese＝完全不同。
+col piece of chalk | 一支粉筆
+col chalk cliffs | 白堊懸崖
+col chalk and cheese | 截然不同
+syn —
+ant —
+ex My brother and I are like {chalk} and cheese. | 我哥和我個性完全不一樣。 | 日常：家人
+ex The teacher wrote the answers in {chalk} on the board. | 老師用粉筆在黑板上寫答案。 | 學習：課堂
+
+@ challenge
+deck v7-2
+pos n./v.
+uk ˈtʃælɪndʒ
+us ˈtʃælɪndʒ
+zh 挑戰；質疑
+en something difficult that tests your ability; to question whether something is right
+pre —
+root calumnia 拉丁文「誹謗」
+suf —
+ety 經古法文 chalenge（指控）來自拉丁文 calumnia（誣告）；中古英語原意「指控」，後來變成「挑戰、質疑」。
+mem face a challenge＝面對挑戰；rise to the challenge＝接受挑戰；challenge a decision＝質疑決定。
+col face a challenge | 面臨挑戰
+col a big challenge | 很大的挑戰
+col challenge the decision | 質疑決定
+syn test; question
+ant —
+ex Living abroad alone is a real {challenge}. | 一個人在國外生活真的是一大挑戰。 | 澳洲：心得
+ex You can {challenge} the fine if you think it's wrong. | 如果你覺得罰單有誤，可以提出異議。 | 澳洲：交通
+
+@ channel
+deck v7-2
+pos n.
+uk ˈtʃænl
+us ˈtʃænl
+zh 頻道；海峽；管道
+en a TV or radio station; a narrow area of water; a way of communicating
+pre —
+root canalis 拉丁文「水管、溝渠」
+suf —
+ety 經古法文 chanel 來自拉丁文 canalis（水道），和 canal 同源。
+mem TV channel＝電視頻道；YouTube channel＝YouTube 頻道；the English Channel＝英吉利海峽。
+col TV channel | 電視頻道
+col change the channel | 轉台
+col through official channels | 透過正式管道
+syn station; passage
+ant —
+ex Which {channel} is the cricket on? | 板球在哪一台播？ | 日常：看電視
+ex I learn English from a YouTube {channel} every day. | 我每天看一個 YouTube 頻道學英文。 | 學習：英文
+
+@ chapter
+deck v7-2
+pos n.
+uk ˈtʃæptə
+us ˈtʃæptər
+zh 章；時期
+en one of the main parts of a book; a period in someone's life
+pre —
+root caput 拉丁文「頭」
+suf -ter
+ety 經古法文 chapitre 來自拉丁文 capitulum（小頭、標題），源自 caput（頭）。
+mem chapter one＝第一章；a new chapter＝人生新的一頁；chapter and verse＝詳細出處。
+col chapter one | 第一章
+col a new chapter | 新的一章
+col closing chapter | 最後一章
+syn section; stage
+ant —
+ex I read a {chapter} every night before bed. | 我每天睡前讀一章。 | 學習：閱讀
+ex Moving to Australia was a new {chapter} in my life. | 搬到澳洲是我人生新的一頁。 | 澳洲：心得
+
+@ character
+deck v7-2
+pos n.
+uk ˈkærəktə
+us ˈkærəktər
+zh 性格；角色；字元
+en the qualities that make a person different; a person in a story; a letter or symbol
+pre —
+root kharaktēr 希臘文「刻印的工具、記號」
+suf —
+ety 經拉丁文來自希臘文 kharaktēr（刻印、記號）：刻在人身上的特徵→性格；書裡的人物；寫出來的符號→字元。ch 讀 /k/。
+mem main character＝主角；strong character＝個性堅強；Chinese characters＝漢字。
+col main character | 主角
+col strong character | 個性堅強
+col Chinese characters | 漢字
+syn personality; figure
+ant —
+ex The main {character} in the film is a backpacker. | 這部電影的主角是一個背包客。 | 日常：電影
+ex Your password must be at least eight {characters}. | 密碼至少要八個字元。 | 日常：網路
+
+@ charge
+deck v7-2
+pos n./v.
+uk tʃɑːdʒ
+us tʃɑːrdʒ
+zh 收費；充電；指控；負責
+en to ask an amount of money; to put electricity into a battery; to formally accuse; responsibility
+pre —
+root carricare 晚期拉丁文「裝車」
+suf —
+ety 經古法文 chargier 來自晚期拉丁文 carricare（裝貨上車），源自 carrus（車，同源 car、cargo）：「裝上去」→裝電、加費用、加罪名、加責任。
+mem free of charge＝免費；charge my phone＝幫手機充電；in charge of＝負責；be charged with＝被控。
+col free of charge | 免費
+col charge your phone | 幫手機充電
+col in charge of | 負責
+syn fee; accuse
+ant —
+ex Can I {charge} my phone here? | 我可以在這裡幫手機充電嗎？ | 旅遊：住宿
+ex Who's in {charge} of the kitchen tonight? | 今晚誰負責廚房？ | 工作：餐廳
+
+@ chart
+deck v7-2
+pos n./v.
+uk tʃɑːt
+us tʃɑːrt
+zh 圖表；排行榜；繪製
+en a picture showing information as lines or bars; a list of the most popular songs; to make a map or plan
+pre —
+root charta 拉丁文「紙、文件」
+suf —
+ety 經法文 charte 來自拉丁文 charta（紙，同源 card、chart、charter），原指航海圖。
+mem bar chart＝長條圖；top of the charts＝排行榜冠軍；chart a course＝規劃方向。
+col bar chart | 長條圖
+col pie chart | 圓餅圖
+col top the charts | 登上排行榜冠軍
+syn graph; diagram
+ant —
+ex The {chart} shows that rent has doubled in ten years. | 這張圖顯示房租十年內翻了一倍。 | 新聞：房市
+ex Her new song went straight to the top of the {charts}. | 她的新歌直接衝上排行榜冠軍。 | 日常：音樂
+
+@ chase
+deck v7-2
+pos v./n.
+uk tʃeɪs
+us tʃeɪs
+zh 追趕；追求
+en to run after someone or something to catch them; to try hard to get something
+pre —
+root captare 拉丁文「抓」
+suf —
+ety 經古法文 chacier 來自通俗拉丁文 captiare，源自 capere（抓，同源 catch、capture）；catch 和 chase 其實是同一個字的兩個方言形式。
+mem chase after＝追著跑；chase your dreams＝追夢；cut to the chase＝直接講重點。
+col chase after | 追趕
+col chase your dreams | 追求夢想
+col cut to the chase | 直說重點
+syn pursue
+ant —
+ex A magpie {chased} me all the way home! | 一隻喜鵲一路追我到家！ | 澳洲：動物
+ex Let's cut to the {chase}—how much is the rent? | 直接講重點吧，房租多少？ | 澳洲：租屋
+
+@ cheat
+deck v7-2
+pos v./n.
+uk tʃiːt
+us tʃiːt
+zh 作弊；欺騙；不忠
+en to act dishonestly to win or get something; to have a secret sexual relationship with someone else; a person who cheats
+pre —
+root escheat 古法文「沒收的財產」
+suf —
+ety 中古英語 cheten 是 escheat（地產被沒收歸王室）的縮短，收稅官常被認為不老實，十六世紀起變成「欺騙」。
+mem cheat on a test＝考試作弊；cheat on someone＝劈腿；cheat sheet＝小抄。
+col cheat on a test | 考試作弊
+col cheat on your partner | 對伴侶不忠
+col cheat sheet | 小抄
+syn deceive; trick
+ant —
+ex He was caught {cheating} in the exam. | 他考試作弊被抓到了。 | 學習：考試
+ex The landlord tried to {cheat} us out of our bond. | 房東想騙走我們的押金。 | 澳洲：租屋
+
+@ cheer
+deck v7-2
+pos v./n.
+uk tʃɪə
+us tʃɪr
+zh 歡呼；使振作
+en to shout to show you are happy or to support someone; a shout of joy
+pre —
+root cara 晚期拉丁文「臉」
+suf —
+ety 經古法文 chiere（臉、表情）來自晚期拉丁文 cara（臉）：「臉色好」→「心情好」→歡呼。Cheers! 在英澳是「乾杯」也是「謝啦」。
+mem cheer up＝打起精神；cheer for＝替……加油；Cheers!＝謝啦／乾杯。
+col cheer up | 打起精神
+col cheer for | 為……加油
+col Cheers | 謝啦、乾杯
+syn applaud; encourage
+ant boo
+ex {Cheer} up—it's only one bad shift. | 打起精神，不過是一天班不順而已。 | 工作：安慰
+ex "Here's your change." "{Cheers}, mate." | 「這是找你的錢。」「謝啦。」 | 澳洲：口語
+
+@ chemical
+deck v7-2
+pos n./adj.
+uk ˈkemɪkl
+us ˈkemɪkl
+zh 化學物質；化學的
+en a substance used in chemistry or produced by it; relating to chemistry
+pre —
+root alchemy 鍊金術
+suf -ical
+ety 來自 chemic（chemistry 的舊稱），由 alchemy（鍊金術，經阿拉伯文 al-kīmiyā）省去 al- 而來。
+mem toxic chemicals＝有毒化學物質；chemical reaction＝化學反應；cleaning chemicals＝清潔劑。
+col toxic chemicals | 有毒化學品
+col chemical reaction | 化學反應
+col cleaning chemicals | 清潔用品
+syn substance
+ant —
+ex Wear gloves when you use cleaning {chemicals}. | 用清潔劑時要戴手套。 | 工作：清潔
+ex Farm workers must be trained before spraying {chemicals}. | 農場工人噴灑化學藥劑前要先受訓。 | 澳洲：農場打工
+
+@ chess
+deck v7-2
+pos n.
+uk tʃes
+us tʃes
+zh 西洋棋
+en a game for two players with 16 pieces each on a board of 64 squares
+pre —
+root shāh 波斯文「國王」
+suf —
+ety 經古法文 esches（checks 的複數）來自波斯文 shāh（國王），「將軍」就是 checkmate＝shāh māt（國王無路可走）。
+mem play chess＝下西洋棋；chess board＝棋盤；chess piece＝棋子。
+col play chess | 下西洋棋
+col chess board | 棋盤
+col chess club | 西洋棋社
+syn —
+ant —
+ex There's a giant {chess} board in the park. | 公園裡有一個超大的西洋棋盤。 | 澳洲：城市
+ex Do you want to play {chess} after dinner? | 晚餐後要不要下西洋棋？ | 日常：休閒
+
+@ chief
+deck v7-2
+pos n./adj.
+uk tʃiːf
+us tʃiːf
+zh 首領；主要的
+en the leader of a group; most important
+pre —
+root caput 拉丁文「頭」
+suf —
+ety 經古法文 chef 來自拉丁文 caput（頭）；同一個字後來又從法文借了 chef（主廚）。
+mem chief executive＝執行長；the chief reason＝主要原因；police chief＝警察局長。
+col chief executive | 執行長
+col chief reason | 主要原因
+col police chief | 警察局長
+syn head; main
+ant minor
+ex The {chief} reason I came here was to improve my English. | 我來這裡的主要原因是提升英文。 | 澳洲：心得
+ex The fire {chief} warned people to leave early. | 消防局長警告民眾提早撤離。 | 新聞：山火
+
+@ childhood
+deck v7-2
+pos n.
+uk ˈtʃaɪldhʊd
+us ˈtʃaɪldhʊd
+zh 童年
+en the time when you are a child
+pre —
+root child 小孩
+suf -hood（狀態、時期）
+ety 古英文 cildhād：cild（小孩）加 -hād（狀態，同源 neighbourhood、brotherhood）。
+mem happy childhood＝快樂的童年；childhood friend＝童年玩伴；childhood memories＝童年回憶。
+col happy childhood | 快樂童年
+col childhood friend | 兒時玩伴
+col childhood memories | 童年回憶
+syn youth
+ant adulthood
+ex This song brings back {childhood} memories. | 這首歌讓我想起童年回憶。 | 日常：音樂
+ex We've been friends since {childhood}. | 我們從小就是朋友。 | 日常：朋友

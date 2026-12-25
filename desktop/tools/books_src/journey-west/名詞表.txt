@@ -408,3 +408,61 @@ crescent-bladed halberd || 方天戟 || 狐阿七的兵器（第35回）
 jade-couch throne || 玉局寶座 || 老君的寶座，說法不一（第35回）
 Tushita Court || 兜率院 || 即兜率宮（第35回）
 the Great Luo Heaven || 大羅天 || 道教最高一層天（第35回）
+# 第 1 回整理補（12/25）
+yuan / hui || 元／會 || 天地週期：一元十二萬九千六百年，分十二會；「戌會」譯 the hui of xu，以此類推（第1回）
+the Dipper Palace || 斗府 || 北斗所在的天宮（第1回）
+yellow-essence root || 黃精 || 藥草，照字面譯，不用 Solomon's seal（第1回）
+Precious Grove Monastery || 寶林寺（敕建寶林寺） || 三藏借宿的寺院；匾額「敕建寶林寺」譯 Precious Grove Monastery, Built by Imperial Command（第36回）
+Thirty-Li Inn || 三十里店 || 僧官叫三藏去投宿的地方，在寶林寺正西四五里（第36回）
+the monastic official || 僧官 || 寶林寺管事的老和尚（第36回）
+Venerable Prior / Prior || 老院主／院主 || 照第16、17回「院主」譯 prior；本回指寶林寺僧官，三藏對同一人兼稱院主、老院主，統一作 Prior（第16回稱金池長老的「老院主」作 Venerable abbot，是另一人）（第36回）
+temple servant || 道人 || 寺院裏打雜的人，不是道士（第16回起已這樣譯，補進名詞表）（第36回）
+Vajra Guardians || 金剛 || 寺院山門內的一對守護力士塑像（第36回）
+Dhrtarastra / Vaisravana / Virupaksa || 持國／多聞／廣目（天王） || 四大天王中的另外三位，照增長天王 Virudhaka 的寫法（第36回）
+Precious Hall of the Great Hero || 大雄寶殿 || 寺院正殿（第36回）
+Guanyin seated facing backward || 倒座觀音 || 大殿後門背對主像而坐的觀音像（第36回）
+Vairocana hat || 毘盧帽 || 第12回起已這樣譯，補進名詞表（第36回）
+twenty-five-strip Bodhidharma robe || 二十五條達摩衣 || 三藏穿的袈裟（第36回）
+Dagong shoes || 達公鞋 || 三藏穿的鞋，說法不一（第36回）
+Ten-Thousand-Buddha Pavilion / Tathagata Hall / Morning Sun Tower / Gate of the Great Hero || 萬佛閣／如來殿／朝陽樓／大雄門 || 寶林寺詩中的殿閣名（第36回）
+Manjusri Terrace / Maitreya Hall / Hall of Great Compassion || 文殊臺／彌勒殿／大慈廳 || 寶林寺詩中的殿閣名；「伽藍舍」譯 the lodge of the temple guardians（第36回）
+Mountain-Viewing Tower / Pavilion of Pacing the Void / Terrace of Wondrous Height || 看山樓／步虛閣／妙高臺 || 寶林寺詩中的樓閣名（第36回）
+Wisdom Augmented / the King Who Could Not Keep Me / Three-Edged Seeds / Horse Bells / Thorny Mustard / Poria / Guarding Myself / Bamboo Sap / Fennel, Turning Home || 益智／王不留行／三棱子／馬兜鈴／荊芥／茯苓／防己／竹瀝／茴香 || 三藏藥名詩中的九味中藥，照字面意思譯（第36回）
+the Five Commissions || 五府 || 明代五軍都督府，書中常說「五府六部」（第36回詩中）
+Yu Liang / Yuan Hong || 庾亮／袁宏 || 東晉人，三藏詠月詩中的典故（第36回）
+the Han gardens / the Qin tower || 漢苑／秦樓 || 三藏詠月詩中的典故（第36回）
+"White Snow" || 白雪（陽春白雪） || 古曲名（第36回詩中）
+the dark of the moon / the new moon / the upper bowstring / the full moon / the lower bowstring || 晦／朔／上弦／望／下弦 || 悟空講月相；詩中「前弦／後弦」譯 the front bowstring / the back（第36回）
+yang soul / yin soul || 陽魂／陰魄 || 內丹說月的光明、黑暗兩部分（第36回）
+the two-eights / the nine-nines || 二八／九九 || 內丹術語，說法不一（第36回）
+Earth Mother || 土母 || 內丹術語，即黃婆（Yellow Dame），書中常指沙僧（第36回）
+the three houses || 三家 || 本回內丹的水、火、土三家（上句「水火……土母」點明；第49回「還丹炮煉伏三家。土是母」同義），和第2回儒釋道「三家」（the Three Schools）不同（第36回）
+the Long River || 長江 || 照字面譯（第36回詩中）
+the three evil paths || 三塗 || 地獄、餓鬼、畜生三惡道（第36回八戒詩中）
+Black Rooster Kingdom || 烏雞國 || 國王被全真推下井害死、全真變成國王占了國家的國度，在寶林寺正西四十里（第37回）
+the Ghost King (the king of the Black Rooster Kingdom) || 鬼王（烏雞國王） || 回目稱鬼王；被害死三年的烏雞國王鬼魂（第37回）
+the Daoist / a Daoist of the Complete Perfection || 全真 || 從鍾南山來的妖道，第一次出現譯 a Daoist of the Complete Perfection，之後 the Daoist；悟空口中的「道士」也譯 Daoist（第37回）
+the crown prince || 太子（儲君） || 烏雞國王的親生兒子；「殿下」譯 Your Highness（第37回）
+Mount Zhongnan || 鍾南山 || 即終南山，全真自稱來處（第37回）
+Emperor-Making Ware || 立帝貨 || 悟空變成小和尚藏在紅匣中時假稱的寶貝名，暗示重立真帝（參第39回「只為當朝立帝王」）（第37回）
+gold-inlaid white jade tablet (white jade tablet; jade tablet) || 金廂白玉珪（白玉珪、玉珪） || 烏雞國王手中執的玉圭，留給三藏作表記（第37回）
+eight-sided glazed well || 八角琉璃井 || 御花園中國王被推下的井（第37回）
+the imperial garden || 御花園 || 烏雞國王宮的花園（第37回）
+Night Patrol God || 夜遊神 || 名詞表已收「Day Patrol God / Night Patrol God」；本回送國王鬼魂入寺（第37回）
+Devas who guard the Dharma || 護法諸天 || 暗中保護唐僧的天神；諸天依前回譯 devas（第37回）
+the chief City God || 都城隍 || 統管各地城隍的城隍神（第37回）
+Heaven's Equal of the Eastern Peak || 東嶽齊天 || 即東嶽天齊仁聖大帝（泰山神），書中別處作「東岳天齊」（第56回）；不用 Equal to Heaven，免得和齊天大聖混淆（第37回）
+Ten Kings of the Underworld || 十代閻羅 || 與名詞表「十代閻王」同譯（第37回）
+the Eternal Life Emperor of the Eastern Peak || 東岳長生帝 || 形容國王相貌的神號；說法不一，見待查（第37回）
+Wenchang, the Lord of Enlightening Transformation || 文昌開化君 || 即文昌帝君，掌文運的神（第37回）
+Heaven-Piercing Crown || 沖天冠 || 帝王的冠（第37回）
+Carefree Shoes || 無憂履 || 帝王的鞋（第37回）
+the Liang Emperor's Water Litany || 《梁皇水懺》 || 三藏夜裏念的懺文（第37回）
+the True Sutra of the Peacock || 《孔雀真經》 || 即名詞表的 Peacock Sutra（《孔雀經》），「真經」是尊稱（第37回）
+Five Phoenix Tower || 五鳳樓 || 宮中樓名；第11回已這樣譯，未收入名詞表（第37回）
+rear palace gate || 後宰門 || 皇宮後門；第10回已這樣譯，未收入名詞表（第37回）
+Zhengyang Gate || 正陽門 || 正南的城門（第37回）
+King Yu || 禹王 || 治水的夏禹（第37回）
+Fusang tree || 扶桑 || 神話中日出處的大樹；「扶桑日」譯 the sun from the Fusang tree（第37回）
+Book of Changes of Zhou || 《周易》 || 第35回「周易文王」已用 Book of Changes（第37回）
+the four kindnesses || 四恩 || 天地蓋載、日月照臨、國王水土、父母養育之恩（第37回）
