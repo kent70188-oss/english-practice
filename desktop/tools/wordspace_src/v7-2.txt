@@ -1,0 +1,479 @@
+@ absence
+deck v7-2
+pos n.
+uk ˈæbsəns
+us ˈæbsəns
+zh 缺席；缺乏
+en the state of being away; the lack of something
+pre ab- | 離開
+root sens 拉丁文 esse「是、在」的分詞 absens
+suf -ence | 名詞字尾
+ety 來自拉丁文 absentia，absens（不在場的）＝ab-（離開）＋esse（在）；同源 present、essence。
+mem in the absence of＝在缺少……的情況下；leave of absence＝休假。
+col in the absence of | 沒有……時
+col leave of absence | 留職停薪
+col absence from work | 缺勤
+syn lack
+ant presence
+ex Your manager noticed your {absence} yesterday. | 你主管注意到你昨天沒來。 | 工作：出勤
+ex In the {absence} of a car, I ride my bike everywhere. | 沒有車，我到哪都騎腳踏車。 | 澳洲：生活
+
+@ absent
+deck v7-2
+pos adj.
+uk ˈæbsənt
+us ˈæbsənt
+zh 缺席的；心不在焉的
+en not present in a place; not paying attention
+pre ab- | 離開
+root sent 拉丁文 esse「在」的分詞
+suf —
+ety 來自拉丁文 absens（不在的），見 absence。absent-minded＝心不在焉、健忘。
+mem absent from＝缺席；absent-minded＝心不在焉的。
+col absent from | 沒出席
+col absent-minded | 健忘的
+col be marked absent | 被記缺席
+syn away; missing
+ant present
+ex Two staff were {absent} from the meeting. | 有兩個員工沒來開會。 | 工作：會議
+ex He's so {absent}-minded—he forgot his keys again. | 他好健忘，又忘了帶鑰匙。 | 日常：室友
+
+@ accept
+deck v7-2
+pos v.
+uk əkˈsept
+us əkˈsept
+zh 接受；承認
+en to agree to take something offered; to agree that something is true
+pre ac- | 拉丁文 ad-「向」
+root cept 拉丁文 capere「拿」
+suf —
+ety 來自拉丁文 acceptare，ad-（向）＋capere（拿）的反覆形；同源 except、concept、receive。
+mem accept an offer＝接受提議；accept responsibility＝承擔責任；We accept cards.＝可以刷卡。
+col accept an offer | 接受工作邀約
+col accept cards | 接受刷卡
+col accept the fact | 接受事實
+syn take; agree
+ant refuse
+ex I {accepted} the job offer at the winery. | 我接受了酒莊的工作邀約。 | 澳洲：找工作
+ex Do you {accept} cash? | 你們收現金嗎？ | 日常：購物
+
+@ accident
+deck v7-2
+pos n.
+uk ˈæksɪdənt
+us ˈæksədənt
+zh 意外；事故
+en something bad that happens unexpectedly; a crash
+pre ac- | 拉丁文 ad-「向」
+root cid 拉丁文 cadere「落下」
+suf -ent | 名詞字尾
+ety 來自拉丁文 accidere（落到……身上、發生），ad-＋cadere（落下）；同源 incident、occasion。by accident＝不小心、碰巧。
+mem car accident＝車禍；by accident＝不小心；have an accident＝出意外。
+col car accident | 車禍
+col by accident | 不小心
+col accident report | 事故報告
+syn crash; mishap
+ant —
+ex There was an {accident} on the highway, so traffic is slow. | 高速公路出了車禍，所以塞車。 | 澳洲：開車
+ex Sorry, I broke the glass by {accident}. | 抱歉，我不小心打破了杯子。 | 日常：在家
+
+@ account
+deck v7-2
+pos n./v.
+uk əˈkaʊnt
+us əˈkaʊnt
+zh 帳戶；說明；占（比例）
+en an arrangement with a bank to keep money; a description of events; to form a part of
+pre ac- | 拉丁文 ad-「向」
+root count 計算
+suf —
+ety 經古法文 aconter 來自 ad-＋conter（計算），同源 count、accountant。account for＝說明、占……比例。
+mem bank account＝銀行帳戶；take into account＝考慮到；account for＝占、說明。
+col bank account | 銀行帳戶
+col take into account | 考慮
+col account for | 占……
+syn explanation; report
+ant —
+ex I need to open a bank {account} for my wages. | 我要開個銀行帳戶領薪水。 | 澳洲：銀行
+ex Tourism {accounts} for a big part of the local economy. | 觀光占當地經濟很大一部分。 | 新聞：經濟
+
+@ active
+deck v7-2
+pos adj.
+uk ˈæktɪv
+us ˈæktɪv
+zh 活躍的；積極的
+en doing things that need energy; taking part in something
+pre —
+root act 拉丁文 agere「做」
+suf -ive | 形容詞字尾
+ety 來自拉丁文 activus，源自 agere（做、驅動）的過去分詞 actus；同源 act、agent。
+mem stay active＝保持活動；an active volcano＝活火山；active member＝活躍成員。
+col stay active | 保持活力
+col active volcano | 活火山
+col active role | 積極角色
+syn energetic
+ant inactive
+ex Surfing keeps me {active} on my days off. | 放假時衝浪讓我保持活力。 | 澳洲：興趣
+ex She's very {active} in the local community. | 她在地方社區很活躍。 | 日常：鄰居
+
+@ activity
+deck v7-2
+pos n.
+uk ækˈtɪvəti
+us ækˈtɪvəti
+zh 活動
+en something you do for enjoyment or a purpose; the state of things happening
+pre —
+root activ 活躍
+suf -ity | 名詞字尾
+ety active 加名詞字尾 -ity。
+mem outdoor activities＝戶外活動；physical activity＝身體活動；activity centre＝活動中心。
+col outdoor activities | 戶外活動
+col physical activity | 運動量
+col school activities | 學校活動
+syn pursuit; action
+ant inactivity
+ex The hostel organises free {activities} every evening. | 青旅每天晚上都有免費活動。 | 旅遊：住宿
+ex Swimming is my favourite outdoor {activity}. | 游泳是我最喜歡的戶外活動。 | 日常：興趣
+
+@ actual
+deck v7-2
+pos adj.
+uk ˈæktʃuəl
+us ˈæktʃuəl
+zh 實際的、真正的
+en real or exact, not guessed or imagined
+pre —
+root act 拉丁文 agere「做」
+suf -ual | 形容詞字尾
+ety 來自拉丁文 actualis（行動中的、實際的）。注意 actually 是「其實」，常用來修正誤會。
+mem the actual cost＝實際花費；in actual fact＝事實上。
+col actual cost | 實際費用
+col in actual fact | 事實上
+col the actual date | 確切日期
+syn real; exact
+ant imaginary
+ex The {actual} rent was higher than the ad said. | 實際房租比廣告寫的高。 | 澳洲：租屋
+ex What's the {actual} start date of the job? | 這份工作確切哪天開始？ | 工作：錄取
+
+@ addition
+deck v7-2
+pos n.
+uk əˈdɪʃn
+us əˈdɪʃn
+zh 加法；增加的人或物
+en the process of adding numbers; something added
+pre ad- | 向
+root dit 拉丁文 dare「給」
+suf -ion | 名詞字尾
+ety 來自拉丁文 additio，addere（加上）＝ad-（向）＋dare（給）；同源 add、edition。
+mem in addition＝此外；in addition to＝除了……之外；a new addition＝新成員。
+col in addition | 此外
+col in addition to | 除了……還
+col a great addition | 很棒的新成員
+syn extra
+ant subtraction
+ex In {addition} to wages, you get free meals. | 除了薪水，還有免費餐點。 | 澳洲：打工
+ex Our new puppy is the latest {addition} to the family. | 新來的小狗是家裡的新成員。 | 日常：家庭
+
+@ address
+deck v7-2
+pos n./v.
+uk əˈdres
+us ˈædres
+zh 地址；演說；處理
+en the details of where someone lives; a formal speech; to deal with a problem
+pre ad- | 向
+root dress 拉丁文 directus「直的」
+suf —
+ety 經古法文 adresser（弄直、指向）來自 ad-＋directus（直的，同源 direct）；先是「指向」，後來指「寫給誰（地址）」「對……說話」。美式名詞常重讀在前。
+mem home address＝住址；email address＝電子郵件地址；address a problem＝處理問題。
+col home address | 住址
+col email address | 信箱
+col address the issue | 處理問題
+syn location; speech; deal with
+ant —
+ex What's your {address} in Sydney? | 你在雪梨的地址是哪裡？ | 澳洲：銀行開戶
+ex The manager promised to {address} our complaints. | 經理答應會處理我們的抱怨。 | 工作：職場
+
+@ admit
+deck v7-2
+pos v.
+uk ədˈmɪt
+us ədˈmɪt
+zh 承認；准許進入
+en to agree that something is true, often unwillingly; to allow someone to enter
+pre ad- | 向
+root mit 拉丁文 mittere「送」
+suf —
+ety 來自拉丁文 admittere（放進來），ad-＋mittere（送、放）；同源 permit、submit、mission。
+mem admit to＝承認；be admitted to hospital＝住院；I have to admit＝我得承認。
+col admit a mistake | 承認錯誤
+col admitted to hospital | 住院
+col I must admit | 我得承認
+syn confess; let in
+ant deny
+ex I have to {admit}, I was wrong about the weather. | 我得承認天氣我猜錯了。 | 日常：聊天
+ex He was {admitted} to hospital with heatstroke. | 他因為中暑住院了。 | 健康：醫院
+
+@ adult
+deck v7-2
+pos n./adj.
+uk ˈædʌlt
+us əˈdʌlt
+zh 成年人；成年的
+en a fully grown person; for or relating to adults
+pre ad- | 向
+root ult 拉丁文 alescere「長大」
+suf —
+ety 來自拉丁文 adultus，adolescere（長大）的過去分詞，ad-＋alescere（成長）；同源 adolescent。
+mem adult ticket＝全票；young adult＝青年；adult education＝成人教育。
+col adult ticket | 全票
+col young adult | 青年
+col adult education | 成人教育
+syn grown-up
+ant child
+ex One {adult} and one child ticket, please. | 一張全票一張兒童票，謝謝。 | 旅遊：買票
+ex You must be an {adult} to sign the lease. | 簽租約一定要是成年人。 | 澳洲：租屋
+
+@ advance
+deck v7-2
+pos n./v./adj.
+uk ədˈvɑːns
+us ədˈvæns
+zh 進步；預付；事先的
+en forward movement or progress; money paid early; done before
+pre —
+root ab ante 拉丁文「在前面」
+suf —
+ety 經古法文 avancer 來自通俗拉丁文 abantiare（往前），源自 ab ante（從前面）；字裡的 d 是後來仿拉丁文加的。
+mem in advance＝事先；advance booking＝預訂；pay in advance＝預付。
+col in advance | 事先
+col advance payment | 預付款
+col book in advance | 提前預訂
+syn progress; prior
+ant retreat
+ex You need to pay two weeks' rent in {advance}. | 要預付兩週房租。 | 澳洲：租屋
+ex Thanks in {advance} for your help. | 先謝謝你的幫忙。 | 工作：電子郵件
+
+@ advice
+deck v7-2
+pos n.
+uk ədˈvaɪs
+us ədˈvaɪs
+zh 建議、忠告
+en an opinion about what someone should do
+pre ad- | 向
+root vis 拉丁文 videre「看」
+suf —
+ety 經古法文 avis（意見）來自拉丁文 ad visum（依……看來）；動詞是 advise /z/。advice 不可數，一則建議說 a piece of advice。
+mem give advice＝給建議；take advice＝聽從建議；a piece of advice＝一個建議。
+col give advice | 給建議
+col take my advice | 聽我的勸
+col a piece of advice | 一個建議
+syn suggestion; tip
+ant —
+ex Can I give you some {advice} about the farm? | 我可以給你一些去農場的建議嗎？ | 澳洲：農場打工
+ex My best piece of {advice}: always wear sunscreen. | 我最好的建議：一定要擦防曬。 | 澳洲：防曬
+
+@ affair
+deck v7-2
+pos n.
+uk əˈfeə
+us əˈfer
+zh 事情；事務；外遇
+en an event or situation; public or business matters; a secret sexual relationship
+pre —
+root à faire 法文「要做的事」
+suf —
+ety 來自古法文 à faire（要去做的），所以原意是「事務」；current affairs＝時事。have an affair 是「外遇」。
+mem current affairs＝時事；foreign affairs＝外交；have an affair＝搞外遇。
+col current affairs | 時事
+col foreign affairs | 外交事務
+col a family affair | 家裡的事
+syn matter; event
+ant —
+ex I listen to a {current affairs} podcast on my commute. | 我通勤時聽時事 Podcast。 | 日常：通勤
+ex The wedding was a small family {affair}. | 婚禮是家人小小的聚會。 | 日常：活動
+
+@ affect
+deck v7-2
+pos v.
+uk əˈfekt
+us əˈfekt
+zh 影響；感動
+en to produce a change in someone or something; to make someone feel strong emotion
+pre af- | 拉丁文 ad-「向」
+root fect 拉丁文 facere「做」
+suf —
+ety 來自拉丁文 afficere（作用於），ad-＋facere（做）；名詞「影響」通常用 effect。
+mem be affected by＝受……影響；deeply affect＝深深影響。
+col be affected by | 受到影響
+col directly affect | 直接影響
+col deeply affected | 深受感動
+syn influence
+ant —
+ex The storm {affected} flights all over Queensland. | 暴風雨影響了昆士蘭各地的航班。 | 新聞：天氣
+ex Lack of sleep really {affects} my mood. | 睡眠不足真的會影響我的心情。 | 健康：生活
+
+@ against
+deck v7-2
+pos prep.
+uk əˈɡenst
+us əˈɡenst
+zh 反對；靠著；對抗
+en opposing; touching for support; in competition with
+pre —
+root again 反過來
+suf -st（後來加的音）
+ety 來自中古英語 againes（相對），由 again（反方向）加副詞字尾 -es，十四世紀尾音多了 t。
+mem against the law＝違法；lean against＝靠著；play against＝跟……比賽。
+col against the law | 違法
+col lean against | 靠著
+col against the rules | 違反規定
+syn opposed to
+ant for
+ex It's {against} the law to drink and drive. | 酒駕是違法的。 | 澳洲：交通規則
+ex Don't lean {against} the glass door. | 不要靠在玻璃門上。 | 日常：安全
+
+@ ahead
+deck v7-2
+pos adv.
+uk əˈhed
+us əˈhed
+zh 在前面；提前
+en in front; into the future; before others
+pre a- | 在
+root head 頭
+suf —
+ety a-（在，古英文 on 弱化）加 head（頭）：「在頭前面」。
+mem go ahead＝請便、開始吧；ahead of time＝提前；the road ahead＝前面的路。
+col go ahead | 請便
+col ahead of time | 提前
+col straight ahead | 往前直走
+syn in front; forward
+ant behind
+ex Go straight {ahead} and turn left at the lights. | 直走，在紅綠燈左轉。 | 日常：問路
+ex "Can I sit here?" "Go {ahead}." | 「我可以坐這裡嗎？」「請坐。」 | 日常：禮貌
+
+@ aid
+deck v7-2
+pos n./v.
+uk eɪd
+us eɪd
+zh 幫助；援助；輔助器
+en help or support; money or food given to people in need; to help
+pre —
+root ad-iuvare 拉丁文「幫助」
+suf —
+ety 經古法文 aider 來自拉丁文 adiutare（幫助），源自 adiuvare＝ad-＋iuvare（幫助）。
+mem first aid＝急救；hearing aid＝助聽器；foreign aid＝外援。
+col first aid | 急救
+col hearing aid | 助聽器
+col aid workers | 救援人員
+syn help; assistance
+ant hinder
+ex Every farm worker should know basic first {aid}. | 每個農場工人都應該會基本急救。 | 澳洲：職場安全
+ex The government sent {aid} to the flood victims. | 政府送援助物資給水災災民。 | 新聞：天災
+
+@ aim
+deck v7-2
+pos n./v.
+uk eɪm
+us eɪm
+zh 目標；瞄準；打算
+en a purpose you want to achieve; to point a weapon; to intend to do
+pre —
+root aestimare 拉丁文「估計」
+suf —
+ety 經古法文 esmer（估計、瞄準）來自拉丁文 aestimare（估計，同源 estimate）。
+mem aim to＝打算；aim at＝瞄準；the main aim＝主要目標。
+col aim to | 目標是
+col main aim | 主要目的
+col aim high | 志向遠大
+syn goal; target
+ant —
+ex My {aim} is to save ten thousand dollars this year. | 我今年的目標是存一萬元。 | 澳洲：存錢
+ex We {aim} to reply to all emails within a day. | 我們盡量在一天內回覆所有郵件。 | 工作：客服
+
+@ aircraft
+deck v7-2
+pos n.
+uk ˈeəkrɑːft
+us ˈerkræft
+zh 飛機、航空器
+en a plane, helicopter or other vehicle that can fly
+pre —
+root air＋craft
+suf —
+ety 複合字：air（空中）加 craft（船、工藝品）；複數也是 aircraft。
+mem military aircraft＝軍機；the aircraft landed＝飛機降落了。
+col military aircraft | 軍機
+col board the aircraft | 登機
+col aircraft engine | 飛機引擎
+syn plane
+ant —
+ex Please remain seated until the {aircraft} has stopped. | 飛機完全停止前請留在座位上。 | 旅遊：搭機
+ex The firefighting {aircraft} dropped water on the bushfire. | 滅火飛機在山林大火上空灑水。 | 新聞：山火
+
+@ alarm
+deck v7-2
+pos n./v.
+uk əˈlɑːm
+us əˈlɑːrm
+zh 鬧鐘；警報；驚慌；使擔心
+en a device that makes a loud noise to wake you or warn you; sudden fear; to worry someone
+pre —
+root all'arme 義大利文「拿起武器」
+suf —
+ety 來自義大利文 all'arme（拿起武器！），十四世紀經法文進英文；原本是軍中的警報。
+mem set an alarm＝設鬧鐘；fire alarm＝火災警報器；false alarm＝虛驚一場。
+col set an alarm | 設鬧鐘
+col fire alarm | 火災警報
+col false alarm | 虛驚一場
+syn warning; fear
+ant calm
+ex I set three {alarms} for my 5 a.m. shift. | 為了早上五點的班我設了三個鬧鐘。 | 工作：排班
+ex The smoke {alarm} went off when I burnt the toast. | 我把吐司烤焦，煙霧警報器就響了。 | 澳洲：分租
+
+@ album
+deck v7-2
+pos n.
+uk ˈælbəm
+us ˈælbəm
+zh 相簿；專輯
+en a book for photos or stamps; a collection of songs released together
+pre —
+root albus 拉丁文「白色的」
+suf —
+ety 來自拉丁文 album（白板，古羅馬寫公告的白色木板），源自 albus（白色，同源 albino）；後來指空白的冊子，再指唱片專輯。
+mem photo album＝相簿；new album＝新專輯；debut album＝首張專輯。
+col photo album | 相簿
+col new album | 新專輯
+col debut album | 首張專輯
+syn record; collection
+ant —
+ex I made a photo {album} of my year in Australia. | 我把在澳洲這一年做成相簿。 | 澳洲：回憶
+ex Their new {album} comes out next month. | 他們的新專輯下個月發行。 | 日常：音樂
+
+@ alike
+deck v7-2
+pos adj./adv.
+uk əˈlaɪk
+us əˈlaɪk
+zh 相像的；同樣地
+en very similar; in the same way
+pre a- | 在
+root like 相似
+suf —
+ety 古英文 gelīc（相似的），字首 ge- 弱化成 a-；同源 like。alike 不放在名詞前面：They look alike.
+mem look alike＝長得像；young and old alike＝老少都一樣。
+col look alike | 長得很像
+col think alike | 想法一樣
+col young and old alike | 老少皆然
+syn similar
+ant different
+ex My brother and I look very {alike}. | 我和我哥長得很像。 | 日常：家庭
+ex The festival is fun for kids and adults {alike}. | 這個節慶大人小孩都覺得好玩。 | 旅遊：活動

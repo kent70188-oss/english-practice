@@ -19291,3 +19291,324 @@ syn outside; away
 ant in
 ex We've run {out} of milk. | 牛奶喝完了。 | 日常：在家
 ex The lift is {out} of order. | 電梯故障了。 | 澳洲：公寓
+
+
+@ doctor
+deck v7-1
+pos n./v.
+uk ˈdɒktə
+us ˈdɑːktər
+zh 醫生；博士
+en a person trained to treat sick people; a person with the highest university degree
+pre —
+root doct 拉丁文 docere「教」
+suf -or（人）
+ety 來自拉丁文 doctor（老師），源自 docere（教，同源 doctrine、document）；中世紀指「有學問的人」，後來才專指醫生。澳洲看家庭醫生叫 GP。
+mem see a doctor＝看醫生；doctor's appointment＝門診預約；Doctor of Philosophy＝博士。
+col see a doctor | 看醫生
+col doctor's certificate | 醫生證明
+col family doctor | 家庭醫生
+syn GP; physician
+ant patient
+ex You should see a {doctor} about that cough. | 你那個咳嗽應該去看醫生。 | 健康：生病
+ex I need a {doctor}'s certificate for my sick day. | 請病假要醫生證明。 | 工作：請假
+
+@ taxi
+deck v7-1
+pos n./v.
+uk ˈtæksi
+us ˈtæksi
+zh 計程車；（飛機）滑行
+en a car with a driver that you pay to take you somewhere; (of a plane) to move slowly on the ground
+pre —
+root tax 收費
+suf -i（taximeter 縮寫）
+ety taximeter cab 的縮寫：taximeter 是計費錶（來自法文 taxe「費率」），cab 來自 cabriolet（輕便馬車）。
+mem take a taxi＝搭計程車；taxi rank＝（英澳）計程車招呼站；call a taxi＝叫車。
+col take a taxi | 搭計程車
+col taxi rank | 計程車招呼站
+col taxi driver | 計程車司機
+syn cab
+ant —
+ex Let's take a {taxi}—it's too late for the bus. | 搭計程車吧，太晚沒公車了。 | 日常：交通
+ex The {taxi} rank is just outside the airport. | 計程車招呼站就在機場外面。 | 旅遊：機場
+
+@ o'clock
+deck v7-1
+pos adv.
+uk əˈklɒk
+us əˈklɑːk
+zh ……點鐘
+en used after the numbers 1–12 to say an exact hour
+pre —
+root of the clock
+suf —
+ety of the clock（照時鐘的）的縮寫，十八世紀定型。只用在整點，半點要說 half past。
+mem at five o'clock＝五點整；two o'clock in the morning＝凌晨兩點。
+col at nine o'clock | 九點整
+col three o'clock in the afternoon | 下午三點
+col one o'clock sharp | 一點整
+syn —
+ant —
+ex My shift starts at six {o'clock}. | 我的班六點開始。 | 工作：排班
+ex The shop closes at five {o'clock} on Sundays. | 這家店星期天五點關門。 | 日常：購物
+
+@ OK
+deck v7-1
+pos adj./adv./int.
+uk ˌəʊˈkeɪ
+us ˌoʊˈkeɪ
+zh 好、可以、還不錯
+en acceptable or satisfactory; used to agree
+pre —
+root —
+suf —
+ety 1839 年波士頓報紙流行把 all correct 故意拼成 oll korrect，再縮成 O.K.；後來被總統候選人 Old Kinderhook 的競選口號帶紅。也寫 okay。
+mem Are you OK?＝你還好嗎；It's OK.＝沒關係；OK with＝同意。
+col are you OK | 你還好嗎
+col it's OK | 沒關係
+col OK with | 可以接受
+syn fine; all right
+ant —
+ex "Sorry I'm late." "It's {OK}." | 「抱歉我遲到了。」「沒關係。」 | 日常：朋友
+ex Is it {OK} if I leave early today? | 我今天可以早點走嗎？ | 工作：請假
+
+@ and
+deck v7-1
+pos conj.
+uk ənd
+us ənd
+zh 和；而且；然後
+en used to join words or sentences
+pre —
+root —
+suf —
+ety 古英文 and，本土日耳曼字。口語常弱讀成 /ən/，例如 fish and chips。
+mem and so on＝等等；and then＝然後；try and＝試著（口語）。
+col and so on | 等等
+col and then | 然後
+col both A and B | A和B都
+syn plus
+ant —
+ex I'd like fish {and} chips, please. | 我要炸魚薯條，謝謝。 | 澳洲：外帶
+ex I finished work {and} went straight to the beach. | 我下班就直接去海邊了。 | 日常：週末
+
+@ but
+deck v7-1
+pos conj./prep.
+uk bʌt
+us bʌt
+zh 但是；除了
+en used to introduce something different; except
+pre —
+root —
+suf —
+ety 古英文 būtan（在外面、除了），由 be-（在）加 ūtan（外面）組成。
+mem but also＝而且還；nothing but＝只有；all but＝幾乎。
+col not only…but also | 不但……而且
+col nothing but | 只有
+col but then | 不過話說回來
+syn however; except
+ant —
+ex The job is hard, {but} the pay is good. | 工作很辛苦，但薪水不錯。 | 澳洲：打工
+ex Everyone came {but} Tom. | 除了湯姆大家都來了。 | 日常：聚會
+
+@ or
+deck v7-1
+pos conj.
+uk ɔː
+us ɔːr
+zh 或者；否則
+en used between choices; used to say what will happen if something is not done
+pre —
+root —
+suf —
+ety 古英文 oþþe 演變成 other，後來縮短成 or。
+mem or so＝大約；either…or＝不是……就是；or else＝否則。
+col or so | 大約
+col either…or | 不是……就是
+col or else | 不然
+syn otherwise
+ant and
+ex Would you like tea {or} coffee? | 你要茶還是咖啡？ | 工作：咖啡店
+ex Hurry up, {or} we'll miss the train. | 快一點，不然會趕不上火車。 | 日常：交通
+
+@ if
+deck v7-1
+pos conj.
+uk ɪf
+us ɪf
+zh 如果；是否
+en used to say that something will happen only when something else happens; whether
+pre —
+root —
+suf —
+ety 古英文 gif，本土日耳曼字。if 子句用現在式表示未來：If it rains, we'll stay home.
+mem if possible＝可能的話；as if＝好像；even if＝即使。
+col if possible | 可能的話
+col as if | 好像
+col even if | 即使
+syn whether; provided
+ant —
+ex {If} it rains, we'll cancel the barbie. | 如果下雨，烤肉就取消。 | 澳洲：聚會
+ex Can you ask {if} they're hiring? | 你可以問一下他們有沒有在徵人嗎？ | 澳洲：找工作
+
+@ for
+deck v7-1
+pos prep.
+uk fə
+us fər
+zh 為了；給；（時間）長達
+en intended for someone; because of; showing a period of time
+pre —
+root —
+suf —
+ety 古英文 for，本土日耳曼字。表示「持續多久」用 for，「從何時開始」用 since。
+mem for example＝例如；for now＝暫時；for good＝永遠。
+col for example | 例如
+col for now | 目前
+col for a while | 一陣子
+syn —
+ant against
+ex This present is {for} you. | 這份禮物是給你的。 | 日常：送禮
+ex I've lived in Brisbane {for} six months. | 我在布里斯本住了六個月。 | 澳洲：聊天
+
+@ from
+deck v7-1
+pos prep.
+uk frəm
+us frəm
+zh 從；來自
+en showing where something starts or comes from
+pre —
+root —
+suf —
+ety 古英文 fram（向前、離開），本土日耳曼字。
+mem where are you from＝你是哪裡人；from now on＝從現在起；far from＝離……很遠。
+col where are you from | 你哪裡人
+col from now on | 從現在起
+col from time to time | 偶爾
+syn —
+ant to
+ex I'm {from} Taiwan. | 我來自台灣。 | 日常：自我介紹
+ex The shop is open {from} nine to five. | 店從九點開到五點。 | 日常：購物
+
+@ of
+deck v7-1
+pos prep.
+uk əv
+us əv
+zh ……的；屬於
+en belonging to; used to show amounts, contents or parts
+pre —
+root —
+suf —
+ety 古英文 of（離開），和 off 原本是同一個字；十七世紀以後才分成 of 和 off。
+mem a cup of tea＝一杯茶；one of＝……之一；of course＝當然。
+col a cup of | 一杯
+col one of | 其中之一
+col of course | 當然
+syn —
+ant —
+ex Can I have a cup {of} tea? | 可以給我一杯茶嗎？ | 日常：咖啡店
+ex She's one {of} my best friends. | 她是我最好的朋友之一。 | 日常：介紹
+
+@ on
+deck v7-1
+pos prep./adv.
+uk ɒn
+us ɑːn
+zh 在……上；在（某天）；開著
+en touching the top of; used with days and dates; working or switched on
+pre —
+root —
+suf —
+ety 古英文 on，本土日耳曼字。星期和日期用 on：on Monday、on 26 January。
+mem on time＝準時；on Monday＝在星期一；turn on＝打開。
+col on time | 準時
+col on Monday | 星期一
+col turn on | 打開
+syn —
+ant off
+ex Your keys are {on} the table. | 你的鑰匙在桌上。 | 日常：在家
+ex I work {on} weekends. | 我週末要上班。 | 工作：排班
+
+@ in
+deck v7-1
+pos prep./adv.
+uk ɪn
+us ɪn
+zh 在……裡；在（某段時間）；在家
+en inside; during a period of time; at home or work
+pre —
+root —
+suf —
+ety 古英文 in，本土日耳曼字，和拉丁文 in 同源。月份、年份、季節用 in：in March、in summer。
+mem in time＝及時；in the morning＝在早上；come in＝進來。
+col in time | 及時
+col in the morning | 早上
+col come in | 請進
+syn inside
+ant out
+ex My visa ends {in} March. | 我的簽證三月到期。 | 澳洲：簽證
+ex Is Sam {in} today? | 山姆今天在嗎？ | 工作：辦公室
+
+@ at
+deck v7-1
+pos prep.
+uk ət
+us ət
+zh 在（某個地點或時間點）
+en used to show an exact place or time
+pre —
+root —
+suf —
+ety 古英文 æt，本土日耳曼字，和拉丁文 ad 同源。時間點用 at：at 7 o'clock、at night。
+mem at home＝在家；at night＝在晚上；at least＝至少。
+col at home | 在家
+col at night | 晚上
+col at least | 至少
+syn —
+ant —
+ex Let's meet {at} the station {at} six. | 我們六點在車站見。 | 日常：約見面
+ex She's {at} work until five. | 她五點前都在上班。 | 工作：同事
+
+@ by
+deck v7-1
+pos prep./adv.
+uk baɪ
+us baɪ
+zh 在……旁邊；藉由；在……之前
+en near; using; not later than
+pre —
+root —
+suf —
+ety 古英文 bī（在旁邊），本土日耳曼字。by 也表示交通方式：by bus、by train。
+mem by bus＝搭公車；by Friday＝星期五之前；by the way＝順便一提。
+col by bus | 搭公車
+col by Friday | 星期五前
+col by the way | 順便一提
+syn near; via
+ant —
+ex Please send your resume {by} Friday. | 請在星期五前寄履歷。 | 澳洲：找工作
+ex We went to Melbourne {by} train. | 我們搭火車去墨爾本。 | 旅遊：交通
+
+@ can
+deck v7-1
+pos aux./n.
+uk kən
+us kən
+zh 能；可以；罐頭
+en be able to; be allowed to; a metal container
+pre —
+root —
+suf —
+ety 助動詞來自古英文 cunnan（知道、會），同源 know；名詞「罐子」來自古英文 canne（容器），是不同的字。
+mem can I＝我可以……嗎；can't wait＝等不及；a can of＝一罐。
+col can I | 我可以嗎
+col can't wait | 等不及
+col a can of | 一罐
+syn be able to
+ant can't
+ex {Can} I pay by card? | 可以刷卡嗎？ | 日常：購物
+ex Grab me a {can} of lemonade, please. | 幫我拿一罐汽水，謝謝。 | 日常：朋友
