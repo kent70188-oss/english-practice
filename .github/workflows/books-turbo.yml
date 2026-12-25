@@ -94,11 +94,13 @@ jobs:
         run: |
           for f in parts/*/part.tgz; do tar xzf "$f" || true; done
           RECOUNT=1 timeout 20m python desktop/tools/web_books.py data 0 || true
+          # 翻好的章會壓成 .json.gz，離線清單也要跟著換檔名，不然手機下載離線資料會有一堆「沒下載成功」（12/25 使用者看到 1885 個）
+          python desktop/tools/web_offline_manifest.py data || true
       - name: 存回網站
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/books
+          git add data/books data/offline.json
           git diff --cached --quiet && exit 0
           git commit -q -m "加速翻譯經典好書（$(date +%F)）"
           sh .github/sync-push.sh 8
