@@ -377,3 +377,34 @@ Bohai Sea || 渤海 || 悟空騙小妖說他們站在渤海岸上（第33回）
 Third Prince Nezha / Prince Nezha || 哪吒三太子／哪吒太子 || 名詞表已收「Nezha || 哪吒（三太子）」，本回稱法（第33回）
 the Gate of the Three Mountains || 三山門 || 書中本指寺院正門（第16、98回）；本回借指壓悟空的三座山，雙關（第33回）
 double-hour || 時辰 || 「半個時辰」譯 half a double-hour，「一時三刻」譯 one double-hour and three quarters，與前面各回一致（第33回）
+Mountain-Clinging Tiger || 巴山虎 || 銀角大王常隨的小妖，奉命去壓龍洞請老奶奶，被悟空打死；悟空用毫毛變成他（第34回）
+Sea-Leaning Dragon || 倚海龍 || 銀角大王常隨的小妖，和巴山虎同去請老奶奶，被悟空打死；悟空自己變成他（第34回）
+Dragon-Crushing Mountain / Dragon-Crushing Cave || 壓龍山／壓龍洞 || 金角、銀角的母親住處（第34回；第35回也出現，請對齊）
+the Old Granny (Granny); Mother || 老奶奶（奶奶）；老母親、母親 || 金角、銀角的母親，本相是九尾狐狸；小妖稱「老奶奶」譯 the Old Granny，當面稱「奶奶」譯 Granny，兩個魔頭稱「母親」譯 Mother（第34回）
+nine-tailed fox || 九尾狐狸 || 老奶奶的本相（第34回）
+Shimmering Golden Rope || 幌金繩（幌金索、金繩） || 金角、銀角的寶貝之一，原收在老奶奶處；「幌金索」同樣譯 Shimmering Golden Rope，單稱「金繩」譯 the golden rope（第34回；第35回也出現，請對齊）
+Plantain-Leaf Fan || 芭蕉扇 || 銀角大王的五件寶貝之一（第34回；第35回也出現，請對齊；第59回以後鐵扇公主的芭蕉扇同名）
+Rope-Tightening Spell / Rope-Loosening Spell || 緊繩咒／鬆繩咒 || 使用幌金繩的咒語（第34回）
+body-shrinking magic || 瘦身法 || 悟空想用來脫出幌金繩的法術（第34回）
+Novice the Sun || 者行孫 || 悟空把「孫行者」倒過來起的假名；英文把 Sun the Novice 倒過來（第34回）。建議第35回的「行者孫」譯 Novice Sun，三個名字才分得開
+as-you-wish Buddha treasures || 如意佛寶 || 能隨身變大變小的寶貝，指金箍棒和悟空騙來的寶貝（第34回）
+the outer squad || 外班 || 悟空假稱自己是「外班的」小妖；「外班長官」譯 Officer of the outer squad（第34回）
+lion-and-barbarian belt || 獅蠻帶 || 金角大王腰間的帶子，被假小妖拿去換下幌金繩；第10回註已解釋獅蠻（第34回）
+Boshan censer || 博山爐 || 爐蓋做成海上仙山形狀的香爐（第34回）
+the True Lord of Guankou || 灌口（活）真君 || 即 Erlang Shen（顯聖二郎真君），詩中比喻（第34回）
+the boy who tends the golden furnace / the boy who tends the silver furnace || 看金爐的童子／看銀爐的童子 || 金角、銀角大王的本相，老君的童子（第35回）
+the Old Uncle || 老舅爺 || 小妖對狐阿七的稱呼（第35回）
+the Supreme Patriarch / the Supreme Daoist Patriarch || 太上老祖／太上道祖 || 指太上老君；「道祖」依名詞表 the Daoist Patriarch（第35回）
+the Supreme Lord Li || 太上李老君 || 即太上老君（Lord Lao Zi），老子姓李（第35回）
+Nüwa || 女媧 || 煉石補天的女神（第35回）
+Mount Kunlun || 崑崙山 || 神話中的神山（第35回）
+the Qian quarter || 乾宮 || 八卦乾位，西北方（第35回）
+the fire of Bing and Ding / the Li palace || 丙丁火／離宮 || 五行、八卦中屬火的南方（第35回）
+King Wen of the Book of Changes / Confucius the Sage / Mistress Peach Blossom / Master Guiguzi || 周易文王／孔子聖人／桃花女先生／鬼谷子先生 || 悟空「發課」時唸的占卜祖師（第35回）
+Sutra of Rebirth || 《受生經》 || 八戒要替銀角唸的經（第35回）
+split-body magic || 分身法 || 即身外法（第35回）
+fire-warding hand-sign || 避火訣 || 悟空避火的手訣（第35回）
+crescent-bladed halberd || 方天戟 || 狐阿七的兵器（第35回）
+jade-couch throne || 玉局寶座 || 老君的寶座，說法不一（第35回）
+Tushita Court || 兜率院 || 即兜率宮（第35回）
+the Great Luo Heaven || 大羅天 || 道教最高一層天（第35回）

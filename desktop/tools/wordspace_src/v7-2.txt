@@ -1258,3 +1258,804 @@ syn barbie; BBQ
 ant —
 ex Most parks in Australia have free electric {barbecues}. | 澳洲大部分公園都有免費的電烤肉台。 | 澳洲：生活
 ex We're having a {barbecue} on Australia Day. | 我們澳洲國慶日要烤肉。 | 澳洲：節日
+
+
+@ barber
+deck v7-2
+pos n.
+uk ˈbɑːbə
+us ˈbɑːrbər
+zh 理髮師
+en a person whose job is cutting men's hair
+pre —
+root barba 拉丁文「鬍子」
+suf -er（人）
+ety 經古法文 barbeor 來自拉丁文 barba（鬍子），原意「刮鬍子的人」；同源 beard。
+mem go to the barber＝去理髮；barber shop＝理髮店。
+col go to the barber | 去剪頭髮
+col barber shop | 理髮店
+col local barber | 附近的理髮師
+syn hairdresser
+ant —
+ex I need to go to the {barber} before my interview. | 面試前我得去剪頭髮。 | 工作：面試
+ex The {barber} only charges twenty dollars on Mondays. | 那家理髮店週一只收二十元。 | 澳洲：省錢
+
+@ bark
+deck v7-2
+pos n./v.
+uk bɑːk
+us bɑːrk
+zh 狗叫；樹皮
+en the short loud sound a dog makes; the hard outer covering of a tree
+pre —
+root —
+suf —
+ety 「狗叫」來自古英文 beorcan；「樹皮」來自古北歐語 börkr，是不同的字。bark up the wrong tree＝找錯對象。
+mem bark at＝對……吠；tree bark＝樹皮；bark up the wrong tree＝搞錯對象。
+col bark at | 對……叫
+col tree bark | 樹皮
+col bark up the wrong tree | 找錯人
+syn woof
+ant —
+ex The neighbour's dog {barks} all night. | 鄰居的狗整晚都在叫。 | 澳洲：租屋
+ex Koalas don't eat {bark}; they eat gum leaves. | 無尾熊不吃樹皮，吃尤加利葉。 | 澳洲：動物
+
+@ base
+deck v7-2
+pos n./v.
+uk beɪs
+us beɪs
+zh 基地；底部；以……為根據
+en the bottom part; a main place where you work or stay; to use as the starting point
+pre —
+root basis 希臘文「踏步、底座」
+suf —
+ety 經古法文 base 來自拉丁文 basis，源自希臘文 basis（步伐、底座）；同源 basic、basis。
+mem be based in＝住在、以……為據點；based on＝根據；the base of＝……的底部。
+col based in | 以……為據點
+col based on | 根據
+col military base | 軍事基地
+syn bottom; centre
+ant top
+ex I'm {based} in Cairns for the season. | 這一季我以凱恩斯為據點。 | 澳洲：打工
+ex The film is {based} on a true story. | 這部電影是根據真實故事改編的。 | 日常：電影
+
+@ basic
+deck v7-2
+pos adj.
+uk ˈbeɪsɪk
+us ˈbeɪsɪk
+zh 基本的；簡單的
+en forming the main or simplest part; without extras
+pre —
+root base 基礎
+suf -ic（形容詞）
+ety base 加 -ic，十九世紀出現。basics＝基礎知識。
+mem basic English＝基礎英文；basic needs＝基本需求；the basics＝基本功。
+col basic skills | 基本技能
+col basic needs | 基本需求
+col pretty basic | 很簡陋
+syn fundamental; simple
+ant advanced
+ex The room is pretty {basic}, but it's clean. | 房間很簡陋，但很乾淨。 | 旅遊：住宿
+ex You only need {basic} English for this job. | 這份工作只需要基本英文。 | 澳洲：找工作
+
+@ basis
+deck v7-2
+pos n.
+uk ˈbeɪsɪs
+us ˈbeɪsɪs
+zh 基礎；根據；方式
+en the main facts or ideas from which something develops; the way something is done
+pre —
+root basis 希臘文「底座」
+suf —
+ety 直接借自拉丁文和希臘文 basis；複數 bases /ˈbeɪsiːz/。on a … basis＝以……的方式。
+mem on a daily basis＝每天；on a casual basis＝以臨時工方式；the basis for＝……的根據。
+col on a daily basis | 每天
+col on a casual basis | 臨時工方式
+col the basis of | ……的基礎
+syn foundation
+ant —
+ex I work there on a casual {basis}. | 我在那裡做臨時工。 | 澳洲：打工
+ex Rooms are rented on a weekly {basis}. | 房間按週出租。 | 澳洲：租屋
+
+@ bathe
+deck v7-2
+pos v.
+uk beɪð
+us beɪð
+zh 洗澡；泡；浸
+en to wash yourself or someone in a bath; to swim; to cover with light
+pre —
+root bath 洗澡
+suf -e（動詞）
+ety 古英文 baþian，由名詞 bæþ（洗澡）變成動詞；注意 bath /θ/ 和 bathe /ð/ 發音不同。
+mem bathe the baby＝幫寶寶洗澡；bathed in sunlight＝沐浴在陽光下。
+col bathe the baby | 幫寶寶洗澡
+col bathed in light | 沐浴在光裡
+col bathe a wound | 清洗傷口
+syn wash; swim
+ant —
+ex {Bathe} the cut in salt water. | 用鹽水清洗傷口。 | 健康：急救
+ex The beach was {bathed} in golden light at sunset. | 夕陽下海灘籠罩在金色的光裡。 | 旅遊：海灘
+
+@ battle
+deck v7-2
+pos n./v.
+uk ˈbætl
+us ˈbætl
+zh 戰役；奮鬥
+en a fight between armies; a long struggle; to fight hard
+pre —
+root battuere 拉丁文「打」
+suf —
+ety 經古法文 bataille 來自拉丁文 battualia（打鬥練習），源自 battuere（打，同源 batter、combat）。
+mem a losing battle＝打不贏的仗；battle with＝和……奮鬥。
+col losing battle | 徒勞的努力
+col battle with | 與……搏鬥
+col battle for | 爭奪
+syn fight; struggle
+ant peace
+ex Finding a cheap room in Sydney is a real {battle}. | 在雪梨找便宜房間真的很難。 | 澳洲：租屋
+ex She {battled} cancer for two years. | 她和癌症奮戰了兩年。 | 健康：疾病
+
+@ beard
+deck v7-2
+pos n.
+uk bɪəd
+us bɪrd
+zh 鬍子（下巴的）
+en hair that grows on a man's chin and cheeks
+pre —
+root —
+suf —
+ety 古英文 beard，本土日耳曼字，和拉丁文 barba 同一字根。上唇的叫 moustache。
+mem grow a beard＝留鬍子；shave off your beard＝把鬍子刮掉。
+col grow a beard | 留鬍子
+col long beard | 長鬍子
+col shave off | 刮掉
+syn whiskers
+ant —
+ex He grew a {beard} while working on the farm. | 他在農場工作時留起了鬍子。 | 澳洲：農場打工
+ex Hair and {beard} nets are required in the kitchen. | 廚房裡規定要戴髮網和鬍子罩。 | 工作：餐廳
+
+@ beat
+deck v7-2
+pos v./n.
+uk biːt
+us biːt
+zh 打敗；打；節拍
+en to defeat; to hit again and again; a regular rhythm
+pre —
+root —
+suf —
+ety 古英文 bēatan（打），本土日耳曼字。過去式 beat，過去分詞 beaten。澳洲口語 I'm beat＝累死了。
+mem beat the traffic＝避開車潮；heart beat＝心跳；can't beat＝沒得比。
+col beat the traffic | 避開車潮
+col can't beat | 比不上
+col heart beat | 心跳
+syn defeat; rhythm
+ant lose
+ex Leave at six to {beat} the traffic. | 六點出門避開車潮。 | 日常：交通
+ex You can't {beat} fish and chips on the beach. | 在海邊吃炸魚薯條，沒得比。 | 澳洲：生活
+
+@ beauty
+deck v7-2
+pos n.
+uk ˈbjuːti
+us ˈbjuːti
+zh 美；美人；好處
+en the quality of being pleasing to look at; a beautiful person or thing; an advantage
+pre —
+root bellus 拉丁文「漂亮」
+suf -ty（名詞）
+ety 經古法文 beauté 來自通俗拉丁文 bellitas，源自 bellus（漂亮，同源 belle）。澳洲口語 You beauty!＝太棒了！
+mem natural beauty＝自然美景；the beauty of＝……的好處；beauty salon＝美容院。
+col natural beauty | 自然美景
+col the beauty of | ……的好處
+col You beauty! | 太讚了
+syn loveliness
+ant ugliness
+ex The {beauty} of a working holiday is you can move whenever you want. | 打工度假的好處是想換地方就換。 | 澳洲：心得
+ex We got the job? You {beauty}! | 我們錄取了？太讚了！ | 澳洲：口語
+
+@ beer
+deck v7-2
+pos n.
+uk bɪə
+us bɪr
+zh 啤酒
+en an alcoholic drink made from grain
+pre —
+root —
+suf —
+ety 古英文 bēor，可能來自拉丁文 bibere（喝）。澳洲點酒用 schooner、pint、middy 等杯型。
+mem a cold beer＝冰啤酒；beer garden＝戶外啤酒區；craft beer＝精釀啤酒。
+col cold beer | 冰啤酒
+col craft beer | 精釀啤酒
+col beer garden | 戶外啤酒區
+syn ale; lager
+ant —
+ex Let's grab a cold {beer} after work. | 下班去喝杯冰啤酒吧。 | 工作：同事
+ex You must be 18 to buy {beer} in Australia. | 在澳洲要滿 18 歲才能買啤酒。 | 澳洲：規定
+
+@ beg
+deck v7-2
+pos v.
+uk beɡ
+us beɡ
+zh 乞討；懇求
+en to ask for money or food; to ask very strongly
+pre —
+root —
+suf —
+ety 中古英語 beggen，來源不確定，可能和 beggar 一起從古法文 begart 來。I beg your pardon＝對不起、請再說一次。
+mem beg for＝乞求；I beg your pardon＝請再說一遍；beg someone to＝求某人。
+col beg for | 乞求
+col I beg your pardon | 請再說一次
+col beg to differ | 恕我不同意
+syn plead
+ant —
+ex I {beg} your pardon? I didn't catch that. | 不好意思？我沒聽清楚。 | 日常：禮貌
+ex The kids {begged} us to stay at the beach longer. | 孩子們求我們在海邊多待一會兒。 | 日常：家庭
+
+@ beginner
+deck v7-2
+pos n.
+uk bɪˈɡɪnə
+us bɪˈɡɪnər
+zh 初學者
+en a person who is starting to learn something
+pre —
+root begin 開始
+suf -er（人）
+ety begin（古英文 beginnan）加 -er。
+mem complete beginner＝完全新手；beginner's luck＝新手運；for beginners＝給初學者。
+col complete beginner | 完全新手
+col beginner's luck | 新手運
+col beginner class | 初級班
+syn novice
+ant expert
+ex This surf lesson is for {beginners}. | 這堂衝浪課是給初學者的。 | 澳洲：衝浪
+ex I won at poker—must be {beginner}'s luck. | 我打牌贏了，一定是新手運。 | 日常：朋友
+
+@ behave
+deck v7-2
+pos v.
+uk bɪˈheɪv
+us bɪˈheɪv
+zh 表現；守規矩
+en to act in a particular way; to act in a polite or correct way
+pre be- | 加強
+root have 持有
+suf —
+ety be-（加強）加 have：「好好管住自己」。名詞 behaviour（英澳）／behavior（美）。
+mem behave yourself＝守規矩；behave badly＝表現差；well-behaved＝乖的。
+col behave yourself | 規矩點
+col behave badly | 行為不好
+col well-behaved | 很乖
+syn act; conduct
+ant misbehave
+ex Please {behave} yourselves in the hostel kitchen. | 在青旅廚房請守規矩。 | 旅遊：住宿
+ex The kids {behaved} really well on the long drive. | 長途開車時孩子們很乖。 | 日常：家庭
+
+@ being
+deck v7-2
+pos n.
+uk ˈbiːɪŋ
+us ˈbiːɪŋ
+zh 存在；生物；身心
+en existence; a living creature; a person's whole self
+pre —
+root be 是、存在
+suf -ing（名詞）
+ety be 加 -ing 當名詞用：「存在」→「存在的東西」。
+mem human being＝人類；come into being＝產生；for the time being＝暫時。
+col human being | 人
+col come into being | 出現
+col for the time being | 暫時
+syn creature; existence
+ant —
+ex I'm staying at the hostel for the time {being}. | 我暫時住在青旅。 | 澳洲：住宿
+ex Every human {being} deserves respect. | 每個人都應該被尊重。 | 日常：價值
+
+@ belief
+deck v7-2
+pos n.
+uk bɪˈliːf
+us bɪˈliːf
+zh 信念；相信
+en a feeling that something is true or real; something you believe
+pre —
+root believe 相信
+suf —
+ety 中古英語 bileve，由 believe 變來，f 是後來仿 grief 之類的字拼的。複數 beliefs（不是 believes）。
+mem religious beliefs＝宗教信仰；belief in＝相信；beyond belief＝難以置信。
+col belief in | 相信
+col religious beliefs | 宗教信仰
+col beyond belief | 難以置信
+syn faith; opinion
+ant doubt
+ex The view from the top was beautiful beyond {belief}. | 山頂的景色美得難以置信。 | 旅遊：健行
+ex Everyone has the right to their own {beliefs}. | 每個人都有自己的信仰。 | 日常：文化
+
+@ bend
+deck v7-2
+pos v./n.
+uk bend
+us bend
+zh 彎曲；彎道
+en to move your body or something into a curved shape; a curve in a road
+pre —
+root —
+suf —
+ety 古英文 bendan（拉弓、綁），本土日耳曼字。過去式 bent。bend the rules＝通融。
+mem bend down＝彎下腰；bend the rules＝放寬規定；sharp bend＝急彎。
+col bend down | 彎腰
+col bend the rules | 通融
+col sharp bend | 急彎
+syn curve; twist
+ant straighten
+ex {Bend} your knees when you lift heavy boxes. | 搬重箱子時要彎膝蓋。 | 工作：職場安全
+ex Slow down—there's a sharp {bend} ahead. | 慢一點，前面有急彎。 | 澳洲：開車
+
+@ beyond
+deck v7-2
+pos prep./adv.
+uk bɪˈjɒnd
+us bɪˈjɑːnd
+zh 在……那邊；超出
+en on the other side of; more than; outside the limits of
+pre be- | 在
+root yond 古英文 geond「那邊」
+suf —
+ety 古英文 begeondan，be-（在）加 geond（那邊，同源 yonder）。
+mem beyond the mountains＝山的那邊；beyond control＝無法控制；go beyond＝超越。
+col beyond control | 無法控制
+col go beyond | 超出
+col beyond belief | 難以置信
+syn past; above
+ant within
+ex The outback stretches far {beyond} the hills. | 內陸荒原一直延伸到山丘那頭。 | 澳洲：內陸
+ex The delay was {beyond} our control. | 延誤是我們無法控制的。 | 工作：客服
+
+@ bill
+deck v7-2
+pos n./v.
+uk bɪl
+us bɪl
+zh 帳單；法案；鈔票（美）；鳥嘴
+en a statement of money owed; a proposed law; (US) a banknote; a bird's beak; to send a bill
+pre —
+root bulla 中世紀拉丁文「蓋印文件」
+suf —
+ety 「帳單、法案」來自中世紀拉丁文 bulla（封印文件，同源 bulletin）；「鳥嘴」來自古英文 bile，是不同的字。
+mem pay the bill＝付帳；Can I have the bill?＝買單；pass a bill＝通過法案。
+col pay the bill | 付帳
+col phone bill | 電話費
+col pass a bill | 通過法案
+syn check; invoice
+ant —
+ex Can we have the {bill}, please? | 麻煩買單。 | 日常：餐廳
+ex The new housing {bill} passed parliament today. | 新的住房法案今天在國會通過了。 | 新聞：政策
+
+@ billion
+deck v7-2
+pos n.
+uk ˈbɪljən
+us ˈbɪljən
+zh 十億
+en the number 1,000,000,000
+pre bi- | 二
+root -llion（仿 million）
+suf —
+ety 十七世紀法文 billion，bi-（二）仿 million 造出，原指「百萬的平方」；現在英美澳都指十億。
+mem a billion dollars＝十億元；billions of＝數以十億計的。
+col a billion dollars | 十億元
+col billions of | 數十億
+col one in a billion | 萬中選一
+syn —
+ant —
+ex Tourism brings {billions} of dollars to Queensland. | 觀光為昆士蘭帶來數十億元。 | 新聞：經濟
+ex There are about eight {billion} people in the world. | 世界上大約有八十億人。 | 日常：知識
+
+@ birth
+deck v7-2
+pos n.
+uk bɜːθ
+us bɜːrθ
+zh 出生；起源
+en the time when a baby comes out of its mother's body; the beginning of something
+pre —
+root —
+suf —
+ety 來自古北歐語 byrð，和 bear（生、承受）同一字根。
+mem give birth to＝生下；date of birth＝出生日期；birth certificate＝出生證明。
+col give birth | 生產
+col date of birth | 出生日期
+col birth certificate | 出生證明
+syn delivery; beginning
+ant death
+ex Please write your date of {birth} here. | 請在這裡寫出生日期。 | 澳洲：填表
+ex She gave {birth} to twins last week. | 她上週生了雙胞胎。 | 日常：消息
+
+@ biscuit
+deck v7-2
+pos n.
+uk ˈbɪskɪt
+us ˈbɪskɪt
+zh （英澳）餅乾；（美）司康麵包
+en (UK/Australia) a small flat dry cake; (US) a soft bread roll
+pre bis- | 拉丁文「兩次」
+root cuit 法文「烤過的」
+suf —
+ety 經古法文 bescuit 來自拉丁文 bis coctus（烤兩次的）。美國的 cookie 在澳洲叫 biscuit，口語 bikkie。
+mem a packet of biscuits＝一包餅乾；Anzac biscuits＝澳紐軍團餅乾。
+col a packet of biscuits | 一包餅乾
+col Anzac biscuits | 澳紐餅乾
+col tea and biscuits | 茶和餅乾
+syn cookie
+ant —
+ex Would you like a cup of tea and a {biscuit}? | 要不要來杯茶配餅乾？ | 澳洲：作客
+ex Tim Tams are Australia's favourite {biscuits}. | Tim Tam 是澳洲人最愛的餅乾。 | 澳洲：零食
+
+@ bit
+deck v7-2
+pos n.
+uk bɪt
+us bɪt
+zh 一點點；一小塊
+en a small piece or amount
+pre —
+root —
+suf —
+ety 古英文 bita（咬下的一口），和 bite 同源。a bit＝有點；電腦的 bit 是 binary digit 的縮寫，不同字。
+mem a bit tired＝有點累；a bit of＝一點點；bit by bit＝一點一點地。
+col a bit | 有點
+col a bit of | 一點
+col bit by bit | 慢慢地
+syn piece; little
+ant lot
+ex I'm a {bit} tired after the night shift. | 上完夜班我有點累。 | 工作：排班
+ex My English is getting better {bit} by bit. | 我的英文一點一點進步。 | 學習：英文
+
+@ blame
+deck v7-2
+pos v./n.
+uk bleɪm
+us bleɪm
+zh 責怪；責任
+en to say someone is responsible for something bad; responsibility for something bad
+pre —
+root blasphemare 拉丁文「褻瀆」
+suf —
+ety 經古法文 blasmer 來自通俗拉丁文 blastemare，源自 blasphemare（說壞話，同源 blasphemy）。
+mem blame someone for＝為……怪某人；take the blame＝承擔責任；I don't blame you.＝難怪你。
+col blame for | 怪……
+col take the blame | 承擔責任
+col I don't blame you | 不怪你
+syn accuse
+ant praise
+ex Don't {blame} me—I didn't eat your yoghurt! | 別怪我，我沒吃你的優格！ | 澳洲：分租
+ex "I quit that job." "I don't {blame} you." | 「我辭了那份工作。」「難怪你。」 | 工作：聊天
+
+@ blank
+deck v7-2
+pos adj./n.
+uk blæŋk
+us blæŋk
+zh 空白的；茫然的；空格
+en with nothing written on it; showing no understanding; an empty space
+pre —
+root blanc 古法文「白色」
+suf —
+ety 經古法文 blanc（白色、空白）來自日耳曼語，同源 blanket、bleach。
+mem fill in the blanks＝填空；my mind went blank＝腦袋一片空白；blank page＝白紙。
+col fill in the blanks | 填空
+col go blank | 腦袋空白
+col blank look | 茫然的表情
+syn empty
+ant full
+ex My mind went {blank} in the interview. | 面試時我腦袋一片空白。 | 工作：面試
+ex Leave this box {blank} if you don't have a middle name. | 沒有中間名的話這格空著。 | 澳洲：填表
+
+@ blanket
+deck v7-2
+pos n.
+uk ˈblæŋkɪt
+us ˈblæŋkɪt
+zh 毯子
+en a thick cover used to keep you warm in bed
+pre —
+root blanc 古法文「白色」
+suf -et（小）
+ety 古法文 blanquette（白色毛料），blanc 加小字尾；原指沒染色的白毛布。
+mem wet blanket＝掃興的人；picnic blanket＝野餐墊；electric blanket＝電毯。
+col electric blanket | 電毯
+col picnic blanket | 野餐墊
+col wet blanket | 掃興鬼
+syn cover; rug
+ant —
+ex Bring an extra {blanket}—the desert gets freezing at night. | 多帶一條毯子，沙漠晚上會冷到結冰。 | 旅遊：內陸
+ex Don't be such a wet {blanket}—come to the party! | 別那麼掃興，來參加派對嘛！ | 日常：朋友
+
+@ blood
+deck v7-2
+pos n.
+uk blʌd
+us blʌd
+zh 血；血統
+en the red liquid that flows through your body; family background
+pre —
+root —
+suf —
+ety 古英文 blōd，本土日耳曼字。in cold blood＝冷血地；blood test＝驗血。
+mem blood test＝驗血；give blood＝捐血；in your blood＝天生的。
+col blood test | 驗血
+col give blood | 捐血
+col blood pressure | 血壓
+syn —
+ant —
+ex The doctor wants me to do a {blood} test. | 醫生要我去驗血。 | 健康：看醫生
+ex You can give {blood} at the Red Cross Lifeblood centre. | 你可以去紅十字會捐血中心捐血。 | 澳洲：生活
+
+@ board
+deck v7-2
+pos n./v.
+uk bɔːd
+us bɔːrd
+zh 木板；董事會；伙食；登（機、船）
+en a flat piece of wood; a group that controls a company; meals provided; to get on a plane, ship or train
+pre —
+root —
+suf —
+ety 古英文 bord（木板、桌子、船邊），「桌子」→「伙食」「開會的人」；「船邊」→ on board 登船。
+mem board a plane＝登機；room and board＝食宿；on board＝在船上、加入。
+col board a plane | 登機
+col room and board | 供食宿
+col on board | 在機上
+syn plank; committee
+ant —
+ex We'll start {boarding} in ten minutes. | 我們十分鐘後開始登機。 | 旅遊：機場
+ex The job includes free room and {board}. | 這份工作包吃住。 | 澳洲：農場打工
+
+@ boil
+deck v7-2
+pos v./n.
+uk bɔɪl
+us bɔɪl
+zh 煮沸；沸騰
+en to heat liquid until it bubbles; to cook in boiling water
+pre —
+root bulla 拉丁文「泡泡」
+suf —
+ety 經古法文 boillir 來自拉丁文 bullire（冒泡），源自 bulla（泡泡）。
+mem boil the kettle＝燒開水；bring to the boil＝煮滾；boiled eggs＝水煮蛋。
+col boil the kettle | 燒水
+col bring to the boil | 煮滾
+col hard-boiled egg | 全熟蛋
+syn simmer
+ant freeze
+ex I'll {boil} the kettle—tea or coffee? | 我去燒水，要茶還是咖啡？ | 澳洲：作客
+ex {Boil} the pasta for ten minutes. | 義大利麵煮十分鐘。 | 日常：煮飯
+
+@ bone
+deck v7-2
+pos n.
+uk bəʊn
+us boʊn
+zh 骨頭
+en one of the hard parts inside your body that form your skeleton
+pre —
+root —
+suf —
+ety 古英文 bān，本土日耳曼字。bone dry＝乾透；a bone to pick＝有帳要算。
+mem break a bone＝骨折；bone dry＝乾透了；have a bone to pick with＝要跟……算帳。
+col break a bone | 骨折
+col bone dry | 乾透
+col a bone to pick | 有帳要算
+syn —
+ant —
+ex He broke a {bone} in his wrist falling off his bike. | 他騎腳踏車摔斷了手腕的骨頭。 | 健康：受傷
+ex The creek is {bone} dry in summer. | 夏天小溪乾得一滴水也沒有。 | 澳洲：內陸
+
+@ bookstore
+deck v7-2
+pos n.
+uk ˈbʊkstɔː
+us ˈbʊkstɔːr
+zh 書店
+en a shop that sells books
+pre —
+root book＋store
+suf —
+ety 複合字：book 加 store（店），美式；英澳多說 bookshop。
+mem second-hand bookstore＝二手書店；online bookstore＝網路書店。
+col second-hand bookstore | 二手書店
+col online bookstore | 網路書店
+col university bookstore | 大學書店
+syn bookshop
+ant —
+ex There's a great second-hand {bookstore} near the market. | 市場附近有一家很棒的二手書店。 | 日常：購物
+ex I bought a phrasebook at the airport {bookstore}. | 我在機場書店買了一本會話手冊。 | 旅遊：機場
+
+@ border
+deck v7-2
+pos n./v.
+uk ˈbɔːdə
+us ˈbɔːrdər
+zh 邊界；邊緣；和……接壤
+en the line between two countries or areas; an edge; to be next to
+pre —
+root bord 古法文「邊」
+suf —
+ety 經古法文 bordure 來自法蘭克語 bord（邊緣），同源 board（船邊）。澳洲各州之間也說 state border。
+mem cross the border＝越過邊界；border control＝邊境管制；state border＝州界。
+col cross the border | 越過邊界
+col border control | 邊境管制
+col state border | 州界
+syn boundary; edge
+ant —
+ex We crossed the {border} into New South Wales. | 我們越過州界進入新南威爾斯。 | 旅遊：自駕
+ex Some states have fruit-fly {border} checks. | 有些州的州界有果蠅檢查。 | 澳洲：自駕
+
+@ bother
+deck v7-2
+pos v./n.
+uk ˈbɒðə
+us ˈbɑːðər
+zh 打擾；費心；麻煩
+en to annoy or worry someone; to make the effort to do something; trouble
+pre —
+root —
+suf —
+ety 十八世紀愛爾蘭英語，可能來自愛爾蘭語 bodhar（耳聾、煩人），來源不確定。
+mem Sorry to bother you＝抱歉打擾；don't bother＝不用麻煩了；can't be bothered＝懶得。
+col sorry to bother you | 抱歉打擾
+col don't bother | 不用了
+col can't be bothered | 懶得做
+syn disturb; trouble
+ant —
+ex Sorry to {bother} you, but is this seat taken? | 抱歉打擾，這個位子有人坐嗎？ | 日常：禮貌
+ex I can't be {bothered} cooking tonight—let's get takeaway. | 今晚懶得煮，叫外帶吧。 | 日常：在家
+
+@ brain
+deck v7-2
+pos n.
+uk breɪn
+us breɪn
+zh 腦；頭腦
+en the organ in your head that controls thinking and feeling; intelligence
+pre —
+root —
+suf —
+ety 古英文 brægen，本土日耳曼字。brainstorm＝腦力激盪；pick someone's brain＝請教某人。
+mem use your brain＝動動腦；brain drain＝人才外流；pick someone's brain＝請教。
+col use your brain | 動動腦
+col brain drain | 人才外流
+col pick your brain | 向你請教
+syn mind
+ant —
+ex Can I pick your {brain} about finding farm work? | 可以請教你怎麼找農場工作嗎？ | 澳洲：打聽
+ex My {brain} is fried after that exam. | 考完試我腦袋都燒焦了。 | 學習：考試
+
+@ branch
+deck v7-2
+pos n./v.
+uk brɑːntʃ
+us bræntʃ
+zh 樹枝；分店；分支
+en part of a tree that grows from the trunk; one office of a company; to divide
+pre —
+root branca 拉丁文「爪子」
+suf —
+ety 經古法文 branche 來自晚期拉丁文 branca（爪子），樹枝像爪子；branch out＝擴展。
+mem bank branch＝銀行分行；branch out＝拓展；olive branch＝和解的表示。
+col bank branch | 分行
+col branch out | 拓展
+col fallen branch | 掉下來的樹枝
+syn bough; office
+ant —
+ex Which {branch} is closest to my hostel? | 離我住的青旅最近的分行是哪一家？ | 澳洲：銀行
+ex Watch out for falling {branches} in the wind. | 颳風時小心掉落的樹枝。 | 澳洲：天氣
+
+@ brand
+deck v7-2
+pos n./v.
+uk brænd
+us brænd
+zh 品牌；烙印；給……貼標籤
+en a product name made by a particular company; a mark burned on an animal; to label negatively
+pre —
+root —
+suf —
+ety 古英文 brand（火焰、燒），用烙鐵在牲畜身上燒記號→商標→品牌。
+mem brand new＝全新的；brand name＝品牌名；home brand＝超市自有品牌。
+col brand new | 全新
+col brand name | 品牌名
+col home brand | 自有品牌
+syn make; label
+ant —
+ex Buy the home {brand}—it's half the price. | 買超市自有品牌，便宜一半。 | 澳洲：超市
+ex My phone is {brand} new. | 我的手機是全新的。 | 日常：購物
+
+@ brief
+deck v7-2
+pos adj./n./v.
+uk briːf
+us briːf
+zh 簡短的；簡報；向……簡報
+en lasting a short time; using few words; to give someone instructions
+pre —
+root brevis 拉丁文「短」
+suf —
+ety 經古法文 bref 來自拉丁文 brevis（短，同源 abbreviate、brevity）。
+mem in brief＝簡單說；a brief chat＝簡短聊聊；brief someone on＝向某人說明。
+col brief chat | 簡短聊天
+col in brief | 簡言之
+col brief the team | 向團隊簡報
+syn short; concise
+ant long
+ex Can we have a {brief} chat before your shift? | 你上班前可以簡單聊一下嗎？ | 工作：主管
+ex The manager {briefed} us on the safety rules. | 經理向我們說明了安全規定。 | 工作：訓練
+
+@ brilliant
+deck v7-2
+pos adj.
+uk ˈbrɪliənt
+us ˈbrɪliənt
+zh 聰明的；燦爛的；（英澳口語）太好了
+en very intelligent; very bright; (UK/Australia) excellent
+pre —
+root brill 義大利文 brillare「閃亮」
+suf -ant
+ety 經法文 brillant 來自義大利文 brillare（閃亮），可能源自 beryl（綠寶石）。英澳口語 Brilliant!＝太讚了。
+mem a brilliant idea＝好主意；brilliant sunshine＝燦爛陽光；Brilliant!＝太好了！
+col brilliant idea | 好主意
+col brilliant sunshine | 燦爛的陽光
+col absolutely brilliant | 好極了
+syn clever; excellent
+ant dull
+ex "I fixed the sink." "{Brilliant}, thanks!" | 「我修好水槽了。」「太好了，謝謝！」 | 澳洲：分租
+ex That's a {brilliant} idea! | 這主意太棒了！ | 日常：朋友
+
+@ broad
+deck v7-2
+pos adj.
+uk brɔːd
+us brɔːd
+zh 寬的；廣泛的；（口音）濃的
+en wide; including many different things; (of an accent) strong
+pre —
+root —
+suf —
+ety 古英文 brād，本土日耳曼字；名詞 breadth、動詞 broaden。in broad daylight＝光天化日。
+mem broad accent＝濃重口音；broad range＝範圍廣；in broad daylight＝光天化日之下。
+col broad accent | 很重的口音
+col broad range | 範圍很廣
+col broad shoulders | 寬肩
+syn wide; general
+ant narrow
+ex He has a {broad} Aussie accent. | 他有很重的澳洲口音。 | 澳洲：口音
+ex The course covers a {broad} range of topics. | 這門課的主題很廣。 | 學習：課程
+
+@ better
+deck v7-2
+pos adj./adv./v.
+uk ˈbetə
+us ˈbetər
+zh 較好的；更好地；改善
+en of a higher standard; good 和 well 的比較級; to improve
+pre —
+root —
+suf —
+ety 古英文 betera，本土日耳曼字，是 good 的比較級（不規則）。had better＝最好。
+mem get better＝好轉；had better＝最好……；better off＝境況較好。
+col get better | 變好
+col had better | 最好
+col better off | 過得比較好
+syn improved
+ant worse
+ex I hope you feel {better} soon. | 希望你早日康復。 | 健康：問候
+ex You'd {better} leave now or you'll miss the bus. | 你最好現在就走，不然會趕不上公車。 | 日常：提醒
