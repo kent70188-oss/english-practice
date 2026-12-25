@@ -13,7 +13,8 @@ const SOFT = { files: 800, bytes: 30e6 };
 let touched = 0;
 for (const t of ['touchstart', 'touchmove', 'scroll', 'keydown']) addEventListener(t, () => (touched = Date.now()), { capture: true, passive: true });
 // 正在看文章、播放音檔影片、切到背景、手指剛動過：都先不要下載（2026-12-25 又回報看書時閃退）
-const busyUser = () => document.hidden || Date.now() - touched < 2500 || !!$('#view-read:not(.hidden) .rd-art') || [...document.querySelectorAll('audio, video')].some((m) => !m.paused);
+const using = () => !!$('#view-read:not(.hidden) .rd-art') || [...document.querySelectorAll('audio, video')].some((m) => !m.paused);
+const busyUser = () => document.hidden || Date.now() - touched < 2500 || using();
 const calm = async () => { while (!job.stop && busyUser()) await new Promise((r) => setTimeout(r, 1500)); };
 
 let manifest = null;
@@ -100,11 +101,13 @@ async function downloadPack(p, { quiet = false, refresh = false, soft = null } =
   Object.assign(job, { pack: p.id, stop: false, done: p.files.length - todo.length, total: p.files.length, fail: 0 });
   navigator.storage?.persist?.().catch(() => {});
   render();
-  let i = 0;
+  let i = 0, bad = 0;
   const seen = await caches.open('ep-data');
   const worker = async () => {
     while (i < todo.length && !job.stop) {
       if (soft) { await calm(); if (job.stop || soft.files <= 0 || soft.bytes <= 0) return; }
+      if (!soft) while (!job.stop && using()) await new Promise((r) => setTimeout(r, 1500)); // 自己按的下載：看文章、播放時也先停，看完接著抓
+      if (job.stop || i >= todo.length) return;
       const f = todo[i++];
       try {
         if (!(f in have) && !refresh && (await already(c, seen, f, want.get(f)))) { have[f] = want.get(f) ?? 0; if (++job.done % 20 === 0) progress(); if (job.done % 200 === 0) await savePack(p, have); continue; }
@@ -113,9 +116,10 @@ async function downloadPack(p, { quiet = false, refresh = false, soft = null } =
         if (!res.ok) throw new Error(res.status);
         await c.put(dataUrl(f), res);
         await seen.delete(dataUrl(f));
-        have[f] = want.get(f) ?? 0;
+        have[f] = want.get(f) ?? 0; bad = 0;
       } catch (e) {
         job.fail++;
+        if (++bad >= 12) job.stop = job.broke = true; // 網路斷了：不要把剩下幾萬個都試一遍
         if (e?.name === 'QuotaExceededError') (job.stop = true), (job.full = true);
       }
       job.done++;
@@ -173,16 +177,20 @@ async function render() {
 
 let allRun = false;
 async function downloadAll() {
-  allRun = true; job.stop = false;
+  allRun = true; job.stop = job.broke = false;
   let fail = 0;
   try {
+    const tag = await tagNow();
+    manifest = null; await loadManifest(); // 按的時候拿最新的清單
     await ready(manifest);
     for (const p of manifest.packs) {
       if (job.stop) break;
       await downloadPack(p, { quiet: true });
       fail += job.fail || 0;
     }
+    if (!job.stop) await markAll(manifest, tag);
   } finally { allRun = false; await render(); }
+  if (job.broke) return (job.broke = false), alert('網路斷了，先停在這裡。已經下載的都留著，網路恢復後再按「繼續全部下載」就會接著抓。');
   if (!job.stop && fail) alert(`有 ${fail} 個檔案沒下載成功，可以再按一次「繼續全部下載」補齊。`);
 }
 async function removeAll() {
@@ -192,6 +200,7 @@ async function removeAll() {
     for (let i = 0; i < p.files.length; i += 40) await Promise.all(p.files.slice(i, i + 40).map((f) => c.delete(dataUrl(f))));
     await savePack(p, {});
   }
+  await saveNote(note('_all'), '');
   render();
 }
 document.addEventListener('click', async (e) => {
@@ -214,12 +223,19 @@ function autoOn() {
 }
 // 這 24 小時內下載時閃退過：先不要自動下載（自己按「下載」還是可以）
 const hurt = () => { try { return !window.EP_OFF_WAIT && JSON.parse(localStorage.getItem('run-crash') || '[]').some((x) => x.off && Date.now() - x.t < 864e5); } catch { return false; } };
+// 全部下載好以後，記住那時的清單編號（ETag）；下次打開編號一樣就代表什麼都沒變，連清單都不用讀
+const tagNow = async () => { const r = await fetch('data/offline.json', { method: 'HEAD', cache: 'no-cache' }).catch(() => null); return (r?.ok && r.headers.get('etag')?.replace(/^W\//, '')) || ''; };
+const markAll = async (m, tag) => { if (tag && m.packs.every((p) => (counts[p.id] || 0) >= p.files.length)) await saveNote(note('_all'), tag); };
 async function autoSync() {
   if (hurt()) return;
   const net = navigator.connection; // iPhone 沒有這個資訊，照設定的開關
   if (auto.running || auto.off || !autoOn() || navigator.onLine === false || net?.saveData || net?.type === 'cellular') return;
   auto.running = true;
   try {
+    let at = 0;
+    try { at = Number(localStorage.getItem('ep-off-core-at')) || 0; } catch {}
+    const tag = await tagNow();
+    if (tag && Date.now() - at < 12 * 3600e3 && (await readNote(note('_all'))) === tag) return void (auto.running = false);
     manifest = null; // 每次打開都拿最新的清單
     const m = await loadManifest();
     await calm();
@@ -238,6 +254,7 @@ async function autoSync() {
       if (ok === false) break; // 被按了「停止」
       if (refresh) try { localStorage.setItem('ep-off-core-at', String(Date.now())); } catch {}
     }
+    await markAll(m, tag);
   } catch {}
   auto.running = false;
 }
