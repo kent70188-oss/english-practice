@@ -1138,3 +1138,30 @@ TIP: 看到同事很忙，說一句 Shall I give you a hand?（要不要我幫�
 Q: 「要不要我幫你拿？」 || *Shall I carry it for you? || Shall I carrying it for you? || Let's I carry it for you? || Shall I＋原形動詞。
 Q: 「我們走吧」 || *Let's go. || Let's going. || Let's to go. || Let's＋原形動詞。
 Q: 「我們別遲到了」 || *Let's not be late. || Let's don't be late. || Don't let's late. || 否定用 Let's not。
+
+=== past-perfect|過去完成式 had + 過去分詞：比過去更早的事|⏪|初中級
+講過去的事時，如果要說「在那之前就已經發生」的事，就用過去完成式 had + 過去分詞。它幫聽的人分清楚兩件過去的事哪一件先發生。
+
+## had + 過去分詞
+> When I got to the station, the train had already left. || 我到車站的時候，火車已經開走了。
+先發生的（火車開走）用 had left；後發生的（我到車站）用一般過去式 got。
+
+## 常和 already、before、never、by the time 一起用
+> I had never seen a kangaroo before I came to Australia. || 我來澳洲以前從沒看過袋鼠。
+> By the time we arrived, the shop had closed. || 我們到的時候，店已經關了。
+by the time＝到……的時候；後面接一般過去式，主要句子用過去完成式。
+
+## 不一定要用
+> I finished work and then I went home. || 我下班後就回家了。
+事情照順序說，或已經用 before、after 說清楚先後時，用一般過去式就可以，不一定要 had。
+
+## 縮寫 'd
+> I'd forgotten my wallet, so I couldn't pay. || 我忘了帶錢包，所以沒辦法付錢。
+口語常把 had 縮成 'd；注意 I'd 也可能是 I would，要看後面接過去分詞還是原形動詞。
+
+!: I'd 有兩個意思：I'd gone＝I had gone（過去完成式），I'd go＝I would go（會去）。聽到 I'd 時，看後面的動詞形式就分得出來。
+
+TIP: 說經驗時可以練習：I'd never tried Vegemite before I moved here.（搬來以前我從沒吃過維吉麥。）
+Q: 「我到的時候，他已經走了。」 || *When I arrived, he had left. || When I had arrived, he leaves. || When I arrive, he had left. || 先發生的「走了」用 had left。
+Q: I'd gone home. 的 I'd 是？ || *I had || I would || I did || 後面接過去分詞 gone，所以是 had。
+Q: 「到我們抵達的時候，店已經關了。」 || *By the time we arrived, the shop had closed. || By the time we had arrive, the shop closed. || By the time we arrive, the shop has closed. || by the time + 一般過去式，主要句子用過去完成式。

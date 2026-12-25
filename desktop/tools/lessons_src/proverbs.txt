@@ -1000,3 +1000,41 @@ TIP: 朋友問你週末要做什麼，還沒決定就說 Let's play it by ear. �
 Q: 「到時候再看吧」 || *Let's play it by ear. || Let's play it by eye. || Let's listen it by ear. || play it by ear＝見機行事。
 Q: Her name rings a bell. 是什麼意思？ || *她的名字有點耳熟 || 她在按門鈴 || 她的名字很響亮 || ring a bell＝好像有印象。
 Q: 「我只好去面對後果」 || *I had to face the music. || I had to face the song. || I had to listen the music. || face the music＝承擔後果。
+
+=== tree-idioms|從樹木和森林來的慣用語|🌳|初中級
+樹、樹葉、樹叢在英文裡變成很多日常說法。有些來自打獵，有些來自園藝或書本，在澳洲叢林健行時聽到會特別有畫面。
+
+## beat around the bush
+意思是說話拐彎抹角、不講重點。來自以前打獵：幫手會敲打樹叢把鳥趕出來，獵人才射，打樹叢只是前置動作；十五世紀的英文就有 beat the bush 的說法。英式也說 beat about the bush。中文可以對照「拐彎抹角」「兜圈子」。
+> Stop beating around the bush—did I get the job or not? || 別拐彎抹角了，我到底有沒有錄取？
+
+## bark up the wrong tree
+意思是找錯對象、搞錯方向。來自十九世紀美國的打獵：獵犬以為獵物爬上了某棵樹，對著樹一直叫，其實獵物早就跑了。中文可以對照「找錯人了」「搞錯方向」。
+> If you think I ate your yoghurt, you're barking up the wrong tree. || 如果你以為是我吃了你的優格，那你找錯人了。
+
+## turn over a new leaf
+意思是改過自新、重新開始。leaf 在這裡是書頁，翻到新的一頁、從乾淨的地方重新寫起；十六世紀就有這個說法。中文可以對照「改過自新」「重新做人」。
+> After failing the test, I turned over a new leaf and studied every day. || 考試沒過以後，我痛改前非，每天讀書。
+
+## can't see the wood for the trees
+意思是只看細節、看不到全局。十六世紀英國作家 John Heywood 的諺語集裡就有；美國多說 can't see the forest for the trees。中文可以對照「見樹不見林」。
+> You're worrying about every word—you can't see the wood for the trees. || 你每個字都在擔心，見樹不見林了。
+
+## the apple doesn't fall far from the tree
+意思是孩子像父母。英文在十九世紀開始常見，德文等歐洲語言也有很像的諺語，最早來源說法不一。中文可以對照「有其父必有其子」「龍生龍，鳳生鳳」。
+> His dad was a chef, and now he's one too. The apple doesn't fall far from the tree. || 他爸爸是廚師，他現在也是，真是有其父必有其子。
+
+## nip it in the bud
+意思是在問題剛開始時就處理掉。來自園藝：在花苞（bud）還沒開時就把它掐掉，它就長不出來；十六世紀就有這個比喻。中文可以對照「防微杜漸」「扼殺在搖籃裡」。
+> If the noise keeps bothering you, talk to your housemate now and nip it in the bud. || 噪音一直吵到你的話，現在就跟室友講，及早處理。
+
+## out of the woods
+意思是脫離危險或難關。在森林裡迷路很危險，走出森林才算安全；來源很早，確切出處說法不一。常說 not out of the woods yet（還沒完全脫離險境）。中文可以對照「脫離險境」。
+> The doctor says he's doing better, but he's not out of the woods yet. || 醫生說他好一點了，但還沒完全脫離危險。
+
+!: the apple doesn't fall far from the tree 可以是稱讚，也可以是批評（「跟他爸一樣糟」），要看語氣，說別人家人時要小心。bark up the wrong tree 是說對方錯了，語氣有點不客氣，對長輩或上司不要用。
+
+TIP: 去叢林健行（bushwalk）時，可以開玩笑說 Let's not beat around the bush—which way is the track?（別拐彎抹角了，步道是哪一條？）
+Q: 「別拐彎抹角了」 || *Stop beating around the bush. || Stop barking at the bush. || Stop turning the bush. || beat around the bush＝拐彎抹角。
+Q: 「見樹不見林」英文是？ || *can't see the wood for the trees || can't see the tree for the leaves || can't see the bush for the wood || 英式說 wood，美式說 forest。
+Q: 「改過自新」可以說？ || *turn over a new leaf || turn over a new tree || nip a new leaf || leaf 在這裡是書頁。

@@ -136,7 +136,7 @@ async function getJSON(path, fallback, get = fetch) {
 }
 // 考卷 PDF 2026-12-25 起搬到音檔倉庫（主倉庫網站快滿）：先讀 data/，沒有再讀那邊（剛抓到的新考卷還在 data/）
 const getBytes = async (path) => {
-  for (const base of path.startsWith('papers/') ? [DATA, MEDIA] : [DATA]) {
+  for (const base of path.startsWith('papers/') ? [MEDIA, DATA] : [DATA]) {
     const r = await fetch(base + path).catch(() => null);
     if (r?.ok) return new Uint8Array(await r.arrayBuffer());
   }

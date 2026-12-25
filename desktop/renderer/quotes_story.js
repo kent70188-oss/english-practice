@@ -691,6 +691,24 @@ export const STORIES = {
     ['Instead of glorious heroes, he showed soldiers who were afraid, proud and very human.', '他寫的不是光榮的英雄，而是會害怕、愛面子、非常有人性的士兵。'],
     ['At the end of the May sketch he says the only hero of his story is the truth.', '在〈五月〉那篇的結尾，他說故事唯一的主角就是真實。'],
   ] },
+  'When a man is tired of London': { book: 'life-johnson', s: [
+    ['Samuel Johnson wrote one of the first great English dictionaries, published in 1755.', '約翰生編了最早的偉大英語詞典之一，1755 年出版。'],
+    ['His young Scottish friend James Boswell followed him for years and wrote down what he said.', '他年輕的蘇格蘭朋友包斯威爾跟了他好幾年，把他說的話都記下來。'],
+    ['In 1777 Boswell wondered if living in London might become boring.', '1777 年，包斯威爾想知道住在倫敦久了會不會膩。'],
+    ['Johnson said no thinking person ever wants to leave London, because it has everything life can offer.', '約翰生說，有頭腦的人都不想離開倫敦，因為人生能有的這裡都有。'],
+  ] },
+  'What do we live for, if it is not': { book: 'middlemarch', s: [
+    ['George Eliot was the pen name of Mary Ann Evans, one of the greatest English novelists.', 'George Eliot 是 Mary Ann Evans 的筆名，她是最偉大的英國小說家之一。'],
+    ['Middlemarch follows the lives of people in a small English town around 1830.', '《米德鎮的春天》寫的是 1830 年前後一個英國小鎮裡的人。'],
+    ['When the young doctor Lydgate is caught in a scandal, most of the town turns against him.', '年輕醫生利德蓋特捲入醜聞，鎮上大多數人都跟他翻臉。'],
+    ['Dorothea decides to help him anyway, and this question is her reason.', '多蘿西婭還是決定幫他，這個問題就是她的理由。'],
+  ] },
+  'The History of the world is but the Biography': { book: 'heroes-hero-worship', s: [
+    ['Thomas Carlyle was a Scottish writer who gave six popular lectures in London in 1840.', '卡萊爾是蘇格蘭作家，1840 年在倫敦講了六場很受歡迎的演講。'],
+    ['Each lecture was about a kind of hero: a god, a prophet, a poet, a priest, a writer and a king.', '每一場講一種英雄：神、先知、詩人、教士、文人和君王。'],
+    ['He believed that great individuals shape history more than anything else.', '他相信塑造歷史的，最主要是偉大的個人。'],
+    ['Many later thinkers disagreed and said society and ordinary people matter just as much.', '後來很多思想家不同意，說社會和普通人一樣重要。'],
+  ] },
   'The chess-board is the world': { book: 'lay-sermons', s: [
     ['Thomas Henry Huxley was a biologist famous for defending Darwin, so people called him "Darwin\'s Bulldog".', '赫胥黎是生物學家，因為大力為達爾文辯護，被稱為「達爾文的鬥牛犬」。'],
     ['In 1868 he gave a talk at a college for working men in South London.', '1868 年，他在倫敦南區一所工人學院演講。'],

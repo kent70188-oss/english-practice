@@ -782,3 +782,19 @@ O: You can upload it through the app, and we'll reissue the bill within five bus
 R: *Great. And will the due date change too? || 太好了。那繳費期限也會跟著改嗎？ || Five days is too long. || OK whatever. || 重新開帳單時順便確認 due date，才不會因為逾期被收滯納金。
 O: Yes, the new bill will have a new due date. Is there anything else? || 會的，新帳單會有新的繳費期限。還有其他問題嗎？
 R: *No, that's everything. Thanks so much for your help, Megan. || 沒有了，就這樣。非常謝謝你的幫忙，Megan。 || No. Bye. || You should check better next time. || 最後叫對方名字道謝，結束得很有禮貌。
+
+=== laundromat|在自助洗衣店|🧺|洗衣店老闆 Linda
+你住的分租房洗衣機壞了，你拿一袋衣服到附近的自助洗衣店（laundromat）。
+
+O: Morning! First time here? || 早安！第一次來嗎？
+R: *Yes, it is. Could you show me how the machines work? || 對，第一次。可以教我怎麼用這些機器嗎？ || Yes. Wash my clothes. || Machine, how? || 先回答，再禮貌地請對方教你；直接叫老闆幫你洗、或只丟兩個字都不太好。
+O: Sure. The big ones are for heavy loads. Small ones are four dollars. || 當然。大台的是洗大量衣服用的，小台的四元。
+R: *I've only got one load, so a small one should be fine. || 我只有一批衣服，小台的應該就夠了。 || I have one load money. || Big is four dollars? || load＝一次洗的量；說明自己衣服多少，再選機器，對方就聽得懂。
+O: You can pay with coins or tap your card here. || 你可以投硬幣，也可以在這裡感應刷卡。
+R: *Great, I'll tap my card. Do I need to bring my own detergent? || 太好了，我刷卡。我需要自己帶洗衣精嗎？ || I tap you. || Card is here, yes no? || tap your card＝感應刷卡；順便問洗衣精，避免開始洗才發現沒有。
+O: No, it's added automatically. The wash takes about thirty minutes. || 不用，機器會自動加。洗一次大約三十分鐘。
+R: *Perfect. Is it OK to wash dark and light colours together? || 太好了。深色和淺色衣服可以一起洗嗎？ || Thirty minutes is long, no. || I wait here forever. || 問清楚洗法比抱怨時間有用；colour 是澳洲拼法。
+O: I'd use cold water, or the colours might run. || 我會用冷水，不然可能會掉色。
+R: *Good tip, thanks. How long does the dryer take? || 好建議，謝謝。烘衣機要多久？ || Colours run where? || I don't like water. || 道謝後接著問下一步；colours run＝掉色染到別的衣服，不是顏色在跑。
+O: About forty minutes for a full load. Two dollars for every ten minutes. || 滿滿一批大約四十分鐘，每十分鐘兩元。
+R: *Thanks for your help. I'll come back when it's done. || 謝謝你的幫忙，我洗好再回來。 || OK bye forever. || Give me free dryer. || 結束對話時道謝，說明自己會回來拿，很自然。

@@ -253,3 +253,13 @@ ex Many shoppers {held off} on buying a new TV until the Boxing Day sales. | 很
 s A survey found about one in three Australians plan to shop the Boxing Day sales. | 一項調查發現大約三分之一的澳洲人打算去逛 Boxing Day 特賣。
 s The average shopper expects to spend almost five hundred dollars. | 平均每個人預計花將近五百元。
 s TVs, laptops and whitegoods are often heavily discounted on Boxing Day. | 電視、筆電和大型家電在 Boxing Day 常常打很低的折扣。
+
+date 2026-12-25
+topic Kmart、Aldi 聖誕購物季遇到資安事件
+src Reuters（轉載於 The Star），2026-12-19
+exp has been contained | 已經被控制住
+note contain 除了「包含」，也常用在新聞裡的「控制住、不讓擴大」：contain a fire（控制火勢）、contain a breach（控制住入侵）、contain the outbreak（控制疫情）。被動式 has been contained 常出現在公司和政府的聲明裡，表示問題已經沒有再擴大，但不一定已經完全解決。
+ex The company says the unauthorised access {has been contained}. | 公司表示未經授權的存取已經被控制住了。
+s Kmart says a third-party platform it uses was accessed, exposing some customers' names and email addresses. | Kmart 表示它使用的一個第三方平台被入侵，部分客人的姓名和電子郵件外洩。
+s Aldi says its incident affected internal apps and supplier systems, not customer data. | Aldi 表示它的事件影響的是內部應用程式和供應商系統，不是客人資料。
+s Customers are being told to watch out for suspicious emails and texts. | 客人被提醒要小心可疑的電子郵件和簡訊。

@@ -14,6 +14,7 @@
 也可以「匯入 PDF」練習學校段考、模擬考。
 
 ## 下一版（尚未發布）
+- 12/25 13:30 例行：Podcast 加 au-rnhour（The Radio National Hour）、au-smallfarms（Big Shift For Small Farms）；衝刺加 au-rnbreakfast、au-pastoralpoddy、night-orgasmic、night-penisproject；修 5 個 Apple 搜尋找不到的節目（nat-witness、nat-inourtime 改 BBC 直接 RSS，nat-revisionist、nat-shorthistory、thinking 改 itunes:ID）。考卷 PDF 先讀音檔倉庫（已搬過去），不再先 404。
 - 離線資料全部下載好後記住清單編號（ETag），沒變就不讀清單也不比對；自己按的「全部下載」在看文章、播放時暫停，連續 12 個失敗就停下來。
 - 修正閃退：離線檔案改用每包一份的小清單記錄（`ep-off-meta` 的 `data/__have/<包>`），不再用 `caches.keys()` 清點五萬多個檔案；看文章、播放中、背景時不自動下載，下載時閃退過 24 小時內不自動下載，每次打開最多 800 個檔案或 30 MB。
 - 閱讀：書的頁面上方顯示「中文翻譯完成約幾 %（幾／幾章已翻完）」，中文原文書顯示英譯進度（使用者 12/25 同意的建議）。

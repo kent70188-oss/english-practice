@@ -1960,6 +1960,40 @@ SCENES = [
 🌗|tide|n.|潮汐
 🪨|rock fishing|n.|磯釣（在岩岸釣魚）
 """),
+    ("outback", "au", "內陸自駕（outback）", "🏜️", "開車去澳洲內陸、住公路休息站會用到的字", """
+🏜️|outback|n.|內陸荒原（澳洲人煙稀少的內陸）
+⛽|roadhouse|n.|公路休息站（加油、吃飯、住宿）
+🚛|road train|n.|公路列車（拖好幾節車廂的大卡車）
+🛣️|highway|n.|公路
+🗺️|map|n.|地圖
+📶|signal|n.|（手機）訊號
+🛰️|satellite phone|n.|衛星電話
+💧|water|n.|水
+🧴|sunscreen|n.|防曬乳
+🪰|fly|n.|蒼蠅
+🕸️|fly net|n.|防蠅頭網
+🌵|scrub|n.|灌木叢
+🔴|red dirt|n.|紅土
+🌪️|dust|n.|灰塵
+🦘|kangaroo|n.|袋鼠
+🐫|camel|n.|駱駝
+🐄|cattle station|n.|大型牧牛場
+🏞️|gorge|n.|峽谷
+🪨|rock|n.|岩石
+⭐|stars|n.|星星（夜空）
+🌅|sunset|n.|日落
+🔥|campfire|n.|營火
+🚙|four-wheel drive|n.|四輪驅動車
+🛞|spare tyre|n.|備胎
+🛢️|fuel|n.|燃料、油
+🌡️|heat|n.|炎熱
+🚧|dirt road|n.|泥土路
+🌊|flood|n.|洪水
+🔋|battery|n.|電池
+🧭|remote|adj.|偏遠的
+🏘️|town|n.|小鎮
+🧑‍🌾|local|n.|當地人
+"""),
     ("footy", "au", "看球賽（footy）", "🏉", "去球場看澳式足球、橄欖球、板球會用到的字", """
 🏉|footy|n.|足球賽（澳洲口語，多指澳式足球或橄欖球）
 🏟️|stadium|n.|體育場

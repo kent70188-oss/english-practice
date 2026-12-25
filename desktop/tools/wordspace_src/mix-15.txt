@@ -1,0 +1,319 @@
+@ peckish
+deck daily-talk
+pos adj.
+uk ˈpekɪʃ
+us ˈpekɪʃ
+zh （英澳口語）有點餓的
+en slightly hungry (informal, UK/Australia)
+pre —
+root peck | 啄
+suf -ish | 有點……
+ety peck（鳥啄東西）加 -ish（有點），十八世紀英國口語，像鳥想啄點東西吃一樣「有點想吃」。
+mem feel a bit peckish＝有點餓；peckish between meals＝兩餐之間嘴饞。
+col feeling peckish | 有點餓
+col a bit peckish | 有點想吃東西
+col get peckish | 開始餓了
+syn a bit hungry
+ant full
+ex I'm a bit {peckish}—shall we grab a sausage roll? | 我有點餓了，要不要去買個香腸捲？ | 澳洲：零食
+ex If you get {peckish} on the drive, there are snacks in the bag. | 開車時如果餓了，袋子裡有零食。 | 旅遊：自駕
+
+@ jaded
+deck daily-talk
+pos adj.
+uk ˈdʒeɪdɪd
+us ˈdʒeɪdɪd
+zh 厭倦的、提不起勁的
+en tired and bored, especially because you have done something too many times
+pre —
+root jade | 劣馬、疲憊的馬
+suf -ed | 形容詞
+ety 來自中古英語 jade（疲憊的老馬），來源不確定；跟玉石 jade（來自西班牙文 piedra de ijada）是不同的字。
+mem feel jaded＝覺得厭倦；a jaded traveller＝玩膩了的旅人。
+col feel jaded | 提不起勁
+col jaded by | 對……厭倦
+col jaded traveller | 玩膩的旅人
+syn weary; fed up
+ant enthusiastic
+ex After six months of fruit picking, I was feeling a bit {jaded}. | 摘了六個月水果，我有點提不起勁了。 | 澳洲：農場打工
+ex Even {jaded} locals stop to watch the sunset at Cable Beach. | 就連看膩的當地人也會停下來看凱布爾海灘的夕陽。 | 旅遊：海灘
+
+@ smitten
+deck daily-talk
+pos adj.
+uk ˈsmɪtn
+us ˈsmɪtn
+zh 迷上的、深深被吸引的
+en suddenly very much in love with someone or very attracted to something
+pre —
+root smite | 重擊
+suf -en | 過去分詞
+ety smite（重擊）的過去分詞：像被愛情「打中」。古英文 smītan，本土日耳曼字。
+mem be smitten with＝迷上了；completely smitten＝完全被迷住。
+col smitten with | 迷上
+col completely smitten | 完全著迷
+col smitten by | 被……吸引
+syn infatuated
+ant indifferent
+ex He's completely {smitten} with the girl from the bakery. | 他完全迷上了麵包店那個女生。 | 日常：朋友
+ex I was {smitten} with Hobart the moment I arrived. | 我一到荷巴特就愛上了這裡。 | 旅遊：城市
+
+@ miffed
+deck daily-talk
+pos adj.
+uk mɪft
+us mɪft
+zh （口語）有點不高興的
+en slightly annoyed or upset (informal)
+pre —
+root miff | 小小的不快
+suf -ed | 形容詞
+ety 來自十七世紀的 miff（一時不高興），可能模仿不滿的「哼」聲，來源不確定；比 angry 輕很多。
+mem a bit miffed＝有點不爽；miffed about＝為……不高興。
+col a bit miffed | 有點不爽
+col miffed about | 為……不高興
+col feel miffed | 覺得被冷落
+syn annoyed; put out
+ant pleased
+ex She was a bit {miffed} that nobody remembered her birthday. | 沒人記得她的生日，她有點不高興。 | 日常：朋友
+ex I was {miffed} when they gave my shift to someone else. | 他們把我的班給了別人，我有點不爽。 | 工作：排班
+
+@ cranky
+deck daily-talk
+pos adj.
+uk ˈkræŋki
+us ˈkræŋki
+zh 暴躁的、脾氣不好的
+en easily annoyed and in a bad mood, often because you are tired or hungry
+pre —
+root crank | 曲柄、怪人
+suf -y | 形容詞字尾
+ety crank 原指曲柄，後來引申為「彎曲、古怪」，十九世紀美國口語 cranky＝脾氣古怪、暴躁。
+mem get cranky＝變得暴躁；cranky when hungry＝餓了就暴躁。
+col get cranky | 變暴躁
+col cranky kids | 鬧脾氣的孩子
+col cranky in the morning | 早上脾氣差
+syn grumpy; irritable
+ant cheerful
+ex I get {cranky} if I don't have coffee in the morning. | 早上沒喝咖啡我就會很暴躁。 | 日常：在家
+ex The kids were {cranky} after the long flight. | 長途飛行後孩子們都在鬧脾氣。 | 旅遊：搭機
+
+@ snag
+deck daily-life
+pos n./v.
+uk snæɡ
+us snæɡ
+zh 小問題、障礙；勾破
+en a small problem or difficulty; to catch on something sharp and tear
+pre —
+root —
+suf —
+ety 十六世紀來自北歐語，原指斷樹枝的尖端（勾到東西），後來引申為「意外的小障礙」；來源說法不一，不拆。澳洲口語 snag 也指烤肉香腸。
+mem hit a snag＝遇到小麻煩；snag my jumper＝勾破毛衣；sausage sizzle snags＝烤香腸。
+col hit a snag | 遇到問題
+col the only snag | 唯一的問題
+col snag a jumper | 勾破毛衣
+syn problem; hitch
+ant —
+ex We hit a {snag}—the car hire needs a credit card, not debit. | 我們遇到小麻煩：租車要信用卡，不收簽帳卡。 | 旅遊：租車
+ex Grab a {snag} from the sausage sizzle outside Bunnings. | 去 Bunnings 門口的烤香腸攤拿一條香腸吧。 | 澳洲：口語
+
+@ glitch
+deck daily-life
+pos n.
+uk ɡlɪtʃ
+us ɡlɪtʃ
+zh 小故障、小毛病
+en a small problem or fault that stops something working properly for a short time
+pre —
+root —
+suf —
+ety 二十世紀中期美國俚語，可能來自意第緒語 glitsh（滑一下）或德文 glitschen（滑），來源不確定，不拆。
+mem a technical glitch＝技術小故障；a glitch in the system＝系統出了小問題。
+col technical glitch | 技術故障
+col minor glitch | 小問題
+col a glitch in | ……出了小毛病
+syn bug; fault
+ant —
+ex A {glitch} in the app charged me twice for one coffee. | App 出了小問題，一杯咖啡扣了我兩次錢。 | 日常：購物
+ex Sorry for the delay—we had a small technical {glitch}. | 抱歉延誤，我們有點技術上的小故障。 | 工作：客服
+
+@ hiatus
+deck daily-life
+pos n.
+uk haɪˈeɪtəs
+us haɪˈeɪtəs
+zh 中斷、暫停期
+en a pause or break in an activity
+pre —
+root hia | 拉丁文 hiare「張開、裂開」
+suf -tus | 拉丁文名詞
+ety 直接借自拉丁文 hiatus（裂縫），源自 hiare（張口）；現在多指節目、樂團、工作「暫停一段時間」。
+mem on hiatus＝暫停中；take a hiatus＝暫時休息。
+col on hiatus | 暫停中
+col take a hiatus | 暫停一陣子
+col a brief hiatus | 短暫休息
+syn break; pause
+ant continuation
+ex The podcast is on {hiatus} until February. | 這個 Podcast 暫停到二月。 | 日常：Podcast
+ex After a two-year {hiatus}, I'm studying English again. | 中斷兩年後，我又開始學英文了。 | 學習：英文
+
+@ placebo
+deck academic-method
+pos n.
+uk pləˈsiːbəʊ
+us pləˈsiːboʊ
+zh 安慰劑
+en a substance with no medical effect, given to compare with a real drug in a study
+pre —
+root placeb | 拉丁文 placere「使高興」
+suf -o | 拉丁文未來式
+ety 來自拉丁文 placebo「我會使人高興」，中世紀原是葬禮禱詞的開頭，後來指「討好病人的假藥」；同源 please、pleasant。
+mem placebo effect＝安慰劑效應；placebo group＝安慰劑組。
+col placebo effect | 安慰劑效應
+col placebo group | 安慰劑組
+col given a placebo | 服用安慰劑
+syn dummy pill
+ant —
+ex Half the patients were given a {placebo} instead of the new drug. | 一半的病人拿到的是安慰劑，不是新藥。 | 學術：醫學研究
+ex Some people feel better just because of the {placebo} effect. | 有些人只是因為安慰劑效應就覺得好多了。 | 健康：知識
+
+@ confound
+deck academic-method
+pos v.
+uk kənˈfaʊnd
+us kənˈfaʊnd
+zh 使困惑；（研究）混淆干擾
+en to confuse and surprise; to make research results unclear by mixing in another factor
+pre con- | 一起
+root found | 拉丁文 fundere「倒」
+suf —
+ety 經古法文 confondre 來自拉丁文 confundere（倒在一起、混合），同源 confuse、fusion；研究上的 confounding variable＝干擾變項。
+mem confounding factor＝干擾因素；confound expectations＝出乎意料。
+col confounding variable | 干擾變項
+col confound expectations | 出乎意料
+col confounded by | 被……干擾
+syn confuse; puzzle
+ant clarify
+ex Age may {confound} the link between coffee and sleep. | 年齡可能干擾咖啡和睡眠之間的關係。 | 學術：研究方法
+ex The team {confounded} expectations and won the final. | 這支隊伍出乎大家意料拿下了決賽。 | 新聞：體育
+
+@ breach
+deck news
+pos n./v.
+uk briːtʃ
+us briːtʃ
+zh 違反；漏洞、外洩；突破
+en a failure to follow a rule or law; a break in security; to break through
+pre —
+root —
+suf —
+ety 古英文 bryce（破裂），和 break 同源；經古法文 breche 回到英文。data breach＝資料外洩。
+mem data breach＝資料外洩；breach of contract＝違約；breach the rules＝違反規定。
+col data breach | 資料外洩
+col breach of contract | 違約
+col security breach | 安全漏洞
+syn violation; leak
+ant compliance
+ex The {breach} exposed customers' names and email addresses. | 這次外洩讓客人的姓名和電子郵件被看到了。 | 新聞：資安
+ex Working more than 48 hours a fortnight may {breach} your visa conditions. | 兩週工作超過 48 小時可能違反簽證規定。 | 澳洲：簽證
+
+@ phishing
+deck news
+pos n.
+uk ˈfɪʃɪŋ
+us ˈfɪʃɪŋ
+zh 網路釣魚（詐騙）
+en trying to trick people into giving passwords or bank details through fake emails or messages
+pre —
+root fish＋ph
+suf -ing
+ety 1990 年代駭客用語：fishing（釣魚）把 f 改成 ph（仿 phreaking，盜打電話），比喻放餌釣人上鉤；不拆字根。
+mem phishing email＝釣魚郵件；phishing scam＝網路釣魚詐騙。
+col phishing email | 釣魚郵件
+col phishing scam | 釣魚詐騙
+col phishing text | 釣魚簡訊
+syn scam
+ant —
+ex Don't click the link—it looks like a {phishing} email. | 不要點那個連結，看起來是釣魚郵件。 | 日常：網路
+ex After the breach, customers were warned about {phishing} messages. | 外洩事件後，客人被提醒要小心釣魚訊息。 | 新聞：資安
+
+@ ransomware
+deck news
+pos n.
+uk ˈrænsəmweə
+us ˈrænsəmwer
+zh 勒索軟體
+en harmful software that locks your files until you pay money
+pre —
+root ransom＋ware
+suf —
+ety 複合字：ransom（贖金，經古法文來自拉丁文 redemptio「贖回」）加 -ware（軟體，仿 software），二十一世紀初出現。
+mem ransomware attack＝勒索軟體攻擊；hit by ransomware＝被勒索軟體攻擊。
+col ransomware attack | 勒索軟體攻擊
+col hit by ransomware | 中了勒索軟體
+col pay the ransom | 付贖金
+syn malware
+ant —
+ex The hospital's computers were locked by {ransomware}. | 醫院的電腦被勒索軟體鎖住了。 | 新聞：資安
+ex Back up your files in case of a {ransomware} attack. | 備份檔案，以防勒索軟體攻擊。 | 日常：電腦
+
+@ scam
+deck news
+pos n./v.
+uk skæm
+us skæm
+zh 詐騙；騙
+en a dishonest plan to get money from people; to cheat someone
+pre —
+root —
+suf —
+ety 1960 年代美國俚語，來源不明，可能和 scamp（流氓）有關，說法不一，不拆。
+mem scam call＝詐騙電話；fall for a scam＝上當；report a scam＝檢舉詐騙。
+col scam call | 詐騙電話
+col fall for a scam | 上當受騙
+col job scam | 求職詐騙
+syn fraud; con
+ant —
+ex That job ad asking for a deposit is a {scam}. | 那個要你先付保證金的徵人廣告是詐騙。 | 澳洲：找工作
+ex Scamwatch lets you report a {scam} online. | 你可以在 Scamwatch 網站上檢舉詐騙。 | 澳洲：生活
+
+@ nitpick
+deck academic-argue
+pos v./n.
+uk ˈnɪtpɪk
+us ˈnɪtpɪk
+zh 挑小毛病、雞蛋裡挑骨頭
+en to criticize small, unimportant details
+pre —
+root nit＋pick
+suf —
+ety 複合字：nit（蝨子的卵）加 pick（挑）：像從頭髮裡一顆一顆挑蝨卵，1950 年代美國口語；不拆字根。
+mem stop nitpicking＝別再挑毛病；a minor nitpick＝一點小意見。
+col stop nitpicking | 別挑毛病了
+col minor nitpick | 小意見
+col nitpick about | 對……吹毛求疵
+syn quibble
+ant praise
+ex My only {nitpick} is that the font is a bit small. | 我唯一的小意見是字有點小。 | 工作：回饋
+ex Let's not {nitpick} about the wording—the main idea is fine. | 措辭就別挑了，主要的想法沒問題。 | 學術：討論
+
+@ uptick
+deck academic-data
+pos n.
+uk ˈʌptɪk
+us ˈʌptɪk
+zh 小幅上升
+en a small increase
+pre up- | 向上
+root tick | 記號、跳動
+suf —
+ety 複合字：up（向上）加 tick（股價跳一格），1950 年代美國股市用語，原指股價比上一筆高一點。
+mem an uptick in＝……小幅上升；a slight uptick＝稍微上升。
+col an uptick in | ……小幅上升
+col slight uptick | 稍微增加
+col uptick in demand | 需求小增
+syn rise; increase
+ant downturn
+ex There's been an {uptick} in scam calls before Christmas. | 聖誕節前詐騙電話小幅增加了。 | 新聞：資安
+ex Hostels see an {uptick} in bookings every December. | 每年十二月青旅的訂房都會小幅上升。 | 澳洲：旅遊

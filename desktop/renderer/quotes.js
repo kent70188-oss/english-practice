@@ -137,6 +137,9 @@ export const QUOTES = [
   { q: 'All that we see or seem Is but a dream within a dream.', who: 'Edgar Allan Poe', src: '詩〈夢中之夢〉（A Dream Within a Dream），1849', zh: '我們所見、所顯現的一切，不過是夢中的一場夢。', bg: '愛倫坡晚年寫的短詩：詩人站在海浪拍打的岸邊，手裡握著一把金色的沙，怎麼握都留不住，沙從指縫流回大海；他問，難道一切都只是夢中之夢嗎？', w: [['seem', '看起來、顯得'], ['but', '只不過（＝only）'], ['within', '在……之中']] },
   { q: 'The hero of my tale, whom I love with all the strength of my soul, … is—the truth.', who: 'Leo Tolstoy', src: '《塞瓦斯托波爾故事》〈五月的塞瓦斯托波爾〉，1855；Isabel F. Hapgood 英譯', zh: '我這個故事的主角——我用盡靈魂全部力量去愛的那一位——是真實。', bg: '年輕的托爾斯泰親身在克里米亞戰爭的塞瓦斯托波爾圍城當砲兵軍官，他寫戰爭不美化、不寫英雄，只寫士兵的恐懼、虛榮和死亡；這篇最後他說，故事裡沒有壞人也沒有英雄，唯一的主角是「真實」。', w: [['tale', '故事'], ['strength', '力量'], ['soul', '靈魂、內心']] },
   { q: 'The chess-board is the world, the pieces are the phenomena of the universe, the rules of the game are what we call the laws of Nature.', who: 'Thomas Henry Huxley', src: '演講〈博雅教育，以及在哪裡找到它〉（A Liberal Education），1868，收在《世俗講道集》', zh: '棋盤就是世界，棋子是宇宙中的種種現象，遊戲規則就是我們所說的自然定律。', bg: '「達爾文的鬥牛犬」赫胥黎對倫敦的工人學院演講：人生就像一盤跟看不見的對手下的棋，對手從不犯規，但也從不手下留情；所謂教育，就是學會這盤棋的規則。', w: [['phenomena', '現象（phenomenon 的複數）'], ['universe', '宇宙'], ['laws of Nature', '自然定律']] },
+  { q: 'When a man is tired of London, he is tired of life; for there is in London all that life can afford.', who: 'Samuel Johnson', src: '包斯威爾《約翰生傳》（The Life of Samuel Johnson），記 1777 年 9 月 20 日的談話，1791 出版', zh: '一個人厭倦了倫敦，就是厭倦了人生；因為人生所能給的一切，倫敦都有。', bg: '編《英語詞典》的約翰生一輩子愛倫敦。朋友包斯威爾問他，住久了會不會膩，他這樣回答；這句話後來成了倫敦人最愛引用的一句。', w: [['tired of', '厭倦'], ['afford', '提供、給得起']] },
+  { q: 'What do we live for, if it is not to make life less difficult to each other?', who: 'George Eliot', src: '小說《米德鎮的春天》（Middlemarch）第 72 章，1871–1872', zh: '如果不是為了讓彼此的日子好過一點，我們活著是為了什麼？', bg: '小說裡的多蘿西婭聽說醫生利德蓋特被人誣陷，決定站出來幫他。朋友勸她別管閒事，她就說了這句話。作者 George Eliot 是女作家 Mary Ann Evans 的筆名。', w: [['live for', '為了……而活'], ['difficult', '困難的']] },
+  { q: 'The History of the world is but the Biography of great men.', who: 'Thomas Carlyle', src: '演講集《論英雄、英雄崇拜與歷史上的英雄事蹟》（On Heroes, Hero-Worship, and the Heroic in History）第一講，1840 年 5 月 5 日', zh: '世界的歷史，不過是偉人的傳記。', bg: '蘇格蘭作家卡萊爾在倫敦連講六場「英雄」，從北歐神奧丁講到拿破崙。這句「偉人史觀」很有名，也被很多人反對，例如後來的史賓賽就說偉人也是社會造出來的。', w: [['but', '只不過（＝only）'], ['biography', '傳記']] },
 ];
 const todayIdx = (skip = 0) => {
   const d = new Date();
@@ -188,7 +191,7 @@ const COUNTRY = {
   '雪梨大學校訓': '澳洲', '墨爾本大學校訓': '澳洲', 'Henry Parkes': '澳洲',
   'Laozi（老子）': '中國', 'Mary Wollstonecraft': '英國', 'John Stuart Mill': '英國',
   'Mencius（孟子）': '中國', 'Walter Lippmann': '美國', 'Henri Bergson': '法國',
-  'Epictetus': '古羅馬', 'Cicero': '古羅馬', 'Edgar Lee Masters': '美國', 'Rupert Brooke': '英國', 'Edgar Allan Poe': '美國', 'Thomas Henry Huxley': '英國', 'Fukuzawa Yukichi（福澤諭吉）': '日本',
+  'Epictetus': '古羅馬', 'Cicero': '古羅馬', 'Edgar Lee Masters': '美國', 'Rupert Brooke': '英國', 'Edgar Allan Poe': '美國', 'Thomas Henry Huxley': '英國', 'Samuel Johnson': '英國', 'George Eliot': '英國', 'Thomas Carlyle': '英國（蘇格蘭）', 'Fukuzawa Yukichi（福澤諭吉）': '日本',
   '孔子': '中國', '孫子': '中國', '岡倉天心': '日本', '韓國首爾大學校訓': '韓國',
   'Swami Vivekananda': '印度', '佛陀（《法句經》）': '印度', '《奧義書》': '印度', 'Michel de Montaigne': '法國', 'Rabindranath Tagore': '印度', 'Kahlil Gibran': '黎巴嫩',
   '南非開普敦大學校訓': '南非', 'Benito Juárez': '墨西哥',

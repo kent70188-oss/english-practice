@@ -1,0 +1,32 @@
+outback|We drove through the outback for three days without seeing a big city. || 我們在內陸開了三天的車，都沒看到大城市。
+roadhouse|Let's stop at the next roadhouse for fuel and a pie. || 我們在下一個公路休息站停下來加油、吃個派吧。
+road train|Give the road train plenty of room—it can be fifty metres long. || 讓公路列車多一點空間，它可能有五十公尺長。
+highway|The Stuart Highway runs from Adelaide to Darwin. || 斯圖爾特公路從阿得雷德一路通到達爾文。
+map|Download an offline map before you lose reception. || 收不到訊號之前先下載離線地圖。
+signal|There's no phone signal for the next two hundred kilometres. || 接下來兩百公里都沒有手機訊號。
+satellite phone|We rented a satellite phone in case of emergency. || 我們租了一支衛星電話以防緊急狀況。
+water|Always carry more water than you think you'll need. || 帶的水一定要比你以為的還多。
+sunscreen|Put on sunscreen even if it looks cloudy. || 就算看起來是陰天也要擦防曬乳。
+fly|The flies out here are unbelievable in summer. || 這裡夏天的蒼蠅多到難以置信。
+fly net|I bought a fly net at the roadhouse, and it saved my sanity. || 我在休息站買了一個防蠅頭網，真的救了我。
+scrub|The road cuts through kilometres of dry scrub. || 這條路穿過好幾公里的乾灌木叢。
+red dirt|My white shoes are covered in red dirt now. || 我的白鞋現在沾滿了紅土。
+dust|Close the windows—the dust is getting everywhere. || 把窗戶關起來，灰塵到處都是。
+kangaroo|Don't drive at dusk; kangaroos jump onto the road. || 黃昏不要開車，袋鼠會跳到路上。
+camel|We saw a wild camel near the road outside Alice Springs. || 我們在愛麗斯泉外面的路邊看到一隻野駱駝。
+cattle station|She worked as a cook on a cattle station for three months. || 她在大型牧牛場當了三個月的廚師。
+gorge|We swam in a cool waterhole at the bottom of the gorge. || 我們在峽谷底部一個清涼的水潭游泳。
+rock|Uluru is a huge sandstone rock that's sacred to the Anangu people. || 烏魯魯是一塊巨大的砂岩，對阿南古族來說是聖地。
+stars|You can see thousands of stars when there are no city lights. || 沒有城市燈光的時候，可以看到成千上萬顆星星。
+sunset|Everyone gathers to watch the sunset turn the rock red. || 大家聚在一起看夕陽把岩石染成紅色。
+campfire|We cooked sausages over the campfire. || 我們在營火上烤香腸。
+four-wheel drive|You need a four-wheel drive for that track. || 那條路要開四輪驅動車才能走。
+spare tyre|Check that the spare tyre has enough air before you leave. || 出發前檢查備胎的氣夠不夠。
+fuel|Fill up whenever you can—fuel stops are far apart. || 能加油就加滿，加油站之間距離很遠。
+heat|The heat was over forty degrees by lunchtime. || 到中午溫度就超過四十度了。
+dirt road|The last fifty kilometres is a bumpy dirt road. || 最後五十公里是顛簸的泥土路。
+flood|The road was closed because of a flood after the storm. || 暴雨過後淹水，這條路封閉了。
+battery|Bring a power bank so your phone battery doesn't die. || 帶個行動電源，手機電池才不會沒電。
+remote|The town is so remote that the mail comes once a week. || 這個小鎮偏遠到郵件一週才來一次。
+town|The next town is three hours away. || 下一個小鎮在三小時車程以外。
+local|Ask a local whether the road is open. || 問問當地人這條路有沒有開放。
