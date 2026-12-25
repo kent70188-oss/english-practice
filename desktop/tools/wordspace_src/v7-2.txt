@@ -2860,3 +2860,804 @@ syn youth
 ant adulthood
 ex This song brings back {childhood} memories. | 這首歌讓我想起童年回憶。 | 日常：音樂
 ex We've been friends since {childhood}. | 我們從小就是朋友。 | 日常：朋友
+
+
+@ childish
+deck v7-2
+pos adj.
+uk ˈtʃaɪldɪʃ
+us ˈtʃaɪldɪʃ
+zh 幼稚的；孩子的
+en behaving in a silly way like a young child; typical of a child
+pre —
+root child 小孩
+suf -ish（像……的）
+ety 古英文 cildisc：cild 加 -isc（像……的）。注意 childish 多半是貶義，childlike 是「天真的」褒義。
+mem don't be childish＝別幼稚了；childish behaviour＝幼稚的行為。
+col so childish | 很幼稚
+col childish behaviour | 幼稚的行為
+col childish handwriting | 孩子般的字跡
+syn immature
+ant mature
+ex Stop being so {childish}—it's just a game. | 別那麼幼稚，只是個遊戲而已。 | 日常：朋友
+ex Arguing about the dishes every night is a bit {childish}. | 每天晚上為了洗碗吵架有點幼稚。 | 澳洲：分租
+
+@ china
+deck v7-2
+pos n.
+uk ˈtʃaɪnə
+us ˈtʃaɪnə
+zh 瓷器
+en fine white clay plates, cups and bowls; dishes made of porcelain
+pre —
+root China 中國
+suf —
+ety 十六世紀英文把從中國運來的瓷器叫 china ware，後來簡稱 china；國名大寫 China，瓷器小寫。
+mem fine china＝精緻瓷器；china cup＝瓷杯；a bull in a china shop＝笨手笨腳的人。
+col fine china | 高級瓷器
+col china plates | 瓷盤
+col bull in a china shop | 笨手笨腳
+syn porcelain
+ant —
+ex Grandma only uses her best {china} at Christmas. | 奶奶只有聖誕節才拿出她最好的瓷器。 | 日常：家庭
+ex He moves like a bull in a {china} shop. | 他笨手笨腳的，像闖進瓷器店的公牛。 | 日常：慣用語
+
+@ clap
+deck v7-2
+pos v./n.
+uk klæp
+us klæp
+zh 拍手；拍
+en to hit your hands together to show you like something; to hit someone lightly with your open hand
+pre —
+root —
+suf —
+ety 古英文 clæppan，可能是模仿拍打聲音的擬聲字。
+mem clap your hands＝拍手；a round of applause／clap＝一陣掌聲；clap someone on the back＝拍某人的背。
+col clap your hands | 拍手
+col give a clap | 鼓掌
+col clap along | 跟著拍手
+syn applaud
+ant —
+ex Everyone {clapped} when the busker finished. | 街頭藝人表演完，大家都拍手。 | 澳洲：城市
+ex {Clap} along if you know the song! | 會唱的就一起拍手！ | 日常：音樂
+
+@ classic
+deck v7-2
+pos adj./n.
+uk ˈklæsɪk
+us ˈklæsɪk
+zh 經典的；典型的；經典作品
+en of high quality and lasting value; very typical; a famous work that people still enjoy
+pre —
+root classis 拉丁文「等級」
+suf -ic
+ety 來自拉丁文 classicus（最高等級的公民），源自 classis（等級，同源 class）。
+mem a classic film＝經典電影；That's classic!＝太典型了！；a true classic＝真正的經典。
+col a classic | 經典作品
+col classic mistake | 典型錯誤
+col That's classic | 真是太典型了
+syn typical; timeless
+ant modern
+ex Fish and chips on the beach is a {classic} Aussie meal. | 在海灘吃炸魚薯條是典型的澳洲餐。 | 澳洲：生活
+ex Forgetting your passport is a {classic} travel mistake. | 忘記帶護照是旅行最典型的錯誤。 | 旅遊：機場
+
+@ classical
+deck v7-2
+pos adj.
+uk ˈklæsɪkl
+us ˈklæsɪkl
+zh 古典的
+en relating to ancient Greece and Rome; (of music) serious and traditional, such as Mozart
+pre —
+root classic 經典
+suf -al
+ety classic 加 -al。注意分別：classical music＝古典音樂，classic＝經典、典型。
+mem classical music＝古典音樂；classical Chinese＝文言文；classical studies＝古典學。
+col classical music | 古典音樂
+col classical Chinese | 文言文
+col classical guitar | 古典吉他
+syn traditional
+ant modern
+ex I listen to {classical} music when I study. | 我讀書時聽古典音樂。 | 學習：讀書
+ex {Classical} Chinese is hard even for native speakers. | 文言文就算對母語者也很難。 | 學習：語言
+
+@ classmate
+deck v7-2
+pos n.
+uk ˈklɑːsmeɪt
+us ˈklæsmeɪt
+zh 同學
+en a person who is in the same class as you at school
+pre —
+root class＋mate
+suf —
+ety 複合字：class 加 mate（同伴）。澳洲口語 mate 單獨用就是「朋友、老兄」。
+mem old classmate＝老同學；high school classmate＝高中同學。
+col old classmate | 老同學
+col former classmate | 以前的同學
+col classmates from | ……的同學
+syn schoolmate
+ant —
+ex I bumped into an old {classmate} in Sydney! | 我在雪梨巧遇一個老同學！ | 澳洲：巧遇
+ex My {classmates} at language school are from all over the world. | 我語言學校的同學來自世界各地。 | 學習：語言學校
+
+@ clever
+deck v7-2
+pos adj.
+uk ˈklevə
+us ˈklevər
+zh 聰明的；巧妙的
+en quick at learning and understanding; skilful; (of an idea) smart and effective
+pre —
+root —
+suf —
+ety 中古英語 cliver（手巧的），來源不確定，可能和東英格蘭方言有關。英澳很常用，美式多說 smart。
+mem a clever idea＝好點子；too clever by half＝聰明反被聰明誤；clever with your hands＝手巧。
+col clever idea | 好點子
+col very clever | 很聰明
+col clever with your hands | 手巧
+syn smart; bright
+ant stupid
+ex That's a {clever} way to save on rent. | 那是個省房租的好辦法。 | 澳洲：省錢
+ex She's really {clever} with computers. | 她電腦很厲害。 | 工作：同事
+
+@ click
+deck v7-2
+pos v./n.
+uk klɪk
+us klɪk
+zh 點擊；喀嚓聲；一下子懂了
+en to press a mouse button; to make a short sharp sound; to suddenly understand or get along well
+pre —
+root —
+suf —
+ety 十六世紀出現的擬聲字，模仿「喀」的短聲；電腦用法是 1980 年代才有。
+mem click on＝點擊；click with＝跟……一拍即合；it clicked＝一下子懂了。
+col click on | 點擊
+col double-click | 按兩下
+col click with someone | 跟某人很合
+syn press; tap
+ant —
+ex {Click} on the link to confirm your booking. | 點連結確認你的訂房。 | 旅遊：網路
+ex We just {clicked} on the first day of work. | 我們上班第一天就很合得來。 | 工作：同事
+
+@ climate
+deck v7-2
+pos n.
+uk ˈklaɪmət
+us ˈklaɪmət
+zh 氣候；風氣
+en the usual weather in a place; the general feeling or situation
+pre —
+root klima 希臘文「傾斜、地帶」
+suf —
+ety 經拉丁文來自希臘文 klima（傾斜），古人認為地面向北極傾斜的角度決定一個地帶的天氣。
+mem climate change＝氣候變遷；tropical climate＝熱帶氣候；economic climate＝經濟情勢。
+col climate change | 氣候變遷
+col tropical climate | 熱帶氣候
+col political climate | 政治氣氛
+syn weather; atmosphere
+ant —
+ex Darwin has a tropical {climate} with a wet and a dry season. | 達爾文是熱帶氣候，只有雨季和乾季。 | 澳洲：天氣
+ex {Climate} change is making bushfire seasons longer. | 氣候變遷讓山火季變得更長。 | 新聞：環境
+
+@ cloth
+deck v7-2
+pos n.
+uk klɒθ
+us klɔːθ
+zh 布；抹布
+en material made from cotton, wool, etc.; a piece of material for cleaning
+pre —
+root —
+suf —
+ety 古英文 clāþ（布），本土日耳曼字。複數 cloths 是「幾塊布」；clothes 是「衣服」。
+mem a damp cloth＝濕布；tablecloth＝桌巾；cotton cloth＝棉布。
+col damp cloth | 濕抹布
+col tablecloth | 桌巾
+col cotton cloth | 棉布
+syn fabric; rag
+ant —
+ex Wipe the bench with a damp {cloth}. | 用濕抹布擦流理台。 | 工作：清潔
+ex The market sells beautiful hand-dyed {cloth}. | 市集賣漂亮的手染布。 | 旅遊：市集
+
+@ clothing
+deck v7-2
+pos n.
+uk ˈkləʊðɪŋ
+us ˈkloʊðɪŋ
+zh 衣物、服裝
+en clothes in general
+pre —
+root cloth 布
+suf -ing
+ety 古英文 clāþ 變成動詞 clothe（給……穿衣），再加 -ing。clothing 是不可數名詞，比 clothes 正式。
+mem protective clothing＝防護衣；warm clothing＝保暖衣物；clothing store＝服飾店。
+col protective clothing | 防護衣
+col warm clothing | 保暖衣物
+col second-hand clothing | 二手衣
+syn clothes; garments
+ant —
+ex Wear protective {clothing} when you spray the vines. | 噴葡萄藤時要穿防護衣。 | 澳洲：農場打工
+ex Pack warm {clothing}—Tasmania is cold even in summer. | 帶保暖衣物，塔斯馬尼亞連夏天都很冷。 | 旅遊：打包
+
+@ cloudy
+deck v7-2
+pos adj.
+uk ˈklaʊdi
+us ˈklaʊdi
+zh 多雲的；混濁的
+en with a lot of clouds in the sky; (of liquid) not clear
+pre —
+root cloud 雲
+suf -y（形容詞）
+ety 古英文 clūd 原意「岩石、山丘」，十三世紀才變成「雲」（像堆起來的石頭）；加 -y。
+mem a cloudy day＝陰天；cloudy water＝混濁的水；mostly cloudy＝大致多雲。
+col cloudy day | 陰天
+col mostly cloudy | 大致多雲
+col cloudy water | 混濁的水
+syn overcast; grey
+ant sunny
+ex Even on {cloudy} days you can get sunburnt in Queensland. | 在昆士蘭就算陰天也會曬傷。 | 澳洲：防曬
+ex Don't drink it if the water is {cloudy}. | 水如果混濁就不要喝。 | 旅遊：安全
+
+@ coal
+deck v7-2
+pos n.
+uk kəʊl
+us koʊl
+zh 煤
+en a hard black substance dug from the ground and burned for heat
+pre —
+root —
+suf —
+ety 古英文 col（炭火），本土日耳曼字。carry coals to Newcastle＝多此一舉（新堡本來就產煤）。
+mem coal mine＝煤礦；coal-fired power station＝燃煤電廠。
+col coal mine | 煤礦
+col coal miner | 煤礦工人
+col coal-fired | 燒煤的
+syn —
+ant —
+ex Queensland exports huge amounts of {coal}. | 昆士蘭出口大量的煤。 | 新聞：經濟
+ex My uncle worked in a {coal} mine in the Hunter Valley. | 我叔叔在獵人谷的煤礦工作過。 | 澳洲：工作
+
+@ coast
+deck v7-2
+pos n./v.
+uk kəʊst
+us koʊst
+zh 海岸；滑行
+en the land next to the sea; to move without using power
+pre —
+root costa 拉丁文「肋骨、側邊」
+suf —
+ety 經古法文 coste 來自拉丁文 costa（肋骨、側邊）：陸地的「側邊」就是海岸。
+mem the Gold Coast＝黃金海岸；east coast＝東岸；coast down a hill＝下坡滑行。
+col east coast | 東岸
+col along the coast | 沿著海岸
+col coast road | 濱海公路
+syn shore; seaside
+ant inland
+ex Most Australians live near the {coast}. | 大部分澳洲人住在海岸附近。 | 澳洲：知識
+ex We drove up the east {coast} from Sydney to Cairns. | 我們從雪梨沿著東岸開到凱恩斯。 | 旅遊：自駕
+
+@ cocoa
+deck v7-2
+pos n.
+uk ˈkəʊkəʊ
+us ˈkoʊkoʊ
+zh 可可粉；熱可可
+en a brown powder made from cacao beans; a hot drink made from it
+pre —
+root cacao 西班牙文
+suf —
+ety 來自西班牙文 cacao，源自中美洲納瓦特語 cacahuatl；英文拼成 cocoa 是早期拼錯沿用下來的。
+mem a cup of cocoa＝一杯熱可可；cocoa powder＝可可粉。
+col cup of cocoa | 一杯熱可可
+col cocoa powder | 可可粉
+col cocoa beans | 可可豆
+syn hot chocolate
+ant —
+ex A mug of {cocoa} before bed helps me sleep. | 睡前一杯熱可可讓我睡得好。 | 日常：睡前
+ex Add two spoons of {cocoa} to the cake mix. | 在蛋糕粉裡加兩匙可可粉。 | 日常：烘焙
+
+@ coin
+deck v7-2
+pos n./v.
+uk kɔɪn
+us kɔɪn
+zh 硬幣；創造（新詞）
+en a small flat round piece of metal used as money; to invent a new word or phrase
+pre —
+root cuneus 拉丁文「楔子」
+suf —
+ety 經古法文 coing（印模）來自拉丁文 cuneus（楔子）：打印錢幣用的楔形模子→硬幣；「鑄造」→「創造新詞」。
+mem gold coin＝金幣；toss a coin＝擲硬幣；coin a phrase＝創造說法。
+col two-dollar coin | 兩元硬幣
+col toss a coin | 擲硬幣
+col coin a term | 創造新詞
+syn —
+ant note
+ex The laundry machines only take {coins}. | 洗衣機只收硬幣。 | 澳洲：洗衣
+ex Let's toss a {coin} to decide who drives. | 擲硬幣決定誰開車吧。 | 日常：朋友
+
+@ college
+deck v7-2
+pos n.
+uk ˈkɒlɪdʒ
+us ˈkɑːlɪdʒ
+zh 學院；大學（美）
+en a place for higher education or job training; (US) university
+pre col- | 一起
+root leg 拉丁文 legere「選」
+suf -e
+ety 經古法文來自拉丁文 collegium（一群同事），col-（一起）加 legere（選）；同源 colleague。澳洲的 TAFE college 是技職學院。
+mem go to college＝上大學（美）；TAFE college＝技職學院；college student＝大學生。
+col go to college | 上大學
+col community college | 社區大學
+col college degree | 大學學位
+syn university; institute
+ant —
+ex I'm doing a barista course at a TAFE {college}. | 我在技職學院上咖啡師課程。 | 澳洲：學習
+ex In America, "{college}" usually means university. | 在美國，college 通常就是指大學。 | 學習：英美差異
+
+@ comb
+deck v7-2
+pos n./v.
+uk kəʊm
+us koʊm
+zh 梳子；梳理；仔細搜查
+en a flat object with teeth for tidying hair; to tidy hair; to search an area carefully
+pre —
+root —
+suf —
+ety 古英文 camb，本土日耳曼字。b 不發音。honeycomb＝蜂巢。
+mem comb your hair＝梳頭；comb through＝仔細翻找；fine-tooth comb＝細齒梳、仔細檢查。
+col comb your hair | 梳頭
+col comb through | 仔細翻找
+col fine-tooth comb | 仔細檢查
+syn brush; search
+ant —
+ex Police {combed} the beach for the missing phone. | 警察在海灘上仔細搜尋那支不見的手機。 | 新聞：社會
+ex I forgot my {comb}—can I borrow yours? | 我忘了帶梳子，可以借你的嗎？ | 旅遊：住宿
+
+@ combine
+deck v7-2
+pos v.
+uk kəmˈbaɪn
+us kəmˈbaɪn
+zh 結合
+en to join or mix two or more things together
+pre com- | 一起
+root bini 拉丁文「兩個兩個」
+suf —
+ety 經法文來自晚期拉丁文 combinare，com-（一起）加 bini（成對的）；同源 binary。combine harvester＝聯合收割機。
+mem combine with＝和……結合；combined with＝加上；combine work and travel＝結合工作和旅遊。
+col combine with | 結合
+col combined total | 總計
+col combine work and travel | 邊工作邊旅行
+syn join; mix
+ant separate
+ex A working holiday lets you {combine} work and travel. | 打工度假讓你可以邊工作邊旅行。 | 澳洲：打工度假
+ex {Combine} the flour and sugar in a bowl. | 把麵粉和糖放進碗裡混合。 | 日常：烘焙
+
+@ command
+deck v7-2
+pos n./v.
+uk kəˈmɑːnd
+us kəˈmænd
+zh 命令；掌握；指揮
+en an order; control over something; good knowledge of a language; to order
+pre com- | 加強
+root mand 拉丁文 mandare「交付」
+suf —
+ety 經古法文來自通俗拉丁文 commandare，com-（加強）加 mandare（交付，同源 mandate、demand）。
+mem a good command of English＝英文很好；in command＝掌控；voice command＝語音指令。
+col command of English | 英文能力
+col in command | 指揮
+col voice command | 語音指令
+syn order; control
+ant —
+ex She has an excellent {command} of English. | 她的英文非常好。 | 工作：面試
+ex Use a voice {command} to call home. | 用語音指令打電話回家。 | 日常：手機
+
+@ commercial
+deck v7-2
+pos adj./n.
+uk kəˈmɜːʃl
+us kəˈmɜːrʃl
+zh 商業的；廣告
+en relating to buying and selling; (n.) an advertisement on TV or radio
+pre com- | 一起
+root merc 拉丁文 merx「貨物」
+suf -ial
+ety 來自 commerce（商業），拉丁文 commercium：com-（一起）加 merx（貨物，同源 market、merchant）。
+mem commercial kitchen＝營業用廚房；TV commercial＝電視廣告；commercial break＝廣告時間。
+col commercial kitchen | 營業用廚房
+col TV commercial | 電視廣告
+col commercial area | 商業區
+syn business; advertisement
+ant —
+ex I have experience in a {commercial} kitchen. | 我有營業用廚房的工作經驗。 | 工作：履歷
+ex I'll grab a drink during the {commercial} break. | 我趁廣告時間去拿個飲料。 | 日常：看電視
+
+@ company
+deck v7-2
+pos n.
+uk ˈkʌmpəni
+us ˈkʌmpəni
+zh 公司；陪伴；同伴
+en a business; being with other people; guests
+pre com- | 一起
+root pan 拉丁文 panis「麵包」
+suf -y
+ety 經古法文來自晚期拉丁文 companio（一起吃麵包的人），com-（一起）加 panis（麵包）；同源 companion。
+mem work for a company＝在公司上班；keep someone company＝陪某人；We have company.＝家裡有客人。
+col work for a company | 在公司上班
+col keep company | 陪伴
+col good company | 好相處的人
+syn business; firm
+ant —
+ex I work for a small tour {company} in Cairns. | 我在凱恩斯一家小旅行社工作。 | 澳洲：打工
+ex Thanks for keeping me {company} on the long drive. | 謝謝你陪我開長途車。 | 旅遊：自駕
+
+@ compare
+deck v7-2
+pos v.
+uk kəmˈpeə
+us kəmˈper
+zh 比較；比作
+en to look at things to see how they are similar or different; to say something is like something else
+pre com- | 一起
+root par 拉丁文「相等」
+suf —
+ety 經古法文來自拉丁文 comparare，com-（一起）加 par（相等，同源 pair、peer）：把對等的放在一起看。
+mem compare with／to＝和……比較；compared to＝跟……比起來；compare prices＝比價。
+col compare prices | 比價
+col compared to | 跟……比起來
+col compare notes | 交換心得
+syn contrast
+ant —
+ex Always {compare} prices before you buy a car. | 買車前一定要比價。 | 澳洲：買車
+ex {Compared} to Taipei, Perth is very quiet. | 跟台北比起來，伯斯很安靜。 | 澳洲：城市
+
+@ complete
+deck v7-2
+pos adj./v.
+uk kəmˈpliːt
+us kəmˈpliːt
+zh 完整的；完全的；完成
+en having all parts; total; to finish
+pre com- | 完全
+root ple 拉丁文 plere「填滿」
+suf —
+ety 來自拉丁文 completus，com-（完全）加 plere（填滿，同源 full、plenty）。
+mem complete the form＝填完表格；a complete stranger＝完全陌生的人；complete waste＝完全浪費。
+col complete the form | 填完表格
+col complete stranger | 完全陌生人
+col complete set | 全套
+syn finish; whole
+ant incomplete
+ex Please {complete} the form and bring your ID. | 請填完表格並帶身分證件。 | 澳洲：辦事
+ex You need to {complete} 88 days of farm work for a second visa. | 要做滿 88 天農場工作才能拿第二年簽證。 | 澳洲：簽證
+
+@ complex
+deck v7-2
+pos adj./n.
+uk ˈkɒmpleks
+us kəmˈpleks／ˈkɑːmpleks
+zh 複雜的；綜合建築；情結
+en having many connected parts; difficult to understand; a group of buildings; an emotional problem
+pre com- | 一起
+root plex 拉丁文 plectere「編織」
+suf —
+ety 來自拉丁文 complexus（編在一起），com-（一起）加 plectere（編織，同源 perplex）。
+mem a complex problem＝複雜的問題；apartment complex＝公寓社區；inferiority complex＝自卑情結。
+col complex problem | 複雜問題
+col apartment complex | 公寓社區
+col sports complex | 運動中心
+syn complicated
+ant simple
+ex Tax returns can be {complex} if you had two jobs. | 如果你做過兩份工作，報稅可能會很複雜。 | 澳洲：報稅
+ex Our apartment {complex} has a shared pool. | 我們的公寓社區有共用游泳池。 | 澳洲：租屋
+
+@ concern
+deck v7-2
+pos n./v.
+uk kənˈsɜːn
+us kənˈsɜːrn
+zh 擔心；關係到
+en worry; something important to you; to worry someone; to be about
+pre con- | 一起
+root cern 拉丁文 cernere「篩選、看清」
+suf —
+ety 經中世紀拉丁文 concernere（混在一起、有關），con- 加 cernere（篩，同源 discern）。
+mem be concerned about＝擔心；as far as I'm concerned＝就我而言；to whom it may concern＝敬啟者。
+col concerned about | 擔心
+col main concern | 主要擔憂
+col as far as I'm concerned | 對我來說
+syn worry; involve
+ant —
+ex I'm {concerned} about the cost of living in Sydney. | 我擔心雪梨的生活費。 | 澳洲：生活
+ex As far as I'm {concerned}, the job is fine. | 對我來說，這份工作還不錯。 | 工作：心得
+
+@ conclude
+deck v7-2
+pos v.
+uk kənˈkluːd
+us kənˈkluːd
+zh 結束；得出結論
+en to end; to decide something is true after thinking about the facts
+pre con- | 完全
+root clud 拉丁文 claudere「關上」
+suf —
+ety 來自拉丁文 concludere，con-（完全）加 claudere（關上，同源 close、include）：把事情「關起來」。名詞 conclusion。
+mem conclude that＝推斷；to conclude＝總結來說；conclude a meeting＝結束會議。
+col conclude that | 得出結論
+col to conclude | 總而言之
+col concluded with | 以……結束
+syn end; decide
+ant begin
+ex The report {concludes} that rents will keep rising. | 報告的結論是房租會繼續漲。 | 新聞：房市
+ex The tour {concludes} at the lookout at sunset. | 行程在日落時於觀景台結束。 | 旅遊：行程
+
+@ condition
+deck v7-2
+pos n.
+uk kənˈdɪʃn
+us kənˈdɪʃn
+zh 狀況；條件；疾病
+en the state something is in; something that must happen first; an illness
+pre con- | 一起
+root dic 拉丁文 dicere「說」
+suf -tion
+ety 來自拉丁文 condicio（約定、條件），con-（一起）加 dicere（說）：大家一起說好的事。
+mem in good condition＝狀況良好；on condition that＝條件是；visa conditions＝簽證條件；heart condition＝心臟病。
+col good condition | 狀況良好
+col visa conditions | 簽證條件
+col working conditions | 工作條件
+syn state; requirement
+ant —
+ex The car is old but in good {condition}. | 這台車很舊，但狀況良好。 | 澳洲：買車
+ex Check your visa {conditions} before you start a job. | 開始工作前先查清楚簽證條件。 | 澳洲：簽證
+
+@ conflict
+deck v7-2
+pos n./v.
+uk ˈkɒnflɪkt
+us ˈkɑːnflɪkt
+zh 衝突；（時間）撞在一起
+en a serious disagreement; fighting; (v.) to be different and impossible to do together
+pre con- | 一起
+root flict 拉丁文 fligere「打擊」
+suf —
+ety 來自拉丁文 conflictus（互相撞擊），con- 加 fligere（打，同源 inflict）。名詞重音在前，動詞重音在後。
+mem in conflict with＝和……衝突；conflict of interest＝利益衝突；the shifts conflict＝班表撞期。
+col in conflict | 有衝突
+col armed conflict | 武裝衝突
+col conflict of interest | 利益衝突
+syn disagreement; clash
+ant agreement
+ex My two jobs {conflict} on Saturdays. | 我兩份工作的週六班撞在一起。 | 工作：排班
+ex Talk to your housemate early to avoid {conflict}. | 早點跟室友溝通，避免衝突。 | 澳洲：分租
+
+@ connection
+deck v7-2
+pos n.
+uk kəˈnekʃn
+us kəˈnekʃn
+zh 連接；關聯；轉機；人脈
+en a link between things; a train or plane you change to; people you know who can help
+pre con- | 一起
+root nect 拉丁文 nectere「綁」
+suf -ion
+ety 來自拉丁文 connexio，con-（一起）加 nectere（綁）；connect 的名詞。
+mem internet connection＝網路連線；miss a connection＝錯過轉機；have connections＝有人脈。
+col internet connection | 網路連線
+col miss your connection | 錯過轉乘
+col in connection with | 與……有關
+syn link; relation
+ant —
+ex The Wi-Fi {connection} at the hostel is really slow. | 青旅的 Wi-Fi 連線超慢。 | 旅遊：住宿
+ex If the flight is late, I'll miss my {connection} in Singapore. | 班機如果誤點，我會錯過在新加坡的轉機。 | 旅遊：機場
+
+@ consider
+deck v7-2
+pos v.
+uk kənˈsɪdə
+us kənˈsɪdər
+zh 考慮；認為
+en to think carefully about; to have an opinion about
+pre con- | 一起
+root sider 拉丁文 sidus「星星」
+suf —
+ety 來自拉丁文 considerare，可能原意「仔細觀察星象」（sidus＝星星），說法不一。
+mem consider doing＝考慮做；be considered＝被認為；all things considered＝整體來說。
+col consider doing | 考慮做
+col considered to be | 被認為是
+col all things considered | 整體而言
+syn think about; regard
+ant ignore
+ex I'm {considering} a second year in Australia. | 我在考慮在澳洲待第二年。 | 澳洲：簽證
+ex Uluru is {considered} sacred by the Anangu people. | 烏魯魯被阿南古族視為聖地。 | 澳洲：文化
+
+@ consideration
+deck v7-2
+pos n.
+uk kənˌsɪdəˈreɪʃn
+us kənˌsɪdəˈreɪʃn
+zh 考慮；體貼
+en careful thought; kindness and respect for others
+pre con- | 一起
+root sider 拉丁文 sidus
+suf -ation
+ety consider 加 -ation。take into consideration＝列入考慮；out of consideration for＝出於體貼。
+mem take into consideration＝列入考慮；under consideration＝考慮中；show consideration＝體貼別人。
+col take into consideration | 考慮到
+col under consideration | 考慮中
+col show consideration | 體貼
+syn thought; respect
+ant —
+ex Please show some {consideration} and keep the noise down after 10. | 請體貼一點，十點後小聲一點。 | 澳洲：分租
+ex Your application is under {consideration}. | 你的申請正在審核中。 | 工作：求職
+
+@ contact
+deck v7-2
+pos n./v.
+uk ˈkɒntækt
+us ˈkɑːntækt
+zh 聯絡；接觸；聯絡人
+en communication with someone; touching; a person you know; to phone or write to someone
+pre con- | 一起
+root tact 拉丁文 tangere「碰觸」
+suf —
+ety 來自拉丁文 contactus，con-（一起）加 tangere（碰，同源 tactile、tangible）。
+mem keep in contact＝保持聯絡；contact details＝聯絡資料；emergency contact＝緊急聯絡人。
+col contact details | 聯絡資料
+col keep in contact | 保持聯絡
+col emergency contact | 緊急聯絡人
+syn reach; touch
+ant —
+ex Please {contact} me if a room becomes available. | 有空房的話請聯絡我。 | 澳洲：租屋
+ex Who is your emergency {contact} in Australia? | 你在澳洲的緊急聯絡人是誰？ | 澳洲：填表
+
+@ contain
+deck v7-2
+pos v.
+uk kənˈteɪn
+us kənˈteɪn
+zh 包含；控制住
+en to have something inside; to keep something from spreading
+pre con- | 一起
+root tain 拉丁文 tenere「握住」
+suf —
+ety 經古法文來自拉丁文 continere，con- 加 tenere（握住，同源 obtain、retain）。新聞常說 contain a fire＝控制火勢。
+mem contain nuts＝含堅果；contain a fire＝控制火勢；can't contain my excitement＝掩不住興奮。
+col contains nuts | 含堅果
+col contain the fire | 控制火勢
+col contain yourself | 克制
+syn include; control
+ant —
+ex This muesli bar {contains} peanuts. | 這條燕麥棒含有花生。 | 健康：過敏
+ex Firefighters have {contained} the blaze near Perth. | 消防員已經控制住伯斯附近的大火。 | 新聞：山火
+
+@ continue
+deck v7-2
+pos v.
+uk kənˈtɪnjuː
+us kənˈtɪnjuː
+zh 繼續
+en to keep doing or happening; to go further
+pre con- | 一起
+root tin 拉丁文 tenere「握住」
+suf —
+ety 經古法文來自拉丁文 continuare（連起來），源自 continuus，和 contain 同一字根 tenere。
+mem continue to／doing＝繼續做；to be continued＝待續；continue straight＝繼續直走。
+col continue doing | 繼續做
+col to be continued | 待續
+col continue straight | 繼續直走
+syn carry on; go on
+ant stop
+ex {Continue} straight for two kilometres. | 繼續直走兩公里。 | 日常：導航
+ex Rain will {continue} into the weekend. | 雨會一直下到週末。 | 新聞：天氣
+
+@ control
+deck v7-2
+pos n./v.
+uk kənˈtrəʊl
+us kənˈtroʊl
+zh 控制；管制
+en the power to make someone or something do what you want; to have this power
+pre contra- | 對照
+root rotul 拉丁文「小輪、名冊」
+suf —
+ety 經古法文 contreroller 來自中世紀拉丁文 contrarotulare（對照第二份帳冊檢查），contra（對照）加 rotulus（卷軸，同源 roll）。
+mem out of control＝失控；remote control＝遙控器；border control＝邊境管制。
+col out of control | 失控
+col remote control | 遙控器
+col under control | 控制住了
+syn manage; power
+ant —
+ex Where's the remote {control}? | 遙控器在哪裡？ | 日常：在家
+ex The fire is now under {control}. | 火勢已經被控制住了。 | 新聞：山火
+
+@ conversation
+deck v7-2
+pos n.
+uk ˌkɒnvəˈseɪʃn
+us ˌkɑːnvərˈseɪʃn
+zh 對話、談話
+en a talk between two or more people
+pre con- | 一起
+root vers 拉丁文 vertere「轉」
+suf -ation
+ety 經古法文來自拉丁文 conversatio（住在一起、往來），源自 conversari（轉向彼此）。
+mem have a conversation＝聊天；make conversation＝找話題聊；conversation class＝會話課。
+col have a conversation | 談話
+col make conversation | 找話題聊
+col conversation partner | 語言交換夥伴
+syn talk; chat
+ant —
+ex I joined a {conversation} group at the library. | 我參加了圖書館的英語會話小組。 | 學習：英文
+ex We had a long {conversation} on the bus. | 我們在公車上聊了很久。 | 日常：聊天
+
+@ corn
+deck v7-2
+pos n.
+uk kɔːn
+us kɔːrn
+zh 玉米；（英）穀物
+en a tall plant with yellow seeds; (UK) wheat or other grain
+pre —
+root —
+suf —
+ety 古英文 corn 原指任何穀粒，在英國多指小麥；美澳的 corn 就是玉米（英國叫 maize）。
+mem corn on the cob＝帶穗玉米；popcorn＝爆米花；sweet corn＝甜玉米。
+col corn on the cob | 玉米棒
+col sweet corn | 甜玉米
+col corn chips | 玉米片
+syn maize
+ant —
+ex We had grilled {corn} at the barbie. | 我們烤肉時烤了玉米。 | 澳洲：烤肉
+ex Pop{corn} and a movie—perfect night in. | 爆米花配電影，完美的宅家夜晚。 | 日常：休閒
+
+@ countryside
+deck v7-2
+pos n.
+uk ˈkʌntrisaɪd
+us ˈkʌntrisaɪd
+zh 鄉間、鄉下
+en land outside towns and cities, with fields, farms and forests
+pre —
+root country＋side
+suf —
+ety 複合字：country（鄉下，經古法文 contree 來自拉丁文 contrata「對面的土地」）加 side（一帶）。
+mem in the countryside＝在鄉間；beautiful countryside＝美麗的鄉村風景。
+col in the countryside | 在鄉下
+col rolling countryside | 起伏的田野
+col English countryside | 英國鄉村
+syn country; rural area
+ant city
+ex The train goes through beautiful {countryside}. | 火車經過美麗的鄉間。 | 旅遊：交通
+ex Life in the {countryside} is slower and cheaper. | 鄉下的生活步調比較慢，也比較便宜。 | 澳洲：生活
+
+@ couple
+deck v7-2
+pos n./v.
+uk ˈkʌpl
+us ˈkʌpl
+zh 一對；幾個；情侶
+en two people in a relationship; two or a few things; to join together
+pre —
+root copula 拉丁文「繩子、連結」
+suf —
+ety 經古法文 cople 來自拉丁文 copula（連結，同源 copulate）。a couple of 口語常是「兩三個」。
+mem a couple of days＝兩三天；married couple＝夫妻；coupled with＝加上。
+col a couple of | 兩三個
+col married couple | 夫妻
+col young couple | 年輕情侶
+syn pair; a few
+ant —
+ex I'll stay for a {couple} of days. | 我會待兩三天。 | 旅遊：住宿
+ex A young {couple} runs the café on the corner. | 轉角那家咖啡店是一對年輕情侶經營的。 | 澳洲：城市

@@ -34,3 +34,10 @@
 2026-12-25 第1回整理後獨立審查：14 處修正
 2026-12-25 第36回初譯（心猿正處諸緣伏　劈破傍門見月明），獨立審稿修 8 處（英文 5、註 3）；寶林寺 Precious Grove Monastery、道人 temple servant；「三家」依第 49 回解決，其餘標說法不一。
 2026-12-25 第37回初譯（鬼王夜謁唐三藏　悟空神化引嬰兒），獨立審稿修 21 處（英文 14、註 7）；烏雞國 Black Rooster Kingdom、寶林寺統一為 Precious Grove Monastery、東嶽齊天改 Heaven's Equal of the Eastern Peak；嬰兒、純、東嶽齊天、畫虎刻鵠、立帝貨、斷句依書中用法解決，其餘標說法不一（第37回待查條目的判定寫在本行）。
+2026-12-25 第2回整理（依 MAINTAINING 12/24 23:13、23:22「保留中國意象」）：改英文 282 行、改註 3 條、新增註 4 條（手之舞之、公案、朝遊北海暮蒼梧、鋪兵），中文欄未動；Taoist 改 Daoist、時辰 double-hour（子時 the double-hour of zi）、正果 true fruit、精氣神的氣譯 qi、無為 non-action、koan 改 gong'an、泥垣宮 Mud-Pill Palace、金風 the metal wind of autumn、六耳 no six ears、洗耳、一竅通百竅通 aperture、身外身法依名詞表 body-beyond-the-body magic、丟開架子 took up his stance（同第22回）、三星洞 the Cave of the Three Stars（同第1回）；對話引號統一 said, "，詩句加 / 分行、回末套語同第1回。
+2026-12-25 第3回整理（同上原則）：改英文 240 行、改註 4 條、新增註 2 條（點卯、愁海龍王沒寶），中文欄未動；猴群、夜叉、龍婆、鬼卒稱「大王」由 Your Majesty 改 Great King（萬歲仍作 Your Majesty）；森羅殿依名詞表改 Hall of Darkness；斤由 pounds 改 catties、斗 bushel 改 dou measure；刀統一 saber（同第2回）、分身法 split-body magic、方天戟 crescent-bladed halberd、五鳳樓 Five Phoenix Tower、七十二般地煞變化 Earthly Fiend（同第2回）、天產石猴 Stone Monkey、九幽 Nine Darknesses（同第2回）、南柯一夢 a dream of the Southern Bough（同第29、37回）、葛仙翁天師 Heavenly Preceptor Ge、天尊 Celestial Worthy、仙童 Immortal Boy；巽地、魂飛魄散、滿面春風等照中國意象譯；開頭風災詩加 / 分行。
+2026-12-25 第2回整理後獨立審查：8 處修正
+2026-12-25 第3回整理後獨立審查：9 處修正
+2026-12-25 第38回初譯（嬰兒問母知邪正　金木參玄見假真），獨立審稿修 18 處（英文 12、註 6）；荼（蘼）統一 tea roses（同第 24 回）、那話兒 you-know-what；不打緊、無濟無生、荼蘼、迥相同依書中用法解決，其餘標說法不一。
+2026-12-25 第39回初譯（一粒丹砂天上得　三年故主世間生），獨立審稿修 12 處（英文 9、註 3）；鎮殿將軍、通關文牒、水陸大會照名詞表；前唐、這一道依書中用法解決，其餘標說法不一。
+2026-12-25 第16、31回「那話兒」that thing 改 you-know-what，跟第 38、39 回一致。
