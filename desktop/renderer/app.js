@@ -495,14 +495,15 @@ function vOffBtn(ep, i) {
   if (V.offDl?.audio === k) return `<span class="pod-off vid-off muted">下載中 ${Math.round((V.offDl.pct || 0) * 100)}%</span>`;
   return L.offSet?.has(k) ? `<span class="btn subtle sm pod-off vid-off" role="button" tabindex="0" data-voff="${i}" data-voff-act="del">✓ 已存手機（按這裡刪除）</span>` : `<span class="btn subtle sm pod-off vid-off" role="button" tabindex="0" data-voff="${i}" data-voff-act="get">⬇ 下載離線看</span>`;
 }
-// 手機裡存了哪些集數：iPhone 要數好幾秒，所以先顯示清單，數完再補上「已存手機」
-let offWait = null;
-function offLoad() {
-  if (!window.EP_OFFLINE || L.offSet || offWait) return;
-  offWait = window.EP_OFFLINE.list().catch(() => new Set()).then((s) => {
-    L.offSet = s;
-    relist((eps) => eps.some((e) => e.audio && s.has(offKey(e.audio))));
-  });
+// 這個節目哪些集數存在手機：先顯示清單，看完再補上「已存手機」
+const offAsk = new Set();
+function offLoad(id, eps) {
+  if (!window.EP_OFFLINE || !eps?.length || offAsk.has(id)) return;
+  offAsk.add(id);
+  window.EP_OFFLINE.list(id, eps.map((e) => offKey(e.audio)).filter(Boolean)).then((s) => {
+    L.offSet = new Set([...(L.offSet || []), ...s]);
+    relist((list) => list.some((e) => e.audio && s.has(offKey(e.audio))));
+  }).catch(() => {});
 }
 // 重畫現在看得到的清單（正在看某一集的逐字稿、正在反白時不動）
 function relist(need = () => true) {
@@ -601,7 +602,6 @@ async function renderVideos() {
   if (!LPOS.d) await lposLoad();
   if (!V.ytWait) { V.ytWait = true; ytLoad().then((changed) => { ytZh(); changed && !$('#view-video').classList.contains('hidden') && renderVideos(); }); }
   if (!L.feeds) { try { L.feeds = await api.podcastFeeds(); } catch { L.feeds = []; } }
-  offLoad();
   const srcs = vSources();
   if (!V.src || !srcs.some((x) => x.key === V.src)) {
     let saved = null;
@@ -610,6 +610,7 @@ async function renderVideos() {
   }
   const cur = srcs.find((x) => x.key === V.src);
   V.feed = cur?.feed || null;
+  offLoad(V.feed, V.data[V.feed]?.episodes);
   const strip = `<div class="vid-strip" role="tablist" aria-label="選擇影片來源（可以左右滑）">${srcs.map((x) => `<button class="vid-src" role="tab" data-vsrc="${esc(x.key)}" aria-selected="${x.key === V.src}"><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></button>`).join('')}</div>`;
   let body = '';
   if (!cur) body = '<div class="vid-skel"><span></span><span></span><span></span></div>';
@@ -1816,7 +1817,6 @@ function podCoversLoad() {
 const podCover = (id, cls) => (PCOV?.[id]?.f ? `<img class="${cls}" loading="lazy" alt="" src="${DATA_BASE}podcast/covers/${esc(PCOV[id].f)}">` : `<span class="${cls} pod-noimg" aria-hidden="true">🎧</span>`);
 async function renderPodcasts() {
   const body = $('#listen-body');
-  offLoad();
   podCoversLoad();
   if (!L.feeds) {
     body.innerHTML = '<div class="vid-skel"><span></span><span></span><span></span></div>';
@@ -1835,6 +1835,7 @@ async function renderPodcasts() {
     return;
   }
   const d = L.data[f.id];
+  offLoad(f.id, d?.episodes);
   const oldAu = $('#pod-audio');
   if (oldAu && oldAu.readyState > 0 && isFinite(oldAu.currentTime)) L.playPos = oldAu.currentTime; // 還沒載入的播放器時間是 0，不要蓋掉要接著聽的位置
   // 打開某一集：整頁顯示這一集（返回、標題、逐字稿、底下固定的播放器），跟日文練習一樣
