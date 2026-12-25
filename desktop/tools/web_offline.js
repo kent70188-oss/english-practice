@@ -143,6 +143,9 @@ function progress() {
   if (bar) bar.style.width = `${(job.done / Math.max(1, job.total)) * 100}%`;
 }
 
+// 先放上次的樣子，不用等清單讀完（iPhone 上第一次讀暫存要好幾秒，畫面一直停在「讀取中…」）
+const LAST = 'ep-off-last';
+const lastBox = () => { try { return localStorage.getItem(LAST) || ''; } catch { return ''; } };
 async function render() {
   const box = $('#off-box');
   if (!box) return;
@@ -173,6 +176,7 @@ async function render() {
     <label class="off-auto"><input type="checkbox" id="off-auto" ${autoOn() ? 'checked' : ''}> 打開 App 時自動下載、更新<small class="muted">會用到行動數據，流量計費可以先關掉。</small></label>
     ${est ? `<p class="muted off-note">App 總共用了 ${mb(est.usage || 0)}（含自己下載的集數）。舊檔案會自動清掉，不用刪掉重抓。</p>` : ''}`;
   if (job.pack) progress();
+  else if (!allRun) try { localStorage.setItem(LAST, box.innerHTML); } catch {}
 }
 
 let allRun = false;
@@ -194,6 +198,7 @@ async function downloadAll() {
   if (!job.stop && fail) alert(`有 ${fail} 個檔案沒下載成功，可以再按一次「繼續全部下載」補齊。`);
 }
 async function removeAll() {
+  await ready(await loadManifest());
   if (!confirm('要刪掉手機裡所有離線資料嗎？刪掉後沒網路就不能用，有網路時一樣可以正常使用。')) return;
   const c = await caches.open(OFF);
   for (const p of manifest.packs) {
@@ -205,7 +210,7 @@ async function removeAll() {
 }
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-off]');
-  if (!b || !b.closest('#off-box') || !manifest) return;
+  if (!b || !b.closest('#off-box')) return;
   if (b.dataset.off === 'get') {
     b.disabled = true;
     b.textContent = '準備中…';
@@ -272,7 +277,7 @@ function mount() {
   const view = $('#view-settings');
   if (!view || $('#off-box')) return;
   const head = $('.page-head', view);
-  head.insertAdjacentHTML('afterend', '<h2 class="group-title">離線使用</h2><div class="setting-list" id="off-box"><p class="muted">讀取中…</p></div>'); // 打開設定頁才去讀（下面），一打開 App 不用
+  head.insertAdjacentHTML('afterend', '<h2 class="group-title">離線使用</h2><div class="setting-list" id="off-box"></div>'); $('#off-box').innerHTML = lastBox() || '<p class="muted">讀取中…</p>'; $('#off-auto') && ($('#off-auto').checked = autoOn()); // 打開設定頁才去讀（下面），一打開 App 不用
 }
 // 打開「設定」時更新
 // 只在「設定」從看不到變成看得到的那一次更新（以前任何畫面變化都重畫，按鈕會在按下去的瞬間被換掉，按了沒反應）

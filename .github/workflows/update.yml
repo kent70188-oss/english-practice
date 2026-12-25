@@ -72,6 +72,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/podcast data/papers data/catalog.json data/media data/corpus.json "data/v7000_*" data/videos-yt.json
           git diff --cached --quiet && exit 0
+          # 節目和逐字稿這時就上線了，先記時間（後面還要翻譯一個多小時，等到最後才記，App 會誤報「沒有跑」）
+          printf '{"updated": "%s", "run": "%s"}\n' "$(date -u +%FT%TZ)" "${{ github.run_id }}" > data/status.json
+          git add data/status.json
+          git diff --cached --quiet && exit 0
           git commit -q -m "自動更新：逐字稿對時（$(date +%F)）"
           # 跟別人剛推上去的資料衝突時，以這次新產生的為準；推不上去就重試
           sh .github/sync-push.sh 4 || true

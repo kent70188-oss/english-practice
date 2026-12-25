@@ -3903,7 +3903,7 @@ function renderSettings() {
   renderVoices();
   renderUpdStatus();
 }
-// 網站版：內容自動更新（GitHub）最後一次是什麼時候；超過 4 小時沒跑就提醒
+// 網站版：內容自動更新（GitHub）最後一次是什麼時候；一輪要跑快 3 小時，超過 6 小時沒存進新資料才提醒
 async function renderUpdStatus() {
   const box = $('#upd-status');
   if (!box) return;
@@ -3917,10 +3917,10 @@ async function renderUpdStatus() {
     const h = (Date.now() - t) / 3600000;
     const when = `${t.toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' })} ${t.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false })}`;
     const ago = h < 1 ? `${Math.max(1, Math.round(h * 60))} 分鐘前` : `${Math.floor(h)} 小時前`;
-    const late = h > 4;
+    const late = h > 6;
     box.className = late ? 'upd-status late' : 'upd-status hidden';  // 正常就不顯示，只有太久沒更新才提醒
     box.innerHTML = late
-      ? `<b>⚠️ 內容自動更新已經 ${Math.floor(h)} 小時沒有跑了</b><span>最後一次是 ${when}。平常每 2 小時更新一次 Podcast、逐字稿、翻譯和經典好書；可能是 GitHub 那邊太忙跳過了。下一次例行檢查會處理，急的話可以跟 Claude 說「自動更新停了」。</span>`
+      ? `<b>⚠️ 內容自動更新已經 ${Math.floor(h)} 小時沒有新資料</b><span>最後一次是 ${when}。平常幾小時內就會有新的 Podcast、逐字稿和翻譯；可能是 GitHub 太忙或存檔失敗。App 照常可以用。下一次例行檢查會處理，急的話可以跟 Claude 說「自動更新停了」。</span>`
       : `<b>✓ 內容自動更新正常</b><span>最後一次是 ${when}（${ago}），每 2 小時更新一次。</span>`;
   } catch {
     box.className = 'upd-status hidden';
