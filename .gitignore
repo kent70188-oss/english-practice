@@ -1,0 +1,9 @@
+data-cache/
+__pycache__/
+# App 原始碼在私人倉庫（見 .github/src.sh），不要加進來
+/MAINTAINING.md
+/desktop/*
+!/desktop/tools/
+/desktop/tools/*
+!/desktop/tools/books_src/
+!/desktop/tools/orig_src/

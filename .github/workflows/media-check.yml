@@ -1,0 +1,21 @@
+name: 檢查音檔和影片連結
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/media-check.yml', 'desktop/tools/media_check.py']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data/podcast
+            data/videos-yt.json
+            data/videos-ted.json
+            desktop/tools
+          sparse-checkout-cone-mode: false
+      - run: python desktop/tools/media_check.py data

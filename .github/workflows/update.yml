@@ -1,0 +1,103 @@
+name: 自動更新（Podcast、AI 逐字稿、考卷、翻譯、對時、單字發音）
+on:
+  schedule:
+    - cron: '41 * * * *'   # 每小時（12/24 前加強；之後由下面的步驟改回每 2 小時）
+  workflow_dispatch:
+  push:
+    paths: ['.github/run-now']   # 改這個檔案就會馬上跑一次
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - name: 12/24 後恢復每 2 小時（奇數小時的排程直接結束）
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -gt 20261224 ] && [ $(( $(date -u +%-H) % 2 )) -eq 1 ]; then
+            gh run cancel ${{ github.run_id }} -R ${{ github.repository }}; sleep 60
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: main  # 排隊好幾小時才輪到時也用最新程式；不寫會用觸發當時的舊版，把刪掉的節目又寫回來（12/29）
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/vosk-model-small-en-us-0.15
+          key: vosk-small-en-us-0.15
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-en
+      - run: pip install requests pypdf truststore vosk faster-whisper opencc-python-reimplemented
+      - name: 安裝 ffmpeg（對時、單字發音、壓縮音檔都要用）
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: 抓新的 Podcast 集數和逐字稿
+        env:
+          PER_FEED: '50'   # 12/23 使用者「Podcast也是加強抓取，25之後翻譯」：每個節目 30 → 50 集
+        run: timeout 30m python desktop/tools/build_web_data.py data --podcasts || true
+      - name: 英語影片：官方 YouTube 頻道的最新影片清單（App 用官方嵌入播放器播放）
+        run: timeout 5m python desktop/tools/web_youtube.py data || true
+      - name: 閱讀文章、聽力節目、影片的標題翻成中文
+        run: timeout 6m python desktop/tools/web_titles.py data || true
+      - name: 影片頁的預覽圖（VOA 影片從影片截一張小圖）
+        run: timeout 8m python desktop/tools/web_video_thumbs.py data 60 || true
+      - name: 清掉舊的網站部署暫存檔（每次更新網站 GitHub 會留一份約 200 MB 的副本，只留最新 2 份）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '[.artifacts[]|select(.name=="github-pages")]|sort_by(.created_at)|reverse|.[2:]|.[].id' \
+            | while read id; do gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" >/dev/null || true; done
+          true
+      - name: 檢查有沒有新的考卷（考試單位公布新的考卷就會加進來）
+        run: |
+          timeout 15m python desktop/tools/build_web_data.py data --papers || true
+          find data/media -name "*.mp3" -print0 | xargs -0 -r -n 8 sh desktop/tools/shrink_audio.sh || true
+          python desktop/tools/build_v7_examples.py data v7000.json || true
+      - name: AI 語音辨識（Whisper）：每個字對到聲音的時間、補上片頭片尾；沒有逐字稿的集數直接聽寫
+        run: timeout 95m python desktop/tools/web_asr.py data 85 50 || true  # 12/23 加強：每次聽寫 60 → 85 分鐘、每節目 50 集
+      - name: 先存一次（AI 對時、聽寫好的先上線）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/podcast data/papers data/catalog.json data/media data/corpus.json "data/v7000_*" data/videos-yt.json
+          git diff --cached --quiet && exit 0
+          # 節目和逐字稿這時就上線了，先記時間（後面還要翻譯一個多小時，等到最後才記，App 會誤報「沒有跑」）
+          printf '{"updated": "%s", "run": "%s"}\n' "$(date -u +%FT%TZ)" "${{ github.run_id }}" > data/status.json
+          git add data/status.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "自動更新：逐字稿對時（$(date +%F)）"
+          # 跟別人剛推上去的資料衝突時，以這次新產生的為準；推不上去就重試
+          sh .github/sync-push.sh 4 || true
+      - name: 翻譯考卷和逐字稿
+        # 12/23 使用者：「抓節目一樣上去，但先不用翻譯中文」「Podcast也是加強抓取，25之後翻譯」→ 台灣時間 12/25 起自動恢復
+        run: |
+          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -lt 20261225 ]; then echo "12/25 前先不翻譯"; exit 0; fi
+          timeout 35m python desktop/tools/build_web_data.py data --zh --minutes=30 || true
+      - name: 自譯用的中文原文（古騰堡公共領域；已經有的不會重抓）
+        run: timeout 5m python desktop/tools/fetch_originals.py || true
+      - name: 閱讀的經典小說（公共領域，古騰堡計畫）：下載、切章節、慢慢翻中文
+        run: |
+          # 12/24 前翻譯交給「加速翻譯」（4 台機器同時翻），這裡只抓新書，避免兩邊改到同一章
+          M=0  # 12/23 使用者：「優先抓書並上架，12/25後再執行翻譯」：12/24 前只抓新書，12/25 起自動恢復每次翻 15 分鐘
+          if [ "$(TZ=Asia/Taipei date +%Y%m%d)" -ge 20261225 ]; then M=15; fi
+          timeout 22m python desktop/tools/web_books.py data $M || true
+      - name: 手機版「離線使用」的檔案清單
+        run: python desktop/tools/web_offline_manifest.py data --clean || true
+      - name: 存回網站
+        run: |
+          # 記下這次自動更新完成的時間（App 設定頁會顯示，超過 4 小時沒更新就提醒）
+          printf '{"updated": "%s", "run": "%s"}\n' "$(date -u +%FT%TZ)" "${{ github.run_id }}" > data/status.json
+          sh .github/save.sh "自動更新（$(date +%F)）" 6 data/podcast data/papers data/catalog.json data/media data/corpus.json "data/v7000_*" data/videos-yt.json data/offline.json data/books data/status.json desktop/tools/books_src

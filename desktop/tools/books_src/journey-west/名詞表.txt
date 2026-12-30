@@ -1,0 +1,732 @@
+# 西遊記名詞表（英文 || 中文 || 說明）；自譯時前後一致，新名詞翻到就補
+Sun Wukong (the Monkey King) || 孫悟空 || 第一次出現寫 Sun Wukong, the Monkey King，之後用 Sun Wukong 或 Monkey
+Great Sage Equal to Heaven || 齊天大聖 || 孫悟空的封號
+Handsome Monkey King || 美猴王 || 孫悟空在花果山的稱號
+Flower-Fruit Mountain || 花果山 ||
+Water-Curtain Cave || 水簾洞 ||
+Jade Emperor || 玉皇大帝 ||
+Tripitaka (Tang Sanzang) || 唐三藏 || 第一次出現寫 Tang Sanzang, known as Tripitaka
+Zhu Bajie (Pigsy) || 豬八戒 ||
+Sha Wujing (Sandy) || 沙悟淨 ||
+White Dragon Horse || 白龍馬 ||
+Guanyin, the Bodhisattva || 觀音菩薩 ||
+the Buddha || 如來佛祖 ||
+Patriarch Subhodi || 菩提祖師 ||
+Dragon King of the Eastern Sea || 東海龍王 ||
+the Western Paradise || 西天 ||
+Pangu || 盤古 || 開天闢地的神話人物（第1回）
+Eastern Continent of Superior Deity || 東勝神洲 || 四大部洲之一，花果山所在（第1回）
+Western Continent of Cattle-Gift || 西牛賀洲 || 四大部洲之一（第1回）
+Southern Continent of Jambudvipa || 南贍部洲 || 四大部洲之一，即人間；「閻浮世界」譯 the world of Jambudvipa（第1回）
+Northern Continent of Kuru || 北俱蘆洲 || 四大部洲之一（第1回）
+Land of Aolai || 傲來國 || 花果山所在的國家（第1回）
+Stone Monkey || 石猴／石猿 || 孫悟空出生後、稱王前的叫法（第1回）
+Thousand-Mile Eye || 千里眼 || 天庭將領（第1回）
+Wind-Following Ear || 順風耳 || 天庭將領（第1回）
+Southern Heavenly Gate || 南天門 || 天宮南門（第1回）
+Precious Hall of Divine Mists || 靈霄寶殿 || 玉帝坐朝的宮殿（第1回）
+King Yama || 閻王／閻君 || 掌管陰間的神；「閻王老子」譯 old King Yama（第1回）
+Gibbon with Linked Arms || 通背猿猴 || 花果山老猿（第1回）
+Mountain of Mind and Heart || 靈臺方寸山 || 菩提祖師所居之山（第1回）
+Cave of the Slanting Moon and Three Stars || 斜月三星洞 || 菩提祖師的洞府（第1回）
+Patriarch Subhodi || 須菩提祖師 || 同「菩提祖師」，統一譯法；簡稱 the Patriarch（第1回）
+Shao Kangjie || 邵康節 || 北宋學者邵雍（第1回）
+the Book of Changes || 《易》 || 《易經》（第1回）
+the Yellow Court || 《黃庭》 || 《黃庭經》，道教經典（第1回）
+"Fragrance Fills the Courtyard" || 《滿庭芳》 || 詞牌名（第1回）
+Penglai and Yingzhou || 蓬瀛 || 海上仙山（第1回）
+Ten Continents and Three Islands || 十洲、三島 || 海上仙境（第1回）
+Three Sovereigns and Five Emperors || 三皇、五帝 || 上古傳說君王（第1回）
+Immortal Boy || 仙童 || 菩提祖師的童子（第1回）
+Rotten Peach Mountain || 爛桃山 || 悟空打柴吃桃的山（第2回）
+Three Calamities || 三災 || 雷災、火災、風災（第2回）
+seventy-two transformations || 七十二般變化（地煞數） || 悟空學會的變化法（第2、3回）
+somersault cloud || 觔斗雲 || 一個觔斗十萬八千里（第2回）
+Old Sun || 老孫 || 悟空的自稱（第2回起）
+Demon King of Havoc || 混世魔王 || 簡稱 the Demon of Havoc（第2回）
+Kanyuan Mountain || 坎源山 || 混世魔王住的山（第2回）
+Water-Belly Cave || 水臟洞 || 混世魔王的洞（第2回）
+Iron Plank Bridge || 鐵板橋 || 水簾洞前的橋（第3回）
+Crystal Palace || 水晶宮 || 東海龍宮（第3回）
+Ao Guang / Ao Qin / Ao Shun / Ao Run || 敖廣／敖欽／敖順／敖閏 || 東、南、北、西海龍王（第3回）
+As-You-Wish Golden-Hooped Rod || 如意金箍棒 || 簡稱 the As-You-Wish Rod 或 the golden-hooped rod（第3回）
+Four Strong Generals || 四健將 || 四個老猴的封號（第3回）
+Bull Demon King || 牛魔王 || 悟空的結拜兄弟（第3回）
+Register of Life and Death || 生死簿 || 陰間的名冊（第3回）
+Ten Kings of the Underworld || 十代冥王 || 十殿閻王（第3回）
+Ksitigarbha Bodhisattva || 地藏王菩薩 || 幽冥教主（第3回）
+Great White Planet (Taibai Jinxing) || 太白金星 || 天庭官員（第3回）
+Protector of the Horses || 弼馬溫 || 悟空第一次受封的小官，諧音「避馬瘟」（第4回）
+Imperial Stables || 御馬監 || 天庭養天馬的機構（第4回）
+Pagoda-Bearing Heavenly King Li (Li Jing) || 托塔李天王（李靖） || 簡稱 Heavenly King Li（第4回）
+Nezha || 哪吒（三太子） || 李天王的三兒子（第4回）
+the Giant Spirit || 巨靈神 || 李天王的先鋒（第4回）
+Peach Garden || 蟠桃園 || 王母的桃園（第4回）
+Peach Banquet || 蟠桃會 || 王母的宴會（第5回）
+Queen Mother of the West || 王母娘娘 || 簡稱 the Queen Mother（第5回）
+Jade Pool || 瑤池 || 王母的居所（第5回）
+Lord Lao Zi || 太上老君 || 「道祖」譯 the Daoist Patriarch（第5回）
+Tushita Palace || 兜率宮 || 老君住處（第5回）
+Hall of Perfect Light || 通明殿 || 天宮殿名（第3回起）
+Barefoot Immortal || 赤腳大仙 ||（第5回）
+Nine Luminaries || 九曜星 ||（第5回）
+Four Heavenly Kings || 四大天王 ||（第5回）
+Mount Potalaka || 普陀落伽山 || 觀音的道場（第6回）
+Hui'an the Novice || 惠岸行者 || 即木吒（第6回）
+Muzha || 木吒／木叉 || 李天王二太子（第6回）
+Erlang Shen (the True Lord Erlang) || 顯聖二郎真君 || 簡稱 Erlang 或 the True Lord（第6回）
+Diamond Snare || 金鋼琢 ||（第6回）
+the Evening Star || 長庚星 || 即太白金星（第3回起）
+# 第 7 回新增
+Eight Trigrams Furnace || 八卦爐 || 老君煉丹的爐
+fiery eyes and golden pupils || 火眼金睛 ||
+Demon-Subduing Pillar || 降妖柱 ||
+samadhi fire || 三昧火 ||
+Wang the Spirit Officer || 王靈官 ||
+True Lord Who Protects the Sacred || 佑聖真君 ||
+Spirit Mountain || 靈山 || 如來所在之處
+Thunderclap Monastery || 雷音寶剎 ||
+Ananda / Kasyapa || 阿儺／迦葉 || 如來的二尊者
+Five Elements Mountain || 五行山 || 壓住悟空的山
+Marshal Tianpeng || 天蓬元帥 || 日後的豬八戒
+Three Pure Ones / Four Emperors || 三清／四御 ||
+Star of Longevity || 壽星 ||
+Guardians of the Five Directions || 五方揭諦 ||
+True Lord Who Assists the Sacred || 翊聖真君 || 和佑聖真君不同
+Western Land of Ultimate Bliss || 西方極樂世界 ||
+Great Feast for Peace in Heaven || 安天大會 ||
+# 第 8 回新增
+Flowing Sands River || 流沙河 || 沙悟淨所在
+the Weak Water || 弱水 ||
+Curtain-Raising General || 捲簾大將 || 沙悟淨的前身
+Fuling Mountain || 福陵山 || 豬悟能所在
+Cloud-Path Cave || 雲棧洞 ||
+Zhu Wuneng || 豬悟能 || 豬八戒的法名
+tightening hoops || 緊箍兒 || 金、緊、禁三箍
+Elder Golden Cicada || 金蟬長老 || 唐三藏的前身
+Vulture Peak || 鷲嶺 || 詩詞中照字面譯；敘述文字的「靈山」一律 Spirit Mountain
+# 第 9 回新增
+Chang'an || 長安 || 唐朝京城
+Emperor Taizong || 唐太宗 || 「唐王」譯 the Tang emperor
+Wei Zheng || 魏徵 || 丞相
+Chen Guangrui (Chen E) || 陳光蕊（陳萼） || 唐三藏的父親
+Yin Kaishan || 殷開山 || 丞相，三藏的外公
+Yin Wenjiao (Lady Yin) || 殷溫嬌 || 三藏的母親
+Liu Hong / Li Biao || 劉洪／李彪 || 船夫
+Hong River || 洪江 ||
+Gold Mountain Temple || 金山寺 ||
+Faming || 法明長老 || 金山寺長老
+Jiangliu, "River Float" || 江流 || 玄奘的乳名
+Xuanzang || 玄奘 || 唐三藏的法名
+Hongfu Temple || 洪福寺 ||
+first-place scholar || 狀元 ||
+Dragon King of the Jing River || 涇河龍王 || 第10回
+Yuan Shoucheng || 袁守誠 || 長安算命先生
+Yuan Tiangang || 袁天罡 || 欽天監臺正
+Cui Jue (Judge Cui) || 崔珏（崔判官） || 陰司判官，生前是唐朝官員
+Yuchi Gong (Hu Jingde) || 尉遲恭（胡敬德、敬德） || 唐朝大將，後為門神
+Qin Shubao (Qin Qiong) || 秦叔寶（秦瓊） || 唐朝大將，後為門神
+Xu Maogong || 徐茂公 || 唐朝大臣
+Fang Xuanling || 房玄齡 || 唐朝宰相
+Du Ruhui || 杜如晦 || 唐朝宰相
+Wang Gui || 王珪 ||
+Xu Jingzong || 許敬宗 ||
+Cheng Yaojin || 程咬金 ||
+Xiao Yu || 蕭瑀 ||
+Fu Yi || 傅奕 || 主張排佛的大臣
+Liu Quan || 劉全 || 均州人，替太宗進瓜果
+Li Cuilian || 李翠蓮 || 劉全的妻子
+Li Yuying || 李玉英 || 唐太宗的妹妹
+Xiang Liang || 相良 || 開封府的賣水人
+Ten Kings of the Underworld || 十代閻王 || 秦廣王、初江王、宋帝王、仵官王、閻羅王、平等王、泰山王、都市王、卞城王、轉輪王
+Fengdu || 酆都 || 陰間
+Wheel of Rebirth || 轉輪藏 ||
+Six Paths of Rebirth || 六道輪迴 ||
+Naihe Bridge || 奈河橋 ||
+City of Wrongful Death || 枉死城 ||
+Grand Mass of Land and Water || 水陸大會 || 超度亡魂的大法會
+Huasheng Temple || 化生寺 || 水陸大會舉行的地方
+Muzha (Hui'an) || 木叉（惠岸） || 觀音的弟子
+Golden Cicada || 金蟬子 || 唐三藏的前世，即金蟬長老
+Imperial Bureau of Astronomy || 欽天監 ||
+Liu Boqin (Guardian of the Mountain) || 劉伯欽（鎮山太保） || 雙叉嶺的獵戶
+General Yin || 寅將軍 || 老虎精
+Bear Mountain Lord || 熊山君 || 熊精
+Bull Recluse || 特處士 || 野牛精
+Double Fork Ridge || 雙叉嶺 ||
+Two Frontier Mountain || 兩界山 || 即五行山
+Famen Temple || 法門寺 ||
+Eagle Grief Stream || 鷹愁澗 ||
+Coiling Snake Mountain || 蛇盤山 ||
+Six Ding and Six Jia gods || 六丁六甲 ||
+Four Duty Officers || 四值功曹 ||
+Eighteen Guardians of the Faith || 十八位護教伽藍 ||
+Gold-Headed Guardian || 金頭揭諦 ||
+Tight-Hoop Spell || 緊箍兒咒 ||
+Third Prince Jade Dragon || 玉龍三太子 || 西海龍王的兒子，後來變成白龍馬
+Purple Bamboo Grove || 紫竹林 || 觀音住處
+Guanyin Chan Monastery (Guanyin Monastery) || 觀音禪院（觀音院） || 第16～18回
+Black Wind Mountain || 黑風山 ||
+Black Wind Cave || 黑風洞 ||
+the Black King (Black Bear Monster) || 黑大王（熊羆怪、黑熊精） ||
+Jinchi the abbot || 金池長老 || 觀音院老院主
+Guangzhi / Guangmou || 廣智／廣謀 || 金池的徒孫
+Lingxuzi || 凌虛子 || 第17回
+the scholar in white || 白衣秀士 || 白花蛇精
+Gao Village || 高老莊 ||
+Old Man Gao || 高太公 ||
+Gao Cai || 高才 || 高太公的家僮
+Gao Cuilan || 高翠蘭 || 高太公的三女兒
+Zhu Ganglie || 豬剛鬣 || 高老莊的豬妖
+Wusizang || 烏斯藏 || 古代對西藏一帶的稱呼，高老莊所在（第18回）
+Demon-Sweeping Patriarch || 蕩魔祖師 || 即真武大帝（第18回）
+nine-toothed rake || 九齒釘鈀 ||
+Six Thieves || 六賊 || 眼看喜、耳聽怒、鼻嗅愛、舌嘗思、意見慾、身本憂
+Thunder God || 雷公 ||
+Pagoda Mountain || 浮屠山 || 烏巢禪師修行的山（第19回）
+the Crow's Nest Chan Master || 烏巢禪師 || 住在樹上草窩裡的禪師，傳三藏《心經》（第19回）
+the Heart Sutra || 《多心經》（《摩訶般若波羅蜜多心經》） || 即《心經》（第19回起）
+Supreme Treasure Gold-Steeped Rake || 上寶沁金鈀 || 八戒九齒釘鈀的正式名稱（第19回）
+Palace of Vast Cold || 廣寒宮 || 月宮（第19回）
+Chang'e || 嫦娥 || 月宮仙子（第19回）
+the Heavenly River || 天河 || 銀河，天蓬元帥掌管的地方（第19回）
+the Fire Star Yinghuo || 熒惑 || 火星（第19回）
+Yellow Wind Ridge || 黃風嶺 || 八百里黃風嶺，黃風怪所在（第20回）
+Yellow Wind Cave || 黃風洞 || 黃風怪的洞府（第20回）
+the Great King Yellow Wind (the Yellow Wind Monster) || 黃風大王（黃風怪） || 本相是黃毛貂鼠（第20～21回）
+the Tiger Vanguard || 虎先鋒 || 黃風怪手下的老虎精，被八戒打死（第20回）
+Old Wang || 老王 || 黃風嶺東邊村舍的老人（第20回）
+Wind-Fixing Stake || 定風樁 || 黃風洞後園綁唐僧的木樁（第20～21回）
+Samadhi Divine Wind || 三昧神風 || 黃風怪的風（第21回）
+Lingji Bodhisattva || 靈吉菩薩 || 住小須彌山，鎮押黃風怪（第21回）
+Little Sumeru Mountain || 小須彌山 || 靈吉菩薩的禪院所在（第21回）
+Flying Dragon Staff || 飛龍杖（飛龍寶杖） || 如來賜靈吉的寶杖，化作八爪金龍（第21回）
+Wind-Calming Pill || 定風丹 || 如來賜靈吉（第21回）
+Li Changgeng || 李長庚 || 太白金星的名號（第21回）
+Hall of Darkness || 森羅殿 || 閻王的殿（第11、21回）
+Monk Sha || 沙和尚 || 三藏給沙悟淨的別稱（第22回）
+Muzha the Novice || 木叉行者 || 即惠岸行者，照木叉的名字譯（第22回）
+Demon-Subduing Staff || 降妖杖（降妖寶杖） || 沙悟淨的兵器（第8、22回）
+Tidal Sound Cave || 潮音洞 || 觀音在普陀山的洞府（第8、17、22回）
+dharma boat || 法船 || 九個骷髏和紅葫蘆結成、渡三藏過流沙河的船（第22回）
+Lu Ban || 魯班 || 古代巧匠（第4、21、22回；第4回「張、魯二班」譯 the two Bans—Zhang Ban and Lu Ban）
+Wu Gang || 吳剛 || 月宮伐樹的人（第22回）
+Old Mother of Li Mountain || 黎山老母 || 道教女仙，扮成寡婦試探師徒（第23回）
+Four Sages || 四聖 || 黎山老母、觀音、普賢、文殊（第23回）
+Zhenzhen / Aiai / Lianlian || 真真／愛愛／憐憐 || 四聖變的三個女兒（第23回）
+Mount Longevity || 萬壽山 || 五莊觀所在的山（第24回）
+Five Villages Abbey || 五莊觀 || 鎮元大仙的道觀（第24回）
+Great Immortal Zhenyuan (Master Zhenyuan) || 鎮元大仙（鎮元子） || 五莊觀主人，地仙之祖（第24回）
+Lord Equal to the World || 與世同君 || 鎮元子的別號（第24回）
+Clear Breeze || 清風 || 鎮元大仙的仙童（第24回）
+Bright Moon || 明月 || 鎮元大仙的仙童（第24回）
+ginseng fruit || 人參果 || 五莊觀的靈根，一萬年只結三十個；又名草還丹（第24回）
+Reviving Grass Elixir || 草還丹 || 人參果的別名（第24回）
+golden striker || 金擊子 || 敲人參果用的金器（第24回）
+Celestial Worthy of Primal Beginning || 元始天尊 || 三清之首（第24回）
+Ullambana Festival || 蘭盆會（盂蘭盆會） || 鎮元子與金蟬子相識處（第24回）
+Sun the Novice || 孫行者 || 第14回起已這樣譯，補進名詞表；「名悟空行者」譯 Wukong the Novice
+Heavenly King Virudhaka || 增長天王 || 四大天王之一（第4回起已用此譯名）
+Eastern Heavenly Gate || 東天門 || 悟空在此與增長天王猜枚贏得瞌睡蟲（第25回）
+sleep-bugs || 瞌睡蟲 || 悟空的法寶，放在人臉上就沉睡（第5回起）
+Palace of Primal Beginning || 元始宮 || 元始天尊的宮，鎮元大仙聽講處（第25回）
+Tight-Hoop Sutra || 緊箍兒經 || 緊箍兒咒的別名（第25回）
+Old-Words Sutra || 舊話兒經（舊話經兒） || 三藏對緊箍兒咒的隱語（第25回）
+lock-opening spell || 解鎖法 || 悟空開鎖的法術（第25回）
+Universe in the Sleeve || 袖裏乾坤 || 鎮元大仙用袖子收人的法術（第25回）
+Seven-Star Whip || 七星鞭 || 五莊觀用龍皮做的鞭（第25回）
+Surangama Sutra || 《楞嚴經》 || 佛經（第25回；第8回註中已提及）
+Lotus Sutra || 《法華經》 || 佛經（第13回起）
+Peacock Sutra || 《孔雀經》 || 佛經（第13回起）
+Guanyin Sutra || 《觀音經》 || 佛經（第13回起）
+Diamond Sutra || 《金剛經》 || 佛經（第13回起）
+"The Moon Rides High" || 《月兒高》 || 曲牌名（第25回）
+sash in the style of Master Lü || 呂公絛 || 仿呂洞賓樣式的絲絛（第25回）
+Nine-Yang turban || 九陽巾 || 道士頭巾（第25回）
+Three Islands || 三島 || 蓬萊、方丈、瀛洲三座海上仙山（第1回「十洲、三島」已收，本回單獨出現）
+Penglai || 蓬萊 || 海上仙山，福祿壽三星所在（第26回；第1回「蓬瀛」已收合稱）
+Fangzhang || 方丈 || 海上仙山，東華帝君所在（第26回）
+Yingzhou || 瀛洲 || 海上仙島，九老所在（第26回）
+White Cloud Cave || 白雲洞 || 蓬萊三星下棋處（第26回）
+the Three Stars || 三星（福祿壽三星） || 福星、祿星、壽星合稱（第26回）
+Star of Blessing || 福星 ||（第26回）
+Star of Emolument || 祿星 ||（第26回）
+Imperial Lord of the Eastern Flower || 東華帝君（東華大帝君） || 住方丈仙山；簡稱 the Imperial Lord（第26回）
+Dongfang Shuo || 東方朔 || 東華帝君的童子，曾三偷蟠桃（第26回）
+Manqian || 曼倩 || 東方朔的道名（第26回）
+Nine Elders of Yingzhou || 瀛洲九老 || 簡稱 the Nine Elders（第26回）
+Potalaka Cliff || 普陀巖 || 觀音所在（第26回）
+Great God Guarding the Mountain || 守山大神 || 即黑熊精（第17回已用此譯，補進名詞表）
+Queen Mother of the Western Pool || 西池王母 || 即王母娘娘（第26回詩中）
+Ninefold-Refined Great Unity Reviving Elixir || 九轉太乙還丹 || 東華帝君的仙丹（第26回）
+millet-grain elixir || 黍米之丹 || 三星的仙丹（第26回）
+thirty-six heavens || 三十六天 ||（第26回）
+free immortal of the Great Unity || 太乙散仙（太乙散數） || 第24回起已這樣譯，補進名詞表
+Emperor Wu || 武帝 || 漢武帝（第26回詩中）
+Ginseng Fruit Feast || 人參果會 ||（第26回）
+Lady White Bone || 白骨夫人 || 白虎嶺的屍魔，脊梁上刻有此名（第27回）
+the corpse demon || 屍魔（僵尸） || 白骨夫人的稱呼，不譯作 vampire、zombie（第27回）
+White Tiger Ridge || 白虎嶺 || 「蛇回獸怕的白虎嶺」，屍魔所在（第27回）
+corpse-release method || 解屍法 || 屍魔元神逃走、留下假屍首的法術（第27回）
+Hoop-Loosening Spell || 鬆箍兒咒（松箍兒咒） || 悟空要三藏念的咒，其實沒有（第27回）
+body-beyond-the-body magic || 身外法 || 拔毫毛變分身的法術（第27回）
+letter of banishment || 貶書 || 三藏寫給悟空、逐出師門的文書（第27回）
+mourning stick || 哭喪棒 || 三藏罵悟空金箍棒的話（第27回）
+Earth God / Mountain God || 土地／山神 || 地方小神；「當坊土地」譯 the Earth God of the district，「本處山神」譯 the Mountain God of the place（第27回；之前各回已這樣譯）
+Avici Hell || 阿鼻地獄 || 佛教最苦的地獄（第11回起已用此譯名）
+Pengzu || 彭祖 || 傳說活了八百歲的長壽老人（第27回）
+Lantian jade belt || 藍田帶 || 悟空當年的腰帶（第27回）
+Great Eastern Ocean || 東洋大海 || 悟空回花果山途中所見（第27回）
+the Yellow Robe Demon (Yellow Robe) || 黃袍怪（黃袍老怪、黃袍） || 碗子山波月洞的妖魔，青臉紅鬚（第28回）
+Bowl Mountain || 碗子山 || 黃袍怪所在的山（第28回）
+Moon-in-Waves Cave || 波月洞 || 黃袍怪的洞府（第28回）
+Black Pine Forest || 黑松林 || 三藏在此走失、遇黃袍怪（第28回回目）
+Soul-Fixing Stake || 定魂樁 || 黃袍怪洞中綁唐僧的木樁（第28回）
+Marshal Ma / Marshal Liu || 馬、流二元帥 || 花果山四健將中的兩個赤尻馬猴（第3回起已這樣譯，補進名詞表）
+General Beng / General Ba || 崩、芭二將軍（本回又作「奔」） || 花果山四健將中的兩個通背猿猴（第3回起已這樣譯，補進名詞表）
+seven brothers of Plum Mountain || 梅山七弟兄 || 二郎神和梅山六兄弟合稱（第6回作「six brothers of Plum Mountain」「Seven Sages of Plum Mountain」）（第28回）
+the Bodhisattva Erlang || 二郎菩薩 || 群猴對二郎神的稱呼（第28回）
+the Little Sage || 小聖 || 指二郎神（第6、28回）
+Dragon Kings of the Four Seas || 四海龍王 || 悟空向他們借甘霖洗青花果山（第28回）
+Mind-Monkey || 心猿 || 書中常指悟空（第14回回目起已這樣譯，補進名詞表）
+ox-headed yaksha || 牛頭夜叉 || 形容黃袍怪（第28回）
+Precious Image Kingdom || 寶象國 || 百花羞公主的國家，在波月洞西方三百餘里（第28～29回）
+Hundred Flowers Ashamed (Baihuaxiu) || 百花羞 || 寶象國三公主的乳名，被黃袍怪攝去十三年；「百花公主」譯 my princess Hundred Flowers（第29回）
+the Yellow Robe Demon || 黃袍怪（黃袍妖、黃袍郎） || 碗子山波月洞的妖王；公主叫他「黃袍郎」譯 Yellow Robe, my lord（第28～29回）
+Commissioner of the Palace Gate || 閣門大使 || 宮門傳達的官（第29回）
+Yellow Gate officer || 黃門奏事官（黃門官） || 宮中傳達奏事的官（第29回）
+Grand Secretary of the Hanlin Academy || 翰林院大學士 || 替國王讀家書（第29回）
+General Who Guards the Hall || 鎮殿將軍 ||（第29回）
+Path-Clearing God || 開路神 || 出殯隊伍前開路的巨大神像，用來比喻身材巨大（第29回）
+post-house keeper || 驛丞 || 館驛的主管；館驛譯 the government post-house（第29回）
+travel rescript || 文牒（通關文牒） || 唐太宗發給三藏的通關文書；「倒換文牒」譯 have his travel rescript certified（第29回）
+Zhenguan || 貞觀 || 唐太宗的年號（第29回）
+Dragon-Phoenix Hall || 龍鳳殿 || 百花羞家書中對國王宮殿的稱呼（第29回）
+Palace of Radiant Sun || 昭陽宮 || 王后的宮殿（第29回家書及寶象國賦中）
+Hall of the Supreme Ultimate / Hall of the Canopy / Hall of Burning Incense / Hall for Viewing Literature / Hall for Proclaiming Government / Hall of Welcoming Heroes || 太極殿／華蓋殿／燒香殿／觀文殿／宣政殿／延英殿 || 寶象國賦中的殿名（第29回）
+Palace of Great Brightness / Palace of Lasting Joy / Palace of Glorious Clarity / Jianzhang Palace / Palace Never-Ending || 大明宮／長樂宮／華清宮／建章宮／未央宮 || 寶象國賦中的宮名，多為漢唐長安宮殿（第29回）
+Luoyang Bridge || 洛陽橋 || 繁華之地的代稱（第29回賦中）
+thirty-six transformations || 三十六般變化 || 八戒的變化法（第29回）
+Black-Eye Body-Fixing Spell || 黑眼定身法 || 黃袍怪把唐僧變成老虎的法術（第30回）
+Hall of Silver Peace || 銀安殿 || 寶象國宮中的殿，黃袍怪在此飲宴吃人（第30回）
+Golden Pavilion post-house || 金亭館驛 || 寶象國的館驛，即第29回的 the government post-house（第30回）
+Water-Compelling Spell || 逼水法 || 小龍斟酒高出杯口而不溢的法術（第30回）
+tall candlestand (candlestand) || 滿堂紅 || 有長柄的大熟鐵燭臺，第一次出現譯 tall candlestand，之後 candlestand，黃袍怪拿來當兵器（第30回）
+the third imperial son-in-law || 三駙馬 || 黃袍怪到寶象國的自稱；駙馬譯 imperial son-in-law，單稱時 son-in-law（第30回）
+the young Dragon King of the Western Sea (the little dragon) || 西海小龍王（小龍王、小龍） || 即白龍馬（第30回）
+the imperial moat || 御水河 || 寶象國宮中的河，小龍跳下逃命（第30回）
+Court of Imperial Entertainments || 光祿寺 || 掌管宮中筵席的官署（之前各回已這樣譯，補進名詞表）（第30回）
+Zijian (Cao Zhi) || 子建 || 三國才子曹植，詩中用典（第30回）
+Pan An || 潘安 || 晉代美男子，詩中用典（第30回）
+Jade Maiden's Hair-Washing Basin || 玉女洗頭盆 || 傳說中的仙蹟，花果山賦中（第30回）
+Old Sha || 老沙 || 沙僧的自稱（第30回）
+World-Honored One || 世尊 || 對佛的尊稱（之前各回已這樣譯，補進名詞表）（第30回）
+Horse of the Will || 意馬 || 指白龍馬；第15回回目作 Horse of the Mind，第15回詩及本回作 Horse of the Will（第30回）
+Metal Lord / Wood Mother / Yellow Dame || 金公／木母／黃婆 || 煉丹術語，書中指悟空／八戒／沙僧（之前各回已這樣譯，補進名詞表）（第30回）
+Hall of the Golden Bells || 金鑾殿 || 皇帝的正殿；寶象國正殿（第11回已這樣譯，未收入名詞表）（第31回）
+Kui the Wood Wolf (the Kui star) || 奎木狼（奎星、奎宿） || 二十八宿之一，即黃袍怪的本相；「奎星」譯 the Kui star（第31回）
+Hall of Spreading Fragrance || 披香殿 || 天宮殿名，百花羞前世侍香之處（第31回）
+the jade maiden who tended the incense || 侍香的玉女 || 百花羞的前世（第31回）
+Four Heavenly Preceptors (Zhang, Ge, Xu, Qiu) || 四大天師（張、葛、許、丘） || 張道陵、葛玄、許遜、丘弘濟；第6回已譯 Four Heavenly Preceptors（第31回）
+Pang, Liu, Gou, Bi; Zhang, Tao, Deng, Xin || 龐、劉、苟、畢；張、陶、鄧、辛 || 守南天門的天將元帥；龐劉苟畢第16回已這樣譯（第31回）
+Twenty-Eight Lunar Mansions || 二十八宿 || 第5回已這樣譯；「二十七宿星員」譯 the twenty-seven mansion stars（第31回）
+Palace of the Dipper and the Ox || 斗牛宮 || 第18回已這樣譯（第31回）
+Twelve Branch Gods || 十二元辰 || 第5回已這樣譯（第31回）
+Five Dippers || 五斗 || 東西南北中五方的斗星；第4回「五斗星君」譯 Star Lords of the Five Dippers（第31回）
+Five Sacred Mountains and Four Great Rivers || 五岳四瀆 || 指其神祇（第5、31回）
+Gate of Nonduality || 不二法門 || 佛教語（第31回開篇詩）
+Land of Ultimate Bliss || 極樂世界 || 與「Western Land of Ultimate Bliss（西方極樂世界）」一致的簡稱（第31回開篇詩）
+Great Thunderclap / Thunderclap || 大雷音／雷音 || 大雷音寺的簡稱（第31回詩中）
+Wood Mother || 木母 || 內丹術語，書中指八戒（第22、23回註已用，未收入名詞表）
+Bodhisattva of the Sea || 海上菩薩 || 指觀音菩薩（第31回）
+Three Strategies / Six Secret Teachings || 三略／六韜 || 古代兵書（第31回詩中）
+High Probing Horse / Great Middle Level / Stealing a Peach from Under the Leaves || 高探馬／大中平／葉底偷桃（勢） || 悟空用的棍法招式名（第31回）
+earth-shrinking method || 縮地法 || 第22回已這樣譯（第31回）
+purple-gold alms bowl || 紫金缽盂 || 唐太宗賜三藏的缽（第12回已這樣譯）
+Eastern Pavilion || 東閣 || 「大開東閣」譯 threw open the Eastern Pavilion，指盛情款待（第31回）
+Level-Top Mountain || 平頂山 || 金角、銀角所在的山，徑過六百里（第32回）
+Lotus Flower Cave || 蓮花洞 || 平頂山中金角、銀角的洞府（第32回）
+the Great King Golden Horn (Golden Horn) || 金角大王（金角） || 蓮花洞的大魔頭，銀角的哥哥（第32回）
+the Great King Silver Horn (Silver Horn) || 銀角大王（銀角） || 金角的弟弟，帶三十名小妖巡山捉住八戒（第32回）
+the Duty Officer of the day || 日值功曹 || 四值功曹中值日的一位；第15回已這樣譯；本回變成樵夫報信（第32回）
+Seven-Star Sword || 七星劍 || 銀角大王的兵器（第32回）
+portrait scroll / spirit portrait || 影神圖／影神 || 金角畫的師徒四人圖像；八戒拿「影神」和「精神」開玩笑時譯 spirit portrait（第32回）
+the Crow's Nest monk || 烏巢和尚 || 即烏巢禪師（第32回）
+the Bureau of Earth || 土府 || 悟空說土魔要解送的地方（第32回）
+the Perfected Warrior || 真武 || 即真武大帝，鎮守北方；名詞表另有其稱號 Demon-Sweeping Patriarch（蕩魔祖師）；之前詩註已用 Perfected Warrior（第32回）
+the Lord of Fire Virtue || 火德（火德星君） || 南方火神（第32回）
+the Lord of the Sea || 海主 || 管蛟精的海神（第32回）
+the Sage (of the East) || 東方的聖 || 說法不一，可能指第5回的東方崇恩聖帝（Holy Emperor Chong'en），見待查（第32回）
+City God || 城隍 || 守護城市的神；之前各回已這樣譯，未收入名詞表（第32回）
+the land of relics || 舍利國 || 說法不一，見待查（第32回詩中）
+jiaoliao bug || 蟭蟟蟲 || 悟空常變的極小飛蟲（全書18處，第32回首見）；是哪一種蟲說法不一，見待查
+Shrewd Ghost || 精細鬼 || 蓮花洞小妖，拿紅葫蘆（第33回）
+Clever Bug || 伶俐蟲 || 蓮花洞小妖，拿玉淨瓶（第33回）
+the Senior Great King / the Second Great King || 大大王／二大王 || 小妖對金角、銀角大王的稱呼；敘述中「老魔」譯 the elder demon，「二魔」譯 the second demon（第33回）
+Moving Mountains and Overturning Seas || 移山倒海 || 銀角大王遣山壓悟空的法術名；「遣山咒法」依第32回譯 Mountain-Moving Spell（第33回）
+body-weighting magic || 重身法 || 悟空嘲笑妖怪用的法術（第33回）
+Mount Sumeru / Mount Emei / Mount Tai || 須彌山／峨嵋山／泰山 || 銀角大王遣來壓悟空的三座山；須彌山第21回、泰山第22回已這樣譯（第33回）
+the Black Killer God || 黑殺神（黑煞神） || 道教凶神，詩中比喻（第33回）
+the Taoist of the Clear Ox / the Master of the Plain Scroll || 清牛道士／素券先生 || 詩中用典，說法不一（第33回）
+Scripture of the Northern Dipper / Southern Dipper Scripture || 北斗經／南斗經 || 道教經典（第33回）
+Day Patrol God / Night Patrol God (patrol god) || 日遊神／夜遊神（遊神） || 巡行人間的神（第33回）
+Northern Heavenly Gate || 北天門 || 天宮北門，真武所守（第33回）
+the Perfected Warrior (Zhenwu); the Patriarch || 真武（祖師） || 真武大帝；第21回詩中已譯 the Perfected Warrior，即第18回的蕩魔祖師（Demon-Sweeping Patriarch），本回單稱「祖師」譯 the Patriarch（第33回）
+Black Vulture Banner (the black banner) || 皂雕旗（皂旗） || 真武的旗，哪吒借來遮住日月星辰（第33回）
+Bohai Sea || 渤海 || 悟空騙小妖說他們站在渤海岸上（第33回）
+Third Prince Nezha / Prince Nezha || 哪吒三太子／哪吒太子 || 名詞表已收「Nezha || 哪吒（三太子）」，本回稱法（第33回）
+the Gate of the Three Mountains || 三山門 || 書中本指寺院正門（第16、98回）；本回借指壓悟空的三座山，雙關（第33回）
+double-hour || 時辰 || 「半個時辰」譯 half a double-hour，「一時三刻」譯 one double-hour and three quarters，與前面各回一致（第33回）
+Mountain-Clinging Tiger || 巴山虎 || 銀角大王常隨的小妖，奉命去壓龍洞請老奶奶，被悟空打死；悟空用毫毛變成他（第34回）
+Sea-Leaning Dragon || 倚海龍 || 銀角大王常隨的小妖，和巴山虎同去請老奶奶，被悟空打死；悟空自己變成他（第34回）
+Dragon-Crushing Mountain / Dragon-Crushing Cave || 壓龍山／壓龍洞 || 金角、銀角的母親住處（第34回；第35回也出現，請對齊）
+the Old Granny (Granny); Mother || 老奶奶（奶奶）；老母親、母親 || 金角、銀角的母親，本相是九尾狐狸；小妖稱「老奶奶」譯 the Old Granny，當面稱「奶奶」譯 Granny，兩個魔頭稱「母親」譯 Mother（第34回）
+nine-tailed fox || 九尾狐狸 || 老奶奶的本相（第34回）
+Shimmering Golden Rope || 幌金繩（幌金索、金繩） || 金角、銀角的寶貝之一，原收在老奶奶處；「幌金索」同樣譯 Shimmering Golden Rope，單稱「金繩」譯 the golden rope（第34回；第35回也出現，請對齊）
+Plantain-Leaf Fan || 芭蕉扇 || 銀角大王的五件寶貝之一（第34回；第35回也出現，請對齊；第59回以後鐵扇公主的芭蕉扇同名）
+Rope-Tightening Spell / Rope-Loosening Spell || 緊繩咒／鬆繩咒 || 使用幌金繩的咒語（第34回）
+body-shrinking magic || 瘦身法 || 悟空想用來脫出幌金繩的法術（第34回）
+Novice the Sun || 者行孫 || 悟空把「孫行者」倒過來起的假名；英文把 Sun the Novice 倒過來（第34回）。建議第35回的「行者孫」譯 Novice Sun，三個名字才分得開
+as-you-wish Buddha treasures || 如意佛寶 || 能隨身變大變小的寶貝，指金箍棒和悟空騙來的寶貝（第34回）
+the outer squad || 外班 || 悟空假稱自己是「外班的」小妖；「外班長官」譯 Officer of the outer squad（第34回）
+lion-and-barbarian belt || 獅蠻帶 || 金角大王腰間的帶子，被假小妖拿去換下幌金繩；第10回註已解釋獅蠻（第34回）
+Boshan censer || 博山爐 || 爐蓋做成海上仙山形狀的香爐（第34回）
+the True Lord of Guankou || 灌口（活）真君 || 即 Erlang Shen（顯聖二郎真君），詩中比喻（第34回）
+the boy who tends the golden furnace / the boy who tends the silver furnace || 看金爐的童子／看銀爐的童子 || 金角、銀角大王的本相，老君的童子（第35回）
+the Old Uncle || 老舅爺 || 小妖對狐阿七的稱呼（第35回）
+the Supreme Patriarch / the Supreme Daoist Patriarch || 太上老祖／太上道祖 || 指太上老君；「道祖」依名詞表 the Daoist Patriarch（第35回）
+the Supreme Lord Li || 太上李老君 || 即太上老君（Lord Lao Zi），老子姓李（第35回）
+Nüwa || 女媧 || 煉石補天的女神（第35回）
+Mount Kunlun || 崑崙山 || 神話中的神山（第35回）
+the Qian quarter || 乾宮 || 八卦乾位，西北方（第35回）
+the fire of Bing and Ding / the Li palace || 丙丁火／離宮 || 五行、八卦中屬火的南方（第35回）
+King Wen of the Book of Changes / Confucius the Sage / Mistress Peach Blossom / Master Guiguzi || 周易文王／孔子聖人／桃花女先生／鬼谷子先生 || 悟空「發課」時唸的占卜祖師（第35回）
+Sutra of Rebirth || 《受生經》 || 八戒要替銀角唸的經（第35回）
+split-body magic || 分身法 || 即身外法（第35回）
+fire-warding hand-sign || 避火訣 || 悟空避火的手訣（第35回）
+crescent-bladed halberd || 方天戟 || 狐阿七的兵器（第35回）
+jade-couch throne || 玉局寶座 || 老君的寶座，說法不一（第35回）
+Tushita Court || 兜率院 || 即兜率宮（第35回）
+the Great Luo Heaven || 大羅天 || 道教最高一層天（第35回）
+# 第 1 回整理補（12/25）
+yuan / hui || 元／會 || 天地週期：一元十二萬九千六百年，分十二會；「戌會」譯 the hui of xu，以此類推（第1回）
+the Dipper Palace || 斗府 || 北斗所在的天宮（第1回）
+yellow-essence root || 黃精 || 藥草，照字面譯，不用 Solomon's seal（第1回）
+Precious Grove Monastery || 寶林寺（敕建寶林寺） || 三藏借宿的寺院；匾額「敕建寶林寺」譯 Precious Grove Monastery, Built by Imperial Command（第36回）
+Thirty-Li Inn || 三十里店 || 僧官叫三藏去投宿的地方，在寶林寺正西四五里（第36回）
+the monastic official || 僧官 || 寶林寺管事的老和尚（第36回）
+Venerable Prior / Prior || 老院主／院主 || 照第16、17回「院主」譯 prior；本回指寶林寺僧官，三藏對同一人兼稱院主、老院主，統一作 Prior（第16回稱金池長老的「老院主」作 Venerable abbot，是另一人）（第36回）
+temple servant || 道人 || 寺院裏打雜的人，不是道士（第16回起已這樣譯，補進名詞表）（第36回）
+Vajra Guardians || 金剛 || 寺院山門內的一對守護力士塑像（第36回）
+Dhrtarastra / Vaisravana / Virupaksa || 持國／多聞／廣目（天王） || 四大天王中的另外三位，照增長天王 Virudhaka 的寫法（第36回）
+Precious Hall of the Great Hero || 大雄寶殿 || 寺院正殿（第36回）
+Guanyin seated facing backward || 倒座觀音 || 大殿後門背對主像而坐的觀音像（第36回）
+Vairocana hat || 毘盧帽 || 第12回起已這樣譯，補進名詞表（第36回）
+twenty-five-strip Bodhidharma robe || 二十五條達摩衣 || 三藏穿的袈裟（第36回）
+Dagong shoes || 達公鞋 || 三藏穿的鞋，說法不一（第36回）
+Ten-Thousand-Buddha Pavilion / Tathagata Hall / Morning Sun Tower / Gate of the Great Hero || 萬佛閣／如來殿／朝陽樓／大雄門 || 寶林寺詩中的殿閣名（第36回）
+Manjusri Terrace / Maitreya Hall / Hall of Great Compassion || 文殊臺／彌勒殿／大慈廳 || 寶林寺詩中的殿閣名；「伽藍舍」譯 the lodge of the temple guardians（第36回）
+Mountain-Viewing Tower / Pavilion of Pacing the Void / Terrace of Wondrous Height || 看山樓／步虛閣／妙高臺 || 寶林寺詩中的樓閣名（第36回）
+Wisdom Augmented / the King Who Could Not Keep Me / Three-Edged Seeds / Horse Bells / Thorny Mustard / Poria / Guarding Myself / Bamboo Sap / Fennel, Turning Home || 益智／王不留行／三棱子／馬兜鈴／荊芥／茯苓／防己／竹瀝／茴香 || 三藏藥名詩中的九味中藥，照字面意思譯（第36回）
+the Five Commissions || 五府 || 明代五軍都督府，書中常說「五府六部」（第36回詩中）
+Yu Liang / Yuan Hong || 庾亮／袁宏 || 東晉人，三藏詠月詩中的典故（第36回）
+the Han gardens / the Qin tower || 漢苑／秦樓 || 三藏詠月詩中的典故（第36回）
+"White Snow" || 白雪（陽春白雪） || 古曲名（第36回詩中）
+the dark of the moon / the new moon / the upper bowstring / the full moon / the lower bowstring || 晦／朔／上弦／望／下弦 || 悟空講月相；詩中「前弦／後弦」譯 the front bowstring / the back（第36回）
+yang soul / yin soul || 陽魂／陰魄 || 內丹說月的光明、黑暗兩部分（第36回）
+the two-eights / the nine-nines || 二八／九九 || 內丹術語，說法不一（第36回）
+Earth Mother || 土母 || 內丹術語，即黃婆（Yellow Dame），書中常指沙僧（第36回）
+the three houses || 三家 || 本回內丹的水、火、土三家（上句「水火……土母」點明；第49回「還丹炮煉伏三家。土是母」同義），和第2回儒釋道「三家」（the Three Schools）不同（第36回）
+the Long River || 長江 || 照字面譯（第36回詩中）
+the three evil paths || 三塗 || 地獄、餓鬼、畜生三惡道（第36回八戒詩中）
+Black Rooster Kingdom || 烏雞國 || 國王被全真推下井害死、全真變成國王占了國家的國度，在寶林寺正西四十里（第37回）
+the Ghost King (the king of the Black Rooster Kingdom) || 鬼王（烏雞國王） || 回目稱鬼王；被害死三年的烏雞國王鬼魂（第37回）
+the Daoist / a Daoist of the Complete Perfection || 全真 || 從鍾南山來的妖道，第一次出現譯 a Daoist of the Complete Perfection，之後 the Daoist；悟空口中的「道士」也譯 Daoist（第37回）
+the crown prince || 太子（儲君） || 烏雞國王的親生兒子；「殿下」譯 Your Highness（第37回）
+Mount Zhongnan || 鍾南山 || 即終南山，全真自稱來處（第37回）
+Emperor-Making Ware || 立帝貨 || 悟空變成小和尚藏在紅匣中時假稱的寶貝名，暗示重立真帝（參第39回「只為當朝立帝王」）（第37回）
+gold-inlaid white jade tablet (white jade tablet; jade tablet) || 金廂白玉珪（白玉珪、玉珪） || 烏雞國王手中執的玉圭，留給三藏作表記（第37回）
+eight-sided glazed well || 八角琉璃井 || 御花園中國王被推下的井（第37回）
+the imperial garden || 御花園 || 烏雞國王宮的花園（第37回）
+Night Patrol God || 夜遊神 || 名詞表已收「Day Patrol God / Night Patrol God」；本回送國王鬼魂入寺（第37回）
+Devas who guard the Dharma || 護法諸天 || 暗中保護唐僧的天神；諸天依前回譯 devas（第37回）
+the chief City God || 都城隍 || 統管各地城隍的城隍神（第37回）
+Heaven's Equal of the Eastern Peak || 東嶽齊天 || 即東嶽天齊仁聖大帝（泰山神），書中別處作「東岳天齊」（第56回）；不用 Equal to Heaven，免得和齊天大聖混淆（第37回）
+Ten Kings of the Underworld || 十代閻羅 || 與名詞表「十代閻王」同譯（第37回）
+the Eternal Life Emperor of the Eastern Peak || 東岳長生帝 || 形容國王相貌的神號；說法不一，見待查（第37回）
+Wenchang, the Lord of Enlightening Transformation || 文昌開化君 || 即文昌帝君，掌文運的神（第37回）
+Heaven-Piercing Crown || 沖天冠 || 帝王的冠（第37回）
+Carefree Shoes || 無憂履 || 帝王的鞋（第37回）
+the Liang Emperor's Water Litany || 《梁皇水懺》 || 三藏夜裏念的懺文（第37回）
+the True Sutra of the Peacock || 《孔雀真經》 || 即名詞表的 Peacock Sutra（《孔雀經》），「真經」是尊稱（第37回）
+Five Phoenix Tower || 五鳳樓 || 宮中樓名；第11回已這樣譯，未收入名詞表（第37回）
+rear palace gate || 後宰門 || 皇宮後門；第10回已這樣譯，未收入名詞表（第37回）
+Zhengyang Gate || 正陽門 || 正南的城門（第37回）
+King Yu || 禹王 || 治水的夏禹（第37回）
+Fusang tree || 扶桑 || 神話中日出處的大樹；「扶桑日」譯 the sun from the Fusang tree（第37回）
+Book of Changes of Zhou || 《周易》 || 第35回「周易文王」已用 Book of Changes（第37回）
+the four kindnesses || 四恩 || 天地蓋載、日月照臨、國王水土、父母養育之恩（第37回）
+Brocade Fragrance Pavilion || 錦香亭 || 烏雞國後宮中正宮娘娘坐著流淚的亭子（第38回）
+the queen of the main palace || 正宮娘娘（國母、皇后） || 烏雞國王的正宮皇后，太子的生母；「國母」譯 the queen his mother（第38回；第37回「正宮皇后」已譯 my queen of the main palace）
+Well Dragon King || 井龍王 || 烏雞國御花園八角琉璃井底水晶宮的龍王（第38回）
+Face-Fixing Pearl || 定顏珠 || 井龍王用來保住烏雞國王屍首容顏不壞的寶珠（第38回）
+Water-Repelling Pearl || 辟水珠 || 井龍王的寶珠，摘下後水晶宮就不見（第38回）
+Xiao He || 蕭何 || 漢高祖的丞相，制定漢律；「蕭何的律法」譯 the laws of Xiao He（第38回）
+Youli || 羑里 || 商紂王囚禁周文王之處，借指監牢（第38回）
+"Om ram, purify the Dharma realm" || 唵藍淨法界 || 淨法界真言，悟空用來拘喚山神土地（第38回）
+the Yangtze, the Yellow River, the Huai and the Ji || 江、河、淮、濟 || 四瀆；名詞表已收「Five Sacred Mountains and Four Great Rivers || 五岳四瀆」（第38回）
+Zhu Nine-Precepts || 豬九戒 || 悟空拿八戒名字取笑的說法；同句的「豬八戒」配合譯 Zhu Eight-Precepts（第19回 Bajie, 'Eight Precepts'）（第38回）
+His Highness of a Thousand Years || 千歲殿下 || 軍士對太子的稱呼（第38回）
+the inner city wall || 裏羅城 || 烏雞國內城的城牆（第38回）
+tea roses || 荼（荼蘼） || 御花園詞中的花；原文漏「蘼」字；依第24回「荼架」譯 a trellis of tea roses（第38回）
+Ninefold-Refined Soul-Restoring Elixir (Soul-Restoring Elixir) || 九轉還魂丹（還魂丹） || 太上老君的仙丹，悟空討來一粒救活烏雞國王；「九轉」依第26回 Ninefold-Refined（第39回）
+the Thirty-Three Heavens || 三十三天 || 天有三十三層；第5回已這樣譯，未收入名詞表（第39回）
+the Heaven Beyond Sorrow || 離恨天 || 三十三天最高一層，老君住處；「離恨天宮兜率院」譯 the Tushita Court in the Palace of the Heaven Beyond Sorrow；第5回已這樣譯，未收入名詞表（第39回）
+Hall of Divine Mists || 靈霄殿 || 即靈霄寶殿（Precious Hall of Divine Mists）的簡稱（第39回）
+Heavenly Palace of the Dipper and the Ox || 斗牛天宮 || 即斗牛宮（Palace of the Dipper and the Ox）（第39回）
+Heavenly Tushita Palace || 兜率天宮 || 即兜率宮（Tushita Palace）（第39回）
+the old patriarch || 老祖 || 指太上老君，與名詞表「太上老祖」the Supreme Patriarch 對應（第39回）
+Manjusri (Wenshu) || 文殊菩薩（文殊） || 四聖之一，本回收回坐騎青毛獅子；第21、23回已這樣譯，未收入名詞表（第39回）
+blue-haired lion || 青毛獅子 || 文殊菩薩的坐騎，假變烏雞國王的妖魔；第21回「青毛獅」已這樣譯（第39回）
+lion king || 獅猁王 || 詩中稱青毛獅子；說法不一，見待查（第39回）
+demon-revealing mirror || 照妖鏡 || 照出妖怪原身的鏡子；第6回托塔天王的照妖鏡已這樣譯，本回文殊菩薩所用（第39回）
+Mount Wutai || 五臺山 || 文殊菩薩的道場（第39回）
+Duan Gate || 端門 || 宮城正南的大門（第39回）
+the vermilion steps || 丹墀 || 宮殿前的紅色臺階（第39回）
+Li Shimin || 李世民 || 唐太宗（Emperor Taizong）的名字，太子口中直呼其名（第39回）
+the kingdom of Wusi || 烏斯國 || 即烏斯藏（Wusizang），悟空供詞中的省稱（第39回）
+Gao Village || 高家莊 || 即高老莊，與名詞表同譯（第39回）
+freezing spell || 定身法 || 使人定住不能動的法術；第5回起已這樣譯，未收入名詞表（第39回）
+the Eighteen Guardians of the Faith who escort the master || 一十八位護駕伽藍 || 即十八位護教伽藍，「護駕」指護送唐僧（第39回）
+the Mountain God of this region || 本境山神 || 與名詞表「本處山神」the Mountain God of the place 同類（第39回）
+the golden-bodied Six Jia gods || 六甲金身 || 救文殊菩薩出御水河的六甲神（第39回）
+acolyte / temple servant || 行童（行童道人） || 悟空替國王編的身分：挑擔的行童；不用 novice，免得和 Sun the Novice（行者）混淆；「道人」依名詞表 temple servant，「老道」譯 old servant（第39回）
+the Storied Tower / the Bright Hall / the Cinnabar Field / the Bubbling Spring / the Niwan Palace || 重樓／明堂／丹田／湧泉／泥垣宮 || 道家說的人身部位，悟空度氣經過之處；明堂說法不一，見待查（第39回）
+the Elixir Mother / the Infant || 丹母／嬰兒 || 詩中的內丹術語，大概指王后與太子；說法不一，見待查（第39回）
+garlic-pounding blow || 搗蒜打 || 從上往下直搗的打法（第39回；後文還會出現）
+Red Boy || 紅孩兒 || 牛魔王與羅剎女的兒子，乳名；住號山枯松澗火雲洞（第40回；第41回同名）
+the Great King Holy Infant || 聖嬰大王 || 紅孩兒的稱號（第40回）
+Roaring Mountain (the Six-Hundred-Li Drill-Head Roaring Mountain) || 號山（六百里鑽頭號山） || 紅孩兒鎮守的山；「鑽頭」說法不一，照字面譯 Drill-Head（第40回）
+Withered Pine Ravine || 枯松澗 || 號山中的澗，火雲洞在澗邊（第40回）
+Fire-Cloud Cave || 火雲洞 || 紅孩兒的洞府（第40回）
+the Rakshasi || 羅剎女 || 牛魔王的妻子，紅孩兒的母親（第40回；第59回以後的鐵扇公主）
+Flaming Mountain || 火燄山 || 紅孩兒修行三百年的地方（第40回）
+True Samadhi Fire || 三昧真火 || 紅孩兒煉成的神火；與名詞表 samadhi fire（三昧火）對齊（第40回）
+Red Million / Red Hundred-Thousand || 紅百萬／紅十萬 || 紅孩兒編的身世中祖父、父親的渾名（第40回）
+Red the Third || 紅三 || 紅孩兒編的族伯（第40回）
+Li Si || 李四 || 紅孩兒編的姨夫，住澗頭（第40回）
+the Mao-You star method || 卯酉星法 || 悟空要叫妖怪和唐僧不得見面的說法；卯東酉西，星辰不相見（第40回）
+mountain-moving, earth-shrinking method || 移山縮地之法 || 悟空把妖怪撇在後頭的法術；縮地法依名詞表 earth-shrinking method（第40回）
+green jade belt / ochre-yellow robe || 碧玉帶／赭黃袍 || 帝王的腰帶和袍子；第11回已這樣譯，未收入名詞表（第40回）
+the Lord of the Heart || 心君 || 詩中語，心為一身之主；說法不一，或指悟空或指唐僧（第40回）
+Knife || 刀（刀歸） || 回目「猿馬刀歸」的刀，大概即刀圭（Knife Point，指沙僧）；說法不一（第40回）
+fire-tipped spear || 火尖槍 || 紅孩兒的兵器，丈八長（第41回）
+the five carts || 五輛小車兒（火車子） || 紅孩兒按金木水火土擺下、噴火時一齊冒火的小車；「火車子」譯 the fire carts（第41回）
+True Samadhi Fire || 三昧真火 || 與第40回同譯；名詞表已收 samadhi fire（三昧火）（第41回）
+the Flood-Dragon Demon King, the Great Sage Who Overturns the Sea || 蛟魔王（覆海大聖） || 悟空七兄弟的二哥；照第3回譯（第4回作 the Jiao-Dragon Demon King，前後不一），未收入名詞表（第41回）
+the Great Roc Demon King, the Great Sage Who Throws Heaven into Chaos || 大鵬魔王（混天大聖） || 七兄弟的三哥；第3、4回作鵬魔王 the Roc Demon King（第41回）
+the Lion King, the Great Sage Who Moves Mountains || 獅㾩王（移山大聖） || 七兄弟的四哥；第3、4回作獅狔王，照第4回譯（第41回）
+the Macaque King, the Great Sage Who Commands the Wind || 獼猴王（通風大聖） || 七兄弟的五哥；第3、4回已這樣譯（第41回）
+the Snub-Nosed Monkey King, the Great Sage Who Drives Away Gods || 狨王（驅神大聖） || 七兄弟的六哥；第3、4回已這樣譯（第41回）
+the Great Sage Who Pacifies Heaven || 平天大聖 || 牛魔王的稱號；第4回已這樣譯，未收入名詞表（第41回）
+the Good-Wealth Lad || 善財郎 || 詩中稱紅孩兒，預指他日後成為善財童子（第41回）
+Ao Run, Dragon King of the Northern Sea / Ao Shun, Dragon King of the Western Sea || 北海龍王敖閏／西海龍王敖順 || 本回原文如此；名詞表（第3回）作北海敖順、西海敖閏。全書敖閏9見、敖順14見：敖閏除本回外都是西海（第3、8、15、23回）；敖順在第3、46、77回是北海，在第41、43、92回是西海。照各回原文譯（第41回）
+sea-patrolling yaksha || 巡海夜叉 || 東海巡海的夜叉；第9回起已這樣譯（第41回）
+the Three Officials / the Great Unity || 三官／太乙 || 降雨要「三官舉筆，太乙移文」；三官即天官、地官、水官；太乙說法不一，見待查（第41回）
+the Thunder God, the Mother of Lightning, the Earl of Wind and the Cloud Boys || 雷公、電母、風伯、雲童 || 降雨時會令的神；雷公依名詞表，其餘照第10回譯（第41回）
+Marshal Carp / Admiral Bream / Grand Commandant Black Carp / Regional Commander Whitefish / the Red-Eyed Horse Lad / the Black-Armored General / Captain Dolphinfish / Privy Councillor Giant Turtle / Lord Minister Tortoise / Chancellor Alligator / Commander-in-Chief Softshell / Clerk Sheatfish || 鯉元帥／鯁提督／鯖太尉／鮊都司／紅眼馬郎／黑甲將軍／鯕把總／黿樞密／龜相公／鼉丞相／鱉總戎／鮎外郎 || 四海龍王點起的水族官兵；鯁提督照第3回譯 Admiral Bream；紅眼馬郎說法不一，見待查（第41回）
+the Three Passes || 三關 || 道家說的背後三關（尾閭、夾脊、玉枕），悟空氣透三關而甦醒（第41回）
+Chan method of massage || 按摩禪法 || 八戒救醒悟空的按摩法（第41回）
+as-you-wish leather bag || 如意的皮袋 || 紅孩兒裝八戒的皮袋（第41回）
+the second gate || 二門 || 洞府的第二道門（第41回）
+the six strong generals || 六健將 || 紅孩兒的六個心腹小妖；「健將」依第1回 strong generals（第41回）
+Fog-in-the-Clouds / Clouds-in-the-Fog / Swift-as-Fire / Quick-as-Wind / Rouse-Blaze-Lift / Lift-Blaze-Rouse || 雲裏霧／霧裏雲／急如火／快如風／興烘掀／掀烘興 || 六健將的名字；後兩名說法不一，見待查（第41回）
+the Old Great King || 老大王 || 紅孩兒稱父親牛魔王（第41回）
+the Twenty-Four Devas（第22回人物已這樣譯，名詞表未收） || 二十四路諸天 || 二十四路諸天（第42回）
+the Deva Mother of Ghost-Children || 鬼子母諸天 || 鬼子母諸天（訶利帝母）（第42回）
+the Good-Wealth Dragon Girl || 善財龍女 || 善財龍女（觀音身邊的龍女；是一人還是善財、龍女兩人，見存疑）（第42回）
+the Good-Wealth Lad（照第41回「善財郎」） || 善財童子 || 善財童子（紅孩兒受戒後的稱號）（第42回）
+the white parrot（第12、26回已這樣譯，名詞表未收） || 白鸚哥 || 白鸚哥（觀音的白鸚鵡）（第42回）
+Hui'an the Novice, Guardian of the Dharma || 護法惠岸行者 || 護法惠岸行者（第42回）
+the Heavenly Dipper swords || 天罡刀 || 天罡刀（托塔李天王的刀，共三十六把）（第42回）
+the Cloud Tower Palace || 雲樓宮殿 || 雲樓宮殿（托塔李天王的宮殿）（第42回）
+a thousand-petaled lotus throne || 千葉蓮臺 || 千瓣蓮臺（天罡刀所化）（第42回）
+a five-colored treasure lotus throne || 五色寶蓮臺 || 五色寶蓮臺（第42回）
+Luojia Cliff || 落伽崖 || 落伽崖（普陀山的山崖）（第42回）
+the fiend-subduing pestle / the demon-subduing pestle || 降妖杵／降魔杵 || 木叉的杵（同一件兵器，原文兩種叫法）（第42回）
+the Golden Hoop / the Golden-Hoop Spell || 金箍兒／金箍兒咒 || 金箍兒（三箍之一，套住紅孩兒）／金箍兒咒（第42回）
+the Constricting Hoop || 禁箍兒 || 禁箍兒（三箍之一，收了守山大神）（第42回）
+Zhang Daoling, the Heavenly Preceptor (Mr. Zhang Daoling of the Patriarchal Court) || 張道齡（祖庭道齡張先生） || 張道陵天師（原文作「道齡」）（第42回）
+the thunder fast || 雷齋 || 雷齋（第42回）
+the as-you-wish bag || 如意袋 || 如意袋（即第41回「如意的皮袋」）（第42回）
+Bangni || 幫泥 || 幫泥（詩中烏龜的出處，意思不詳）（第42回）
+Mount Tai Pressing on the Crown || 太山壓頂 || 太山壓頂（觀音替紅孩兒剃的髮型）（第42回）
+the Black River || 黑水河 || 黑水河（第43回）
+Hengyang Gorge, Divine Mansion of the Black River || 衡陽峪黑水河神府 || 衡陽峪黑水河神府（第43回）
+the God of the Black River (the River God) || 黑水河神（河神） || 黑水河的河神（第43回）
+the Alligator Dragon (the Little Alligator Dragon) || 鼉龍（小鼉龍、妖鼉、鼉怪） || 鼉龍（第43回）
+Tuo Jie || 鼉潔 || 鼉潔（鼉龍的名字）（第43回）
+Prince Mo'ang || 摩昂（摩昂太子） || 摩昂太子，西海龍王的太子（第43回）
+Mo'ang, Heir of the Western Sea, Young Commander || 西海儲君摩昂小帥 || 摩昂的旗號（第43回）
+the Western Ocean || 西洋海（西洋大海） || 西洋大海，即西海（第43回）
+bamboo-jointed steel whip || 竹節鋼鞭 || 鼉龍的兵器（第43回）
+three-edged mace (golden mace) || 三棱簡（三稜簡、金簡） || 摩昂的兵器，三稜鐧（第43回）
+the black-fish spirit || 黑魚精 || 送請帖的魚精（第43回）
+sea-scouting yaksha || 探海的夜叉 || 西海探海的夜叉（第43回）
+the Little Yellow Dragon || 小黃龍 || 涇河龍王長子，住淮河（第43回）
+the Little Black Dragon || 小驪龍 || 次子，住濟水（第43回）
+the Blue-Backed Dragon || 青背龍 || 三子，占長江（第43回）
+the Red-Whiskered Dragon || 赤髯龍 || 四子，鎮黃河（第43回）
+the Futile-Toil Dragon || 徒勞龍 || 五子，替佛祖管鐘（第43回）
+the Steady-Beast Dragon || 穩獸龍 || 六子，替神宮鎮屋脊（第43回）
+the Jingzhong Dragon || 敬仲龍 || 七子，替玉帝守華表（第43回）
+the Shen-Dragon || 蜃龍 || 八子，在東海大哥處撐太岳（第43回）
+the Heavenly Bureau || 天曹 || 天上的官署（第43回）
+the Guanyin twist || 觀音扭 || 觀音扭（合掌的姿態，存疑）（第43回）
+the fifty-three visits || 五十三參 || 善財童子參訪五十三位善知識（第43回）
+the three-three practices || 三三行 || 三三之行（存疑）（第43回）
+Golden Immortal of the Great Unity || 太乙金仙 || 太乙金仙（第43回）
+the Cart-Slow Kingdom || 車遲國 || 車遲國（第44回起師徒所到的國家，敬道滅僧）（第44回）
+the Great Immortal Tiger-Strength || 虎力大仙 || 虎力大仙（車遲國大國師）（第44回）
+the Great Immortal Deer-Strength || 鹿力大仙 || 鹿力大仙（車遲國二國師）（第44回）
+the Great Immortal Goat-Strength || 羊力大仙 || 羊力大仙（車遲國三國師）（第44回）
+the National Preceptor || 國師 || 國師（國王封的國家級法師，指三位大仙；與第45回一致）（第44回）
+National Preceptor, Elder Brother, Master || 國師兄長先生 || 國師兄長先生（朝廷對三位大仙的稱呼）（第44回）
+Bodhisattva King of Great Strength || 大力王菩薩 || 大力王菩薩（和尚拉車時喊的號子）（第44回）
+Zhiyuan Monastery, Built by Imperial Command || 敕建智淵寺 || 智淵寺（先王太祖敕建，沒被拆毀的寺）（第44回）
+the late king, the Grand Progenitor || 先王太祖 || 先王太祖（車遲國已故的開國君王）（第44回）
+the Abbey of the Three Pure Ones || 三清觀 || 三清觀（虎力等大仙的道觀）（第44回）
+the Hall of the Three Pure Ones || 三清殿 || 三清殿（三清觀的正殿）（第44回）
+the Daoist Lord of Spiritual Treasure || 靈寶道君 || 靈寶道君（三清之一，坐左邊）（第44回）
+the Hall of the Vajra Guardians || 金剛殿 || 金剛殿（寺院山門內供金剛的殿）（第44回）
+the spine path / the two passes; 回目「脊關」the Spine Pass || 夾脊／雙關 || 夾脊小路、兩座大關（沙灘上坡的路；也是內丹背後三關之一）（第44回）
+Taihao || 太昊 || 太昊（伏羲，東方春天之帝）（第44回）
+Goumang || 勾芒 || 勾芒（春神、木神）（第44回）
+Penghu || 蓬壺 || 蓬壺（即蓬萊仙山）（第44回）
+the Palace of Transforming Joy || 化樂宮 || 化樂宮（存疑，大概是化樂天的宮殿）（第44回）
+the Classic of the Way and Its Virtue || 《道德經》 || 道德經（第44回）
+the Litany for Dispelling Calamities || 消災懺 || 消災懺（道教消災的懺文）（第44回）
+the high priest || 高公 || 高功（主持法事的道士）（第44回）
+the Canopy star || 華蓋 || 華蓋星（命犯華蓋，宜出家）（第44回）
+the Three Jewels || 三寶 || 三寶（佛、法、僧）（第44回）
+a Place Where the Five Grains Turn on the Wheel of Rebirth || 五穀輪迴之所 || 五穀輪迴之所（悟空戲稱廁所）（第44回）
+water-and-fire basket || 水火籃 || 水火籃（雲遊道士隨身帶的籃子）（第44回）
+the Cart-Slow Kingdom || 車遲國 || 車遲國（第44回起）（第45回）
+the Abbey of the Three Pure Ones || 三清觀 || 供奉三清的道觀（第45回）
+the Great Immortal Tiger-Strength || 虎力大仙 || 車遲國國師之首（第45回）
+the Great Immortal Deer-Strength || 鹿力大仙 || 車遲國國師，排第二（第45回）
+the Great Immortal Goat-Strength || 羊力大仙 || 車遲國國師，排第三（第45回）
+the National Preceptor || 國師 || 國王封的法師，指三位大仙（第45回）
+the Grand Tutor on duty || 當駕的太師 || 值班的太師（第45回）
+Zhiyuan Monastery || 智淵寺 || 車遲國的寺院，師徒借住處（第45回）
+Lord Deng (Old Deng) || 鄧天君（老鄧） || 雷部天君（第45回）
+Granny Wind || 風婆婆 || 司風的女神（第45回）
+Xun Erlang || 巽二郎 || 風神（第45回）
+the Cloud-Pushing Boy (the cloud boy) || 推雲童子（雲童） || 佈雲的神（第45回）
+the Mist-Spreading Lord (the mist lad) || 佈霧郎君（霧子） || 佈霧的神（第45回）
+the Celestial Worthy of the Nine Heavens, Responder to the Primal, Universal Transformer by the Voice of Thunder || 九天應元雷聲普化天尊 || 雷部之首（第45回）
+the Chief Office of Thunder || 雷霆都司 || 掌管雷霆的總司（第45回）
+the envoys of the Wild Thunder of the Five Directions || 五方蠻雷使者 || 壇上木樁寫的雷神使者（第45回）
+talisman-bearing envoys || 執符使者 || 拿符的使者（紙紮像）（第45回）
+the Five Thunders method || 五雷法 || 道士召雷的法術（第45回）
+command tablet || 令牌 || 道士作法用的令牌（第37回已譯，名詞表未收）（第45回）
+talisman dispatch || 符檄 || 發給神明的符和公文（第45回）
+the True Scripture of the Yellow Court and of the Way and Its Virtue || 《黃庭道德真經》 || 道經名，見存疑（第45回）
+the Grand Offering of All the Heavens || 羅天大醮 || 最大規模的道教法會（第45回）
+pace the Dipper steps || 步罡 || 踏罡步斗（第45回）
+the Lüliang Rapids || 呂梁洪 || 泗水急流，比喻用（第45回）
+Iron Fork Mountain || 鐵叉山 || 詩中山名（第45回）
+Hall of Martial Drill / Pavilion of Gathered Letters / Hall of Brocade Clouds || 演武廳／會文閣／錦雲堂 || 車遲國宮中建築（詩中）（第45回）
+the Middle Flowery Kingdom (the Middle Kingdom) || 中華（中華大國） || 指唐朝中國（第45回）
+Showing Holiness on the Cloud Ladder || 雲梯顯聖 || 在雲梯禪臺上顯聖的坐禪（第46回）
+meditation platform || 禪臺 || 坐禪用的高臺（第46回）
+guessing what lies behind the boards || 隔板猜枚 || 隔著木板猜櫃中之物（第46回）
+the Hall of Literary Splendor || 文華殿 || 車遲國宮中的殿名（第46回）
+the Jacket of Mountains, Rivers and the Altars of the State || 山河社稷襖 || 皇后放進櫃中的宮衣（第46回）
+the Skirt of the Geography of Heaven and Earth || 乾坤地理裙 || 皇后放進櫃中的宮衣（第46回）
+bell-shaped cloak (bell-cloak) || 一口鐘 || 無袖、像鐘的斗篷（第46回）
+the queen of the three palaces || 三宮皇后（梓童、御妻） || 車遲國王的皇后（第46回）
+the Daoist boy || 道童 || 小道童（第46回）
+crane cloak || 鶴氅 || 道士穿的寬大外衣（第46回）
+wooden fish || 木魚 || 念經敲的魚形木器（第46回）
+the Scripture of the Three Officials || 《三官經》 || 道教經典（第46回）
+the Scripture for Dispelling Calamities || 《消災經》 || 道教經典（第46回）
+barber || 待詔 || 理髮師（第46回）
+the Imperial Guard || 羽林軍 || 皇帝的禁衛軍（第46回）
+the officer supervising the execution || 監斬官 || 監督行刑的官員（第46回）
+executioner || 劊子手 || 行刑的人（第46回）
+Chan monk || 禪和子 || 禪僧（第46回）
+the chief of the six yang || 六陽之首 || 頭（第46回）
+ox-ear dagger || 牛耳短刀 || 形如牛耳的短刀（第46回）
+yellow-haired tiger || 黃毛虎 || 虎力大仙的原形（第46回）
+white-haired horned deer || 白毛角鹿 || 鹿力大仙的原形（第46回）
+a civil bath / a military bath || 文洗／武洗 || 穿衣／脫衣下油鍋洗澡（第46回）
+jujube-stone nail || 棗核釘 || 棗核形的小釘（第46回）
+paper horses / yellow paper money / a string of paper money || 紙馬／黃錢／一陌紙 || 祭奠用的紙馬、黃紙錢、一串紙錢（第46回）
+cold dragon || 冷龍 || 羊力大仙煉來護住油鍋的龍（第46回）
+the Great Flaying || 大開剝 || 羊力大仙在小茅山學的法術（存疑）（第46回）
+Little Mao Mountain || 小茅山 || 羊力大仙學法處（第46回）
+the imperial moat || 御水河 || 宮中水道（第46回）
+the River That Reaches Heaven || 通天河 || 通天河（徑過八百里的大河）（第47回）
+the Chen Family Village || 陳家莊 || 陳家莊（車遲國元會縣所管的村莊）（第47回）
+the Great King of Miraculous Power || 靈感大王 || 靈感大王（通天河邊廟裡吃童男童女的大王）（第47回）
+the temple of the Great King of Miraculous Power || 靈感大王廟 || 靈感大王的廟（第47回）
+Yuanhui County || 元會縣 || 元會縣（車遲國的縣）（第47回）
+Chen Cheng || 陳澄 || 陳澄（陳家莊老者，一秤金的父親）（第47回）
+Chen Qing || 陳清 || 陳清（陳澄的弟弟，陳關保的父親）（第47回）
+One Scale of Gold || 一秤金 || 一秤金（陳澄的女兒，八歲）（第47回）
+Chen Guanbao || 陳關保 || 陳關保（陳清的兒子，七歲）（第47回）
+the Sage Lord Guan (Lord Guan) || 關聖爺爺（關爺） || 關公（關羽）（第47回）
+the Sutra for Opening the Meal || 《啟齋經》 || 開齋前念的經（第47回）
+a service for the dead held in advance || 預修亡齋 || 預先替亡人做的齋事（第47回）
+the advance-deposit-to-the-treasury service || 預修寄庫齋 || 生前預先寄庫的齋事（第47回）
+the advance-repayment service || 預修填還齋 || 生前預先填還的齋事（第47回）
+green-sprouts service / peace-and-safety service / harvest-floor-closing service || 青苗齋／平安齋／了場齋 || 祈求豐收／平安／秋收完工的齋事（第47回）
+unite the Three Teachings as one || 三教歸一 || 儒釋道三教合一（第47回）
+the Mandarin Fish Matron in a speckled robe (the Mandarin Fish Matron; Sister Mandarin Fish) || 斑衣鱖婆（鱖婆、老鱖婆、鱖妹） || 穿斑紋衣的鱖魚精婆婆，替靈感大王出計（第48回）
+the Women's Kingdom of Western Liang || 西梁女國 || 通天河西岸的女人國（第48回）
+Chen Daodi, "Down to the Bottom" || 陳到底 || 八戒的雙關，諧音「沉到底」（第48回）
+the snow grotto || 雪洞 || 陳家花園裡賞雪取暖的地方（第48回）
+White Dew || 白露 || 二十四節氣之一，交了就算八月（第48回）
+thin-ice eye || 凌眼 || 冰層較薄的地方（第48回）
+water palace || 水府 || 靈感大王在河底的宮殿（第48回）
+the Peony Pavilion / the Pomegranate Pavilion / the Red Osmanthus Pavilion || 牡丹亭／海榴亭／丹桂亭 || 陳家花園的亭子（第48回）
+the Place of Ease / the Place for Guests / the Place of Diversion || 放懷處／款客處／遣興處 || 陳家花園的處所（第48回）
+The Seven Sages Crossing the Pass / Fishing Alone on the Cold River / Su Wu Eating Felt / Breaking Off Plum Blossoms on Meeting a Courier || 七賢過關／寒江獨釣／蘇武餐氈／折梅逢使 || 雪洞裡的畫題（第48回）
+alms offering || 襯錢 || 布施給僧道的錢財（第48回）
+qian || 錢（重量） || 一兩的十分之一（第48回）
+sheng || 升 || 容量單位（第48回）
+the Mansion of the Water Turtle || 水黿之第 || 水黿之第（大鱉的宅第）（第49回）
+the Mandarin Fish Matron（a mandarin fish matron in a speckled robe） || 鱖婆（斑衣鱖婆） || 鱖魚婆（穿斑紋衣的鱖魚婆）（第49回）
+shrimp dame（long-legged / big-bellied shrimp dame）；第3回詩中已用，名詞表未收 || 蝦婆（長腳蝦婆、大肚蝦婆） || 母蝦（第49回）
+the Great King of Manifest Power || 靈顯大王 || 靈顯大王（詩中對靈感大王的叫法）（第49回）
+Guanyin of the Fish Basket || 魚籃觀音 || 魚籃觀音（第49回）
+a purple bamboo basket || 紫竹籃兒 || 紫竹籃子（第49回）
+the Dragon Girl who holds the pearl；之前各回已用，名詞表未收 || 捧珠龍女 || 捧珠龍女（第49回）
+the Savior from Suffering；之前各回已用，名詞表未收 || 救苦尊 || 救苦救難的菩薩（第49回）
+Golden Immortal of the Great Unity of the Realm Above, of the Primal Unified Breath || 混元一氣上方太乙金仙 || 混元一氣上方太乙金仙（第49回）
+the water-repelling sign；之前各回已用，名詞表未收 || 避水訣 || 避水訣（第49回）
+the immortal wood of the sal tree；第22回已用 sal tree || 梭羅仙木 || 梭羅仙樹（第49回）
+the old giant turtle / the white turtle || 老黿／白黿 || 老黿（大白鱉）（第49回）
+Mount Potalaka（即普陀落伽山，沿用名詞表） || 落伽山 || 落伽山（第49回）
+Potalaka Cliff（同名詞表「普陀巖」） || 普陀崖 || 普陀崖（第49回）
+the green cliff || 翠巖 || 翠巖（第49回）
+the Eastern Ocean || 東洋海 || 東洋大海（第49回）
+tiger-sinew sash || 虎觔絛子 || 虎筋絛子（第49回）
+pig louse || 豬虱子 || 豬蝨子（第49回）
+miller || 磨博士 || 磨坊師傅（第49回）
+rolling pin || 趕麵杖 || 擀麵棍（第49回）
+"Southern Bough"（照第3回「南柯一夢」a dream of the Southern Bough） || 南柯子 || 詞牌名《南柯子》（第50回）
+Caoxi（第8回已用，名詞表未收） || 曹溪 || 禪宗六祖慧能傳法的地方，代表禪宗（第50回）
+the monkey and the horse || 猿馬 || 心猿意馬，書中也借指悟空和白龍馬（第50回）
+the Dark Emperor || 玄帝 || 玄天上帝，即真武（第50回）
+Golden Mountain || 金山 || 兕大王所在的山（本書原文作金山，不作金兜山）（第50回）
+Golden Cave || 金洞 || 兕大王的洞府（第50回）
+the One-Horned Great King Si (the Great King Si) || 獨角兕大王（兕大王、兕怪） || 金山金洞的妖魔（第50回）
+vests of stitched brocade (padded vests of stitched brocade) || 納錦背心（納錦綿裝背心兒） || 妖魔點化的三件背心，穿上就把人綁住（第50回）
+goosefoot staff || 藜杖 || 藜莖做的手杖（第50回）
+steel-tipped spear || 點鋼槍 || 鋼頭長槍，兕大王的兵器（第50回）
+dragon-headed staff || 龍頭拐棒 || 山神變的老翁拿的拐杖（第50回）
+the stone drum of the door-block || 門枕石鼓 || 大門兩旁鼓形的門枕石（第50回）
+whitewashed walls splayed like the character 八 || 八字粉牆 || 大門兩側像八字展開的白牆（第50回）
+drew a line on the ground to make a jail || 劃地為牢 || 在地上畫圈當牢房（第50回）
