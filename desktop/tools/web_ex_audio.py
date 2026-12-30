@@ -77,6 +77,12 @@ def sentences(data):
                     out.update(s for s in says if re.search(r'^[A-Z].* .*[.]$', s))
     except FileNotFoundError:
         pass
+    try:  # 教學頁重點摘要的例句
+        import subprocess as sp
+        r = sp.run(['node', '--input-type=module', '-e', "import('./summary.js').then((m) => console.log(JSON.stringify(m.summarySays())))"], cwd=ren, capture_output=True, text=True, timeout=60)
+        out.update(json.loads(r.stdout))
+    except Exception as e:  # noqa: BLE001
+        print('讀不到重點摘要：', e)
     # 今日名言和它的由來（quotes.js、quotes_story.js 是 JS 模組，用 node 讀出句子）
     try:
         import subprocess as sp
